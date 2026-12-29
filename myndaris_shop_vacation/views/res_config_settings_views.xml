@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.myndaris.shop.vacation</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="website_sale.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <block id="website_payment_block" position="after">
+                <block title="eCommerce - Holiday" id="myndaris_shop_vacation_settings" invisible="not website_id">
+                    <setting id="myndaris_vacation_dates" help="Pause the shop, or tell customers that orders ship later, between two dates. It starts and ends by itself.">
+                        <field name="myndaris_vacation_enabled"/>
+                        <div class="content-group" invisible="not myndaris_vacation_enabled">
+                            <div class="mt16">
+                                <field name="myndaris_vacation_mode" widget="radio" required="myndaris_vacation_enabled"/>
+                                <div class="text-muted" invisible="myndaris_vacation_mode != 'closed'">
+                                    Everything that is sold through the shop cart is paused, for example event tickets.
+                                </div>
+                            </div>
+                            <div class="row mt16">
+                                <label class="o_light_label col-lg-5" string="First day" for="myndaris_vacation_start"/>
+                                <field name="myndaris_vacation_start" class="col-lg-7" required="myndaris_vacation_enabled"/>
+                            </div>
+                            <div class="row mt8">
+                                <label class="o_light_label col-lg-5" string="Last day (included)" for="myndaris_vacation_end"/>
+                                <field name="myndaris_vacation_end" class="col-lg-7" required="myndaris_vacation_enabled"/>
+                            </div>
+                            <div class="row mt8" invisible="myndaris_vacation_mode != 'delayed'">
+                                <label class="o_light_label col-lg-5" string="Orders ship from" for="myndaris_vacation_ship_date"/>
+                                <field name="myndaris_vacation_ship_date" class="col-lg-7" placeholder="The day after the last day"/>
+                            </div>
+                            <div class="text-muted" invisible="myndaris_vacation_mode != 'delayed'">
+                                If you do not ship on the day after the last one (for example, a Saturday), write the day on which you really do.
+                            </div>
+                            <div class="row mt8">
+                                <label class="o_light_label col-lg-5" string="Company time zone" for="myndaris_vacation_tz"/>
+                                <field name="myndaris_vacation_tz" class="col-lg-7" required="myndaris_vacation_enabled"/>
+                            </div>
+                            <div class="text-muted mt8">
+                                The holiday starts and ends at midnight in this time zone, which is saved in the contact of the company.
+                            </div>
+                            <div class="text-muted mt8">
+                                If the website also shows your closing dates in another notice, write the same holiday there: the two notices are not connected.
+                            </div>
+                        </div>
+                    </setting>
+                    <setting id="myndaris_vacation_texts" string="Holiday Texts" invisible="not myndaris_vacation_enabled">
+                        <div class="content-group">
+                            <div class="mt8">
+                                <label class="o_light_label" string="Notice in the shop, the cart and the checkout" for="myndaris_vacation_text"/>
+                                <field name="myndaris_vacation_text" placeholder="Default notice (in English and Spanish)"/>
+                            </div>
+                            <div class="mt8" invisible="myndaris_vacation_mode != 'delayed'">
+                                <label class="o_light_label" string="Line in the order confirmation (page and email)" for="myndaris_vacation_order_text"/>
+                                <field name="myndaris_vacation_order_text" placeholder="Default line (in English and Spanish)"/>
+                            </div>
+                            <div class="text-muted mt8">
+                                Leave the texts empty to use the default ones. In your own text, {start} and {end} are replaced with the first and the last day, and {back} with the day on which customers can buy again or orders ship.
+                            </div>
+                        </div>
+                    </setting>
+                </block>
+            </block>
+        </field>
+    </record>
+
+</odoo>

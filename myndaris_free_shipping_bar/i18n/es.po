@@ -1,0 +1,254 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* myndaris_free_shipping_bar
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-24 00:00+0000\n"
+"PO-Revision-Date: 2026-12-24 00:00+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: myndaris_free_shipping_bar
+#: model:ir.model.fields,field_description:myndaris_free_shipping_bar.field_res_config_settings__myndaris_fsb_has_threshold
+msgid "A Delivery Method Has a Free Shipping Amount"
+msgstr "Un método de envío tiene importe de envío gratis"
+
+#. module: myndaris_free_shipping_bar
+#. odoo-python
+#: code:addons/myndaris_free_shipping_bar/models/website.py:0
+msgid "Add {amount} more to get free shipping with {method}."
+msgstr "Añade {amount} más y tendrás envío gratis con {method}."
+
+#. module: myndaris_free_shipping_bar
+#. odoo-python
+#: code:addons/myndaris_free_shipping_bar/models/website.py:0
+#: model_terms:ir.ui.view,arch_db:myndaris_free_shipping_bar.res_config_settings_view_form
+#: model_terms:ir.ui.view,arch_db:myndaris_free_shipping_bar.website_view_form_free_shipping_texts
+msgid "Add {amount} more to get free shipping."
+msgstr "Añade {amount} más y tendrás envío gratis."
+
+#. module: myndaris_free_shipping_bar
+#: model_terms:ir.ui.view,arch_db:myndaris_free_shipping_bar.res_config_settings_view_form
+msgid "Background"
+msgstr "Fondo"
+
+#. module: myndaris_free_shipping_bar
+#: model:ir.model.fields,field_description:myndaris_free_shipping_bar.field_res_config_settings__myndaris_fsb_background_color
+#: model:ir.model.fields,field_description:myndaris_free_shipping_bar.field_website__myndaris_fsb_background_color
+msgid "Background Color"
+msgstr "Color de fondo"
+
+#. module: myndaris_free_shipping_bar
+#: model_terms:ir.ui.view,arch_db:myndaris_free_shipping_bar.res_config_settings_view_form
+msgid "Bar"
+msgstr "Barra"
+
+#. module: myndaris_free_shipping_bar
+#: model:ir.model.fields,field_description:myndaris_free_shipping_bar.field_res_config_settings__myndaris_fsb_bar_color
+#: model:ir.model.fields,field_description:myndaris_free_shipping_bar.field_website__myndaris_fsb_bar_color
+msgid "Bar Color"
+msgstr "Color de la barra"
+
+#. module: myndaris_free_shipping_bar
+#: model_terms:ir.ui.view,arch_db:myndaris_free_shipping_bar.website_view_form_free_shipping_texts
+msgid "Click on the language code of a text to translate it. An empty text uses the default one, available in English and Spanish."
+msgstr "Pulsa en el código de idioma de un texto para traducirlo. Si un texto está vacío, se usa el predeterminado, disponible en inglés y español."
+
+#. module: myndaris_free_shipping_bar
+#: model_terms:ir.ui.view,arch_db:myndaris_free_shipping_bar.res_config_settings_view_form
+msgid "Colors"
+msgstr "Colores"
+
+#. module: myndaris_free_shipping_bar
+#. odoo-python
+#: code:addons/myndaris_free_shipping_bar/models/website.py:0
+msgid "Colors must have the format #RRGGBB, for example #1A5FB4."
+msgstr "Los colores deben tener el formato #RRGGBB, por ejemplo #1A5FB4."
+
+#. module: myndaris_free_shipping_bar
+#: model_terms:ir.ui.view,arch_db:myndaris_free_shipping_bar.res_config_settings_view_form
+msgid "Colors of the free shipping bar"
+msgstr "Colores de la barra de envío gratis"
+
+#. module: myndaris_free_shipping_bar
+#: model:ir.model,name:myndaris_free_shipping_bar.model_res_config_settings
+msgid "Config Settings"
+msgstr "Ajustes de configuración"
+
+#. module: myndaris_free_shipping_bar
+#: model_terms:ir.ui.view,arch_db:myndaris_free_shipping_bar.res_config_settings_view_form
+msgid "Delivery Methods"
+msgstr "Métodos de envío"
+
+#. module: myndaris_free_shipping_bar
+#: model:ir.model.fields,field_description:myndaris_free_shipping_bar.field_delivery_carrier__display_name
+#: model:ir.model.fields,field_description:myndaris_free_shipping_bar.field_res_config_settings__display_name
+#: model:ir.model.fields,field_description:myndaris_free_shipping_bar.field_sale_order__display_name
+#: model:ir.model.fields,field_description:myndaris_free_shipping_bar.field_website__display_name
+msgid "Display Name"
+msgstr "Nombre mostrado"
+
+#. module: myndaris_free_shipping_bar
+#: model:ir.model.fields,field_description:myndaris_free_shipping_bar.field_res_config_settings__myndaris_fsb_enabled
+#: model:ir.model.fields,field_description:myndaris_free_shipping_bar.field_website__myndaris_fsb_enabled
+msgid "Free Shipping Bar"
+msgstr "Barra de envío gratis"
+
+#. module: myndaris_free_shipping_bar
+#: model:ir.model.fields,field_description:myndaris_free_shipping_bar.field_delivery_carrier__id
+#: model:ir.model.fields,field_description:myndaris_free_shipping_bar.field_res_config_settings__id
+#: model:ir.model.fields,field_description:myndaris_free_shipping_bar.field_sale_order__id
+#: model:ir.model.fields,field_description:myndaris_free_shipping_bar.field_website__id
+msgid "ID"
+msgstr "ID"
+
+#. module: myndaris_free_shipping_bar
+#. odoo-python
+#: code:addons/myndaris_free_shipping_bar/models/sale_order.py:0
+msgid "It depends on your delivery address."
+msgstr "Depende de tu dirección de entrega."
+
+#. module: myndaris_free_shipping_bar
+#: model_terms:ir.ui.view,arch_db:myndaris_free_shipping_bar.res_config_settings_view_form
+msgid "Leave them empty to use the default texts, available in English and Spanish."
+msgstr "Déjalos vacíos para usar los textos predeterminados, disponibles en inglés y español."
+
+#. module: myndaris_free_shipping_bar
+#: model:ir.model,name:myndaris_free_shipping_bar.model_sale_order
+msgid "Sales Order"
+msgstr "Pedido de venta"
+
+#. module: myndaris_free_shipping_bar
+#: model:ir.model,name:myndaris_free_shipping_bar.model_delivery_carrier
+msgid "Shipping Methods"
+msgstr "Métodos de envío"
+
+#. module: myndaris_free_shipping_bar
+#: model_terms:ir.ui.view,arch_db:myndaris_free_shipping_bar.res_config_settings_view_form
+msgid "Show in the cart how much is left to get free shipping"
+msgstr "Muestra en el carrito cuánto falta para el envío gratis"
+
+#. module: myndaris_free_shipping_bar
+#: model:ir.model.fields,field_description:myndaris_free_shipping_bar.field_res_config_settings__myndaris_fsb_without_address
+#: model:ir.model.fields,field_description:myndaris_free_shipping_bar.field_website__myndaris_fsb_without_address
+msgid "Show It Before the Address Is Known"
+msgstr "Mostrarla antes de saber la dirección"
+
+#. module: myndaris_free_shipping_bar
+#: model_terms:ir.ui.view,arch_db:myndaris_free_shipping_bar.res_config_settings_view_form
+msgid "Text"
+msgstr "Texto"
+
+#. module: myndaris_free_shipping_bar
+#: model:ir.model.fields,field_description:myndaris_free_shipping_bar.field_res_config_settings__myndaris_fsb_text_color
+#: model:ir.model.fields,field_description:myndaris_free_shipping_bar.field_website__myndaris_fsb_text_color
+msgid "Text Color"
+msgstr "Color del texto"
+
+#. module: myndaris_free_shipping_bar
+#: model:ir.model.fields,field_description:myndaris_free_shipping_bar.field_res_config_settings__myndaris_fsb_text_reached
+#: model:ir.model.fields,field_description:myndaris_free_shipping_bar.field_website__myndaris_fsb_text_reached
+msgid "Text When Shipping Is Free"
+msgstr "Texto cuando el envío es gratis"
+
+#. module: myndaris_free_shipping_bar
+#: model:ir.model.fields,field_description:myndaris_free_shipping_bar.field_res_config_settings__myndaris_fsb_text_missing
+#: model:ir.model.fields,field_description:myndaris_free_shipping_bar.field_website__myndaris_fsb_text_missing
+msgid "Text While an Amount Is Left"
+msgstr "Texto mientras falta importe"
+
+#. module: myndaris_free_shipping_bar
+#: model_terms:ir.ui.view,arch_db:myndaris_free_shipping_bar.res_config_settings_view_form
+msgid "Texts"
+msgstr "Textos"
+
+#. module: myndaris_free_shipping_bar
+#. odoo-python
+#: code:addons/myndaris_free_shipping_bar/models/res_config_settings.py:0
+#: model_terms:ir.ui.view,arch_db:myndaris_free_shipping_bar.website_view_form_free_shipping_texts
+msgid "Texts of the Free Shipping Bar"
+msgstr "Textos de la barra de envío gratis"
+
+#. module: myndaris_free_shipping_bar
+#: model_terms:ir.ui.view,arch_db:myndaris_free_shipping_bar.res_config_settings_view_form
+msgid "The amount comes from the option \"Free if order amount is above\" of your delivery methods."
+msgstr "El importe sale de la opción «Gratis si el importe del pedido es superior a» de tus métodos de envío."
+
+#. module: myndaris_free_shipping_bar
+#: model_terms:ir.ui.view,arch_db:myndaris_free_shipping_bar.res_config_settings_view_form
+msgid "The bar is not visible yet: no published delivery method of this website has a price and the option \"Free if order amount is above\"."
+msgstr "La barra todavía no se ve: ningún método de envío publicado en este sitio web tiene precio y, además, la opción «Gratis si el importe del pedido es superior a»."
+
+#. module: myndaris_free_shipping_bar
+#: model_terms:ir.ui.view,arch_db:myndaris_free_shipping_bar.res_config_settings_view_form
+msgid "The country is estimated and, if the method is limited to some places, a note says that it depends on the address."
+msgstr "El país se estima y, si el método solo sirve para algunos lugares, una nota avisa de que depende de la dirección."
+
+#. module: myndaris_free_shipping_bar
+#: model:ir.model.fields,field_description:myndaris_free_shipping_bar.field_res_config_settings__myndaris_fsb_low_contrast
+msgid "The Text Is Hard to Read"
+msgstr "El texto se lee mal"
+
+#. module: myndaris_free_shipping_bar
+#: model_terms:ir.ui.view,arch_db:myndaris_free_shipping_bar.res_config_settings_view_form
+msgid "The text is hard to read on this background. Choose colors with more contrast."
+msgstr "El texto se lee mal sobre este fondo. Elige colores con más contraste."
+
+#. module: myndaris_free_shipping_bar
+#. odoo-python
+#: code:addons/myndaris_free_shipping_bar/models/website.py:0
+msgid "The text that is shown while an amount is left must contain {amount}, which is replaced with that amount. Language to correct: %(language)s."
+msgstr "El texto que se muestra mientras falta importe debe contener {amount}, que se cambia por ese importe. Idioma que hay que corregir: %(language)s."
+
+#. module: myndaris_free_shipping_bar
+#: model_terms:ir.ui.view,arch_db:myndaris_free_shipping_bar.res_config_settings_view_form
+msgid "Translate the texts"
+msgstr "Traducir los textos"
+
+#. module: myndaris_free_shipping_bar
+#: model:ir.model,name:myndaris_free_shipping_bar.model_website
+#: model_terms:ir.ui.view,arch_db:myndaris_free_shipping_bar.website_view_form_free_shipping_texts
+msgid "Website"
+msgstr "Sitio web"
+
+#. module: myndaris_free_shipping_bar
+#: model_terms:ir.ui.view,arch_db:myndaris_free_shipping_bar.res_config_settings_view_form
+msgid "When shipping is free"
+msgstr "Cuando el envío es gratis"
+
+#. module: myndaris_free_shipping_bar
+#: model_terms:ir.ui.view,arch_db:myndaris_free_shipping_bar.res_config_settings_view_form
+msgid "While an amount is left"
+msgstr "Mientras falta importe"
+
+#. module: myndaris_free_shipping_bar
+#. odoo-python
+#: code:addons/myndaris_free_shipping_bar/models/website.py:0
+msgid "Your order gets free shipping with {method}."
+msgstr "Tu pedido tiene envío gratis con {method}."
+
+#. module: myndaris_free_shipping_bar
+#. odoo-python
+#: code:addons/myndaris_free_shipping_bar/models/website.py:0
+#: model_terms:ir.ui.view,arch_db:myndaris_free_shipping_bar.res_config_settings_view_form
+#: model_terms:ir.ui.view,arch_db:myndaris_free_shipping_bar.website_view_form_free_shipping_texts
+msgid "Your order gets free shipping."
+msgstr "Tu pedido tiene envío gratis."
+
+#. module: myndaris_free_shipping_bar
+#: model_terms:ir.ui.view,arch_db:myndaris_free_shipping_bar.res_config_settings_view_form
+msgid "eCommerce - Free Shipping Bar"
+msgstr "Comercio electrónico - Barra de envío gratis"
+
+#. module: myndaris_free_shipping_bar
+#: model_terms:ir.ui.view,arch_db:myndaris_free_shipping_bar.res_config_settings_view_form
+msgid "{amount} is replaced with the amount that is left, and {method} with the name of the delivery method."
+msgstr "{amount} se cambia por el importe que falta y {method}, por el nombre del método de envío."

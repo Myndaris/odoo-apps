@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+
+    <record id="withdrawal_request_rule_company" model="ir.rule">
+        <field name="name">Withdrawal Request multi-company</field>
+        <field name="model_id" ref="model_myndaris_withdrawal_request"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+
+    <record id="withdrawal_request_rule_personal" model="ir.rule">
+        <field name="name">Personal Withdrawal Requests</field>
+        <field name="model_id" ref="model_myndaris_withdrawal_request"/>
+        <!-- The same visibility as the order: also the orders without salesperson -->
+        <field name="domain_force">['|', '|', '|', ('user_id', '=', user.id), ('user_id', '=', False), ('order_id.user_id', '=', user.id), '&amp;', ('order_id', '!=', False), ('order_id.user_id', '=', False)]</field>
+        <field name="groups" eval="[(4, ref('sales_team.group_sale_salesman'))]"/>
+    </record>
+
+    <record id="withdrawal_request_rule_all" model="ir.rule">
+        <field name="name">All Withdrawal Requests</field>
+        <field name="model_id" ref="model_myndaris_withdrawal_request"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('sales_team.group_sale_salesman_all_leads'))]"/>
+    </record>
+
+</odoo>

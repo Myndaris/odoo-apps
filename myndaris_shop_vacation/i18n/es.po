@@ -1,0 +1,254 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* myndaris_shop_vacation
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-24 00:00+0000\n"
+"PO-Revision-Date: 2026-12-24 00:00+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: myndaris_shop_vacation
+#: model:ir.model.fields,field_description:myndaris_shop_vacation.field_sale_order__myndaris_vacation_ship_date
+msgid "Announced Shipping Date"
+msgstr "Fecha de envío anunciada"
+
+#. module: myndaris_shop_vacation
+#. odoo-python
+#: code:addons/myndaris_shop_vacation/models/res_config_settings.py:0
+msgid "Choose the first and the last day of the shop holiday."
+msgstr "Elige el primer y el último día de las vacaciones de la tienda."
+
+#. module: myndaris_shop_vacation
+#: model:ir.model.fields,field_description:myndaris_shop_vacation.field_res_config_settings__myndaris_vacation_tz
+msgid "Company Time Zone"
+msgstr "Zona horaria de la empresa"
+
+#. module: myndaris_shop_vacation
+#: model_terms:ir.ui.view,arch_db:myndaris_shop_vacation.res_config_settings_view_form
+msgid "Company time zone"
+msgstr "Zona horaria de la empresa"
+
+#. module: myndaris_shop_vacation
+#: model:ir.model,name:myndaris_shop_vacation.model_res_config_settings
+msgid "Config Settings"
+msgstr "Ajustes de configuración"
+
+#. module: myndaris_shop_vacation
+#: model:ir.model.fields.selection,name:myndaris_shop_vacation.selection__website__myndaris_vacation_mode__delayed
+msgid "Customers can buy, and orders ship when you are back"
+msgstr "Los clientes pueden comprar y los pedidos se envían a la vuelta"
+
+#. module: myndaris_shop_vacation
+#: model:ir.model.fields.selection,name:myndaris_shop_vacation.selection__website__myndaris_vacation_mode__closed
+msgid "Customers cannot buy"
+msgstr "Los clientes no pueden comprar"
+
+#. module: myndaris_shop_vacation
+#: model_terms:ir.ui.view,arch_db:myndaris_shop_vacation.res_config_settings_view_form
+msgid "Default line (in English and Spanish)"
+msgstr "Frase predeterminada (en español e inglés)"
+
+#. module: myndaris_shop_vacation
+#: model_terms:ir.ui.view,arch_db:myndaris_shop_vacation.res_config_settings_view_form
+msgid "Default notice (in English and Spanish)"
+msgstr "Aviso predeterminado (en español e inglés)"
+
+#. module: myndaris_shop_vacation
+#: model:ir.model.fields,field_description:myndaris_shop_vacation.field_res_config_settings__myndaris_vacation_mode
+#: model:ir.model.fields,field_description:myndaris_shop_vacation.field_website__myndaris_vacation_mode
+msgid "During the Holiday"
+msgstr "Durante las vacaciones"
+
+#. module: myndaris_shop_vacation
+#: model_terms:ir.ui.view,arch_db:myndaris_shop_vacation.res_config_settings_view_form
+msgid "Everything that is sold through the shop cart is paused, for example event tickets."
+msgstr "Se pausa todo lo que se vende a través del carrito de la tienda, por ejemplo, las entradas de eventos."
+
+#. module: myndaris_shop_vacation
+#: model:ir.model.fields,field_description:myndaris_shop_vacation.field_res_config_settings__myndaris_vacation_start
+#: model:ir.model.fields,field_description:myndaris_shop_vacation.field_website__myndaris_vacation_start
+msgid "First Day of the Holiday"
+msgstr "Primer día de las vacaciones"
+
+#. module: myndaris_shop_vacation
+#: model_terms:ir.ui.view,arch_db:myndaris_shop_vacation.res_config_settings_view_form
+msgid "First day"
+msgstr "Primer día"
+
+#. module: myndaris_shop_vacation
+#: model:ir.model.fields,field_description:myndaris_shop_vacation.field_res_config_settings__myndaris_vacation_order_text
+#: model:ir.model.fields,field_description:myndaris_shop_vacation.field_website__myndaris_vacation_order_text
+msgid "Holiday Line for Orders"
+msgstr "Frase de vacaciones en los pedidos"
+
+#. module: myndaris_shop_vacation
+#: model:ir.model.fields,field_description:myndaris_shop_vacation.field_res_config_settings__myndaris_vacation_text
+#: model:ir.model.fields,field_description:myndaris_shop_vacation.field_website__myndaris_vacation_text
+msgid "Holiday Notice"
+msgstr "Aviso de vacaciones"
+
+#. module: myndaris_shop_vacation
+#: model_terms:ir.ui.view,arch_db:myndaris_shop_vacation.res_config_settings_view_form
+msgid "Holiday Texts"
+msgstr "Textos de las vacaciones"
+
+#. module: myndaris_shop_vacation
+#: model:ir.model.fields,help:myndaris_shop_vacation.field_res_config_settings__myndaris_vacation_ship_date
+#: model:ir.model.fields,help:myndaris_shop_vacation.field_website__myndaris_vacation_ship_date
+msgid "If it is empty, the day after the last day of the holiday. Customers see the notice until this day."
+msgstr "Si está vacío, el día siguiente al último día de las vacaciones. Los clientes ven el aviso hasta este día."
+
+#. module: myndaris_shop_vacation
+#: model_terms:ir.ui.view,arch_db:myndaris_shop_vacation.res_config_settings_view_form
+msgid "If the website also shows your closing dates in another notice, write the same holiday there: the two notices are not connected."
+msgstr "Si el sitio web también muestra tus días de cierre en otro aviso, escribe allí las mismas vacaciones: los dos avisos no están conectados."
+
+#. module: myndaris_shop_vacation
+#: model_terms:ir.ui.view,arch_db:myndaris_shop_vacation.res_config_settings_view_form
+msgid "If you do not ship on the day after the last one (for example, a Saturday), write the day on which you really do."
+msgstr "Si no envías el día siguiente al último (por ejemplo, porque es sábado), escribe el día en que lo harás de verdad."
+
+#. module: myndaris_shop_vacation
+#: model:ir.model.fields,field_description:myndaris_shop_vacation.field_res_config_settings__myndaris_vacation_end
+#: model:ir.model.fields,field_description:myndaris_shop_vacation.field_website__myndaris_vacation_end
+msgid "Last Day of the Holiday"
+msgstr "Último día de las vacaciones"
+
+#. module: myndaris_shop_vacation
+#: model_terms:ir.ui.view,arch_db:myndaris_shop_vacation.res_config_settings_view_form
+msgid "Last day (included)"
+msgstr "Último día (incluido)"
+
+#. module: myndaris_shop_vacation
+#: model_terms:ir.ui.view,arch_db:myndaris_shop_vacation.res_config_settings_view_form
+msgid "Leave the texts empty to use the default ones. In your own text, {start} and {end} are replaced with the first and the last day, and {back} with the day on which customers can buy again or orders ship."
+msgstr "Deja los textos vacíos para usar los predeterminados. En tu propio texto, {start} y {end} se sustituyen por el primer y el último día, y {back}, por el día en que se puede volver a comprar o en que se envían los pedidos."
+
+#. module: myndaris_shop_vacation
+#: model_terms:ir.ui.view,arch_db:myndaris_shop_vacation.res_config_settings_view_form
+msgid "Line in the order confirmation (page and email)"
+msgstr "Frase en la confirmación del pedido (página y correo)"
+
+#. module: myndaris_shop_vacation
+#: model_terms:ir.ui.view,arch_db:myndaris_shop_vacation.res_config_settings_view_form
+msgid "Notice in the shop, the cart and the checkout"
+msgstr "Aviso en la tienda, el carrito y el pago"
+
+#. module: myndaris_shop_vacation
+#: model:ir.model.fields,field_description:myndaris_shop_vacation.field_res_config_settings__myndaris_vacation_ship_date
+#: model:ir.model.fields,field_description:myndaris_shop_vacation.field_website__myndaris_vacation_ship_date
+msgid "Orders Ship From"
+msgstr "Los pedidos se envían desde el"
+
+#. module: myndaris_shop_vacation
+#. odoo-python
+#: code:addons/myndaris_shop_vacation/models/res_config_settings.py:0
+msgid "Orders can only ship after the last day of the shop holiday."
+msgstr "Los pedidos solo se pueden enviar después del último día de las vacaciones de la tienda."
+
+#. module: myndaris_shop_vacation
+#: model_terms:ir.ui.view,arch_db:myndaris_shop_vacation.res_config_settings_view_form
+msgid "Orders ship from"
+msgstr "Los pedidos se envían desde el"
+
+#. module: myndaris_shop_vacation
+#: model_terms:ir.ui.view,arch_db:myndaris_shop_vacation.res_config_settings_view_form
+msgid "Pause the shop, or tell customers that orders ship later, between two dates. It starts and ends by itself."
+msgstr "Pausa la tienda entre dos fechas, o avisa a los clientes de que los pedidos se enviarán más tarde. Empieza y termina sola."
+
+#. module: myndaris_shop_vacation
+#: model:ir.model,name:myndaris_shop_vacation.model_sale_order
+msgid "Sales Order"
+msgstr "Pedido de venta"
+
+#. module: myndaris_shop_vacation
+#: model:ir.model,name:myndaris_shop_vacation.model_sale_order_line
+msgid "Sales Order Line"
+msgstr "Línea de pedido de venta"
+
+#. module: myndaris_shop_vacation
+#: model:ir.model.fields,field_description:myndaris_shop_vacation.field_res_config_settings__myndaris_vacation_enabled
+#: model:ir.model.fields,field_description:myndaris_shop_vacation.field_website__myndaris_vacation_enabled
+msgid "Shop Holiday"
+msgstr "Vacaciones de la tienda"
+
+#. module: myndaris_shop_vacation
+#: model_terms:ir.ui.view,arch_db:myndaris_shop_vacation.res_config_settings_view_form
+msgid "The day after the last day"
+msgstr "El día siguiente al último día"
+
+#. module: myndaris_shop_vacation
+#: model_terms:ir.ui.view,arch_db:myndaris_shop_vacation.res_config_settings_view_form
+msgid "The holiday starts and ends at midnight in this time zone, which is saved in the contact of the company."
+msgstr "Las vacaciones empiezan y terminan a medianoche en esta zona horaria, que se guarda en el contacto de la empresa."
+
+#. module: myndaris_shop_vacation
+#: model:ir.model.fields,help:myndaris_shop_vacation.field_res_config_settings__myndaris_vacation_tz
+msgid "The holiday starts and ends at midnight in this time zone. It is saved in the contact of the company."
+msgstr "Las vacaciones empiezan y terminan a medianoche en esta zona horaria. Se guarda en el contacto de la empresa."
+
+#. module: myndaris_shop_vacation
+#. odoo-python
+#: code:addons/myndaris_shop_vacation/models/res_config_settings.py:0
+msgid "The last day of the shop holiday cannot be before the first one."
+msgstr "El último día de las vacaciones de la tienda no puede ser anterior al primero."
+
+#. module: myndaris_shop_vacation
+#: model:ir.model.fields,help:myndaris_shop_vacation.field_sale_order__myndaris_vacation_ship_date
+msgid "The order was placed during the shop holiday, and the customer was told that it ships from this day."
+msgstr "El pedido se hizo durante las vacaciones de la tienda y se avisó al cliente de que se enviaría a partir de este día."
+
+#. module: myndaris_shop_vacation
+#: model:ir.model.fields,help:myndaris_shop_vacation.field_res_config_settings__myndaris_vacation_end
+#: model:ir.model.fields,help:myndaris_shop_vacation.field_website__myndaris_vacation_end
+msgid "The shop is back to normal the day after, or on the day on which orders ship."
+msgstr "La tienda vuelve a la normalidad al día siguiente, o el día en que se envían los pedidos."
+
+#. module: myndaris_shop_vacation
+#. odoo-python
+#: code:addons/myndaris_shop_vacation/models/website.py:0
+msgid "We are on holiday, so we will ship your order from {back}."
+msgstr "Estamos de vacaciones, así que enviaremos tu pedido a partir del {back}."
+
+#. module: myndaris_shop_vacation
+#. odoo-python
+#: code:addons/myndaris_shop_vacation/models/website.py:0
+msgid "We are on holiday. You can look around the shop, and you will be able to place orders again from {back}."
+msgstr "Estamos de vacaciones. Puedes ver la tienda y podrás volver a hacer pedidos a partir del {back}."
+
+#. module: myndaris_shop_vacation
+#. odoo-python
+#: code:addons/myndaris_shop_vacation/models/website.py:0
+msgid "We are on holiday. You can place your order now, and we will ship it from {back}."
+msgstr "Estamos de vacaciones. Puedes hacer tu pedido ahora y lo enviaremos a partir del {back}."
+
+#. module: myndaris_shop_vacation
+#. odoo-python
+#: code:addons/myndaris_shop_vacation/models/website.py:0
+msgid "We will ship your order from {back}."
+msgstr "Enviaremos tu pedido a partir del {back}."
+
+#. module: myndaris_shop_vacation
+#: model:ir.model,name:myndaris_shop_vacation.model_website
+msgid "Website"
+msgstr "Sitio web"
+
+#. module: myndaris_shop_vacation
+#. odoo-python
+#: code:addons/myndaris_shop_vacation/models/website.py:0
+msgid "You can place your order now, and we will ship it from {back}."
+msgstr "Puedes hacer tu pedido ahora y lo enviaremos a partir del {back}."
+
+#. module: myndaris_shop_vacation
+#: model_terms:ir.ui.view,arch_db:myndaris_shop_vacation.res_config_settings_view_form
+msgid "eCommerce - Holiday"
+msgstr "Comercio electrónico - Vacaciones"

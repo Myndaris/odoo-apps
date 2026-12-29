@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+
+    <!-- Also triggered by changes of prices and pricelists. The daily run records the rest:
+         currency rates, taxes, category changes, etc. -->
+    <record id="ir_cron_record_prices" model="ir.cron">
+        <field name="name">eCommerce: record the online prices</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+        <field name="model_id" ref="model_myndaris_price_history"/>
+        <field name="code">model._cron_record_prices()</field>
+        <field name="state">code</field>
+    </record>
+
+</odoo>

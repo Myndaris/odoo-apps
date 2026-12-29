@@ -1,0 +1,4 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_myndaris_cookie_service_designer,myndaris.cookie.service.designer,model_myndaris_cookie_service,website.group_website_designer,1,1,1,1
+access_myndaris_cookie_consent_designer,myndaris.cookie.consent.designer,model_myndaris_cookie_consent,website.group_website_designer,1,0,0,0
+access_myndaris_cookie_consent_system,myndaris.cookie.consent.system,model_myndaris_cookie_consent,base.group_system,1,0,0,1

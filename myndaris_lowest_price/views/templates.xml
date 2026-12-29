@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Product page. The element is always there because the reduction may depend on the variant.
+         It is outside of the price block, so that a long text does not move the price. -->
+    <template id="product_price" inherit_id="website_sale.product_price" name="Lowest Price Before the Reduction">
+        <xpath expr="//div[@name='product_price']" position="after">
+            <div t-if="website.myndaris_lowest_price_enabled"
+                 name="myndaris_lowest_price"
+                 t-attf-class="o_myndaris_lowest_price small text-muted {{'' if combination_info.get('myndaris_lowest_price') else 'd-none'}}"
+                 contenteditable="false"
+                 t-out="combination_info.get('myndaris_lowest_price') or ''"/>
+        </xpath>
+    </template>
+
+    <!-- Shop page -->
+    <template id="products_item" inherit_id="website_sale.products_item" name="Lowest Price Before the Reduction (Shop)">
+        <xpath expr="//div[hasclass('product_price')]" position="inside">
+            <div t-if="template_price_vals.get('myndaris_lowest_price')"
+                 class="o_myndaris_lowest_price w-100 small text-muted"
+                 contenteditable="false"
+                 t-out="template_price_vals['myndaris_lowest_price']"/>
+        </xpath>
+    </template>
+
+    <!-- "Products" building blocks -->
+    <template id="price_dynamic_filter_template_product_product"
+              inherit_id="website_sale.price_dynamic_filter_template_product_product"
+              name="Lowest Price Before the Reduction (Products Snippet)">
+        <xpath expr="//del" position="after">
+            <small t-if="website.myndaris_lowest_price_in_shop and data.get('has_discounted_price') and data.get('myndaris_lowest_price')"
+                   class="o_myndaris_lowest_price d-block w-100 text-muted"
+                   t-out="data['myndaris_lowest_price']"/>
+        </xpath>
+    </template>
+
+</odoo>

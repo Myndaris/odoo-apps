@@ -1,0 +1,35 @@
+.o_myndaris_vacation_text {
+    // Keep the line breaks of the text written in the settings.
+    white-space: pre-line;
+}
+
+// While customers cannot buy, hide everything that leads to a purchase in the content that follows
+// the notice. The server refuses the purchase anyway. The buttons stay visible in the editor.
+body:not(.editor_enable) .o_myndaris_vacation_closed:not(.d-none) ~ * {
+    // Product page: the quantity and "Buy now" are inside
+    #add_to_cart_wrap,
+    // Shop
+    .o_wsale_product_btn .a-submit,
+    // Blocks with products and "Add to Cart" block
+    .js_add_cart,
+    .s_add_to_cart_btn,
+    // Cart and payment, with the bar of `myndaris_free_shipping_bar`, if it is installed
+    .o_myndaris_free_shipping_bar,
+    .js_add_suggested_products,
+    #quick_reorder_button,
+    .o_wsale_quick_reorder_product_button,
+    form[name="o_payment_express_checkout_form"],
+    a[name="website_sale_main_button"],
+    button[name="o_payment_submit_button"],
+    // "or" between those buttons and the link to go back
+    a[name="website_sale_main_button"] + .position-relative,
+    button[name="o_payment_submit_button"] + .position-relative,
+    [name="o_website_sale_free_cart"] + .position-relative {
+        display: none !important;
+    }
+
+    // Separator between the title of the cart and the hidden "Quick reorder"
+    .border-start:has(#quick_reorder_sidebar) {
+        border: 0 !important;
+    }
+}

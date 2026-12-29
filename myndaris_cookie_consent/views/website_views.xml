@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Opened from the settings. A normal form has the button to translate each text. -->
+    <record id="website_view_form_texts" model="ir.ui.view">
+        <field name="name">website.form.cookie.consent.texts</field>
+        <field name="model">website</field>
+        <field name="priority">99</field>
+        <field name="arch" type="xml">
+            <form string="Texts of the Cookie Banner">
+                <group>
+                    <field name="cookie_consent_title" placeholder="We use cookies"/>
+                    <field name="cookie_consent_message" placeholder="Standard text in the language of the visitor"/>
+                    <field name="cookie_consent_policy_url" placeholder="/cookie-policy"/>
+                </group>
+                <footer>
+                    <button string="Save" special="save" class="btn-primary"/>
+                    <button string="Discard" special="cancel" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+</odoo>

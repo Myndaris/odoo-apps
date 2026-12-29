@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <template id="footer_links" name="Cookie Consent Footer Links">
+        <div class="o_mcc_footer container pb-3 small text-center text-md-start o_not_editable">
+            <t t-set="cookie_consent_policy_url" t-value="website._cookie_consent_get_policy_url()"/>
+            <a t-if="cookie_consent_policy_url" t-att-href="cookie_consent_policy_url" class="me-3">Cookie policy</a>
+            <button type="button" class="o_mcc_open o_no_wait_lazy_js">Cookie settings</button>
+        </div>
+    </template>
+
+    <!-- The page is the same for all the visitors, so that it can be cached: consent_banner.js shows what is needed. -->
+    <template id="banner" name="Cookie Consent Banner">
+        <t t-set="cookie_consent" t-value="website._cookie_consent_get_banner_values()"/>
+        <div class="o_mcc d-print-none" t-att-style="cookie_consent['style']">
+            <section t-attf-class="o_mcc_banner o_mcc_banner_#{cookie_consent['layout']}" aria-labelledby="o_mcc_title" hidden="hidden">
+                <div class="o_mcc_text">
+                    <p id="o_mcc_title" class="o_mcc_title" t-out="cookie_consent['title']"/>
+                    <p>
+                        <span class="o_mcc_message" t-out="cookie_consent['message']"/>
+                        <a t-if="cookie_consent['policy_url']" t-att-href="cookie_consent['policy_url']">Cookie policy</a>
+                    </p>
+                </div>
+                <div class="o_mcc_actions">
+                    <button type="button" class="o_mcc_btn" data-mcc-action="reject">Reject all</button>
+                    <button type="button" class="o_mcc_btn" data-mcc-action="accept">Accept all</button>
+                    <button type="button" class="o_mcc_btn o_mcc_btn_light" data-mcc-action="panel">Choose</button>
+                </div>
+            </section>
+
+            <dialog class="o_mcc_panel" aria-labelledby="o_mcc_panel_title">
+                <div class="o_mcc_panel_head">
+                    <h2 id="o_mcc_panel_title" class="o_mcc_title m-0">Cookie settings</h2>
+                    <button type="button" class="o_mcc_close" data-mcc-action="close" aria-label="Close">
+                        <span aria-hidden="true" t-translation="off">×</span>
+                    </button>
+                </div>
+                <div class="o_mcc_panel_body">
+                    <p>Choose the cookies that you accept. You can change your answer at any time.</p>
+                    <div t-foreach="cookie_consent['categories']" t-as="cookie_category" class="o_mcc_category">
+                        <t t-set="is_necessary" t-value="cookie_category['name'] == 'necessary'"/>
+                        <div class="o_mcc_category_head">
+                            <strong t-if="is_necessary" t-out="cookie_category['label']"/>
+                            <span t-if="is_necessary">Always active</span>
+                            <label t-if="not is_necessary" t-attf-for="o_mcc_#{cookie_category['name']}" t-out="cookie_category['label']"/>
+                            <input t-if="not is_necessary" type="checkbox" role="switch" class="o_mcc_switch"
+                                   t-attf-id="o_mcc_#{cookie_category['name']}"
+                                   t-attf-aria-describedby="o_mcc_#{cookie_category['name']}_description"
+                                   t-att-data-category="cookie_category['name']"/>
+                        </div>
+                        <p t-attf-id="o_mcc_#{cookie_category['name']}_description" t-out="cookie_category['description']"/>
+                        <details t-if="cookie_category['services']">
+                            <summary>Services and cookies</summary>
+                            <dl>
+                                <t t-foreach="cookie_category['services']" t-as="cookie_service">
+                                    <dt>
+                                        <t t-out="cookie_service.name"/>
+                                        <t t-if="cookie_service.provider" t-out="'(%s)' % cookie_service.provider"/>
+                                    </dt>
+                                    <dd>
+                                        <div t-if="cookie_service.description" t-out="cookie_service.description"/>
+                                        <div t-if="cookie_service.cookie_names">
+                                            Cookies: <t t-out="cookie_service.cookie_names"/>
+                                        </div>
+                                        <div t-if="cookie_service.cookie_duration">
+                                            Duration: <t t-out="cookie_service.cookie_duration"/>
+                                        </div>
+                                    </dd>
+                                </t>
+                            </dl>
+                        </details>
+                    </div>
+                    <div class="o_mcc_record" hidden="hidden">
+                        <div>Your last answer: <span class="o_mcc_record_date"/></div>
+                        <div>Consent ID: <span class="o_mcc_record_id"/></div>
+                    </div>
+                </div>
+                <div class="o_mcc_panel_foot o_mcc_actions">
+                    <button type="button" class="o_mcc_btn" data-mcc-action="reject">Reject all</button>
+                    <button type="button" class="o_mcc_btn" data-mcc-action="accept">Accept all</button>
+                    <button type="button" class="o_mcc_btn o_mcc_btn_light" data-mcc-action="save">Save my choice</button>
+                </div>
+            </dialog>
+
+            <button type="button" class="o_mcc_reopen" data-mcc-action="panel" hidden="hidden">Cookie settings</button>
+            <div class="o_mcc_status visually-hidden" role="status"/>
+            <p class="o_mcc_saved_text" hidden="hidden">Your answer about cookies has been saved.</p>
+
+            <template class="o_mcc_notice_template">
+                <div class="o_mcc_notice">
+                    <p>
+                        <strong class="o_mcc_notice_host"/>
+                    </p>
+                    <p>This content comes from another website, which can use cookies when it loads.</p>
+                    <div class="o_mcc_actions">
+                        <button type="button" class="o_mcc_btn o_mcc_btn_light" data-mcc-action="load">Load this content</button>
+                        <button type="button" class="o_mcc_btn o_mcc_btn_light" data-mcc-action="panel">Cookie settings</button>
+                    </div>
+                </div>
+            </template>
+        </div>
+    </template>
+
+    <template id="layout" name="Cookie Consent" inherit_id="website.layout">
+        <!-- Before any other script, to be able to block the ones that are added later. -->
+        <xpath expr="//head/script[@id='web.layout.odooscript']" position="before">
+            <script t-if="website and website.cookie_consent_enabled" id="myndaris_cookie_consent_head"
+                    t-att-src="website._cookie_consent_get_head_script_url()"
+                    t-att-data-config="website._cookie_consent_get_head_config(editable)"/>
+        </xpath>
+        <!-- Blocking of the cookies bar of Odoo, which depends on its own cookie. -->
+        <xpath expr="//script[@src='/website/static/src/js/content/cookie_watcher.js']/.." position="attributes">
+            <attribute name="t-if" add="not website.cookie_consent_enabled" separator="and"/>
+        </xpath>
+        <!-- consent_head.js does the same with the choice of each category. -->
+        <xpath expr="//script[@id='tracking_code_config']" position="attributes">
+            <attribute name="t-if" add="not website.cookie_consent_enabled" separator="and"/>
+        </xpath>
+        <!-- At the beginning of the page, so that the keyboard reaches it first. -->
+        <xpath expr="//div[@id='wrapwrap']" position="before">
+            <t t-if="website and website.cookie_consent_enabled" t-call="myndaris_cookie_consent.banner"/>
+        </xpath>
+        <xpath expr="//div[hasclass('o_footer_copyright')]" position="inside">
+            <t t-if="website and website.cookie_consent_enabled" t-call="myndaris_cookie_consent.footer_links"/>
+        </xpath>
+    </template>
+
+    <!-- The settings and the content of the bar of Odoo are not changed: it is only hidden while this module is active. -->
+    <template id="cookies_bar" name="Hide the Cookies Bar of Odoo" inherit_id="website.cookies_bar">
+        <xpath expr="//div[@id='website_cookies_bar']" position="attributes">
+            <attribute name="t-if" add="not website.cookie_consent_enabled" separator="and"/>
+        </xpath>
+    </template>
+
+</odoo>

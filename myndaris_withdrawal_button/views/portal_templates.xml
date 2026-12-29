@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Label of the withdrawal function: the one of the website settings or the wording of the Directive -->
+    <template id="withdrawal_label" name="Withdrawal Button Label">
+        <t t-if="website.withdrawal_button_label" t-out="website.withdrawal_button_label"/>
+        <t t-else="">Withdraw from contract here</t>
+    </template>
+
+    <template id="footer_withdrawal" inherit_id="website.layout" name="Withdrawal Button in the Footer">
+        <xpath expr="//div[@id='footer']" position="after">
+            <div t-if="website.withdrawal_enabled" class="o_myndaris_withdrawal_footer d-print-none" t-ignore="true">
+                <div class="container py-3 text-center">
+                    <a href="/withdrawal" class="btn btn-primary"><t t-call="myndaris_withdrawal_button.withdrawal_label"/></a>
+                </div>
+            </div>
+        </xpath>
+    </template>
+
+    <template id="portal_my_home_withdrawal" name="Withdrawal Button" inherit_id="portal.portal_my_home" priority="30">
+        <xpath expr="//div[hasclass('o_portal_docs')]" position="before">
+            <t t-set="portal_client_category_enable" t-value="True"/>
+        </xpath>
+        <xpath expr="//div[@id='portal_client_category']" position="inside">
+            <t t-if="website.withdrawal_enabled" t-call="portal.portal_docs_entry">
+                <t t-set="icon" t-value="'/sale/static/src/img/bag.svg'"/>
+                <t t-set="title"><t t-call="myndaris_withdrawal_button.withdrawal_label"/></t>
+                <t t-set="text">Tell us that you withdraw from an online purchase</t>
+                <t t-set="url" t-value="'/withdrawal'"/>
+                <t t-set="config_card" t-value="True"/>
+            </t>
+        </xpath>
+    </template>
+
+    <template id="sale_order_portal_template" name="Withdrawal Button on the Order" inherit_id="sale.sale_order_portal_template">
+        <xpath expr="//div[@id='sale_order_sidebar_button']" position="inside">
+            <a t-if="sale_order._is_withdrawal_available()"
+               t-att-href="sale_order.get_portal_url(suffix='/withdraw')"
+               class="btn btn-secondary o_myndaris_withdrawal_button"><t t-call="myndaris_withdrawal_button.withdrawal_label"/></a>
+            <div t-foreach="sale_order.sudo().withdrawal_request_ids" t-as="withdrawal" class="alert alert-info mb-0" role="status">
+                Withdrawal received on <t t-out="withdrawal._get_submitted_at_text()"/>
+            </div>
+        </xpath>
+    </template>
+
+</odoo>

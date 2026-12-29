@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.myndaris.cookie.consent</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="website.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//setting[@id='website_cookies_bar_setting']" position="inside">
+                <div class="text-muted mt8" invisible="not cookie_consent_enabled">
+                    This bar is not shown while the cookie consent by category is active.
+                </div>
+            </xpath>
+            <xpath expr="//setting[@id='website_cookies_bar_setting']" position="after">
+                <setting id="cookie_consent_enabled_setting"
+                         help="Cookie banner that blocks trackers and embedded content until the visitor accepts their category">
+                    <field name="cookie_consent_enabled"/>
+                    <div class="content-group" invisible="not cookie_consent_enabled">
+                        <div class="mt8">
+                            <button type="action" name="%(myndaris_cookie_consent.cookie_service_action)d"
+                                    string="Review the services and their cookies" class="btn-link" icon="oi-arrow-right"/>
+                        </div>
+                        <div>
+                            <button type="action" name="%(myndaris_cookie_consent.cookie_consent_action)d"
+                                    string="See the consent records" class="btn-link" icon="oi-arrow-right"/>
+                        </div>
+                        <div class="text-muted small">
+                            Nothing is blocked for the people who can edit the website: try the banner in a private window.
+                        </div>
+                    </div>
+                </setting>
+                <setting id="cookie_consent_look_setting" string="Cookie Banner"
+                         help="The buttons to accept and to reject always have the same size and color."
+                         invisible="not cookie_consent_enabled">
+                    <div class="content-group">
+                        <div class="row mt16">
+                            <label class="o_light_label col-lg-4" for="cookie_consent_layout" string="Layout"/>
+                            <field name="cookie_consent_layout" class="col-lg-8" required="cookie_consent_enabled"/>
+                        </div>
+                        <div class="row mt8">
+                            <label class="o_light_label col-lg-4" for="cookie_consent_color" string="Button color"/>
+                            <field name="cookie_consent_color" class="col-lg-8" widget="color"/>
+                        </div>
+                        <div class="mt8">
+                            <button type="object" name="action_cookie_consent_texts" string="Change the texts and the policy link"
+                                    class="btn-link" icon="fa-pencil"/>
+                        </div>
+                    </div>
+                </setting>
+                <setting id="cookie_consent_categories_setting" string="Cookie Categories"
+                         help="Visitors are not asked about the categories that you turn off, and their services stay blocked."
+                         invisible="not cookie_consent_enabled">
+                    <div class="content-group mt8">
+                        <div>
+                            <field name="cookie_consent_preferences"/>
+                            <label class="o_light_label" for="cookie_consent_preferences" string="Preferences"/>
+                        </div>
+                        <div>
+                            <field name="cookie_consent_statistics"/>
+                            <label class="o_light_label" for="cookie_consent_statistics" string="Statistics"/>
+                        </div>
+                        <div>
+                            <field name="cookie_consent_marketing"/>
+                            <label class="o_light_label" for="cookie_consent_marketing" string="Marketing"/>
+                            <div class="text-muted">
+                                Odoo only saves the campaign that brought each visitor (UTM) in your leads and orders if the visitor accepts this category.
+                            </div>
+                        </div>
+                    </div>
+                </setting>
+                <setting id="cookie_consent_blocking_setting" string="Blocking Before the Consent"
+                         invisible="not cookie_consent_enabled">
+                    <div class="content-group mt8">
+                        <div>
+                            <field name="cookie_consent_block_unknown"/>
+                            <label class="o_light_label" for="cookie_consent_block_unknown" string="Block unknown websites too"/>
+                            <div class="text-muted">
+                                Embedded content, and the scripts of your custom code and of the code that you paste in your pages, wait for the marketing category if their website is not in the list of services.
+                            </div>
+                        </div>
+                        <div class="mt8">
+                            <field name="cookie_consent_google_advanced"/>
+                            <label class="o_light_label" for="cookie_consent_google_advanced" string="Load the Google tag before the consent"/>
+                            <div class="text-muted">
+                                Advanced mode of Google Consent Mode v2: the tag loads with all permissions denied and contacts Google without cookies. If it is off, nothing is loaded from Google until the visitor accepts.
+                            </div>
+                        </div>
+                    </div>
+                </setting>
+                <setting id="cookie_consent_log_setting" invisible="not cookie_consent_enabled"
+                         help="Save the date and the answer with a random number, without the address, the browser or the name of the visitor">
+                    <field name="cookie_consent_log"/>
+                    <div class="content-group" invisible="not cookie_consent_log">
+                        <div class="row mt8">
+                            <label class="o_light_label col-lg-8" for="cookie_consent_log_days" string="Delete them after (days)"/>
+                            <field name="cookie_consent_log_days" class="col-lg-3"/>
+                        </div>
+                        <div class="text-muted mt8">
+                            To protect your server, each website records up to 60 answers a minute from the same internet address and 1,200 in total.
+                        </div>
+                    </div>
+                </setting>
+                <setting id="cookie_consent_days_setting" string="Ask Again"
+                         help="The answer of each visitor is kept during this time."
+                         invisible="not cookie_consent_enabled">
+                    <div class="content-group">
+                        <div class="row mt8">
+                            <label class="o_light_label col-lg-8" for="cookie_consent_days" string="Ask again after (days)"/>
+                            <field name="cookie_consent_days" class="col-lg-3"/>
+                        </div>
+                        <div class="mt8">
+                            <button type="object" name="action_cookie_consent_ask_again" string="Ask all visitors again now"
+                                    class="btn-link" icon="fa-refresh"
+                                    confirm="All visitors will have to answer again. Do it when you add new services. Continue?"/>
+                        </div>
+                    </div>
+                </setting>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

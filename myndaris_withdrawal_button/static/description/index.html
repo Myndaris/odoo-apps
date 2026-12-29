@@ -1,0 +1,46 @@
+<section style="max-width: 880px; margin: 0 auto; padding: 32px 16px; font-family: Arial, Helvetica, sans-serif; color: #2b2b2b; line-height: 1.6;">
+    <img src="banner.png" alt="Withdrawal Button for Odoo: step 1, the statement; step 2, the confirmation" style="display: block; width: 100%; height: auto; margin: 0 0 24px 0;"/>
+    <h1 style="font-size: 30px; margin: 0 0 8px 0;">Withdrawal Button for Odoo eCommerce</h1>
+    <p style="font-size: 17px; margin: 0 0 24px 0;">Your online customers can withdraw from a purchase in two steps, without writing an email. They get an acknowledgement with the date and time, and your team gets the request inside Odoo.</p>
+
+    <h2 style="font-size: 22px; margin: 24px 0 8px 0;">Why</h2>
+    <p>Since 19 June 2026, article 11a of Directive 2011/83/EU (added by Directive (EU) 2023/2673) asks traders who sell to consumers through an online interface to offer a withdrawal function: clearly labelled, available during the whole withdrawal period, with a statement, a confirmation and an acknowledgement of receipt.</p>
+
+    <h2 style="font-size: 22px; margin: 24px 0 8px 0;">What it does</h2>
+    <ul style="padding-left: 20px;">
+        <li>Adds a "Withdraw from contract here" button to the website footer, the customer portal and the page of each order while its period is open.</li>
+        <li>Two-step form: the customer writes the statement and then confirms it. It works for guests and for signed-in customers.</li>
+        <li>Sends an acknowledgement by email with the content of the statement and its date, time and time zone. The email is a normal Odoo template that you can edit.</li>
+        <li>Marks the sales order, creates an activity for the person in charge and keeps a list of withdrawal requests.</li>
+        <li>Warns your team when no order matches the data or when the estimated period was over.</li>
+        <li>Protects the public form against abuse: the comments are only repeated in the automatic acknowledgement when the email address is the one of the order, the name and the order number cannot carry links, and there are limits on the emails and on the requests of each visitor. Over the email limits, the statement is registered and your team sends the acknowledgement with one click.</li>
+        <li>Works with several websites, companies and languages. English and Spanish are included.</li>
+    </ul>
+
+    <!-- screenshots -->
+    <h2 style="font-size: 22px; margin: 24px 0 8px 0;">Screenshots</h2>
+    <p style="margin: 16px 0 6px 0;">The first step of the withdrawal form.</p>
+    <img src="main_screenshot.jpg" alt="The first step of the withdrawal form" style="display: block; width: 100%; height: auto; border: 1px solid #dddddd;"/>
+    <p style="margin: 16px 0 6px 0;">The button at the bottom of every page.</p>
+    <img src="screenshot_2.jpg" alt="The button at the bottom of every page" style="display: block; width: 100%; height: auto; border: 1px solid #dddddd;"/>
+    <p style="margin: 16px 0 6px 0;">The settings in Website &gt; Configuration &gt; Settings.</p>
+    <img src="screenshot_3.jpg" alt="The settings in Website &gt; Configuration &gt; Settings" style="display: block; width: 100%; height: auto; border: 1px solid #dddddd;"/>
+    <!-- /screenshots -->
+
+    <h2 style="font-size: 22px; margin: 24px 0 8px 0;">How to configure it</h2>
+    <ol style="padding-left: 20px;">
+        <li>Install the module. The button appears at once, with a period of 14 days and 7 extra days for delivery.</li>
+        <li>Go to <strong>Website &gt; Configuration &gt; Settings &gt; eCommerce - Withdrawal Button</strong> to change the days, the label, the person in charge (someone with access to Sales) or the text for the customer.</li>
+        <li>Find the requests in <strong>Website &gt; eCommerce &gt; Withdrawal Requests</strong> or in <strong>Sales &gt; Orders &gt; Withdrawal Requests</strong>.</li>
+    </ol>
+    <p>The period counts from the last delivery registered in Odoo or, if deliveries are not managed in Odoo, from the order date. If the Shop Holiday Mode module told the customer that the order ships later, it counts from that shipping date. While a delivery or its preparation in the warehouse is pending, the button stays visible.</p>
+
+    <h2 style="font-size: 22px; margin: 24px 0 8px 0;">What it does not do</h2>
+    <ul style="padding-left: 20px;">
+        <li>It does not refund payments, cancel orders or decide whether a withdrawal applies: you do.</li>
+        <li>It is a technical tool, not legal advice. Check your obligations with a professional.</li>
+        <li>It does not use external services and does not track your visitors.</li>
+    </ul>
+
+    <p style="margin-top: 32px; font-size: 14px; color: #555555;">Free module under the LGPL-3 license, made by Myndaris.</p>
+</section>

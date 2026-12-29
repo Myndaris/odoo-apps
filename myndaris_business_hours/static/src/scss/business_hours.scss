@@ -1,0 +1,109 @@
+.s_myndaris_business_hours {
+    // Parts switched off in the options of the block.
+    &:not(.o_myndaris_hours_show_status) .o_myndaris_hours_status,
+    &:not(.o_myndaris_hours_show_week) .o_myndaris_hours_week,
+    &:not(.o_myndaris_hours_show_closings) .o_myndaris_hours_closings {
+        display: none;
+    }
+
+    .o_myndaris_hours_content {
+        max-width: 32rem;
+    }
+
+    .o_myndaris_hours_status strong {
+        display: inline-block;
+        margin-inline-end: 0.5rem;
+        padding: 0.2em 0.75em;
+        border-radius: 1em;
+        // White on these colors has a contrast ratio above 6:1.
+        color: #ffffff;
+        background-color: #1b6e3c;
+    }
+
+    .o_myndaris_hours_closed strong {
+        background-color: #9b2226;
+    }
+
+    .o_myndaris_hours_week {
+        width: 100%;
+        margin-bottom: 1rem;
+
+        caption {
+            caption-side: top;
+            padding: 0 0 0.25rem;
+            color: inherit;
+            font-weight: bold;
+            text-align: start;
+        }
+
+        tr {
+            // Visible on light and dark backgrounds.
+            border-bottom: 1px solid rgba(128, 128, 128, 0.4);
+        }
+
+        th,
+        td {
+            padding: 0.4rem 0;
+            vertical-align: top;
+        }
+
+        th {
+            padding-inline-end: 1rem;
+            font-weight: normal;
+            text-align: start;
+
+            small {
+                display: block;
+            }
+        }
+
+        td {
+            text-align: end;
+        }
+
+        .o_myndaris_hours_today {
+            th,
+            td {
+                font-weight: bold;
+            }
+        }
+    }
+
+    .o_myndaris_hours_closings {
+        p {
+            margin-bottom: 0.25rem;
+        }
+
+        ul {
+            margin-bottom: 0;
+            padding-inline-start: 1.25rem;
+        }
+    }
+}
+
+.editor_enable .o_myndaris_closing_notices {
+    display: none !important;
+}
+
+.o_myndaris_closing_notices {
+    padding: 0.6rem 1rem;
+    color: #3d2c00;
+    background-color: #ffe69c;
+    text-align: center;
+
+    p {
+        margin: 0;
+    }
+
+    @media (min-width: 992px) {
+        // The vertical menu is fixed at one side of the page and would cover the notices.
+        body:has(> #wrapwrap > header.o_header_sidebar) & {
+            $-padding-size: calc(#{o-website-value('sidebar-width') or 0px} + 1rem);
+            @if o-website-value('hamburger-position') == 'right' {
+                padding-right: $-padding-size;
+            } @else {
+                padding-left: $-padding-size;
+            }
+        }
+    }
+}

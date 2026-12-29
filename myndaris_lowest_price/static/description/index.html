@@ -1,0 +1,50 @@
+<section style="max-width: 880px; margin: 0 auto; padding: 32px 16px; font-family: Arial, Helvetica, sans-serif; color: #2b2b2b; line-height: 1.6;">
+    <img src="banner.png" alt="Lowest Price in 30 Days for Odoo: illustration of a price history and of the text on the product page" style="display: block; width: 100%; height: auto; margin: 0 0 24px 0;"/>
+    <h1 style="font-size: 30px; margin: 0 0 8px 0;">Lowest Price in 30 Days for Odoo eCommerce</h1>
+    <p style="font-size: 17px; margin: 0 0 24px 0;">Records the prices of your online shop and shows the lowest price of the last 30 days next to the price reductions.</p>
+
+    <h2 style="font-size: 22px; margin: 24px 0 8px 0;">Why</h2>
+    <p>In the EU, a shop that announces a price reduction must indicate the lowest price it applied during at least the 30 days before it (Article 6a of Directive 98/6/EC, added by the Omnibus Directive (EU) 2019/2161). Each country may have its own rules for some cases.</p>
+
+    <h2 style="font-size: 22px; margin: 24px 0 8px 0;">What it does</h2>
+    <ul style="padding-left: 20px;">
+        <li>Keeps a history of the prices of the published products, per variant, website and pricelist. It follows changes in products, extra prices of variants and pricelist rules, including rules with start and end dates.</li>
+        <li>Shows a text such as "Lowest price in the 30 days before the reduction: 80.00 €" when the shop shows a crossed-out price, either from a pricelist or from the "Compare to Price" field.</li>
+        <li>Shows it on the product page, on the shop page and in the "Products" building blocks. It changes with the variant.</li>
+        <li>Counts the 30 days back from the start of the reduction, and includes the prices of earlier promotions.</li>
+        <li>Uses the same taxes, currency and unit of measure as the price next to it.</li>
+        <li>Works with several websites, companies and languages. English and Spanish are included.</li>
+    </ul>
+
+    <!-- screenshots -->
+    <h2 style="font-size: 22px; margin: 24px 0 8px 0;">Screenshots</h2>
+    <p style="margin: 16px 0 6px 0;">The lowest price of the last 30 days on a product page.</p>
+    <img src="main_screenshot.jpg" alt="The lowest price of the last 30 days on a product page" style="display: block; width: 100%; height: auto; border: 1px solid #dddddd;"/>
+    <p style="margin: 16px 0 6px 0;">The same text in the list of products.</p>
+    <img src="screenshot_2.jpg" alt="The same text in the list of products" style="display: block; width: 100%; height: auto; border: 1px solid #dddddd;"/>
+    <p style="margin: 16px 0 6px 0;">The settings in Website &gt; Configuration &gt; Settings.</p>
+    <img src="screenshot_3.jpg" alt="The settings in Website &gt; Configuration &gt; Settings" style="display: block; width: 100%; height: auto; border: 1px solid #dddddd;"/>
+    <!-- /screenshots -->
+
+    <h2 style="font-size: 22px; margin: 24px 0 8px 0;">How to configure it</h2>
+    <ol style="padding-left: 20px;">
+        <li>Install the module. The history starts at that moment and the text appears in the next reductions.</li>
+        <li>Go to <strong>Website &gt; Configuration &gt; Settings &gt; eCommerce - Lowest Price Before a Reduction</strong> to change the text, the number of days (30 or more) or the places where it is shown.</li>
+        <li>See the recorded prices in <strong>Website &gt; eCommerce &gt; Products &gt; Price History</strong>, or in the Actions menu of a product. Sales administrators can delete a past price that was entered by mistake.</li>
+    </ol>
+
+    <h2 style="font-size: 22px; margin: 24px 0 8px 0;">Good to know</h2>
+    <ul style="padding-left: 20px;">
+        <li><strong>The history starts on the day you install the module.</strong> It never makes up earlier prices. Until it covers the whole period, the text says "Lowest price recorded since" and the date. Install it at least 30 days before your next sale.</li>
+        <li>The text is not added to other places where Odoo can show a crossed-out price, such as the search suggestions, the product configurator, the wishlist, the product comparison, the cart and its suggested products.</li>
+        <li>Fixed-price rules and quantity discounts show no text by themselves, because Odoo shows no crossed-out price for one unit.</li>
+        <li>If you create a new pricelist for a sale, the text uses the earlier prices of your public pricelists in the same currency: those that visitors can choose in the shop, and the default one. The prices of the other pricelists, such as those for wholesalers, are never shown to other customers; if there are no public prices, there is no text.</li>
+        <li>For attributes that create their variants dynamically, or that create none, the history keeps the price of the product, and the text adds the current extra prices of the chosen attributes. If you changed those extra prices recently, check the text.</li>
+        <li>Prices that ended more than two years ago are deleted automatically, unless their product is still announced as reduced.</li>
+        <li>The module does not change your prices or your crossed-out prices. Remember that an announced percentage must be calculated from the lowest price of the period.</li>
+        <li>It is a technical tool, not legal advice. Check your obligations with a professional.</li>
+        <li>It does not use external services and does not track your visitors.</li>
+    </ul>
+
+    <p style="margin-top: 32px; font-size: 14px; color: #555555;">Free module under the LGPL-3 license, made by Myndaris.</p>
+</section>

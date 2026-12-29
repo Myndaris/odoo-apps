@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Every visible text comes from Python, already translated to the language of the visitor. -->
+    <template id="hours_content" name="Live Opening Hours Content">
+        <t t-if="hours and hours['configured']">
+            <p t-attf-class="o_myndaris_hours_status #{'o_myndaris_hours_open' if hours['status']['is_open'] else 'o_myndaris_hours_closed'}">
+                <strong t-out="hours['status']['label']"/>
+                <span t-if="hours['status']['detail']" t-out="hours['status']['detail']"/>
+            </p>
+            <table class="o_myndaris_hours_week">
+                <caption t-att-class="None if hours['show_week_title'] else 'visually-hidden'" t-out="hours['week_title']"/>
+                <tbody>
+                    <tr t-foreach="hours['week']" t-as="row"
+                        t-att-class="'o_myndaris_hours_today' if row['is_today'] else None"
+                        t-att-aria-current="'date' if row['is_today'] else None">
+                        <th scope="row">
+                            <t t-out="row['name']"/>
+                            <span t-if="row['is_today']" class="visually-hidden" t-out="'(%s)' % hours['today']"/>
+                            <small t-if="row['note']" t-out="row['note']"/>
+                        </th>
+                        <td>
+                            <div t-foreach="row['intervals']" t-as="interval" t-out="interval"/>
+                            <t t-if="not row['intervals']" t-out="hours['closed']"/>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+            <div t-if="hours['closings']" class="o_myndaris_hours_closings">
+                <p><strong t-out="hours['closings_title']"/></p>
+                <ul>
+                    <li t-foreach="hours['closings']" t-as="closing">
+                        <strong t-if="closing['text']" t-out="closing['text'] + ':'"/>
+                        <span t-out="closing['dates']"/>
+                    </li>
+                </ul>
+            </div>
+        </t>
+        <p t-elif="hours and hours['can_edit']" class="alert alert-info" t-out="hours['hint']"/>
+    </template>
+
+    <template id="closing_notices" name="Closing Notices">
+        <t t-set="closing_notices" t-value="website._get_business_closing_notices()"/>
+        <div t-if="closing_notices"
+             t-attf-class="o_myndaris_closing_notices d-print-none #{'d-none' if closing_notices['hidden'] else ''}"
+             role="region" t-att-aria-label="closing_notices['title']">
+            <p t-foreach="closing_notices['items']" t-as="closing_notice"
+               t-att-class="'d-none' if closing_notice['hidden'] else None"
+               t-att-data-from="closing_notice['from']" t-att-data-until="closing_notice['until']">
+                <strong t-if="closing_notice['text']" t-out="closing_notice['text'] + ':'"/>
+                <span t-out="closing_notice['dates'] + '.'"/>
+                <span t-if="closing_notice['reopening']" t-out="closing_notice['reopening'] + '.'"/>
+            </p>
+        </div>
+    </template>
+
+    <!-- Outside of #wrapwrap, so that headers that overlap the page do not cover the notices. -->
+    <template id="layout" name="Closing Notices Layout" inherit_id="website.layout">
+        <xpath expr="//div[@id='wrapwrap']" position="before">
+            <t t-call="myndaris_business_hours.closing_notices"/>
+        </xpath>
+    </template>
+
+</odoo>
