@@ -1,0 +1,376 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* myndaris_contact_buttons
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-24 00:00+0000\n"
+"PO-Revision-Date: 2026-12-24 00:00+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: myndaris_contact_buttons
+#: model_terms:ir.ui.view,arch_db:myndaris_contact_buttons.contact_button_view_form
+msgid "+34 600 000 000"
+msgstr ""
+
+#. module: myndaris_contact_buttons
+#: model:ir.model.fields,field_description:myndaris_contact_buttons.field_myndaris_contact_button__active
+msgid "Active"
+msgstr ""
+
+#. module: myndaris_contact_buttons
+#: model_terms:ir.actions.act_window,help:myndaris_contact_buttons.contact_button_action
+msgid "Add your first contact button"
+msgstr ""
+
+#. module: myndaris_contact_buttons
+#: model_terms:ir.ui.view,arch_db:myndaris_contact_buttons.contact_button_view_form
+msgid "All websites"
+msgstr ""
+
+#. module: myndaris_contact_buttons
+#: model_terms:ir.ui.view,arch_db:myndaris_contact_buttons.res_config_settings_view_form
+msgid "Always visible"
+msgstr ""
+
+#. module: myndaris_contact_buttons
+#: model_terms:ir.ui.view,arch_db:myndaris_contact_buttons.contact_button_view_form
+msgid "Appearance and Visibility"
+msgstr ""
+
+#. module: myndaris_contact_buttons
+#: model_terms:ir.ui.view,arch_db:myndaris_contact_buttons.contact_button_view_form
+#: model_terms:ir.ui.view,arch_db:myndaris_contact_buttons.contact_button_view_search
+msgid "Archived"
+msgstr ""
+
+#. module: myndaris_contact_buttons
+#: model:ir.model.fields.selection,name:myndaris_contact_buttons.selection__website__contact_buttons_position__left
+msgid "Bottom left"
+msgstr ""
+
+#. module: myndaris_contact_buttons
+#: model:ir.model.fields.selection,name:myndaris_contact_buttons.selection__website__contact_buttons_position__right
+msgid "Bottom right"
+msgstr ""
+
+#. module: myndaris_contact_buttons
+#: model_terms:ir.ui.view,arch_db:myndaris_contact_buttons.contact_button_view_form
+#: model_terms:ir.ui.view,arch_db:myndaris_contact_buttons.contact_button_view_list
+msgid "Button"
+msgstr ""
+
+#. module: myndaris_contact_buttons
+#: model:ir.model.fields,field_description:myndaris_contact_buttons.field_myndaris_contact_button__background_color
+msgid "Button Color"
+msgstr ""
+
+#. module: myndaris_contact_buttons
+#. odoo-python
+#: code:addons/myndaris_contact_buttons/models/contact_button.py:0
+msgid "Call us"
+msgstr ""
+
+#. module: myndaris_contact_buttons
+#: model_terms:ir.ui.view,arch_db:myndaris_contact_buttons.res_config_settings_view_form
+msgid "Choose the buttons and their order"
+msgstr ""
+
+#. module: myndaris_contact_buttons
+#: model_terms:ir.ui.view,arch_db:myndaris_contact_buttons.res_config_settings_view_form
+msgid "Choose the left side if another button, such as the live chat, is already on the right."
+msgstr ""
+
+#. module: myndaris_contact_buttons
+#. odoo-python
+#: code:addons/myndaris_contact_buttons/models/contact_button.py:0
+msgid "Colors must have the format #RRGGBB, for example #128C7E."
+msgstr ""
+
+#. module: myndaris_contact_buttons
+#: model:ir.model,name:myndaris_contact_buttons.model_res_config_settings
+msgid "Config Settings"
+msgstr ""
+
+#. module: myndaris_contact_buttons
+#. odoo-python
+#: code:addons/myndaris_contact_buttons/models/website.py:0
+msgid "Contact"
+msgstr ""
+
+#. module: myndaris_contact_buttons
+#: model_terms:ir.ui.view,arch_db:myndaris_contact_buttons.contact_button_view_form
+msgid "Contact Button"
+msgstr ""
+
+#. module: myndaris_contact_buttons
+#: model:ir.actions.act_window,name:myndaris_contact_buttons.contact_button_action
+#: model:ir.model.fields,field_description:myndaris_contact_buttons.field_res_config_settings__contact_buttons_enabled
+#: model:ir.model.fields,field_description:myndaris_contact_buttons.field_website__contact_buttons_enabled
+#: model:ir.ui.menu,name:myndaris_contact_buttons.contact_button_menu
+#: model_terms:ir.ui.view,arch_db:myndaris_contact_buttons.contact_button_view_search
+#: model_terms:ir.ui.view,arch_db:myndaris_contact_buttons.res_config_settings_view_form
+msgid "Contact Buttons"
+msgstr ""
+
+#. module: myndaris_contact_buttons
+#: model:ir.model.fields,field_description:myndaris_contact_buttons.field_res_config_settings__contact_buttons_position
+#: model:ir.model.fields,field_description:myndaris_contact_buttons.field_website__contact_buttons_position
+msgid "Contact Buttons Position"
+msgstr ""
+
+#. module: myndaris_contact_buttons
+#: model_terms:ir.ui.view,arch_db:myndaris_contact_buttons.res_config_settings_view_form
+msgid "Corner"
+msgstr ""
+
+#. module: myndaris_contact_buttons
+#: model:ir.model.fields,field_description:myndaris_contact_buttons.field_myndaris_contact_button__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: myndaris_contact_buttons
+#: model:ir.model.fields,field_description:myndaris_contact_buttons.field_myndaris_contact_button__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: myndaris_contact_buttons
+#: model:ir.model.fields,field_description:myndaris_contact_buttons.field_myndaris_contact_button__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: myndaris_contact_buttons
+#: model:ir.model.fields,field_description:myndaris_contact_buttons.field_res_config_settings__contact_buttons_offset
+#: model:ir.model.fields,field_description:myndaris_contact_buttons.field_website__contact_buttons_offset
+msgid "Distance to the Bottom (px)"
+msgstr ""
+
+#. module: myndaris_contact_buttons
+#: model_terms:ir.ui.view,arch_db:myndaris_contact_buttons.res_config_settings_view_form
+msgid "Distance to the bottom (px)"
+msgstr ""
+
+#. module: myndaris_contact_buttons
+#: model:ir.model.fields.selection,name:myndaris_contact_buttons.selection__myndaris_contact_button__button_type__email
+msgid "Email"
+msgstr ""
+
+#. module: myndaris_contact_buttons
+#: model:ir.model.fields,field_description:myndaris_contact_buttons.field_myndaris_contact_button__email
+msgid "Email Address"
+msgstr ""
+
+#. module: myndaris_contact_buttons
+#. odoo-python
+#: code:addons/myndaris_contact_buttons/models/contact_button.py:0
+msgid "Email us"
+msgstr ""
+
+#. module: myndaris_contact_buttons
+#: model:ir.model.fields,help:myndaris_contact_buttons.field_myndaris_contact_button__phone
+msgid "For WhatsApp, write the number with its country code, for example +34 600 000 000."
+msgstr ""
+
+#. module: myndaris_contact_buttons
+#. odoo-python
+#: code:addons/myndaris_contact_buttons/models/contact_button.py:0
+#: model_terms:ir.ui.view,arch_db:myndaris_contact_buttons.contact_button_view_form
+msgid "Hello, I am writing about {page}: {url}"
+msgstr ""
+
+#. module: myndaris_contact_buttons
+#: model:ir.model.fields,field_description:myndaris_contact_buttons.field_myndaris_contact_button__follow_schedule
+#: model_terms:ir.ui.view,arch_db:myndaris_contact_buttons.res_config_settings_view_form
+msgid "Hide Outside Opening Hours"
+msgstr ""
+
+#. module: myndaris_contact_buttons
+#: model_terms:ir.ui.view,arch_db:myndaris_contact_buttons.res_config_settings_view_form
+msgid "Hide the buttons outside this working schedule and on its days off. It needs the start and end time of each day, in the time zone of the company. Without them, or if it is empty, they are always visible. It is separate from any other opening hours shown on the website: choose the same working schedule, so that the same closing dates count."
+msgstr ""
+
+#. module: myndaris_contact_buttons
+#: model:ir.model.fields,field_description:myndaris_contact_buttons.field_myndaris_contact_button__id
+msgid "ID"
+msgstr ""
+
+#. module: myndaris_contact_buttons
+#: model:ir.model.fields,field_description:myndaris_contact_buttons.field_myndaris_contact_button__icon_color
+msgid "Icon and Text Color"
+msgstr ""
+
+#. module: myndaris_contact_buttons
+#: model:ir.model.fields,field_description:myndaris_contact_buttons.field_myndaris_contact_button__name
+msgid "Label"
+msgstr ""
+
+#. module: myndaris_contact_buttons
+#: model:ir.model.fields,field_description:myndaris_contact_buttons.field_myndaris_contact_button__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: myndaris_contact_buttons
+#: model:ir.model.fields,field_description:myndaris_contact_buttons.field_myndaris_contact_button__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: myndaris_contact_buttons
+#: model:ir.model.fields,help:myndaris_contact_buttons.field_myndaris_contact_button__website_id
+msgid "Leave it empty to show the button on all your websites."
+msgstr ""
+
+#. module: myndaris_contact_buttons
+#: model:ir.model.fields,field_description:myndaris_contact_buttons.field_myndaris_contact_button__message
+#: model_terms:ir.ui.view,arch_db:myndaris_contact_buttons.contact_button_view_form
+msgid "Message"
+msgstr ""
+
+#. module: myndaris_contact_buttons
+#: model:ir.model.fields,help:myndaris_contact_buttons.field_myndaris_contact_button__follow_schedule
+msgid "Only applies if opening hours are selected in the website settings."
+msgstr ""
+
+#. module: myndaris_contact_buttons
+#: model:ir.model.fields,field_description:myndaris_contact_buttons.field_res_config_settings__contact_buttons_calendar_id
+#: model:ir.model.fields,field_description:myndaris_contact_buttons.field_website__contact_buttons_calendar_id
+msgid "Opening Hours"
+msgstr ""
+
+#. module: myndaris_contact_buttons
+#: model:ir.model.fields,field_description:myndaris_contact_buttons.field_myndaris_contact_button__phone
+msgid "Phone Number"
+msgstr ""
+
+#. module: myndaris_contact_buttons
+#: model:ir.model.fields.selection,name:myndaris_contact_buttons.selection__myndaris_contact_button__button_type__phone
+msgid "Phone call"
+msgstr ""
+
+#. module: myndaris_contact_buttons
+#: model_terms:ir.ui.view,arch_db:myndaris_contact_buttons.res_config_settings_view_form
+msgid "Position"
+msgstr ""
+
+#. module: myndaris_contact_buttons
+#: model:ir.model.fields,field_description:myndaris_contact_buttons.field_myndaris_contact_button__with_message
+msgid "Prepare the Message"
+msgstr ""
+
+#. module: myndaris_contact_buttons
+#: model:ir.model,name:myndaris_contact_buttons.model_resource_calendar
+msgid "Resource Working Time"
+msgstr ""
+
+#. module: myndaris_contact_buttons
+#: model:ir.model.fields,field_description:myndaris_contact_buttons.field_myndaris_contact_button__sequence
+msgid "Sequence"
+msgstr ""
+
+#. module: myndaris_contact_buttons
+#: model_terms:ir.ui.view,arch_db:myndaris_contact_buttons.res_config_settings_view_form
+msgid "Show floating WhatsApp, phone and email buttons on this website"
+msgstr ""
+
+#. module: myndaris_contact_buttons
+#: model:ir.model.fields,field_description:myndaris_contact_buttons.field_res_config_settings__contact_buttons_show_labels
+#: model:ir.model.fields,field_description:myndaris_contact_buttons.field_website__contact_buttons_show_labels
+msgid "Show the Text Next to the Icon"
+msgstr ""
+
+#. module: myndaris_contact_buttons
+#: model_terms:ir.ui.view,arch_db:myndaris_contact_buttons.res_config_settings_view_form
+msgid "Show the text next to the icon"
+msgstr ""
+
+#. module: myndaris_contact_buttons
+#: model_terms:ir.ui.view,arch_db:myndaris_contact_buttons.contact_button_view_form
+msgid "Standard text in the language of the visitor"
+msgstr ""
+
+#. module: myndaris_contact_buttons
+#: model:ir.model.fields,help:myndaris_contact_buttons.field_myndaris_contact_button__name
+msgid "Text of the button. If it is empty, a standard text in the language of the visitor is used."
+msgstr ""
+
+#. module: myndaris_contact_buttons
+#. odoo-python
+#: code:addons/myndaris_contact_buttons/models/website.py:0
+#, python-format
+msgid "The distance to the bottom must be between 0 and %s pixels."
+msgstr ""
+
+#. module: myndaris_contact_buttons
+#. odoo-python
+#: code:addons/myndaris_contact_buttons/models/website.py:0
+#, python-format
+msgid "The opening hours need a working schedule with the start and end time of each day, and \"%s\" does not have them."
+msgstr ""
+
+#. module: myndaris_contact_buttons
+#: model:ir.model.fields,help:myndaris_contact_buttons.field_myndaris_contact_button__with_message
+msgid "The visitor finds the message already written and can change it before sending it."
+msgstr ""
+
+#. module: myndaris_contact_buttons
+#: model:ir.model.fields,field_description:myndaris_contact_buttons.field_myndaris_contact_button__button_type
+#: model_terms:ir.ui.view,arch_db:myndaris_contact_buttons.contact_button_view_search
+msgid "Type"
+msgstr ""
+
+#. module: myndaris_contact_buttons
+#: model:ir.model,name:myndaris_contact_buttons.model_website
+#: model:ir.model.fields,field_description:myndaris_contact_buttons.field_myndaris_contact_button__website_id
+msgid "Website"
+msgstr ""
+
+#. module: myndaris_contact_buttons
+#: model:ir.model,name:myndaris_contact_buttons.model_myndaris_contact_button
+msgid "Website Contact Button"
+msgstr ""
+
+#. module: myndaris_contact_buttons
+#. odoo-python
+#: code:addons/myndaris_contact_buttons/models/contact_button.py:0
+#: model:ir.model.fields.selection,name:myndaris_contact_buttons.selection__myndaris_contact_button__button_type__whatsapp
+msgid "WhatsApp"
+msgstr ""
+
+#. module: myndaris_contact_buttons
+#. odoo-python
+#: code:addons/myndaris_contact_buttons/models/contact_button.py:0
+msgid "WhatsApp needs the full number with its country code, for example +34 600 000 000."
+msgstr ""
+
+#. module: myndaris_contact_buttons
+#: model_terms:ir.actions.act_window,help:myndaris_contact_buttons.contact_button_action
+msgid "WhatsApp, phone and email buttons float over every page of your website, in the order of this list."
+msgstr ""
+
+#. module: myndaris_contact_buttons
+#. odoo-python
+#: code:addons/myndaris_contact_buttons/models/contact_button.py:0
+msgid "Write a valid email address."
+msgstr ""
+
+#. module: myndaris_contact_buttons
+#. odoo-python
+#: code:addons/myndaris_contact_buttons/models/contact_button.py:0
+msgid "Write a valid phone number, for example +34 600 000 000."
+msgstr ""
+
+#. module: myndaris_contact_buttons
+#: model_terms:ir.ui.view,arch_db:myndaris_contact_buttons.contact_button_view_form
+msgid "hello@example.com"
+msgstr ""
+
+#. module: myndaris_contact_buttons
+#: model:ir.model.fields,help:myndaris_contact_buttons.field_myndaris_contact_button__message
+msgid "{page} is replaced by the name of the page or product being viewed, and {url} by its address. If it is empty, a standard text in the language of the visitor is used."
+msgstr ""

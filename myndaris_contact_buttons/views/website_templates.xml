@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Every visible text comes from Python, already translated to the language of the visitor.
+         Nothing here can be edited with the website builder: t-ignore and o_not_editable. -->
+    <template id="contact_buttons" name="Floating Contact Buttons">
+        <t t-set="contact_buttons" t-value="website._get_contact_buttons_values(main_object, additional_title)"/>
+        <nav t-if="contact_buttons" t-ignore="true"
+             t-attf-class="o_not_editable o_myndaris_contact_buttons o_myndaris_contact_buttons_#{contact_buttons['position']} d-print-none #{'d-none' if contact_buttons['hidden'] else ''}"
+             t-attf-style="bottom: #{contact_buttons['offset']}px;"
+             t-att-aria-label="contact_buttons['title']"
+             t-att-data-open-intervals="contact_buttons['intervals']">
+            <ul class="list-unstyled m-0">
+                <li t-foreach="contact_buttons['buttons']" t-as="contact_button"
+                    t-att-class="'d-none' if contact_button['hidden'] else None"
+                    t-att-data-scheduled="'1' if contact_button['scheduled'] else None">
+                    <a t-att-href="contact_button['href']"
+                       t-attf-class="o_myndaris_contact_button o_myndaris_contact_button_#{contact_button['type']} #{'o_myndaris_contact_button_labelled' if contact_buttons['show_labels'] else ''}"
+                       t-att-style="contact_button['style']"
+                       t-att-title="None if contact_buttons['show_labels'] else contact_button['label']"
+                       t-att-target="'_blank' if contact_button['new_tab'] else None"
+                       t-att-rel="'noopener noreferrer' if contact_button['new_tab'] else None">
+                        <i class="oi oi-filled" t-att-data-icon="contact_button['icon']" aria-hidden="true"/>
+                        <span t-att-class="None if contact_buttons['show_labels'] else 'visually-hidden'" t-out="contact_button['label']"/>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    </template>
+
+    <!-- Inside #wrapwrap because it is a stacking context of its own: from outside, the buttons would
+         cover its dialogs, its menu on small screens and the cookies bar. -->
+    <template id="layout" name="Contact Buttons" inherit_id="website.layout">
+        <xpath expr="//div[@id='wrapwrap']" position="inside">
+            <t t-call="myndaris_contact_buttons.contact_buttons"/>
+        </xpath>
+    </template>
+
+</odoo>

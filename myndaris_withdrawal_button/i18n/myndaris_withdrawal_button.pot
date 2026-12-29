@@ -1,0 +1,1037 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* myndaris_withdrawal_button
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-24 00:00+0000\n"
+"PO-Revision-Date: 2026-12-24 00:00+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: myndaris_withdrawal_button
+#. odoo-python
+#: code:addons/myndaris_withdrawal_button/models/website.py:0
+#, python-format
+msgid ""
+"%(user)s cannot be the person in charge of the withdrawal requests: they "
+"need access to Sales and to the company %(company)s."
+msgstr ""
+
+#. module: myndaris_withdrawal_button
+#: model_terms:ir.ui.view,arch_db:myndaris_withdrawal_button.withdrawal_done
+msgid ""
+". If it does not arrive in a few minutes, check the spam folder or contact "
+"us."
+msgstr ""
+
+#. module: myndaris_withdrawal_button
+#: model:ir.model.fields,field_description:myndaris_withdrawal_button.field_myndaris_withdrawal_request__acknowledged_at
+msgid "Acknowledgement Sent On"
+msgstr ""
+
+#. module: myndaris_withdrawal_button
+#: model_terms:ir.ui.view,arch_db:myndaris_withdrawal_button.res_config_settings_view_form
+msgid "Acknowledgement email"
+msgstr ""
+
+#. module: myndaris_withdrawal_button
+#: model:mail.template,subject:myndaris_withdrawal_button.mail_template_withdrawal_acknowledgement
+msgid "Acknowledgement of receipt of your withdrawal ({{ object.name }})"
+msgstr ""
+
+#. module: myndaris_withdrawal_button
+#: model:ir.model.fields,field_description:myndaris_withdrawal_button.field_myndaris_withdrawal_request__message_needaction
+msgid "Action Needed"
+msgstr ""
+
+#. module: myndaris_withdrawal_button
+#: model:ir.model.fields,field_description:myndaris_withdrawal_button.field_myndaris_withdrawal_request__activity_ids
+msgid "Activities"
+msgstr ""
+
+#. module: myndaris_withdrawal_button
+#: model:ir.model.fields,field_description:myndaris_withdrawal_button.field_myndaris_withdrawal_request__activity_exception_decoration
+msgid "Activity Exception Decoration"
+msgstr ""
+
+#. module: myndaris_withdrawal_button
+#: model:ir.model.fields,field_description:myndaris_withdrawal_button.field_myndaris_withdrawal_request__activity_plans_ids
+msgid "Activity Plans"
+msgstr ""
+
+#. module: myndaris_withdrawal_button
+#: model:ir.model.fields,field_description:myndaris_withdrawal_button.field_myndaris_withdrawal_request__activity_state
+msgid "Activity State"
+msgstr ""
+
+#. module: myndaris_withdrawal_button
+#: model:ir.model.fields,field_description:myndaris_withdrawal_button.field_myndaris_withdrawal_request__activity_type_icon
+msgid "Activity Type Icon"
+msgstr ""
+
+#. module: myndaris_withdrawal_button
+#: model:ir.model.fields,field_description:myndaris_withdrawal_button.field_myndaris_withdrawal_request__is_late
+#: model_terms:ir.ui.view,arch_db:myndaris_withdrawal_button.withdrawal_request_view_search
+msgid "After the Estimated Period"
+msgstr ""
+
+#. module: myndaris_withdrawal_button
+#: model_terms:ir.ui.view,arch_db:myndaris_withdrawal_button.withdrawal_form
+msgid "Another order (write its number below)"
+msgstr ""
+
+#. module: myndaris_withdrawal_button
+#: model:ir.model.fields,field_description:myndaris_withdrawal_button.field_myndaris_withdrawal_request__message_attachment_count
+msgid "Attachment Count"
+msgstr ""
+
+#. module: myndaris_withdrawal_button
+#: model_terms:ir.ui.view,arch_db:myndaris_withdrawal_button.withdrawal_done
+msgid "Back to the website"
+msgstr ""
+
+#. module: myndaris_withdrawal_button
+#: model_terms:ir.ui.view,arch_db:myndaris_withdrawal_button.res_config_settings_view_form
+msgid "Button label"
+msgstr ""
+
+#. module: myndaris_withdrawal_button
+#: model_terms:ir.ui.view,arch_db:myndaris_withdrawal_button.withdrawal_review
+msgid "Check and confirm"
+msgstr ""
+
+#. module: myndaris_withdrawal_button
+#: model_terms:ir.ui.view,arch_db:myndaris_withdrawal_button.withdrawal_review
+msgid ""
+"Check that the order number and the email are the ones in your order "
+"confirmation."
+msgstr ""
+
+#. module: myndaris_withdrawal_button
+#. odoo-python
+#: code:addons/myndaris_withdrawal_button/models/withdrawal_request.py:0
+msgid "Check the request and reply to the customer."
+msgstr ""
+
+#. module: myndaris_withdrawal_button
+#: model_terms:ir.ui.view,arch_db:myndaris_withdrawal_button.withdrawal_form
+msgid "Choose another order"
+msgstr ""
+
+#. module: myndaris_withdrawal_button
+#: model_terms:ir.ui.view,arch_db:myndaris_withdrawal_button.withdrawal_request_view_search
+msgid "Closed"
+msgstr ""
+
+#. module: myndaris_withdrawal_button
+#: model_terms:ir.ui.view,arch_db:myndaris_withdrawal_button.withdrawal_review
+#: model_terms:mail.template,body_html:myndaris_withdrawal_button.mail_template_withdrawal_acknowledgement
+msgid "Comments"
+msgstr ""
+
+#. module: myndaris_withdrawal_button
+#: model_terms:ir.ui.view,arch_db:myndaris_withdrawal_button.withdrawal_form
+msgid "Comments (optional)"
+msgstr ""
+
+#. module: myndaris_withdrawal_button
+#: model:ir.model.fields,field_description:myndaris_withdrawal_button.field_myndaris_withdrawal_request__company_id
+msgid "Company"
+msgstr ""
+
+#. module: myndaris_withdrawal_button
+#: model:ir.model,name:myndaris_withdrawal_button.model_res_config_settings
+msgid "Config Settings"
+msgstr ""
+
+#. module: myndaris_withdrawal_button
+#: model_terms:ir.ui.view,arch_db:myndaris_withdrawal_button.withdrawal_review
+msgid "Confirm withdrawal"
+msgstr ""
+
+#. module: myndaris_withdrawal_button
+#: model_terms:ir.ui.view,arch_db:myndaris_withdrawal_button.withdrawal_form
+msgid "Continue"
+msgstr ""
+
+#. module: myndaris_withdrawal_button
+#: model_terms:ir.ui.view,arch_db:myndaris_withdrawal_button.withdrawal_review
+msgid "Correct the data"
+msgstr ""
+
+#. module: myndaris_withdrawal_button
+#: model:ir.model.fields,field_description:myndaris_withdrawal_button.field_myndaris_withdrawal_request__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: myndaris_withdrawal_button
+#: model:ir.model.fields,field_description:myndaris_withdrawal_button.field_myndaris_withdrawal_request__create_date
+msgid "Creation Date"
+msgstr ""
+
+#. module: myndaris_withdrawal_button
+#: model:ir.model.fields,field_description:myndaris_withdrawal_button.field_myndaris_withdrawal_request__partner_id
+msgid "Customer"
+msgstr ""
+
+#. module: myndaris_withdrawal_button
+#: model:ir.model.fields,field_description:myndaris_withdrawal_button.field_myndaris_withdrawal_request__details
+msgid "Customer Comments"
+msgstr ""
+
+#. module: myndaris_withdrawal_button
+#: model:ir.model.fields,field_description:myndaris_withdrawal_button.field_myndaris_withdrawal_request__customer_name
+msgid "Customer Name"
+msgstr ""
+
+#. module: myndaris_withdrawal_button
+#: model_terms:ir.ui.view,arch_db:myndaris_withdrawal_button.withdrawal_request_view_form
+msgid "Customer Statement"
+msgstr ""
+
+#. module: myndaris_withdrawal_button
+#: model_terms:ir.ui.view,arch_db:myndaris_withdrawal_button.res_config_settings_view_form
+msgid "Days to withdraw"
+msgstr ""
+
+#. module: myndaris_withdrawal_button
+#: model:ir.model.fields,field_description:myndaris_withdrawal_button.field_myndaris_withdrawal_request__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: myndaris_withdrawal_button
+#: model:ir.model.fields.selection,name:myndaris_withdrawal_button.selection__myndaris_withdrawal_request__state__done
+msgid "Done"
+msgstr ""
+
+#. module: myndaris_withdrawal_button
+#: model:ir.model.fields,field_description:myndaris_withdrawal_button.field_myndaris_withdrawal_request__email
+msgid "Email"
+msgstr ""
+
+#. module: myndaris_withdrawal_button
+#: model:ir.model.fields,field_description:myndaris_withdrawal_button.field_myndaris_withdrawal_request__email_matches_order
+msgid "Email Matches the Order"
+msgstr ""
+
+#. module: myndaris_withdrawal_button
+#: model_terms:ir.ui.view,arch_db:myndaris_withdrawal_button.withdrawal_review
+#: model_terms:mail.template,body_html:myndaris_withdrawal_button.mail_template_withdrawal_acknowledgement
+msgid "Email for the acknowledgement"
+msgstr ""
+
+#. module: myndaris_withdrawal_button
+#: model:ir.model.fields,field_description:myndaris_withdrawal_button.field_myndaris_withdrawal_request__deadline
+msgid "Estimated End of Period"
+msgstr ""
+
+#. module: myndaris_withdrawal_button
+#: model:ir.model.fields,help:myndaris_withdrawal_button.field_myndaris_withdrawal_request__deadline
+msgid ""
+"Estimated from the delivery (or order) date and the website settings. It is "
+"empty when there is no order or when its delivery is not complete."
+msgstr ""
+
+#. module: myndaris_withdrawal_button
+#: model:ir.model.fields,field_description:myndaris_withdrawal_button.field_res_config_settings__withdrawal_margin_days
+#: model:ir.model.fields,field_description:myndaris_withdrawal_button.field_website__withdrawal_margin_days
+msgid "Extra Days for Delivery"
+msgstr ""
+
+#. module: myndaris_withdrawal_button
+#: model_terms:ir.ui.view,arch_db:myndaris_withdrawal_button.res_config_settings_view_form
+msgid "Extra days for delivery"
+msgstr ""
+
+#. module: myndaris_withdrawal_button
+#: model_terms:ir.ui.view,arch_db:myndaris_withdrawal_button.withdrawal_form
+msgid ""
+"Fill in this form to tell us that you withdraw from an online purchase. In "
+"the next step you can check the data and confirm."
+msgstr ""
+
+#. module: myndaris_withdrawal_button
+#: model_terms:ir.ui.view,arch_db:myndaris_withdrawal_button.withdrawal_request_view_form
+msgid "Follow-up"
+msgstr ""
+
+#. module: myndaris_withdrawal_button
+#: model:ir.model.fields,field_description:myndaris_withdrawal_button.field_myndaris_withdrawal_request__message_follower_ids
+msgid "Followers"
+msgstr ""
+
+#. module: myndaris_withdrawal_button
+#: model:ir.model.fields,field_description:myndaris_withdrawal_button.field_myndaris_withdrawal_request__message_partner_ids
+msgid "Followers (Partners)"
+msgstr ""
+
+#. module: myndaris_withdrawal_button
+#: model:ir.model.fields,help:myndaris_withdrawal_button.field_myndaris_withdrawal_request__activity_type_icon
+msgid "Font awesome icon e.g. fa-tasks"
+msgstr ""
+
+#. module: myndaris_withdrawal_button
+#: model:ir.model.fields,field_description:myndaris_withdrawal_button.field_myndaris_withdrawal_request__has_message
+msgid "Has Message"
+msgstr ""
+
+#. module: myndaris_withdrawal_button
+#: model_terms:mail.template,body_html:myndaris_withdrawal_button.mail_template_withdrawal_acknowledgement
+msgid "Hello"
+msgstr ""
+
+#. module: myndaris_withdrawal_button
+#: model_terms:mail.template,body_html:myndaris_withdrawal_button.mail_template_withdrawal_acknowledgement
+msgid "Hello,"
+msgstr ""
+
+#. module: myndaris_withdrawal_button
+#: model_terms:ir.ui.view,arch_db:myndaris_withdrawal_button.res_config_settings_view_form
+msgid ""
+"How long the button stays on each order. The period counts from the "
+"delivery registered in Odoo or, without it, from the order date or from the "
+"later shipping date announced by the Shop Holiday Mode module."
+msgstr ""
+
+#. module: myndaris_withdrawal_button
+#: model_terms:mail.template,body_html:myndaris_withdrawal_button.mail_template_withdrawal_acknowledgement
+msgid "I withdraw from the contract identified below."
+msgstr ""
+
+#. module: myndaris_withdrawal_button
+#: model_terms:ir.ui.view,arch_db:myndaris_withdrawal_button.withdrawal_review
+msgid "I withdraw from the contract identified below:"
+msgstr ""
+
+#. module: myndaris_withdrawal_button
+#: model:ir.model.fields,field_description:myndaris_withdrawal_button.field_myndaris_withdrawal_request__id
+msgid "ID"
+msgstr ""
+
+#. module: myndaris_withdrawal_button
+#: model:ir.model.fields,field_description:myndaris_withdrawal_button.field_myndaris_withdrawal_request__activity_exception_icon
+msgid "Icon"
+msgstr ""
+
+#. module: myndaris_withdrawal_button
+#: model:ir.model.fields,help:myndaris_withdrawal_button.field_myndaris_withdrawal_request__activity_exception_icon
+msgid "Icon to indicate an exception activity."
+msgstr ""
+
+#. module: myndaris_withdrawal_button
+#: model:ir.model.fields,help:myndaris_withdrawal_button.field_myndaris_withdrawal_request__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr ""
+
+#. module: myndaris_withdrawal_button
+#: model:ir.model.fields,help:myndaris_withdrawal_button.field_myndaris_withdrawal_request__message_has_error
+#: model:ir.model.fields,help:myndaris_withdrawal_button.field_myndaris_withdrawal_request__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr ""
+
+#. module: myndaris_withdrawal_button
+#: model_terms:ir.ui.view,arch_db:myndaris_withdrawal_button.withdrawal_form
+msgid ""
+"If you only want to return some of the products, tell us which ones. You do "
+"not have to give any reason."
+msgstr ""
+
+#. module: myndaris_withdrawal_button
+#: model:ir.model.fields.selection,name:myndaris_withdrawal_button.selection__myndaris_withdrawal_request__state__in_progress
+msgid "In Progress"
+msgstr ""
+
+#. module: myndaris_withdrawal_button
+#: model_terms:ir.ui.view,arch_db:myndaris_withdrawal_button.res_config_settings_view_form
+msgid "Information for the customer"
+msgstr ""
+
+#. module: myndaris_withdrawal_button
+#: model:ir.model.fields,field_description:myndaris_withdrawal_button.field_myndaris_withdrawal_request__message_is_follower
+msgid "Is Follower"
+msgstr ""
+
+#. module: myndaris_withdrawal_button
+#: model_terms:mail.template,body_html:myndaris_withdrawal_button.mail_template_withdrawal_acknowledgement
+msgid "June 19, 2026 at 10:20:31 AM +0200 (Europe/Brussels)"
+msgstr ""
+
+#. module: myndaris_withdrawal_button
+#: model:ir.model.fields,field_description:myndaris_withdrawal_button.field_myndaris_withdrawal_request__lang
+msgid "Language"
+msgstr ""
+
+#. module: myndaris_withdrawal_button
+#: model:ir.model.fields,field_description:myndaris_withdrawal_button.field_myndaris_withdrawal_request__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: myndaris_withdrawal_button
+#: model:ir.model.fields,field_description:myndaris_withdrawal_button.field_myndaris_withdrawal_request__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: myndaris_withdrawal_button
+#: model_terms:mail.template,body_html:myndaris_withdrawal_button.mail_template_withdrawal_acknowledgement
+msgid "Marc Demo"
+msgstr ""
+
+#. module: myndaris_withdrawal_button
+#: model_terms:ir.ui.view,arch_db:myndaris_withdrawal_button.withdrawal_request_view_form
+msgid "Mark as Done"
+msgstr ""
+
+#. module: myndaris_withdrawal_button
+#: model:ir.model.fields,field_description:myndaris_withdrawal_button.field_myndaris_withdrawal_request__message_has_error
+msgid "Message Delivery error"
+msgstr ""
+
+#. module: myndaris_withdrawal_button
+#: model:ir.model.fields,field_description:myndaris_withdrawal_button.field_myndaris_withdrawal_request__message_ids
+msgid "Messages"
+msgstr ""
+
+#. module: myndaris_withdrawal_button
+#: model:ir.model.fields,field_description:myndaris_withdrawal_button.field_myndaris_withdrawal_request__my_activity_date_deadline
+msgid "My Activity Deadline"
+msgstr ""
+
+#. module: myndaris_withdrawal_button
+#: model_terms:ir.ui.view,arch_db:myndaris_withdrawal_button.withdrawal_request_view_search
+msgid "My Requests"
+msgstr ""
+
+#. module: myndaris_withdrawal_button
+#: model_terms:ir.ui.view,arch_db:myndaris_withdrawal_button.withdrawal_review
+#: model_terms:mail.template,body_html:myndaris_withdrawal_button.mail_template_withdrawal_acknowledgement
+msgid "Name"
+msgstr ""
+
+#. module: myndaris_withdrawal_button
+#: model:ir.model.fields.selection,name:myndaris_withdrawal_button.selection__myndaris_withdrawal_request__state__new
+msgid "New"
+msgstr ""
+
+#. module: myndaris_withdrawal_button
+#: model:ir.model.fields,field_description:myndaris_withdrawal_button.field_myndaris_withdrawal_request__activity_calendar_event_id
+msgid "Next Activity Calendar Event"
+msgstr ""
+
+#. module: myndaris_withdrawal_button
+#: model:ir.model.fields,field_description:myndaris_withdrawal_button.field_myndaris_withdrawal_request__activity_date_deadline
+msgid "Next Activity Deadline"
+msgstr ""
+
+#. module: myndaris_withdrawal_button
+#: model:ir.model.fields,field_description:myndaris_withdrawal_button.field_myndaris_withdrawal_request__activity_summary
+msgid "Next Activity Summary"
+msgstr ""
+
+#. module: myndaris_withdrawal_button
+#: model:ir.model.fields,field_description:myndaris_withdrawal_button.field_myndaris_withdrawal_request__activity_type_id
+msgid "Next Activity Type"
+msgstr ""
+
+#. module: myndaris_withdrawal_button
+#: model_terms:ir.ui.view,arch_db:myndaris_withdrawal_button.withdrawal_request_view_form
+msgid ""
+"No order matches the number and the email address given by the customer. "
+"Check them and set the order below."
+msgstr ""
+
+#. module: myndaris_withdrawal_button
+#. odoo-python
+#: code:addons/myndaris_withdrawal_button/models/withdrawal_request.py:0
+msgid ""
+"No order matches the number and the email address given. Check them and set "
+"the order by hand."
+msgstr ""
+
+#. module: myndaris_withdrawal_button
+#: model_terms:ir.actions.act_window,help:myndaris_withdrawal_button.withdrawal_request_action
+msgid "No withdrawal requests yet"
+msgstr ""
+
+#. module: myndaris_withdrawal_button
+#: model:ir.model.fields.selection,name:myndaris_withdrawal_button.selection__myndaris_withdrawal_request__state__rejected
+#: model_terms:ir.ui.view,arch_db:myndaris_withdrawal_button.withdrawal_request_view_form
+msgid "Not Applicable"
+msgstr ""
+
+#. module: myndaris_withdrawal_button
+#: model:ir.model.fields,field_description:myndaris_withdrawal_button.field_myndaris_withdrawal_request__message_needaction_counter
+msgid "Number of Actions"
+msgstr ""
+
+#. module: myndaris_withdrawal_button
+#: model:ir.model.fields,field_description:myndaris_withdrawal_button.field_myndaris_withdrawal_request__message_has_error_counter
+msgid "Number of errors"
+msgstr ""
+
+#. module: myndaris_withdrawal_button
+#: model:ir.model.fields,help:myndaris_withdrawal_button.field_myndaris_withdrawal_request__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr ""
+
+#. module: myndaris_withdrawal_button
+#: model:ir.model.fields,help:myndaris_withdrawal_button.field_myndaris_withdrawal_request__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr ""
+
+#. module: myndaris_withdrawal_button
+#: model_terms:ir.ui.view,arch_db:myndaris_withdrawal_button.res_config_settings_view_form
+msgid ""
+"Odoo knows when an order is shipped, not when the customer receives it: the "
+"extra days cover the transport."
+msgstr ""
+
+#. module: myndaris_withdrawal_button
+#: model_terms:mail.template,body_html:myndaris_withdrawal_button.mail_template_withdrawal_acknowledgement
+msgid "Only the blue chair"
+msgstr ""
+
+#. module: myndaris_withdrawal_button
+#: model_terms:ir.ui.view,arch_db:myndaris_withdrawal_button.withdrawal_request_view_search
+msgid "Open"
+msgstr ""
+
+#. module: myndaris_withdrawal_button
+#: model_terms:ir.ui.view,arch_db:myndaris_withdrawal_button.res_config_settings_view_form
+msgid ""
+"Optional text shown on the withdrawal page, for example the return address "
+"or the products excluded by law."
+msgstr ""
+
+#. module: myndaris_withdrawal_button
+#: model:ir.model.fields,field_description:myndaris_withdrawal_button.field_myndaris_withdrawal_request__order_reference
+msgid "Order Number Given"
+msgstr ""
+
+#. module: myndaris_withdrawal_button
+#: model:ir.model.fields,help:myndaris_withdrawal_button.field_myndaris_withdrawal_request__order_id
+msgid ""
+"Order found with the order number and the email address given by the "
+"customer. If it is empty, look for the order and set it by hand."
+msgstr ""
+
+#. module: myndaris_withdrawal_button
+#: model_terms:ir.ui.view,arch_db:myndaris_withdrawal_button.withdrawal_done
+#: model_terms:ir.ui.view,arch_db:myndaris_withdrawal_button.withdrawal_form
+#: model_terms:ir.ui.view,arch_db:myndaris_withdrawal_button.withdrawal_review
+#: model_terms:mail.template,body_html:myndaris_withdrawal_button.mail_template_withdrawal_acknowledgement
+msgid "Order number"
+msgstr ""
+
+#. module: myndaris_withdrawal_button
+#: model_terms:ir.ui.view,arch_db:myndaris_withdrawal_button.withdrawal_form
+msgid "Order:"
+msgstr ""
+
+#. module: myndaris_withdrawal_button
+#: model_terms:ir.ui.view,arch_db:myndaris_withdrawal_button.res_config_settings_view_form
+msgid "Person in charge"
+msgstr ""
+
+#. module: myndaris_withdrawal_button
+#: model_terms:ir.ui.view,arch_db:myndaris_withdrawal_button.withdrawal_form
+msgid "Please check the fields marked below."
+msgstr ""
+
+#. module: myndaris_withdrawal_button
+#. odoo-python
+#: code:addons/myndaris_withdrawal_button/controllers/main.py:0
+msgid "Please choose an order or write its number."
+msgstr ""
+
+#. module: myndaris_withdrawal_button
+#: model_terms:mail.template,body_html:myndaris_withdrawal_button.mail_template_withdrawal_acknowledgement
+msgid ""
+"Please keep this email. We will check your request and contact you about "
+"the next steps."
+msgstr ""
+
+#. module: myndaris_withdrawal_button
+#. odoo-python
+#: code:addons/myndaris_withdrawal_button/controllers/main.py:0
+msgid "Please write a valid email address."
+msgstr ""
+
+#. module: myndaris_withdrawal_button
+#. odoo-python
+#: code:addons/myndaris_withdrawal_button/controllers/main.py:0
+msgid ""
+"Please write only one order number, as it appears in the order confirmation "
+"email."
+msgstr ""
+
+#. module: myndaris_withdrawal_button
+#. odoo-python
+#: code:addons/myndaris_withdrawal_button/controllers/main.py:0
+msgid ""
+"Please write only your name, without web addresses, email addresses or phone"
+" numbers."
+msgstr ""
+
+#. module: myndaris_withdrawal_button
+#. odoo-python
+#: code:addons/myndaris_withdrawal_button/controllers/main.py:0
+msgid "Please write your name."
+msgstr ""
+
+#. module: myndaris_withdrawal_button
+#: model:ir.model,name:myndaris_withdrawal_button.model_portal_entry
+msgid "Portal Entry"
+msgstr ""
+
+#. module: myndaris_withdrawal_button
+#: model:ir.model.fields,field_description:myndaris_withdrawal_button.field_myndaris_withdrawal_request__rating_ids
+msgid "Ratings"
+msgstr ""
+
+#. module: myndaris_withdrawal_button
+#: model_terms:mail.template,body_html:myndaris_withdrawal_button.mail_template_withdrawal_acknowledgement
+msgid ""
+"Received. For security, we do not repeat them in this email because this "
+"address is not the one of the order."
+msgstr ""
+
+#. module: myndaris_withdrawal_button
+#: model_terms:mail.template,body_html:myndaris_withdrawal_button.mail_template_withdrawal_acknowledgement
+msgid ""
+"Received. We do not repeat them in this email because the order number and "
+"the email address given do not match any order."
+msgstr ""
+
+#. module: myndaris_withdrawal_button
+#: model_terms:ir.ui.view,arch_db:myndaris_withdrawal_button.res_config_settings_view_form
+msgid ""
+"Receives an activity for each request. They need access to Sales. If it is "
+"empty, the salesperson of the order receives it."
+msgstr ""
+
+#. module: myndaris_withdrawal_button
+#: model:ir.model.fields,field_description:myndaris_withdrawal_button.field_myndaris_withdrawal_request__name
+msgid "Reference"
+msgstr ""
+
+#. module: myndaris_withdrawal_button
+#: model_terms:ir.ui.view,arch_db:myndaris_withdrawal_button.withdrawal_done
+#: model_terms:mail.template,body_html:myndaris_withdrawal_button.mail_template_withdrawal_acknowledgement
+msgid "Reference of the request"
+msgstr ""
+
+#. module: myndaris_withdrawal_button
+#: model_terms:ir.ui.view,arch_db:myndaris_withdrawal_button.withdrawal_request_view_form
+msgid "Reopen"
+msgstr ""
+
+#. module: myndaris_withdrawal_button
+#: model_terms:ir.ui.view,arch_db:myndaris_withdrawal_button.withdrawal_request_view_search
+msgid "Request"
+msgstr ""
+
+#. module: myndaris_withdrawal_button
+#: model_terms:ir.ui.view,arch_db:myndaris_withdrawal_button.withdrawal_request_view_form
+msgid "Resend Acknowledgement"
+msgstr ""
+
+#. module: myndaris_withdrawal_button
+#: model:ir.model.fields,field_description:myndaris_withdrawal_button.field_myndaris_withdrawal_request__user_id
+#: model_terms:ir.ui.view,arch_db:myndaris_withdrawal_button.withdrawal_request_view_search
+msgid "Responsible"
+msgstr ""
+
+#. module: myndaris_withdrawal_button
+#: model:ir.model.fields,field_description:myndaris_withdrawal_button.field_myndaris_withdrawal_request__activity_user_id
+msgid "Responsible User"
+msgstr ""
+
+#. module: myndaris_withdrawal_button
+#: model_terms:ir.ui.view,arch_db:myndaris_withdrawal_button.res_config_settings_view_form
+msgid "Return address, excluded products..."
+msgstr ""
+
+#. module: myndaris_withdrawal_button
+#: model_terms:mail.template,body_html:myndaris_withdrawal_button.mail_template_withdrawal_acknowledgement
+msgid "S00049"
+msgstr ""
+
+#. module: myndaris_withdrawal_button
+#: model:ir.model.fields,field_description:myndaris_withdrawal_button.field_myndaris_withdrawal_request__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr ""
+
+#. module: myndaris_withdrawal_button
+#: model:ir.model,name:myndaris_withdrawal_button.model_sale_order
+#: model:ir.model.fields,field_description:myndaris_withdrawal_button.field_myndaris_withdrawal_request__order_id
+msgid "Sales Order"
+msgstr ""
+
+#. module: myndaris_withdrawal_button
+#: model:mail.template,description:myndaris_withdrawal_button.mail_template_withdrawal_acknowledgement
+msgid "Sent to customers as soon as they confirm a withdrawal on the website"
+msgstr ""
+
+#. module: myndaris_withdrawal_button
+#: model_terms:ir.ui.view,arch_db:myndaris_withdrawal_button.res_config_settings_view_form
+msgid ""
+"Show the withdrawal function in the website footer and in the customer "
+"portal"
+msgstr ""
+
+#. module: myndaris_withdrawal_button
+#: model_terms:ir.ui.view,arch_db:myndaris_withdrawal_button.withdrawal_request_view_form
+msgid "Start"
+msgstr ""
+
+#. module: myndaris_withdrawal_button
+#: model_terms:mail.template,body_html:myndaris_withdrawal_button.mail_template_withdrawal_acknowledgement
+msgid "Statement"
+msgstr ""
+
+#. module: myndaris_withdrawal_button
+#: model:ir.model.fields,field_description:myndaris_withdrawal_button.field_myndaris_withdrawal_request__state
+#: model_terms:ir.ui.view,arch_db:myndaris_withdrawal_button.withdrawal_request_view_search
+msgid "Status"
+msgstr ""
+
+#. module: myndaris_withdrawal_button
+#: model:ir.model.fields,help:myndaris_withdrawal_button.field_myndaris_withdrawal_request__activity_state
+msgid ""
+"Status based on activities\nOverdue: Due date is already passed\nToday: "
+"Activity date is today\nPlanned: Future activities."
+msgstr ""
+
+#. module: myndaris_withdrawal_button
+#: model_terms:ir.ui.view,arch_db:myndaris_withdrawal_button.withdrawal_form
+msgid "Step 1 of 2: your statement"
+msgstr ""
+
+#. module: myndaris_withdrawal_button
+#: model_terms:ir.ui.view,arch_db:myndaris_withdrawal_button.withdrawal_review
+msgid "Step 2 of 2: confirmation"
+msgstr ""
+
+#. module: myndaris_withdrawal_button
+#: model:ir.model.fields,field_description:myndaris_withdrawal_button.field_myndaris_withdrawal_request__submitted_at
+#: model_terms:ir.ui.view,arch_db:myndaris_withdrawal_button.withdrawal_request_view_search
+msgid "Submitted On"
+msgstr ""
+
+#. module: myndaris_withdrawal_button
+#: model_terms:ir.ui.view,arch_db:myndaris_withdrawal_button.withdrawal_done
+#: model_terms:mail.template,body_html:myndaris_withdrawal_button.mail_template_withdrawal_acknowledgement
+msgid "Submitted on"
+msgstr ""
+
+#. module: myndaris_withdrawal_button
+#: model:portal.entry,description:myndaris_withdrawal_button.portal_entry_withdrawal
+msgid "Tell us that you withdraw from an online purchase"
+msgstr ""
+
+#. module: myndaris_withdrawal_button
+#: model_terms:ir.ui.view,arch_db:myndaris_withdrawal_button.withdrawal_request_view_form
+msgid ""
+"The acknowledgement of receipt was not sent automatically: there was a "
+"problem, or too many requests arrived in a short time. Check the request "
+"and use the button above to send it."
+msgstr ""
+
+#. module: myndaris_withdrawal_button
+#: model_terms:ir.ui.view,arch_db:myndaris_withdrawal_button.withdrawal_request_view_form
+msgid ""
+"The acknowledgement of receipt will be sent to the customer with all their "
+"comments. Read them first if you do not know the customer."
+msgstr ""
+
+#. module: myndaris_withdrawal_button
+#: model_terms:ir.ui.view,arch_db:myndaris_withdrawal_button.view_order_form
+msgid "The customer submitted a withdrawal request for this order."
+msgstr ""
+
+#. module: myndaris_withdrawal_button
+#. odoo-python
+#: code:addons/myndaris_withdrawal_button/models/withdrawal_request.py:0
+#, python-format
+msgid "The customer submitted the withdrawal request %s on the website."
+msgstr ""
+
+#. module: myndaris_withdrawal_button
+#. odoo-python
+#: code:addons/myndaris_withdrawal_button/models/withdrawal_request.py:0
+msgid ""
+"The estimated withdrawal period of this order was over. Check whether the "
+"withdrawal applies."
+msgstr ""
+
+#. module: myndaris_withdrawal_button
+#: model_terms:ir.ui.view,arch_db:myndaris_withdrawal_button.withdrawal_request_view_form
+msgid ""
+"The request was sent after the estimated end of the withdrawal period. "
+"Check whether the withdrawal applies."
+msgstr ""
+
+#. module: myndaris_withdrawal_button
+#. odoo-python
+#: code:addons/myndaris_withdrawal_button/models/website.py:0
+msgid ""
+"The withdrawal period must be at least one day and the extra days cannot be "
+"negative."
+msgstr ""
+
+#. module: myndaris_withdrawal_button
+#: model_terms:ir.actions.act_window,help:myndaris_withdrawal_button.withdrawal_request_action
+msgid ""
+"The withdrawals that your customers submit on the website are listed here."
+msgstr ""
+
+#. module: myndaris_withdrawal_button
+#: model_terms:ir.ui.view,arch_db:myndaris_withdrawal_button.withdrawal_review
+msgid ""
+"This email address is not the one of the order. For security, the "
+"acknowledgement sent to it will not repeat your comments."
+msgstr ""
+
+#. module: myndaris_withdrawal_button
+#. odoo-python
+#: code:addons/myndaris_withdrawal_button/controllers/main.py:0
+#, python-format
+msgid ""
+"This number is not the one of the order chosen in the list (%s). To "
+"withdraw from that order, choose it in the list and leave this field empty. "
+"To use this number, choose \"Another order\" in the list."
+msgstr ""
+
+#. module: myndaris_withdrawal_button
+#: model:ir.model.fields,field_description:myndaris_withdrawal_button.field_myndaris_withdrawal_request__timezone
+msgid "Time Zone"
+msgstr ""
+
+#. module: myndaris_withdrawal_button
+#: model:ir.model.fields,help:myndaris_withdrawal_button.field_myndaris_withdrawal_request__activity_exception_decoration
+msgid "Type of the exception activity on record."
+msgstr ""
+
+#. module: myndaris_withdrawal_button
+#: model_terms:mail.template,body_html:myndaris_withdrawal_button.mail_template_withdrawal_acknowledgement
+msgid "WD00001"
+msgstr ""
+
+#. module: myndaris_withdrawal_button
+#. odoo-python
+#: code:addons/myndaris_withdrawal_button/controllers/main.py:0
+msgid ""
+"We have received too many requests from your connection in a short time. "
+"Please try again in an hour, or contact us directly to withdraw from your "
+"contract."
+msgstr ""
+
+#. module: myndaris_withdrawal_button
+#: model_terms:ir.ui.view,arch_db:myndaris_withdrawal_button.withdrawal_done
+msgid "We have received your withdrawal"
+msgstr ""
+
+#. module: myndaris_withdrawal_button
+#: model_terms:mail.template,body_html:myndaris_withdrawal_button.mail_template_withdrawal_acknowledgement
+msgid "We have received your withdrawal statement. This is its content:"
+msgstr ""
+
+#. module: myndaris_withdrawal_button
+#: model_terms:ir.ui.view,arch_db:myndaris_withdrawal_button.withdrawal_review
+msgid "We will also send a complete copy to the address of the order."
+msgstr ""
+
+#. module: myndaris_withdrawal_button
+#: model_terms:ir.ui.view,arch_db:myndaris_withdrawal_button.withdrawal_done
+msgid "We will check your request and contact you about the next steps."
+msgstr ""
+
+#. module: myndaris_withdrawal_button
+#: model_terms:ir.ui.view,arch_db:myndaris_withdrawal_button.withdrawal_done
+msgid "We will send the acknowledgement of receipt to"
+msgstr ""
+
+#. module: myndaris_withdrawal_button
+#: model_terms:ir.ui.view,arch_db:myndaris_withdrawal_button.withdrawal_form
+msgid ""
+"We will send the acknowledgement of receipt to this address. Use the one of "
+"the order if you can."
+msgstr ""
+
+#. module: myndaris_withdrawal_button
+#: model:ir.model,name:myndaris_withdrawal_button.model_website
+#: model:ir.model.fields,field_description:myndaris_withdrawal_button.field_myndaris_withdrawal_request__website_id
+#: model_terms:ir.ui.view,arch_db:myndaris_withdrawal_button.withdrawal_request_view_search
+msgid "Website"
+msgstr ""
+
+#. module: myndaris_withdrawal_button
+#: model:ir.model.fields,field_description:myndaris_withdrawal_button.field_myndaris_withdrawal_request__website_message_ids
+msgid "Website Messages"
+msgstr ""
+
+#. module: myndaris_withdrawal_button
+#: model:ir.model.fields,help:myndaris_withdrawal_button.field_myndaris_withdrawal_request__website_message_ids
+msgid "Website communication history"
+msgstr ""
+
+#. module: myndaris_withdrawal_button
+#: model:ir.model.fields,help:myndaris_withdrawal_button.field_myndaris_withdrawal_request__acknowledged_at
+msgid ""
+"When the acknowledgement of receipt was handed over to the outgoing mail "
+"queue."
+msgstr ""
+
+#. module: myndaris_withdrawal_button
+#: model:ir.model.fields,help:myndaris_withdrawal_button.field_myndaris_withdrawal_request__email_matches_order
+msgid ""
+"Whether the email address was the one of the order when the customer sent "
+"the statement. If it was not, the automatic acknowledgement does not repeat "
+"the comments."
+msgstr ""
+
+#. module: myndaris_withdrawal_button
+#: model_terms:ir.ui.view,arch_db:myndaris_withdrawal_button.view_sales_order_filter
+msgid "With Withdrawal Request"
+msgstr ""
+
+#. module: myndaris_withdrawal_button
+#: model_terms:ir.ui.view,arch_db:myndaris_withdrawal_button.withdrawal_form
+msgid "Withdraw from a contract"
+msgstr ""
+
+#. module: myndaris_withdrawal_button
+#: model:portal.entry,name:myndaris_withdrawal_button.portal_entry_withdrawal
+#: model_terms:ir.ui.view,arch_db:myndaris_withdrawal_button.res_config_settings_view_form
+#: model_terms:ir.ui.view,arch_db:myndaris_withdrawal_button.withdrawal_label
+msgid "Withdraw from contract here"
+msgstr ""
+
+#. module: myndaris_withdrawal_button
+#: model:ir.model.fields,field_description:myndaris_withdrawal_button.field_res_config_settings__withdrawal_enabled
+#: model:ir.model.fields,field_description:myndaris_withdrawal_button.field_website__withdrawal_enabled
+msgid "Withdrawal Button"
+msgstr ""
+
+#. module: myndaris_withdrawal_button
+#: model:ir.model.fields,field_description:myndaris_withdrawal_button.field_res_config_settings__withdrawal_button_label
+#: model:ir.model.fields,field_description:myndaris_withdrawal_button.field_website__withdrawal_button_label
+msgid "Withdrawal Button Label"
+msgstr ""
+
+#. module: myndaris_withdrawal_button
+#: model:ir.model.fields,field_description:myndaris_withdrawal_button.field_res_config_settings__withdrawal_note
+#: model:ir.model.fields,field_description:myndaris_withdrawal_button.field_website__withdrawal_note
+msgid "Withdrawal Page Information"
+msgstr ""
+
+#. module: myndaris_withdrawal_button
+#: model:ir.model.fields,field_description:myndaris_withdrawal_button.field_res_config_settings__withdrawal_period_days
+#: model:ir.model.fields,field_description:myndaris_withdrawal_button.field_website__withdrawal_period_days
+msgid "Withdrawal Period (Days)"
+msgstr ""
+
+#. module: myndaris_withdrawal_button
+#: model:ir.model,name:myndaris_withdrawal_button.model_myndaris_withdrawal_request
+msgid "Withdrawal Request"
+msgstr ""
+
+#. module: myndaris_withdrawal_button
+#: model:ir.model.fields,field_description:myndaris_withdrawal_button.field_sale_order__withdrawal_request_count
+msgid "Withdrawal Request Count"
+msgstr ""
+
+#. module: myndaris_withdrawal_button
+#. odoo-python
+#: code:addons/myndaris_withdrawal_button/models/sale_order.py:0
+#: model:ir.actions.act_window,name:myndaris_withdrawal_button.withdrawal_request_action
+#: model:ir.model.fields,field_description:myndaris_withdrawal_button.field_sale_order__withdrawal_request_ids
+#: model:ir.ui.menu,name:myndaris_withdrawal_button.menu_withdrawal_request_ecommerce
+#: model:ir.ui.menu,name:myndaris_withdrawal_button.menu_withdrawal_request_sale
+msgid "Withdrawal Requests"
+msgstr ""
+
+#. module: myndaris_withdrawal_button
+#: model:ir.model.fields,field_description:myndaris_withdrawal_button.field_res_config_settings__withdrawal_user_id
+#: model:ir.model.fields,field_description:myndaris_withdrawal_button.field_website__withdrawal_user_id
+msgid "Withdrawal Responsible"
+msgstr ""
+
+#. module: myndaris_withdrawal_button
+#. odoo-python
+#: code:addons/myndaris_withdrawal_button/models/withdrawal_request.py:0
+#, python-format
+msgid "Withdrawal from order %s"
+msgstr ""
+
+#. module: myndaris_withdrawal_button
+#: model_terms:ir.ui.view,arch_db:myndaris_withdrawal_button.res_config_settings_view_form
+msgid "Withdrawal period"
+msgstr ""
+
+#. module: myndaris_withdrawal_button
+#: model_terms:ir.ui.view,arch_db:myndaris_withdrawal_button.withdrawal_done
+msgid "Withdrawal received"
+msgstr ""
+
+#. module: myndaris_withdrawal_button
+#: model_terms:ir.ui.view,arch_db:myndaris_withdrawal_button.withdrawal_order_actions
+msgid "Withdrawal received on"
+msgstr ""
+
+#. module: myndaris_withdrawal_button
+#: model:mail.template,name:myndaris_withdrawal_button.mail_template_withdrawal_acknowledgement
+msgid "Withdrawal: Acknowledgement of Receipt"
+msgstr ""
+
+#. module: myndaris_withdrawal_button
+#: model_terms:ir.ui.view,arch_db:myndaris_withdrawal_button.view_order_form
+msgid "Withdrawals"
+msgstr ""
+
+#. module: myndaris_withdrawal_button
+#: model_terms:ir.ui.view,arch_db:myndaris_withdrawal_button.withdrawal_request_view_search
+msgid "Without Order"
+msgstr ""
+
+#. module: myndaris_withdrawal_button
+#: model_terms:ir.ui.view,arch_db:myndaris_withdrawal_button.withdrawal_form
+msgid "You will find it in the order confirmation email, for example S00012."
+msgstr ""
+
+#. module: myndaris_withdrawal_button
+#: model_terms:ir.ui.view,arch_db:myndaris_withdrawal_button.withdrawal_form
+msgid "Your email"
+msgstr ""
+
+#. module: myndaris_withdrawal_button
+#: model_terms:ir.ui.view,arch_db:myndaris_withdrawal_button.withdrawal_form
+msgid "Your name"
+msgstr ""
+
+#. module: myndaris_withdrawal_button
+#: model_terms:ir.ui.view,arch_db:myndaris_withdrawal_button.withdrawal_form
+msgid "Your order"
+msgstr ""
+
+#. module: myndaris_withdrawal_button
+#: model_terms:mail.template,body_html:myndaris_withdrawal_button.mail_template_withdrawal_acknowledgement
+msgid "YourCompany"
+msgstr ""
+
+#. module: myndaris_withdrawal_button
+#: model_terms:mail.template,body_html:myndaris_withdrawal_button.mail_template_withdrawal_acknowledgement
+msgid "customer@example.com"
+msgstr ""
+
+#. module: myndaris_withdrawal_button
+#: model_terms:ir.ui.view,arch_db:myndaris_withdrawal_button.res_config_settings_view_form
+msgid "eCommerce - Withdrawal Button"
+msgstr ""

@@ -1,0 +1,81 @@
+from datetime import UTC, datetime, time
+
+from odoo import api, fields, models
+from odoo.exceptions import UserError
+
+
+class ResourceCalendarLeaves(models.Model):
+    _inherit = 'resource.calendar.leaves'
+
+    business_hours_text = fields.Char(
+        string="Text on the Website", translate=True,
+        help="For example: Summer holidays. If it is empty, visitors only see the dates.")
+    business_hours_notice = fields.Boolean(
+        string="Notice on the Website",
+        help="Show a notice at the top of the website before and during these dates.")
+
+    @api.model
+    def _get_business_closing_website(self):
+        """ Return the website whose closing dates are being written, in sudo mode. """
+        # sudo: whoever writes the days off may have no access to the websites. Only their company,
+        # their working schedule and its time zone are used.
+        # The settings of a website can be opened from the address of another one.
+        websites = self.env['website'].sudo()
+        website = websites.browse(self.env.context.get('business_hours_website_id')).exists()
+        if website:
+            return website
+        # Out of the pages of a website there is only the one of the address being used.
+        website = self.env.website.sudo() \
+            or websites.browse(self.env.context.get('host_id')) \
+            or self.env.ref('base.default_website').sudo()
+        if website.company_id not in self.env.companies:
+            # Nobody has chosen that website: use one of the companies selected at the top of the screen.
+            websites = websites.search([('company_id', 'in', self.env.companies.ids)])
+            website = websites.filtered(lambda site: site.company_id == self.env.company)[:1] \
+                or websites[:1] or website
+        return website
+
+    @api.model
+    def default_get(self, fields_list):
+        """ Closing dates opened from the website start with the whole day and its working schedule. """
+        res = super().default_get(fields_list)
+        if not self.env.context.get('business_hours_closing'):
+            return res
+        website = self._get_business_closing_website()
+        calendar = website._get_business_hours_calendar()
+        if 'calendar_id' in fields_list and not res.get('calendar_id'):
+            if calendar and (not calendar.company_id or calendar.company_id in self.env.companies):
+                res['calendar_id'] = calendar.id
+                if calendar.company_id and 'company_id' in fields_list:
+                    # The form shows it, and Odoo would start with the company being used.
+                    res['company_id'] = calendar.company_id.id
+            elif website.company_id != self.env.company:
+                # Without a schedule, Odoo writes the days off for the whole company being used. They
+                # would close the websites of that company, and not the one being configured.
+                raise UserError(self.env._(
+                    "Select the company %s at the top of the screen before writing the closing dates of its website.",
+                    website.company_id.name))
+        if 'date_from' in fields_list and 'date_to' in fields_list:
+            tz = website._get_business_hours_tz()
+            today = fields.Datetime.now().replace(tzinfo=UTC).astimezone(tz).date()
+            res.update({
+                name: datetime.combine(today, moment, tzinfo=tz).astimezone(UTC).replace(tzinfo=None)
+                for name, moment in (('date_from', time.min), ('date_to', time(23, 59, 59)))
+            })
+        return res
+
+    def write(self, vals):
+        result = super().write(vals)
+        if 'resource_id' in vals and not vals['resource_id']:
+            # Odoo only checks the access before the change. Without this, employees could turn their
+            # own days off into closing dates of the business, shown on every page of the website.
+            self.check_access('write')
+        return result
+
+    def _copy_leave_vals(self):
+        # The values with which Odoo repeats a day off of the company in another of its schedules.
+        return {
+            **super()._copy_leave_vals(),
+            'business_hours_text': self.business_hours_text,
+            'business_hours_notice': self.business_hours_notice,
+        }

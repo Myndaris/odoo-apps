@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+
+    <record id="mail_template_withdrawal_acknowledgement" model="mail.template">
+        <field name="name">Withdrawal: Acknowledgement of Receipt</field>
+        <field name="model_id" ref="model_myndaris_withdrawal_request"/>
+        <field name="subject">Acknowledgement of receipt of your withdrawal ({{ object.name }})</field>
+        <field name="email_from">{{ (object.company_id.email_formatted or user.email_formatted) }}</field>
+        <field name="use_default_to" eval="False"/>
+        <field name="email_to">{{ object.email }}</field>
+        <field name="description">Sent to customers as soon as they confirm a withdrawal on the website</field>
+        <field name="body_html" type="html">
+<div style="margin: 0px; padding: 0px;">
+    <p style="margin: 0px 0px 16px 0px; padding: 0px; font-size: 13px;" t-if="object._can_acknowledge_details()">
+        Hello <t t-out="object.customer_name or ''">Marc Demo</t>,
+    </p>
+    <p style="margin: 0px 0px 16px 0px; padding: 0px; font-size: 13px;" t-else="">
+        Hello,
+    </p>
+    <p style="margin: 0px 0px 16px 0px; padding: 0px; font-size: 13px;">
+        We have received your withdrawal statement. This is its content:
+    </p>
+    <table style="width: 100%; margin: 0px 0px 16px 0px; font-size: 13px; border-collapse: collapse;">
+        <tr>
+            <td style="width: 40%; padding: 6px 0px; border-bottom: 1px solid #dddddd;">Statement</td>
+            <td style="padding: 6px 0px; border-bottom: 1px solid #dddddd;">I withdraw from the contract identified below.</td>
+        </tr>
+        <tr>
+            <td style="padding: 6px 0px; border-bottom: 1px solid #dddddd;">Order number</td>
+            <td style="padding: 6px 0px; border-bottom: 1px solid #dddddd;"><strong t-out="object.order_reference or ''">S00049</strong></td>
+        </tr>
+        <tr>
+            <td style="padding: 6px 0px; border-bottom: 1px solid #dddddd;">Name</td>
+            <td style="padding: 6px 0px; border-bottom: 1px solid #dddddd;" t-out="object.customer_name or ''">Marc Demo</td>
+        </tr>
+        <tr>
+            <td style="padding: 6px 0px; border-bottom: 1px solid #dddddd;">Email for the acknowledgement</td>
+            <td style="padding: 6px 0px; border-bottom: 1px solid #dddddd;" t-out="object.email or ''">customer@example.com</td>
+        </tr>
+        <tr t-if="object.details">
+            <td style="padding: 6px 0px; border-bottom: 1px solid #dddddd;">Comments</td>
+            <td style="padding: 6px 0px; border-bottom: 1px solid #dddddd; white-space: pre-line;" t-if="object._can_acknowledge_details()" t-out="object.details">Only the blue chair</td>
+            <td style="padding: 6px 0px; border-bottom: 1px solid #dddddd;" t-elif="object.order_id">Received. For security, we do not repeat them in this email because this address is not the one of the order.</td>
+            <td style="padding: 6px 0px; border-bottom: 1px solid #dddddd;" t-else="">Received. We do not repeat them in this email because the order number and the email address given do not match any order.</td>
+        </tr>
+        <tr>
+            <td style="padding: 6px 0px; border-bottom: 1px solid #dddddd;">Submitted on</td>
+            <td style="padding: 6px 0px; border-bottom: 1px solid #dddddd;"><strong t-out="object._get_submitted_at_text()">June 19, 2026 at 10:20:31 AM +0200 (Europe/Brussels)</strong></td>
+        </tr>
+        <tr>
+            <td style="padding: 6px 0px; border-bottom: 1px solid #dddddd;">Reference of the request</td>
+            <td style="padding: 6px 0px; border-bottom: 1px solid #dddddd;" t-out="object.name or ''">WD00001</td>
+        </tr>
+    </table>
+    <p style="margin: 0px 0px 16px 0px; padding: 0px; font-size: 13px;">
+        Please keep this email. We will check your request and contact you about the next steps.
+    </p>
+    <p style="margin: 0px; padding: 0px; font-size: 13px;" t-out="object.company_id.name or ''">YourCompany</p>
+</div>
+        </field>
+        <field name="lang">{{ object.lang }}</field>
+        <field name="email_layout_xmlid">mail.mail_notification_light</field>
+        <field name="auto_delete" eval="False"/>
+    </record>
+
+</odoo>

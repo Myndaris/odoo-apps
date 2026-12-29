@@ -1,0 +1,63 @@
+<section style="max-width: 880px; margin: 0 auto; padding: 32px 16px; font-family: Arial, Helvetica, sans-serif; color: #2b2b2b; line-height: 1.6;">
+    <img src="banner.png" alt="Opening Hours &amp; Holidays for Odoo Website: illustration of the opening hours block and of the notice of a closing" style="display: block; width: 100%; height: auto; margin: 0 0 24px 0;"/>
+    <h1 style="font-size: 30px; margin: 0 0 8px 0;">Opening Hours &amp; Holidays for Odoo Website</h1>
+    <p style="font-size: 17px; margin: 0 0 24px 0;">Tell your customers if you are open right now, when you open again and which days you are closed.</p>
+
+    <h2 style="font-size: 22px; margin: 24px 0 8px 0;">What it does</h2>
+    <ul style="padding-left: 20px;">
+        <li>Adds a <strong>Live Opening Hours</strong> block to the website editor. You can drop it in any page, in a column or in the footer.</li>
+        <li>Shows whether you are open now and when that changes: "Open now, closes at 2:00 PM", "Closed now, opens tomorrow at 9:00 AM".</li>
+        <li>Shows the hours of the next seven days, with several periods per day, hours after midnight and 24-hour days. Today is highlighted and the days affected by a holiday are marked.</li>
+        <li>Lists the closing dates of the next 60 days.</li>
+        <li>Shows a notice at the top of the website before and during the closing dates you choose, with the day you open again.</li>
+        <li>Uses the working schedules and days off of Odoo, so you do not have to write your hours twice.</li>
+        <li>Works with several websites, companies and languages. English and Spanish are included, and the names of your holidays can be translated.</li>
+        <li>No external service is loaded, no cookies are added and visitors are not tracked.</li>
+    </ul>
+
+    <!-- screenshots -->
+    <h2 style="font-size: 22px; margin: 24px 0 8px 0;">Screenshots</h2>
+    <p style="margin: 16px 0 6px 0;">The opening hours block, with the closing dates of the coming days.</p>
+    <img src="main_screenshot.jpg" alt="The opening hours block, with the closing dates of the coming days" style="display: block; width: 100%; height: auto; border: 1px solid #dddddd;"/>
+    <p style="margin: 16px 0 6px 0;">The closing notice at the top of every page.</p>
+    <img src="screenshot_2.jpg" alt="The closing notice at the top of every page" style="display: block; width: 100%; height: auto; border: 1px solid #dddddd;"/>
+    <p style="margin: 16px 0 6px 0;">The settings in Website &gt; Configuration &gt; Settings.</p>
+    <img src="screenshot_3.jpg" alt="The settings in Website &gt; Configuration &gt; Settings" style="display: block; width: 100%; height: auto; border: 1px solid #dddddd;"/>
+    <!-- /screenshots -->
+
+    <h2 style="font-size: 22px; margin: 24px 0 8px 0;">How to configure it</h2>
+    <ol style="padding-left: 20px;">
+        <li>Install the module and go to <strong>Website &gt; Configuration &gt; Settings &gt; Opening Hours</strong>.</li>
+        <li>Choose the working schedule with your opening hours, or create one. If you leave it empty, the default working hours of the company of the website are used.</li>
+        <li>Check that the schedule has the start and end time of each day. The schedules that Odoo 20 creates only have a number of hours per day: open the schedule, show the columns <strong>Work from</strong> and <strong>Work to</strong> of its lines, which are hidden at first, and fill them in.</li>
+        <li>Check the <strong>Timezone</strong> in the form of your company.</li>
+        <li>Write your holidays in <strong>Website &gt; Configuration &gt; Closing Dates</strong>. Each one can have a text for the website and a notice.</li>
+        <li>Open the website editor and add the <strong>Live Opening Hours</strong> block, from the "Contact &amp; Forms" category or from the inner content. Its options let you hide the parts you do not need.</li>
+    </ol>
+
+    <h2 style="font-size: 22px; margin: 24px 0 8px 0;">Good to know</h2>
+    <ul style="padding-left: 20px;">
+        <li>Closing dates are normal days off of the working schedule: they also count as days off for the employees who use it. If you do not want that, create a separate schedule for the opening hours.</li>
+        <li>With several companies, select the company of the website at the top of the screen before writing its closing dates. The form shows the company they are for.</li>
+        <li>It is not connected with the Shop Holiday Mode module. If you use both, write the holiday in each one, with the same return date.</li>
+        <li>Each schedule has its own closing dates. If you choose another schedule later, check that it has yours.</li>
+        <li>With the Time Off app, the closing dates cannot overlap the public holidays already written in Odoo, even with a separate schedule. If there is one in the middle of your holidays, write them in two parts: for example, from 1 to 14 August and from 16 to 31 August. The website still shows the right day you open again.</li>
+        <li>The Time Off app of Odoo 20 can load the public holidays of your country, by hand or with a scheduled action. It skips those that overlap a closing date, for all the schedules of the company, so load them before writing your closing dates.</li>
+        <li>Odoo shows and saves the dates of the form in the time zone of your user. Check that it is the same as that of the company.</li>
+        <li>The internal name of a day off is never shown on the website, only the text written for it. Its dates are shown.</li>
+        <li>The times are those of the time zone of the company of the website, wherever the visitor is.</li>
+        <li>Schedules of the type "Undefined", and those with days that only have a number of hours, have no opening times. The block does not show hours with them: people who can edit the website see a message instead. Schedules of the types "Fixed" and "Variable" can be used.</li>
+        <li>If you open after midnight, write the hours in Odoo as two periods, for example Friday from 20:00 to 24:00 and Saturday from 0:00 to 2:00. The block shows them together. To close one of those nights, write 2:00 of the next day as the end of the closing: otherwise the hours after midnight are shown as open.</li>
+        <li>The dates are shown without the year, and the colors of the notice cannot be changed from the website editor.</li>
+        <li>The block needs JavaScript to load the hours.</li>
+    </ul>
+
+    <h2 style="font-size: 22px; margin: 24px 0 8px 0;">What it does not do</h2>
+    <ul style="padding-left: 20px;">
+        <li>It does not take bookings or appointments.</li>
+        <li>It does not stop the orders of the online shop while you are closed.</li>
+        <li>It does not know the public holidays of your country: you write them.</li>
+    </ul>
+
+    <p style="margin-top: 32px; font-size: 14px; color: #555555;">Free module under the LGPL-3 license, made by Myndaris.</p>
+</section>

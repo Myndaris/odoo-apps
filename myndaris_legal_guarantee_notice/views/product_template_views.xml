@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="product_template_form_view" model="ir.ui.view">
+        <field name="name">product.template.form.inherit.myndaris.legal.guarantee</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="website_sale.product_template_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='website_sale']//group[@name='ecom_description']" position="after">
+                <group string="EU GARAN Label" name="myndaris_garan" invisible="not sale_ok or type != 'consu'">
+                    <div colspan="2" class="text-muted">
+                        Fill it in only if the producer informs you of a commercial guarantee of durability at no additional cost, covering the entire good and for more than two years. The shop then shows the official label.
+                    </div>
+                    <field name="myndaris_garan_years"/>
+                    <field name="myndaris_garan_brand" invisible="not myndaris_garan_years" required="myndaris_garan_years"/>
+                    <field name="myndaris_garan_model" invisible="not myndaris_garan_years" required="myndaris_garan_years"/>
+                    <field name="myndaris_garan_label" widget="image" options="{'size': [0, 260]}" invisible="not myndaris_garan_label" readonly="1"/>
+                </group>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

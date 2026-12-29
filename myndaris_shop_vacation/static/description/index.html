@@ -1,0 +1,52 @@
+<section style="max-width: 880px; margin: 0 auto; padding: 32px 16px; font-family: Arial, Helvetica, sans-serif; color: #2b2b2b; line-height: 1.6;">
+    <img src="banner.png" alt="Shop Holiday Mode for Odoo eCommerce: illustration of a product page while customers cannot buy, and while orders ship later" style="display: block; width: 100%; height: auto; margin: 0 0 24px 0;"/>
+    <h1 style="font-size: 30px; margin: 0 0 8px 0;">Shop Holiday Mode for Odoo eCommerce</h1>
+    <p style="font-size: 17px; margin: 0 0 24px 0;">Going away? Choose two dates and your online shop pauses by itself, or keeps selling and tells customers that their orders ship when you are back.</p>
+
+    <h2 style="font-size: 22px; margin: 24px 0 8px 0;">What it does</h2>
+    <ul style="padding-left: 20px;">
+        <li>Starts on the first day and ends after the last one by itself, at midnight in the time zone of your company.</li>
+        <li><strong>Customers cannot buy:</strong> the shop stays visible, without the buttons to buy. Odoo also refuses new products in the cart, the checkout and new payments, so nobody can order from an old page.</li>
+        <li><strong>Customers can buy, and orders ship when you are back:</strong> everything works as usual, with a clear notice about the shipping date. If orders ship some days after the last day of the holiday, the notice stays until then.</li>
+        <li>Shows a notice in the shop, on the product pages, in the cart and during the checkout. You can use the default texts, in English and Spanish, or write your own in each language.</li>
+        <li>When orders ship later, adds one line to the order confirmation page and to the email that the customer receives, without changing your email templates.</li>
+        <li>Each website has its own holiday.</li>
+        <li>Uses no external service, adds no cookies and does not track visitors.</li>
+    </ul>
+
+    <!-- screenshots -->
+    <h2 style="font-size: 22px; margin: 24px 0 8px 0;">Screenshots</h2>
+    <p style="margin: 16px 0 6px 0;">The shop is closed: visitors can look around but not buy.</p>
+    <img src="main_screenshot.jpg" alt="The shop is closed: visitors can look around but not buy" style="display: block; width: 100%; height: auto; border: 1px solid #dddddd;"/>
+    <p style="margin: 16px 0 6px 0;">The shop keeps selling and tells when orders will ship.</p>
+    <img src="screenshot_2.jpg" alt="The shop keeps selling and tells when orders will ship" style="display: block; width: 100%; height: auto; border: 1px solid #dddddd;"/>
+    <p style="margin: 16px 0 6px 0;">The settings in Website &gt; Configuration &gt; Settings.</p>
+    <img src="screenshot_3.jpg" alt="The settings in Website &gt; Configuration &gt; Settings" style="display: block; width: 100%; height: auto; border: 1px solid #dddddd;"/>
+    <!-- /screenshots -->
+
+    <h2 style="font-size: 22px; margin: 24px 0 8px 0;">How to configure it</h2>
+    <ol style="padding-left: 20px;">
+        <li>Install the module and go to <strong>Website &gt; Configuration &gt; Settings &gt; eCommerce - Holiday</strong>.</li>
+        <li>Turn on <strong>Shop Holiday</strong> and choose whether customers can buy.</li>
+        <li>Choose the first and the last day, and check the time zone of your company.</li>
+        <li>If you want, write your own texts and save. Nothing changes in the shop until the first day.</li>
+    </ol>
+    <p>In your own texts, <strong>{start}</strong> and <strong>{end}</strong> are replaced by the first and the last day, and <strong>{back}</strong> by the day on which customers can buy again or orders ship. Your own notice is also shown on the days between the end of the holiday and the shipping date.</p>
+
+    <h2 style="font-size: 22px; margin: 24px 0 8px 0;">Good to know</h2>
+    <ul style="padding-left: 20px;">
+        <li>It does not close the whole website: the other pages work as usual.</li>
+        <li>Payments that started before the holiday are accepted, so that no paid order is lost. A cart that was already paid in part can still be paid in full.</li>
+        <li>Buttons to buy on other pages, such as the wishlist or your own pages, stay visible. If the shop is closed, the customer sees the notice when clicking them.</li>
+        <li>When customers cannot buy, everything that is sold through the shop cart is paused too, for example event tickets and donations made with the Donation block of Odoo. The event page does not show the notice: the customer sees it when confirming the registration.</li>
+        <li>The time zone is the one saved in the company. If you change it here, it changes for the whole company.</li>
+        <li>Quotations and orders made by your team are not affected.</li>
+        <li>Abandoned cart emails, if you use them, are still sent.</li>
+        <li>The line about shipping is not added to orders that only contain services.</li>
+        <li>It is not connected with the closing dates of the Opening Hours &amp; Holidays module. If you use both, write the holiday in each one. If orders do not ship on the day after the last one, write the day on which they do, so that customers do not read two different dates.</li>
+        <li>With the Withdrawal Button module, the withdrawal period of an order placed while orders ship later does not start before the shipping date that the customer was told.</li>
+        <li>There is one holiday at a time for each website. Change the dates for the next one.</li>
+    </ul>
+
+    <p style="margin-top: 32px; font-size: 14px; color: #555555;">Free module under the LGPL-3 license, made by Myndaris.</p>
+</section>

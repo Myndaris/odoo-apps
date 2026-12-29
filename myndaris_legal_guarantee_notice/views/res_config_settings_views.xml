@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.myndaris.legal.guarantee</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="website_sale.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <block id="website_payment_block" position="after">
+                <block title="eCommerce - Legal Guarantee" id="myndaris_legal_guarantee_settings">
+                    <setting id="myndaris_legal_guarantee_setting" help="Show the official EU notice on the legal guarantee, and the GARAN label of the products that have one">
+                        <field name="myndaris_guarantee_enabled"/>
+                        <div class="content-group" invisible="not myndaris_guarantee_enabled">
+                            <div class="mt16">
+                                <field name="myndaris_guarantee_on_product"/>
+                                <label for="myndaris_guarantee_on_product" class="o_light_label"/>
+                            </div>
+                            <div>
+                                <field name="myndaris_guarantee_in_checkout"/>
+                                <label for="myndaris_guarantee_in_checkout" class="o_light_label"/>
+                            </div>
+                            <div>
+                                <field name="myndaris_guarantee_in_footer"/>
+                                <label for="myndaris_guarantee_in_footer" class="o_light_label"/>
+                            </div>
+                            <div>
+                                <field name="myndaris_guarantee_in_email"/>
+                                <label for="myndaris_guarantee_in_email" class="o_light_label"/>
+                            </div>
+                            <div class="mt8">
+                                <button type="object" name="action_myndaris_view_notice" string="View the notice page" class="btn-link p-0"/>
+                            </div>
+                        </div>
+                    </setting>
+                    <setting id="myndaris_legal_guarantee_language_setting" string="Language and Link" invisible="not myndaris_guarantee_enabled">
+                        <div class="text-muted">
+                            Each customer sees the notice in their language if it is an official one of the European Union. Customers in Catalan, Basque or Galician see the Spanish version. The wording is official and cannot be changed.
+                        </div>
+                        <div class="content-group">
+                            <div class="row mt16">
+                                <label class="o_light_label col-lg-4" string="Other languages" for="myndaris_guarantee_fallback_lang"/>
+                                <field name="myndaris_guarantee_fallback_lang" class="col-lg-8" placeholder="Default language of the website"/>
+                            </div>
+                            <div class="row mt8">
+                                <label class="o_light_label col-lg-4" string="Link text" for="myndaris_guarantee_link_text"/>
+                                <field name="myndaris_guarantee_link_text" class="col-lg-8" placeholder="Title of the notice, in the language of the customer"/>
+                            </div>
+                        </div>
+                    </setting>
+                </block>
+            </block>
+        </field>
+    </record>
+
+</odoo>

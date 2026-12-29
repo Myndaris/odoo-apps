@@ -1,0 +1,6 @@
+id,name,model_id,group_id/id,operation,domain
+cookie_service_rule_company,Cookie consent service: multi-company,myndaris.cookie.service,,crud,"['|', ('website_id', '=', False), ('website_id.company_id', 'in', company_ids)]"
+access_myndaris_cookie_service_designer,Cookie consent service: website designer,myndaris.cookie.service,website.group_website_designer,crud,
+cookie_consent_rule_company,Cookie consent record: multi-company,myndaris.cookie.consent,,crud,"[('website_id.company_id', 'in', company_ids)]"
+access_myndaris_cookie_consent_designer,Cookie consent record: website designer,myndaris.cookie.consent,website.group_website_designer,r,
+access_myndaris_cookie_consent_system,Cookie consent record: administrator,myndaris.cookie.consent,base.group_system,rd,

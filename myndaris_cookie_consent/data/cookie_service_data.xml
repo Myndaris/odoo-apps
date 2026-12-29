@@ -1,0 +1,332 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- noupdate: the changes made by the users are kept when the module is updated. -->
+<odoo noupdate="1">
+
+    <record id="cookie_service_odoo" model="myndaris.cookie.service">
+        <field name="name">This website</field>
+        <field name="category">necessary</field>
+        <field name="cookie_names">session_id, frontend_lang, tz, myndaris_cc_*</field>
+        <field name="cookie_duration">Session, or up to 1 year</field>
+        <field name="description">Keeps your session and your cart, your language and time zone, and your answer about cookies.</field>
+        <field name="is_listed" eval="True"/>
+    </record>
+
+    <record id="cookie_service_campaigns" model="myndaris.cookie.service">
+        <field name="name">Campaigns of this website</field>
+        <field name="category">marketing</field>
+        <field name="cookie_names">odoo_utm_*</field>
+        <field name="cookie_duration">31 days</field>
+        <field name="description">Remembers the campaign, the ad or the link that brought you to this website.</field>
+        <field name="is_listed" eval="True"/>
+    </record>
+
+    <record id="cookie_service_recaptcha" model="myndaris.cookie.service">
+        <field name="name">Google reCAPTCHA</field>
+        <field name="provider">Google</field>
+        <field name="category">necessary</field>
+        <field name="domains">google.*/recaptcha
+recaptcha.net
+gstatic.com/recaptcha</field>
+        <field name="cookie_names">_GRECAPTCHA</field>
+        <field name="cookie_duration">6 months</field>
+        <field name="description">Protects the forms from automatic messages.</field>
+        <field name="is_listed" eval="False"/>
+    </record>
+
+    <record id="cookie_service_turnstile" model="myndaris.cookie.service">
+        <field name="name">Cloudflare Turnstile</field>
+        <field name="provider">Cloudflare</field>
+        <field name="category">necessary</field>
+        <field name="domains">challenges.cloudflare.com</field>
+        <field name="description">Protects the forms from automatic messages.</field>
+        <field name="is_listed" eval="False"/>
+    </record>
+
+    <record id="cookie_service_payment" model="myndaris.cookie.service">
+        <field name="name">Online payment</field>
+        <field name="provider">Stripe, PayPal, Adyen, Mollie or Redsys</field>
+        <field name="category">necessary</field>
+        <field name="domains">stripe.com
+paypal.com
+paypalobjects.com
+adyen.com
+mollie.com
+redsys.es</field>
+        <field name="description">Processes the payments of the shop.</field>
+        <field name="is_listed" eval="False"/>
+    </record>
+
+    <record id="cookie_service_tawk" model="myndaris.cookie.service">
+        <field name="name">Tawk.to</field>
+        <field name="provider">tawk.to</field>
+        <field name="category">preferences</field>
+        <field name="domains">tawk.to</field>
+        <field name="keywords">Tawk_API</field>
+        <field name="description">Live chat.</field>
+        <field name="is_listed" eval="False"/>
+    </record>
+
+    <record id="cookie_service_crisp" model="myndaris.cookie.service">
+        <field name="name">Crisp</field>
+        <field name="provider">Crisp IM</field>
+        <field name="category">preferences</field>
+        <field name="domains">crisp.chat</field>
+        <field name="keywords">$crisp</field>
+        <field name="description">Live chat.</field>
+        <field name="is_listed" eval="False"/>
+    </record>
+
+    <record id="cookie_service_intercom" model="myndaris.cookie.service">
+        <field name="name">Intercom</field>
+        <field name="provider">Intercom</field>
+        <field name="category">preferences</field>
+        <field name="domains">intercom.io
+intercomcdn.com</field>
+        <field name="keywords">intercomSettings</field>
+        <field name="cookie_names">intercom-*</field>
+        <field name="cookie_duration">Up to 9 months</field>
+        <field name="description">Live chat.</field>
+        <field name="is_listed" eval="False"/>
+    </record>
+
+    <record id="cookie_service_google_analytics" model="myndaris.cookie.service">
+        <field name="name">Google Analytics and Tag Manager</field>
+        <field name="provider">Google</field>
+        <field name="category">statistics</field>
+        <field name="domains">googletagmanager.com
+google-analytics.com
+analytics.google.com</field>
+        <field name="cookie_names">_ga, _ga_*, _gid, _gat*</field>
+        <field name="cookie_duration">Up to 2 years</field>
+        <field name="description">Measures the visits and how the website is used.</field>
+        <field name="is_listed" eval="False"/>
+    </record>
+
+    <record id="cookie_service_plausible" model="myndaris.cookie.service">
+        <field name="name">Plausible Analytics</field>
+        <field name="provider">Plausible Insights</field>
+        <field name="category">statistics</field>
+        <field name="domains">plausible.io</field>
+        <field name="cookie_duration">No cookies</field>
+        <field name="description">Measures the visits without cookies.</field>
+        <field name="is_listed" eval="False"/>
+    </record>
+
+    <record id="cookie_service_matomo" model="myndaris.cookie.service">
+        <field name="name">Matomo</field>
+        <field name="provider">Matomo</field>
+        <field name="category">statistics</field>
+        <field name="domains">matomo.cloud</field>
+        <field name="keywords">_paq</field>
+        <field name="cookie_names">_pk_id*, _pk_ref*, _pk_ses*</field>
+        <field name="cookie_duration">Up to 13 months</field>
+        <field name="description">Measures the visits and how the website is used.</field>
+        <field name="is_listed" eval="False"/>
+    </record>
+
+    <record id="cookie_service_clarity" model="myndaris.cookie.service">
+        <field name="name">Microsoft Clarity</field>
+        <field name="provider">Microsoft</field>
+        <field name="category">statistics</field>
+        <field name="domains">clarity.ms</field>
+        <field name="keywords">clarity(</field>
+        <field name="cookie_names">_clck, _clsk</field>
+        <field name="cookie_duration">Up to 1 year</field>
+        <field name="description">Records how the pages are used, with heat maps and sessions.</field>
+        <field name="is_listed" eval="False"/>
+    </record>
+
+    <record id="cookie_service_hotjar" model="myndaris.cookie.service">
+        <field name="name">Hotjar</field>
+        <field name="provider">Hotjar</field>
+        <field name="category">statistics</field>
+        <field name="domains">hotjar.com
+hotjar.io</field>
+        <field name="keywords">hj(</field>
+        <field name="cookie_names">_hj*</field>
+        <field name="cookie_duration">Up to 1 year</field>
+        <field name="description">Records how the pages are used, with heat maps and sessions.</field>
+        <field name="is_listed" eval="False"/>
+    </record>
+
+    <record id="cookie_service_vimeo" model="myndaris.cookie.service">
+        <field name="name">Vimeo</field>
+        <field name="provider">Vimeo</field>
+        <field name="category">statistics</field>
+        <field name="domains">vimeo.com</field>
+        <field name="cookie_duration">Up to 2 years</field>
+        <field name="description">Shows videos and measures how they are watched.</field>
+        <field name="is_listed" eval="False"/>
+    </record>
+
+    <record id="cookie_service_youtube" model="myndaris.cookie.service">
+        <field name="name">YouTube</field>
+        <field name="provider">Google</field>
+        <field name="category">marketing</field>
+        <field name="domains">youtube.com
+youtu.be
+youtube-nocookie.com</field>
+        <field name="cookie_duration">Up to 2 years</field>
+        <field name="description">Shows videos. YouTube can use the visit for its ads.</field>
+        <field name="is_listed" eval="False"/>
+    </record>
+
+    <record id="cookie_service_dailymotion" model="myndaris.cookie.service">
+        <field name="name">Dailymotion</field>
+        <field name="provider">Dailymotion</field>
+        <field name="category">marketing</field>
+        <field name="domains">dailymotion.com
+dai.ly</field>
+        <field name="cookie_duration">Up to 13 months</field>
+        <field name="description">Shows videos. Dailymotion can use the visit for its ads.</field>
+        <field name="is_listed" eval="False"/>
+    </record>
+
+    <record id="cookie_service_loom" model="myndaris.cookie.service">
+        <field name="name">Loom</field>
+        <field name="provider">Loom</field>
+        <field name="category">statistics</field>
+        <field name="domains">loom.com</field>
+        <field name="description">Shows videos and measures how they are watched.</field>
+        <field name="is_listed" eval="False"/>
+    </record>
+
+    <record id="cookie_service_twitch" model="myndaris.cookie.service">
+        <field name="name">Twitch</field>
+        <field name="provider">Twitch</field>
+        <field name="category">marketing</field>
+        <field name="domains">twitch.tv</field>
+        <field name="description">Shows videos. Twitch can use the visit for its ads.</field>
+        <field name="is_listed" eval="False"/>
+    </record>
+
+    <record id="cookie_service_google_drive" model="myndaris.cookie.service">
+        <field name="name">Google Drive</field>
+        <field name="provider">Google</field>
+        <field name="category">marketing</field>
+        <field name="domains">drive.google.com</field>
+        <field name="description">Shows videos and files kept in Google Drive.</field>
+        <field name="is_listed" eval="False"/>
+    </record>
+
+    <record id="cookie_service_google_maps" model="myndaris.cookie.service">
+        <field name="name">Google Maps</field>
+        <field name="provider">Google</field>
+        <field name="category">marketing</field>
+        <field name="domains">google.*/maps
+maps.google.*
+maps.googleapis.com</field>
+        <field name="cookie_duration">Up to 13 months</field>
+        <field name="description">Shows maps. Google can use the visit for its ads.</field>
+        <field name="is_listed" eval="False"/>
+    </record>
+
+    <record id="cookie_service_google_ads" model="myndaris.cookie.service">
+        <field name="name">Google Ads</field>
+        <field name="provider">Google</field>
+        <field name="category">marketing</field>
+        <field name="domains">googletagmanager.com/gtag/js?id=AW-
+googletagmanager.com/gtag/js?id=DC-
+googleadservices.com
+doubleclick.net
+googlesyndication.com</field>
+        <field name="cookie_names">_gcl_*</field>
+        <field name="cookie_duration">Up to 13 months</field>
+        <field name="description">Measures the results of the ads and shows ads related to your interests.</field>
+        <field name="is_listed" eval="False"/>
+    </record>
+
+    <record id="cookie_service_meta" model="myndaris.cookie.service">
+        <field name="name">Facebook and Instagram</field>
+        <field name="provider">Meta</field>
+        <field name="category">marketing</field>
+        <field name="domains">facebook.com
+facebook.net
+fb.watch
+instagram.com</field>
+        <field name="keywords">fbq(</field>
+        <field name="cookie_names">_fbp, _fbc</field>
+        <field name="cookie_duration">Up to 3 months</field>
+        <field name="description">Shows content of these networks, measures the results of the ads and shows ads related to your interests.</field>
+        <field name="is_listed" eval="False"/>
+    </record>
+
+    <record id="cookie_service_x" model="myndaris.cookie.service">
+        <field name="name">X</field>
+        <field name="provider">X Corp.</field>
+        <field name="category">marketing</field>
+        <field name="domains">x.com
+twitter.com
+ads-twitter.com</field>
+        <field name="keywords">twq(</field>
+        <field name="cookie_duration">Up to 2 years</field>
+        <field name="description">Shows content of this network, measures the results of the ads and shows ads related to your interests.</field>
+        <field name="is_listed" eval="False"/>
+    </record>
+
+    <record id="cookie_service_tiktok" model="myndaris.cookie.service">
+        <field name="name">TikTok</field>
+        <field name="provider">TikTok</field>
+        <field name="category">marketing</field>
+        <field name="domains">tiktok.com</field>
+        <field name="keywords">ttq.</field>
+        <field name="cookie_names">_ttp, _tt_*</field>
+        <field name="cookie_duration">Up to 13 months</field>
+        <field name="description">Shows content of this network, measures the results of the ads and shows ads related to your interests.</field>
+        <field name="is_listed" eval="False"/>
+    </record>
+
+    <record id="cookie_service_linkedin" model="myndaris.cookie.service">
+        <field name="name">LinkedIn</field>
+        <field name="provider">LinkedIn</field>
+        <field name="category">marketing</field>
+        <field name="domains">linkedin.com
+licdn.com</field>
+        <field name="keywords">lintrk( _linkedin_partner_id</field>
+        <field name="cookie_names">li_fat_id</field>
+        <field name="cookie_duration">Up to 1 year</field>
+        <field name="description">Shows content of this network, measures the results of the ads and shows ads related to your interests.</field>
+        <field name="is_listed" eval="False"/>
+    </record>
+
+    <record id="cookie_service_pinterest" model="myndaris.cookie.service">
+        <field name="name">Pinterest</field>
+        <field name="provider">Pinterest</field>
+        <field name="category">marketing</field>
+        <field name="domains">pinterest.com
+pinimg.com</field>
+        <field name="keywords">pintrk(</field>
+        <field name="cookie_names">_pin_unauth, _pinterest_*</field>
+        <field name="cookie_duration">Up to 1 year</field>
+        <field name="description">Shows content of this network, measures the results of the ads and shows ads related to your interests.</field>
+        <field name="is_listed" eval="False"/>
+    </record>
+
+    <record id="cookie_service_microsoft_ads" model="myndaris.cookie.service">
+        <field name="name">Microsoft Advertising</field>
+        <field name="provider">Microsoft</field>
+        <field name="category">marketing</field>
+        <field name="domains">bat.bing.com</field>
+        <field name="keywords">uetq</field>
+        <field name="cookie_names">_uetsid, _uetvid, _uetmsclkid</field>
+        <field name="cookie_duration">Up to 13 months</field>
+        <field name="description">Measures the results of the ads and shows ads related to your interests.</field>
+        <field name="is_listed" eval="False"/>
+    </record>
+
+    <record id="cookie_service_hubspot" model="myndaris.cookie.service">
+        <field name="name">HubSpot</field>
+        <field name="provider">HubSpot</field>
+        <field name="category">marketing</field>
+        <field name="domains">hs-scripts.com
+hs-analytics.net
+hsadspixel.net
+hs-banner.com</field>
+        <field name="keywords">_hsq</field>
+        <field name="cookie_names">__hs*, hubspotutk</field>
+        <field name="cookie_duration">Up to 6 months</field>
+        <field name="description">Relates the visits to the contacts of the company.</field>
+        <field name="is_listed" eval="False"/>
+    </record>
+
+</odoo>

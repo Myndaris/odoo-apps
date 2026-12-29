@@ -1,0 +1,55 @@
+<section style="max-width: 880px; margin: 0 auto; padding: 32px 16px; font-family: Arial, Helvetica, sans-serif; color: #2b2b2b; line-height: 1.6;">
+    <img src="banner.png" alt="Cookie Consent Banner for Odoo: illustration of the banner with four categories and of a video that waits for permission" style="display: block; width: 100%; height: auto; margin: 0 0 24px 0;"/>
+    <h1 style="font-size: 30px; margin: 0 0 8px 0;">Cookie Consent Banner for Odoo Website</h1>
+    <p style="font-size: 17px; margin: 0 0 24px 0;">A cookie banner where visitors accept, reject or choose by category, and that keeps trackers and embedded content waiting until they do.</p>
+
+    <h2 style="font-size: 22px; margin: 24px 0 8px 0;">What it adds to the cookies bar of Odoo</h2>
+    <p>Odoo already includes a cookies bar with two answers, only essentials or everything, which can also block a list of known websites until the visitor agrees. This module replaces it while it is active and adds:</p>
+    <ul style="padding-left: 20px;">
+        <li><strong>Four categories:</strong> necessary, preferences, statistics and marketing. The visitor accepts all, rejects all or chooses. The buttons to accept and to reject have the same size and color, and nothing is ticked in advance.</li>
+        <li><strong>Blocking by category until the visitor accepts:</strong> the Google Analytics, Google Tag Manager and Plausible scripts of the website settings, the scripts of your custom code and of the Embed Code blocks, and the videos, maps and other embedded content.</li>
+        <li><strong>A notice in place of the blocked content,</strong> with a button to load only that video or map.</li>
+        <li><strong>Google Consent Mode v2</strong> with the answer for each category. By default nothing is loaded from the Google tag until there is consent. You can choose the advanced mode, which loads the tag with all permissions denied.</li>
+        <li><strong>An anonymous record of consents:</strong> date, answer, language, banner version and a random number. Without IP address, browser or user name. The old records are deleted automatically.</li>
+        <li><strong>A link in the footer</strong> to change the answer at any time. When the visitor withdraws a category, its known cookies are deleted.</li>
+        <li><strong>A list of 28 common services</strong> with their addresses and cookies, that you can correct and complete.</li>
+        <li>Several websites and languages. English and Spanish are included. No external service is used.</li>
+    </ul>
+
+    <!-- screenshots -->
+    <h2 style="font-size: 22px; margin: 24px 0 8px 0;">Screenshots</h2>
+    <p style="margin: 16px 0 6px 0;">The banner, with buttons to accept, reject or choose.</p>
+    <img src="main_screenshot.jpg" alt="The banner, with buttons to accept, reject or choose" style="display: block; width: 100%; height: auto; border: 1px solid #dddddd;"/>
+    <p style="margin: 16px 0 6px 0;">The choice by category.</p>
+    <img src="screenshot_2.jpg" alt="The choice by category" style="display: block; width: 100%; height: auto; border: 1px solid #dddddd;"/>
+    <p style="margin: 16px 0 6px 0;">The settings in Website &gt; Configuration &gt; Settings.</p>
+    <img src="screenshot_3.jpg" alt="The settings in Website &gt; Configuration &gt; Settings" style="display: block; width: 100%; height: auto; border: 1px solid #dddddd;"/>
+    <!-- /screenshots -->
+
+    <h2 style="font-size: 22px; margin: 24px 0 8px 0;">How to configure it</h2>
+    <ol style="padding-left: 20px;">
+        <li>Install the module. The banner appears on all your websites with standard texts.</li>
+        <li>Go to <strong>Website &gt; Configuration &gt; Settings &gt; Tracking &amp; SEO</strong> to choose the layout, the color, the texts, the categories and how long the answers are kept.</li>
+        <li>Go to <strong>Website &gt; Configuration &gt; Cookie Consent &gt; Cookie Services</strong>, tick <em>Show to Visitors</em> in the services that you use, and check their cookies and their purpose. The services found in your settings and in your custom code are shown without ticking them.</li>
+        <li>If your website has its own domain, write it in the website settings, so that your own embedded pages are not taken for content of another website.</li>
+        <li>Open your website in a private window to try it. Nothing is blocked for the people who can edit the website.</li>
+        <li>When you add a new service, use <strong>Ask all visitors again now</strong>.</li>
+    </ol>
+    <p>To decide the category of a script or an iframe yourself, add an attribute to it: <code>data-cookie-category="statistics"</code>. The values are necessary, preferences, statistics and marketing. It also works in the elements that a script adds to the page, if the script writes the attribute before the address. To open the cookie settings from a menu or a page, link to <code>#cookie-settings</code>.</p>
+
+    <h2 style="font-size: 22px; margin: 24px 0 8px 0;">What it does not do</h2>
+    <ul style="padding-left: 20px;">
+        <li>It does not scan your website for cookies, and it does not write your cookie policy.</li>
+        <li>It recognizes services by their address or their code. A script added by another module is only blocked if its service is in the list, so that the payment methods and other functions keep working. The same happens with the embedded content that a script adds to the page later. Images, styles and fonts of other websites are not blocked, except the tracking images of your custom code.</li>
+        <li>If another module writes a tracker directly in the page, the browser can ask for its file before the module stops it, but it does not run.</li>
+        <li>By default, the scripts from websites that are not in the list also wait if they are in your custom code or in an Embed Code block. There is no notice in their place: if you paste a form or a calendar that must always work, add its website to the services as necessary.</li>
+        <li>Odoo saves the campaign that brought each visitor (UTM) in your leads and orders only if the visitor accepts marketing on the page where they arrive. Without this module or the cookies bar of Odoo, it always saves it.</li>
+        <li>To protect your server, each website records up to 60 answers a minute from the same internet address and 1,200 in total. The answer of the visitor is respected even if it is not recorded. The address is only used to count, in memory and for one minute.</li>
+        <li>Scripts that wait for the page to load, or that use <code>document.write</code>, can fail when they are released after the consent.</li>
+        <li>It does not change the visitor statistics that Odoo itself keeps on your server.</li>
+        <li>It cannot delete the cookies that other companies keep in their own domains.</li>
+        <li>A cookie banner is only one part of the privacy rules. This module does not guarantee that your website meets them: if in doubt, ask a professional.</li>
+    </ul>
+
+    <p style="margin-top: 32px; font-size: 14px; color: #555555;">Free module under the LGPL-3 license, made by Myndaris. The names of the services are trademarks of their owners, which are not related to this module.</p>
+</section>

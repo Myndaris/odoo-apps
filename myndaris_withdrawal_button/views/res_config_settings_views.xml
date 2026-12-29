@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.myndaris.withdrawal</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="website_sale.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//block[@id='website_payment_block']" position="after">
+                <block title="eCommerce - Withdrawal Button" id="myndaris_withdrawal_settings">
+                    <setting id="withdrawal_enabled_setting"
+                             help="Show the withdrawal function in the website footer and in the customer portal">
+                        <field name="withdrawal_enabled"/>
+                        <div class="content-group" invisible="not withdrawal_enabled">
+                            <div class="row mt16">
+                                <label class="o_light_label col-lg-5" for="withdrawal_button_label" string="Button label"/>
+                                <field name="withdrawal_button_label" class="col-lg-7"
+                                       placeholder="Withdraw from contract here"/>
+                            </div>
+                            <div class="mt8">
+                                <button name="action_open_withdrawal_mail_template" type="object"
+                                        string="Acknowledgement email" class="btn-link" icon="east"/>
+                            </div>
+                        </div>
+                    </setting>
+                    <setting id="withdrawal_period_setting" string="Withdrawal period"
+                             help="How long the button stays on each order. The period counts from the delivery registered in Odoo or, without it, from the order date or from the later shipping date announced by the Shop Holiday Mode module."
+                             invisible="not withdrawal_enabled">
+                        <div class="content-group">
+                            <div class="row mt16">
+                                <label class="o_light_label col-lg-5" for="withdrawal_period_days" string="Days to withdraw"/>
+                                <field name="withdrawal_period_days" class="col-lg-2"/>
+                            </div>
+                            <div class="row mt8">
+                                <label class="o_light_label col-lg-5" for="withdrawal_margin_days" string="Extra days for delivery"/>
+                                <field name="withdrawal_margin_days" class="col-lg-2"/>
+                            </div>
+                            <div class="text-muted mt8">
+                                Odoo knows when an order is shipped, not when the customer receives it: the extra days cover the transport.
+                            </div>
+                        </div>
+                    </setting>
+                    <setting id="withdrawal_user_setting" string="Person in charge"
+                             help="Receives an activity for each request. They need access to Sales. If it is empty, the salesperson of the order receives it."
+                             invisible="not withdrawal_enabled">
+                        <field name="withdrawal_user_id"/>
+                    </setting>
+                    <setting id="withdrawal_note_setting" string="Information for the customer"
+                             help="Optional text shown on the withdrawal page, for example the return address or the products excluded by law."
+                             invisible="not withdrawal_enabled">
+                        <field name="withdrawal_note" placeholder="Return address, excluded products..."/>
+                    </setting>
+                </block>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

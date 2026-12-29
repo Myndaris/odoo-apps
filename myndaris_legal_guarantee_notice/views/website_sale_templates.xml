@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Product page. The class of the section places it in the column of the information. -->
+    <template id="product_guarantees" name="Legal Guarantee of the Product">
+        <t t-if="website.myndaris_guarantee_enabled">
+            <t t-set="garan" t-value="product._myndaris_get_garan_values()"/>
+            <t t-set="show_guarantee_notice" t-value="website.myndaris_guarantee_on_product and product._myndaris_is_goods()"/>
+            <div t-if="garan or show_guarantee_notice" class="o_wsale_product_details_content_section o_not_editable mb-4">
+                <div class="d-flex flex-column align-items-start gap-3">
+                    <t t-if="garan" t-call="myndaris_legal_guarantee_notice.garan_link"/>
+                    <t t-if="show_guarantee_notice" t-call="myndaris_legal_guarantee_notice.notice_link"/>
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <template id="product" inherit_id="website_sale.product" name="Legal Guarantee Notice and GARAN Label">
+        <xpath expr="//div[hasclass('o_wsale_product_details_content_section_cta')]" position="after">
+            <t t-call="myndaris_legal_guarantee_notice.product_guarantees"/>
+        </xpath>
+        <!-- The article, with everything in it, is only there for the products that can be bought. -->
+        <xpath expr="//div[@id='o_wsale_product_details_content']/article" position="after">
+            <t t-if="not is_add_to_cart_possible" t-call="myndaris_legal_guarantee_notice.product_guarantees"/>
+        </xpath>
+    </template>
+
+    <!--
+        Next to the button that places the order. Article 8(2) of Directive 2011/83/EU: the consumer
+        has to be aware of the GARAN label (Article 6(1), point (la)) directly before the order.
+        The cart shows the labels on its lines, since it is refreshed when they change.
+    -->
+    <template id="order_guarantees" name="Legal Guarantee of the Order">
+        <t t-if="website.myndaris_guarantee_enabled and website_sale_order">
+            <t t-set="garan_products" t-value="website_sale_order._myndaris_get_garan_products() if show_garan_labels else []"/>
+            <t t-set="show_guarantee_notice" t-value="website.myndaris_guarantee_in_checkout and website_sale_order._myndaris_has_goods()"/>
+            <div t-if="garan_products or show_guarantee_notice" class="o_myndaris_order_guarantees o_not_editable py-2">
+                <div t-foreach="garan_products" t-as="garan_product" class="mb-3">
+                    <t t-set="garan" t-value="garan_product._myndaris_get_garan_values()"/>
+                    <div class="small mb-1" t-out="garan['name']"/>
+                    <t t-call="myndaris_legal_guarantee_notice.garan_link"/>
+                </div>
+                <t t-if="show_guarantee_notice" t-call="myndaris_legal_guarantee_notice.notice_link"/>
+            </div>
+        </t>
+    </template>
+
+    <template id="navigation_buttons" inherit_id="website_sale.navigation_buttons" name="Legal Guarantee Before Ordering">
+        <xpath expr="//t[@t-if='website_sale_order and website_sale_order.website_order_line']" position="before">
+            <!-- The shorter summary is the one of the cart, also when a quick reorder refreshes it. -->
+            <t t-set="is_payment_step" t-value="current_website_checkout_step_href == '/shop/payment'"/>
+            <t t-if="is_payment_step or show_shorter_cart_summary"
+               t-call="myndaris_legal_guarantee_notice.order_guarantees"
+               show_garan_labels="is_payment_step"/>
+        </xpath>
+    </template>
+
+    <!-- Lines of the cart -->
+    <template id="cart_lines" inherit_id="website_sale.cart_lines" name="GARAN Label in the Cart">
+        <xpath expr="//div[@name='o_wsale_cart_line_button_container']" position="before">
+            <t t-if="website.myndaris_guarantee_enabled">
+                <!-- The products chosen in a combo do not have a row of their own, its optional products do. -->
+                <t t-foreach="(line.linked_line_ids.filtered('combo_item_id') if line.product_type == 'combo' else line).product_id.product_tmpl_id" t-as="garan_product">
+                    <t t-set="garan" t-value="garan_product._myndaris_get_garan_values()"/>
+                    <div t-if="garan" class="my-2">
+                        <t t-call="myndaris_legal_guarantee_notice.garan_link"/>
+                    </div>
+                </t>
+            </t>
+        </xpath>
+    </template>
+
+</odoo>

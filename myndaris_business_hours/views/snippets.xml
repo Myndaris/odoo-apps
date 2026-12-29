@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- The content is a preview for the editor: the page loads it again on every visit. -->
+    <template id="s_myndaris_business_hours" name="Live Opening Hours">
+        <section class="s_myndaris_business_hours o_myndaris_hours_show_status o_myndaris_hours_show_week o_myndaris_hours_show_closings pt32 pb32">
+            <div class="container">
+                <h3>Opening Hours</h3>
+                <div class="o_myndaris_hours_content o_not_editable" contenteditable="false">
+                    <t t-call="myndaris_business_hours.hours_content"
+                       hours="env.website and env.website._get_business_hours_values()"/>
+                </div>
+            </div>
+        </section>
+    </template>
+
+    <template id="snippets" name="Live Opening Hours Snippet" inherit_id="website.snippets">
+        <xpath expr="//snippets[@id='snippet_structure']/t[@t-snippet='website.s_opening_hours']" position="after">
+            <t t-snippet="myndaris_business_hours.s_myndaris_business_hours" string="Live Opening Hours" group="contact_and_forms"
+               t-thumbnail="/myndaris_business_hours/static/src/img/s_myndaris_business_hours.svg">
+                <keywords>schedule, timetable, open, closed, holidays, vacation, shop, store, business hours</keywords>
+            </t>
+        </xpath>
+        <xpath expr="//snippets[@id='snippet_content']" position="inside">
+            <t t-snippet="myndaris_business_hours.s_myndaris_business_hours" string="Live Opening Hours"
+               t-thumbnail="/myndaris_business_hours/static/src/img/s_myndaris_business_hours.svg"/>
+        </xpath>
+    </template>
+
+</odoo>

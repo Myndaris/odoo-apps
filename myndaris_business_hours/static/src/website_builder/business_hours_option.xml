@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+<t t-name="myndaris_business_hours.BusinessHoursOption">
+    <BuilderRow label.translate="Open or Closed">
+        <BuilderCheckbox classAction="'o_myndaris_hours_show_status'"/>
+    </BuilderRow>
+    <BuilderRow label.translate="Hours of the Week">
+        <BuilderCheckbox classAction="'o_myndaris_hours_show_week'"/>
+    </BuilderRow>
+    <BuilderRow label.translate="Closing Dates">
+        <BuilderCheckbox classAction="'o_myndaris_hours_show_closings'"/>
+    </BuilderRow>
+</t>
+
+<t t-inherit="website.BuilderOptions" t-inherit-mode="extension">
+    <xpath expr="//t[@id='snippet_specific_options']" position="after">
+        <myndaris_business_hours_option
+            template="myndaris_business_hours.BusinessHoursOption"
+            selector=".s_myndaris_business_hours"/>
+    </xpath>
+</t>
+
+</templates>

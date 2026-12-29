@@ -1,0 +1,4 @@
+id,name,model_id,group_id/id,operation,domain
+price_history_company_rule,Online price history: multi-company,myndaris.price.history,,crud,"[('company_id', 'in', company_ids)]"
+access_myndaris_price_history_salesman,Online price history: salesperson,myndaris.price.history,sales_team.group_sale_salesman,r,
+access_myndaris_price_history_manager,Online price history: administrator,myndaris.price.history,sales_team.group_sale_manager,rd,

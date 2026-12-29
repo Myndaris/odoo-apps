@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- `website_sale` renders `cart_lines` again after every change in the cart and replaces all the
+         elements with the class `js_cart_lines`, so the bar is always up to date.
+         It goes before the first of them (the message of an empty cart): nothing can be placed between
+         that `t-if` and the `t-else` of `cart_products`. -->
+    <template id="cart_lines" inherit_id="website_sale.cart_lines" name="Free Shipping Bar">
+        <xpath expr="//div[hasclass('js_cart_lines')]" position="before">
+            <t t-set="free_shipping_bar"
+               t-value="website_sale_order and website_sale_order.website_order_line and website_sale_order._myndaris_get_free_shipping_bar()"/>
+            <div t-if="free_shipping_bar"
+                 t-attf-class="o_myndaris_free_shipping_bar js_cart_lines mb-4 p-3 rounded #{'o_myndaris_free_shipping_reached' if free_shipping_bar['reached'] else ''}"
+                 t-att-style="free_shipping_bar['style']"
+                 contenteditable="false">
+                <div class="d-flex align-items-baseline gap-2">
+                    <i class="oi" t-att-data-icon="'check_circle' if free_shipping_bar['reached'] else 'local_shipping'" aria-hidden="true"/>
+                    <div class="o_myndaris_free_shipping_text">
+                        <strong t-out="free_shipping_bar['text']"/>
+                        <small t-if="free_shipping_bar['note']" class="d-block" t-out="free_shipping_bar['note']"/>
+                    </div>
+                </div>
+                <!-- The text already gives this information to screen readers. -->
+                <div class="o_myndaris_free_shipping_track mt-2" aria-hidden="true">
+                    <div class="o_myndaris_free_shipping_progress"
+                         t-attf-style="width: #{free_shipping_bar['percent']}%; background-color: #{free_shipping_bar['bar_color']};"/>
+                </div>
+            </div>
+        </xpath>
+    </template>
+
+    <!-- It stays in the page when the cart changes, so that screen readers announce the new text. It is
+         outside of `shop_cart`, where `website_sale` restarts the interactions after every change. -->
+    <template id="cart" inherit_id="website_sale.cart" name="Free Shipping Bar Announcements">
+        <xpath expr="//div[@id='shop_cart']" position="before">
+            <div class="o_myndaris_free_shipping_status visually-hidden" role="status"/>
+        </xpath>
+    </template>
+
+</odoo>

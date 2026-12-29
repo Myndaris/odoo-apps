@@ -1,0 +1,44 @@
+.o_myndaris_free_shipping_bar {
+    overflow-wrap: anywhere;
+
+    // The icons are drawn from the baseline upwards: center them on the first line of the text.
+    .oi {
+        position: relative;
+        top: 0.125em;
+    }
+
+    .o_myndaris_free_shipping_track {
+        position: relative;
+        height: 8px;
+        overflow: hidden;
+        border-radius: 4px;
+
+        // The empty part of the bar follows the text color, so it is visible on any background.
+        &::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background-color: currentColor;
+            opacity: 0.2;
+        }
+    }
+
+    .o_myndaris_free_shipping_progress {
+        position: relative;
+        height: 100%;
+        border-radius: 4px;
+    }
+
+    @media (forced-colors: active) {
+        border: 1px solid CanvasText;
+
+        .o_myndaris_free_shipping_track {
+            border: 1px solid CanvasText;
+        }
+
+        .o_myndaris_free_shipping_progress {
+            forced-color-adjust: none;
+            background-color: Highlight !important;
+        }
+    }
+}

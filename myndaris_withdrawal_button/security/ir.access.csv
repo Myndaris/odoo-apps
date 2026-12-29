@@ -1,0 +1,5 @@
+id,name,model_id,group_id/id,operation,domain
+withdrawal_request_rule_company,Withdrawal Request multi-company,myndaris.withdrawal.request,,crud,"[('company_id', 'in', company_ids)]"
+withdrawal_request_rule_personal,Personal Withdrawal Requests,myndaris.withdrawal.request,sales_team.group_sale_salesman,ru,"['|', '|', '|', ('user_id', '=', user.id), ('user_id', '=', False), ('order_id.user_id', '=', user.id), '&', ('order_id', '!=', False), ('order_id.user_id', '=', False)]"
+withdrawal_request_rule_all,All Withdrawal Requests,myndaris.withdrawal.request,sales_team.group_sale_salesman_all_leads,ru,
+withdrawal_request_rule_manager,Withdrawal Requests: administrator,myndaris.withdrawal.request,sales_team.group_sale_manager,rud,

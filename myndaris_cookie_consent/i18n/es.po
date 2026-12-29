@@ -1,0 +1,1095 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* myndaris_cookie_consent
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-24 00:00+0000\n"
+"PO-Revision-Date: 2026-12-24 00:00+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: myndaris_cookie_consent
+#: model_terms:ir.ui.view,arch_db:myndaris_cookie_consent.website_view_form_texts
+msgid "/cookie-policy"
+msgstr "/cookie-policy"
+
+#. module: myndaris_cookie_consent
+#: model:myndaris.cookie.service,cookie_duration:myndaris_cookie_consent.cookie_service_campaigns
+msgid "31 days"
+msgstr "31 días"
+
+#. module: myndaris_cookie_consent
+#: model:myndaris.cookie.service,cookie_duration:myndaris_cookie_consent.cookie_service_recaptcha
+msgid "6 months"
+msgstr "6 meses"
+
+#. module: myndaris_cookie_consent
+#: model:ir.model.fields.selection,name:myndaris_cookie_consent.selection__myndaris_cookie_consent__action__accept
+#: model_terms:ir.ui.view,arch_db:myndaris_cookie_consent.banner
+#: model_terms:ir.ui.view,arch_db:myndaris_cookie_consent.cookie_consent_view_search
+msgid "Accept all"
+msgstr "Aceptar todas"
+
+#. module: myndaris_cookie_consent
+#: model:ir.model.fields,field_description:myndaris_cookie_consent.field_myndaris_cookie_consent__action
+msgid "Action"
+msgstr "Acción"
+
+#. module: myndaris_cookie_consent
+#: model:ir.model.fields,field_description:myndaris_cookie_consent.field_myndaris_cookie_service__active
+msgid "Active"
+msgstr "Activo"
+
+#. module: myndaris_cookie_consent
+#: model_terms:ir.actions.act_window,help:myndaris_cookie_consent.cookie_service_action
+msgid "Add a service that saves cookies in your website"
+msgstr "Añade un servicio que guarde cookies en tu sitio web"
+
+#. module: myndaris_cookie_consent
+#: model:ir.model.fields,field_description:myndaris_cookie_consent.field_myndaris_cookie_service__domains
+msgid "Addresses"
+msgstr "Direcciones"
+
+#. module: myndaris_cookie_consent
+#: model_terms:ir.ui.view,arch_db:myndaris_cookie_consent.res_config_settings_view_form
+msgid "Advanced mode of Google Consent Mode v2: the tag loads with all permissions denied and contacts Google without cookies. If it is off, nothing is loaded from Google until the visitor accepts."
+msgstr "Modo avanzado del Modo de consentimiento de Google (versión 2): la etiqueta se carga con todos los permisos denegados y contacta con Google sin cookies. Si está desactivado, la etiqueta de Google no se carga hasta que el visitante acepta."
+
+#. module: myndaris_cookie_consent
+#: model_terms:ir.ui.view,arch_db:myndaris_cookie_consent.res_config_settings_view_form
+msgid "All visitors will have to answer again. Do it when you add new services. Continue?"
+msgstr "Todos los visitantes tendrán que responder otra vez. Hazlo cuando añadas servicios nuevos. ¿Continuar?"
+
+#. module: myndaris_cookie_consent
+#. odoo-python
+#: code:addons/myndaris_cookie_consent/models/res_config_settings.py:0
+msgid "All visitors will see the cookie banner again on their next page."
+msgstr "Todos los visitantes volverán a ver el aviso de cookies en la próxima página que abran."
+
+#. module: myndaris_cookie_consent
+#: model_terms:ir.ui.view,arch_db:myndaris_cookie_consent.cookie_service_view_form
+msgid "All websites"
+msgstr "Todos los sitios web"
+
+#. module: myndaris_cookie_consent
+#: model_terms:ir.ui.view,arch_db:myndaris_cookie_consent.banner
+msgid "Always active"
+msgstr "Siempre activas"
+
+#. module: myndaris_cookie_consent
+#: model_terms:ir.ui.view,arch_db:myndaris_cookie_consent.cookie_service_view_form
+#: model_terms:ir.ui.view,arch_db:myndaris_cookie_consent.cookie_service_view_search
+msgid "Archived"
+msgstr "Archivado"
+
+#. module: myndaris_cookie_consent
+#: model_terms:ir.ui.view,arch_db:myndaris_cookie_consent.res_config_settings_view_form
+msgid "Ask Again"
+msgstr "Volver a preguntar"
+
+#. module: myndaris_cookie_consent
+#: model_terms:ir.ui.view,arch_db:myndaris_cookie_consent.res_config_settings_view_form
+msgid "Ask again after (days)"
+msgstr "Volver a preguntar a los (días)"
+
+#. module: myndaris_cookie_consent
+#: model_terms:ir.ui.view,arch_db:myndaris_cookie_consent.res_config_settings_view_form
+msgid "Ask all visitors again now"
+msgstr "Volver a preguntar ahora a todos los visitantes"
+
+#. module: myndaris_cookie_consent
+#: model:ir.model.fields,field_description:myndaris_cookie_consent.field_res_config_settings__cookie_consent_marketing
+#: model:ir.model.fields,field_description:myndaris_cookie_consent.field_website__cookie_consent_marketing
+msgid "Ask for Marketing"
+msgstr "Preguntar por las de marketing"
+
+#. module: myndaris_cookie_consent
+#: model:ir.model.fields,field_description:myndaris_cookie_consent.field_res_config_settings__cookie_consent_preferences
+#: model:ir.model.fields,field_description:myndaris_cookie_consent.field_website__cookie_consent_preferences
+msgid "Ask for Preferences"
+msgstr "Preguntar por las de preferencias"
+
+#. module: myndaris_cookie_consent
+#: model:ir.model.fields,field_description:myndaris_cookie_consent.field_res_config_settings__cookie_consent_statistics
+#: model:ir.model.fields,field_description:myndaris_cookie_consent.field_website__cookie_consent_statistics
+msgid "Ask for Statistics"
+msgstr "Preguntar por las de estadísticas"
+
+#. module: myndaris_cookie_consent
+#: model:ir.model.fields,field_description:myndaris_cookie_consent.field_website__cookie_consent_message
+msgid "Banner Message"
+msgstr "Mensaje del aviso"
+
+#. module: myndaris_cookie_consent
+#: model:ir.model.fields,field_description:myndaris_cookie_consent.field_website__cookie_consent_title
+msgid "Banner Title"
+msgstr "Título del aviso"
+
+#. module: myndaris_cookie_consent
+#: model:ir.model.fields,field_description:myndaris_cookie_consent.field_myndaris_cookie_consent__version
+msgid "Banner Version"
+msgstr "Versión del aviso"
+
+#. module: myndaris_cookie_consent
+#: model:ir.model.fields.selection,name:myndaris_cookie_consent.selection__website__cookie_consent_layout__bottom
+msgid "Bar at the bottom"
+msgstr "Barra en la parte inferior"
+
+#. module: myndaris_cookie_consent
+#: model:ir.model.fields,field_description:myndaris_cookie_consent.field_res_config_settings__cookie_consent_block_unknown
+#: model:ir.model.fields,field_description:myndaris_cookie_consent.field_website__cookie_consent_block_unknown
+msgid "Block Unknown Websites"
+msgstr "Bloquear sitios web desconocidos"
+
+#. module: myndaris_cookie_consent
+#: model_terms:ir.ui.view,arch_db:myndaris_cookie_consent.res_config_settings_view_form
+msgid "Block unknown websites too"
+msgstr "Bloquear también los sitios web desconocidos"
+
+#. module: myndaris_cookie_consent
+#: model_terms:ir.ui.view,arch_db:myndaris_cookie_consent.cookie_service_view_form
+msgid "Blocking"
+msgstr "Bloqueo"
+
+#. module: myndaris_cookie_consent
+#: model_terms:ir.ui.view,arch_db:myndaris_cookie_consent.res_config_settings_view_form
+msgid "Blocking Before the Consent"
+msgstr "Bloqueo antes del consentimiento"
+
+#. module: myndaris_cookie_consent
+#: model:ir.model.fields.selection,name:myndaris_cookie_consent.selection__website__cookie_consent_layout__left
+msgid "Box on the left"
+msgstr "Cuadro a la izquierda"
+
+#. module: myndaris_cookie_consent
+#: model:ir.model.fields.selection,name:myndaris_cookie_consent.selection__website__cookie_consent_layout__right
+msgid "Box on the right"
+msgstr "Cuadro a la derecha"
+
+#. module: myndaris_cookie_consent
+#: model_terms:ir.ui.view,arch_db:myndaris_cookie_consent.res_config_settings_view_form
+msgid "Button color"
+msgstr "Color de los botones"
+
+#. module: myndaris_cookie_consent
+#: model:myndaris.cookie.service,name:myndaris_cookie_consent.cookie_service_campaigns
+msgid "Campaigns of this website"
+msgstr "Campañas de este sitio web"
+
+#. module: myndaris_cookie_consent
+#: model:ir.model.fields,field_description:myndaris_cookie_consent.field_myndaris_cookie_service__category
+#: model_terms:ir.ui.view,arch_db:myndaris_cookie_consent.cookie_service_view_search
+msgid "Category"
+msgstr "Categoría"
+
+#. module: myndaris_cookie_consent
+#: model:ir.model.fields,field_description:myndaris_cookie_consent.field_myndaris_cookie_service__category_order
+msgid "Category Order"
+msgstr "Orden de la categoría"
+
+#. module: myndaris_cookie_consent
+#: model_terms:ir.ui.view,arch_db:myndaris_cookie_consent.res_config_settings_view_form
+msgid "Change the texts and the policy link"
+msgstr "Cambiar los textos y el enlace a la política"
+
+#. module: myndaris_cookie_consent
+#: model_terms:ir.ui.view,arch_db:myndaris_cookie_consent.cookie_consent_view_search
+msgid "Choice"
+msgstr "Elección"
+
+#. module: myndaris_cookie_consent
+#: model:ir.model.fields.selection,name:myndaris_cookie_consent.selection__myndaris_cookie_consent__action__custom
+#: model_terms:ir.ui.view,arch_db:myndaris_cookie_consent.cookie_consent_view_search
+msgid "Choice by category"
+msgstr "Elección por categorías"
+
+#. module: myndaris_cookie_consent
+#: model_terms:ir.ui.view,arch_db:myndaris_cookie_consent.banner
+msgid "Choose"
+msgstr "Elegir"
+
+#. module: myndaris_cookie_consent
+#: model_terms:ir.ui.view,arch_db:myndaris_cookie_consent.banner
+msgid "Choose the cookies that you accept. You can change your answer at any time."
+msgstr "Elige qué cookies aceptas. Puedes cambiar tu respuesta cuando quieras."
+
+#. module: myndaris_cookie_consent
+#: model_terms:ir.ui.view,arch_db:myndaris_cookie_consent.banner
+msgid "Close"
+msgstr "Cerrar"
+
+#. module: myndaris_cookie_consent
+#: model:myndaris.cookie.service,name:myndaris_cookie_consent.cookie_service_turnstile
+msgid "Cloudflare Turnstile"
+msgstr "Cloudflare Turnstile"
+
+#. module: myndaris_cookie_consent
+#: model:ir.model.fields,help:myndaris_cookie_consent.field_myndaris_cookie_service__provider
+msgid "Company that receives the data."
+msgstr "Empresa que recibe los datos."
+
+#. module: myndaris_cookie_consent
+#: model:ir.model,name:myndaris_cookie_consent.model_res_config_settings
+msgid "Config Settings"
+msgstr "Ajustes de configuración"
+
+#. module: myndaris_cookie_consent
+#: model:ir.model.fields,field_description:myndaris_cookie_consent.field_myndaris_cookie_consent__consent_ref
+msgid "Consent ID"
+msgstr "Identificador del consentimiento"
+
+#. module: myndaris_cookie_consent
+#: model_terms:ir.ui.view,arch_db:myndaris_cookie_consent.banner
+msgid "Consent ID: <span class=\"o_mcc_record_id\"/>"
+msgstr "Identificador del consentimiento: <span class=\"o_mcc_record_id\"/>"
+
+#. module: myndaris_cookie_consent
+#: model:ir.actions.act_window,name:myndaris_cookie_consent.cookie_consent_action
+#: model:ir.ui.menu,name:myndaris_cookie_consent.cookie_consent_record_menu
+#: model_terms:ir.ui.view,arch_db:myndaris_cookie_consent.cookie_consent_view_search
+msgid "Consent Records"
+msgstr "Registro de consentimientos"
+
+#. module: myndaris_cookie_consent
+#: model_terms:ir.ui.view,arch_db:myndaris_cookie_consent.res_config_settings_view_form
+msgid "Cookie Banner"
+msgstr "Aviso de cookies"
+
+#. module: myndaris_cookie_consent
+#: model:ir.model.fields,field_description:myndaris_cookie_consent.field_res_config_settings__cookie_consent_color
+#: model:ir.model.fields,field_description:myndaris_cookie_consent.field_website__cookie_consent_color
+msgid "Cookie Banner Button Color"
+msgstr "Color de los botones del aviso de cookies"
+
+#. module: myndaris_cookie_consent
+#: model:ir.model.fields,field_description:myndaris_cookie_consent.field_res_config_settings__cookie_consent_layout
+#: model:ir.model.fields,field_description:myndaris_cookie_consent.field_website__cookie_consent_layout
+msgid "Cookie Banner Layout"
+msgstr "Diseño del aviso de cookies"
+
+#. module: myndaris_cookie_consent
+#: model:ir.model.fields,field_description:myndaris_cookie_consent.field_website__cookie_consent_version
+msgid "Cookie Banner Version"
+msgstr "Versión del aviso de cookies"
+
+#. module: myndaris_cookie_consent
+#: model_terms:ir.ui.view,arch_db:myndaris_cookie_consent.res_config_settings_view_form
+msgid "Cookie Categories"
+msgstr "Categorías de cookies"
+
+#. module: myndaris_cookie_consent
+#: model:ir.ui.menu,name:myndaris_cookie_consent.cookie_consent_menu
+msgid "Cookie Consent"
+msgstr "Consentimiento de cookies"
+
+#. module: myndaris_cookie_consent
+#: model:ir.model,name:myndaris_cookie_consent.model_myndaris_cookie_consent
+msgid "Cookie Consent Record"
+msgstr "Registro de consentimiento de cookies"
+
+#. module: myndaris_cookie_consent
+#: model:ir.model,name:myndaris_cookie_consent.model_myndaris_cookie_service
+msgid "Cookie Consent Service"
+msgstr "Servicio del consentimiento de cookies"
+
+#. module: myndaris_cookie_consent
+#: model:ir.model.fields,field_description:myndaris_cookie_consent.field_res_config_settings__cookie_consent_enabled
+#: model:ir.model.fields,field_description:myndaris_cookie_consent.field_website__cookie_consent_enabled
+msgid "Cookie Consent Banner"
+msgstr "Aviso de cookies"
+
+#. module: myndaris_cookie_consent
+#: model:ir.model.fields,field_description:myndaris_cookie_consent.field_website__cookie_consent_policy_url
+msgid "Cookie Policy Page"
+msgstr "Página de la política de cookies"
+
+#. module: myndaris_cookie_consent
+#: model_terms:ir.ui.view,arch_db:myndaris_cookie_consent.cookie_service_view_form
+msgid "Cookie Service"
+msgstr "Servicio con cookies"
+
+#. module: myndaris_cookie_consent
+#: model:ir.actions.act_window,name:myndaris_cookie_consent.cookie_service_action
+#: model:ir.ui.menu,name:myndaris_cookie_consent.cookie_service_menu
+#: model_terms:ir.ui.view,arch_db:myndaris_cookie_consent.cookie_service_view_search
+msgid "Cookie Services"
+msgstr "Servicios con cookies"
+
+#. module: myndaris_cookie_consent
+#: model_terms:ir.ui.view,arch_db:myndaris_cookie_consent.res_config_settings_view_form
+msgid "Cookie banner that blocks trackers and embedded content until the visitor accepts their category"
+msgstr "Aviso de cookies que bloquea los rastreadores y el contenido incrustado hasta que el visitante acepta su categoría"
+
+#. module: myndaris_cookie_consent
+#: model_terms:ir.ui.view,arch_db:myndaris_cookie_consent.banner
+#: model_terms:ir.ui.view,arch_db:myndaris_cookie_consent.footer_links
+msgid "Cookie policy"
+msgstr "Política de cookies"
+
+#. module: myndaris_cookie_consent
+#: model_terms:ir.ui.view,arch_db:myndaris_cookie_consent.banner
+#: model_terms:ir.ui.view,arch_db:myndaris_cookie_consent.footer_links
+msgid "Cookie settings"
+msgstr "Configurar cookies"
+
+#. module: myndaris_cookie_consent
+#: model:ir.model.fields,field_description:myndaris_cookie_consent.field_myndaris_cookie_service__cookie_names
+msgid "Cookies"
+msgstr "Cookies"
+
+#. module: myndaris_cookie_consent
+#: model_terms:ir.ui.view,arch_db:myndaris_cookie_consent.banner
+msgid "Cookies:"
+msgstr "Cookies:"
+
+#. module: myndaris_cookie_consent
+#: model:ir.model.fields,field_description:myndaris_cookie_consent.field_myndaris_cookie_service__create_uid
+msgid "Created by"
+msgstr "Creado por"
+
+#. module: myndaris_cookie_consent
+#: model:ir.model.fields,field_description:myndaris_cookie_consent.field_myndaris_cookie_service__create_date
+msgid "Created on"
+msgstr "Creado el"
+
+#. module: myndaris_cookie_consent
+#: model:myndaris.cookie.service,name:myndaris_cookie_consent.cookie_service_crisp
+msgid "Crisp"
+msgstr "Crisp"
+
+#. module: myndaris_cookie_consent
+#: model:myndaris.cookie.service,name:myndaris_cookie_consent.cookie_service_dailymotion
+msgid "Dailymotion"
+msgstr "Dailymotion"
+
+#. module: myndaris_cookie_consent
+#: model:ir.model.fields,field_description:myndaris_cookie_consent.field_myndaris_cookie_consent__date
+#: model_terms:ir.ui.view,arch_db:myndaris_cookie_consent.cookie_consent_view_search
+msgid "Date"
+msgstr "Fecha"
+
+#. module: myndaris_cookie_consent
+#: model:ir.model.fields,field_description:myndaris_cookie_consent.field_res_config_settings__cookie_consent_days
+#: model:ir.model.fields,field_description:myndaris_cookie_consent.field_website__cookie_consent_days
+msgid "Days Until Asking Again"
+msgstr "Días hasta volver a preguntar"
+
+#. module: myndaris_cookie_consent
+#: model:ir.model.fields,field_description:myndaris_cookie_consent.field_res_config_settings__cookie_consent_log_days
+#: model:ir.model.fields,field_description:myndaris_cookie_consent.field_website__cookie_consent_log_days
+msgid "Days to Keep the Consents"
+msgstr "Días que se guardan los consentimientos"
+
+#. module: myndaris_cookie_consent
+#: model_terms:ir.ui.view,arch_db:myndaris_cookie_consent.res_config_settings_view_form
+msgid "Delete them after (days)"
+msgstr "Borrarlos a los (días)"
+
+#. module: myndaris_cookie_consent
+#: model_terms:ir.ui.view,arch_db:myndaris_cookie_consent.website_view_form_texts
+msgid "Discard"
+msgstr "Descartar"
+
+#. module: myndaris_cookie_consent
+#: model:ir.model.fields,field_description:myndaris_cookie_consent.field_ir_http__display_name
+#: model:ir.model.fields,field_description:myndaris_cookie_consent.field_ir_qweb__display_name
+#: model:ir.model.fields,field_description:myndaris_cookie_consent.field_ir_qweb_field_html__display_name
+#: model:ir.model.fields,field_description:myndaris_cookie_consent.field_myndaris_cookie_consent__display_name
+#: model:ir.model.fields,field_description:myndaris_cookie_consent.field_myndaris_cookie_service__display_name
+#: model:ir.model.fields,field_description:myndaris_cookie_consent.field_res_config_settings__display_name
+#: model:ir.model.fields,field_description:myndaris_cookie_consent.field_website__display_name
+msgid "Display Name"
+msgstr "Nombre mostrado"
+
+#. module: myndaris_cookie_consent
+#: model:ir.model.fields,field_description:myndaris_cookie_consent.field_myndaris_cookie_service__cookie_duration
+msgid "Duration"
+msgstr "Duración"
+
+#. module: myndaris_cookie_consent
+#: model_terms:ir.ui.view,arch_db:myndaris_cookie_consent.banner
+msgid "Duration:"
+msgstr "Duración:"
+
+#. module: myndaris_cookie_consent
+#: model_terms:ir.actions.act_window,help:myndaris_cookie_consent.cookie_consent_action
+msgid "Each answer to the cookie banner is saved here, without the address, the browser or the name of the visitor. The old ones are deleted automatically."
+msgstr "Aquí se guarda cada respuesta al aviso de cookies, sin la dirección IP, el navegador ni el nombre del visitante. Las antiguas se borran solas."
+
+#. module: myndaris_cookie_consent
+#: model_terms:ir.ui.view,arch_db:myndaris_cookie_consent.res_config_settings_view_form
+msgid "Embedded content, and the scripts of your custom code and of the code that you paste in your pages, wait for the marketing category if their website is not in the list of services."
+msgstr "El contenido incrustado, y los scripts de tu código personalizado y del código que pegas en tus páginas, esperan a que se acepte la categoría de marketing si su sitio web no está en la lista de servicios."
+
+#. module: myndaris_cookie_consent
+#: model:myndaris.cookie.service,name:myndaris_cookie_consent.cookie_service_meta
+msgid "Facebook and Instagram"
+msgstr "Facebook e Instagram"
+
+#. module: myndaris_cookie_consent
+#: model:ir.model.fields,help:myndaris_cookie_consent.field_website__cookie_consent_policy_url
+msgid "For example /cookie-policy. If it is empty and the cookie policy page of Odoo exists, that one is used."
+msgstr "Por ejemplo, /cookie-policy. Si está vacío y existe la página de política de cookies de Odoo, se usa esa."
+
+#. module: myndaris_cookie_consent
+#: model:myndaris.cookie.service,name:myndaris_cookie_consent.cookie_service_google_ads
+msgid "Google Ads"
+msgstr "Google Ads"
+
+#. module: myndaris_cookie_consent
+#: model:myndaris.cookie.service,name:myndaris_cookie_consent.cookie_service_google_analytics
+msgid "Google Analytics and Tag Manager"
+msgstr "Google Analytics y Tag Manager"
+
+#. module: myndaris_cookie_consent
+#: model:myndaris.cookie.service,name:myndaris_cookie_consent.cookie_service_google_drive
+msgid "Google Drive"
+msgstr "Google Drive"
+
+#. module: myndaris_cookie_consent
+#: model:myndaris.cookie.service,name:myndaris_cookie_consent.cookie_service_google_maps
+msgid "Google Maps"
+msgstr "Google Maps"
+
+#. module: myndaris_cookie_consent
+#: model:myndaris.cookie.service,name:myndaris_cookie_consent.cookie_service_recaptcha
+msgid "Google reCAPTCHA"
+msgstr "Google reCAPTCHA"
+
+#. module: myndaris_cookie_consent
+#: model:ir.model,name:myndaris_cookie_consent.model_ir_http
+msgid "HTTP Routing"
+msgstr "Enrutamiento HTTP"
+
+#. module: myndaris_cookie_consent
+#: model:myndaris.cookie.service,name:myndaris_cookie_consent.cookie_service_hotjar
+msgid "Hotjar"
+msgstr "Hotjar"
+
+#. module: myndaris_cookie_consent
+#: model:myndaris.cookie.service,name:myndaris_cookie_consent.cookie_service_hubspot
+msgid "HubSpot"
+msgstr "HubSpot"
+
+#. module: myndaris_cookie_consent
+#: model:ir.model.fields,field_description:myndaris_cookie_consent.field_ir_http__id
+#: model:ir.model.fields,field_description:myndaris_cookie_consent.field_ir_qweb__id
+#: model:ir.model.fields,field_description:myndaris_cookie_consent.field_ir_qweb_field_html__id
+#: model:ir.model.fields,field_description:myndaris_cookie_consent.field_myndaris_cookie_consent__id
+#: model:ir.model.fields,field_description:myndaris_cookie_consent.field_myndaris_cookie_service__id
+#: model:ir.model.fields,field_description:myndaris_cookie_consent.field_res_config_settings__id
+#: model:ir.model.fields,field_description:myndaris_cookie_consent.field_website__id
+msgid "ID"
+msgstr "ID"
+
+#. module: myndaris_cookie_consent
+#: model:ir.model.fields,help:myndaris_cookie_consent.field_website__cookie_consent_message
+#: model:ir.model.fields,help:myndaris_cookie_consent.field_website__cookie_consent_title
+msgid "If it is empty, a standard text in the language of the visitor is used."
+msgstr "Si está vacío, se usa un texto estándar en el idioma del visitante."
+
+#. module: myndaris_cookie_consent
+#: model_terms:ir.ui.view,arch_db:myndaris_cookie_consent.cookie_service_view_form
+msgid "Information for Visitors"
+msgstr "Información para los visitantes"
+
+#. module: myndaris_cookie_consent
+#: model:myndaris.cookie.service,name:myndaris_cookie_consent.cookie_service_intercom
+msgid "Intercom"
+msgstr "Intercom"
+
+#. module: myndaris_cookie_consent
+#: model:ir.model.fields,help:myndaris_cookie_consent.field_myndaris_cookie_consent__version
+msgid "It grows each time the visitors have to be asked again."
+msgstr "Aumenta cada vez que hay que volver a preguntar a los visitantes."
+
+#. module: myndaris_cookie_consent
+#: model_terms:ir.actions.act_window,help:myndaris_cookie_consent.cookie_service_action
+msgid "Its scripts and embedded content wait until the visitor accepts its category."
+msgstr "Sus scripts y su contenido incrustado esperan hasta que el visitante acepta su categoría."
+
+#. module: myndaris_cookie_consent
+#: model:myndaris.cookie.service,description:myndaris_cookie_consent.cookie_service_odoo
+msgid "Keeps your session and your cart, your language and time zone, and your answer about cookies."
+msgstr "Mantiene tu sesión y tu carrito, tu idioma y zona horaria, y tu respuesta sobre las cookies."
+
+#. module: myndaris_cookie_consent
+#: model:ir.model.fields,field_description:myndaris_cookie_consent.field_myndaris_cookie_consent__lang
+msgid "Language"
+msgstr "Idioma"
+
+#. module: myndaris_cookie_consent
+#: model:ir.model.fields,field_description:myndaris_cookie_consent.field_myndaris_cookie_service__write_uid
+msgid "Last Updated by"
+msgstr "Última actualización por"
+
+#. module: myndaris_cookie_consent
+#: model:ir.model.fields,field_description:myndaris_cookie_consent.field_myndaris_cookie_service__write_date
+msgid "Last Updated on"
+msgstr "Última actualización el"
+
+#. module: myndaris_cookie_consent
+#: model_terms:ir.ui.view,arch_db:myndaris_cookie_consent.res_config_settings_view_form
+msgid "Layout"
+msgstr "Diseño"
+
+#. module: myndaris_cookie_consent
+#: model:ir.model.fields,help:myndaris_cookie_consent.field_myndaris_cookie_service__website_id
+msgid "Leave it empty to use the service on all your websites."
+msgstr "Déjalo vacío para usar el servicio en todos tus sitios web."
+
+#. module: myndaris_cookie_consent
+#: model:myndaris.cookie.service,name:myndaris_cookie_consent.cookie_service_linkedin
+msgid "LinkedIn"
+msgstr "LinkedIn"
+
+#. module: myndaris_cookie_consent
+#: model:myndaris.cookie.service,description:myndaris_cookie_consent.cookie_service_crisp
+#: model:myndaris.cookie.service,description:myndaris_cookie_consent.cookie_service_intercom
+#: model:myndaris.cookie.service,description:myndaris_cookie_consent.cookie_service_tawk
+msgid "Live chat."
+msgstr "Chat en vivo."
+
+#. module: myndaris_cookie_consent
+#: model:ir.model.fields,field_description:myndaris_cookie_consent.field_res_config_settings__cookie_consent_google_advanced
+#: model:ir.model.fields,field_description:myndaris_cookie_consent.field_website__cookie_consent_google_advanced
+msgid "Load the Google Tag Before the Consent"
+msgstr "Cargar la etiqueta de Google antes del consentimiento"
+
+#. module: myndaris_cookie_consent
+#: model_terms:ir.ui.view,arch_db:myndaris_cookie_consent.res_config_settings_view_form
+msgid "Load the Google tag before the consent"
+msgstr "Cargar la etiqueta de Google antes del consentimiento"
+
+#. module: myndaris_cookie_consent
+#: model_terms:ir.ui.view,arch_db:myndaris_cookie_consent.banner
+msgid "Load this content"
+msgstr "Cargar este contenido"
+
+#. module: myndaris_cookie_consent
+#: model:myndaris.cookie.service,name:myndaris_cookie_consent.cookie_service_loom
+msgid "Loom"
+msgstr "Loom"
+
+#. module: myndaris_cookie_consent
+#. odoo-python
+#: code:addons/myndaris_cookie_consent/models/website.py:0
+#: model:ir.model.fields,field_description:myndaris_cookie_consent.field_myndaris_cookie_consent__marketing
+#: model:ir.model.fields.selection,name:myndaris_cookie_consent.selection__myndaris_cookie_service__category__marketing
+#: model_terms:ir.ui.view,arch_db:myndaris_cookie_consent.res_config_settings_view_form
+msgid "Marketing"
+msgstr "Marketing"
+
+#. module: myndaris_cookie_consent
+#: model:myndaris.cookie.service,name:myndaris_cookie_consent.cookie_service_matomo
+msgid "Matomo"
+msgstr "Matomo"
+
+#. module: myndaris_cookie_consent
+#: model:myndaris.cookie.service,description:myndaris_cookie_consent.cookie_service_google_ads
+#: model:myndaris.cookie.service,description:myndaris_cookie_consent.cookie_service_microsoft_ads
+msgid "Measures the results of the ads and shows ads related to your interests."
+msgstr "Mide los resultados de los anuncios y muestra anuncios relacionados con tus intereses."
+
+#. module: myndaris_cookie_consent
+#: model:myndaris.cookie.service,description:myndaris_cookie_consent.cookie_service_google_analytics
+#: model:myndaris.cookie.service,description:myndaris_cookie_consent.cookie_service_matomo
+msgid "Measures the visits and how the website is used."
+msgstr "Mide las visitas y cómo se usa el sitio web."
+
+#. module: myndaris_cookie_consent
+#: model:myndaris.cookie.service,description:myndaris_cookie_consent.cookie_service_plausible
+msgid "Measures the visits without cookies."
+msgstr "Mide las visitas sin cookies."
+
+#. module: myndaris_cookie_consent
+#: model:myndaris.cookie.service,name:myndaris_cookie_consent.cookie_service_microsoft_ads
+msgid "Microsoft Advertising"
+msgstr "Microsoft Advertising"
+
+#. module: myndaris_cookie_consent
+#: model:myndaris.cookie.service,name:myndaris_cookie_consent.cookie_service_clarity
+msgid "Microsoft Clarity"
+msgstr "Microsoft Clarity"
+
+#. module: myndaris_cookie_consent
+#. odoo-python
+#: code:addons/myndaris_cookie_consent/models/website.py:0
+#: model:ir.model.fields.selection,name:myndaris_cookie_consent.selection__myndaris_cookie_service__category__necessary
+msgid "Necessary"
+msgstr "Necesarias"
+
+#. module: myndaris_cookie_consent
+#. odoo-python
+#: code:addons/myndaris_cookie_consent/models/website.py:0
+msgid "Needed for the website to work: session, language, security and your answer to this notice. They cannot be turned off."
+msgstr "Hacen falta para que el sitio web funcione: sesión, idioma, seguridad y tu respuesta a este aviso. No se pueden desactivar."
+
+#. module: myndaris_cookie_consent
+#: model:myndaris.cookie.service,cookie_duration:myndaris_cookie_consent.cookie_service_plausible
+msgid "No cookies"
+msgstr "Sin cookies"
+
+#. module: myndaris_cookie_consent
+#: model_terms:ir.ui.view,arch_db:myndaris_cookie_consent.res_config_settings_view_form
+msgid "Nothing is blocked for the people who can edit the website: try the banner in a private window."
+msgstr "A las personas que pueden editar el sitio web no se les bloquea nada: prueba el aviso en una ventana privada."
+
+#. module: myndaris_cookie_consent
+#: model_terms:ir.ui.view,arch_db:myndaris_cookie_consent.res_config_settings_view_form
+msgid "Odoo only saves the campaign that brought each visitor (UTM) in your leads and orders if the visitor accepts this category."
+msgstr "Odoo solo guarda en tus leads y pedidos la campaña que trajo a cada visitante (UTM) si el visitante acepta esta categoría."
+
+#. module: myndaris_cookie_consent
+#: model:ir.model.fields,help:myndaris_cookie_consent.field_myndaris_cookie_service__domains
+msgid "One per line. example.com includes its subdomains, example.com/maps only that part of the website, example.com/tag.js?id=AW- only the addresses with a value that starts like that, and example.* all its country domains."
+msgstr "Una por línea. ejemplo.com incluye sus subdominios; ejemplo.com/maps, solo esa parte del sitio web; ejemplo.com/tag.js?id=AW-, solo las direcciones con un valor que empieza así; y ejemplo.*, todos sus dominios de país."
+
+#. module: myndaris_cookie_consent
+#: model:myndaris.cookie.service,name:myndaris_cookie_consent.cookie_service_payment
+msgid "Online payment"
+msgstr "Pago en línea"
+
+#. module: myndaris_cookie_consent
+#: model:myndaris.cookie.service,name:myndaris_cookie_consent.cookie_service_pinterest
+msgid "Pinterest"
+msgstr "Pinterest"
+
+#. module: myndaris_cookie_consent
+#: model:myndaris.cookie.service,name:myndaris_cookie_consent.cookie_service_plausible
+msgid "Plausible Analytics"
+msgstr "Plausible Analytics"
+
+#. module: myndaris_cookie_consent
+#. odoo-python
+#: code:addons/myndaris_cookie_consent/models/website.py:0
+#: model:ir.model.fields,field_description:myndaris_cookie_consent.field_myndaris_cookie_consent__preferences
+#: model:ir.model.fields.selection,name:myndaris_cookie_consent.selection__myndaris_cookie_service__category__preferences
+#: model_terms:ir.ui.view,arch_db:myndaris_cookie_consent.res_config_settings_view_form
+msgid "Preferences"
+msgstr "Preferencias"
+
+#. module: myndaris_cookie_consent
+#: model:myndaris.cookie.service,description:myndaris_cookie_consent.cookie_service_payment
+msgid "Processes the payments of the shop."
+msgstr "Procesa los pagos de la tienda."
+
+#. module: myndaris_cookie_consent
+#: model:myndaris.cookie.service,description:myndaris_cookie_consent.cookie_service_recaptcha
+#: model:myndaris.cookie.service,description:myndaris_cookie_consent.cookie_service_turnstile
+msgid "Protects the forms from automatic messages."
+msgstr "Protege los formularios de los mensajes automáticos."
+
+#. module: myndaris_cookie_consent
+#: model:ir.model.fields,field_description:myndaris_cookie_consent.field_myndaris_cookie_service__provider
+msgid "Provider"
+msgstr "Proveedor"
+
+#. module: myndaris_cookie_consent
+#: model:ir.model.fields,field_description:myndaris_cookie_consent.field_myndaris_cookie_service__description
+msgid "Purpose"
+msgstr "Finalidad"
+
+#. module: myndaris_cookie_consent
+#: model:ir.model,name:myndaris_cookie_consent.model_ir_qweb
+msgid "Qweb"
+msgstr "Qweb"
+
+#. module: myndaris_cookie_consent
+#: model:ir.model,name:myndaris_cookie_consent.model_ir_qweb_field_html
+msgid "Qweb Field HTML"
+msgstr "Campo HTML de Qweb"
+
+#. module: myndaris_cookie_consent
+#: model:ir.model.fields,help:myndaris_cookie_consent.field_myndaris_cookie_consent__consent_ref
+msgid "Random number kept in the cookie of the visitor, who can see it in the cookie settings of the website."
+msgstr "Número aleatorio que se guarda en la cookie del visitante, que puede verlo en la configuración de cookies del sitio web."
+
+#. module: myndaris_cookie_consent
+#: model:ir.model.fields,field_description:myndaris_cookie_consent.field_res_config_settings__cookie_consent_log
+#: model:ir.model.fields,field_description:myndaris_cookie_consent.field_website__cookie_consent_log
+msgid "Record the Consents"
+msgstr "Registrar los consentimientos"
+
+#. module: myndaris_cookie_consent
+#: model:myndaris.cookie.service,description:myndaris_cookie_consent.cookie_service_clarity
+#: model:myndaris.cookie.service,description:myndaris_cookie_consent.cookie_service_hotjar
+msgid "Records how the pages are used, with heat maps and sessions."
+msgstr "Graba cómo se usan las páginas, con mapas de calor y sesiones."
+
+#. module: myndaris_cookie_consent
+#: model:ir.model.fields.selection,name:myndaris_cookie_consent.selection__myndaris_cookie_consent__action__reject
+#: model_terms:ir.ui.view,arch_db:myndaris_cookie_consent.banner
+#: model_terms:ir.ui.view,arch_db:myndaris_cookie_consent.cookie_consent_view_search
+msgid "Reject all"
+msgstr "Rechazar todas"
+
+#. module: myndaris_cookie_consent
+#: model:myndaris.cookie.service,description:myndaris_cookie_consent.cookie_service_hubspot
+msgid "Relates the visits to the contacts of the company."
+msgstr "Relaciona las visitas con los contactos de la empresa."
+
+#. module: myndaris_cookie_consent
+#: model:myndaris.cookie.service,description:myndaris_cookie_consent.cookie_service_campaigns
+msgid "Remembers the campaign, the ad or the link that brought you to this website."
+msgstr "Recuerda la campaña, el anuncio o el enlace que te trajo a este sitio web."
+
+#. module: myndaris_cookie_consent
+#: model_terms:ir.ui.view,arch_db:myndaris_cookie_consent.res_config_settings_view_form
+msgid "Review the services and their cookies"
+msgstr "Revisar los servicios y sus cookies"
+
+#. module: myndaris_cookie_consent
+#: model_terms:ir.ui.view,arch_db:myndaris_cookie_consent.website_view_form_texts
+msgid "Save"
+msgstr "Guardar"
+
+#. module: myndaris_cookie_consent
+#: model_terms:ir.ui.view,arch_db:myndaris_cookie_consent.banner
+msgid "Save my choice"
+msgstr "Guardar mi elección"
+
+#. module: myndaris_cookie_consent
+#: model_terms:ir.ui.view,arch_db:myndaris_cookie_consent.res_config_settings_view_form
+msgid "Save the date and the answer with a random number, without the address, the browser or the name of the visitor"
+msgstr "Guarda la fecha y la respuesta con un número aleatorio, sin la dirección IP, el navegador ni el nombre del visitante"
+
+#. module: myndaris_cookie_consent
+#: model:ir.model.fields,help:myndaris_cookie_consent.field_myndaris_cookie_service__keywords
+msgid "Scripts of your custom code that contain any of these words, separated by spaces, belong to this service. For example: fbq("
+msgstr "Los scripts de tu código personalizado que contengan alguna de estas palabras, separadas por espacios, pertenecen a este servicio. Por ejemplo: fbq("
+
+#. module: myndaris_cookie_consent
+#: model_terms:ir.ui.view,arch_db:myndaris_cookie_consent.res_config_settings_view_form
+msgid "See the consent records"
+msgstr "Ver el registro de consentimientos"
+
+#. module: myndaris_cookie_consent
+#: model:ir.model.fields,help:myndaris_cookie_consent.field_myndaris_cookie_service__cookie_names
+msgid "Separated by commas. An asterisk at the end means any ending, for example _ga_*. The cookies saved in your domain are deleted when the visitor withdraws the consent."
+msgstr "Separadas por comas. Un asterisco al final significa cualquier terminación, por ejemplo _ga_*. Las que se guardan en tu dominio se borran cuando el visitante retira el consentimiento."
+
+#. module: myndaris_cookie_consent
+#: model:ir.model.fields,field_description:myndaris_cookie_consent.field_myndaris_cookie_service__name
+msgid "Service"
+msgstr "Servicio"
+
+#. module: myndaris_cookie_consent
+#: model_terms:ir.ui.view,arch_db:myndaris_cookie_consent.banner
+msgid "Services and cookies"
+msgstr "Servicios y cookies"
+
+#. module: myndaris_cookie_consent
+#: model:myndaris.cookie.service,cookie_duration:myndaris_cookie_consent.cookie_service_odoo
+msgid "Session, or up to 1 year"
+msgstr "Sesión, o hasta 1 año"
+
+#. module: myndaris_cookie_consent
+#: model:ir.model.fields,help:myndaris_cookie_consent.field_myndaris_cookie_service__is_listed
+msgid "Show the service in the cookie settings of the website. The services found in your settings and in your custom code are always shown."
+msgstr "Muestra el servicio en la configuración de cookies del sitio web. Los servicios que se encuentran en tus ajustes y en tu código personalizado se muestran siempre."
+
+#. module: myndaris_cookie_consent
+#: model:ir.model.fields,field_description:myndaris_cookie_consent.field_myndaris_cookie_service__is_listed
+msgid "Show to Visitors"
+msgstr "Mostrar a los visitantes"
+
+#. module: myndaris_cookie_consent
+#: model_terms:ir.ui.view,arch_db:myndaris_cookie_consent.cookie_service_view_search
+msgid "Shown to Visitors"
+msgstr "Visibles para los visitantes"
+
+#. module: myndaris_cookie_consent
+#: model:myndaris.cookie.service,description:myndaris_cookie_consent.cookie_service_meta
+msgid "Shows content of these networks, measures the results of the ads and shows ads related to your interests."
+msgstr "Muestra contenido de estas redes, mide los resultados de los anuncios y muestra anuncios relacionados con tus intereses."
+
+#. module: myndaris_cookie_consent
+#: model:myndaris.cookie.service,description:myndaris_cookie_consent.cookie_service_linkedin
+#: model:myndaris.cookie.service,description:myndaris_cookie_consent.cookie_service_pinterest
+#: model:myndaris.cookie.service,description:myndaris_cookie_consent.cookie_service_tiktok
+#: model:myndaris.cookie.service,description:myndaris_cookie_consent.cookie_service_x
+msgid "Shows content of this network, measures the results of the ads and shows ads related to your interests."
+msgstr "Muestra contenido de esta red, mide los resultados de los anuncios y muestra anuncios relacionados con tus intereses."
+
+#. module: myndaris_cookie_consent
+#: model:myndaris.cookie.service,description:myndaris_cookie_consent.cookie_service_google_maps
+msgid "Shows maps. Google can use the visit for its ads."
+msgstr "Muestra mapas. Google puede usar la visita para sus anuncios."
+
+#. module: myndaris_cookie_consent
+#: model:myndaris.cookie.service,description:myndaris_cookie_consent.cookie_service_google_drive
+msgid "Shows videos and files kept in Google Drive."
+msgstr "Muestra vídeos y archivos guardados en Google Drive."
+
+#. module: myndaris_cookie_consent
+#: model:myndaris.cookie.service,description:myndaris_cookie_consent.cookie_service_loom
+#: model:myndaris.cookie.service,description:myndaris_cookie_consent.cookie_service_vimeo
+msgid "Shows videos and measures how they are watched."
+msgstr "Muestra vídeos y mide cómo se ven."
+
+#. module: myndaris_cookie_consent
+#: model:myndaris.cookie.service,description:myndaris_cookie_consent.cookie_service_dailymotion
+msgid "Shows videos. Dailymotion can use the visit for its ads."
+msgstr "Muestra vídeos. Dailymotion puede usar la visita para sus anuncios."
+
+#. module: myndaris_cookie_consent
+#: model:myndaris.cookie.service,description:myndaris_cookie_consent.cookie_service_twitch
+msgid "Shows videos. Twitch can use the visit for its ads."
+msgstr "Muestra vídeos. Twitch puede usar la visita para sus anuncios."
+
+#. module: myndaris_cookie_consent
+#: model:myndaris.cookie.service,description:myndaris_cookie_consent.cookie_service_youtube
+msgid "Shows videos. YouTube can use the visit for its ads."
+msgstr "Muestra vídeos. YouTube puede usar la visita para sus anuncios."
+
+#. module: myndaris_cookie_consent
+#: model_terms:ir.ui.view,arch_db:myndaris_cookie_consent.website_view_form_texts
+msgid "Standard text in the language of the visitor"
+msgstr "Texto estándar en el idioma del visitante"
+
+#. module: myndaris_cookie_consent
+#. odoo-python
+#: code:addons/myndaris_cookie_consent/models/website.py:0
+#: model:ir.model.fields,field_description:myndaris_cookie_consent.field_myndaris_cookie_consent__statistics
+#: model:ir.model.fields.selection,name:myndaris_cookie_consent.selection__myndaris_cookie_service__category__statistics
+#: model_terms:ir.ui.view,arch_db:myndaris_cookie_consent.res_config_settings_view_form
+msgid "Statistics"
+msgstr "Estadísticas"
+
+#. module: myndaris_cookie_consent
+#: model:myndaris.cookie.service,name:myndaris_cookie_consent.cookie_service_tawk
+msgid "Tawk.to"
+msgstr "Tawk.to"
+
+#. module: myndaris_cookie_consent
+#. odoo-python
+#: code:addons/myndaris_cookie_consent/models/res_config_settings.py:0
+#: model_terms:ir.ui.view,arch_db:myndaris_cookie_consent.website_view_form_texts
+msgid "Texts of the Cookie Banner"
+msgstr "Textos del aviso de cookies"
+
+#. module: myndaris_cookie_consent
+#: model_terms:ir.ui.view,arch_db:myndaris_cookie_consent.res_config_settings_view_form
+msgid "The answer of each visitor is kept during this time."
+msgstr "La respuesta de cada visitante se conserva durante este tiempo."
+
+#. module: myndaris_cookie_consent
+#: model_terms:ir.ui.view,arch_db:myndaris_cookie_consent.res_config_settings_view_form
+msgid "The buttons to accept and to reject always have the same size and color."
+msgstr "Los botones de aceptar y de rechazar tienen siempre el mismo tamaño y color."
+
+#. module: myndaris_cookie_consent
+#. odoo-python
+#: code:addons/myndaris_cookie_consent/models/website.py:0
+msgid "The color must have the format #RRGGBB, for example #1F2937."
+msgstr "El color debe tener el formato #RRGGBB, por ejemplo #1F2937."
+
+#. module: myndaris_cookie_consent
+#. odoo-python
+#: code:addons/myndaris_cookie_consent/models/website.py:0
+#, python-format
+msgid "The consents must be kept between 1 and %s days."
+msgstr "Los consentimientos deben conservarse entre 1 y %s días."
+
+#. module: myndaris_cookie_consent
+#. odoo-python
+#: code:addons/myndaris_cookie_consent/models/website.py:0
+msgid "The cookie policy must start with / or https://."
+msgstr "La política de cookies debe empezar por / o https://."
+
+#. module: myndaris_cookie_consent
+#: model:ir.model.fields,help:myndaris_cookie_consent.field_myndaris_cookie_service__category
+msgid "The service is blocked until the visitor accepts this category. The necessary ones are never blocked."
+msgstr "El servicio se bloquea hasta que el visitante acepta esta categoría. Los necesarios no se bloquean nunca."
+
+#. module: myndaris_cookie_consent
+#: model_terms:ir.actions.act_window,help:myndaris_cookie_consent.cookie_consent_action
+msgid "There are no consents yet"
+msgstr "Todavía no hay consentimientos"
+
+#. module: myndaris_cookie_consent
+#. odoo-python
+#: code:addons/myndaris_cookie_consent/models/website.py:0
+msgid "They help us to know how the website is used."
+msgstr "Nos ayudan a saber cómo se usa el sitio web."
+
+#. module: myndaris_cookie_consent
+#. odoo-python
+#: code:addons/myndaris_cookie_consent/models/website.py:0
+msgid "They measure our campaigns and show content or ads of other companies, which can follow you on other websites."
+msgstr "Miden nuestras campañas y muestran contenido o anuncios de otras empresas, que pueden seguirte en otros sitios web."
+
+#. module: myndaris_cookie_consent
+#. odoo-python
+#: code:addons/myndaris_cookie_consent/models/website.py:0
+msgid "They remember your options or add features, such as the chat."
+msgstr "Recuerdan tus opciones o añaden funciones, como el chat."
+
+#. module: myndaris_cookie_consent
+#. odoo-python
+#: code:addons/myndaris_cookie_consent/models/cookie_service.py:0
+#, python-format
+msgid "This address is not valid: %s"
+msgstr "Esta dirección no es válida: %s"
+
+#. module: myndaris_cookie_consent
+#: model_terms:ir.ui.view,arch_db:myndaris_cookie_consent.res_config_settings_view_form
+msgid "This bar is not shown while the cookie consent by category is active."
+msgstr "Esta barra no se muestra mientras esté activo el consentimiento de cookies por categorías."
+
+#. module: myndaris_cookie_consent
+#: model_terms:ir.ui.view,arch_db:myndaris_cookie_consent.banner
+msgid "This content comes from another website, which can use cookies when it loads."
+msgstr "Este contenido viene de otro sitio web, que puede usar cookies cuando se carga."
+
+#. module: myndaris_cookie_consent
+#: model:myndaris.cookie.service,name:myndaris_cookie_consent.cookie_service_odoo
+msgid "This website"
+msgstr "Este sitio web"
+
+#. module: myndaris_cookie_consent
+#: model:myndaris.cookie.service,name:myndaris_cookie_consent.cookie_service_tiktok
+msgid "TikTok"
+msgstr "TikTok"
+
+#. module: myndaris_cookie_consent
+#: model_terms:ir.ui.view,arch_db:myndaris_cookie_consent.res_config_settings_view_form
+msgid "To protect your server, each website records up to 60 answers a minute from the same internet address and 1,200 in total."
+msgstr "Para proteger tu servidor, cada sitio web registra como máximo 60 respuestas por minuto desde la misma dirección de internet y 1.200 en total."
+
+#. module: myndaris_cookie_consent
+#: model:myndaris.cookie.service,name:myndaris_cookie_consent.cookie_service_twitch
+msgid "Twitch"
+msgstr "Twitch"
+
+#. module: myndaris_cookie_consent
+#: model:myndaris.cookie.service,cookie_duration:myndaris_cookie_consent.cookie_service_clarity
+#: model:myndaris.cookie.service,cookie_duration:myndaris_cookie_consent.cookie_service_hotjar
+#: model:myndaris.cookie.service,cookie_duration:myndaris_cookie_consent.cookie_service_linkedin
+#: model:myndaris.cookie.service,cookie_duration:myndaris_cookie_consent.cookie_service_pinterest
+msgid "Up to 1 year"
+msgstr "Hasta 1 año"
+
+#. module: myndaris_cookie_consent
+#: model:myndaris.cookie.service,cookie_duration:myndaris_cookie_consent.cookie_service_dailymotion
+#: model:myndaris.cookie.service,cookie_duration:myndaris_cookie_consent.cookie_service_google_ads
+#: model:myndaris.cookie.service,cookie_duration:myndaris_cookie_consent.cookie_service_google_maps
+#: model:myndaris.cookie.service,cookie_duration:myndaris_cookie_consent.cookie_service_matomo
+#: model:myndaris.cookie.service,cookie_duration:myndaris_cookie_consent.cookie_service_microsoft_ads
+#: model:myndaris.cookie.service,cookie_duration:myndaris_cookie_consent.cookie_service_tiktok
+msgid "Up to 13 months"
+msgstr "Hasta 13 meses"
+
+#. module: myndaris_cookie_consent
+#: model:myndaris.cookie.service,cookie_duration:myndaris_cookie_consent.cookie_service_google_analytics
+#: model:myndaris.cookie.service,cookie_duration:myndaris_cookie_consent.cookie_service_vimeo
+#: model:myndaris.cookie.service,cookie_duration:myndaris_cookie_consent.cookie_service_x
+#: model:myndaris.cookie.service,cookie_duration:myndaris_cookie_consent.cookie_service_youtube
+msgid "Up to 2 years"
+msgstr "Hasta 2 años"
+
+#. module: myndaris_cookie_consent
+#: model:myndaris.cookie.service,cookie_duration:myndaris_cookie_consent.cookie_service_meta
+msgid "Up to 3 months"
+msgstr "Hasta 3 meses"
+
+#. module: myndaris_cookie_consent
+#: model:myndaris.cookie.service,cookie_duration:myndaris_cookie_consent.cookie_service_hubspot
+msgid "Up to 6 months"
+msgstr "Hasta 6 meses"
+
+#. module: myndaris_cookie_consent
+#: model:myndaris.cookie.service,cookie_duration:myndaris_cookie_consent.cookie_service_intercom
+msgid "Up to 9 months"
+msgstr "Hasta 9 meses"
+
+#. module: myndaris_cookie_consent
+#: model:myndaris.cookie.service,name:myndaris_cookie_consent.cookie_service_vimeo
+msgid "Vimeo"
+msgstr "Vimeo"
+
+#. module: myndaris_cookie_consent
+#: model_terms:ir.ui.view,arch_db:myndaris_cookie_consent.res_config_settings_view_form
+msgid "Visitors are not asked about the categories that you turn off, and their services stay blocked."
+msgstr "A los visitantes no se les pregunta por las categorías que desactives, y sus servicios siguen bloqueados."
+
+#. module: myndaris_cookie_consent
+#. odoo-python
+#: code:addons/myndaris_cookie_consent/models/website.py:0
+#, python-format
+msgid "Visitors must be asked again after 1 to %s days."
+msgstr "Hay que volver a preguntar a los visitantes en un plazo de entre 1 y %s días."
+
+#. module: myndaris_cookie_consent
+#. odoo-python
+#: code:addons/myndaris_cookie_consent/models/website.py:0
+#: model_terms:ir.ui.view,arch_db:myndaris_cookie_consent.website_view_form_texts
+msgid "We use cookies"
+msgstr "Usamos cookies"
+
+#. module: myndaris_cookie_consent
+#. odoo-python
+#: code:addons/myndaris_cookie_consent/models/website.py:0
+msgid "We use our own and third-party cookies for the website to work and, only if you accept them, to remember your preferences, obtain statistics and show marketing content. You can accept them, reject them or choose, and change your mind at any time."
+msgstr "Usamos cookies propias y de terceros para que el sitio web funcione y, solo si las aceptas, para recordar tus preferencias, obtener estadísticas y mostrar contenido de marketing. Puedes aceptarlas, rechazarlas o elegir, y cambiar de opinión cuando quieras."
+
+#. module: myndaris_cookie_consent
+#: model:ir.model,name:myndaris_cookie_consent.model_website
+#: model:ir.model.fields,field_description:myndaris_cookie_consent.field_myndaris_cookie_consent__website_id
+#: model:ir.model.fields,field_description:myndaris_cookie_consent.field_myndaris_cookie_service__website_id
+msgid "Website"
+msgstr "Sitio web"
+
+#. module: myndaris_cookie_consent
+#: model:ir.model.fields,field_description:myndaris_cookie_consent.field_myndaris_cookie_service__keywords
+msgid "Words in the Code"
+msgstr "Palabras en el código"
+
+#. module: myndaris_cookie_consent
+#: model:myndaris.cookie.service,name:myndaris_cookie_consent.cookie_service_x
+msgid "X"
+msgstr "X"
+
+#. module: myndaris_cookie_consent
+#: model:myndaris.cookie.service,name:myndaris_cookie_consent.cookie_service_youtube
+msgid "YouTube"
+msgstr "YouTube"
+
+#. module: myndaris_cookie_consent
+#: model_terms:ir.ui.view,arch_db:myndaris_cookie_consent.banner
+msgid "Your answer about cookies has been saved."
+msgstr "Se ha guardado tu respuesta sobre las cookies."
+
+#. module: myndaris_cookie_consent
+#: model_terms:ir.ui.view,arch_db:myndaris_cookie_consent.banner
+msgid "Your last answer: <span class=\"o_mcc_record_date\"/>"
+msgstr "Tu última respuesta: <span class=\"o_mcc_record_date\"/>"
+
+#. module: myndaris_cookie_consent
+#: model_terms:ir.ui.view,arch_db:myndaris_cookie_consent.cookie_service_view_form
+msgid "_ga, _ga_*"
+msgstr "_ga, _ga_*"
+
+#. module: myndaris_cookie_consent
+#: model_terms:ir.ui.view,arch_db:myndaris_cookie_consent.cookie_service_view_form
+msgid "e.g. Google Analytics"
+msgstr "p. ej., Google Analytics"
+
+#. module: myndaris_cookie_consent
+#: model_terms:ir.ui.view,arch_db:myndaris_cookie_consent.cookie_service_view_form
+msgid "e.g. Up to 2 years"
+msgstr "p. ej., Hasta 2 años"
+
+#. module: myndaris_cookie_consent
+#: model_terms:ir.ui.view,arch_db:myndaris_cookie_consent.cookie_service_view_form
+msgid "example.com\nexample.com/maps"
+msgstr "ejemplo.com\nejemplo.com/maps"
