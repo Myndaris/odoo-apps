@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="withdrawal_request_view_list" model="ir.ui.view">
+        <field name="name">myndaris.withdrawal.request.list</field>
+        <field name="model">myndaris.withdrawal.request</field>
+        <field name="arch" type="xml">
+            <list create="0" decoration-bf="state == 'new'" decoration-muted="state in ('done', 'rejected')">
+                <field name="name"/>
+                <field name="submitted_at"/>
+                <field name="customer_name"/>
+                <field name="email"/>
+                <field name="order_reference"/>
+                <field name="order_id" optional="show"/>
+                <field name="website_id" groups="website.group_multi_website" optional="hide"/>
+                <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+                <field name="is_late" optional="show"/>
+                <field name="user_id" widget="many2one_avatar_user" optional="show"/>
+                <field name="activity_ids" widget="list_activity" optional="show"/>
+                <field name="state" widget="badge" decoration-info="state == 'new'"
+                       decoration-warning="state == 'in_progress'" decoration-success="state == 'done'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="withdrawal_request_view_form" model="ir.ui.view">
+        <field name="name">myndaris.withdrawal.request.form</field>
+        <field name="model">myndaris.withdrawal.request</field>
+        <field name="arch" type="xml">
+            <form create="0">
+                <field name="company_id" invisible="1"/>
+                <header>
+                    <button name="action_start" type="object" string="Start" class="btn-primary"
+                            invisible="state != 'new'"/>
+                    <button name="action_done" type="object" string="Mark as Done" class="btn-primary"
+                            invisible="state != 'in_progress'"/>
+                    <button name="action_done" type="object" string="Mark as Done"
+                            invisible="state != 'new'"/>
+                    <button name="action_reject" type="object" string="Not Applicable"
+                            invisible="state not in ('new', 'in_progress')"/>
+                    <button name="action_reopen" type="object" string="Reopen"
+                            invisible="state not in ('done', 'rejected')"/>
+                    <button name="action_send_acknowledgement" type="object"
+                            string="Resend Acknowledgement"
+                            confirm="The acknowledgement of receipt will be sent to the customer with all their comments. Read them first if you do not know the customer."/>
+                    <field name="state" widget="statusbar" statusbar_visible="new,in_progress,done"/>
+                </header>
+                <div class="alert alert-warning" role="alert" invisible="order_id">
+                    No order matches the number and the email address given by the customer. Check them and set the order below.
+                </div>
+                <div class="alert alert-warning" role="alert" invisible="not is_late">
+                    The request was sent after the estimated end of the withdrawal period. Check whether the withdrawal applies.
+                </div>
+                <div class="alert alert-danger" role="alert" invisible="acknowledged_at">
+                    The acknowledgement of receipt was not sent automatically: there was a problem, or too many requests arrived in a short time. Check the request and use the button above to send it.
+                </div>
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="name"/></h1>
+                    </div>
+                    <group>
+                        <group string="Customer Statement">
+                            <field name="submitted_at"/>
+                            <field name="customer_name"/>
+                            <field name="email" widget="email"/>
+                            <field name="email_matches_order"/>
+                            <field name="order_reference"/>
+                            <field name="details"/>
+                            <field name="acknowledged_at"/>
+                        </group>
+                        <group string="Follow-up">
+                            <field name="order_id" options="{'no_create': True}"/>
+                            <field name="partner_id" invisible="not order_id"/>
+                            <field name="deadline"/>
+                            <field name="is_late" invisible="1"/>
+                            <field name="user_id" widget="many2one_avatar_user"/>
+                            <field name="website_id" groups="website.group_multi_website"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="withdrawal_request_view_search" model="ir.ui.view">
+        <field name="name">myndaris.withdrawal.request.search</field>
+        <field name="model">myndaris.withdrawal.request</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name" string="Request"
+                       filter_domain="['|', '|', ('name', 'ilike', self), ('order_reference', 'ilike', self), ('order_id', 'ilike', self)]"/>
+                <field name="customer_name"
+                       filter_domain="['|', ('customer_name', 'ilike', self), ('email', 'ilike', self)]"/>
+                <field name="user_id"/>
+                <filter name="my_requests" string="My Requests" domain="[('user_id', '=', uid)]"/>
+                <separator/>
+                <filter name="open" string="Open" domain="[('state', 'in', ('new', 'in_progress'))]"/>
+                <filter name="closed" string="Closed" domain="[('state', 'in', ('done', 'rejected'))]"/>
+                <separator/>
+                <filter name="no_order" string="Without Order" domain="[('order_id', '=', False)]"/>
+                <filter name="late" string="After the Estimated Period" domain="[('is_late', '=', True)]"/>
+                <separator/>
+                <filter name="submitted_at" string="Submitted On" date="submitted_at"/>
+                <group expand="0" string="Group By">
+                    <filter name="group_state" string="Status" context="{'group_by': 'state'}"/>
+                    <filter name="group_user" string="Responsible" context="{'group_by': 'user_id'}"/>
+                    <filter name="group_website" string="Website" context="{'group_by': 'website_id'}"
+                            groups="website.group_multi_website"/>
+                    <filter name="group_submitted_at" string="Submitted On"
+                            context="{'group_by': 'submitted_at:month'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="withdrawal_request_action" model="ir.actions.act_window">
+        <field name="name">Withdrawal Requests</field>
+        <field name="res_model">myndaris.withdrawal.request</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{'search_default_open': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                No withdrawal requests yet
+            </p>
+            <p>
+                The withdrawals that your customers submit on the website are listed here.
+            </p>
+        </field>
+    </record>
+
+    <menuitem id="menu_withdrawal_request_ecommerce"
+        name="Withdrawal Requests"
+        parent="website_sale.menu_orders"
+        action="withdrawal_request_action"
+        sequence="10"/>
+
+    <menuitem id="menu_withdrawal_request_sale"
+        name="Withdrawal Requests"
+        parent="sale.sale_order_menu"
+        action="withdrawal_request_action"
+        groups="sales_team.group_sale_salesman"
+        sequence="25"/>
+
+</odoo>

@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Own views with a low priority, only used by the action of this module. -->
+    <record id="resource_calendar_leaves_view_list" model="ir.ui.view">
+        <field name="name">resource.calendar.leaves.list.myndaris.business.hours</field>
+        <field name="model">resource.calendar.leaves</field>
+        <field name="priority">100</field>
+        <field name="arch" type="xml">
+            <list string="Closing Dates" default_order="date_from desc">
+                <field name="name" string="Internal Name"/>
+                <field name="business_hours_text"/>
+                <field name="date_from" string="From"/>
+                <field name="date_to" string="Until"/>
+                <field name="calendar_id" string="Working Schedule"/>
+                <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+                <field name="business_hours_notice" widget="boolean_toggle"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="resource_calendar_leaves_view_form" model="ir.ui.view">
+        <field name="name">resource.calendar.leaves.form.myndaris.business.hours</field>
+        <field name="model">resource.calendar.leaves</field>
+        <field name="priority">100</field>
+        <field name="arch" type="xml">
+            <form string="Closing Dates">
+                <sheet>
+                    <!-- Read-only, but saved as it is shown. -->
+                    <field name="company_id" invisible="1" force_save="1"/>
+                    <group>
+                        <group string="Closing Dates">
+                            <field name="date_from" string="From"/>
+                            <field name="date_to" string="Until"/>
+                            <field name="calendar_id" string="Working Schedule" options="{'no_create': True}"
+                                   placeholder="All the schedules of the company"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                            <field name="name" string="Internal Name" placeholder="Visitors do not see it"/>
+                        </group>
+                        <group string="Website">
+                            <field name="business_hours_text" placeholder="e.g. Summer holidays"/>
+                            <field name="business_hours_notice"/>
+                        </group>
+                    </group>
+                    <!-- One line each: a line break would be part of the text to translate. -->
+                    <p class="text-muted">These dates are normal days off of the working schedule: they also count as days off for the employees who use it.</p>
+                    <p class="text-muted">Check that your user has the same time zone as the working schedule. If not, these dates may not be the ones shown on the website.</p>
+                    <p class="text-muted">With the Time Off app, the closing dates cannot overlap the public holidays already written in Odoo. If there is one in the middle of your holidays, write them in two parts: before and after it.</p>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="resource_calendar_leaves_view_search" model="ir.ui.view">
+        <field name="name">resource.calendar.leaves.search.myndaris.business.hours</field>
+        <field name="model">resource.calendar.leaves</field>
+        <field name="priority">100</field>
+        <field name="arch" type="xml">
+            <search string="Closing Dates">
+                <field name="name" string="Internal Name"/>
+                <field name="business_hours_text"/>
+                <field name="calendar_id" string="Working Schedule"/>
+                <filter name="upcoming" string="Current and Upcoming"
+                        domain="[('date_to', '&gt;=', context_today().strftime('%Y-%m-%d'))]"/>
+                <filter name="with_notice" string="With Notice" domain="[('business_hours_notice', '=', True)]"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="business_closing_action" model="ir.actions.act_window">
+        <field name="name">Closing Dates</field>
+        <field name="res_model">resource.calendar.leaves</field>
+        <field name="view_mode">list,form</field>
+        <field name="view_ids" eval="[
+            (5, 0, 0),
+            (0, 0, {'view_mode': 'list', 'view_id': ref('resource_calendar_leaves_view_list')}),
+            (0, 0, {'view_mode': 'form', 'view_id': ref('resource_calendar_leaves_view_form')}),
+        ]"/>
+        <field name="search_view_id" ref="resource_calendar_leaves_view_search"/>
+        <field name="domain">[('resource_id', '=', False), ('time_type', '=', 'leave')]</field>
+        <field name="context">{'business_hours_closing': True, 'default_business_hours_notice': True, 'search_default_upcoming': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Add your holidays and closing dates</p>
+            <p>The opening hours block shows them, and a notice can be displayed at the top of your website.</p>
+        </field>
+    </record>
+
+    <menuitem id="business_closing_menu"
+        name="Closing Dates"
+        action="business_closing_action"
+        parent="website.menu_website_global_configuration"
+        sequence="43"
+        groups="base.group_system"/>
+
+</odoo>

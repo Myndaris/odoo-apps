@@ -1,0 +1,30 @@
+.o_myndaris_garan_link {
+    max-width: 100%;
+    // The label cannot be recoloured, and it always keeps its white background.
+    background-color: #FFFFFF;
+
+    img {
+        width: 260px;
+        max-width: 100%;
+        height: auto;
+    }
+
+    &:focus-visible {
+        outline: 2px solid currentColor;
+        outline-offset: 2px;
+    }
+}
+
+.o_myndaris_garan_dialog {
+    --modal-width: 600px;
+}
+
+.o_myndaris_garan_full img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.o_myndaris_notice_page .o_myndaris_notice {
+    max-width: 800px;
+}

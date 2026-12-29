@@ -1,0 +1,312 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* myndaris_lowest_price
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-24 00:00+0000\n"
+"PO-Revision-Date: 2026-12-24 00:00+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: myndaris_lowest_price
+#: model_terms:ir.ui.view,arch_db:myndaris_lowest_price.res_config_settings_view_form
+msgid ". Earlier prices are unknown: until the history covers the whole period, the shop shows \"Lowest price recorded since\" with that date. A reduction that was already active on that date shows no text until its price changes."
+msgstr ". Los precios anteriores no se conocen: hasta que el historial cubra todo el periodo, la tienda muestra «Precio más bajo registrado desde el» con esa fecha. Una rebaja que ya estaba activa ese día no muestra ningún texto hasta que cambie su precio."
+
+#. module: myndaris_lowest_price
+#: model:ir.model.fields,help:myndaris_lowest_price.field_myndaris_price_history__is_public
+msgid "Any visitor could get this price: its pricelist could be chosen in the shop or was the default one. The prices of the other pricelists are only shown to their customers."
+msgstr "Cualquier visitante podía tener este precio: su lista de precios se podía elegir en la tienda o era la predeterminada. Los precios de las demás listas solo se muestran a sus clientes."
+
+#. module: myndaris_lowest_price
+#: model:ir.model.fields,field_description:myndaris_lowest_price.field_myndaris_price_history__is_reduced
+msgid "Announced Reduction"
+msgstr "Rebaja anunciada"
+
+#. module: myndaris_lowest_price
+#: model_terms:ir.ui.view,arch_db:myndaris_lowest_price.price_history_view_search
+msgid "Announced Reductions"
+msgstr "Rebajas anunciadas"
+
+#. module: myndaris_lowest_price
+#: model:ir.model.fields,field_description:myndaris_lowest_price.field_myndaris_price_history__date_start
+#: model_terms:ir.ui.view,arch_db:myndaris_lowest_price.price_history_view_search
+msgid "Applied From"
+msgstr "Aplicado desde"
+
+#. module: myndaris_lowest_price
+#: model:ir.model.fields,field_description:myndaris_lowest_price.field_myndaris_price_history__date_end
+msgid "Applied Until"
+msgstr "Aplicado hasta"
+
+#. module: myndaris_lowest_price
+#: model:ir.model.fields,field_description:myndaris_lowest_price.field_myndaris_price_history__company_id
+msgid "Company"
+msgstr "Empresa"
+
+#. module: myndaris_lowest_price
+#: model:ir.model,name:myndaris_lowest_price.model_res_config_settings
+msgid "Config Settings"
+msgstr "Ajustes de configuración"
+
+#. module: myndaris_lowest_price
+#: model:ir.model.fields,field_description:myndaris_lowest_price.field_myndaris_price_history__create_uid
+msgid "Created by"
+msgstr "Creado por"
+
+#. module: myndaris_lowest_price
+#: model:ir.model.fields,field_description:myndaris_lowest_price.field_myndaris_price_history__create_date
+msgid "Created on"
+msgstr "Creado el"
+
+#. module: myndaris_lowest_price
+#: model:ir.model.fields,field_description:myndaris_lowest_price.field_myndaris_price_history__currency_id
+msgid "Currency"
+msgstr "Moneda"
+
+#. module: myndaris_lowest_price
+#: model_terms:ir.ui.view,arch_db:myndaris_lowest_price.price_history_view_search
+msgid "Current Prices"
+msgstr "Precios actuales"
+
+#. module: myndaris_lowest_price
+#: model:ir.model.fields,field_description:myndaris_lowest_price.field_myndaris_price_history__discount
+msgid "Discount (%)"
+msgstr "Descuento (%)"
+
+#. module: myndaris_lowest_price
+#: model:ir.model.fields,help:myndaris_lowest_price.field_myndaris_price_history__discount
+msgid "Discount of the pricelist rule that is shown to the customers."
+msgstr "Descuento de la regla de la lista de precios que se muestra a los clientes."
+
+#. module: myndaris_lowest_price
+#: model:ir.model.fields,field_description:myndaris_lowest_price.field_myndaris_price_history__display_name
+msgid "Display Name"
+msgstr "Nombre para mostrar"
+
+#. module: myndaris_lowest_price
+#: model:ir.actions.server,name:myndaris_lowest_price.ir_cron_record_prices_ir_actions_server
+msgid "eCommerce: record the online prices"
+msgstr "Comercio electrónico: registrar los precios online"
+
+#. module: myndaris_lowest_price
+#: model:ir.model.fields,help:myndaris_lowest_price.field_myndaris_price_history__product_id
+msgid "Empty for the price of a product whose variants are created on demand, without the extra prices of its attributes."
+msgstr "Vacío para el precio de un producto cuyas variantes se crean bajo demanda, sin los precios adicionales de sus atributos."
+
+#. module: myndaris_lowest_price
+#: model:ir.model.fields,help:myndaris_lowest_price.field_myndaris_price_history__date_end
+msgid "Empty for the current price."
+msgstr "Vacío para el precio actual."
+
+#. module: myndaris_lowest_price
+#: model:ir.model.fields,help:myndaris_lowest_price.field_myndaris_price_history__pricelist_id
+msgid "Empty when the website sells without pricelists."
+msgstr "Vacío cuando el sitio web vende sin listas de precios."
+
+#. module: myndaris_lowest_price
+#: model:ir.model.fields,field_description:myndaris_lowest_price.field_myndaris_price_history__id
+msgid "ID"
+msgstr "ID"
+
+#. module: myndaris_lowest_price
+#: model:ir.model.fields,field_description:myndaris_lowest_price.field_myndaris_price_history__write_uid
+msgid "Last Updated by"
+msgstr "Última actualización por"
+
+#. module: myndaris_lowest_price
+#: model:ir.model.fields,field_description:myndaris_lowest_price.field_myndaris_price_history__write_date
+msgid "Last Updated on"
+msgstr "Última actualización el"
+
+#. module: myndaris_lowest_price
+#: model_terms:ir.ui.view,arch_db:myndaris_lowest_price.res_config_settings_view_form
+msgid "Leave the text empty to use the default one, already translated. In your own text, {price} and {days} are replaced with their values."
+msgstr "Deja el texto vacío para usar el predeterminado, que ya está traducido. En tu propio texto, {price} y {days} se cambian por sus valores."
+
+#. module: myndaris_lowest_price
+#. odoo-python
+#: code:addons/myndaris_lowest_price/models/website.py:0
+#: model_terms:ir.ui.view,arch_db:myndaris_lowest_price.res_config_settings_view_form
+msgid "Lowest price in the {days} days before the reduction: {price}"
+msgstr "Precio más bajo en los {days} días anteriores a la rebaja: {price}"
+
+#. module: myndaris_lowest_price
+#: model:ir.model.fields,field_description:myndaris_lowest_price.field_res_config_settings__myndaris_lowest_price_days
+#: model:ir.model.fields,field_description:myndaris_lowest_price.field_website__myndaris_lowest_price_days
+msgid "Lowest Price Period (Days)"
+msgstr "Periodo del precio más bajo (días)"
+
+#. module: myndaris_lowest_price
+#. odoo-python
+#: code:addons/myndaris_lowest_price/models/website.py:0
+msgid "Lowest price recorded since {date}: {price}"
+msgstr "Precio más bajo registrado desde el {date}: {price}"
+
+#. module: myndaris_lowest_price
+#: model:ir.model.fields,field_description:myndaris_lowest_price.field_res_config_settings__myndaris_lowest_price_text
+#: model:ir.model.fields,field_description:myndaris_lowest_price.field_website__myndaris_lowest_price_text
+msgid "Lowest Price Text"
+msgstr "Texto del precio más bajo"
+
+#. module: myndaris_lowest_price
+#: model_terms:ir.actions.act_window,help:myndaris_lowest_price.price_history_action
+msgid "No prices recorded yet"
+msgstr "Todavía no hay precios registrados"
+
+#. module: myndaris_lowest_price
+#: model:ir.actions.act_window,name:myndaris_lowest_price.price_history_action_product_product
+#: model:ir.actions.act_window,name:myndaris_lowest_price.price_history_action_product_template
+#: model:ir.model,name:myndaris_lowest_price.model_myndaris_price_history
+msgid "Online Price History"
+msgstr "Historial de precios online"
+
+#. module: myndaris_lowest_price
+#: model_terms:ir.ui.view,arch_db:myndaris_lowest_price.res_config_settings_view_form
+msgid "Period (days)"
+msgstr "Periodo (días)"
+
+#. module: myndaris_lowest_price
+#: model:ir.model.fields,field_description:myndaris_lowest_price.field_myndaris_price_history__price
+msgid "Price"
+msgstr "Precio"
+
+#. module: myndaris_lowest_price
+#: model:ir.actions.act_window,name:myndaris_lowest_price.price_history_action
+#: model:ir.ui.menu,name:myndaris_lowest_price.menu_price_history
+#: model_terms:ir.ui.view,arch_db:myndaris_lowest_price.res_config_settings_view_form
+msgid "Price History"
+msgstr "Historial de precios"
+
+#. module: myndaris_lowest_price
+#: model:ir.model.fields,field_description:myndaris_lowest_price.field_res_config_settings__myndaris_price_history_start
+#: model:ir.model.fields,field_description:myndaris_lowest_price.field_website__myndaris_price_history_start
+msgid "Price History Start"
+msgstr "Inicio del historial de precios"
+
+#. module: myndaris_lowest_price
+#: model:ir.model.fields,help:myndaris_lowest_price.field_myndaris_price_history__price
+msgid "Price of one unit, with the taxes included or excluded as in the product or pricelist."
+msgstr "Precio de una unidad, con los impuestos incluidos o no, igual que en el producto o la lista de precios."
+
+#. module: myndaris_lowest_price
+#: model:ir.model,name:myndaris_lowest_price.model_product_pricelist
+#: model:ir.model.fields,field_description:myndaris_lowest_price.field_myndaris_price_history__pricelist_id
+#: model_terms:ir.ui.view,arch_db:myndaris_lowest_price.price_history_view_search
+msgid "Pricelist"
+msgstr "Lista de precios"
+
+#. module: myndaris_lowest_price
+#: model:ir.model,name:myndaris_lowest_price.model_product_pricelist_item
+msgid "Pricelist Rule"
+msgstr "Regla de la lista de precios"
+
+#. module: myndaris_lowest_price
+#: model_terms:ir.ui.view,arch_db:myndaris_lowest_price.res_config_settings_view_form
+msgid "Prices are recorded since"
+msgstr "Los precios se registran desde el"
+
+#. module: myndaris_lowest_price
+#: model:ir.model,name:myndaris_lowest_price.model_product_template
+#: model:ir.model.fields,field_description:myndaris_lowest_price.field_myndaris_price_history__product_tmpl_id
+#: model_terms:ir.ui.view,arch_db:myndaris_lowest_price.price_history_view_search
+msgid "Product"
+msgstr "Producto"
+
+#. module: myndaris_lowest_price
+#: model:ir.model,name:myndaris_lowest_price.model_product_template_attribute_value
+msgid "Product Template Attribute Value"
+msgstr "Valor de atributo de la plantilla de producto"
+
+#. module: myndaris_lowest_price
+#: model:ir.model,name:myndaris_lowest_price.model_product_product
+#: model:ir.model.fields,field_description:myndaris_lowest_price.field_myndaris_price_history__product_id
+#: model_terms:ir.ui.view,arch_db:myndaris_lowest_price.price_history_view_search
+msgid "Product Variant"
+msgstr "Variante de producto"
+
+#. module: myndaris_lowest_price
+#: model:ir.model.fields,field_description:myndaris_lowest_price.field_res_config_settings__myndaris_lowest_price_progressive
+#: model:ir.model.fields,field_description:myndaris_lowest_price.field_website__myndaris_lowest_price_progressive
+msgid "Progressive Reductions"
+msgstr "Rebajas progresivas"
+
+#. module: myndaris_lowest_price
+#: model:ir.model.fields,field_description:myndaris_lowest_price.field_myndaris_price_history__is_public
+msgid "Public Price"
+msgstr "Precio público"
+
+#. module: myndaris_lowest_price
+#: model_terms:ir.ui.view,arch_db:myndaris_lowest_price.res_config_settings_view_form
+msgid "Shop - Lowest Price Before a Reduction"
+msgstr "Tienda - Precio más bajo antes de una rebaja"
+
+#. module: myndaris_lowest_price
+#: model:ir.model.fields,field_description:myndaris_lowest_price.field_res_config_settings__myndaris_lowest_price_in_shop
+#: model:ir.model.fields,field_description:myndaris_lowest_price.field_website__myndaris_lowest_price_in_shop
+msgid "Show It in Product Lists"
+msgstr "Mostrarlo en los listados de productos"
+
+#. module: myndaris_lowest_price
+#: model:ir.model.fields,field_description:myndaris_lowest_price.field_res_config_settings__myndaris_lowest_price_enabled
+#: model:ir.model.fields,field_description:myndaris_lowest_price.field_website__myndaris_lowest_price_enabled
+msgid "Show the Lowest Price"
+msgstr "Mostrar el precio más bajo"
+
+#. module: myndaris_lowest_price
+#: model_terms:ir.ui.view,arch_db:myndaris_lowest_price.res_config_settings_view_form
+msgid "Show the lowest price of the previous days next to the crossed-out price on the product page"
+msgstr "Muestra el precio más bajo de los días anteriores junto al precio tachado en la ficha del producto"
+
+#. module: myndaris_lowest_price
+#: model_terms:ir.ui.view,arch_db:myndaris_lowest_price.res_config_settings_view_form
+msgid "Text"
+msgstr "Texto"
+
+#. module: myndaris_lowest_price
+#. odoo-python
+#: code:addons/myndaris_lowest_price/models/website.py:0
+msgid "The lowest price period must be between 30 and 365 days."
+msgstr "El periodo del precio más bajo debe estar entre 30 y 365 días."
+
+#. module: myndaris_lowest_price
+#. odoo-python
+#: code:addons/myndaris_lowest_price/models/website.py:0
+msgid "The lowest price text must contain {price}, which is replaced with the price."
+msgstr "El texto del precio más bajo debe contener {price}, que se cambia por el precio."
+
+#. module: myndaris_lowest_price
+#: model_terms:ir.actions.act_window,help:myndaris_lowest_price.price_history_action
+msgid "The prices of the published products are recorded automatically each time they change."
+msgstr "Los precios de los productos publicados se registran solos cada vez que cambian."
+
+#. module: myndaris_lowest_price
+#: model:ir.model.fields,help:myndaris_lowest_price.field_myndaris_price_history__is_reduced
+msgid "The shop showed this price as a reduction, with a higher price crossed out."
+msgstr "La tienda mostró este precio como rebaja, con un precio más alto tachado."
+
+#. module: myndaris_lowest_price
+#: model:ir.model,name:myndaris_lowest_price.model_website
+#: model:ir.model.fields,field_description:myndaris_lowest_price.field_myndaris_price_history__website_id
+#: model_terms:ir.ui.view,arch_db:myndaris_lowest_price.price_history_view_search
+msgid "Website"
+msgstr "Sitio web"
+
+#. module: myndaris_lowest_price
+#: model_terms:ir.ui.view,arch_db:myndaris_lowest_price.res_config_settings_view_form
+msgid "When a reduction gets bigger without interruption, keep the lowest price from before the first reduction. Use it only if the law of your country allows it (Article 6a(5) of Directive 98/6/EC)."
+msgstr "Cuando una rebaja aumenta sin interrupción, mantiene el precio más bajo de antes de la primera rebaja. Úsalo solo si la ley de tu país lo permite (artículo 6 bis, apartado 5, de la Directiva 98/6/CE)."
+
+#. module: myndaris_lowest_price
+#. odoo-python
+#: code:addons/myndaris_lowest_price/models/price_history.py:0
+msgid "You cannot delete the current price of a product. Only past prices recorded by mistake can be deleted."
+msgstr "No puedes borrar el precio actual de un producto. Solo se pueden borrar precios anteriores que se registraron por error."

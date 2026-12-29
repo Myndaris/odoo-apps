@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- The notice is also rendered (hidden) before the holiday starts, so that the page can show it
+         at the right moment. It must be a previous sibling of the content of the page: the style
+         sheet uses it to hide the buttons to buy. -->
+    <template id="vacation_notice" name="Shop Holiday Notice">
+        <t t-set="vacation_notice" t-value="website._myndaris_get_vacation_notice()"/>
+        <div t-if="vacation_notice"
+             t-attf-class="o_myndaris_vacation o_myndaris_vacation_{{vacation_notice['mode']}} o_not_editable container pt-3 {{'' if vacation_notice['active'] else 'd-none'}}"
+             t-att-data-start="vacation_notice['start']"
+             t-att-data-end="vacation_notice['end']"
+             contenteditable="false"
+             role="status">
+            <div class="alert alert-warning mb-0">
+                <i class="fa fa-calendar me-2" aria-hidden="true"/>
+                <span class="o_myndaris_vacation_text" t-out="vacation_notice['text']"/>
+            </div>
+        </div>
+    </template>
+
+    <!-- Shop -->
+    <template id="products" inherit_id="website_sale.products" name="Shop Holiday Notice (Shop)">
+        <xpath expr="//div[@id='oe_structure_website_sale_products_1']" position="before">
+            <t t-call="myndaris_shop_vacation.vacation_notice"/>
+        </xpath>
+    </template>
+
+    <template id="product" inherit_id="website_sale.product" name="Shop Holiday Notice (Product)">
+        <xpath expr="//div[@id='oe_structure_website_sale_product_1']" position="before">
+            <t t-call="myndaris_shop_vacation.vacation_notice"/>
+        </xpath>
+    </template>
+
+    <!-- Cart, delivery, extra step and payment -->
+    <template id="checkout_layout" inherit_id="website_sale.checkout_layout" name="Shop Holiday Notice (Checkout)">
+        <xpath expr="//div[hasclass('o_website_sale_checkout')]" position="before">
+            <t t-if="xmlid != 'website_sale.confirmation'"
+               t-call="myndaris_shop_vacation.vacation_notice"/>
+        </xpath>
+    </template>
+
+    <template id="address" inherit_id="website_sale.address" name="Shop Holiday Notice (Address)">
+        <xpath expr="//div[hasclass('o_wsale_address_fill')]" position="before">
+            <t t-call="myndaris_shop_vacation.vacation_notice"/>
+        </xpath>
+    </template>
+
+    <!-- The order is already placed: only say when it ships -->
+    <template id="confirmation" inherit_id="website_sale.confirmation" name="Shop Holiday Line (Confirmation)">
+        <xpath expr="//div[@id='oe_structure_website_sale_confirmation_1']" position="before">
+            <t t-if="order.state == 'sale' or tx_sudo.state in ('pending', 'authorized', 'done')">
+                <t t-set="vacation_note" t-value="order._myndaris_get_vacation_note()"/>
+                <p t-if="vacation_note"
+                   class="o_myndaris_vacation_note o_not_editable alert alert-warning"
+                   contenteditable="false"
+                   t-out="vacation_note"/>
+            </t>
+        </xpath>
+    </template>
+
+</odoo>

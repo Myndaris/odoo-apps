@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Product page -->
+    <template id="product" inherit_id="website_sale.product" name="Legal Guarantee Notice and GARAN Label">
+        <xpath expr="//div[@id='product_details']//t[@t-call='website_sale.product_accordion']" position="before">
+            <t t-if="website.myndaris_guarantee_enabled">
+                <t t-set="garan" t-value="product._myndaris_get_garan_values()"/>
+                <t t-set="show_guarantee_notice" t-value="website.myndaris_guarantee_on_product and product._myndaris_is_goods()"/>
+                <div t-if="garan or show_guarantee_notice" class="o_not_editable d-flex flex-column align-items-start gap-3 my-3">
+                    <t t-if="garan" t-call="myndaris_legal_guarantee_notice.garan_link"/>
+                    <t t-if="show_guarantee_notice" t-call="myndaris_legal_guarantee_notice.notice_link"/>
+                </div>
+            </t>
+        </xpath>
+    </template>
+
+    <!--
+        Next to the button that places the order. Article 8(2) of Directive 2011/83/EU: the consumer
+        has to be aware of the GARAN label (Article 6(1), point (la)) directly before the order.
+        The cart shows the labels on its lines, since it is refreshed when they change.
+    -->
+    <template id="order_guarantees" name="Legal Guarantee of the Order">
+        <t t-if="website.myndaris_guarantee_enabled and website_sale_order">
+            <t t-set="garan_products" t-value="website_sale_order._myndaris_get_garan_products() if show_garan_labels else []"/>
+            <t t-set="show_guarantee_notice" t-value="website.myndaris_guarantee_in_checkout and website_sale_order._myndaris_has_goods()"/>
+            <div t-if="garan_products or show_guarantee_notice" class="o_not_editable pt-4">
+                <div t-foreach="garan_products" t-as="garan_product" class="mb-3">
+                    <t t-set="garan" t-value="garan_product._myndaris_get_garan_values()"/>
+                    <div class="small mb-1" t-out="garan['name']"/>
+                    <t t-call="myndaris_legal_guarantee_notice.garan_link"/>
+                </div>
+                <t t-if="show_guarantee_notice" t-call="myndaris_legal_guarantee_notice.notice_link"/>
+            </div>
+        </t>
+    </template>
+
+    <template id="navigation_buttons" inherit_id="website_sale.navigation_buttons" name="Legal Guarantee Before Ordering">
+        <xpath expr="//t[@t-set='step_specific_values']" position="after">
+            <t t-if="xmlid == 'website_sale.payment'" t-call="myndaris_legal_guarantee_notice.order_guarantees">
+                <t t-set="show_garan_labels" t-value="True"/>
+            </t>
+        </xpath>
+    </template>
+
+    <!-- In the cart, the express payment buttons also place the order: the notice goes before them. -->
+    <template id="checkout_layout" inherit_id="website_sale.checkout_layout" name="Legal Guarantee in the Cart">
+        <xpath expr="//div[@id='o_cart_summary']//t[@t-call='payment.express_checkout']" position="before">
+            <t t-call="myndaris_legal_guarantee_notice.order_guarantees">
+                <t t-set="show_garan_labels" t-value="False"/>
+            </t>
+        </xpath>
+    </template>
+
+    <!-- Lines of the cart -->
+    <template id="cart_lines" inherit_id="website_sale.cart_lines" name="GARAN Label in the Cart">
+        <xpath expr="//div[@name='o_wsale_cart_line_button_container']" position="before">
+            <t t-if="website.myndaris_guarantee_enabled">
+                <!-- The products chosen in a combo do not have a row of their own, its optional products do. -->
+                <t t-foreach="(line.linked_line_ids.filtered('combo_item_id') if line.product_type == 'combo' else line).product_id.product_tmpl_id" t-as="garan_product">
+                    <t t-set="garan" t-value="garan_product._myndaris_get_garan_values()"/>
+                    <div t-if="garan" class="my-2">
+                        <t t-call="myndaris_legal_guarantee_notice.garan_link"/>
+                    </div>
+                </t>
+            </t>
+        </xpath>
+    </template>
+
+</odoo>

@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.myndaris.free.shipping.bar</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="website_sale.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <block id="sale_shipping_settings" position="after">
+                <block title="Free Shipping Bar" id="myndaris_free_shipping_bar_settings">
+                    <setting id="myndaris_fsb_display" help="Show in the cart how much is left to get free shipping">
+                        <field name="myndaris_fsb_enabled"/>
+                        <div class="content-group" invisible="not myndaris_fsb_enabled">
+                            <field name="myndaris_fsb_has_threshold" invisible="1"/>
+                            <div class="alert alert-warning mt16 mb-0" role="alert" invisible="myndaris_fsb_has_threshold">
+                                The bar is not visible yet: no published delivery method of this website has a price and the option "Free if order amount is above".
+                            </div>
+                            <div class="text-muted mt8">
+                                The amount comes from the option "Free if order amount is above" of your delivery methods.
+                            </div>
+                            <div class="mt8">
+                                <button type="action" name="%(delivery.action_delivery_carrier_form)d" string="Delivery Methods" class="btn-link" icon="oi-arrow-right"/>
+                            </div>
+                            <div class="mt8">
+                                <field name="myndaris_fsb_without_address"/>
+                                <label for="myndaris_fsb_without_address" class="o_light_label"/>
+                                <div class="text-muted">
+                                    The country is estimated and, if the method is limited to some places, a note says that it depends on the address.
+                                </div>
+                            </div>
+                        </div>
+                    </setting>
+                    <setting id="myndaris_fsb_texts" string="Texts" invisible="not myndaris_fsb_enabled" help="Leave them empty to use the default texts, available in English and Spanish.">
+                        <div class="content-group">
+                            <div class="mt16">
+                                <label for="myndaris_fsb_text_missing" string="While an amount is left" class="o_light_label"/>
+                                <field name="myndaris_fsb_text_missing" class="w-100" placeholder="Add {amount} more to get free shipping."/>
+                            </div>
+                            <div class="mt8">
+                                <label for="myndaris_fsb_text_reached" string="When shipping is free" class="o_light_label"/>
+                                <field name="myndaris_fsb_text_reached" class="w-100" placeholder="Your order gets free shipping."/>
+                            </div>
+                            <div class="text-muted mt8">
+                                {amount} is replaced with the amount that is left, and {method} with the name of the delivery method.
+                            </div>
+                            <div class="mt8" invisible="website_language_count &lt; 2">
+                                <button type="object" name="action_myndaris_fsb_translate_texts" string="Translate the texts" class="btn-link" icon="oi-arrow-right"/>
+                            </div>
+                        </div>
+                    </setting>
+                    <setting id="myndaris_fsb_colors" string="Colors" invisible="not myndaris_fsb_enabled" help="Colors of the free shipping bar">
+                        <div class="content-group">
+                            <div class="row mt16">
+                                <label for="myndaris_fsb_background_color" string="Background" class="o_light_label col-6"/>
+                                <field name="myndaris_fsb_background_color" widget="color" class="col-6"/>
+                            </div>
+                            <div class="row mt8">
+                                <label for="myndaris_fsb_text_color" string="Text" class="o_light_label col-6"/>
+                                <field name="myndaris_fsb_text_color" widget="color" class="col-6"/>
+                            </div>
+                            <div class="row mt8">
+                                <label for="myndaris_fsb_bar_color" string="Bar" class="o_light_label col-6"/>
+                                <field name="myndaris_fsb_bar_color" widget="color" class="col-6"/>
+                            </div>
+                            <field name="myndaris_fsb_low_contrast" invisible="1"/>
+                            <div class="alert alert-warning mt16 mb-0" role="alert" invisible="not myndaris_fsb_low_contrast">
+                                The text is hard to read on this background. Choose colors with more contrast.
+                            </div>
+                        </div>
+                    </setting>
+                </block>
+            </block>
+        </field>
+    </record>
+
+</odoo>

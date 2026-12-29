@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.myndaris.contact.buttons</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="website.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//block[@id='website_email_marketing']" position="after">
+                <block title="Contact Buttons" id="myndaris_contact_buttons_settings" invisible="not website_id">
+                    <setting id="contact_buttons_enabled_setting"
+                             help="Show floating WhatsApp, phone and email buttons on this website">
+                        <field name="contact_buttons_enabled"/>
+                        <div class="mt8" invisible="not contact_buttons_enabled">
+                            <button type="action" name="%(myndaris_contact_buttons.contact_button_action)d"
+                                    string="Choose the buttons and their order" class="btn-link" icon="oi-arrow-right"/>
+                        </div>
+                    </setting>
+                    <setting id="contact_buttons_look_setting" string="Position"
+                             help="Choose the left side if another button, such as the live chat, is already on the right."
+                             invisible="not contact_buttons_enabled">
+                        <div class="content-group">
+                            <div class="row mt16">
+                                <label class="o_light_label col-lg-5" for="contact_buttons_position" string="Corner"/>
+                                <field name="contact_buttons_position" class="col-lg-7" required="contact_buttons_enabled"/>
+                            </div>
+                            <div class="row mt8">
+                                <label class="o_light_label col-lg-5" for="contact_buttons_offset" string="Distance to the bottom (px)"/>
+                                <field name="contact_buttons_offset" class="col-lg-2"/>
+                            </div>
+                            <div class="mt8">
+                                <field name="contact_buttons_show_labels"/>
+                                <label class="o_light_label" for="contact_buttons_show_labels" string="Show the text next to the icon"/>
+                            </div>
+                        </div>
+                    </setting>
+                    <setting id="contact_buttons_hours_setting" string="Hide Outside Opening Hours"
+                             help="Hide the buttons outside this working schedule and on its days off. It needs the start and end time of each day. Without them, or if it is empty, they are always visible. It is separate from any other opening hours shown on the website: choose the same working schedule, so that the same closing dates count."
+                             invisible="not contact_buttons_enabled">
+                        <div class="content-group">
+                            <field name="website_company_id" invisible="1"/>
+                            <field name="contact_buttons_calendar_id"
+                                   options="{'no_quick_create': True}"
+                                   domain="[('company_id', 'in', [website_company_id, False]), ('flexible_hours', '=', False)]"
+                                   placeholder="Always visible"/>
+                        </div>
+                    </setting>
+                </block>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

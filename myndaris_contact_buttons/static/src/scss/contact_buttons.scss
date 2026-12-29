@@ -1,0 +1,88 @@
+.o_myndaris_contact_buttons {
+    position: fixed;
+    // Above the content of the page. Below the header (1000 when it is transparent, and the menu of
+    // small screens is inside it), sticky bars (1020), dialogs, popups and the cookies bar (1055).
+    z-index: 990;
+
+    ul {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    &.o_myndaris_contact_buttons_right {
+        right: 16px;
+
+        ul {
+            align-items: flex-end;
+        }
+    }
+
+    &.o_myndaris_contact_buttons_left {
+        left: 16px;
+
+        ul {
+            align-items: flex-start;
+        }
+    }
+
+    .o_myndaris_contact_button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        min-width: 48px;
+        height: 48px;
+        border-radius: 24px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+        font-size: 16px;
+        line-height: 1;
+        text-decoration: none;
+        transition: filter 0.2s;
+
+        .fa {
+            font-size: 24px;
+        }
+
+        &:hover {
+            filter: brightness(90%);
+        }
+
+        &:focus-visible {
+            outline: 3px solid currentColor;
+            outline-offset: -5px;
+        }
+
+        &.o_myndaris_contact_button_labelled {
+            padding: 0 18px 0 14px;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .o_myndaris_contact_button {
+            transition: none;
+        }
+    }
+}
+
+// The page layouts other than "full" give a width and margins to every child of #wrapwrap.
+#wrapwrap > .o_myndaris_contact_buttons {
+    width: auto;
+    max-width: none;
+    margin: 0 0 env(safe-area-inset-bottom);
+}
+
+// Leave room for the "Cookie settings" button of `myndaris_cookie_consent`, if it is installed: it is
+// in the bottom left corner of the pages without a footer.
+body:has(.o_mcc_reopen:not([hidden])) #wrapwrap > .o_myndaris_contact_buttons_left {
+    margin-bottom: calc(3rem + env(safe-area-inset-bottom));
+}
+
+// The sidebar header is a fixed column at the left on large screens.
+@if o-website-value('header-template') == 'sidebar' {
+    @include media-breakpoint-up(lg) {
+        #wrapwrap:has(> header) > .o_myndaris_contact_buttons_left {
+            left: calc(16px + #{o-website-value('sidebar-width')});
+        }
+    }
+}

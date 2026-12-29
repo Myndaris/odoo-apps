@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="contact_button_view_list" model="ir.ui.view">
+        <field name="name">myndaris.contact.button.list</field>
+        <field name="model">myndaris.contact.button</field>
+        <field name="arch" type="xml">
+            <list string="Contact Buttons">
+                <field name="sequence" widget="handle"/>
+                <field name="display_name" string="Button"/>
+                <field name="button_type"/>
+                <field name="phone"/>
+                <field name="email"/>
+                <field name="follow_schedule" optional="show"/>
+                <field name="website_id" groups="website.group_multi_website"/>
+                <field name="active" widget="boolean_toggle"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="contact_button_view_form" model="ir.ui.view">
+        <field name="name">myndaris.contact.button.form</field>
+        <field name="model">myndaris.contact.button</field>
+        <field name="arch" type="xml">
+            <form string="Contact Button">
+                <sheet>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <field name="active" invisible="1"/>
+                    <group>
+                        <group string="Button">
+                            <field name="button_type" widget="radio"/>
+                            <field name="phone" invisible="button_type == 'email'"
+                                   required="button_type != 'email'" placeholder="+34 600 000 000"/>
+                            <field name="email" invisible="button_type != 'email'"
+                                   required="button_type == 'email'" placeholder="hello@example.com"/>
+                            <field name="name" placeholder="Standard text in the language of the visitor"/>
+                        </group>
+                        <group string="Appearance and Visibility">
+                            <field name="background_color" widget="color"/>
+                            <field name="icon_color" widget="color"/>
+                            <field name="follow_schedule"/>
+                            <field name="website_id" options="{'no_create': True}" placeholder="All websites"
+                                   groups="website.group_multi_website"/>
+                        </group>
+                    </group>
+                    <group string="Message" invisible="button_type == 'phone'">
+                        <field name="with_message"/>
+                        <field name="message" invisible="not with_message"
+                               placeholder="Hello, I am writing about {page}: {url}"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="contact_button_view_search" model="ir.ui.view">
+        <field name="name">myndaris.contact.button.search</field>
+        <field name="model">myndaris.contact.button</field>
+        <field name="arch" type="xml">
+            <search string="Contact Buttons">
+                <field name="name"/>
+                <field name="phone"/>
+                <field name="email"/>
+                <field name="website_id" groups="website.group_multi_website"/>
+                <filter name="inactive" string="Archived" domain="[('active', '=', False)]"/>
+                <group expand="0" string="Group By">
+                    <filter name="group_by_type" string="Type" context="{'group_by': 'button_type'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="contact_button_action" model="ir.actions.act_window">
+        <field name="name">Contact Buttons</field>
+        <field name="res_model">myndaris.contact.button</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Add your first contact button</p>
+            <p>WhatsApp, phone and email buttons float over every page of your website, in the order of this list.</p>
+        </field>
+    </record>
+
+    <menuitem id="contact_button_menu"
+        name="Contact Buttons"
+        action="contact_button_action"
+        parent="website.menu_website_global_configuration"
+        sequence="42"
+        groups="base.group_system"/>
+
+</odoo>

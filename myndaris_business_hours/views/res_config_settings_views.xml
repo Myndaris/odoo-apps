@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.myndaris.business.hours</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="website.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//block[@id='website_email_marketing']" position="after">
+                <block title="Opening Hours" id="myndaris_business_hours_settings" invisible="not website_id">
+                    <setting id="business_hours_calendar_setting" string="Working Schedule"
+                             help="Its hours, days off and time zone are shown by the Live Opening Hours block of the website editor. If your staff works other hours, create a schedule only for the opening hours.">
+                        <div class="content-group">
+                            <field name="website_company_id" invisible="1"/>
+                            <field name="business_hours_calendar_id"
+                                   domain="[('company_id', 'in', [website_company_id, False]), ('flexible_hours', '=', False)]"
+                                   context="{'default_company_id': website_company_id}"
+                                   placeholder="Working hours of the company"/>
+                            <div class="mt8">
+                                <button type="action" name="%(resource.action_resource_calendar_form)d"
+                                        string="Edit the working schedules" class="btn-link" icon="oi-arrow-right"/>
+                            </div>
+                        </div>
+                    </setting>
+                    <setting id="business_hours_notice_setting"
+                             help="Show a notice at the top of the website before and during your holidays">
+                        <field name="business_hours_notice_enabled"/>
+                        <div class="content-group">
+                            <div class="mt16" invisible="not business_hours_notice_enabled">
+                                <label class="o_light_label me-2" for="business_hours_notice_days" string="Days before the closing"/>
+                                <field name="business_hours_notice_days" class="oe_inline"/>
+                            </div>
+                            <div class="mt8">
+                                <button type="action" name="%(myndaris_business_hours.business_closing_action)d"
+                                        string="Write the closing dates" class="btn-link"
+                                        context="{'business_hours_website_id': website_id}" icon="oi-arrow-right"/>
+                            </div>
+                        </div>
+                    </setting>
+                </block>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

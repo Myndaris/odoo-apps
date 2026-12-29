@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="cookie_service_view_list" model="ir.ui.view">
+        <field name="name">myndaris.cookie.service.list</field>
+        <field name="model">myndaris.cookie.service</field>
+        <field name="arch" type="xml">
+            <list string="Cookie Services">
+                <field name="name"/>
+                <field name="provider" optional="show"/>
+                <field name="category"/>
+                <field name="cookie_names" optional="show"/>
+                <field name="website_id" groups="website.group_multi_website"/>
+                <field name="is_listed" widget="boolean_toggle"/>
+                <field name="active" widget="boolean_toggle"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="cookie_service_view_form" model="ir.ui.view">
+        <field name="name">myndaris.cookie.service.form</field>
+        <field name="model">myndaris.cookie.service</field>
+        <field name="arch" type="xml">
+            <form string="Cookie Service">
+                <sheet>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <field name="active" invisible="1"/>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" placeholder="e.g. Google Analytics"/></h1>
+                    </div>
+                    <group>
+                        <group string="Blocking">
+                            <field name="category" widget="radio"/>
+                            <field name="domains" placeholder="example.com&#10;example.com/maps"/>
+                            <field name="keywords"/>
+                            <field name="website_id" options="{'no_create': True}" placeholder="All websites"
+                                   groups="website.group_multi_website"/>
+                        </group>
+                        <group string="Information for Visitors">
+                            <field name="is_listed"/>
+                            <field name="provider"/>
+                            <field name="cookie_names" placeholder="_ga, _ga_*"/>
+                            <field name="cookie_duration" placeholder="e.g. Up to 2 years"/>
+                            <field name="description"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="cookie_service_view_search" model="ir.ui.view">
+        <field name="name">myndaris.cookie.service.search</field>
+        <field name="model">myndaris.cookie.service</field>
+        <field name="arch" type="xml">
+            <search string="Cookie Services">
+                <field name="name" filter_domain="['|', ('name', 'ilike', self), ('provider', 'ilike', self)]"/>
+                <field name="domains"/>
+                <field name="cookie_names"/>
+                <field name="website_id" groups="website.group_multi_website"/>
+                <filter name="is_listed" string="Shown to Visitors" domain="[('is_listed', '=', True)]"/>
+                <separator/>
+                <filter name="inactive" string="Archived" domain="[('active', '=', False)]"/>
+                <group expand="0" string="Group By">
+                    <filter name="group_by_category" string="Category" context="{'group_by': 'category'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="cookie_service_action" model="ir.actions.act_window">
+        <field name="name">Cookie Services</field>
+        <field name="res_model">myndaris.cookie.service</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Add a service that saves cookies in your website</p>
+            <p>Its scripts and embedded content wait until the visitor accepts its category.</p>
+        </field>
+    </record>
+
+    <menuitem id="cookie_consent_menu"
+        name="Cookie Consent"
+        parent="website.menu_website_global_configuration"
+        sequence="44"
+        groups="base.group_system"/>
+
+    <menuitem id="cookie_service_menu"
+        action="cookie_service_action"
+        parent="cookie_consent_menu"
+        sequence="10"/>
+
+</odoo>

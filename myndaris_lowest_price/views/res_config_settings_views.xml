@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.myndaris.lowest.price</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="website_sale.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <block id="sale_product_catalog_settings" position="after">
+                <block title="Shop - Lowest Price Before a Reduction" id="myndaris_lowest_price_settings">
+                    <setting id="myndaris_lowest_price_display" help="Show the lowest price of the previous days next to the crossed-out price on the product page">
+                        <field name="myndaris_lowest_price_enabled"/>
+                        <div class="content-group" invisible="not myndaris_lowest_price_enabled">
+                            <div class="mt16">
+                                <field name="myndaris_lowest_price_in_shop"/>
+                                <label for="myndaris_lowest_price_in_shop" class="o_light_label"/>
+                            </div>
+                            <div class="row mt8">
+                                <label class="o_light_label col-lg-4" string="Text" for="myndaris_lowest_price_text"/>
+                                <field name="myndaris_lowest_price_text" class="col-lg-8" placeholder="Lowest price in the {days} days before the reduction: {price}"/>
+                            </div>
+                            <div class="text-muted mt8">
+                                Leave the text empty to use the default one, already translated. In your own text, {price} and {days} are replaced with their values.
+                            </div>
+                            <div class="row mt8">
+                                <label class="o_light_label col-lg-4" string="Period (days)" for="myndaris_lowest_price_days"/>
+                                <field name="myndaris_lowest_price_days" class="col-lg-2"/>
+                            </div>
+                        </div>
+                    </setting>
+                    <setting id="myndaris_lowest_price_history" string="Price History">
+                        <div class="text-muted">
+                            Prices are recorded since <field name="myndaris_price_history_start" class="oe_inline" readonly="1"/>. Earlier prices are unknown: until the history covers the whole period, the shop shows "Lowest price recorded since" with that date. A reduction that was already active on that date shows no text until its price changes.
+                        </div>
+                        <div class="mt8">
+                            <button type="action" name="%(myndaris_lowest_price.price_history_action)d" string="Price History" class="btn-link" icon="oi-arrow-right"/>
+                        </div>
+                    </setting>
+                    <setting id="myndaris_lowest_price_progressive_setting" invisible="not myndaris_lowest_price_enabled" help="When a reduction gets bigger without interruption, keep the lowest price from before the first reduction. Use it only if the law of your country allows it (Article 6a(5) of Directive 98/6/EC).">
+                        <field name="myndaris_lowest_price_progressive"/>
+                    </setting>
+                </block>
+            </block>
+        </field>
+    </record>
+
+</odoo>

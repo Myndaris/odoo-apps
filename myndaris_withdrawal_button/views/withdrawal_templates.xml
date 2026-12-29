@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Step 1: statement -->
+    <template id="withdrawal_form" name="Withdrawal: Statement">
+        <t t-call="website.layout">
+            <t t-set="additional_title">Withdraw from a contract</t>
+            <div id="wrap" class="o_myndaris_withdrawal">
+                <section class="container py-5">
+                    <div class="row justify-content-center">
+                        <div class="col-lg-8">
+                            <h1>Withdraw from a contract</h1>
+                            <p class="text-muted">Step 1 of 2: your statement</p>
+                            <p>Fill in this form to tell us that you withdraw from an online purchase. In the next step you can check the data and confirm.</p>
+                            <p t-if="website.withdrawal_note" class="o_myndaris_withdrawal_note" t-out="website.withdrawal_note"/>
+                            <div t-if="errors" class="alert alert-danger" role="alert">
+                                <t t-if="errors.get('common')" t-out="errors['common']"/>
+                                <t t-else="">Please check the fields marked below.</t>
+                            </div>
+                            <form action="/withdrawal/review" method="post">
+                                <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+
+                                <t t-if="withdrawal_order">
+                                    <input type="hidden" name="order_id" t-att-value="withdrawal_order.id"/>
+                                    <input t-if="access_token" type="hidden" name="access_token" t-att-value="access_token"/>
+                                    <p>Order: <strong t-out="withdrawal_order.name"/> <a href="/withdrawal" class="ms-2">Choose another order</a></p>
+                                </t>
+                                <t t-else="">
+                                    <div t-if="withdrawal_orders" class="mb-3">
+                                        <label class="form-label" for="withdrawal_order_id">Your order</label>
+                                        <select name="order_id" id="withdrawal_order_id" class="form-select">
+                                            <t t-foreach="withdrawal_orders" t-as="order">
+                                                <option t-att-value="order.id"><t t-out="order.name"/> - <t t-out="order.date_order" t-options="{'widget': 'date'}"/></option>
+                                            </t>
+                                            <option value="" t-att-selected="'selected' if values.get('order_reference') or len(withdrawal_orders) &gt; 1 else None">Another order (write its number below)</option>
+                                        </select>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label class="form-label" for="withdrawal_order_reference">Order number</label>
+                                        <input type="text" name="order_reference" id="withdrawal_order_reference" maxlength="64"
+                                               autocomplete="off"
+                                               t-att-required="None if withdrawal_orders else 'required'"
+                                               t-attf-class="form-control #{'is-invalid' if errors.get('order_reference') else ''}"
+                                               t-att-aria-invalid="'true' if errors.get('order_reference') else None"
+                                               t-att-aria-describedby="'withdrawal_order_reference_error withdrawal_order_reference_help' if errors.get('order_reference') else 'withdrawal_order_reference_help'"
+                                               t-att-value="values.get('order_reference')"/>
+                                        <div class="invalid-feedback" id="withdrawal_order_reference_error" t-if="errors.get('order_reference')" t-out="errors['order_reference']"/>
+                                        <div class="form-text" id="withdrawal_order_reference_help">You will find it in the order confirmation email, for example S00012.</div>
+                                    </div>
+                                </t>
+
+                                <div class="mb-3">
+                                    <label class="form-label" for="withdrawal_customer_name">Your name</label>
+                                    <input type="text" name="customer_name" id="withdrawal_customer_name" maxlength="80"
+                                           required="required" autocomplete="name"
+                                           t-attf-class="form-control #{'is-invalid' if errors.get('customer_name') else ''}"
+                                           t-att-aria-invalid="'true' if errors.get('customer_name') else None"
+                                           t-att-aria-describedby="'withdrawal_customer_name_error' if errors.get('customer_name') else None"
+                                           t-att-value="values.get('customer_name')"/>
+                                    <div class="invalid-feedback" id="withdrawal_customer_name_error" t-if="errors.get('customer_name')" t-out="errors['customer_name']"/>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label" for="withdrawal_email">Your email</label>
+                                    <input type="email" name="email" id="withdrawal_email" maxlength="254"
+                                           required="required" autocomplete="email"
+                                           t-attf-class="form-control #{'is-invalid' if errors.get('email') else ''}"
+                                           t-att-aria-invalid="'true' if errors.get('email') else None"
+                                           t-att-aria-describedby="'withdrawal_email_error withdrawal_email_help' if errors.get('email') else 'withdrawal_email_help'"
+                                           t-att-value="values.get('email')"/>
+                                    <div class="invalid-feedback" id="withdrawal_email_error" t-if="errors.get('email')" t-out="errors['email']"/>
+                                    <div class="form-text" id="withdrawal_email_help">We will send the acknowledgement of receipt to this address. Use the one of the order if you can.</div>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label" for="withdrawal_details">Comments (optional)</label>
+                                    <textarea name="details" id="withdrawal_details" rows="3" maxlength="2000" class="form-control"
+                                              aria-describedby="withdrawal_details_help" t-out="values.get('details') or ''"/>
+                                    <div class="form-text" id="withdrawal_details_help">If you only want to return some of the products, tell us which ones. You do not have to give any reason.</div>
+                                </div>
+                                <button type="submit" class="btn btn-primary">Continue</button>
+                            </form>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </t>
+    </template>
+
+    <!-- Step 2: confirmation -->
+    <template id="withdrawal_review" name="Withdrawal: Confirmation">
+        <t t-call="website.layout">
+            <t t-set="additional_title">Confirm withdrawal</t>
+            <div id="wrap" class="o_myndaris_withdrawal">
+                <section class="container py-5">
+                    <div class="row justify-content-center">
+                        <div class="col-lg-8">
+                            <h1>Check and confirm</h1>
+                            <p class="text-muted">Step 2 of 2: confirmation</p>
+                            <p>I withdraw from the contract identified below:</p>
+                            <dl class="row o_myndaris_withdrawal_summary">
+                                <dt class="col-sm-4">Order number</dt>
+                                <dd class="col-sm-8" t-out="values['order_reference']"/>
+                                <dt class="col-sm-4">Name</dt>
+                                <dd class="col-sm-8" t-out="values['customer_name']"/>
+                                <dt class="col-sm-4">Email for the acknowledgement</dt>
+                                <dd class="col-sm-8" t-out="values['email']"/>
+                                <t t-if="values['details']">
+                                    <dt class="col-sm-4">Comments</dt>
+                                    <dd class="col-sm-8" t-out="values['details']"/>
+                                </t>
+                            </dl>
+                            <div t-if="is_other_email" class="alert alert-warning">
+                                <p class="mb-0">This email address is not the one of the order. For security, the acknowledgement sent to it will not repeat your comments.</p>
+                                <p t-if="has_order_email" class="mb-0">We will also send a complete copy to the address of the order.</p>
+                            </div>
+                            <p t-if="not withdrawal_order_id">Check that the order number and the email are the ones in your order confirmation.</p>
+                            <form action="/withdrawal/submit" method="post">
+                                <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                                <input t-if="withdrawal_order_id" type="hidden" name="order_id" t-att-value="withdrawal_order_id"/>
+                                <input t-if="access_token" type="hidden" name="access_token" t-att-value="access_token"/>
+                                <input type="hidden" name="order_reference" t-att-value="values['order_reference']"/>
+                                <input type="hidden" name="customer_name" t-att-value="values['customer_name']"/>
+                                <input type="hidden" name="email" t-att-value="values['email']"/>
+                                <input type="hidden" name="details" t-att-value="values['details']"/>
+                                <button type="submit" class="btn btn-primary me-2">Confirm withdrawal</button>
+                                <button type="submit" class="btn btn-link" t-att-formaction="url_for('/withdrawal')">Correct the data</button>
+                            </form>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </t>
+    </template>
+
+    <!-- Result -->
+    <template id="withdrawal_done" name="Withdrawal: Received">
+        <t t-call="website.layout">
+            <t t-set="additional_title">Withdrawal received</t>
+            <div id="wrap" class="o_myndaris_withdrawal">
+                <section class="container py-5">
+                    <div class="row justify-content-center">
+                        <div class="col-lg-8">
+                            <h1>We have received your withdrawal</h1>
+                            <dl class="row o_myndaris_withdrawal_summary">
+                                <dt class="col-sm-4">Submitted on</dt>
+                                <dd class="col-sm-8" t-out="withdrawal._get_submitted_at_text()"/>
+                                <dt class="col-sm-4">Reference of the request</dt>
+                                <dd class="col-sm-8" t-out="withdrawal.name"/>
+                                <dt class="col-sm-4">Order number</dt>
+                                <dd class="col-sm-8" t-out="withdrawal.order_reference"/>
+                            </dl>
+                            <p>We will send the acknowledgement of receipt to <strong t-out="withdrawal.email"/>. If it does not arrive in a few minutes, check the spam folder or contact us.</p>
+                            <p>We will check your request and contact you about the next steps.</p>
+                            <a href="/" class="btn btn-secondary">Back to the website</a>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </t>
+    </template>
+
+</odoo>

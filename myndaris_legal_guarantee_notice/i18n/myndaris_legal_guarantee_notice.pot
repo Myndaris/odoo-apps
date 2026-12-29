@@ -1,0 +1,270 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* myndaris_legal_guarantee_notice
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-24 00:00+0000\n"
+"PO-Revision-Date: 2026-12-24 00:00+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: myndaris_legal_guarantee_notice
+#: model_terms:ir.ui.view,arch_db:myndaris_legal_guarantee_notice.modals
+msgid "About this label:"
+msgstr ""
+
+#. module: myndaris_legal_guarantee_notice
+#: model:ir.model.fields,field_description:myndaris_legal_guarantee_notice.field_res_config_settings__myndaris_guarantee_in_email
+#: model:ir.model.fields,field_description:myndaris_legal_guarantee_notice.field_website__myndaris_guarantee_in_email
+msgid "Attach Them to the Order Confirmation Email"
+msgstr ""
+
+#. module: myndaris_legal_guarantee_notice
+#: model:ir.model.fields,field_description:myndaris_legal_guarantee_notice.field_product_product__myndaris_garan_brand
+#: model:ir.model.fields,field_description:myndaris_legal_guarantee_notice.field_product_template__myndaris_garan_brand
+msgid "Brand/Trademark"
+msgstr ""
+
+#. module: myndaris_legal_guarantee_notice
+#: model_terms:ir.ui.view,arch_db:myndaris_legal_guarantee_notice.modals
+msgid "Close"
+msgstr ""
+
+#. module: myndaris_legal_guarantee_notice
+#. odoo-python
+#: code:addons/myndaris_legal_guarantee_notice/models/product_template.py:0
+msgid "Commercial guarantee of durability of %(years)s years, offered by the producer at no additional cost and covering the entire good. Brand: %(brand)s. Model: %(model)s."
+msgstr ""
+
+#. module: myndaris_legal_guarantee_notice
+#: model:ir.model.fields,field_description:myndaris_legal_guarantee_notice.field_product_product__myndaris_garan_nested_label
+#: model:ir.model.fields,field_description:myndaris_legal_guarantee_notice.field_product_template__myndaris_garan_nested_label
+msgid "Compact GARAN Label"
+msgstr ""
+
+#. module: myndaris_legal_guarantee_notice
+#: model:ir.model,name:myndaris_legal_guarantee_notice.model_res_config_settings
+msgid "Config Settings"
+msgstr ""
+
+#. module: myndaris_legal_guarantee_notice
+#: model_terms:ir.ui.view,arch_db:myndaris_legal_guarantee_notice.res_config_settings_view_form
+msgid "Default language of the website"
+msgstr ""
+
+#. module: myndaris_legal_guarantee_notice
+#: model_terms:ir.ui.view,arch_db:myndaris_legal_guarantee_notice.product_template_form_view
+msgid "EU GARAN Label"
+msgstr ""
+
+#. module: myndaris_legal_guarantee_notice
+#: model_terms:ir.ui.view,arch_db:myndaris_legal_guarantee_notice.res_config_settings_view_form
+msgid "Each customer sees the notice in their language if it is an official one of the European Union. Customers in Catalan, Basque or Galician see the Spanish version. The wording is official and cannot be changed."
+msgstr ""
+
+#. module: myndaris_legal_guarantee_notice
+#: model_terms:ir.ui.view,arch_db:myndaris_legal_guarantee_notice.product_template_form_view
+msgid "Fill it in only if the producer informs you of a commercial guarantee of durability at no additional cost, covering the entire good and for more than two years. The shop then shows the official label."
+msgstr ""
+
+#. module: myndaris_legal_guarantee_notice
+#: model:ir.model.fields,field_description:myndaris_legal_guarantee_notice.field_product_product__myndaris_garan_label
+#: model:ir.model.fields,field_description:myndaris_legal_guarantee_notice.field_product_template__myndaris_garan_label
+msgid "GARAN Label"
+msgstr ""
+
+#. module: myndaris_legal_guarantee_notice
+#. odoo-python
+#: code:addons/myndaris_legal_guarantee_notice/models/product_template.py:0
+msgid "GARAN label: %s-year producer guarantee of durability"
+msgstr ""
+
+#. module: myndaris_legal_guarantee_notice
+#: model:ir.model.fields,field_description:myndaris_legal_guarantee_notice.field_product_product__myndaris_garan_years
+#: model:ir.model.fields,field_description:myndaris_legal_guarantee_notice.field_product_template__myndaris_garan_years
+msgid "Guarantee of Durability (Years)"
+msgstr ""
+
+#. module: myndaris_legal_guarantee_notice
+#: model_terms:ir.ui.view,arch_db:myndaris_legal_guarantee_notice.res_config_settings_view_form
+msgid "Language and Link"
+msgstr ""
+
+#. module: myndaris_legal_guarantee_notice
+#: model:ir.model.fields,field_description:myndaris_legal_guarantee_notice.field_res_config_settings__myndaris_guarantee_enabled
+#: model:ir.model.fields,field_description:myndaris_legal_guarantee_notice.field_website__myndaris_guarantee_enabled
+msgid "Legal Guarantee Notice and GARAN Label"
+msgstr ""
+
+#. module: myndaris_legal_guarantee_notice
+#: model_terms:ir.ui.view,arch_db:myndaris_legal_guarantee_notice.res_config_settings_view_form
+msgid "Link text"
+msgstr ""
+
+#. module: myndaris_legal_guarantee_notice
+#: model:ir.model.fields,field_description:myndaris_legal_guarantee_notice.field_product_product__myndaris_garan_model
+#: model:ir.model.fields,field_description:myndaris_legal_guarantee_notice.field_product_template__myndaris_garan_model
+msgid "Model Identifier"
+msgstr ""
+
+#. module: myndaris_legal_guarantee_notice
+#: model:ir.model.fields,help:myndaris_legal_guarantee_notice.field_product_product__myndaris_garan_model
+#: model:ir.model.fields,help:myndaris_legal_guarantee_notice.field_product_template__myndaris_garan_model
+msgid "Model for which the producer offers the guarantee, as it is written on the label."
+msgstr ""
+
+#. module: myndaris_legal_guarantee_notice
+#: model:ir.model.fields,help:myndaris_legal_guarantee_notice.field_product_product__myndaris_garan_brand
+#: model:ir.model.fields,help:myndaris_legal_guarantee_notice.field_product_template__myndaris_garan_brand
+msgid "Name of the producer that offers the guarantee, as it is written on the label."
+msgstr ""
+
+#. module: myndaris_legal_guarantee_notice
+#: model:ir.model.fields,field_description:myndaris_legal_guarantee_notice.field_res_config_settings__myndaris_guarantee_fallback_lang
+#: model:ir.model.fields,field_description:myndaris_legal_guarantee_notice.field_website__myndaris_guarantee_fallback_lang
+msgid "Notice for Other Languages"
+msgstr ""
+
+#. module: myndaris_legal_guarantee_notice
+#: model:ir.model.fields,field_description:myndaris_legal_guarantee_notice.field_res_config_settings__myndaris_guarantee_in_checkout
+#: model:ir.model.fields,field_description:myndaris_legal_guarantee_notice.field_website__myndaris_guarantee_in_checkout
+msgid "Notice in the Cart and at Checkout"
+msgstr ""
+
+#. module: myndaris_legal_guarantee_notice
+#: model:ir.model.fields,field_description:myndaris_legal_guarantee_notice.field_res_config_settings__myndaris_guarantee_in_footer
+#: model:ir.model.fields,field_description:myndaris_legal_guarantee_notice.field_website__myndaris_guarantee_in_footer
+msgid "Notice in the Footer of Every Page"
+msgstr ""
+
+#. module: myndaris_legal_guarantee_notice
+#: model:ir.model.fields,field_description:myndaris_legal_guarantee_notice.field_res_config_settings__myndaris_guarantee_on_product
+#: model:ir.model.fields,field_description:myndaris_legal_guarantee_notice.field_website__myndaris_guarantee_on_product
+msgid "Notice on the Product Page"
+msgstr ""
+
+#. module: myndaris_legal_guarantee_notice
+#: model:ir.model.fields,help:myndaris_legal_guarantee_notice.field_product_product__myndaris_garan_years
+#: model:ir.model.fields,help:myndaris_legal_guarantee_notice.field_product_template__myndaris_garan_years
+msgid "Only when the producer offers a commercial guarantee of durability at no additional cost, covering the entire good and for more than two years. Half years are allowed."
+msgstr ""
+
+#. module: myndaris_legal_guarantee_notice
+#: model_terms:ir.ui.view,arch_db:myndaris_legal_guarantee_notice.modals
+msgid "Open the label in full size"
+msgstr ""
+
+#. module: myndaris_legal_guarantee_notice
+#: model_terms:ir.ui.view,arch_db:myndaris_legal_guarantee_notice.notice
+msgid "Open the notice in full size"
+msgstr ""
+
+#. module: myndaris_legal_guarantee_notice
+#: model_terms:ir.ui.view,arch_db:myndaris_legal_guarantee_notice.res_config_settings_view_form
+msgid "Other languages"
+msgstr ""
+
+#. module: myndaris_legal_guarantee_notice
+#: model:ir.model,name:myndaris_legal_guarantee_notice.model_product_template
+msgid "Product"
+msgstr ""
+
+#. module: myndaris_legal_guarantee_notice
+#: model_terms:ir.ui.view,arch_db:myndaris_legal_guarantee_notice.legal_guarantee_page
+#: model_terms:ir.ui.view,arch_db:myndaris_legal_guarantee_notice.modals
+msgid "Read the notice in another language"
+msgstr ""
+
+#. module: myndaris_legal_guarantee_notice
+#: model:ir.model,name:myndaris_legal_guarantee_notice.model_sale_order
+msgid "Sales Order"
+msgstr ""
+
+#. module: myndaris_legal_guarantee_notice
+#: model_terms:ir.ui.view,arch_db:myndaris_legal_guarantee_notice.res_config_settings_view_form
+msgid "Shop - Legal Guarantee"
+msgstr ""
+
+#. module: myndaris_legal_guarantee_notice
+#: model_terms:ir.ui.view,arch_db:myndaris_legal_guarantee_notice.res_config_settings_view_form
+msgid "Show the official EU notice on the legal guarantee, and the GARAN label of the products that have one"
+msgstr ""
+
+#. module: myndaris_legal_guarantee_notice
+#: model:ir.model.fields,field_description:myndaris_legal_guarantee_notice.field_res_config_settings__myndaris_guarantee_link_text
+#: model:ir.model.fields,field_description:myndaris_legal_guarantee_notice.field_website__myndaris_guarantee_link_text
+msgid "Text of the Link to the Notice"
+msgstr ""
+
+#. module: myndaris_legal_guarantee_notice
+#: model_terms:ir.ui.view,arch_db:myndaris_legal_guarantee_notice.notice
+msgid "Text of the notice"
+msgstr ""
+
+#. module: myndaris_legal_guarantee_notice
+#. odoo-python
+#: code:addons/myndaris_legal_guarantee_notice/models/product_template.py:0
+msgid "The GARAN label cannot show these characters: %s. Write the brand and the model identifier with Latin, Greek or Cyrillic letters."
+msgstr ""
+
+#. module: myndaris_legal_guarantee_notice
+#. odoo-python
+#: code:addons/myndaris_legal_guarantee_notice/models/product_template.py:0
+msgid "The GARAN label is only for guarantees of durability of more than two years. Leave the years at 0 if the producer does not offer one."
+msgstr ""
+
+#. module: myndaris_legal_guarantee_notice
+#. odoo-python
+#: code:addons/myndaris_legal_guarantee_notice/models/product_template.py:0
+msgid "The GARAN label needs the brand of the producer and the model identifier."
+msgstr ""
+
+#. module: myndaris_legal_guarantee_notice
+#. odoo-python
+#: code:addons/myndaris_legal_guarantee_notice/models/product_template.py:0
+msgid "The GARAN label only allows whole or half years, for example 3 or 2.5."
+msgstr ""
+
+#. module: myndaris_legal_guarantee_notice
+#. odoo-python
+#: code:addons/myndaris_legal_guarantee_notice/models/product_template.py:0
+msgid "The brand and the model identifier are too long for the GARAN label, where the size of the letters cannot be changed."
+msgstr ""
+
+#. module: myndaris_legal_guarantee_notice
+#. odoo-python
+#: code:addons/myndaris_legal_guarantee_notice/models/product_template.py:0
+msgid "The guarantee of durability cannot be longer than 99.5 years."
+msgstr ""
+
+#. module: myndaris_legal_guarantee_notice
+#: model_terms:ir.ui.view,arch_db:myndaris_legal_guarantee_notice.res_config_settings_view_form
+msgid "Title of the notice, in the language of the customer"
+msgstr ""
+
+#. module: myndaris_legal_guarantee_notice
+#: model_terms:ir.ui.view,arch_db:myndaris_legal_guarantee_notice.res_config_settings_view_form
+msgid "View the notice page"
+msgstr ""
+
+#. module: myndaris_legal_guarantee_notice
+#: model:ir.model,name:myndaris_legal_guarantee_notice.model_website
+msgid "Website"
+msgstr ""
+
+#. module: myndaris_legal_guarantee_notice
+#: model_terms:ir.ui.view,arch_db:myndaris_legal_guarantee_notice.notice
+msgid "Your rights in each country:"
+msgstr ""
+
+#. module: myndaris_legal_guarantee_notice
+#: model_terms:ir.ui.view,arch_db:myndaris_legal_guarantee_notice.modals
+msgid "europa.eu/youreurope"
+msgstr ""

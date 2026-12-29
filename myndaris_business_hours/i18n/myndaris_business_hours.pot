@@ -1,0 +1,357 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* myndaris_business_hours
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-24 00:00+0000\n"
+"PO-Revision-Date: 2026-12-24 00:00+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: myndaris_business_hours
+#. odoo-python
+#: code:addons/myndaris_business_hours/models/website.py:0
+msgid "%(day)s at %(time)s"
+msgstr ""
+
+#. module: myndaris_business_hours
+#. odoo-python
+#: code:addons/myndaris_business_hours/models/website.py:0
+msgid "%(weekday)s, %(date)s"
+msgstr ""
+
+#. module: myndaris_business_hours
+#: model_terms:ir.actions.act_window,help:myndaris_business_hours.business_closing_action
+msgid "Add your holidays and closing dates"
+msgstr ""
+
+#. module: myndaris_business_hours
+#: model_terms:ir.ui.view,arch_db:myndaris_business_hours.resource_calendar_leaves_view_form
+msgid "All the schedules of the company"
+msgstr ""
+
+#. module: myndaris_business_hours
+#: model_terms:ir.ui.view,arch_db:myndaris_business_hours.resource_calendar_leaves_view_form
+msgid "Check that your user has the same time zone as the working schedule. If not, these dates may not be the ones shown on the website."
+msgstr ""
+
+#. module: myndaris_business_hours
+#. odoo-python
+#: code:addons/myndaris_business_hours/models/website.py:0
+msgid "Closed"
+msgstr ""
+
+#. module: myndaris_business_hours
+#. odoo-python
+#: code:addons/myndaris_business_hours/models/website.py:0
+msgid "Closed from %(start)s to %(end)s"
+msgstr ""
+
+#. module: myndaris_business_hours
+#. odoo-python
+#: code:addons/myndaris_business_hours/models/website.py:0
+msgid "Closed now"
+msgstr ""
+
+#. module: myndaris_business_hours
+#. odoo-python
+#: code:addons/myndaris_business_hours/models/website.py:0
+msgid "Closed on %(day)s"
+msgstr ""
+
+#. module: myndaris_business_hours
+#. odoo-python
+#: code:addons/myndaris_business_hours/models/website.py:0
+msgid "Closed on %(day)s from %(start)s to %(end)s"
+msgstr ""
+
+#. module: myndaris_business_hours
+#. odoo-python
+#: code:addons/myndaris_business_hours/models/website.py:0
+msgid "Closed on %(day)s from %(time)s"
+msgstr ""
+
+#. module: myndaris_business_hours
+#. odoo-python
+#: code:addons/myndaris_business_hours/models/website.py:0
+msgid "Closed on %(day)s until %(time)s"
+msgstr ""
+
+#. module: myndaris_business_hours
+#. odoo-python
+#: code:addons/myndaris_business_hours/models/website.py:0
+msgid "Closes at %(time)s"
+msgstr ""
+
+#. module: myndaris_business_hours
+#: model:ir.actions.act_window,name:myndaris_business_hours.business_closing_action
+#: model:ir.ui.menu,name:myndaris_business_hours.business_closing_menu
+#: model_terms:ir.ui.view,arch_db:myndaris_business_hours.resource_calendar_leaves_view_form
+#: model_terms:ir.ui.view,arch_db:myndaris_business_hours.resource_calendar_leaves_view_list
+#: model_terms:ir.ui.view,arch_db:myndaris_business_hours.resource_calendar_leaves_view_search
+#: model_terms:ir.ui.view,arch_db:myndaris_business_hours.snippet_options
+msgid "Closing Dates"
+msgstr ""
+
+#. module: myndaris_business_hours
+#: model:ir.model.fields,field_description:myndaris_business_hours.field_res_config_settings__business_hours_notice_enabled
+#: model:ir.model.fields,field_description:myndaris_business_hours.field_website__business_hours_notice_enabled
+msgid "Closing Notice"
+msgstr ""
+
+#. module: myndaris_business_hours
+#. odoo-python
+#: code:addons/myndaris_business_hours/models/website.py:0
+msgid "Closing dates"
+msgstr ""
+
+#. module: myndaris_business_hours
+#. odoo-python
+#: code:addons/myndaris_business_hours/models/website.py:0
+msgid "Closing notice"
+msgstr ""
+
+#. module: myndaris_business_hours
+#: model:ir.model,name:myndaris_business_hours.model_res_config_settings
+msgid "Config Settings"
+msgstr ""
+
+#. module: myndaris_business_hours
+#: model_terms:ir.ui.view,arch_db:myndaris_business_hours.resource_calendar_leaves_view_search
+msgid "Current and Upcoming"
+msgstr ""
+
+#. module: myndaris_business_hours
+#: model_terms:ir.ui.view,arch_db:myndaris_business_hours.res_config_settings_view_form
+msgid "Days before the closing"
+msgstr ""
+
+#. module: myndaris_business_hours
+#: model:ir.model.fields,field_description:myndaris_business_hours.field_res_config_settings__business_hours_notice_days
+#: model:ir.model.fields,field_description:myndaris_business_hours.field_website__business_hours_notice_days
+msgid "Days of Notice"
+msgstr ""
+
+#. module: myndaris_business_hours
+#: model_terms:ir.ui.view,arch_db:myndaris_business_hours.res_config_settings_view_form
+msgid "Edit the working schedules"
+msgstr ""
+
+#. module: myndaris_business_hours
+#: model:ir.model.fields,help:myndaris_business_hours.field_resource_calendar_leaves__business_hours_text
+msgid "For example: Summer holidays. If it is empty, visitors only see the dates."
+msgstr ""
+
+#. module: myndaris_business_hours
+#: model_terms:ir.ui.view,arch_db:myndaris_business_hours.resource_calendar_leaves_view_form
+#: model_terms:ir.ui.view,arch_db:myndaris_business_hours.resource_calendar_leaves_view_list
+msgid "From"
+msgstr ""
+
+#. module: myndaris_business_hours
+#: model_terms:ir.ui.view,arch_db:myndaris_business_hours.snippet_options
+msgid "Hours of the Week"
+msgstr ""
+
+#. module: myndaris_business_hours
+#: model_terms:ir.ui.view,arch_db:myndaris_business_hours.resource_calendar_leaves_view_form
+#: model_terms:ir.ui.view,arch_db:myndaris_business_hours.resource_calendar_leaves_view_list
+#: model_terms:ir.ui.view,arch_db:myndaris_business_hours.resource_calendar_leaves_view_search
+msgid "Internal Name"
+msgstr ""
+
+#. module: myndaris_business_hours
+#: model_terms:ir.ui.view,arch_db:myndaris_business_hours.res_config_settings_view_form
+msgid "Its hours, days off and time zone are shown by the Live Opening Hours block of the website editor. If your staff works other hours, create a schedule only for the opening hours."
+msgstr ""
+
+#. module: myndaris_business_hours
+#: model_terms:ir.ui.view,arch_db:myndaris_business_hours.snippets
+msgid "Live Opening Hours"
+msgstr ""
+
+#. module: myndaris_business_hours
+#: model:ir.model.fields,field_description:myndaris_business_hours.field_resource_calendar_leaves__business_hours_notice
+msgid "Notice on the Website"
+msgstr ""
+
+#. module: myndaris_business_hours
+#. odoo-python
+#: code:addons/myndaris_business_hours/models/website.py:0
+msgid "Only you can see this message: write the opening hours in a working schedule and choose it in Website > Configuration > Settings > Opening Hours."
+msgstr ""
+
+#. module: myndaris_business_hours
+#. odoo-python
+#: code:addons/myndaris_business_hours/models/website.py:0
+msgid "Open 24 hours"
+msgstr ""
+
+#. module: myndaris_business_hours
+#. odoo-python
+#: code:addons/myndaris_business_hours/models/website.py:0
+msgid "Open now"
+msgstr ""
+
+#. module: myndaris_business_hours
+#: model_terms:ir.ui.view,arch_db:myndaris_business_hours.snippet_options
+msgid "Open or Closed"
+msgstr ""
+
+#. module: myndaris_business_hours
+#: model_terms:ir.ui.view,arch_db:myndaris_business_hours.res_config_settings_view_form
+#: model_terms:ir.ui.view,arch_db:myndaris_business_hours.s_myndaris_business_hours
+msgid "Opening Hours"
+msgstr ""
+
+#. module: myndaris_business_hours
+#: model:ir.model.fields,field_description:myndaris_business_hours.field_res_config_settings__business_hours_calendar_id
+#: model:ir.model.fields,field_description:myndaris_business_hours.field_website__business_hours_calendar_id
+msgid "Opening Hours Schedule"
+msgstr ""
+
+#. module: myndaris_business_hours
+#. odoo-python
+#: code:addons/myndaris_business_hours/models/website.py:0
+msgid "Opening hours"
+msgstr ""
+
+#. module: myndaris_business_hours
+#. odoo-python
+#: code:addons/myndaris_business_hours/models/website.py:0
+msgid "Opens on %(day)s at %(time)s"
+msgstr ""
+
+#. module: myndaris_business_hours
+#. odoo-python
+#: code:addons/myndaris_business_hours/models/website.py:0
+msgid "Opens today at %(time)s"
+msgstr ""
+
+#. module: myndaris_business_hours
+#. odoo-python
+#: code:addons/myndaris_business_hours/models/website.py:0
+msgid "Opens tomorrow at %(time)s"
+msgstr ""
+
+#. module: myndaris_business_hours
+#: model:ir.model,name:myndaris_business_hours.model_resource_calendar_leaves
+msgid "Resource Time Off Detail"
+msgstr ""
+
+#. module: myndaris_business_hours
+#. odoo-python
+#: code:addons/myndaris_business_hours/models/resource_calendar_leaves.py:0
+msgid "Select the company %s at the top of the screen before writing the closing dates of its website."
+msgstr ""
+
+#. module: myndaris_business_hours
+#: model:ir.model.fields,help:myndaris_business_hours.field_resource_calendar_leaves__business_hours_notice
+msgid "Show a notice at the top of the website before and during these dates."
+msgstr ""
+
+#. module: myndaris_business_hours
+#: model_terms:ir.ui.view,arch_db:myndaris_business_hours.res_config_settings_view_form
+msgid "Show a notice at the top of the website before and during your holidays"
+msgstr ""
+
+#. module: myndaris_business_hours
+#: model:ir.model.fields,field_description:myndaris_business_hours.field_resource_calendar_leaves__business_hours_text
+msgid "Text on the Website"
+msgstr ""
+
+#. module: myndaris_business_hours
+#. odoo-python
+#: code:addons/myndaris_business_hours/models/website.py:0
+msgid "The days of notice must be between 0 and %s."
+msgstr ""
+
+#. module: myndaris_business_hours
+#: model_terms:ir.actions.act_window,help:myndaris_business_hours.business_closing_action
+msgid "The opening hours block shows them, and a notice can be displayed at the top of your website."
+msgstr ""
+
+#. module: myndaris_business_hours
+#: model_terms:ir.ui.view,arch_db:myndaris_business_hours.resource_calendar_leaves_view_form
+msgid "These dates are normal days off of the working schedule: they also count as days off for the employees who use it."
+msgstr ""
+
+#. module: myndaris_business_hours
+#. odoo-python
+#: code:addons/myndaris_business_hours/models/website.py:0
+msgid "Today"
+msgstr ""
+
+#. module: myndaris_business_hours
+#: model_terms:ir.ui.view,arch_db:myndaris_business_hours.resource_calendar_leaves_view_form
+#: model_terms:ir.ui.view,arch_db:myndaris_business_hours.resource_calendar_leaves_view_list
+msgid "Until"
+msgstr ""
+
+#. module: myndaris_business_hours
+#. odoo-python
+#: code:addons/myndaris_business_hours/models/website.py:0
+msgid "Usual opening hours"
+msgstr ""
+
+#. module: myndaris_business_hours
+#: model_terms:ir.ui.view,arch_db:myndaris_business_hours.resource_calendar_leaves_view_form
+msgid "Visitors do not see it"
+msgstr ""
+
+#. module: myndaris_business_hours
+#. odoo-python
+#: code:addons/myndaris_business_hours/models/website.py:0
+msgid "We open again on %(day)s at %(time)s"
+msgstr ""
+
+#. module: myndaris_business_hours
+#: model:ir.model,name:myndaris_business_hours.model_website
+#: model_terms:ir.ui.view,arch_db:myndaris_business_hours.resource_calendar_leaves_view_form
+msgid "Website"
+msgstr ""
+
+#. module: myndaris_business_hours
+#: model_terms:ir.ui.view,arch_db:myndaris_business_hours.resource_calendar_leaves_view_search
+msgid "With Notice"
+msgstr ""
+
+#. module: myndaris_business_hours
+#: model_terms:ir.ui.view,arch_db:myndaris_business_hours.resource_calendar_leaves_view_form
+msgid "With the Time Off app, the closing dates cannot overlap the public holidays already written in Odoo. If there is one in the middle of your holidays, write them in two parts: before and after it."
+msgstr ""
+
+#. module: myndaris_business_hours
+#: model_terms:ir.ui.view,arch_db:myndaris_business_hours.res_config_settings_view_form
+#: model_terms:ir.ui.view,arch_db:myndaris_business_hours.resource_calendar_leaves_view_form
+#: model_terms:ir.ui.view,arch_db:myndaris_business_hours.resource_calendar_leaves_view_list
+#: model_terms:ir.ui.view,arch_db:myndaris_business_hours.resource_calendar_leaves_view_search
+msgid "Working Schedule"
+msgstr ""
+
+#. module: myndaris_business_hours
+#: model_terms:ir.ui.view,arch_db:myndaris_business_hours.res_config_settings_view_form
+msgid "Working hours of the company"
+msgstr ""
+
+#. module: myndaris_business_hours
+#: model_terms:ir.ui.view,arch_db:myndaris_business_hours.res_config_settings_view_form
+msgid "Write the closing dates"
+msgstr ""
+
+#. module: myndaris_business_hours
+#: model_terms:ir.ui.view,arch_db:myndaris_business_hours.resource_calendar_leaves_view_form
+msgid "e.g. Summer holidays"
+msgstr ""
+
+#. module: myndaris_business_hours
+#: model_terms:ir.ui.view,arch_db:myndaris_business_hours.snippets
+msgid "schedule, timetable, open, closed, holidays, vacation, shop, store, business hours"
+msgstr ""
