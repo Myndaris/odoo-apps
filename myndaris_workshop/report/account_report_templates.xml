@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <template id="report_invoice_document" name="Workshop: Vehicle of the Invoice" inherit_id="account.report_invoice_document">
+        <xpath expr="//div[@id='informations']" position="after">
+            <t t-foreach="o._get_myndaris_workshop_orders()" t-as="job">
+                <t t-call="myndaris_workshop.workshop_vehicle_block"/>
+                <t t-set="warranty_text" t-value="job._get_warranty_text()"/>
+                <p t-if="warranty_text" class="mb-1">Warranty of the repair: <t t-out="warranty_text"/>.</p>
+                <p t-if="job.recommendations" style="white-space: pre-line;"><strong>Recommendations:</strong> <t t-out="job.recommendations"/></p>
+            </t>
+        </xpath>
+    </template>
+
+</odoo>

@@ -57,8 +57,9 @@ class Website(models.Model):
         string="Banner Message", translate=True,
         help="If it is empty, a standard text in the language of the visitor is used.")
     cookie_consent_policy_url = fields.Char(
-        string="Cookie Policy Page", translate=True,
+        string="Cookie Policy Link", translate=True,
         help="For example /cookie-policy. If it is empty and the cookie policy page of Odoo exists, that one is used.")
+    cookie_consent_credit = fields.Boolean(string="Credit Link in the Cookie Banner")
     cookie_consent_preferences = fields.Boolean(string="Ask for Preferences", default=True)
     cookie_consent_statistics = fields.Boolean(string="Ask for Statistics", default=True)
     cookie_consent_marketing = fields.Boolean(string="Ask for Marketing", default=True)

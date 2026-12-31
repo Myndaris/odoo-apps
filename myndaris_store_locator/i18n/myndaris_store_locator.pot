@@ -1,0 +1,1316 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* myndaris_store_locator
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0-20261223\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-31 17:19+0000\n"
+"PO-Revision-Date: 2026-12-31 17:19+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: myndaris_store_locator
+#: model:ir.module.module,description:base.module_myndaris_store_locator
+msgid ""
+"\n"
+"Store locator for the Odoo website: a page with the list of your shops or dealers and a map, search by\n"
+"name, city or postcode, filters by service, the nearest stores first, opening hours, directions and one\n"
+"page per store with structured data for local SEO. The map uses OpenStreetMap, needs no key and is only\n"
+"loaded when the visitor accepts it.\n"
+msgstr ""
+
+#. module: myndaris_store_locator
+#: model_terms:ir.ui.view,arch_db:myndaris_store_locator.map
+msgid ""
+"). If you show the map, it receives your IP address and the area that you "
+"look at."
+msgstr ""
+
+#. module: myndaris_store_locator
+#: model_terms:ir.ui.view,arch_db:myndaris_store_locator.store
+msgid ""
+"<i class=\"oi me-1\" data-icon=\"chevron_backward\" aria-"
+"hidden=\"true\"/>All the stores"
+msgstr ""
+
+#. module: myndaris_store_locator
+#: model_terms:ir.ui.view,arch_db:myndaris_store_locator.stores_finder
+msgid "<i class=\"oi me-1\" data-icon=\"east\" aria-hidden=\"true\"/>Directions"
+msgstr ""
+
+#. module: myndaris_store_locator
+#: model_terms:ir.ui.view,arch_db:myndaris_store_locator.store
+msgid "<i class=\"oi me-1\" data-icon=\"east\" aria-hidden=\"true\"/>Get directions"
+msgstr ""
+
+#. module: myndaris_store_locator
+#: model_terms:ir.ui.view,arch_db:myndaris_store_locator.stores_finder
+msgid ""
+"<i class=\"oi me-1\" data-icon=\"location_on\" aria-hidden=\"true\"/>Show on"
+" the map"
+msgstr ""
+
+#. module: myndaris_store_locator
+#: model_terms:ir.ui.view,arch_db:myndaris_store_locator.map
+msgid ""
+"<i class=\"oi me-1\" data-icon=\"map\" aria-hidden=\"true\"/>\n"
+"                        <span>Show the map</span>"
+msgstr ""
+
+#. module: myndaris_store_locator
+#: model_terms:ir.ui.view,arch_db:myndaris_store_locator.stores_finder
+msgid ""
+"<i class=\"oi me-1\" data-icon=\"recenter\" aria-hidden=\"true\"/>\n"
+"                        <span>Near me</span>"
+msgstr ""
+
+#. module: myndaris_store_locator
+#: model_terms:ir.ui.view,arch_db:myndaris_store_locator.map
+msgid ""
+"<span class=\"d-none\" data-label=\"zoom-in\">Zoom in</span>\n"
+"            <span class=\"d-none\" data-label=\"zoom-out\">Zoom out</span>\n"
+"            <span class=\"d-none\" data-label=\"visitor\">You are here</span>"
+msgstr ""
+
+#. module: myndaris_store_locator
+#: model_terms:ir.ui.view,arch_db:myndaris_store_locator.stores_finder
+msgid ""
+"<span class=\"d-none\" data-status=\"locating\">· Looking for your position…</span>\n"
+"                <span class=\"d-none\" data-status=\"located\">· The nearest stores first. Your position is not sent to this website.</span>\n"
+"                <span class=\"d-none\" data-status=\"denied\">· Your browser did not share your position. Allow it for this website, or search by city or postcode.</span>\n"
+"                <span class=\"d-none\" data-status=\"unavailable\">· Your position is not available now. Search by city or postcode.</span>"
+msgstr ""
+
+#. module: myndaris_store_locator
+#: model:ir.model.fields,field_description:myndaris_store_locator.field_myndaris_store__active
+#: model:ir.model.fields,field_description:myndaris_store_locator.field_myndaris_store_service__active
+msgid "Active"
+msgstr ""
+
+#. module: myndaris_store_locator
+#: model_terms:ir.ui.view,arch_db:myndaris_store_locator.stores
+msgid "Add stores"
+msgstr ""
+
+#. module: myndaris_store_locator
+#: model_terms:ir.ui.view,arch_db:myndaris_store_locator.stores
+msgid ""
+"Add the address and the position on the map, or create the stores from your "
+"contacts. Visitors will see them here."
+msgstr ""
+
+#. module: myndaris_store_locator
+#: model_terms:ir.ui.view,arch_db:myndaris_store_locator.store_view_form
+msgid "Address"
+msgstr ""
+
+#. module: myndaris_store_locator
+#: model:ir.model.fields,field_description:myndaris_store_locator.field_res_config_settings__myndaris_stores_tile_url
+#: model:ir.model.fields,field_description:myndaris_store_locator.field_website__myndaris_stores_tile_url
+msgid "Address of the Map Images"
+msgstr ""
+
+#. module: myndaris_store_locator
+#: model_terms:ir.ui.view,arch_db:myndaris_store_locator.res_config_settings_view_form
+msgid "Address of the images"
+msgstr ""
+
+#. module: myndaris_store_locator
+#: model_terms:ir.ui.view,arch_db:myndaris_store_locator.store_import_view_form
+#: model_terms:ir.ui.view,arch_db:myndaris_store_locator.store_view_form
+msgid "All websites"
+msgstr ""
+
+#. module: myndaris_store_locator
+#: model_terms:ir.ui.view,arch_db:myndaris_store_locator.store_view_form
+msgid "Anything else about the hours, e.g. Closed on public holidays"
+msgstr ""
+
+#. module: myndaris_store_locator
+#: model_terms:ir.ui.view,arch_db:myndaris_store_locator.store_view_form
+#: model_terms:ir.ui.view,arch_db:myndaris_store_locator.store_view_search
+msgid "Archived"
+msgstr ""
+
+#. module: myndaris_store_locator
+#: model:ir.model.fields.selection,name:myndaris_store_locator.selection__website__myndaris_stores_map__ask
+msgid "Ask the visitor before loading it"
+msgstr ""
+
+#. module: myndaris_store_locator
+#: model:ir.model.fields,field_description:myndaris_store_locator.field_myndaris_store__publish_on
+msgid "Auto publish on"
+msgstr ""
+
+#. module: myndaris_store_locator
+#: model:ir.model.fields,help:myndaris_store_locator.field_myndaris_store__publish_on
+msgid "Automatically publish the page on the chosen date and time."
+msgstr ""
+
+#. module: myndaris_store_locator
+#: model:ir.model.fields.selection,name:myndaris_store_locator.selection__myndaris_store__business_type__bakery
+msgid "Bakery"
+msgstr ""
+
+#. module: myndaris_store_locator
+#: model:ir.model.fields.selection,name:myndaris_store_locator.selection__myndaris_store__business_type__beautysalon
+msgid "Beauty salon"
+msgstr ""
+
+#. module: myndaris_store_locator
+#: model:ir.model.fields.selection,name:myndaris_store_locator.selection__myndaris_store__business_type__bookstore
+msgid "Bookshop"
+msgstr ""
+
+#. module: myndaris_store_locator
+#: model_terms:ir.ui.view,arch_db:myndaris_store_locator.store
+msgid "Breadcrumb"
+msgstr ""
+
+#. module: myndaris_store_locator
+#: model:ir.model.fields.selection,name:myndaris_store_locator.selection__myndaris_store__business_type__cafeorcoffeeshop
+msgid "Café"
+msgstr ""
+
+#. module: myndaris_store_locator
+#: model:ir.model.fields,field_description:myndaris_store_locator.field_myndaris_store__can_publish
+msgid "Can Publish"
+msgstr ""
+
+#. module: myndaris_store_locator
+#: model:ir.model.fields.selection,name:myndaris_store_locator.selection__myndaris_store__business_type__autodealer
+msgid "Car dealer"
+msgstr ""
+
+#. module: myndaris_store_locator
+#: model:ir.model.fields.selection,name:myndaris_store_locator.selection__myndaris_store__business_type__autorepair
+msgid "Car repair"
+msgstr ""
+
+#. module: myndaris_store_locator
+#. odoo-python
+#: code:addons/myndaris_store_locator/wizard/store_import.py:0
+msgid "Choose at least one contact that is not a store yet."
+msgstr ""
+
+#. module: myndaris_store_locator
+#. odoo-javascript
+#: code:addons/myndaris_store_locator/static/src/xml/position_picker.xml:0
+msgid "Choose on the map"
+msgstr ""
+
+#. module: myndaris_store_locator
+#: model_terms:ir.ui.view,arch_db:myndaris_store_locator.store_import_view_form
+msgid ""
+"Choose the contacts that are shops, dealers or other points of sale. Their "
+"name, logo, address, phone, email, web page and position will be copied to "
+"the new stores."
+msgstr ""
+
+#. module: myndaris_store_locator
+#: model:ir.model.fields,field_description:myndaris_store_locator.field_myndaris_store__city
+#: model_terms:ir.ui.view,arch_db:myndaris_store_locator.store_view_form
+#: model_terms:ir.ui.view,arch_db:myndaris_store_locator.store_view_search
+msgid "City"
+msgstr ""
+
+#. module: myndaris_store_locator
+#: model:ir.model.fields,field_description:myndaris_store_locator.field_myndaris_store_opening__hour_to
+msgid "Closes"
+msgstr ""
+
+#. module: myndaris_store_locator
+#: model:ir.model.fields.selection,name:myndaris_store_locator.selection__myndaris_store__business_type__clothingstore
+msgid "Clothing shop"
+msgstr ""
+
+#. module: myndaris_store_locator
+#: model:ir.model,name:myndaris_store_locator.model_res_config_settings
+msgid "Config Settings"
+msgstr ""
+
+#. module: myndaris_store_locator
+#: model:ir.model.fields,field_description:myndaris_store_locator.field_myndaris_store__partner_id
+#: model_terms:ir.ui.view,arch_db:myndaris_store_locator.store_import_view_form
+msgid "Contact"
+msgstr ""
+
+#. module: myndaris_store_locator
+#: model:ir.model.fields,help:myndaris_store_locator.field_myndaris_store__partner_id
+msgid "Contact this store was created from. Visitors do not see it."
+msgstr ""
+
+#. module: myndaris_store_locator
+#: model:ir.model.fields,field_description:myndaris_store_locator.field_myndaris_store_import__partner_ids
+msgid "Contacts"
+msgstr ""
+
+#. module: myndaris_store_locator
+#: model_terms:ir.ui.view,arch_db:myndaris_store_locator.store_import_view_form
+msgid "Contacts that are already stores and will be skipped:"
+msgstr ""
+
+#. module: myndaris_store_locator
+#: model_terms:ir.ui.view,arch_db:myndaris_store_locator.store_import_view_form
+msgid ""
+"Contacts without a position, which will be in the list but not on the map "
+"until you choose it:"
+msgstr ""
+
+#. module: myndaris_store_locator
+#: model_terms:ir.ui.view,arch_db:myndaris_store_locator.store_view_form
+msgid "Copy its data again"
+msgstr ""
+
+#. module: myndaris_store_locator
+#: model:ir.model.fields,field_description:myndaris_store_locator.field_myndaris_store__country_id
+#: model_terms:ir.ui.view,arch_db:myndaris_store_locator.store_view_form
+#: model_terms:ir.ui.view,arch_db:myndaris_store_locator.store_view_search
+msgid "Country"
+msgstr ""
+
+#. module: myndaris_store_locator
+#: model:ir.actions.act_window,name:myndaris_store_locator.store_import_partner_action
+msgid "Create Stores"
+msgstr ""
+
+#. module: myndaris_store_locator
+#: model:ir.actions.act_window,name:myndaris_store_locator.store_import_action
+#: model:ir.model,name:myndaris_store_locator.model_myndaris_store_import
+#: model_terms:ir.ui.view,arch_db:myndaris_store_locator.store_import_view_form
+msgid "Create Stores from Contacts"
+msgstr ""
+
+#. module: myndaris_store_locator
+#: model_terms:ir.ui.view,arch_db:myndaris_store_locator.res_config_settings_view_form
+msgid "Create and order the stores"
+msgstr ""
+
+#. module: myndaris_store_locator
+#: model_terms:ir.ui.view,arch_db:myndaris_store_locator.store_view_list
+msgid "Create from contacts"
+msgstr ""
+
+#. module: myndaris_store_locator
+#: model_terms:ir.ui.view,arch_db:myndaris_store_locator.store_import_view_form
+msgid "Create stores"
+msgstr ""
+
+#. module: myndaris_store_locator
+#: model_terms:ir.actions.act_window,help:myndaris_store_locator.store_service_action
+msgid "Create the first service of your stores"
+msgstr ""
+
+#. module: myndaris_store_locator
+#: model_terms:ir.actions.act_window,help:myndaris_store_locator.store_action
+#: model_terms:ir.ui.view,arch_db:myndaris_store_locator.stores
+msgid "Create your first store"
+msgstr ""
+
+#. module: myndaris_store_locator
+#: model:ir.model.fields,field_description:myndaris_store_locator.field_myndaris_store__create_uid
+#: model:ir.model.fields,field_description:myndaris_store_locator.field_myndaris_store_import__create_uid
+#: model:ir.model.fields,field_description:myndaris_store_locator.field_myndaris_store_opening__create_uid
+#: model:ir.model.fields,field_description:myndaris_store_locator.field_myndaris_store_service__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: myndaris_store_locator
+#: model:ir.model.fields,field_description:myndaris_store_locator.field_myndaris_store__create_date
+#: model:ir.model.fields,field_description:myndaris_store_locator.field_myndaris_store_import__create_date
+#: model:ir.model.fields,field_description:myndaris_store_locator.field_myndaris_store_opening__create_date
+#: model:ir.model.fields,field_description:myndaris_store_locator.field_myndaris_store_service__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: myndaris_store_locator
+#: model:ir.model.fields,field_description:myndaris_store_locator.field_res_config_settings__myndaris_stores_tile_credit
+#: model:ir.model.fields,field_description:myndaris_store_locator.field_website__myndaris_stores_tile_credit
+msgid "Credit of the Map Service"
+msgstr ""
+
+#. module: myndaris_store_locator
+#: model:ir.model.fields,field_description:myndaris_store_locator.field_myndaris_store__description
+#: model_terms:ir.ui.view,arch_db:myndaris_store_locator.store_view_form
+msgid "Description"
+msgstr ""
+
+#. module: myndaris_store_locator
+#: model:ir.model.fields,field_description:myndaris_store_locator.field_res_config_settings__myndaris_stores_directions
+#: model:ir.model.fields,field_description:myndaris_store_locator.field_website__myndaris_stores_directions
+msgid "Directions Open In"
+msgstr ""
+
+#. module: myndaris_store_locator
+#: model_terms:ir.ui.view,arch_db:myndaris_store_locator.res_config_settings_view_form
+msgid "Directions and Distances"
+msgstr ""
+
+#. module: myndaris_store_locator
+#: model_terms:ir.ui.view,arch_db:myndaris_store_locator.store_import_view_form
+msgid "Discard"
+msgstr ""
+
+#. module: myndaris_store_locator
+#: model:ir.model.fields,field_description:myndaris_store_locator.field_myndaris_store__display_name
+#: model:ir.model.fields,field_description:myndaris_store_locator.field_myndaris_store_import__display_name
+#: model:ir.model.fields,field_description:myndaris_store_locator.field_myndaris_store_opening__display_name
+#: model:ir.model.fields,field_description:myndaris_store_locator.field_myndaris_store_service__display_name
+#: model:ir.model.fields,field_description:myndaris_store_locator.field_res_config_settings__display_name
+#: model:ir.model.fields,field_description:myndaris_store_locator.field_website__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: myndaris_store_locator
+#: model:ir.model.fields,field_description:myndaris_store_locator.field_res_config_settings__myndaris_stores_unit
+#: model:ir.model.fields,field_description:myndaris_store_locator.field_website__myndaris_stores_unit
+msgid "Distances In"
+msgstr ""
+
+#. module: myndaris_store_locator
+#: model_terms:ir.ui.view,arch_db:myndaris_store_locator.res_config_settings_view_form
+msgid "Distances in"
+msgstr ""
+
+#. module: myndaris_store_locator
+#: model_terms:ir.ui.view,arch_db:myndaris_store_locator.map
+msgid "Do you want to see the map?"
+msgstr ""
+
+#. module: myndaris_store_locator
+#. odoo-javascript
+#: code:addons/myndaris_store_locator/static/src/js/position_picker.js:0
+msgid "Drag to correct"
+msgstr ""
+
+#. module: myndaris_store_locator
+#: model:ir.model.fields.selection,name:myndaris_store_locator.selection__myndaris_store__business_type__electronicsstore
+msgid "Electronics shop"
+msgstr ""
+
+#. module: myndaris_store_locator
+#: model:ir.model.fields,field_description:myndaris_store_locator.field_myndaris_store__email
+msgid "Email"
+msgstr ""
+
+#. module: myndaris_store_locator
+#: model_terms:ir.ui.view,arch_db:myndaris_store_locator.store_import_view_form
+msgid ""
+"Everybody will see these data on your website. Do not publish the address or"
+" the phone of a private person."
+msgstr ""
+
+#. module: myndaris_store_locator
+#: model_terms:ir.ui.view,arch_db:myndaris_store_locator.stores_finder
+msgid "Filter by service"
+msgstr ""
+
+#. module: myndaris_store_locator
+#: model_terms:ir.ui.view,arch_db:myndaris_store_locator.stores
+msgid "Find the store nearest to you, its opening hours and how to get there."
+msgstr ""
+
+#. module: myndaris_store_locator
+#: model:ir.model.fields.selection,name:myndaris_store_locator.selection__myndaris_store__business_type__grocerystore
+msgid "Food shop"
+msgstr ""
+
+#. module: myndaris_store_locator
+#: model:ir.model.fields.selection,name:myndaris_store_locator.selection__myndaris_store_opening__day_from__4
+#: model:ir.model.fields.selection,name:myndaris_store_locator.selection__myndaris_store_opening__day_to__4
+msgid "Friday"
+msgstr ""
+
+#. module: myndaris_store_locator
+#: model:ir.model.fields,field_description:myndaris_store_locator.field_myndaris_store_opening__day_from
+msgid "From"
+msgstr ""
+
+#. module: myndaris_store_locator
+#: model:ir.model.fields.selection,name:myndaris_store_locator.selection__myndaris_store__business_type__furniturestore
+msgid "Furniture shop"
+msgstr ""
+
+#. module: myndaris_store_locator
+#: model:ir.model.fields.selection,name:myndaris_store_locator.selection__myndaris_store__business_type__gardenstore
+msgid "Garden centre"
+msgstr ""
+
+#. module: myndaris_store_locator
+#: model:ir.model.fields.selection,name:myndaris_store_locator.selection__website__myndaris_stores_directions__google
+msgid "Google Maps"
+msgstr ""
+
+#. module: myndaris_store_locator
+#: model:ir.model.fields.selection,name:myndaris_store_locator.selection__myndaris_store__business_type__hairsalon
+msgid "Hairdresser"
+msgstr ""
+
+#. module: myndaris_store_locator
+#: model:ir.model.fields.selection,name:myndaris_store_locator.selection__myndaris_store__business_type__hardwarestore
+msgid "Hardware shop"
+msgstr ""
+
+#. module: myndaris_store_locator
+#. odoo-javascript
+#: code:addons/myndaris_store_locator/static/src/xml/position_picker.xml:0
+msgid "I am in the store: use my position"
+msgstr ""
+
+#. module: myndaris_store_locator
+#: model:ir.model.fields,field_description:myndaris_store_locator.field_myndaris_store__id
+#: model:ir.model.fields,field_description:myndaris_store_locator.field_myndaris_store_import__id
+#: model:ir.model.fields,field_description:myndaris_store_locator.field_myndaris_store_opening__id
+#: model:ir.model.fields,field_description:myndaris_store_locator.field_myndaris_store_service__id
+#: model:ir.model.fields,field_description:myndaris_store_locator.field_res_config_settings__id
+#: model:ir.model.fields,field_description:myndaris_store_locator.field_website__id
+msgid "ID"
+msgstr ""
+
+#. module: myndaris_store_locator
+#: model_terms:ir.ui.view,arch_db:myndaris_store_locator.res_config_settings_view_form
+msgid ""
+"If the service has several subdomains, for example a, b and c, write {s} in "
+"their place."
+msgstr ""
+
+#. module: myndaris_store_locator
+#: model:ir.model.fields,field_description:myndaris_store_locator.field_myndaris_store__image_1920
+msgid "Image"
+msgstr ""
+
+#. module: myndaris_store_locator
+#: model:ir.model.fields,field_description:myndaris_store_locator.field_myndaris_store__image_1024
+msgid "Image 1024"
+msgstr ""
+
+#. module: myndaris_store_locator
+#: model:ir.model.fields,field_description:myndaris_store_locator.field_myndaris_store__image_128
+msgid "Image 128"
+msgstr ""
+
+#. module: myndaris_store_locator
+#: model:ir.model.fields,field_description:myndaris_store_locator.field_myndaris_store__image_256
+msgid "Image 256"
+msgstr ""
+
+#. module: myndaris_store_locator
+#: model:ir.model.fields,field_description:myndaris_store_locator.field_myndaris_store__image_512
+msgid "Image 512"
+msgstr ""
+
+#. module: myndaris_store_locator
+#: model:ir.model.fields,field_description:myndaris_store_locator.field_myndaris_store__is_published
+msgid "Is Published"
+msgstr ""
+
+#. module: myndaris_store_locator
+#: model_terms:ir.ui.view,arch_db:myndaris_store_locator.res_config_settings_view_form
+msgid "Its credit"
+msgstr ""
+
+#. module: myndaris_store_locator
+#: model_terms:ir.ui.view,arch_db:myndaris_store_locator.map
+msgid "Its images come from an external service ("
+msgstr ""
+
+#. module: myndaris_store_locator
+#: model_terms:ir.ui.view,arch_db:myndaris_store_locator.map
+#: model_terms:ir.ui.view,arch_db:myndaris_store_locator.res_config_settings_view_form
+msgid "Its privacy policy"
+msgstr ""
+
+#. module: myndaris_store_locator
+#: model_terms:ir.ui.view,arch_db:myndaris_store_locator.res_config_settings_view_form
+msgid "Its web page"
+msgstr ""
+
+#. module: myndaris_store_locator
+#: model:ir.model.fields.selection,name:myndaris_store_locator.selection__myndaris_store__business_type__jewelrystore
+msgid "Jeweller"
+msgstr ""
+
+#. module: myndaris_store_locator
+#: model:ir.model.fields.selection,name:myndaris_store_locator.selection__website__myndaris_stores_unit__kilometer
+msgid "Kilometres"
+msgstr ""
+
+#. module: myndaris_store_locator
+#: model:ir.model.fields,field_description:myndaris_store_locator.field_myndaris_store_import__known_count
+msgid "Known Count"
+msgstr ""
+
+#. module: myndaris_store_locator
+#: model:ir.model.fields,field_description:myndaris_store_locator.field_myndaris_store__write_uid
+#: model:ir.model.fields,field_description:myndaris_store_locator.field_myndaris_store_import__write_uid
+#: model:ir.model.fields,field_description:myndaris_store_locator.field_myndaris_store_opening__write_uid
+#: model:ir.model.fields,field_description:myndaris_store_locator.field_myndaris_store_service__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: myndaris_store_locator
+#: model:ir.model.fields,field_description:myndaris_store_locator.field_myndaris_store__write_date
+#: model:ir.model.fields,field_description:myndaris_store_locator.field_myndaris_store_import__write_date
+#: model:ir.model.fields,field_description:myndaris_store_locator.field_myndaris_store_opening__write_date
+#: model:ir.model.fields,field_description:myndaris_store_locator.field_myndaris_store_service__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: myndaris_store_locator
+#: model:ir.model.fields,field_description:myndaris_store_locator.field_myndaris_store__latitude
+msgid "Latitude"
+msgstr ""
+
+#. module: myndaris_store_locator
+#: model:ir.model.fields,help:myndaris_store_locator.field_myndaris_store__position
+msgid ""
+"Latitude and longitude, for example 40.416775, -3.703790. You can paste them"
+" from any map."
+msgstr ""
+
+#. module: myndaris_store_locator
+#: model_terms:ir.ui.view,arch_db:myndaris_store_locator.res_config_settings_view_form
+msgid ""
+"Leave everything empty to use the servers of OpenStreetMap. They are free "
+"and kept by volunteers and donations, without any guarantee: their rules "
+"allow the normal use of a website, but not heavy traffic. If your page has "
+"many visits, write here the address of another service based on "
+"OpenStreetMap, or of your own server."
+msgstr ""
+
+#. module: myndaris_store_locator
+#: model:ir.model.fields.selection,name:myndaris_store_locator.selection__website__myndaris_stores_map__auto
+msgid "Load it at once"
+msgstr ""
+
+#. module: myndaris_store_locator
+#: model:ir.model.fields,field_description:myndaris_store_locator.field_myndaris_store__longitude
+msgid "Longitude"
+msgstr ""
+
+#. module: myndaris_store_locator
+#: model_terms:ir.ui.view,arch_db:myndaris_store_locator.res_config_settings_view_form
+msgid "Map Service"
+msgstr ""
+
+#. module: myndaris_store_locator
+#: model:ir.model.fields,field_description:myndaris_store_locator.field_res_config_settings__myndaris_stores_map
+#: model:ir.model.fields,field_description:myndaris_store_locator.field_website__myndaris_stores_map
+#: model_terms:ir.ui.view,arch_db:myndaris_store_locator.res_config_settings_view_form
+msgid "Map of the Stores"
+msgstr ""
+
+#. module: myndaris_store_locator
+#: model_terms:ir.ui.view,arch_db:myndaris_store_locator.map
+msgid "Map of the stores"
+msgstr ""
+
+#. module: myndaris_store_locator
+#: model:ir.model.fields.selection,name:myndaris_store_locator.selection__website__myndaris_stores_unit__mile
+msgid "Miles"
+msgstr ""
+
+#. module: myndaris_store_locator
+#: model:ir.model.fields.selection,name:myndaris_store_locator.selection__myndaris_store_opening__day_from__0
+#: model:ir.model.fields.selection,name:myndaris_store_locator.selection__myndaris_store_opening__day_to__0
+msgid "Monday"
+msgstr ""
+
+#. module: myndaris_store_locator
+#: model:ir.model.fields,field_description:myndaris_store_locator.field_myndaris_store__opening_notes
+msgid "More About the Opening Hours"
+msgstr ""
+
+#. module: myndaris_store_locator
+#: model:ir.model.fields,field_description:myndaris_store_locator.field_myndaris_store__name
+#: model:ir.model.fields,field_description:myndaris_store_locator.field_myndaris_store_service__name
+msgid "Name"
+msgstr ""
+
+#. module: myndaris_store_locator
+#: model_terms:ir.ui.view,arch_db:myndaris_store_locator.stores_finder
+msgid "Name, city or postcode"
+msgstr ""
+
+#. module: myndaris_store_locator
+#. odoo-python
+#: code:addons/myndaris_store_locator/wizard/store_import.py:0
+msgid "New Stores"
+msgstr ""
+
+#. module: myndaris_store_locator
+#: model:ir.model.fields.selection,name:myndaris_store_locator.selection__website__myndaris_stores_map__off
+msgid "No map, only the list"
+msgstr ""
+
+#. module: myndaris_store_locator
+#: model_terms:ir.ui.view,arch_db:myndaris_store_locator.stores_finder
+msgid "No store matches your search."
+msgstr ""
+
+#. module: myndaris_store_locator
+#: model_terms:ir.ui.view,arch_db:myndaris_store_locator.store_view_search
+msgid "Not Published"
+msgstr ""
+
+#. module: myndaris_store_locator
+#: model_terms:ir.ui.view,arch_db:myndaris_store_locator.store_view_form
+msgid ""
+"One line for each group of days with the same hours. For a break at midday, "
+"add two lines with the same days."
+msgstr ""
+
+#. module: myndaris_store_locator
+#. odoo-python
+#: code:addons/myndaris_store_locator/models/store_opening.py:0
+msgid "Open 24 hours"
+msgstr ""
+
+#. module: myndaris_store_locator
+#: model_terms:ir.ui.view,arch_db:myndaris_store_locator.res_config_settings_view_form
+msgid "Open directions in"
+msgstr ""
+
+#. module: myndaris_store_locator
+#: model:ir.model.fields.selection,name:myndaris_store_locator.selection__website__myndaris_stores_directions__osm
+msgid "OpenStreetMap"
+msgstr ""
+
+#. module: myndaris_store_locator
+#: model:ir.model.fields,field_description:myndaris_store_locator.field_myndaris_store__opening_ids
+#: model_terms:ir.ui.view,arch_db:myndaris_store_locator.store_view_form
+msgid "Opening Hours"
+msgstr ""
+
+#. module: myndaris_store_locator
+#: model_terms:ir.ui.view,arch_db:myndaris_store_locator.store
+msgid "Opening hours"
+msgstr ""
+
+#. module: myndaris_store_locator
+#: model:ir.model.fields,field_description:myndaris_store_locator.field_myndaris_store_opening__hour_from
+msgid "Opens"
+msgstr ""
+
+#. module: myndaris_store_locator
+#: model_terms:ir.ui.view,arch_db:myndaris_store_locator.res_config_settings_view_form
+msgid "Optional. It is shown under the stores."
+msgstr ""
+
+#. module: myndaris_store_locator
+#: model:ir.model.fields.selection,name:myndaris_store_locator.selection__myndaris_store__business_type__localbusiness
+msgid "Other local business"
+msgstr ""
+
+#. module: myndaris_store_locator
+#: model_terms:ir.ui.view,arch_db:myndaris_store_locator.stores
+msgid "Our stores"
+msgstr ""
+
+#. module: myndaris_store_locator
+#: model:ir.model.fields,help:myndaris_store_locator.field_myndaris_store__website_link
+msgid "Own web page of this store, if it has one."
+msgstr ""
+
+#. module: myndaris_store_locator
+#: model_terms:ir.actions.act_window,help:myndaris_store_locator.store_service_action
+msgid ""
+"Parking, repairs, click and collect… Visitors can filter the stores by the "
+"services that at least one store has."
+msgstr ""
+
+#. module: myndaris_store_locator
+#: model:ir.model.fields.selection,name:myndaris_store_locator.selection__myndaris_store__business_type__petstore
+msgid "Pet shop"
+msgstr ""
+
+#. module: myndaris_store_locator
+#: model:ir.model.fields.selection,name:myndaris_store_locator.selection__myndaris_store__business_type__pharmacy
+msgid "Pharmacy"
+msgstr ""
+
+#. module: myndaris_store_locator
+#: model:ir.model.fields,field_description:myndaris_store_locator.field_myndaris_store__phone
+msgid "Phone"
+msgstr ""
+
+#. module: myndaris_store_locator
+#: model_terms:ir.ui.view,arch_db:myndaris_store_locator.stores
+msgid "Please come back soon."
+msgstr ""
+
+#. module: myndaris_store_locator
+#: model:ir.model.fields,field_description:myndaris_store_locator.field_myndaris_store__position
+msgid "Position"
+msgstr ""
+
+#. module: myndaris_store_locator
+#: model_terms:ir.ui.view,arch_db:myndaris_store_locator.store_view_form
+#: model_terms:ir.ui.view,arch_db:myndaris_store_locator.store_view_list
+msgid "Position on the Map"
+msgstr ""
+
+#. module: myndaris_store_locator
+#: model:ir.model.fields,field_description:myndaris_store_locator.field_myndaris_store__zip
+#: model_terms:ir.ui.view,arch_db:myndaris_store_locator.store_import_view_form
+#: model_terms:ir.ui.view,arch_db:myndaris_store_locator.store_view_form
+msgid "Postcode"
+msgstr ""
+
+#. module: myndaris_store_locator
+#: model:ir.model.fields,field_description:myndaris_store_locator.field_res_config_settings__myndaris_stores_tile_privacy_url
+#: model:ir.model.fields,field_description:myndaris_store_locator.field_website__myndaris_stores_tile_privacy_url
+msgid "Privacy Policy of the Map Service"
+msgstr ""
+
+#. module: myndaris_store_locator
+#: model:ir.module.module,shortdesc:base.module_myndaris_store_locator
+msgid "Privacy Store Locator"
+msgstr ""
+
+#. module: myndaris_store_locator
+#: model:ir.model.fields,field_description:myndaris_store_locator.field_myndaris_store_import__publish
+msgid "Publish them now"
+msgstr ""
+
+#. module: myndaris_store_locator
+#: model_terms:ir.ui.view,arch_db:myndaris_store_locator.store_view_list
+#: model_terms:ir.ui.view,arch_db:myndaris_store_locator.store_view_search
+msgid "Published"
+msgstr ""
+
+#. module: myndaris_store_locator
+#: model:ir.model.fields,field_description:myndaris_store_locator.field_myndaris_store__published_date
+msgid "Published date"
+msgstr ""
+
+#. module: myndaris_store_locator
+#: model:ir.model.fields.selection,name:myndaris_store_locator.selection__myndaris_store__business_type__restaurant
+msgid "Restaurant"
+msgstr ""
+
+#. module: myndaris_store_locator
+#: model:ir.model.fields,help:myndaris_store_locator.field_myndaris_store__website_id
+msgid "Restrict to a specific website."
+msgstr ""
+
+#. module: myndaris_store_locator
+#: model_terms:ir.ui.view,arch_db:myndaris_store_locator.res_config_settings_view_form
+msgid "Rules of these servers: operations.osmfoundation.org/policies/tiles"
+msgstr ""
+
+#. module: myndaris_store_locator
+#: model:ir.model.fields,field_description:myndaris_store_locator.field_myndaris_store__is_seo_optimized
+msgid "SEO optimized"
+msgstr ""
+
+#. module: myndaris_store_locator
+#: model:ir.model.fields.selection,name:myndaris_store_locator.selection__myndaris_store_opening__day_from__5
+#: model:ir.model.fields.selection,name:myndaris_store_locator.selection__myndaris_store_opening__day_to__5
+msgid "Saturday"
+msgstr ""
+
+#. module: myndaris_store_locator
+#: model_terms:ir.ui.view,arch_db:myndaris_store_locator.stores_finder
+msgid "Search by name, city or postcode"
+msgstr ""
+
+#. module: myndaris_store_locator
+#: model:ir.model.fields,help:myndaris_store_locator.field_myndaris_store__business_type
+msgid ""
+"Search engines use it to understand what this store is. Visitors do not see "
+"it."
+msgstr ""
+
+#. module: myndaris_store_locator
+#: model_terms:ir.ui.view,arch_db:myndaris_store_locator.stores_finder
+msgid "Search stores"
+msgstr ""
+
+#. module: myndaris_store_locator
+#: model:ir.model.fields,field_description:myndaris_store_locator.field_myndaris_store__seo_name
+msgid "Seo name"
+msgstr ""
+
+#. module: myndaris_store_locator
+#: model:ir.model.fields,field_description:myndaris_store_locator.field_myndaris_store__sequence
+#: model:ir.model.fields,field_description:myndaris_store_locator.field_myndaris_store_service__sequence
+msgid "Sequence"
+msgstr ""
+
+#. module: myndaris_store_locator
+#: model_terms:ir.ui.view,arch_db:myndaris_store_locator.store_view_search
+msgid "Service"
+msgstr ""
+
+#. module: myndaris_store_locator
+#: model:ir.model.fields,field_description:myndaris_store_locator.field_myndaris_store__service_ids
+#: model:ir.model.fields,field_description:myndaris_store_locator.field_myndaris_store_import__service_ids
+msgid "Services"
+msgstr ""
+
+#. module: myndaris_store_locator
+#: model_terms:ir.ui.view,arch_db:myndaris_store_locator.store_import_view_form
+msgid "Services of all of them"
+msgstr ""
+
+#. module: myndaris_store_locator
+#: model:ir.model.fields.selection,name:myndaris_store_locator.selection__myndaris_store__business_type__shoestore
+msgid "Shoe shop"
+msgstr ""
+
+#. module: myndaris_store_locator
+#: model:ir.model.fields.selection,name:myndaris_store_locator.selection__myndaris_store__business_type__store
+msgid "Shop (any kind)"
+msgstr ""
+
+#. module: myndaris_store_locator
+#: model:ir.model.fields,field_description:myndaris_store_locator.field_res_config_settings__myndaris_stores_credit
+#: model:ir.model.fields,field_description:myndaris_store_locator.field_website__myndaris_stores_credit
+msgid "Show a small 'Powered by Myndaris' link under the stores"
+msgstr ""
+
+#. module: myndaris_store_locator
+#: model_terms:ir.ui.view,arch_db:myndaris_store_locator.stores_finder
+msgid "Show all the stores"
+msgstr ""
+
+#. module: myndaris_store_locator
+#: model:ir.model.fields,help:myndaris_store_locator.field_myndaris_store__opening_notes
+msgid "Shown under the hours, for example: Closed on public holidays."
+msgstr ""
+
+#. module: myndaris_store_locator
+#: model:ir.model.fields.selection,name:myndaris_store_locator.selection__myndaris_store__business_type__sportinggoodsstore
+msgid "Sports shop"
+msgstr ""
+
+#. module: myndaris_store_locator
+#: model:ir.model.fields,field_description:myndaris_store_locator.field_myndaris_store__state_id
+#: model_terms:ir.ui.view,arch_db:myndaris_store_locator.store_view_form
+msgid "State"
+msgstr ""
+
+#. module: myndaris_store_locator
+#: model:ir.model,name:myndaris_store_locator.model_myndaris_store
+#: model:ir.model.fields,field_description:myndaris_store_locator.field_myndaris_store_opening__store_id
+#: model_terms:ir.ui.view,arch_db:myndaris_store_locator.store_view_form
+#: model_terms:ir.ui.view,arch_db:myndaris_store_locator.store_view_search
+msgid "Store"
+msgstr ""
+
+#. module: myndaris_store_locator
+#: model_terms:ir.ui.view,arch_db:myndaris_store_locator.res_config_settings_view_form
+msgid "Store Locator"
+msgstr ""
+
+#. module: myndaris_store_locator
+#: model:ir.model,name:myndaris_store_locator.model_myndaris_store_opening
+msgid "Store Opening Hours"
+msgstr ""
+
+#. module: myndaris_store_locator
+#: model:ir.model,name:myndaris_store_locator.model_myndaris_store_service
+msgid "Store Service"
+msgstr ""
+
+#. module: myndaris_store_locator
+#: model:ir.actions.act_window,name:myndaris_store_locator.store_service_action
+#: model:ir.ui.menu,name:myndaris_store_locator.store_service_menu
+msgid "Store Services"
+msgstr ""
+
+#. module: myndaris_store_locator
+#: model:ir.module.module,summary:base.module_myndaris_store_locator
+msgid ""
+"Store finder with map, search, near me and opening hours. OpenStreetMap: no "
+"Google, no API key"
+msgstr ""
+
+#. module: myndaris_store_locator
+#. odoo-python
+#: code:addons/myndaris_store_locator/controllers/main.py:0
+#: model:ir.actions.act_window,name:myndaris_store_locator.store_action
+#: model:ir.model.fields,field_description:myndaris_store_locator.field_myndaris_store_service__store_ids
+#: model:ir.ui.menu,name:myndaris_store_locator.store_menu
+#: model:website.menu,name:myndaris_store_locator.website_menu_stores
+#: model_terms:ir.ui.view,arch_db:myndaris_store_locator.store_view_search
+#: model_terms:ir.ui.view,arch_db:myndaris_store_locator.stores
+msgid "Stores"
+msgstr ""
+
+#. module: myndaris_store_locator
+#: model:ir.model.fields,field_description:myndaris_store_locator.field_myndaris_store__street
+msgid "Street"
+msgstr ""
+
+#. module: myndaris_store_locator
+#: model_terms:ir.ui.view,arch_db:myndaris_store_locator.store_view_form
+msgid "Street 2…"
+msgstr ""
+
+#. module: myndaris_store_locator
+#: model:ir.model.fields,field_description:myndaris_store_locator.field_myndaris_store__street2
+msgid "Street2"
+msgstr ""
+
+#. module: myndaris_store_locator
+#: model_terms:ir.ui.view,arch_db:myndaris_store_locator.store_view_form
+msgid "Street…"
+msgstr ""
+
+#. module: myndaris_store_locator
+#: model:ir.model.fields.selection,name:myndaris_store_locator.selection__myndaris_store_opening__day_from__6
+#: model:ir.model.fields.selection,name:myndaris_store_locator.selection__myndaris_store_opening__day_to__6
+msgid "Sunday"
+msgstr ""
+
+#. module: myndaris_store_locator
+#. odoo-python
+#: code:addons/myndaris_store_locator/models/store.py:0
+msgid ""
+"The address has changed and the contact has no position on the map. Choose "
+"the position of the store again."
+msgstr ""
+
+#. module: myndaris_store_locator
+#. odoo-python
+#: code:addons/myndaris_store_locator/models/website.py:0
+msgid ""
+"The address of the map images must start with https:// and contain {z}, {x} "
+"and {y}, for example %s. If the service has several subdomains, write {s} in"
+" their place."
+msgstr ""
+
+#. module: myndaris_store_locator
+#: model_terms:ir.ui.view,arch_db:myndaris_store_locator.res_config_settings_view_form
+msgid ""
+"The credit \"© OpenStreetMap contributors\" is always shown too. If the "
+"address has a key, visitors can read it: limit that key to your website in "
+"the map service."
+msgstr ""
+
+#. module: myndaris_store_locator
+#: model_terms:ir.ui.view,arch_db:myndaris_store_locator.res_config_settings_view_form
+msgid ""
+"The directions are a plain link: nothing is sent until the visitor opens it."
+msgstr ""
+
+#. module: myndaris_store_locator
+#: model:ir.model.fields,help:myndaris_store_locator.field_myndaris_store__website_absolute_url
+msgid "The full absolute URL to access the document through the website."
+msgstr ""
+
+#. module: myndaris_store_locator
+#: model:ir.model.fields,help:myndaris_store_locator.field_myndaris_store__website_url
+msgid "The full relative URL to access the document through the website."
+msgstr ""
+
+#. module: myndaris_store_locator
+#: model_terms:ir.ui.view,arch_db:myndaris_store_locator.res_config_settings_view_form
+msgid ""
+"The images of the map come from an external service, that receives the IP "
+"address of the visitor. By default they are only loaded after the visitor "
+"presses a button."
+msgstr ""
+
+#. module: myndaris_store_locator
+#. odoo-python
+#: code:addons/myndaris_store_locator/models/store.py:0
+msgid ""
+"The latitude goes from -90 to 90 and the longitude from -180 to 180. Check "
+"that they are not swapped."
+msgstr ""
+
+#. module: myndaris_store_locator
+#. odoo-javascript
+#: code:addons/myndaris_store_locator/static/src/js/position_picker.js:0
+#: model_terms:ir.ui.view,arch_db:myndaris_store_locator.map
+msgid "The map could not be loaded. Check your connection and try again."
+msgstr ""
+
+#. module: myndaris_store_locator
+#: model_terms:ir.ui.view,arch_db:myndaris_store_locator.stores_finder
+msgid "The map service receives the area shown."
+msgstr ""
+
+#. module: myndaris_store_locator
+#: model_terms:ir.ui.view,arch_db:myndaris_store_locator.store_view_form
+msgid ""
+"The name, address, phone, email, web page and position of the store will be "
+"replaced with those of the contact. If the address changes and the contact "
+"has no position, you will have to choose the position again."
+msgstr ""
+
+#. module: myndaris_store_locator
+#. odoo-python
+#: code:addons/myndaris_store_locator/models/store_opening.py:0
+msgid ""
+"The opening and closing time cannot be the same. For a store that never "
+"closes, write from 00:00 to 24:00."
+msgstr ""
+
+#. module: myndaris_store_locator
+#. odoo-python
+#: code:addons/myndaris_store_locator/models/store_opening.py:0
+msgid "The opening hours must be between 00:00 and 24:00."
+msgstr ""
+
+#. module: myndaris_store_locator
+#. odoo-python
+#: code:addons/myndaris_store_locator/models/store.py:0
+msgid "The web page must be an address such as https://www.example.com."
+msgstr ""
+
+#. module: myndaris_store_locator
+#. odoo-python
+#: code:addons/myndaris_store_locator/models/website.py:0
+msgid "The web pages of the map service must start with https://."
+msgstr ""
+
+#. module: myndaris_store_locator
+#: model_terms:ir.ui.view,arch_db:myndaris_store_locator.stores
+msgid "There are no stores to show yet"
+msgstr ""
+
+#. module: myndaris_store_locator
+#: model:ir.model.fields.selection,name:myndaris_store_locator.selection__myndaris_store_opening__day_from__3
+#: model:ir.model.fields.selection,name:myndaris_store_locator.selection__myndaris_store_opening__day_to__3
+msgid "Thursday"
+msgstr ""
+
+#. module: myndaris_store_locator
+#: model:ir.model.fields,field_description:myndaris_store_locator.field_myndaris_store_opening__day_to
+msgid "To"
+msgstr ""
+
+#. module: myndaris_store_locator
+#: model:ir.model.fields.selection,name:myndaris_store_locator.selection__myndaris_store__business_type__toystore
+msgid "Toy shop"
+msgstr ""
+
+#. module: myndaris_store_locator
+#: model:ir.model.fields.selection,name:myndaris_store_locator.selection__myndaris_store_opening__day_from__1
+#: model:ir.model.fields.selection,name:myndaris_store_locator.selection__myndaris_store_opening__day_to__1
+msgid "Tuesday"
+msgstr ""
+
+#. module: myndaris_store_locator
+#: model:ir.model.fields,field_description:myndaris_store_locator.field_myndaris_store__business_type
+msgid "Type of Business"
+msgstr ""
+
+#. module: myndaris_store_locator
+#: model_terms:ir.ui.view,arch_db:myndaris_store_locator.store
+#: model_terms:ir.ui.view,arch_db:myndaris_store_locator.stores_finder
+msgid "Unpublished"
+msgstr ""
+
+#. module: myndaris_store_locator
+#: model:ir.model.fields,field_description:myndaris_store_locator.field_myndaris_store__website_published
+msgid "Visible on current website"
+msgstr ""
+
+#. module: myndaris_store_locator
+#: model:ir.model.fields,help:myndaris_store_locator.field_myndaris_store__service_ids
+msgid ""
+"Visitors can filter the stores by service, for example Parking or Repairs."
+msgstr ""
+
+#. module: myndaris_store_locator
+#: model:ir.model.fields,field_description:myndaris_store_locator.field_myndaris_store__website_link
+msgid "Web Page"
+msgstr ""
+
+#. module: myndaris_store_locator
+#: model:ir.model.fields,field_description:myndaris_store_locator.field_res_config_settings__myndaris_stores_tile_credit_url
+#: model:ir.model.fields,field_description:myndaris_store_locator.field_website__myndaris_stores_tile_credit_url
+msgid "Web Page of the Map Service"
+msgstr ""
+
+#. module: myndaris_store_locator
+#: model:ir.model,name:myndaris_store_locator.model_website
+#: model:ir.model.fields,field_description:myndaris_store_locator.field_myndaris_store__website_id
+#: model:ir.model.fields,field_description:myndaris_store_locator.field_myndaris_store_import__website_id
+#: model_terms:ir.ui.view,arch_db:myndaris_store_locator.store_view_search
+msgid "Website"
+msgstr ""
+
+#. module: myndaris_store_locator
+#: model:ir.model.fields,field_description:myndaris_store_locator.field_myndaris_store__website_absolute_url
+msgid "Website Absolute URL"
+msgstr ""
+
+#. module: myndaris_store_locator
+#: model:ir.model.fields,field_description:myndaris_store_locator.field_myndaris_store__website_url
+msgid "Website URL"
+msgstr ""
+
+#. module: myndaris_store_locator
+#: model:ir.model.fields,field_description:myndaris_store_locator.field_myndaris_store__website_meta_description
+msgid "Website meta description"
+msgstr ""
+
+#. module: myndaris_store_locator
+#: model:ir.model.fields,field_description:myndaris_store_locator.field_myndaris_store__website_meta_keywords
+msgid "Website meta keywords"
+msgstr ""
+
+#. module: myndaris_store_locator
+#: model:ir.model.fields,field_description:myndaris_store_locator.field_myndaris_store__website_meta_title
+msgid "Website meta title"
+msgstr ""
+
+#. module: myndaris_store_locator
+#: model:ir.model.fields,field_description:myndaris_store_locator.field_myndaris_store__website_meta_og_img
+msgid "Website opengraph image"
+msgstr ""
+
+#. module: myndaris_store_locator
+#: model:ir.model.fields.selection,name:myndaris_store_locator.selection__myndaris_store_opening__day_from__2
+#: model:ir.model.fields.selection,name:myndaris_store_locator.selection__myndaris_store_opening__day_to__2
+msgid "Wednesday"
+msgstr ""
+
+#. module: myndaris_store_locator
+#: model_terms:ir.ui.view,arch_db:myndaris_store_locator.store_view_form
+msgid "What visitors will find in this store. It is shown in its own page."
+msgstr ""
+
+#. module: myndaris_store_locator
+#: model:ir.model.fields,field_description:myndaris_store_locator.field_myndaris_store_import__without_position_count
+msgid "Without Position Count"
+msgstr ""
+
+#. module: myndaris_store_locator
+#: model_terms:ir.ui.view,arch_db:myndaris_store_locator.store_view_search
+msgid "Without Position on the Map"
+msgstr ""
+
+#. module: myndaris_store_locator
+#: model_terms:ir.ui.view,arch_db:myndaris_store_locator.store_view_form
+msgid ""
+"Without a position, the store is in the list but not on the map, and \"Near "
+"me\" cannot tell its distance. Paste the coordinates from any map or choose "
+"the place here."
+msgstr ""
+
+#. module: myndaris_store_locator
+#. odoo-python
+#: code:addons/myndaris_store_locator/models/store.py:0
+msgid "Write a valid email address."
+msgstr ""
+
+#. module: myndaris_store_locator
+#. odoo-python
+#: code:addons/myndaris_store_locator/models/store.py:0
+msgid ""
+"Write the position as latitude and longitude, for example 40.416775, "
+"-3.703790."
+msgstr ""
+
+#. module: myndaris_store_locator
+#. odoo-javascript
+#: code:addons/myndaris_store_locator/static/src/js/position_picker.js:0
+msgid ""
+"Your browser did not share your position. Allow it for this website and try "
+"again."
+msgstr ""
+
+#. module: myndaris_store_locator
+#: model_terms:ir.actions.act_window,help:myndaris_store_locator.store_action
+msgid ""
+"Your visitors will find it in the Stores page of your website, in the list "
+"and on the map. If you already have the shops or dealers in your contacts, "
+"use \"Create from contacts\"."
+msgstr ""
+
+#. module: myndaris_store_locator
+#. odoo-javascript
+#: code:addons/myndaris_store_locator/static/src/js/position_picker.js:0
+msgid "Zoom in"
+msgstr ""
+
+#. module: myndaris_store_locator
+#. odoo-javascript
+#: code:addons/myndaris_store_locator/static/src/xml/position_picker.xml:0
+msgid ""
+"Zoom in and click on the exact place. You can drag the pin to correct it."
+msgstr ""
+
+#. module: myndaris_store_locator
+#. odoo-javascript
+#: code:addons/myndaris_store_locator/static/src/js/position_picker.js:0
+msgid "Zoom out"
+msgstr ""
+
+#. module: myndaris_store_locator
+#: model_terms:ir.ui.view,arch_db:myndaris_store_locator.store_view_form
+msgid "e.g. +34 600 000 000"
+msgstr ""
+
+#. module: myndaris_store_locator
+#: model_terms:ir.ui.view,arch_db:myndaris_store_locator.store_view_form
+msgid "e.g. 40.416775, -3.703790"
+msgstr ""
+
+#. module: myndaris_store_locator
+#: model_terms:ir.ui.view,arch_db:myndaris_store_locator.store_service_view_list
+msgid "e.g. Parking"
+msgstr ""
+
+#. module: myndaris_store_locator
+#: model_terms:ir.ui.view,arch_db:myndaris_store_locator.store_view_form
+msgid "e.g. Parking, Repairs…"
+msgstr ""
+
+#. module: myndaris_store_locator
+#: model_terms:ir.ui.view,arch_db:myndaris_store_locator.store_view_form
+msgid "e.g. Store in Gran Vía"
+msgstr ""
+
+#. module: myndaris_store_locator
+#: model_terms:ir.ui.view,arch_db:myndaris_store_locator.store_view_form
+msgid "e.g. https://www.example.com"
+msgstr ""
+
+#. module: myndaris_store_locator
+#: model_terms:ir.ui.view,arch_db:myndaris_store_locator.store_view_form
+msgid "e.g. store@example.com"
+msgstr ""
+
+#. module: myndaris_store_locator
+#: model_terms:ir.ui.view,arch_db:myndaris_store_locator.res_config_settings_view_form
+msgid "e.g. © Name of the service"
+msgstr ""
+
+#. module: myndaris_store_locator
+#: model_terms:ir.ui.view,arch_db:myndaris_store_locator.res_config_settings_view_form
+msgid "https://"
+msgstr ""
+
+#. module: myndaris_store_locator
+#: model_terms:ir.ui.view,arch_db:myndaris_store_locator.res_config_settings_view_form
+msgid "https://tile.openstreetmap.org/{z}/{x}/{y}.png"
+msgstr ""
+
+#. module: myndaris_store_locator
+#: model_terms:ir.ui.view,arch_db:myndaris_store_locator.stores_finder
+msgid "of"
+msgstr ""
+
+#. module: myndaris_store_locator
+#: model_terms:ir.ui.view,arch_db:myndaris_store_locator.stores_finder
+msgid "stores"
+msgstr ""
+
+#. module: myndaris_store_locator
+#: model_terms:ir.ui.view,arch_db:myndaris_store_locator.stores_finder
+msgid "to"
+msgstr ""

@@ -1,0 +1,140 @@
+.o_myndaris_stores {
+    .min-w-0 {
+        min-width: 0;
+    }
+}
+
+.o_myndaris_stores_list {
+    display: grid;
+    gap: 1rem;
+
+    &.o_myndaris_stores_columns {
+        grid-template-columns: repeat(auto-fill, minmax(#{"min(100%, 340px)"}, 1fr));
+    }
+}
+
+.o_myndaris_stores_list .o_myndaris_store {
+    transition: border-color 0.15s, box-shadow 0.15s;
+
+    &.o_myndaris_store_current {
+        border-color: $primary !important;
+        box-shadow: 0 0 0 1px $primary;
+    }
+}
+
+.o_myndaris_stores_tag,
+.o_myndaris_stores_service {
+    border: 1px solid rgba($body-color, 0.35);
+    color: $body-color;
+}
+
+.o_myndaris_stores_tag {
+    padding: 0.1rem 0.6rem;
+    border-radius: 50rem;
+    font-size: 0.8125rem;
+    white-space: nowrap;
+}
+
+.o_myndaris_stores_service {
+    &:hover {
+        border-color: $primary;
+        color: $body-color;
+    }
+
+    &.active {
+        border-color: $primary;
+        color: color-contrast($primary);
+        background-color: $primary;
+    }
+}
+
+.o_myndaris_store_photo {
+    width: 88px;
+    height: 88px;
+    object-fit: cover;
+}
+
+.o_myndaris_store_cover {
+    max-height: 300px;
+    object-fit: cover;
+}
+
+.o_myndaris_store_notes {
+    white-space: pre-line;
+}
+
+.o_myndaris_store_hours {
+    > div {
+        display: flex;
+        flex-wrap: wrap;
+        column-gap: 0.75rem;
+    }
+
+    dt {
+        flex: 0 0 auto;
+        min-width: 9.5rem;
+        font-weight: normal;
+    }
+
+    dd {
+        margin: 0;
+    }
+}
+
+.o_myndaris_stores_map_box {
+    position: relative;
+    height: 340px;
+    scroll-margin-top: 96px;
+    overflow: hidden;
+    background: #e3ebe8 url("/myndaris_store_locator/static/src/img/map_placeholder.svg") center / cover no-repeat;
+
+    .o_myndaris_stores_map {
+        height: 100%;
+    }
+}
+
+@include media-breakpoint-up(lg) {
+    .order-lg-2 > .o_myndaris_stores_map_box {
+        position: sticky;
+        top: 96px;
+        height: calc(100vh - 128px);
+        max-height: 600px;
+    }
+}
+
+.o_myndaris_stores_consent {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    padding: 1rem;
+    overflow: auto;
+}
+
+.o_myndaris_stores_consent_card {
+    max-width: 400px;
+    margin: auto;
+    text-align: center;
+    color: #1f2a2e;
+    background-color: #ffffff;
+
+    a:not(.btn) {
+        color: #0b5a8a;
+        text-decoration: underline;
+    }
+}
+
+.o_myndaris_stores_visitor {
+    stroke: #ffffff;
+    stroke-width: 3;
+    fill: #1a5fb4;
+    fill-opacity: 1;
+}
+
+.o_myndaris_stores .leaflet-popup-content {
+    font-size: 0.9rem;
+}
+
+.o_myndaris_stores_empty .oi {
+    opacity: 0.8;
+}

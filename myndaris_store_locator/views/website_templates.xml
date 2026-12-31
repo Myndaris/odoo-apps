@@ -1,0 +1,222 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Page with all the stores -->
+    <template id="stores" name="Stores">
+        <t t-call="website.layout" additional_title.translate="Stores">
+            <div id="wrap" class="o_myndaris_stores_page">
+                <div class="oe_structure oe_empty" id="oe_structure_myndaris_stores_top"/>
+                <section class="container py-4 py-lg-5">
+                    <h1>Our stores</h1>
+                    <p class="lead">Find the store nearest to you, its opening hours and how to get there.</p>
+                    <t t-if="stores" t-call="myndaris_store_locator.stores_finder"/>
+                    <div t-else="" class="o_not_editable o_myndaris_stores_empty text-center rounded border p-5 my-4">
+                        <i class="oi oi-4x text-primary" data-icon="location_on" aria-hidden="true"/>
+                        <t t-if="is_store_editor">
+                            <h2 class="h4 mt-3">Create your first store</h2>
+                            <p class="text-muted">Add the address and the position on the map, or create the stores from your contacts. Visitors will see them here.</p>
+                            <a class="btn btn-primary" href="/odoo/action-myndaris_store_locator.store_action">Add stores</a>
+                        </t>
+                        <t t-else="">
+                            <h2 class="h4 mt-3">There are no stores to show yet</h2>
+                            <p class="text-muted mb-0">Please come back soon.</p>
+                        </t>
+                    </div>
+                    <t t-call="myndaris_store_locator.credit"/>
+                </section>
+                <div class="oe_structure oe_empty" id="oe_structure_myndaris_stores_bottom"/>
+            </div>
+        </t>
+    </template>
+
+    <!-- The buttons are sent disabled, and the script enables them when it starts: before, they do nothing. -->
+    <template id="stores_finder" name="Stores: Search, List and Map">
+        <div class="o_not_editable o_myndaris_stores mt-4" t-att-data-unit="store_map['unit']">
+            <div class="o_myndaris_stores_tools mb-3" role="search" aria-label="Search stores">
+                <div class="d-flex flex-column flex-md-row gap-2">
+                    <div class="input-group flex-grow-1">
+                        <span class="input-group-text"><i class="oi" data-icon="search" aria-hidden="true"/></span>
+                        <input type="search" class="form-control o_myndaris_stores_search" autocomplete="off"
+                               placeholder="Name, city or postcode" aria-label="Search by name, city or postcode"/>
+                    </div>
+                    <button t-if="can_locate" type="button" aria-pressed="false" disabled="disabled"
+                            class="btn btn-outline-primary text-nowrap o_myndaris_stores_near">
+                        <i class="oi me-1" data-icon="recenter" aria-hidden="true"/>
+                        <span>Near me</span>
+                    </button>
+                </div>
+                <div t-if="services" class="d-flex flex-wrap gap-2 mt-3" role="group" aria-label="Filter by service">
+                    <button t-foreach="services" t-as="service" type="button" aria-pressed="false" disabled="disabled"
+                            class="btn btn-sm rounded-pill o_myndaris_stores_service"
+                            t-att-data-service="service.id" t-out="service.name"/>
+                </div>
+            </div>
+
+            <div class="o_myndaris_stores_status small text-muted mb-3" role="status">
+                <span class="o_myndaris_stores_count">
+                    <span data-count="shown" t-out="len(stores)"/> of <span data-count="total" t-out="len(stores)"/> stores
+                </span>
+                <span class="d-none" data-status="locating">· Looking for your position…</span>
+                <span class="d-none" data-status="located">· The nearest stores first. Your position is not sent to this website.</span>
+                <span class="d-none" data-status="denied">· Your browser did not share your position. Allow it for this website, or search by city or postcode.</span>
+                <span class="d-none" data-status="unavailable">· Your position is not available now. Search by city or postcode.</span>
+                <span t-if="show_map and store_map['host']" class="d-none o_myndaris_stores_near_notice">The map service receives the area shown.</span>
+            </div>
+
+            <div class="row g-4">
+                <div t-if="show_map" class="col-lg-6 order-lg-2">
+                    <t t-call="myndaris_store_locator.map"/>
+                </div>
+                <div t-att-class="'col-lg-6 order-lg-1' if show_map else 'col-12'">
+                    <ul t-attf-class="list-unstyled mb-0 o_myndaris_stores_list #{'' if show_map else 'o_myndaris_stores_columns'}">
+                        <t t-foreach="stores" t-as="values">
+                            <t t-set="store" t-value="values['store']"/>
+                            <li class="o_myndaris_store border rounded p-3" t-att-id="'store-%s' % store.id"
+                                t-att-data-name="store.name" t-att-data-search="values['search']"
+                                t-att-data-services="values['service_ids']" t-att-data-position="values['position']">
+                                <div class="d-flex gap-3">
+                                    <img t-if="store.image_128" class="o_myndaris_store_photo rounded flex-shrink-0" alt="" loading="lazy"
+                                         t-att-src="website.image_url(store, 'image_256')"/>
+                                    <div class="flex-grow-1 min-w-0">
+                                        <div class="d-flex justify-content-between align-items-start gap-2">
+                                            <h2 class="h5 mb-1"><a t-att-href="store.website_url" t-out="store.name"/></h2>
+                                            <span class="o_myndaris_stores_tag fw-bold d-none flex-shrink-0 o_myndaris_store_distance"/>
+                                        </div>
+                                        <span t-if="not store.is_published" class="badge text-bg-danger mb-1">Unpublished</span>
+                                        <t t-call="myndaris_store_locator.address"/>
+                                        <t t-call="myndaris_store_locator.opening_hours"/>
+                                        <div t-if="values['services']" class="d-flex flex-wrap gap-1 mt-2">
+                                            <span t-foreach="values['services']" t-as="service" class="o_myndaris_stores_tag" t-out="service.name"/>
+                                        </div>
+                                        <div class="d-flex flex-wrap column-gap-3 row-gap-1 mt-2">
+                                            <a t-if="values['phone_href']" t-att-href="values['phone_href']"><i class="oi me-1" data-icon="phone" aria-hidden="true"/><t t-out="store.phone"/></a>
+                                            <span t-elif="store.phone"><i class="oi me-1" data-icon="phone" aria-hidden="true"/><t t-out="store.phone"/></span>
+                                            <a t-if="values['directions']" target="_blank" rel="noopener noreferrer" class="o_myndaris_store_directions" t-att-href="values['directions']"><i class="oi me-1" data-icon="east" aria-hidden="true"/>Directions<span class="visually-hidden"> to <t t-out="store.name"/></span></a>
+                                            <button t-if="show_map and values['has_position']" type="button" class="btn btn-link p-0 d-none o_myndaris_store_show"><i class="oi me-1" data-icon="location_on" aria-hidden="true"/>Show on the map<span class="visually-hidden">: <t t-out="store.name"/></span></button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </li>
+                        </t>
+                    </ul>
+                    <div class="d-none o_myndaris_stores_none text-center border rounded p-4">
+                        <p class="mb-2">No store matches your search.</p>
+                        <button type="button" class="btn btn-outline-primary btn-sm o_myndaris_stores_reset">Show all the stores</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </template>
+
+    <template id="address" name="Store: Address">
+        <address class="mb-0">
+            <div t-foreach="values['address']" t-as="address_line" t-out="address_line"/>
+        </address>
+    </template>
+
+    <template id="opening_hours" name="Store: Opening Hours">
+        <dl t-if="values['openings']" class="o_myndaris_store_hours small mt-2 mb-0">
+            <div t-foreach="values['openings']" t-as="opening">
+                <dt t-out="opening[0]"/>
+                <dd><div t-foreach="opening[1]" t-as="hours" t-out="hours"/></dd>
+            </div>
+        </dl>
+        <div t-if="store.opening_notes" class="o_myndaris_store_notes small text-muted mt-1" t-out="store.opening_notes"/>
+    </template>
+
+    <!-- The map and, before it, the question to the visitor. Nothing of the map service is loaded until the
+         script gets an answer. -->
+    <template id="map" name="Stores: Map">
+        <div class="o_myndaris_stores_map_box rounded border" t-att-data-mode="store_map['mode']"
+             t-att-data-host="store_map['host']" t-att-data-tile-url="store_map['tile_url']"
+             t-att-data-credits="store_map['credits']">
+            <div class="o_myndaris_stores_map d-none" role="region" aria-label="Map of the stores"/>
+            <div t-attf-class="o_myndaris_stores_consent #{'d-none' if store_map['mode'] == 'auto' else ''}">
+                <div class="o_myndaris_stores_consent_card rounded shadow-sm p-3 p-lg-4">
+                    <t t-if="store_map['mode'] == 'ask'">
+                        <p class="fw-bold mb-1">Do you want to see the map?</p>
+                        <p class="small mb-3">Its images come from an external service (<t t-out="store_map['host']"/>). If you show the map, it receives your IP address and the area that you look at.
+                            <a t-if="store_map['privacy_url']" t-att-href="store_map['privacy_url']" target="_blank" rel="noopener noreferrer">Its privacy policy</a>
+                        </p>
+                    </t>
+                    <button type="button" class="btn btn-primary o_myndaris_stores_accept" disabled="disabled">
+                        <i class="oi me-1" data-icon="map" aria-hidden="true"/>
+                        <span>Show the map</span>
+                    </button>
+                    <p class="d-none small mt-3 mb-0 o_myndaris_stores_map_error" role="alert">The map could not be loaded. Check your connection and try again.</p>
+                </div>
+            </div>
+            <span class="d-none" data-label="zoom-in">Zoom in</span>
+            <span class="d-none" data-label="zoom-out">Zoom out</span>
+            <span class="d-none" data-label="visitor">You are here</span>
+        </div>
+    </template>
+
+    <template id="credit" name="Stores: Credit Line">
+        <p t-if="website.myndaris_stores_credit" class="o_not_editable small text-muted text-center mt-4 mb-0" t-translation="off"><a class="text-reset" href="https://myndaris.com/" target="_blank" rel="nofollow noopener">Powered by Myndaris</a></p>
+    </template>
+
+    <!-- Page of one store -->
+    <template id="store" name="Store">
+        <t t-call="website.layout">
+            <div id="wrap" class="o_myndaris_stores_page">
+                <section class="container py-4 py-lg-5">
+                    <nav class="o_not_editable mb-3" aria-label="Breadcrumb">
+                        <a href="/stores"><i class="oi me-1" data-icon="chevron_backward" aria-hidden="true"/>All the stores</a>
+                    </nav>
+                    <div class="o_myndaris_stores" t-att-data-unit="store_map['unit']">
+                        <div class="row g-4">
+                            <div t-att-class="'col-lg-6' if show_map or store.image_128 else 'col-lg-8'">
+                                <div class="o_not_editable o_myndaris_store" t-att-data-name="store.name" t-att-data-position="position">
+                                    <h1 t-out="store.name"/>
+                                    <span t-if="not (store.is_published and store.active)" class="badge text-bg-danger mb-2">Unpublished</span>
+                                    <t t-set="values" t-value="store_values"/>
+                                    <div class="d-flex gap-3 mt-3" t-if="address">
+                                        <i class="oi fs-4 text-primary mt-1" data-icon="location_on" aria-hidden="true"/>
+                                        <t t-call="myndaris_store_locator.address"/>
+                                    </div>
+                                    <div class="d-flex gap-3 mt-3" t-if="openings or store.opening_notes">
+                                        <i class="oi fs-4 text-primary mt-1" data-icon="schedule" aria-hidden="true"/>
+                                        <div>
+                                            <h2 class="h6 mb-0">Opening hours</h2>
+                                            <t t-call="myndaris_store_locator.opening_hours"/>
+                                        </div>
+                                    </div>
+                                    <div class="d-flex gap-3 mt-3" t-if="store.phone">
+                                        <i class="oi fs-4 text-primary mt-1" data-icon="phone" aria-hidden="true"/>
+                                        <a t-if="phone_href" t-att-href="phone_href" t-out="store.phone"/>
+                                        <span t-else="" t-out="store.phone"/>
+                                    </div>
+                                    <div class="d-flex gap-3 mt-3" t-if="store.email">
+                                        <i class="oi fs-4 text-primary mt-1" data-icon="mail" aria-hidden="true"/>
+                                        <a class="text-break" t-att-href="'mailto:%s' % store.email" t-out="store.email"/>
+                                    </div>
+                                    <div class="d-flex gap-3 mt-3" t-if="store.website_link">
+                                        <i class="oi fs-4 text-primary mt-1" data-icon="public" aria-hidden="true"/>
+                                        <a class="text-break" t-att-href="store.website_link" target="_blank" rel="noopener" t-out="store.website_link.split('://')[-1].rstrip('/')"/>
+                                    </div>
+                                    <div t-if="services" class="d-flex flex-wrap gap-1 mt-4">
+                                        <span t-foreach="services" t-as="service" class="o_myndaris_stores_tag" t-out="service.name"/>
+                                    </div>
+                                    <div t-if="directions" class="mt-4">
+                                        <a class="btn btn-primary" t-att-href="directions" target="_blank" rel="noopener noreferrer"><i class="oi me-1" data-icon="east" aria-hidden="true"/>Get directions</a>
+                                    </div>
+                                </div>
+                                <div t-field="store.description" class="oe_no_empty o_myndaris_store_description mt-4"/>
+                            </div>
+                            <div t-if="show_map or store.image_128" class="o_not_editable col-lg-6 d-flex flex-column gap-4">
+                                <img t-if="store.image_128" class="o_myndaris_store_cover rounded w-100"
+                                     t-att-src="website.image_url(store, 'image_1024')" t-att-alt="store.name"/>
+                                <t t-if="show_map" t-call="myndaris_store_locator.map"/>
+                            </div>
+                        </div>
+                    </div>
+                    <t t-call="myndaris_store_locator.credit"/>
+                </section>
+                <div class="oe_structure oe_empty" id="oe_structure_myndaris_store_bottom"/>
+                <script type="application/ld+json" t-out="store_data"/>
+            </div>
+        </t>
+    </template>
+
+</odoo>

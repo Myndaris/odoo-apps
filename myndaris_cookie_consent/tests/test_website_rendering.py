@@ -96,6 +96,7 @@ class TestCookieConsentRendering(HttpCase):
             'cookie_consent_statistics': True,
             'cookie_consent_marketing': True,
             'cookie_consent_google_advanced': False,
+            'cookie_consent_credit': False,
             'cookie_consent_log': True,
             'cookie_consent_title': "Cookies <b>here</b>",
             'google_analytics_key': 'G-TEST',
@@ -285,6 +286,27 @@ class TestCookieConsentRendering(HttpCase):
         self.assertFalse([switch for switch in switches if switch.get('checked') is not None])
         self.assertIn("Google Analytics", page.xpath("//dialog")[0].text_content())
         self.assertTrue(page.xpath("//footer//button[contains(@class, 'o_mcc_open')]"))
+
+    def test_credit_link(self):
+        """ It is only shown if the owner of the website turns it on. """
+        def get_links():
+            return self._get_page().xpath("//a[contains(@href, 'myndaris.com')]")
+
+        self.assertNotIn("Powered by Myndaris", self.url_open('/cookie-consent-test').text)
+        self.assertFalse(get_links())
+
+        self.websites.cookie_consent_credit = True
+        link, = get_links()
+        self.assertEqual(link.text_content(), "Powered by Myndaris")
+        self.assertEqual(link.get('href'), 'https://myndaris.com/')
+        self.assertEqual(link.get('target'), '_blank')
+        self.assertEqual(link.get('rel'), 'nofollow noopener')
+        self.assertTrue(link.xpath("ancestor::section[contains(@class, 'o_mcc_banner')]"))
+
+        self.websites.cookie_consent_credit = False
+        self.assertFalse(get_links())
+        self.websites.write({'cookie_consent_credit': True, 'cookie_consent_enabled': False})
+        self.assertFalse(get_links(), "Without the banner there is no link")
 
     def test_page_does_not_depend_on_the_answer(self):
         """ The compiled templates are the same for all the visitors. """

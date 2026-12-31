@@ -202,6 +202,13 @@ class TestCookieConsent(TransactionCase):
         self.website.cookie_consent_policy_url = '/legal'
         self.assertEqual(self.website._cookie_consent_get_policy_url(), '/legal')
 
+    def test_credit_is_chosen_in_each_website(self):
+        other_website = self.env['website'].create({'name': "Another website"})
+        self.assertFalse(other_website.cookie_consent_credit, "It is off by default")
+        self.env['res.config.settings'].create({'website_id': self.website.id, 'cookie_consent_credit': True})
+        self.assertTrue(self.website.cookie_consent_credit)
+        self.assertFalse(other_website.cookie_consent_credit)
+
     def test_wrong_settings(self):
         for vals in (
             {'cookie_consent_color': 'red'},

@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- The content is only an example for the list of blocks: the page loads the poll that is chosen. -->
+    <template id="s_myndaris_poll" name="Poll">
+        <section class="s_myndaris_poll o_myndaris_poll o_myndaris_poll_framed o_myndaris_poll_centered pt48 pb48">
+            <div class="container">
+                <div class="o_myndaris_poll_content o_not_editable" contenteditable="false">
+                    <div class="o_myndaris_poll_body" data-view="results">
+                        <h3 class="o_myndaris_poll_question h4">What should we do next?</h3>
+                        <div class="o_myndaris_poll_results">
+                            <ul class="o_myndaris_poll_bars">
+                                <li class="o_myndaris_poll_result o_myndaris_poll_best">
+                                    <div class="o_myndaris_poll_line"><div>First answer</div><strong>58%</strong></div>
+                                    <div class="o_myndaris_poll_track"><div class="o_myndaris_poll_bar" style="--o-myndaris-poll-value: 58%"/></div>
+                                </li>
+                                <li class="o_myndaris_poll_result">
+                                    <div class="o_myndaris_poll_line"><div>Second answer</div><strong>27%</strong></div>
+                                    <div class="o_myndaris_poll_track"><div class="o_myndaris_poll_bar" style="--o-myndaris-poll-value: 27%"/></div>
+                                </li>
+                                <li class="o_myndaris_poll_result">
+                                    <div class="o_myndaris_poll_line"><div>Third answer</div><strong>15%</strong></div>
+                                    <div class="o_myndaris_poll_track"><div class="o_myndaris_poll_bar" style="--o-myndaris-poll-value: 15%"/></div>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </template>
+
+    <template id="snippets" name="Poll Snippet" inherit_id="website.snippets">
+        <xpath expr="//snippets[@id='snippet_structure']/t[@t-snippet='website.s_countdown']" position="after">
+            <t t-snippet="myndaris_poll.s_myndaris_poll" string="Poll" group="content"
+               t-thumbnail="/myndaris_poll/static/src/img/s_myndaris_poll.svg">
+                <keywords>vote, survey, question, opinion, results, voting, questionnaire, percentage</keywords>
+            </t>
+        </xpath>
+        <xpath expr="//snippets[@id='snippet_content']" position="inside">
+            <t t-snippet="myndaris_poll.s_myndaris_poll" string="Poll"
+               t-thumbnail="/myndaris_poll/static/src/img/s_myndaris_poll.svg"/>
+        </xpath>
+    </template>
+
+</odoo>

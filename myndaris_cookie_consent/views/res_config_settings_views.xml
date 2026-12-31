@@ -45,6 +45,13 @@
                             <button type="object" name="action_cookie_consent_texts" string="Change the texts and the policy link"
                                     class="btn-link" icon="edit"/>
                         </div>
+                        <div class="mt8">
+                            <field name="cookie_consent_credit"/>
+                            <label class="o_light_label" for="cookie_consent_credit" string="Show a small 'Powered by Myndaris' link"/>
+                            <div class="text-muted">
+                                Optional. It appears under the buttons of the banner and helps other people to find this free module.
+                            </div>
+                        </div>
                     </div>
                 </setting>
                 <setting id="cookie_consent_categories_setting" string="Cookie Categories"

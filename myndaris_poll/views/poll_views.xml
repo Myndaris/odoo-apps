@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="poll_view_form" model="ir.ui.view">
+        <field name="name">myndaris.poll.view.form</field>
+        <field name="model">myndaris.poll</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="website_publish_button" type="object" string="Publish" class="btn-primary"
+                            invisible="is_published or not id"/>
+                    <button name="action_close" type="object" string="Close Now"
+                            invisible="state != 'open' or not id"
+                            confirm="Nobody will be able to vote any more. You can open the poll again by changing its closing date."/>
+                    <button name="action_reset_votes" type="object" string="Reset Votes" invisible="not vote_count"
+                            confirm="All the votes of this poll will be deleted. This cannot be undone."/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_votes" type="object" class="oe_stat_button" icon="bar_chart"
+                                invisible="not id">
+                            <field name="vote_count" widget="statinfo" string="Voters"/>
+                        </button>
+                        <field name="website_url" invisible="1"/>
+                        <field name="is_published" widget="website_redirect_button" invisible="not id"/>
+                    </div>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" placeholder="e.g. Which new flavor should we bake first?"/></h1>
+                        <field name="description" placeholder="Optional text below the question"/>
+                    </div>
+                    <notebook>
+                        <page string="Answers" name="answers">
+                            <field name="option_ids">
+                                <list editable="bottom">
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="image" widget="image" options="{'size': [48, 48], 'img_class': 'rounded'}" width="80px"/>
+                                    <field name="name" placeholder="e.g. Lemon"/>
+                                    <field name="vote_count" column_invisible="not parent.vote_count" width="80px"/>
+                                    <field name="percentage" widget="progressbar" column_invisible="not parent.vote_count"/>
+                                </list>
+                            </field>
+                            <p class="text-muted" invisible="option_ids">
+                                Write at least two answers. The picture of each one is optional.
+                            </p>
+                            <div invisible="not vote_count">
+                                <button name="action_view_votes" type="object" string="View the chart" class="btn-secondary me-2" icon="bar_chart"/>
+                                <button name="action_export_results" type="object" string="Export results (CSV)" class="btn-secondary me-2" icon="download"/>
+                                <button name="action_export_votes" type="object" string="Export votes (CSV)" class="btn-secondary" icon="download"/>
+                            </div>
+                        </page>
+                        <page string="Options" name="options">
+                            <group>
+                                <group string="Voting" name="voting">
+                                    <field name="multiple" readonly="vote_count"/>
+                                    <field name="max_choices" invisible="not multiple"/>
+                                    <field name="date_open"/>
+                                    <field name="date_close"/>
+                                    <field name="allow_change"/>
+                                </group>
+                                <group string="Results" name="results">
+                                    <field name="results_visibility"/>
+                                    <field name="show_votes" invisible="results_visibility == 'never'"/>
+                                    <field name="refresh_interval" invisible="results_visibility in ('never', 'closed')"/>
+                                </group>
+                                <group string="Repeated votes" name="protection">
+                                    <field name="one_per_device"/>
+                                    <field name="connection_limit"/>
+                                </group>
+                                <group string="Where it is shown" name="publication">
+                                    <field name="website_id" options="{'no_create': True}" placeholder="All websites" groups="website.group_multi_website"/>
+                                    <field name="embed_enabled"/>
+                                </group>
+                            </group>
+                            <div invisible="not embed_enabled or not id">
+                                <label for="embed_code" string="Paste this code in the other website"/>
+                                <field name="embed_code" widget="CopyClipboardChar" class="d-block"/>
+                                <p class="text-muted" invisible="is_published">
+                                    Publish the poll before using the code.
+                                </p>
+                            </div>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="poll_view_list" model="ir.ui.view">
+        <field name="name">myndaris.poll.view.list</field>
+        <field name="model">myndaris.poll</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="state" widget="badge" decoration-success="state == 'open'"
+                       decoration-info="state == 'scheduled'" decoration-muted="state == 'closed'"/>
+                <field name="vote_count" string="Voters"/>
+                <field name="date_open" optional="hide"/>
+                <field name="date_close" optional="show"/>
+                <field name="results_visibility" optional="hide"/>
+                <field name="website_id" groups="website.group_multi_website" optional="show"/>
+                <field name="is_published" widget="boolean_toggle" string="Published"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="poll_view_search" model="ir.ui.view">
+        <field name="name">myndaris.poll.view.search</field>
+        <field name="model">myndaris.poll</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="option_ids" string="Answers"/>
+                <filter name="open" string="Open" domain="[('state', '=', 'open')]"/>
+                <filter name="scheduled" string="Not open yet" domain="[('state', '=', 'scheduled')]"/>
+                <filter name="closed" string="Closed" domain="[('state', '=', 'closed')]"/>
+                <separator/>
+                <filter name="published" string="Published" domain="[('is_published', '=', True)]"/>
+                <filter name="unpublished" string="Not published" domain="[('is_published', '=', False)]"/>
+                <group>
+                    <filter name="group_website" string="Website" context="{'group_by': 'website_id'}" groups="website.group_multi_website"/>
+                    <filter name="group_results" string="Show results" context="{'group_by': 'results_visibility'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="poll_action" model="ir.actions.act_window">
+        <field name="name">Polls</field>
+        <field name="res_model">myndaris.poll</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Create your first poll</p>
+            <p>Write a question and its answers, publish it, and add the "Poll" block to any page with the website editor. Every poll also has its own page.</p>
+        </field>
+    </record>
+
+    <menuitem id="poll_menu" name="Polls" action="poll_action" parent="website.menu_content" sequence="60"
+              groups="website.group_website_restricted_editor"/>
+
+</odoo>

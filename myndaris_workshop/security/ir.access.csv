@@ -1,0 +1,21 @@
+id,name,model_id,group_id/id,operation,domain
+access_myndaris_workshop_vehicle_user,myndaris.workshop.vehicle user,myndaris.workshop.vehicle,group_workshop_user,cru,
+access_myndaris_workshop_vehicle_manager,myndaris.workshop.vehicle manager,myndaris.workshop.vehicle,group_workshop_manager,crud,
+access_myndaris_workshop_order_user,myndaris.workshop.order user,myndaris.workshop.order,group_workshop_user,cru,
+access_myndaris_workshop_order_manager,myndaris.workshop.order manager,myndaris.workshop.order,group_workshop_manager,crud,
+access_myndaris_workshop_task_user,myndaris.workshop.task user,myndaris.workshop.task,group_workshop_user,crud,
+access_myndaris_workshop_task_manager,myndaris.workshop.task manager,myndaris.workshop.task,group_workshop_manager,crud,
+access_myndaris_workshop_make_user,myndaris.workshop.make user,myndaris.workshop.make,group_workshop_user,cr,
+access_myndaris_workshop_make_manager,myndaris.workshop.make manager,myndaris.workshop.make,group_workshop_manager,crud,
+access_myndaris_workshop_stage_user,myndaris.workshop.stage user,myndaris.workshop.stage,group_workshop_user,r,
+access_myndaris_workshop_stage_manager,myndaris.workshop.stage manager,myndaris.workshop.stage,group_workshop_manager,crud,
+access_myndaris_workshop_mechanic_user,myndaris.workshop.mechanic user,myndaris.workshop.mechanic,group_workshop_user,r,
+access_myndaris_workshop_mechanic_manager,myndaris.workshop.mechanic manager,myndaris.workshop.mechanic,group_workshop_manager,crud,
+access_myndaris_workshop_service_user,myndaris.workshop.service user,myndaris.workshop.service,group_workshop_user,r,
+access_myndaris_workshop_service_manager,myndaris.workshop.service manager,myndaris.workshop.service,group_workshop_manager,crud,
+access_myndaris_workshop_service_part_user,myndaris.workshop.service.part user,myndaris.workshop.service.part,group_workshop_user,r,
+access_myndaris_workshop_service_part_manager,myndaris.workshop.service.part manager,myndaris.workshop.service.part,group_workshop_manager,crud,
+workshop_vehicle_rule_company,Workshop Vehicle multi-company,myndaris.workshop.vehicle,,crud,"[('company_id', 'in', company_ids)]"
+workshop_order_rule_company,Workshop Job Order multi-company,myndaris.workshop.order,,crud,"[('company_id', 'in', company_ids)]"
+workshop_task_rule_company,Workshop Task multi-company,myndaris.workshop.task,,crud,"[('company_id', 'in', company_ids)]"
+workshop_mechanic_rule_company,Workshop Mechanic multi-company,myndaris.workshop.mechanic,,crud,"[('company_id', 'in', company_ids + [False])]"

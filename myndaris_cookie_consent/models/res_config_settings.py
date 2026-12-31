@@ -10,6 +10,8 @@ class ResConfigSettings(models.TransientModel):
         related='website_id.cookie_consent_layout', readonly=False)
     cookie_consent_color = fields.Char(
         related='website_id.cookie_consent_color', readonly=False)
+    cookie_consent_credit = fields.Boolean(
+        related='website_id.cookie_consent_credit', readonly=False)
     cookie_consent_preferences = fields.Boolean(
         related='website_id.cookie_consent_preferences', readonly=False)
     cookie_consent_statistics = fields.Boolean(

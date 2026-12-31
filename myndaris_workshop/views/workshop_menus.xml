@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <menuitem id="menu_workshop_root" name="Workshop" sequence="35"
+              web_icon="myndaris_workshop,static/img/menu_icon.png" groups="group_workshop_user"/>
+
+    <menuitem id="menu_workshop_orders" name="Job Orders" parent="menu_workshop_root"
+              action="workshop_order_action" sequence="10"/>
+    <menuitem id="menu_workshop_vehicles" name="Vehicles" parent="menu_workshop_root"
+              action="workshop_vehicle_action" sequence="20"/>
+    <menuitem id="menu_workshop_estimates" name="Estimates" parent="menu_workshop_root"
+              action="workshop_estimate_action" groups="sales_team.group_sale_salesman" sequence="30"/>
+    <menuitem id="menu_workshop_tasks" name="Tasks" parent="menu_workshop_root"
+              action="workshop_task_action" sequence="40"/>
+    <menuitem id="menu_workshop_reporting" name="Reporting" parent="menu_workshop_root"
+              groups="group_workshop_manager" sequence="80"/>
+    <menuitem id="menu_workshop_time" name="Time by Mechanic" parent="menu_workshop_reporting"
+              action="workshop_time_action" sequence="10"/>
+
+    <menuitem id="menu_workshop_config" name="Configuration" parent="menu_workshop_root"
+              groups="group_workshop_manager" sequence="90"/>
+    <menuitem id="menu_workshop_settings" name="Settings" parent="menu_workshop_config"
+              action="workshop_settings_action" groups="base.group_system" sequence="10"/>
+    <menuitem id="menu_workshop_services" name="Common Jobs" parent="menu_workshop_config"
+              action="workshop_service_action" sequence="20"/>
+    <menuitem id="menu_workshop_products" name="Labour and Parts" parent="menu_workshop_config"
+              action="workshop_product_action" sequence="30"/>
+    <menuitem id="menu_workshop_mechanics" name="Mechanics" parent="menu_workshop_config"
+              action="workshop_mechanic_action" sequence="40"/>
+    <menuitem id="menu_workshop_stages" name="Stages" parent="menu_workshop_config"
+              action="workshop_stage_action" sequence="50"/>
+    <menuitem id="menu_workshop_makes" name="Vehicle Makes" parent="menu_workshop_config"
+              action="workshop_make_action" sequence="60"/>
+
+</odoo>

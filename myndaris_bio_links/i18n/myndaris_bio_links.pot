@@ -1,0 +1,997 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* myndaris_bio_links
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0-20261223\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-31 14:37+0000\n"
+"PO-Revision-Date: 2026-12-31 14:37+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: myndaris_bio_links
+#: model:ir.module.module,description:base.module_myndaris_bio_links
+msgid ""
+"\n"
+"Link in bio pages hosted on the Odoo website, at /links/your-name: photo or logo, short text, buttons in\n"
+"the order you choose, social icons, five ready-made styles and your own colors. Buttons can be shown only\n"
+"between two dates. It counts views and clicks per day as totals, without cookies, and gives the QR code.\n"
+msgstr ""
+
+#. module: myndaris_bio_links
+#. odoo-python
+#: code:addons/myndaris_bio_links/models/bio_link.py:0
+msgid "\"%s\" has to end after it starts."
+msgstr ""
+
+#. module: myndaris_bio_links
+#. odoo-python
+#: code:addons/myndaris_bio_links/models/bio_page.py:0
+msgid "%s (copy)"
+msgstr ""
+
+#. module: myndaris_bio_links
+#: model_terms:ir.ui.view,arch_db:myndaris_bio_links.bio_page_view_kanban
+msgid "/links/"
+msgstr ""
+
+#. module: myndaris_bio_links
+#: model_terms:ir.ui.view,arch_db:myndaris_bio_links.bio_page_view_form
+msgid "<span class=\"text-muted text-nowrap\">/links/</span>"
+msgstr ""
+
+#. module: myndaris_bio_links
+#: model_terms:ir.ui.view,arch_db:myndaris_bio_links.bio_page_view_form
+msgid "@example or https://www.instagram.com/example"
+msgstr ""
+
+#. module: myndaris_bio_links
+#: model_terms:ir.ui.view,arch_db:myndaris_bio_links.bio_page_view_form
+msgid "Add a button"
+msgstr ""
+
+#. module: myndaris_bio_links
+#: model_terms:ir.ui.view,arch_db:myndaris_bio_links.bio_page_view_form
+msgid "Add a section title"
+msgstr ""
+
+#. module: myndaris_bio_links
+#: model:ir.model.fields,field_description:myndaris_bio_links.field_myndaris_bio_page__slug
+msgid "Address"
+msgstr ""
+
+#. module: myndaris_bio_links
+#: model:ir.model.fields,field_description:myndaris_bio_links.field_myndaris_bio_page__color_background
+msgid "Background Color"
+msgstr ""
+
+#. module: myndaris_bio_links
+#: model:ir.model,name:myndaris_bio_links.model_myndaris_bio_link
+msgid "Bio Links Button"
+msgstr ""
+
+#. module: myndaris_bio_links
+#: model:ir.model,name:myndaris_bio_links.model_myndaris_bio_page
+#: model:ir.module.module,shortdesc:base.module_myndaris_bio_links
+#: model_terms:ir.ui.view,arch_db:myndaris_bio_links.bio_page_view_form
+msgid "Bio Links Page"
+msgstr ""
+
+#. module: myndaris_bio_links
+#: model:ir.actions.act_window,name:myndaris_bio_links.bio_page_action
+#: model:ir.ui.menu,name:myndaris_bio_links.bio_links_menu
+#: model:ir.ui.menu,name:myndaris_bio_links.bio_links_statistics_menu
+#: model_terms:ir.ui.view,arch_db:myndaris_bio_links.bio_page_view_search
+msgid "Bio Links Pages"
+msgstr ""
+
+#. module: myndaris_bio_links
+#: model:ir.model,name:myndaris_bio_links.model_myndaris_bio_stat
+msgid "Bio Links Statistics"
+msgstr ""
+
+#. module: myndaris_bio_links
+#: model:ir.model.fields.selection,name:myndaris_bio_links.selection__myndaris_bio_link__network__bluesky
+msgid "Bluesky"
+msgstr ""
+
+#. module: myndaris_bio_links
+#: model:ir.model.fields.selection,name:myndaris_bio_links.selection__myndaris_bio_link__icon__book
+msgid "Book"
+msgstr ""
+
+#. module: myndaris_bio_links
+#: model:ir.model.fields.selection,name:myndaris_bio_links.selection__myndaris_bio_link__icon__job
+msgid "Briefcase"
+msgstr ""
+
+#. module: myndaris_bio_links
+#: model:ir.model.fields,field_description:myndaris_bio_links.field_myndaris_bio_stat__link_id
+#: model:ir.model.fields.selection,name:myndaris_bio_links.selection__myndaris_bio_link__kind__button
+#: model_terms:ir.ui.view,arch_db:myndaris_bio_links.bio_link_view_form
+#: model_terms:ir.ui.view,arch_db:myndaris_bio_links.bio_stat_view_search
+msgid "Button"
+msgstr ""
+
+#. module: myndaris_bio_links
+#: model:ir.model.fields,field_description:myndaris_bio_links.field_myndaris_bio_page__color_button
+msgid "Button Color"
+msgstr ""
+
+#. module: myndaris_bio_links
+#: model:ir.model.fields,field_description:myndaris_bio_links.field_myndaris_bio_page__button_ids
+#: model_terms:ir.ui.view,arch_db:myndaris_bio_links.bio_page_view_form
+msgid "Buttons"
+msgstr ""
+
+#. module: myndaris_bio_links
+#: model:ir.model.fields.selection,name:myndaris_bio_links.selection__myndaris_bio_link__icon__calendar
+msgid "Calendar"
+msgstr ""
+
+#. module: myndaris_bio_links
+#: model:ir.model.fields.selection,name:myndaris_bio_links.selection__myndaris_bio_link__icon__camera
+msgid "Camera"
+msgstr ""
+
+#. module: myndaris_bio_links
+#: model:ir.model.fields.selection,name:myndaris_bio_links.selection__myndaris_bio_link__icon__chat
+msgid "Chat"
+msgstr ""
+
+#. module: myndaris_bio_links
+#. odoo-python
+#: code:addons/myndaris_bio_links/models/bio_link.py:0
+msgid "Choose the network of every social profile."
+msgstr ""
+
+#. module: myndaris_bio_links
+#: model_terms:ir.ui.view,arch_db:myndaris_bio_links.bio_page_view_form
+msgid ""
+"Choosing a style brings back its colors. The texts turn light or dark by themselves\n"
+"                                                so that they can be read."
+msgstr ""
+
+#. module: myndaris_bio_links
+#: model:ir.model.fields.selection,name:myndaris_bio_links.selection__myndaris_bio_page__photo_shape__circle
+msgid "Circle"
+msgstr ""
+
+#. module: myndaris_bio_links
+#: model:ir.model.fields.selection,name:myndaris_bio_links.selection__myndaris_bio_page__style__clean
+msgid "Clean"
+msgstr ""
+
+#. module: myndaris_bio_links
+#: model:ir.model.fields,field_description:myndaris_bio_links.field_myndaris_bio_link__click_count
+#: model:ir.model.fields,field_description:myndaris_bio_links.field_myndaris_bio_page__click_count
+#: model:ir.model.fields.selection,name:myndaris_bio_links.selection__myndaris_bio_stat__kind__click
+#: model_terms:ir.ui.view,arch_db:myndaris_bio_links.bio_page_view_form
+#: model_terms:ir.ui.view,arch_db:myndaris_bio_links.bio_page_view_kanban
+#: model_terms:ir.ui.view,arch_db:myndaris_bio_links.bio_stat_view_search
+msgid "Clicks"
+msgstr ""
+
+#. module: myndaris_bio_links
+#: model:ir.actions.act_window,name:myndaris_bio_links.bio_stat_action_clicks
+msgid "Clicks by Button"
+msgstr ""
+
+#. module: myndaris_bio_links
+#: model_terms:ir.ui.view,arch_db:myndaris_bio_links.bio_page_view_form
+msgid "Clicks in the last 30 days"
+msgstr ""
+
+#. module: myndaris_bio_links
+#: model:ir.model.fields,help:myndaris_bio_links.field_myndaris_bio_link__click_count
+msgid "Clicks in the last 30 days."
+msgstr ""
+
+#. module: myndaris_bio_links
+#: model_terms:ir.ui.view,arch_db:myndaris_bio_links.bio_page_view_form
+msgid "Colors"
+msgstr ""
+
+#. module: myndaris_bio_links
+#: model_terms:ir.ui.view,arch_db:myndaris_bio_links.bio_page_view_form
+msgid "Colors change here at once. Save to see the other changes."
+msgstr ""
+
+#. module: myndaris_bio_links
+#. odoo-python
+#: code:addons/myndaris_bio_links/models/bio_page.py:0
+msgid "Colors must have the format #RRGGBB, for example #1F5EDB."
+msgstr ""
+
+#. module: myndaris_bio_links
+#. odoo-python
+#: code:addons/myndaris_bio_links/models/bio_page.py:0
+msgid "Contact us"
+msgstr ""
+
+#. module: myndaris_bio_links
+#: model:ir.model.fields,field_description:myndaris_bio_links.field_myndaris_bio_stat__counter
+msgid "Counter"
+msgstr ""
+
+#. module: myndaris_bio_links
+#: model:ir.model.fields,field_description:myndaris_bio_links.field_myndaris_bio_page__cover
+msgid "Cover Image"
+msgstr ""
+
+#. module: myndaris_bio_links
+#: model_terms:ir.actions.act_window,help:myndaris_bio_links.bio_page_action
+msgid "Create your first bio links page"
+msgstr ""
+
+#. module: myndaris_bio_links
+#: model:ir.model.fields,field_description:myndaris_bio_links.field_myndaris_bio_link__create_uid
+#: model:ir.model.fields,field_description:myndaris_bio_links.field_myndaris_bio_page__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: myndaris_bio_links
+#: model:ir.model.fields,field_description:myndaris_bio_links.field_myndaris_bio_link__create_date
+#: model:ir.model.fields,field_description:myndaris_bio_links.field_myndaris_bio_page__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: myndaris_bio_links
+#: model_terms:ir.ui.view,arch_db:myndaris_bio_links.bio_page_view_form
+msgid "Credit"
+msgstr ""
+
+#. module: myndaris_bio_links
+#: model:ir.model.fields,field_description:myndaris_bio_links.field_myndaris_bio_stat__date
+#: model_terms:ir.ui.view,arch_db:myndaris_bio_links.bio_stat_view_search
+msgid "Date"
+msgstr ""
+
+#. module: myndaris_bio_links
+#: model:ir.model.fields,field_description:myndaris_bio_links.field_myndaris_bio_page__meta_description
+msgid "Description"
+msgstr ""
+
+#. module: myndaris_bio_links
+#: model_terms:ir.ui.view,arch_db:myndaris_bio_links.bio_page_view_form
+msgid "Design"
+msgstr ""
+
+#. module: myndaris_bio_links
+#: model:ir.model.fields.selection,name:myndaris_bio_links.selection__myndaris_bio_link__network__discord
+msgid "Discord"
+msgstr ""
+
+#. module: myndaris_bio_links
+#: model:ir.model.fields,field_description:myndaris_bio_links.field_myndaris_bio_link__display_name
+#: model:ir.model.fields,field_description:myndaris_bio_links.field_myndaris_bio_page__display_name
+#: model:ir.model.fields,field_description:myndaris_bio_links.field_myndaris_bio_stat__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: myndaris_bio_links
+#: model:ir.model.fields.selection,name:myndaris_bio_links.selection__myndaris_bio_link__icon__download
+#: model_terms:ir.ui.view,arch_db:myndaris_bio_links.bio_page_view_form
+msgid "Download"
+msgstr ""
+
+#. module: myndaris_bio_links
+#: model_terms:ir.ui.view,arch_db:myndaris_bio_links.bio_page_view_form
+msgid "Download QR Code"
+msgstr ""
+
+#. module: myndaris_bio_links
+#: model_terms:ir.ui.view,arch_db:myndaris_bio_links.bio_page_view_form
+#: model_terms:ir.ui.view,arch_db:myndaris_bio_links.bio_page_view_kanban
+msgid "Draft"
+msgstr ""
+
+#. module: myndaris_bio_links
+#: model_terms:ir.ui.view,arch_db:myndaris_bio_links.bio_page_view_form
+msgid ""
+"Drag the lines to change their order. The lines in grey are not on the page now:\n"
+"                                        they are hidden or outside their dates."
+msgstr ""
+
+#. module: myndaris_bio_links
+#: model:ir.model.fields.selection,name:myndaris_bio_links.selection__myndaris_bio_link__icon__email
+#: model:ir.model.fields.selection,name:myndaris_bio_links.selection__myndaris_bio_link__network__email
+msgid "Email"
+msgstr ""
+
+#. module: myndaris_bio_links
+#: model:ir.model.fields.selection,name:myndaris_bio_links.selection__myndaris_bio_link__network__facebook
+msgid "Facebook"
+msgstr ""
+
+#. module: myndaris_bio_links
+#: model:ir.model.fields,field_description:myndaris_bio_links.field_myndaris_bio_link__href
+msgid "Final Link"
+msgstr ""
+
+#. module: myndaris_bio_links
+#: model:ir.model.fields,field_description:myndaris_bio_links.field_myndaris_bio_page__url
+msgid "Full Address"
+msgstr ""
+
+#. module: myndaris_bio_links
+#: model:ir.model.fields.selection,name:myndaris_bio_links.selection__myndaris_bio_link__icon__gift
+msgid "Gift"
+msgstr ""
+
+#. module: myndaris_bio_links
+#: model:ir.model.fields.selection,name:myndaris_bio_links.selection__myndaris_bio_link__network__github
+msgid "GitHub"
+msgstr ""
+
+#. module: myndaris_bio_links
+#: model:ir.model.fields.selection,name:myndaris_bio_links.selection__myndaris_bio_link__icon__heart
+msgid "Heart"
+msgstr ""
+
+#. module: myndaris_bio_links
+#: model:ir.model.fields,help:myndaris_bio_links.field_myndaris_bio_link__is_visible
+msgid "Hide a button without losing it or its statistics."
+msgstr ""
+
+#. module: myndaris_bio_links
+#: model:ir.model.fields,field_description:myndaris_bio_links.field_myndaris_bio_page__color_highlight
+msgid "Highlight Color"
+msgstr ""
+
+#. module: myndaris_bio_links
+#: model:ir.model.fields,field_description:myndaris_bio_links.field_myndaris_bio_link__is_highlighted
+msgid "Highlighted"
+msgstr ""
+
+#. module: myndaris_bio_links
+#: model:ir.model.fields,field_description:myndaris_bio_links.field_myndaris_bio_link__id
+#: model:ir.model.fields,field_description:myndaris_bio_links.field_myndaris_bio_page__id
+#: model:ir.model.fields,field_description:myndaris_bio_links.field_myndaris_bio_stat__id
+msgid "ID"
+msgstr ""
+
+#. module: myndaris_bio_links
+#: model:ir.model.fields,field_description:myndaris_bio_links.field_myndaris_bio_link__icon
+msgid "Icon"
+msgstr ""
+
+#. module: myndaris_bio_links
+#: model_terms:ir.ui.view,arch_db:myndaris_bio_links.bio_page_view_form
+msgid "If you change the address of the page, print the code again."
+msgstr ""
+
+#. module: myndaris_bio_links
+#: model:ir.model.fields,help:myndaris_bio_links.field_myndaris_bio_page__share_image
+msgid ""
+"Image shown when somebody shares the page, ideally 1200 x 630 pixels. If it "
+"is empty, the cover or the photo is used."
+msgstr ""
+
+#. module: myndaris_bio_links
+#: model_terms:ir.ui.view,arch_db:myndaris_bio_links.bio_page_view_form
+msgid "Images"
+msgstr ""
+
+#. module: myndaris_bio_links
+#: model:ir.model.fields.selection,name:myndaris_bio_links.selection__myndaris_bio_link__network__instagram
+msgid "Instagram"
+msgstr ""
+
+#. module: myndaris_bio_links
+#: model:ir.model.fields,field_description:myndaris_bio_links.field_myndaris_bio_page__is_hard_to_read
+msgid "Is Hard To Read"
+msgstr ""
+
+#. module: myndaris_bio_links
+#: model:ir.model.fields,help:myndaris_bio_links.field_myndaris_bio_link__icon
+msgid "It is suggested from the link. The preview shows how it looks."
+msgstr ""
+
+#. module: myndaris_bio_links
+#: model_terms:ir.ui.view,arch_db:myndaris_bio_links.bio_page_content
+msgid "Language"
+msgstr ""
+
+#. module: myndaris_bio_links
+#: model_terms:ir.ui.view,arch_db:myndaris_bio_links.bio_stat_view_search
+msgid "Last 30 Days"
+msgstr ""
+
+#. module: myndaris_bio_links
+#: model:ir.model.fields,field_description:myndaris_bio_links.field_myndaris_bio_link__write_uid
+#: model:ir.model.fields,field_description:myndaris_bio_links.field_myndaris_bio_page__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: myndaris_bio_links
+#: model:ir.model.fields,field_description:myndaris_bio_links.field_myndaris_bio_link__write_date
+#: model:ir.model.fields,field_description:myndaris_bio_links.field_myndaris_bio_page__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: myndaris_bio_links
+#: model:ir.model.fields,help:myndaris_bio_links.field_myndaris_bio_page__slug
+msgid ""
+"Last part of the address of the page. Only lowercase letters without "
+"accents, numbers and hyphens."
+msgstr ""
+
+#. module: myndaris_bio_links
+#: model:ir.model.fields,help:myndaris_bio_links.field_myndaris_bio_link__date_start
+msgid "Leave it empty to show it right away."
+msgstr ""
+
+#. module: myndaris_bio_links
+#: model:ir.model.fields,help:myndaris_bio_links.field_myndaris_bio_link__date_end
+msgid "Leave it empty to show it with no end."
+msgstr ""
+
+#. module: myndaris_bio_links
+#: model:ir.model.fields,field_description:myndaris_bio_links.field_myndaris_bio_link__url
+#: model:ir.model.fields.selection,name:myndaris_bio_links.selection__myndaris_bio_link__icon__link
+msgid "Link"
+msgstr ""
+
+#. module: myndaris_bio_links
+#: model:ir.module.module,summary:base.module_myndaris_bio_links
+msgid ""
+"Link in bio page for Instagram, TikTok and other profiles, on your own "
+"website, with QR code and statistics"
+msgstr ""
+
+#. module: myndaris_bio_links
+#: model:ir.model.fields.selection,name:myndaris_bio_links.selection__myndaris_bio_link__network__linkedin
+msgid "LinkedIn"
+msgstr ""
+
+#. module: myndaris_bio_links
+#: model:ir.model.fields.selection,name:myndaris_bio_links.selection__myndaris_bio_link__icon__location
+msgid "Location"
+msgstr ""
+
+#. module: myndaris_bio_links
+#: model:ir.model.fields,field_description:myndaris_bio_links.field_myndaris_bio_page__color_background_end
+msgid "Lower Background Color"
+msgstr ""
+
+#. module: myndaris_bio_links
+#: model:ir.model.fields.selection,name:myndaris_bio_links.selection__myndaris_bio_link__icon__music
+msgid "Music"
+msgstr ""
+
+#. module: myndaris_bio_links
+#: model:ir.model.fields,field_description:myndaris_bio_links.field_myndaris_bio_page__name
+msgid "Name"
+msgstr ""
+
+#. module: myndaris_bio_links
+#: model_terms:ir.ui.view,arch_db:myndaris_bio_links.bio_page_view_form
+msgid "Name of the page and of the website"
+msgstr ""
+
+#. module: myndaris_bio_links
+#: model:ir.model.fields.selection,name:myndaris_bio_links.selection__myndaris_bio_page__style__natural
+msgid "Natural"
+msgstr ""
+
+#. module: myndaris_bio_links
+#: model:ir.model.fields,field_description:myndaris_bio_links.field_myndaris_bio_link__network
+msgid "Network"
+msgstr ""
+
+#. module: myndaris_bio_links
+#: model:ir.model.fields.selection,name:myndaris_bio_links.selection__myndaris_bio_link__icon__news
+msgid "News"
+msgstr ""
+
+#. module: myndaris_bio_links
+#: model:ir.model.fields.selection,name:myndaris_bio_links.selection__myndaris_bio_page__style__night
+msgid "Night"
+msgstr ""
+
+#. module: myndaris_bio_links
+#: model_terms:ir.ui.view,arch_db:myndaris_bio_links.bio_link_view_form
+msgid "No end"
+msgstr ""
+
+#. module: myndaris_bio_links
+#: model:ir.model.fields.selection,name:myndaris_bio_links.selection__myndaris_bio_link__icon__none
+msgid "No icon"
+msgstr ""
+
+#. module: myndaris_bio_links
+#: model_terms:ir.actions.act_window,help:myndaris_bio_links.bio_stat_action
+msgid "No visits yet"
+msgstr ""
+
+#. module: myndaris_bio_links
+#: model_terms:ir.ui.view,arch_db:myndaris_bio_links.bio_page_view_search
+msgid "Not Published"
+msgstr ""
+
+#. module: myndaris_bio_links
+#: model:ir.model.fields.selection,name:myndaris_bio_links.selection__myndaris_bio_link__icon__offer
+msgid "Offer"
+msgstr ""
+
+#. module: myndaris_bio_links
+#: model_terms:ir.actions.act_window,help:myndaris_bio_links.bio_page_action
+msgid ""
+"One address for the profile of Instagram, TikTok and other networks, with buttons to everything\n"
+"                you want to show: shop, bookings, menu, WhatsApp, offers…"
+msgstr ""
+
+#. module: myndaris_bio_links
+#: model:ir.model.fields,help:myndaris_bio_links.field_myndaris_bio_page__bio
+msgid "One or two sentences are enough: who you are and what you offer."
+msgstr ""
+
+#. module: myndaris_bio_links
+#: model_terms:ir.ui.view,arch_db:myndaris_bio_links.bio_page_view_form
+msgid "Open Page"
+msgstr ""
+
+#. module: myndaris_bio_links
+#: model:ir.model.fields,help:myndaris_bio_links.field_myndaris_bio_page__show_credit
+msgid "Optional credit at the bottom of the page. It is off by default."
+msgstr ""
+
+#. module: myndaris_bio_links
+#: model:ir.model.fields,help:myndaris_bio_links.field_myndaris_bio_page__cover
+msgid "Optional wide image at the top of the page."
+msgstr ""
+
+#. module: myndaris_bio_links
+#: model:ir.model.fields,field_description:myndaris_bio_links.field_myndaris_bio_link__page_id
+#: model:ir.model.fields,field_description:myndaris_bio_links.field_myndaris_bio_stat__page_id
+#: model_terms:ir.ui.view,arch_db:myndaris_bio_links.bio_stat_view_search
+msgid "Page"
+msgstr ""
+
+#. module: myndaris_bio_links
+#: model_terms:ir.ui.view,arch_db:myndaris_bio_links.bio_link_view_form
+msgid ""
+"Paste a web address, or write a page of your website (/shop), an email "
+"address or a phone number."
+msgstr ""
+
+#. module: myndaris_bio_links
+#: model:ir.model.fields.selection,name:myndaris_bio_links.selection__myndaris_bio_link__icon__phone
+#: model:ir.model.fields.selection,name:myndaris_bio_links.selection__myndaris_bio_link__network__phone
+msgid "Phone"
+msgstr ""
+
+#. module: myndaris_bio_links
+#: model:ir.model.fields,field_description:myndaris_bio_links.field_myndaris_bio_page__photo_shape
+msgid "Photo Shape"
+msgstr ""
+
+#. module: myndaris_bio_links
+#: model:ir.model.fields,field_description:myndaris_bio_links.field_myndaris_bio_page__photo
+msgid "Photo or Logo"
+msgstr ""
+
+#. module: myndaris_bio_links
+#: model:ir.model.fields.selection,name:myndaris_bio_links.selection__myndaris_bio_link__network__pinterest
+msgid "Pinterest"
+msgstr ""
+
+#. module: myndaris_bio_links
+#: model:ir.model.fields.selection,name:myndaris_bio_links.selection__myndaris_bio_link__icon__podcast
+msgid "Podcast"
+msgstr ""
+
+#. module: myndaris_bio_links
+#: model:ir.model.fields.selection,name:myndaris_bio_links.selection__myndaris_bio_page__style__pop
+msgid "Pop"
+msgstr ""
+
+#. module: myndaris_bio_links
+#. odoo-javascript
+#: code:addons/myndaris_bio_links/static/src/preview/bio_preview.xml:0
+msgid "Preview of the page"
+msgstr ""
+
+#. module: myndaris_bio_links
+#: model_terms:ir.ui.view,arch_db:myndaris_bio_links.bio_page_view_form
+msgid ""
+"Print it on your shop window, menus, business cards or packages: it opens "
+"this page."
+msgstr ""
+
+#. module: myndaris_bio_links
+#: model_terms:ir.ui.view,arch_db:myndaris_bio_links.bio_page_view_form
+msgid "Publish"
+msgstr ""
+
+#. module: myndaris_bio_links
+#: model:ir.model.fields,field_description:myndaris_bio_links.field_myndaris_bio_page__is_published
+#: model_terms:ir.ui.view,arch_db:myndaris_bio_links.bio_page_view_form
+#: model_terms:ir.ui.view,arch_db:myndaris_bio_links.bio_page_view_kanban
+#: model_terms:ir.ui.view,arch_db:myndaris_bio_links.bio_page_view_search
+msgid "Published"
+msgstr ""
+
+#. module: myndaris_bio_links
+#: model:ir.model.fields,field_description:myndaris_bio_links.field_myndaris_bio_page__qr_code
+#: model_terms:ir.ui.view,arch_db:myndaris_bio_links.bio_page_view_form
+msgid "QR Code"
+msgstr ""
+
+#. module: myndaris_bio_links
+#: model:ir.model.fields.selection,name:myndaris_bio_links.selection__myndaris_bio_link__icon__menu
+msgid "Restaurant menu"
+msgstr ""
+
+#. module: myndaris_bio_links
+#: model_terms:ir.ui.view,arch_db:myndaris_bio_links.bio_link_view_form
+msgid "Right away"
+msgstr ""
+
+#. module: myndaris_bio_links
+#: model:ir.model.fields.selection,name:myndaris_bio_links.selection__myndaris_bio_page__photo_shape__square
+msgid "Rounded square"
+msgstr ""
+
+#. module: myndaris_bio_links
+#. odoo-javascript
+#: code:addons/myndaris_bio_links/static/src/preview/bio_preview.xml:0
+msgid "Save the page to see here how it looks on a phone."
+msgstr ""
+
+#. module: myndaris_bio_links
+#: model_terms:ir.ui.view,arch_db:myndaris_bio_links.bio_page_view_form
+msgid "Search and Sharing"
+msgstr ""
+
+#. module: myndaris_bio_links
+#: model:ir.model.fields.selection,name:myndaris_bio_links.selection__myndaris_bio_link__kind__heading
+msgid "Section title"
+msgstr ""
+
+#. module: myndaris_bio_links
+#: model:ir.model.fields,field_description:myndaris_bio_links.field_myndaris_bio_link__sequence
+msgid "Sequence"
+msgstr ""
+
+#. module: myndaris_bio_links
+#: model_terms:ir.actions.act_window,help:myndaris_bio_links.bio_stat_action
+msgid ""
+"Share the address of your page in your profiles. Its views and the clicks on each button are added up\n"
+"                here day by day, only as totals: nothing about the visitors is stored."
+msgstr ""
+
+#. module: myndaris_bio_links
+#: model:ir.model.fields,field_description:myndaris_bio_links.field_myndaris_bio_page__share_image
+msgid "Sharing Image"
+msgstr ""
+
+#. module: myndaris_bio_links
+#: model:ir.model.fields.selection,name:myndaris_bio_links.selection__myndaris_bio_link__icon__shop
+msgid "Shopping bag"
+msgstr ""
+
+#. module: myndaris_bio_links
+#: model:ir.model.fields,field_description:myndaris_bio_links.field_myndaris_bio_page__bio
+msgid "Short Bio"
+msgstr ""
+
+#. module: myndaris_bio_links
+#: model:ir.model.fields,field_description:myndaris_bio_links.field_myndaris_bio_link__date_start
+msgid "Show From"
+msgstr ""
+
+#. module: myndaris_bio_links
+#: model:ir.model.fields,field_description:myndaris_bio_links.field_myndaris_bio_link__date_end
+msgid "Show Until"
+msgstr ""
+
+#. module: myndaris_bio_links
+#: model:ir.model.fields,field_description:myndaris_bio_links.field_myndaris_bio_page__show_credit
+msgid "Show a small 'Powered by Myndaris' link"
+msgstr ""
+
+#. module: myndaris_bio_links
+#: model:ir.model.fields,field_description:myndaris_bio_links.field_myndaris_bio_link__is_live
+msgid "Shown Now"
+msgstr ""
+
+#. module: myndaris_bio_links
+#: model:ir.model.fields,field_description:myndaris_bio_links.field_myndaris_bio_page__social_ids
+#: model_terms:ir.ui.view,arch_db:myndaris_bio_links.bio_page_view_form
+msgid "Social Profiles"
+msgstr ""
+
+#. module: myndaris_bio_links
+#: model:ir.model.fields.selection,name:myndaris_bio_links.selection__myndaris_bio_link__kind__social
+msgid "Social profile"
+msgstr ""
+
+#. module: myndaris_bio_links
+#: model_terms:ir.ui.view,arch_db:myndaris_bio_links.bio_page_content
+msgid "Social profiles"
+msgstr ""
+
+#. module: myndaris_bio_links
+#: model:ir.model.fields.selection,name:myndaris_bio_links.selection__myndaris_bio_link__network__spotify
+msgid "Spotify"
+msgstr ""
+
+#. module: myndaris_bio_links
+#: model:ir.model.fields.selection,name:myndaris_bio_links.selection__myndaris_bio_link__icon__star
+msgid "Star"
+msgstr ""
+
+#. module: myndaris_bio_links
+#: model:ir.actions.act_window,name:myndaris_bio_links.bio_stat_action
+#: model_terms:ir.ui.view,arch_db:myndaris_bio_links.bio_stat_view_graph
+#: model_terms:ir.ui.view,arch_db:myndaris_bio_links.bio_stat_view_pivot
+#: model_terms:ir.ui.view,arch_db:myndaris_bio_links.bio_stat_view_search
+msgid "Statistics"
+msgstr ""
+
+#. module: myndaris_bio_links
+#: model:ir.model.fields,field_description:myndaris_bio_links.field_myndaris_bio_page__style
+#: model_terms:ir.ui.view,arch_db:myndaris_bio_links.bio_page_view_form
+#: model_terms:ir.ui.view,arch_db:myndaris_bio_links.bio_page_view_search
+msgid "Style"
+msgstr ""
+
+#. module: myndaris_bio_links
+#: model:ir.model.fields.selection,name:myndaris_bio_links.selection__myndaris_bio_page__style__sunset
+msgid "Sunset"
+msgstr ""
+
+#. module: myndaris_bio_links
+#: model:ir.model.fields.selection,name:myndaris_bio_links.selection__myndaris_bio_link__network__telegram
+msgid "Telegram"
+msgstr ""
+
+#. module: myndaris_bio_links
+#: model:ir.model.fields,field_description:myndaris_bio_links.field_myndaris_bio_link__name
+msgid "Text"
+msgstr ""
+
+#. module: myndaris_bio_links
+#: model:ir.model.fields,help:myndaris_bio_links.field_myndaris_bio_page__meta_description
+msgid ""
+"Text below the title in search engines and shared links. If it is empty, the"
+" short bio is used."
+msgstr ""
+
+#. module: myndaris_bio_links
+#. odoo-python
+#: code:addons/myndaris_bio_links/models/bio_page.py:0
+msgid ""
+"The address can only have lowercase letters without accents, numbers and "
+"hyphens, for example olive-thyme."
+msgstr ""
+
+#. module: myndaris_bio_links
+#: model:ir.model.fields,help:myndaris_bio_links.field_myndaris_bio_page__color_background_end
+msgid ""
+"The background changes gently from the first color to this one. Use the same"
+" color twice for a plain background."
+msgstr ""
+
+#. module: myndaris_bio_links
+#. odoo-python
+#: code:addons/myndaris_bio_links/models/bio_link.py:0
+msgid ""
+"The link of \"%(name)s\" is not valid: %(url)s\n"
+"Write a web address (https://www.example.com), a page of your website (/shop), an email address or a phone number."
+msgstr ""
+
+#. module: myndaris_bio_links
+#: model_terms:ir.ui.view,arch_db:myndaris_bio_links.bio_page_view_form
+msgid "The short bio"
+msgstr ""
+
+#. module: myndaris_bio_links
+#: model_terms:ir.ui.view,arch_db:myndaris_bio_links.bio_page_view_form
+msgid ""
+"The text is hard to read on this background. Choose two light colors or two "
+"dark ones."
+msgstr ""
+
+#. module: myndaris_bio_links
+#. odoo-python
+#: code:addons/myndaris_bio_links/models/bio_link.py:0
+msgid ""
+"The user name is not enough for %s. Copy the whole address of the profile or"
+" channel from your browser and paste it here."
+msgstr ""
+
+#. module: myndaris_bio_links
+#: model_terms:ir.ui.view,arch_db:myndaris_bio_links.bio_page_view_form
+msgid ""
+"They are shown as a row of icons below the short bio. LinkedIn, Spotify and Discord need\n"
+"                                        the whole address of the profile, not only the user name."
+msgstr ""
+
+#. module: myndaris_bio_links
+#: model_terms:ir.ui.view,arch_db:myndaris_bio_links.bio_page_view_form
+msgid ""
+"This is what people see in search engines and when somebody shares the page "
+"in a chat or a social network."
+msgstr ""
+
+#. module: myndaris_bio_links
+#: model:ir.model.constraint,message:myndaris_bio_links.constraint_myndaris_bio_page_slug_uniq
+msgid ""
+"This website already has a page with this address. Please write a different "
+"one."
+msgstr ""
+
+#. module: myndaris_bio_links
+#: model:ir.model.fields.selection,name:myndaris_bio_links.selection__myndaris_bio_link__network__threads
+msgid "Threads"
+msgstr ""
+
+#. module: myndaris_bio_links
+#: model:ir.model.fields.selection,name:myndaris_bio_links.selection__myndaris_bio_link__icon__ticket
+msgid "Ticket"
+msgstr ""
+
+#. module: myndaris_bio_links
+#: model:ir.model.fields.selection,name:myndaris_bio_links.selection__myndaris_bio_link__network__tiktok
+msgid "TikTok"
+msgstr ""
+
+#. module: myndaris_bio_links
+#: model:ir.model.fields,field_description:myndaris_bio_links.field_myndaris_bio_page__meta_title
+msgid "Title"
+msgstr ""
+
+#. module: myndaris_bio_links
+#: model:ir.model.fields,help:myndaris_bio_links.field_myndaris_bio_page__meta_title
+msgid ""
+"Title for search engines and shared links. If it is empty, the name of the "
+"page and of the website are used."
+msgstr ""
+
+#. module: myndaris_bio_links
+#: model:ir.model.fields,field_description:myndaris_bio_links.field_myndaris_bio_stat__total
+#: model_terms:ir.ui.view,arch_db:myndaris_bio_links.bio_stat_view_list
+msgid "Total"
+msgstr ""
+
+#. module: myndaris_bio_links
+#: model:ir.model.fields.selection,name:myndaris_bio_links.selection__myndaris_bio_link__network__twitch
+msgid "Twitch"
+msgstr ""
+
+#. module: myndaris_bio_links
+#: model:ir.model.fields,field_description:myndaris_bio_links.field_myndaris_bio_link__kind
+#: model:ir.model.fields,field_description:myndaris_bio_links.field_myndaris_bio_stat__kind
+#: model_terms:ir.ui.view,arch_db:myndaris_bio_links.bio_stat_view_search
+msgid "Type"
+msgstr ""
+
+#. module: myndaris_bio_links
+#: model_terms:ir.ui.view,arch_db:myndaris_bio_links.bio_page_view_form
+msgid "Unpublish"
+msgstr ""
+
+#. module: myndaris_bio_links
+#: model:ir.model.fields,help:myndaris_bio_links.field_myndaris_bio_link__is_highlighted
+msgid "Use the highlight color, for the button that matters most."
+msgstr ""
+
+#. module: myndaris_bio_links
+#: model_terms:ir.ui.view,arch_db:myndaris_bio_links.bio_page_view_form
+msgid "User Name or Address"
+msgstr ""
+
+#. module: myndaris_bio_links
+#: model:ir.model.fields.selection,name:myndaris_bio_links.selection__myndaris_bio_link__icon__video
+msgid "Video"
+msgstr ""
+
+#. module: myndaris_bio_links
+#: model:ir.model.fields,field_description:myndaris_bio_links.field_myndaris_bio_page__view_count
+#: model:ir.model.fields.selection,name:myndaris_bio_links.selection__myndaris_bio_stat__kind__view
+#: model_terms:ir.ui.view,arch_db:myndaris_bio_links.bio_page_view_form
+#: model_terms:ir.ui.view,arch_db:myndaris_bio_links.bio_page_view_kanban
+#: model_terms:ir.ui.view,arch_db:myndaris_bio_links.bio_stat_view_search
+msgid "Views"
+msgstr ""
+
+#. module: myndaris_bio_links
+#: model_terms:ir.ui.view,arch_db:myndaris_bio_links.bio_page_view_form
+msgid "Views in the last 30 days"
+msgstr ""
+
+#. module: myndaris_bio_links
+#: model:ir.model.fields,field_description:myndaris_bio_links.field_myndaris_bio_link__is_visible
+msgid "Visible"
+msgstr ""
+
+#. module: myndaris_bio_links
+#. odoo-python
+#: code:addons/myndaris_bio_links/models/bio_page.py:0
+msgid "Visit our website"
+msgstr ""
+
+#. module: myndaris_bio_links
+#: model:ir.model.fields,field_description:myndaris_bio_links.field_myndaris_bio_page__website_id
+#: model:ir.model.fields.selection,name:myndaris_bio_links.selection__myndaris_bio_link__icon__website
+#: model:ir.model.fields.selection,name:myndaris_bio_links.selection__myndaris_bio_link__network__website
+#: model_terms:ir.ui.view,arch_db:myndaris_bio_links.bio_page_view_search
+msgid "Website"
+msgstr ""
+
+#. module: myndaris_bio_links
+#: model:ir.model.fields.selection,name:myndaris_bio_links.selection__myndaris_bio_link__icon__whatsapp
+#: model:ir.model.fields.selection,name:myndaris_bio_links.selection__myndaris_bio_link__network__whatsapp
+msgid "WhatsApp"
+msgstr ""
+
+#. module: myndaris_bio_links
+#: model:ir.model.fields.selection,name:myndaris_bio_links.selection__myndaris_bio_page__photo_shape__natural
+msgid "Whole image, for logos"
+msgstr ""
+
+#. module: myndaris_bio_links
+#. odoo-python
+#: code:addons/myndaris_bio_links/models/bio_link.py:0
+msgid ""
+"Write the WhatsApp number with its country code, for example +34 600 000 "
+"000, or a link that starts with https://wa.me/."
+msgstr ""
+
+#. module: myndaris_bio_links
+#. odoo-python
+#: code:addons/myndaris_bio_links/models/bio_link.py:0
+msgid "Write the text of every button and section title."
+msgstr ""
+
+#. module: myndaris_bio_links
+#: model:ir.model.fields.selection,name:myndaris_bio_links.selection__myndaris_bio_link__network__x
+msgid "X"
+msgstr ""
+
+#. module: myndaris_bio_links
+#: model:ir.model.fields.selection,name:myndaris_bio_links.selection__myndaris_bio_link__network__youtube
+msgid "YouTube"
+msgstr ""
+
+#. module: myndaris_bio_links
+#: model_terms:ir.ui.view,arch_db:myndaris_bio_links.bio_link_view_form
+msgid "e.g. Book a table"
+msgstr ""
+
+#. module: myndaris_bio_links
+#: model_terms:ir.ui.view,arch_db:myndaris_bio_links.bio_page_view_form
+msgid "e.g. Olive & Thyme"
+msgstr ""
+
+#. module: myndaris_bio_links
+#: model_terms:ir.ui.view,arch_db:myndaris_bio_links.bio_page_view_form
+msgid ""
+"e.g. Seasonal Mediterranean kitchen in the old town. Open from Tuesday to "
+"Sunday."
+msgstr ""
+
+#. module: myndaris_bio_links
+#: model_terms:ir.ui.view,arch_db:myndaris_bio_links.bio_link_view_form
+msgid "e.g. https://www.example.com/menu"
+msgstr ""
+
+#. module: myndaris_bio_links
+#. odoo-python
+#: code:addons/myndaris_bio_links/models/bio_link.py:0
+msgid "it is empty"
+msgstr ""
+
+#. module: myndaris_bio_links
+#: model_terms:ir.ui.view,arch_db:myndaris_bio_links.bio_page_view_form
+msgid "olive-thyme"
+msgstr ""

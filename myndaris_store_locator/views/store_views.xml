@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="store_view_list" model="ir.ui.view">
+        <field name="name">myndaris.store.list</field>
+        <field name="model">myndaris.store</field>
+        <field name="arch" type="xml">
+            <list multi_edit="1" default_order="sequence, name, id">
+                <header>
+                    <button name="%(myndaris_store_locator.store_import_action)d" type="action" string="Create from contacts"
+                            display="always" groups="website.group_website_designer"/>
+                </header>
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="street" optional="hide"/>
+                <field name="zip" optional="show"/>
+                <field name="city"/>
+                <field name="state_id" optional="hide"/>
+                <field name="country_id" optional="show"/>
+                <field name="phone" widget="phone" optional="show"/>
+                <field name="service_ids" widget="many2many_tags" optional="show"/>
+                <field name="position" string="Position on the Map" readonly="1" optional="show"/>
+                <field name="website_id" groups="website.group_multi_website" optional="show"/>
+                <field name="is_published" string="Published" widget="boolean_toggle"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="store_view_form" model="ir.ui.view">
+        <field name="name">myndaris.store.form</field>
+        <field name="model">myndaris.store</field>
+        <field name="arch" type="xml">
+            <form string="Store">
+                <sheet>
+                    <div class="oe_button_box" name="button_box" invisible="not id">
+                        <field name="is_published" widget="website_redirect_button"/>
+                    </div>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <field name="active" invisible="1"/>
+                    <field name="image_1920" widget="image" class="oe_avatar" options="{'preview_image': 'image_128'}"/>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" placeholder="e.g. Store in Gran Vía"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <label for="street" string="Address"/>
+                            <div class="o_address_format">
+                                <field name="street" placeholder="Street…" class="o_address_street"/>
+                                <field name="street2" placeholder="Street 2…" class="o_address_street"/>
+                                <field name="zip" placeholder="Postcode" class="o_address_zip"/>
+                                <field name="city" placeholder="City" class="o_address_city"/>
+                                <field name="state_id" placeholder="State" class="o_address_state" options="{'no_open': True, 'no_quick_create': True}"/>
+                                <field name="country_id" placeholder="Country" class="o_address_country" options="{'no_open': True, 'no_create': True}"/>
+                            </div>
+                            <field name="service_ids" widget="many2many_tags" placeholder="e.g. Parking, Repairs…"/>
+                        </group>
+                        <group>
+                            <field name="phone" widget="phone" placeholder="e.g. +34 600 000 000"/>
+                            <field name="email" widget="email" placeholder="e.g. store@example.com"/>
+                            <field name="website_link" widget="url" placeholder="e.g. https://www.example.com"/>
+                            <field name="business_type"/>
+                            <field name="website_id" options="{'no_create': True}" placeholder="All websites" groups="website.group_multi_website"/>
+                            <label for="partner_id" invisible="not partner_id" groups="base.group_user"/>
+                            <div invisible="not partner_id" groups="base.group_user">
+                                <field name="partner_id" readonly="1"/>
+                                <button name="action_update_from_partner" type="object" string="Copy its data again" class="btn-link p-0"
+                                        confirm="The name, address, phone, email, web page and position of the store will be replaced with those of the contact. If the address changes and the contact has no position, you will have to choose the position again."/>
+                            </div>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Position on the Map" name="position">
+                            <group>
+                                <field name="position" placeholder="e.g. 40.416775, -3.703790"/>
+                            </group>
+                            <p class="text-muted" invisible="position">Without a position, the store is in the list but not on the map, and "Near me" cannot tell its distance. Paste the coordinates from any map or choose the place here.</p>
+                            <widget name="myndaris_position_picker"/>
+                        </page>
+                        <page string="Opening Hours" name="opening_hours">
+                            <p class="text-muted">One line for each group of days with the same hours. For a break at midday, add two lines with the same days.</p>
+                            <field name="opening_ids">
+                                <list editable="bottom">
+                                    <field name="day_from"/>
+                                    <field name="day_to"/>
+                                    <field name="hour_from" widget="float_time" options="{'numeric': True}"/>
+                                    <field name="hour_to" widget="float_time" options="{'numeric': True}"/>
+                                </list>
+                            </field>
+                            <field name="opening_notes" placeholder="Anything else about the hours, e.g. Closed on public holidays"/>
+                        </page>
+                        <page string="Description" name="description">
+                            <field name="description" placeholder="What visitors will find in this store. It is shown in its own page."/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="store_view_search" model="ir.ui.view">
+        <field name="name">myndaris.store.search</field>
+        <field name="model">myndaris.store</field>
+        <field name="arch" type="xml">
+            <search string="Stores">
+                <field name="name" string="Store" filter_domain="['|', '|', ('name', 'ilike', self), ('city', 'ilike', self), ('zip', '=ilike', self + '%')]"/>
+                <field name="city"/>
+                <field name="service_ids"/>
+                <field name="country_id"/>
+                <filter name="published" string="Published" domain="[('is_published', '=', True)]"/>
+                <filter name="unpublished" string="Not Published" domain="[('is_published', '=', False)]"/>
+                <separator/>
+                <filter name="without_position" string="Without Position on the Map" domain="[('latitude', '=', 0), ('longitude', '=', 0)]"/>
+                <separator/>
+                <filter name="inactive" string="Archived" domain="[('active', '=', False)]"/>
+                <group>
+                    <filter name="group_by_city" string="City" context="{'group_by': 'city'}"/>
+                    <filter name="group_by_country" string="Country" context="{'group_by': 'country_id'}"/>
+                    <filter name="group_by_service" string="Service" context="{'group_by': 'service_ids'}"/>
+                    <filter name="group_by_website" string="Website" context="{'group_by': 'website_id'}" groups="website.group_multi_website"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="store_action" model="ir.actions.act_window">
+        <field name="name">Stores</field>
+        <field name="res_model">myndaris.store</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Create your first store</p>
+            <p>Your visitors will find it in the Stores page of your website, in the list and on the map. If you already have the shops or dealers in your contacts, use "Create from contacts".</p>
+        </field>
+    </record>
+
+    <menuitem id="store_menu"
+        name="Stores"
+        action="store_action"
+        parent="website.menu_content"
+        sequence="60"
+        groups="website.group_website_designer"/>
+
+</odoo>

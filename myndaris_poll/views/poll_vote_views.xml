@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="poll_vote_view_graph" model="ir.ui.view">
+        <field name="name">myndaris.poll.vote.view.graph</field>
+        <field name="model">myndaris.poll.vote</field>
+        <field name="arch" type="xml">
+            <graph type="bar" stacked="0" sample="1">
+                <field name="option_ids"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="poll_vote_view_list" model="ir.ui.view">
+        <field name="name">myndaris.poll.vote.view.list</field>
+        <field name="model">myndaris.poll.vote</field>
+        <field name="arch" type="xml">
+            <list create="0" edit="0">
+                <field name="create_date"/>
+                <field name="poll_id"/>
+                <field name="option_ids" widget="many2many_tags"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="poll_vote_view_form" model="ir.ui.view">
+        <field name="name">myndaris.poll.vote.view.form</field>
+        <field name="model">myndaris.poll.vote</field>
+        <field name="arch" type="xml">
+            <form create="0" edit="0">
+                <sheet>
+                    <group>
+                        <field name="create_date"/>
+                        <field name="poll_id"/>
+                        <field name="option_ids" widget="many2many_tags"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="poll_vote_view_search" model="ir.ui.view">
+        <field name="name">myndaris.poll.vote.view.search</field>
+        <field name="model">myndaris.poll.vote</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="poll_id"/>
+                <field name="option_ids"/>
+                <filter name="create_date" string="Voted on" date="create_date"/>
+                <group>
+                    <filter name="group_poll" string="Poll" context="{'group_by': 'poll_id'}"/>
+                    <filter name="group_answer" string="Answer" context="{'group_by': 'option_ids'}"/>
+                    <filter name="group_day" string="Day" context="{'group_by': 'create_date:day'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="poll_vote_action" model="ir.actions.act_window">
+        <field name="name">Votes</field>
+        <field name="res_model">myndaris.poll.vote</field>
+        <field name="view_mode">graph,list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No votes yet</p>
+            <p>The votes of the visitors of your website will be shown here. They are anonymous.</p>
+        </field>
+    </record>
+
+</odoo>

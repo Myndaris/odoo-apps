@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- The estimates of the workshop also need the vehicle, the time to deliver and the signatures
+         (art. 14.2 of the Spanish Royal Decree 1457/1986, BOE-A-1986-18896) -->
+    <template id="report_saleorder_document" name="Workshop: Vehicle and Signatures of the Estimate" inherit_id="sale.report_saleorder_document">
+        <xpath expr="//div[@id='informations']" position="after">
+            <t t-set="job" t-value="doc.sudo().myndaris_workshop_order_id"/>
+            <t t-if="job">
+                <t t-call="myndaris_workshop.workshop_vehicle_block"/>
+                <p t-if="doc.myndaris_workshop_days and doc.state in ('draft', 'sent')">
+                    Delivery: <strong><span t-field="doc.myndaris_workshop_days"/> working days</strong> after the acceptance of the estimate.
+                </p>
+            </t>
+        </xpath>
+        <xpath expr="//div[@name='signature']" position="after">
+            <t t-if="doc.sudo().myndaris_workshop_order_id">
+                <t t-set="workshop_company" t-value="doc.company_id.sudo()"/>
+                <t t-set="signature_date" t-value="doc.date_order"/>
+                <div class="row mt-3" style="page-break-inside: avoid;" name="myndaris_workshop_signatures">
+                    <div class="col-6">
+                        <t t-call="myndaris_workshop.workshop_signature_box"/>
+                    </div>
+                    <div t-if="not doc.signature" class="col-6">
+                        <div style="height: 56px;"/>
+                        <div class="border-top pt-1 small">I accept the estimate. Signature and date:</div>
+                    </div>
+                </div>
+            </t>
+        </xpath>
+    </template>
+
+</odoo>

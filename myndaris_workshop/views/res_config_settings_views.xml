@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.form.inherit.myndaris.workshop</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="base.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="inside">
+                <app data-string="Workshop" string="Workshop" name="myndaris_workshop" logo="/myndaris_workshop/static/img/menu_icon.png"
+                     groups="myndaris_workshop.group_workshop_manager">
+                    <block title="Reception" id="myndaris_workshop_reception">
+                        <setting string="Odometer" help="Unit of the odometer readings.">
+                            <field name="myndaris_workshop_odometer_unit" widget="radio" options="{'horizontal': true}"/>
+                        </setting>
+                        <setting string="Signature or stamp" help="Printed on the deposit receipts and the estimates. Without it, they have a space to sign by hand." company_dependent="1">
+                            <field name="myndaris_workshop_signature" widget="image" options="{'size': [180, 90]}"/>
+                        </setting>
+                        <setting string="Conditions of the receipt" help="Text printed on the deposit receipt: opening hours, storage charges, complaint forms..." company_dependent="1">
+                            <field name="myndaris_workshop_terms" placeholder="Write your conditions..."/>
+                        </setting>
+                        <setting string="Old photos and signatures" help="Delete the photos and the signatures of the vehicles some months after their delivery, or after their reception if the job order is archived without a delivery. With 0, they are kept. The documents already sent by email are not deleted." company_dependent="1">
+                            <div class="content-group">
+                                <label for="myndaris_workshop_photo_months" string="Months to keep them" class="me-2"/>
+                                <field name="myndaris_workshop_photo_months" class="oe_inline"/>
+                            </div>
+                        </setting>
+                    </block>
+                    <block title="Estimates and Warranty" id="myndaris_workshop_estimates">
+                        <setting string="Labour price" help="Price per hour of the product &quot;Labour&quot;, without taxes.">
+                            <field name="myndaris_workshop_labour_price"/>
+                        </setting>
+                        <setting string="Validity of the estimates" help="In working days, without counting public holidays. In Spain it must be at least 12 (Royal Decree 1457/1986, art. 14)." company_dependent="1">
+                            <div class="content-group">
+                                <label for="myndaris_workshop_validity_days" string="Working days" class="me-2"/>
+                                <field name="myndaris_workshop_validity_days" class="oe_inline"/>
+                            </div>
+                        </setting>
+                        <setting string="Warranty of the repairs" help="It counts from the delivery. In Spain the minimum is 3 months or 2,000 km, and 15 days or 2,000 km for industrial vehicles (Royal Decree 1457/1986, art. 16)." company_dependent="1">
+                            <div class="content-group">
+                                <div class="row">
+                                    <label for="myndaris_workshop_warranty_months" string="Months" class="col-lg-6"/>
+                                    <field name="myndaris_workshop_warranty_months" class="col-lg-3"/>
+                                </div>
+                                <div class="row">
+                                    <label for="myndaris_workshop_warranty_distance" string="Distance (km or miles)" class="col-lg-6"/>
+                                    <field name="myndaris_workshop_warranty_distance" class="col-lg-3"/>
+                                </div>
+                                <div class="row">
+                                    <label for="myndaris_workshop_warranty_industrial_days" string="Days, industrial vehicles" class="col-lg-6"/>
+                                    <field name="myndaris_workshop_warranty_industrial_days" class="col-lg-3"/>
+                                </div>
+                            </div>
+                        </setting>
+                    </block>
+                    <block title="Emails to the Customers" id="myndaris_workshop_emails">
+                        <setting string="Vehicle ready" help="Email the customer when the job order reaches the stage &quot;Ready&quot;." company_dependent="1">
+                            <field name="myndaris_workshop_ready_mail"/>
+                            <div invisible="not myndaris_workshop_ready_mail">
+                                <button name="action_open_myndaris_ready_template" type="object" string="Edit the email" icon="east" class="btn-link"/>
+                            </div>
+                        </setting>
+                        <setting string="Inspection and service reminders" help="Only for the vehicles whose owner has accepted them. Each email has a link to stop them." company_dependent="1">
+                            <field name="myndaris_workshop_reminders"/>
+                            <div class="content-group" invisible="not myndaris_workshop_reminders">
+                                <label for="myndaris_workshop_reminder_days" string="Days before the date" class="me-2"/>
+                                <field name="myndaris_workshop_reminder_days" class="oe_inline"/>
+                                <div>
+                                    <button name="action_open_myndaris_inspection_template" type="object" string="Edit the inspection email" icon="east" class="btn-link"/>
+                                </div>
+                                <div>
+                                    <button name="action_open_myndaris_service_template" type="object" string="Edit the service email" icon="east" class="btn-link"/>
+                                </div>
+                            </div>
+                        </setting>
+                    </block>
+                </app>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="workshop_settings_action" model="ir.actions.act_window">
+        <field name="name">Settings</field>
+        <field name="res_model">res.config.settings</field>
+        <field name="view_mode">form</field>
+        <field name="context">{'module': 'myndaris_workshop'}</field>
+    </record>
+
+</odoo>

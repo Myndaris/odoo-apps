@@ -1,0 +1,73 @@
+<section style="max-width: 880px; margin: 0 auto; padding: 32px 16px; font-family: Arial, Helvetica, sans-serif; color: #2b2b2b; line-height: 1.6;">
+    <img src="banner.png" alt="Website Poll Block for Odoo: illustration of a poll with its results in bars" style="display: block; width: 100%; height: auto; margin: 0 0 24px 0;"/>
+    <h1 style="font-size: 30px; margin: 0 0 8px 0;">Website Poll Block for Odoo Website</h1>
+    <p style="font-size: 17px; margin: 0 0 24px 0;">Ask your visitors one question, let them vote in one click and show the poll results live, with animated bars and percentages.</p>
+
+    <h2 style="font-size: 22px; margin: 24px 0 8px 0;">What it does</h2>
+    <ul style="padding-left: 20px;">
+        <li>Adds a <strong>Poll</strong> block to the website editor. Drop it in any page, in a column or in the footer, and choose the poll or create a new one there.</li>
+        <li>Single choice or multiple choice, with a maximum of answers if you want one.</li>
+        <li>Optional pictures: the answers are then shown as cards, for photo contests, designs or new products.</li>
+        <li>You decide when the results are shown: always, after voting, when the poll closes or never. You can also hide the number of votes and show only the percentages.</li>
+        <li>The results change by themselves on the pages that are open, without reloading them: every 5 or 15 seconds, every minute or not at all.</li>
+        <li>Opening and closing dates, shown to each visitor in their own time zone.</li>
+        <li>Every poll has its own page, ready to share and listed in the sitemap for search engines.</li>
+        <li>Embed code to show a poll on another website, in a frame (iframe).</li>
+        <li>One vote per visitor. If you want, visitors can change their vote.</li>
+        <li>In Odoo, a chart of the results, the list of anonymous votes, and both in CSV files for Excel or any spreadsheet.</li>
+        <li>Works with the keyboard, on phones and with the colors of your theme. The questions and answers can be translated. English and Spanish are included.</li>
+    </ul>
+
+    <!-- screenshots -->
+    <h2 style="font-size: 22px; margin: 24px 0 8px 0;">Screenshots</h2>
+    <p style="margin: 16px 0 6px 0;">Live results with animated bars, percentages and the vote of the visitor.</p>
+    <img src="main_screenshot.jpg" alt="Live results with animated bars, percentages and the vote of the visitor" style="display: block; width: 100%; height: auto; border: 1px solid #dddddd;"/>
+    <p style="margin: 16px 0 6px 0;">One click to vote, in the colors of your theme.</p>
+    <img src="screenshot_2.jpg" alt="One click to vote, in the colors of your theme" style="display: block; width: 100%; height: auto; border: 1px solid #dddddd;"/>
+    <p style="margin: 16px 0 6px 0;">Polls with pictures, each one with its own page.</p>
+    <img src="screenshot_3.jpg" alt="Polls with pictures, each one with its own page" style="display: block; width: 100%; height: auto; border: 1px solid #dddddd;"/>
+    <p style="margin: 16px 0 6px 0;">The poll in Odoo, with its votes, its chart and its CSV files.</p>
+    <img src="screenshot_4.jpg" alt="The poll in Odoo, with its votes, its chart and its CSV files" style="display: block; width: 100%; height: auto; border: 1px solid #dddddd;"/>
+    <p style="margin: 16px 0 6px 0;">The block in the website editor: choose the poll or create a new one.</p>
+    <img src="screenshot_5.jpg" alt="The block in the website editor: choose the poll or create a new one" style="display: block; width: 100%; height: auto; border: 1px solid #dddddd;"/>
+    <!-- /screenshots -->
+
+    <h2 style="font-size: 22px; margin: 24px 0 8px 0;">How to configure it</h2>
+    <ol style="padding-left: 20px;">
+        <li>Go to <strong>Website &gt; Site &gt; Content &gt; Polls</strong> and create a poll: the question and at least two answers.</li>
+        <li>In its <strong>Options</strong> tab, choose the dates, one or several answers, and who sees the results.</li>
+        <li>Press <strong>Publish</strong>.</li>
+        <li>Open the website editor, add the <strong>Poll</strong> block, from the "Content" category or from the inner content, and choose the poll in its options. If you have several websites, a poll created there is only for the one you are editing.</li>
+        <li>To show it on another website, switch on <strong>Show it on other websites</strong> in the poll and paste the code there.</li>
+    </ol>
+
+    <h2 style="font-size: 22px; margin: 24px 0 8px 0;">How the votes are counted, and what is stored</h2>
+    <ul style="padding-left: 20px;">
+        <li>The votes are anonymous. The user, the contact and the internet address of the voter are never stored, even if they are logged in.</li>
+        <li>When somebody votes, a random mark is kept in the storage of their own browser, under the address of your website. It is what lets them vote only once, see their answer and change it. Nothing is stored in the browser of those who do not vote, and the module adds no cookies.</li>
+        <li>To stop repeated and automatic votes, Odoo keeps with the vote a code calculated from the internet address and the type of browser, with a secret that is replaced every day. It is different for each poll, so nobody can be followed from one poll to another. The daily cleaning of Odoo deletes the code and the secret the day after the vote, and after that nobody can find out the address from the code. Until then, somebody with full access to your database could work it out, and a backup made on the day of the vote still contains both.</li>
+        <li>30 days after a poll closes, the link between the votes and the browser marks is also deleted. A poll without a closing date keeps that link until you close it. The anonymous votes stay until you reset or delete the poll.</li>
+        <li>Visitors can read this in the poll, under "How votes are counted". No external service is loaded and there is no tracking.</li>
+        <li>Automatic voting is limited: known robots are refused and you choose the maximum number of votes per hour from the same connection.</li>
+    </ul>
+
+    <h2 style="font-size: 22px; margin: 24px 0 8px 0;">Good to know</h2>
+    <ul style="padding-left: 20px;">
+        <li>People who share an internet connection and have the same type of device can be taken for the same person: a classroom, an office, or many phones of the same mobile company. For those polls, switch off <strong>One vote per device and day</strong> and raise the limit of votes per hour.</li>
+        <li>If Odoo is behind a web server such as nginx, set <strong>proxy_mode</strong> in its configuration, as Odoo recommends. Without it Odoo does not know the address of the visitors, and only the browser mark stops repeated votes. If there is also a service in front of your server, such as a content delivery network, it must pass on the address of the visitor, or different people can be taken for the same one.</li>
+        <li>Browsers may not let a poll embedded on another website keep the mark. The code of the day still stops a second vote.</li>
+        <li>Live results ask your server again every few seconds. With thousands of people at the same time, choose "Every minute".</li>
+        <li>An answer that already has votes cannot be deleted. Reset the votes first, or duplicate the poll.</li>
+        <li>There is an optional "Powered by Myndaris" credit under the polls. It is off by default, and you find it in the settings of the website.</li>
+    </ul>
+
+    <h2 style="font-size: 22px; margin: 24px 0 8px 0;">What it does not do</h2>
+    <ul style="padding-left: 20px;">
+        <li>It is not for elections or decisions that need to verify who votes: somebody with several devices or connections can vote more than once.</li>
+        <li>Each poll has one question. For long questionnaires or exams, use the Surveys app of Odoo.</li>
+        <li>Visitors cannot add their own answers or write comments.</li>
+        <li>It needs JavaScript. Other websites can only show the poll in a frame, not with a script.</li>
+    </ul>
+
+    <p style="margin-top: 32px; font-size: 14px; color: #555555;">Free module under the LGPL-3 license, made by Myndaris.</p>
+</section>

@@ -1,0 +1,7 @@
+id,name,model_id,group_id/id,operation,domain
+poll_editor,Poll: website editor,myndaris.poll,website.group_website_restricted_editor,crud,
+poll_company,Poll: companies of the website,myndaris.poll,,crud,"['|', ('website_id', '=', False), ('website_id.company_id', 'in', company_ids)]"
+poll_option_editor,Poll Answer: website editor,myndaris.poll.option,website.group_website_restricted_editor,crud,
+poll_option_company,Poll Answer: companies of the website,myndaris.poll.option,,crud,"['|', ('poll_id.website_id', '=', False), ('poll_id.website_id.company_id', 'in', company_ids)]"
+poll_vote_editor,Poll Vote: website editor,myndaris.poll.vote,website.group_website_restricted_editor,rd,
+poll_vote_company,Poll Vote: companies of the website,myndaris.poll.vote,,crud,"['|', ('poll_id.website_id', '=', False), ('poll_id.website_id.company_id', 'in', company_ids)]"

@@ -1,0 +1,15 @@
+id,name,model_id,group_id/id,operation,domain
+access_guest_property_user,Guest Register: users read the properties,myndaris.guest.property,myndaris_guest_register.group_user,r,
+access_guest_property_manager,Guest Register: managers edit the properties,myndaris.guest.property,myndaris_guest_register.group_manager,crud,
+access_guest_stay_user,Guest Register: users manage the stays,myndaris.guest.stay,myndaris_guest_register.group_user,cru,
+access_guest_stay_manager,Guest Register: managers can also delete the stays,myndaris.guest.stay,myndaris_guest_register.group_manager,crud,
+access_guest_traveller_user,Guest Register: users manage the travellers,myndaris.guest.traveller,myndaris_guest_register.group_user,crud,
+access_guest_communication_user,Guest Register: users mark the communications,myndaris.guest.communication,myndaris_guest_register.group_user,ru,
+access_guest_communicate_user,Guest Register: users mark as communicated,myndaris.guest.communicate,myndaris_guest_register.group_user,crud,
+access_guest_book_manager,Guest Register: managers export the register book,myndaris.guest.book,myndaris_guest_register.group_manager,crud,
+guest_property_rule_company,Guest Register: properties of the companies,myndaris.guest.property,,crud,"[('company_id', 'in', company_ids)]"
+guest_stay_rule_company,Guest Register: stays of the companies,myndaris.guest.stay,,crud,"[('company_id', 'in', company_ids)]"
+guest_traveller_rule_company,Guest Register: travellers of the companies,myndaris.guest.traveller,,crud,"[('company_id', 'in', company_ids)]"
+guest_communication_rule_company,Guest Register: communications of the companies,myndaris.guest.communication,,crud,"[('company_id', 'in', company_ids)]"
+guest_communicate_rule_own,Guest Register: each user marks their own communications,myndaris.guest.communicate,,crud,"[('create_uid', '=', user.id)]"
+guest_book_rule_own,Guest Register: each manager sees their own exports,myndaris.guest.book,,crud,"[('create_uid', '=', user.id)]"

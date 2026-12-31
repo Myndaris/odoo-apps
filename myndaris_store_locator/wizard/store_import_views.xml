@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="store_import_view_form" model="ir.ui.view">
+        <field name="name">myndaris.store.import.form</field>
+        <field name="model">myndaris.store.import</field>
+        <field name="arch" type="xml">
+            <form string="Create Stores from Contacts">
+                <sheet>
+                    <p>Choose the contacts that are shops, dealers or other points of sale. Their name, logo, address, phone, email, web page and position will be copied to the new stores.</p>
+                    <field name="partner_ids" nolabel="1">
+                        <list>
+                            <field name="display_name" string="Contact"/>
+                            <field name="zip" string="Postcode" optional="show"/>
+                            <field name="city"/>
+                            <field name="country_id"/>
+                        </list>
+                    </field>
+                    <group>
+                        <group>
+                            <field name="service_ids" widget="many2many_tags" placeholder="Services of all of them"/>
+                            <field name="website_id" options="{'no_create': True}" placeholder="All websites" groups="website.group_multi_website"/>
+                        </group>
+                        <group>
+                            <field name="publish"/>
+                        </group>
+                    </group>
+                    <div class="alert alert-warning" role="alert" invisible="not publish">
+                        Everybody will see these data on your website. Do not publish the address or the phone of a private person.
+                    </div>
+                    <div class="alert alert-info" role="status" invisible="not without_position_count">
+                        Contacts without a position, which will be in the list but not on the map until you choose it: <field name="without_position_count" class="fw-bold"/>
+                    </div>
+                    <div class="alert alert-info" role="status" invisible="not known_count">
+                        Contacts that are already stores and will be skipped: <field name="known_count" class="fw-bold"/>
+                    </div>
+                </sheet>
+                <footer>
+                    <button name="action_import" type="object" string="Create stores" class="btn-primary" data-hotkey="q"/>
+                    <button string="Discard" class="btn-secondary" special="cancel" data-hotkey="x"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="store_import_action" model="ir.actions.act_window">
+        <field name="name">Create Stores from Contacts</field>
+        <field name="res_model">myndaris.store.import</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <record id="store_import_partner_action" model="ir.actions.act_window">
+        <field name="name">Create Stores</field>
+        <field name="res_model">myndaris.store.import</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="group_ids" eval="[(4, ref('website.group_website_designer'))]"/>
+        <field name="binding_model_id" ref="base.model_res_partner"/>
+        <field name="binding_view_types">list</field>
+    </record>
+
+</odoo>

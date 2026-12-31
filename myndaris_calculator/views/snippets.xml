@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- What is inside the slot is a preview for the editor: the page loads the calculator on every visit. -->
+    <template id="s_myndaris_calculator" name="Calculator">
+        <t t-set="block_website" t-value="env.website"/>
+        <t t-set="calculator" t-value="env['myndaris.calculator']._get_block_calculator(block_website)"/>
+        <t t-set="card" t-value="calculator and calculator._get_card_values(block_website)"/>
+        <section class="s_myndaris_calculator o_myndaris_calculator_show_head pt32 pb32" t-att-data-calculator-id="calculator.id or None">
+            <div class="container">
+                <div class="o_myndaris_calculator_slot o_not_editable" contenteditable="false">
+                    <t t-call="myndaris_calculator.calculator_block_content"/>
+                </div>
+            </div>
+        </section>
+    </template>
+
+    <template id="snippets" name="Calculator Snippet" inherit_id="website.snippets">
+        <xpath expr="//snippets[@id='snippet_structure']/t[@t-snippet='website.s_opening_hours']" position="before">
+            <t t-snippet="myndaris_calculator.s_myndaris_calculator" string="Calculator" group="contact_and_forms"
+               t-thumbnail="/myndaris_calculator/static/src/img/s_myndaris_calculator.svg">
+                <keywords>calculator, price, quote, budget, estimate, savings, cost, formula, simulator</keywords>
+            </t>
+        </xpath>
+        <xpath expr="//snippets[@id='snippet_content']" position="inside">
+            <t t-snippet="myndaris_calculator.s_myndaris_calculator" string="Calculator"
+               t-thumbnail="/myndaris_calculator/static/src/img/s_myndaris_calculator.svg"/>
+        </xpath>
+    </template>
+
+</odoo>

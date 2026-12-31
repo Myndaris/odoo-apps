@@ -4,16 +4,26 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Odoo Server 20.0\n"
+"Project-Id-Version: Odoo Server 20.0-20261223\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-24 00:00+0000\n"
-"PO-Revision-Date: 2026-12-24 00:00+0000\n"
+"POT-Creation-Date: 2026-12-30 22:46+0000\n"
+"PO-Revision-Date: 2026-12-30 22:46+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: \n"
+
+#. module: myndaris_cookie_consent
+#: model:ir.module.module,description:base.module_myndaris_cookie_consent
+msgid ""
+"\n"
+"Cookie banner for the Odoo website with four categories: necessary, preferences, statistics and\n"
+"marketing. Google Analytics, Tag Manager, the custom tracking code and the content of other websites wait until the\n"
+"visitor accepts their category. It includes Google Consent Mode v2, an anonymous record of consents and\n"
+"a link to change the choice at any time. No external service is used.\n"
+msgstr ""
 
 #. module: myndaris_cookie_consent
 #: model_terms:ir.ui.view,arch_db:myndaris_cookie_consent.website_view_form_texts
@@ -59,12 +69,17 @@ msgstr ""
 
 #. module: myndaris_cookie_consent
 #: model_terms:ir.ui.view,arch_db:myndaris_cookie_consent.res_config_settings_view_form
-msgid "Advanced mode of Google Consent Mode v2: the tag loads with all permissions denied and contacts Google without cookies. If it is off, nothing is loaded from Google until the visitor accepts."
+msgid ""
+"Advanced mode of Google Consent Mode v2: the tag loads with all permissions "
+"denied and contacts Google without cookies. If it is off, nothing is loaded "
+"from Google until the visitor accepts."
 msgstr ""
 
 #. module: myndaris_cookie_consent
 #: model_terms:ir.ui.view,arch_db:myndaris_cookie_consent.res_config_settings_view_form
-msgid "All visitors will have to answer again. Do it when you add new services. Continue?"
+msgid ""
+"All visitors will have to answer again. Do it when you add new services. "
+"Continue?"
 msgstr ""
 
 #. module: myndaris_cookie_consent
@@ -217,7 +232,8 @@ msgstr ""
 
 #. module: myndaris_cookie_consent
 #: model_terms:ir.ui.view,arch_db:myndaris_cookie_consent.banner
-msgid "Choose the cookies that you accept. You can change your answer at any time."
+msgid ""
+"Choose the cookies that you accept. You can change your answer at any time."
 msgstr ""
 
 #. module: myndaris_cookie_consent
@@ -290,6 +306,13 @@ msgid "Cookie Consent"
 msgstr ""
 
 #. module: myndaris_cookie_consent
+#: model:ir.model.fields,field_description:myndaris_cookie_consent.field_res_config_settings__cookie_consent_enabled
+#: model:ir.model.fields,field_description:myndaris_cookie_consent.field_website__cookie_consent_enabled
+#: model:ir.module.module,shortdesc:base.module_myndaris_cookie_consent
+msgid "Cookie Consent Banner"
+msgstr ""
+
+#. module: myndaris_cookie_consent
 #: model:ir.model,name:myndaris_cookie_consent.model_myndaris_cookie_consent
 msgid "Cookie Consent Record"
 msgstr ""
@@ -300,14 +323,8 @@ msgid "Cookie Consent Service"
 msgstr ""
 
 #. module: myndaris_cookie_consent
-#: model:ir.model.fields,field_description:myndaris_cookie_consent.field_res_config_settings__cookie_consent_enabled
-#: model:ir.model.fields,field_description:myndaris_cookie_consent.field_website__cookie_consent_enabled
-msgid "Cookie Consent Banner"
-msgstr ""
-
-#. module: myndaris_cookie_consent
 #: model:ir.model.fields,field_description:myndaris_cookie_consent.field_website__cookie_consent_policy_url
-msgid "Cookie Policy Page"
+msgid "Cookie Policy Link"
 msgstr ""
 
 #. module: myndaris_cookie_consent
@@ -323,8 +340,17 @@ msgid "Cookie Services"
 msgstr ""
 
 #. module: myndaris_cookie_consent
+#: model:ir.module.module,summary:base.module_myndaris_cookie_consent
+msgid ""
+"Cookie banner by category that blocks trackers and embedded content until "
+"the visitor accepts"
+msgstr ""
+
+#. module: myndaris_cookie_consent
 #: model_terms:ir.ui.view,arch_db:myndaris_cookie_consent.res_config_settings_view_form
-msgid "Cookie banner that blocks trackers and embedded content until the visitor accepts their category"
+msgid ""
+"Cookie banner that blocks trackers and embedded content until the visitor "
+"accepts their category"
 msgstr ""
 
 #. module: myndaris_cookie_consent
@@ -357,6 +383,12 @@ msgstr ""
 #. module: myndaris_cookie_consent
 #: model:ir.model.fields,field_description:myndaris_cookie_consent.field_myndaris_cookie_service__create_date
 msgid "Created on"
+msgstr ""
+
+#. module: myndaris_cookie_consent
+#: model:ir.model.fields,field_description:myndaris_cookie_consent.field_res_config_settings__cookie_consent_credit
+#: model:ir.model.fields,field_description:myndaris_cookie_consent.field_website__cookie_consent_credit
+msgid "Credit Link in the Cookie Banner"
 msgstr ""
 
 #. module: myndaris_cookie_consent
@@ -420,12 +452,17 @@ msgstr ""
 
 #. module: myndaris_cookie_consent
 #: model_terms:ir.actions.act_window,help:myndaris_cookie_consent.cookie_consent_action
-msgid "Each answer to the cookie banner is saved here, without the address, the browser or the name of the visitor. The old ones are deleted automatically."
+msgid ""
+"Each answer to the cookie banner is saved here, without the address, the "
+"browser or the name of the visitor. The old ones are deleted automatically."
 msgstr ""
 
 #. module: myndaris_cookie_consent
 #: model_terms:ir.ui.view,arch_db:myndaris_cookie_consent.res_config_settings_view_form
-msgid "Embedded content, and the scripts of your custom code and of the code that you paste in your pages, wait for the marketing category if their website is not in the list of services."
+msgid ""
+"Embedded content, and the scripts of your custom code and of the code that "
+"you paste in your pages, wait for the marketing category if their website is"
+" not in the list of services."
 msgstr ""
 
 #. module: myndaris_cookie_consent
@@ -435,7 +472,9 @@ msgstr ""
 
 #. module: myndaris_cookie_consent
 #: model:ir.model.fields,help:myndaris_cookie_consent.field_website__cookie_consent_policy_url
-msgid "For example /cookie-policy. If it is empty and the cookie policy page of Odoo exists, that one is used."
+msgid ""
+"For example /cookie-policy. If it is empty and the cookie policy page of "
+"Odoo exists, that one is used."
 msgstr ""
 
 #. module: myndaris_cookie_consent
@@ -492,7 +531,8 @@ msgstr ""
 #. module: myndaris_cookie_consent
 #: model:ir.model.fields,help:myndaris_cookie_consent.field_website__cookie_consent_message
 #: model:ir.model.fields,help:myndaris_cookie_consent.field_website__cookie_consent_title
-msgid "If it is empty, a standard text in the language of the visitor is used."
+msgid ""
+"If it is empty, a standard text in the language of the visitor is used."
 msgstr ""
 
 #. module: myndaris_cookie_consent
@@ -512,12 +552,16 @@ msgstr ""
 
 #. module: myndaris_cookie_consent
 #: model_terms:ir.actions.act_window,help:myndaris_cookie_consent.cookie_service_action
-msgid "Its scripts and embedded content wait until the visitor accepts its category."
+msgid ""
+"Its scripts and embedded content wait until the visitor accepts its "
+"category."
 msgstr ""
 
 #. module: myndaris_cookie_consent
 #: model:myndaris.cookie.service,description:myndaris_cookie_consent.cookie_service_odoo
-msgid "Keeps your session and your cart, your language and time zone, and your answer about cookies."
+msgid ""
+"Keeps your session and your cart, your language and time zone, and your "
+"answer about cookies."
 msgstr ""
 
 #. module: myndaris_cookie_consent
@@ -595,7 +639,8 @@ msgstr ""
 #. module: myndaris_cookie_consent
 #: model:myndaris.cookie.service,description:myndaris_cookie_consent.cookie_service_google_ads
 #: model:myndaris.cookie.service,description:myndaris_cookie_consent.cookie_service_microsoft_ads
-msgid "Measures the results of the ads and shows ads related to your interests."
+msgid ""
+"Measures the results of the ads and shows ads related to your interests."
 msgstr ""
 
 #. module: myndaris_cookie_consent
@@ -629,7 +674,9 @@ msgstr ""
 #. module: myndaris_cookie_consent
 #. odoo-python
 #: code:addons/myndaris_cookie_consent/models/website.py:0
-msgid "Needed for the website to work: session, language, security and your answer to this notice. They cannot be turned off."
+msgid ""
+"Needed for the website to work: session, language, security and your answer "
+"to this notice. They cannot be turned off."
 msgstr ""
 
 #. module: myndaris_cookie_consent
@@ -639,22 +686,36 @@ msgstr ""
 
 #. module: myndaris_cookie_consent
 #: model_terms:ir.ui.view,arch_db:myndaris_cookie_consent.res_config_settings_view_form
-msgid "Nothing is blocked for the people who can edit the website: try the banner in a private window."
+msgid ""
+"Nothing is blocked for the people who can edit the website: try the banner "
+"in a private window."
 msgstr ""
 
 #. module: myndaris_cookie_consent
 #: model_terms:ir.ui.view,arch_db:myndaris_cookie_consent.res_config_settings_view_form
-msgid "Odoo only saves the campaign that brought each visitor (UTM) in your leads and orders if the visitor accepts this category."
+msgid ""
+"Odoo only saves the campaign that brought each visitor (UTM) in your leads "
+"and orders if the visitor accepts this category."
 msgstr ""
 
 #. module: myndaris_cookie_consent
 #: model:ir.model.fields,help:myndaris_cookie_consent.field_myndaris_cookie_service__domains
-msgid "One per line. example.com includes its subdomains, example.com/maps only that part of the website, example.com/tag.js?id=AW- only the addresses with a value that starts like that, and example.* all its country domains."
+msgid ""
+"One per line. example.com includes its subdomains, example.com/maps only "
+"that part of the website, example.com/tag.js?id=AW- only the addresses with "
+"a value that starts like that, and example.* all its country domains."
 msgstr ""
 
 #. module: myndaris_cookie_consent
 #: model:myndaris.cookie.service,name:myndaris_cookie_consent.cookie_service_payment
 msgid "Online payment"
+msgstr ""
+
+#. module: myndaris_cookie_consent
+#: model_terms:ir.ui.view,arch_db:myndaris_cookie_consent.res_config_settings_view_form
+msgid ""
+"Optional. It appears under the buttons of the banner and helps other people "
+"to find this free module."
 msgstr ""
 
 #. module: myndaris_cookie_consent
@@ -709,7 +770,9 @@ msgstr ""
 
 #. module: myndaris_cookie_consent
 #: model:ir.model.fields,help:myndaris_cookie_consent.field_myndaris_cookie_consent__consent_ref
-msgid "Random number kept in the cookie of the visitor, who can see it in the cookie settings of the website."
+msgid ""
+"Random number kept in the cookie of the visitor, who can see it in the "
+"cookie settings of the website."
 msgstr ""
 
 #. module: myndaris_cookie_consent
@@ -738,7 +801,8 @@ msgstr ""
 
 #. module: myndaris_cookie_consent
 #: model:myndaris.cookie.service,description:myndaris_cookie_consent.cookie_service_campaigns
-msgid "Remembers the campaign, the ad or the link that brought you to this website."
+msgid ""
+"Remembers the campaign, the ad or the link that brought you to this website."
 msgstr ""
 
 #. module: myndaris_cookie_consent
@@ -758,12 +822,16 @@ msgstr ""
 
 #. module: myndaris_cookie_consent
 #: model_terms:ir.ui.view,arch_db:myndaris_cookie_consent.res_config_settings_view_form
-msgid "Save the date and the answer with a random number, without the address, the browser or the name of the visitor"
+msgid ""
+"Save the date and the answer with a random number, without the address, the "
+"browser or the name of the visitor"
 msgstr ""
 
 #. module: myndaris_cookie_consent
 #: model:ir.model.fields,help:myndaris_cookie_consent.field_myndaris_cookie_service__keywords
-msgid "Scripts of your custom code that contain any of these words, separated by spaces, belong to this service. For example: fbq("
+msgid ""
+"Scripts of your custom code that contain any of these words, separated by "
+"spaces, belong to this service. For example: fbq("
 msgstr ""
 
 #. module: myndaris_cookie_consent
@@ -773,7 +841,10 @@ msgstr ""
 
 #. module: myndaris_cookie_consent
 #: model:ir.model.fields,help:myndaris_cookie_consent.field_myndaris_cookie_service__cookie_names
-msgid "Separated by commas. An asterisk at the end means any ending, for example _ga_*. The cookies saved in your domain are deleted when the visitor withdraws the consent."
+msgid ""
+"Separated by commas. An asterisk at the end means any ending, for example "
+"_ga_*. The cookies saved in your domain are deleted when the visitor "
+"withdraws the consent."
 msgstr ""
 
 #. module: myndaris_cookie_consent
@@ -792,8 +863,15 @@ msgid "Session, or up to 1 year"
 msgstr ""
 
 #. module: myndaris_cookie_consent
+#: model_terms:ir.ui.view,arch_db:myndaris_cookie_consent.res_config_settings_view_form
+msgid "Show a small 'Powered by Myndaris' link"
+msgstr ""
+
+#. module: myndaris_cookie_consent
 #: model:ir.model.fields,help:myndaris_cookie_consent.field_myndaris_cookie_service__is_listed
-msgid "Show the service in the cookie settings of the website. The services found in your settings and in your custom code are always shown."
+msgid ""
+"Show the service in the cookie settings of the website. The services found "
+"in your settings and in your custom code are always shown."
 msgstr ""
 
 #. module: myndaris_cookie_consent
@@ -808,7 +886,9 @@ msgstr ""
 
 #. module: myndaris_cookie_consent
 #: model:myndaris.cookie.service,description:myndaris_cookie_consent.cookie_service_meta
-msgid "Shows content of these networks, measures the results of the ads and shows ads related to your interests."
+msgid ""
+"Shows content of these networks, measures the results of the ads and shows "
+"ads related to your interests."
 msgstr ""
 
 #. module: myndaris_cookie_consent
@@ -816,7 +896,9 @@ msgstr ""
 #: model:myndaris.cookie.service,description:myndaris_cookie_consent.cookie_service_pinterest
 #: model:myndaris.cookie.service,description:myndaris_cookie_consent.cookie_service_tiktok
 #: model:myndaris.cookie.service,description:myndaris_cookie_consent.cookie_service_x
-msgid "Shows content of this network, measures the results of the ads and shows ads related to your interests."
+msgid ""
+"Shows content of this network, measures the results of the ads and shows ads"
+" related to your interests."
 msgstr ""
 
 #. module: myndaris_cookie_consent
@@ -883,7 +965,8 @@ msgstr ""
 
 #. module: myndaris_cookie_consent
 #: model_terms:ir.ui.view,arch_db:myndaris_cookie_consent.res_config_settings_view_form
-msgid "The buttons to accept and to reject always have the same size and color."
+msgid ""
+"The buttons to accept and to reject always have the same size and color."
 msgstr ""
 
 #. module: myndaris_cookie_consent
@@ -895,7 +978,6 @@ msgstr ""
 #. module: myndaris_cookie_consent
 #. odoo-python
 #: code:addons/myndaris_cookie_consent/models/website.py:0
-#, python-format
 msgid "The consents must be kept between 1 and %s days."
 msgstr ""
 
@@ -907,7 +989,9 @@ msgstr ""
 
 #. module: myndaris_cookie_consent
 #: model:ir.model.fields,help:myndaris_cookie_consent.field_myndaris_cookie_service__category
-msgid "The service is blocked until the visitor accepts this category. The necessary ones are never blocked."
+msgid ""
+"The service is blocked until the visitor accepts this category. The "
+"necessary ones are never blocked."
 msgstr ""
 
 #. module: myndaris_cookie_consent
@@ -924,7 +1008,9 @@ msgstr ""
 #. module: myndaris_cookie_consent
 #. odoo-python
 #: code:addons/myndaris_cookie_consent/models/website.py:0
-msgid "They measure our campaigns and show content or ads of other companies, which can follow you on other websites."
+msgid ""
+"They measure our campaigns and show content or ads of other companies, which"
+" can follow you on other websites."
 msgstr ""
 
 #. module: myndaris_cookie_consent
@@ -936,7 +1022,6 @@ msgstr ""
 #. module: myndaris_cookie_consent
 #. odoo-python
 #: code:addons/myndaris_cookie_consent/models/cookie_service.py:0
-#, python-format
 msgid "This address is not valid: %s"
 msgstr ""
 
@@ -947,7 +1032,9 @@ msgstr ""
 
 #. module: myndaris_cookie_consent
 #: model_terms:ir.ui.view,arch_db:myndaris_cookie_consent.banner
-msgid "This content comes from another website, which can use cookies when it loads."
+msgid ""
+"This content comes from another website, which can use cookies when it "
+"loads."
 msgstr ""
 
 #. module: myndaris_cookie_consent
@@ -962,7 +1049,9 @@ msgstr ""
 
 #. module: myndaris_cookie_consent
 #: model_terms:ir.ui.view,arch_db:myndaris_cookie_consent.res_config_settings_view_form
-msgid "To protect your server, each website records up to 60 answers a minute from the same internet address and 1,200 in total."
+msgid ""
+"To protect your server, each website records up to 60 answers a minute from "
+"the same internet address and 1,200 in total."
 msgstr ""
 
 #. module: myndaris_cookie_consent
@@ -1018,13 +1107,14 @@ msgstr ""
 
 #. module: myndaris_cookie_consent
 #: model_terms:ir.ui.view,arch_db:myndaris_cookie_consent.res_config_settings_view_form
-msgid "Visitors are not asked about the categories that you turn off, and their services stay blocked."
+msgid ""
+"Visitors are not asked about the categories that you turn off, and their "
+"services stay blocked."
 msgstr ""
 
 #. module: myndaris_cookie_consent
 #. odoo-python
 #: code:addons/myndaris_cookie_consent/models/website.py:0
-#, python-format
 msgid "Visitors must be asked again after 1 to %s days."
 msgstr ""
 
@@ -1038,7 +1128,11 @@ msgstr ""
 #. module: myndaris_cookie_consent
 #. odoo-python
 #: code:addons/myndaris_cookie_consent/models/website.py:0
-msgid "We use our own and third-party cookies for the website to work and, only if you accept them, to remember your preferences, obtain statistics and show marketing content. You can accept them, reject them or choose, and change your mind at any time."
+msgid ""
+"We use our own and third-party cookies for the website to work and, only if "
+"you accept them, to remember your preferences, obtain statistics and show "
+"marketing content. You can accept them, reject them or choose, and change "
+"your mind at any time."
 msgstr ""
 
 #. module: myndaris_cookie_consent
@@ -1090,5 +1184,7 @@ msgstr ""
 
 #. module: myndaris_cookie_consent
 #: model_terms:ir.ui.view,arch_db:myndaris_cookie_consent.cookie_service_view_form
-msgid "example.com\nexample.com/maps"
+msgid ""
+"example.com\n"
+"example.com/maps"
 msgstr ""

@@ -1,0 +1,373 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="workshop_order_view_kanban" model="ir.ui.view">
+        <field name="name">myndaris.workshop.order.kanban</field>
+        <field name="model">myndaris.workshop.order</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="stage_id" group_create="0" group_edit="0" group_delete="0"
+                    quick_create="false" class="o_myndaris_workshop_board" sample="1">
+                <progressbar field="estimate_state" colors='{"sale": "success", "sent": "info", "draft": "warning", "cancel": "danger"}'/>
+                <field name="is_late"/>
+                <field name="state"/>
+                <field name="odometer_unit"/>
+                <templates>
+                    <t t-name="card">
+                        <div class="d-flex align-items-center justify-content-between mb-1">
+                            <span class="o_myndaris_workshop_plate"><field name="license_plate"/></span>
+                            <field name="priority" widget="priority"/>
+                        </div>
+                        <field name="vehicle_description" class="fw-bold"/>
+                        <field name="partner_id" class="text-muted"/>
+                        <div t-if="record.request.raw_value" class="o_myndaris_workshop_request mt-1"><field name="request"/></div>
+                        <div class="d-flex flex-wrap gap-1 mt-2">
+                            <field name="estimate_state" widget="badge" invisible="not estimate_state or state in ('ready', 'delivered')"
+                                   decoration-success="estimate_state == 'sale'" decoration-info="estimate_state == 'sent'"
+                                   decoration-warning="estimate_state == 'draft'" decoration-danger="estimate_state == 'cancel'"/>
+                            <span t-if="record.is_warranty.raw_value" class="badge rounded-pill text-bg-secondary">Warranty</span>
+                            <span t-if="record.state.raw_value == 'ready' and !record.ready_notified_on.raw_value" class="badge rounded-pill text-bg-warning">Tell the customer</span>
+                        </div>
+                        <field name="is_warranty" invisible="1"/>
+                        <field name="ready_notified_on" invisible="1"/>
+                        <footer class="pt-1">
+                            <div class="d-flex align-items-center gap-2 small">
+                                <field name="activity_ids" widget="kanban_activity"/>
+                                <span t-if="record.date_promised.raw_value" class="d-inline-flex align-items-center text-nowrap" t-att-class="record.is_late.raw_value ? 'text-danger fw-bold' : 'text-muted'" title="Expected delivery">
+                                    <i class="oi me-1" data-icon="calendar_clock" role="img" aria-label="Expected delivery"/><field name="date_promised" widget="datetime" options="{'show_time': false}"/>
+                                </span>
+                            </div>
+                            <span class="ms-auto small text-muted text-truncate"><field name="mechanic_id"/></span>
+                        </footer>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="workshop_order_view_list" model="ir.ui.view">
+        <field name="name">myndaris.workshop.order.list</field>
+        <field name="model">myndaris.workshop.order</field>
+        <field name="arch" type="xml">
+            <list default_order="date_in desc" decoration-danger="is_late" sample="1">
+                <field name="priority" widget="priority" optional="show" nolabel="1"/>
+                <field name="name" class="fw-bold"/>
+                <field name="license_plate"/>
+                <field name="vehicle_description"/>
+                <field name="partner_id"/>
+                <field name="date_in" string="Received" widget="datetime" options="{'show_time': false}"/>
+                <field name="date_promised" string="Delivery" widget="datetime" options="{'show_time': false}" optional="show"/>
+                <field name="date_delivered" widget="datetime" options="{'show_time': false}" optional="hide"/>
+                <field name="odometer_in" string="Odometer" optional="hide" width="130px"/>
+                <field name="request" optional="hide"/>
+                <field name="mechanic_id" optional="show"/>
+                <field name="user_id" widget="many2one_avatar_user" optional="hide"/>
+                <field name="planned_hours" widget="float_time" optional="hide"/>
+                <field name="spent_hours" widget="float_time" optional="hide"/>
+                <field name="currency_id" column_invisible="1"/>
+                <field name="amount_accepted" string="Accepted" optional="show"/>
+                <field name="warranty_until" optional="hide"/>
+                <field name="activity_ids" widget="list_activity" optional="hide"/>
+                <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+                <field name="is_late" column_invisible="1"/>
+                <field name="state" column_invisible="1"/>
+                <field name="stage_id" widget="badge" decoration-success="state in ('ready', 'delivered')"
+                       decoration-warning="state in ('approval', 'parts')" decoration-info="state in ('received', 'diagnosis', 'progress')"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="workshop_order_view_calendar" model="ir.ui.view">
+        <field name="name">myndaris.workshop.order.calendar</field>
+        <field name="model">myndaris.workshop.order</field>
+        <field name="arch" type="xml">
+            <calendar date_start="date_promised" color="stage_id" mode="month" quick_create="0" event_limit="6">
+                <field name="vehicle_description"/>
+                <field name="partner_id" avatar_field="avatar_128"/>
+                <field name="stage_id" filters="1" invisible="1"/>
+                <field name="mechanic_id"/>
+            </calendar>
+        </field>
+    </record>
+
+    <record id="workshop_order_view_activity" model="ir.ui.view">
+        <field name="name">myndaris.workshop.order.activity</field>
+        <field name="model">myndaris.workshop.order</field>
+        <field name="arch" type="xml">
+            <activity string="Job Orders">
+                <templates>
+                    <div t-name="activity-box" class="d-block">
+                        <field name="license_plate" display="full" class="o_text_block o_text_bold"/>
+                        <field name="partner_id" muted="1" display="full" class="o_text_block"/>
+                    </div>
+                </templates>
+            </activity>
+        </field>
+    </record>
+
+    <record id="workshop_order_view_form" model="ir.ui.view">
+        <field name="name">myndaris.workshop.order.form</field>
+        <field name="model">myndaris.workshop.order</field>
+        <field name="arch" type="xml">
+            <form class="o_myndaris_workshop_order">
+                <field name="state" invisible="1"/>
+                <field name="active" invisible="1"/>
+                <field name="company_id" invisible="1"/>
+                <field name="currency_id" invisible="1"/>
+                <field name="can_invoice" invisible="1"/>
+                <field name="estimate_count" invisible="1"/>
+                <field name="signed_on" invisible="1"/>
+                <field name="customer_is_owner" invisible="1"/>
+                <header>
+                    <button name="action_create_estimate" type="object" string="Create Estimate" class="btn-primary"
+                            groups="sales_team.group_sale_salesman" invisible="not id or estimate_count or state in ('ready', 'delivered')"/>
+                    <button name="action_ready" type="object" string="Vehicle Ready" class="btn-primary"
+                            invisible="not id or state not in ('progress', 'parts')"/>
+                    <button name="action_create_invoice" type="object" string="Create Invoice" class="btn-primary"
+                            groups="sales_team.group_sale_salesman" invisible="not can_invoice or state not in ('ready', 'delivered')"/>
+                    <button name="action_deliver" type="object" string="Deliver Vehicle" class="btn-primary"
+                            invisible="not id or state != 'ready'"/>
+                    <button name="action_print_receipt" type="object" string="Print Receipt" invisible="not id or state == 'delivered'"/>
+                    <button name="action_send_receipt" type="object" string="Send Receipt" invisible="not id or state == 'delivered'"/>
+                    <button name="action_create_estimate" type="object" string="Create Estimate"
+                            groups="sales_team.group_sale_salesman" invisible="not id or estimate_count or state not in ('ready', 'delivered')"/>
+                    <button name="action_create_estimate" type="object" string="Additional Estimate"
+                            groups="sales_team.group_sale_salesman" invisible="not id or not estimate_count"/>
+                    <field name="stage_id" widget="statusbar" options="{'clickable': '1'}"/>
+                </header>
+                <div class="alert alert-info mb-0" role="status" invisible="not warranty_order_id or state == 'delivered'">
+                    This vehicle has a job under warranty: <field name="warranty_order_id" class="oe_inline fw-bold"/>. If the customer comes back for the same fault, tick "Warranty Repair" below.
+                </div>
+                <div class="alert alert-warning mb-0" role="alert" invisible="not odometer_in or not last_odometer or odometer_in &gt;= last_odometer">
+                    The odometer reading is lower than in the last visit (<field name="last_odometer" class="oe_inline"/> <field name="odometer_unit" class="oe_inline"/>). Check it.
+                </div>
+                <div class="alert alert-warning mb-0 d-flex flex-wrap align-items-center gap-2" role="alert" invisible="state != 'ready' or ready_notified_on">
+                    <span>The customer does not know yet that the vehicle is ready.</span>
+                    <button name="action_send_ready_mail" type="object" string="Send Email" class="btn btn-sm btn-primary" invisible="not partner_email"/>
+                    <button name="action_customer_told" type="object" string="I Have Phoned Them" class="btn btn-sm btn-secondary"/>
+                </div>
+                <div class="alert alert-info mb-0" role="status" invisible="not id or not receipt_missing or state != 'received'">
+                    The deposit receipt is still missing: <field name="receipt_missing" class="oe_inline"/>.
+                </div>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_estimates" type="object" class="oe_stat_button" icon="description"
+                                groups="sales_team.group_sale_salesman" invisible="not estimate_count">
+                            <field name="estimate_count" widget="statinfo" string="Estimates"/>
+                        </button>
+                        <button name="action_view_invoices" type="object" class="oe_stat_button" icon="edit_square"
+                                groups="sales_team.group_sale_salesman" invisible="not invoice_count">
+                            <field name="invoice_count" widget="statinfo" string="Invoices"/>
+                        </button>
+                        <button name="action_view_history" type="object" class="oe_stat_button" icon="history" invisible="not vehicle_id or not id">
+                            <div class="o_stat_info"><span class="o_stat_text">Vehicle<br/>History</span></div>
+                        </button>
+                    </div>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <div class="oe_title">
+                        <h1 class="d-flex align-items-center gap-2">
+                            <field name="priority" widget="priority"/>
+                            <field name="name" readonly="1" invisible="not id"/>
+                            <span invisible="id">New Job Order</span>
+                        </h1>
+                    </div>
+                    <group>
+                        <group name="vehicle">
+                            <field name="vehicle_id" placeholder="Type the plate..." context="{'default_partner_id': partner_id}"/>
+                            <field name="partner_id" context="{'show_address': 1}" placeholder="Type the name of the customer..."/>
+                            <field name="partner_phone" widget="phone"/>
+                            <field name="partner_email" widget="email"/>
+                        </group>
+                        <group name="planning">
+                            <field name="date_in"/>
+                            <field name="date_promised"/>
+                            <field name="mechanic_id"/>
+                            <field name="user_id" widget="many2one_avatar_user"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Reception" name="reception">
+                            <group>
+                                <group string="Customer's Request">
+                                    <field name="request" nolabel="1" colspan="2" placeholder="What does the customer say or ask for?"/>
+                                    <field name="deposit_reason" widget="radio" options="{'horizontal': true}"/>
+                                    <field name="is_warranty"/>
+                                </group>
+                                <group string="Condition of the Vehicle">
+                                    <label for="odometer_in" string="Odometer"/>
+                                    <div class="o_row">
+                                        <field name="odometer_in" class="oe_inline"/>
+                                        <field name="odometer_unit" class="oe_inline ms-1"/>
+                                    </div>
+                                    <field name="fuel_level" widget="badges_selection"/>
+                                    <field name="condition_notes" placeholder="Scratches, dents, warning lights, objects left inside..."/>
+                                </group>
+                            </group>
+                            <separator string="Photos"/>
+                            <field name="photo_ids" widget="myndaris_workshop_photos" nolabel="1"/>
+                            <group>
+                                <group string="Decisions of the Customer">
+                                    <field name="estimate_waived" readonly="signed_on"/>
+                                    <field name="authorised_amount" invisible="not estimate_waived" readonly="signed_on"/>
+                                    <field name="parts_declined" readonly="signed_on"/>
+                                    <field name="used_parts_accepted" readonly="signed_on"/>
+                                    <field name="road_test_accepted" readonly="signed_on"/>
+                                    <field name="reminder_consent" string="Accepts inspection and service reminders by email"
+                                           invisible="not customer_is_owner" readonly="signed_on"/>
+                                    <div class="text-muted" colspan="2" invisible="customer_is_owner">The inspection and service reminders go to the owner of the vehicle, and only the owner can accept them.</div>
+                                </group>
+                                <group string="Signature of the Customer">
+                                    <field name="signed_by" placeholder="Name of the person who signs" readonly="signed_on"/>
+                                    <field name="signature" widget="signature" options="{'full_name': 'signed_by', 'size': ['', 110]}" nolabel="1" colspan="2" readonly="signed_on"/>
+                                    <field name="signed_on" invisible="not signed_on"/>
+                                    <div colspan="2" invisible="not signed_on">
+                                        <div class="text-muted mb-2">The decisions cannot be changed once the customer has signed them.</div>
+                                        <button name="action_sign_again" type="object" string="Change and Sign Again" class="btn btn-secondary"
+                                                confirm="The signature will be deleted, and the customer will have to sign again. Do you want to continue?"/>
+                                    </div>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="Work" name="work">
+                            <group>
+                                <group string="Diagnosis">
+                                    <field name="diagnosis" nolabel="1" colspan="2" placeholder="What have you found? The customer reads it on the online estimate."/>
+                                </group>
+                                <group string="Common Jobs">
+                                    <field name="service_ids" widget="many2many_tags" nolabel="1" colspan="2" placeholder="e.g. Oil and filter change" options="{'no_quick_create': True}"/>
+                                    <div class="text-muted" colspan="2">Their labour and parts are added to the first estimate.</div>
+                                </group>
+                            </group>
+                            <separator string="Tasks"/>
+                            <field name="task_ids">
+                                <list editable="bottom" decoration-muted="done" decoration-info="started_at and not done">
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="company_id" column_invisible="1"/>
+                                    <field name="name"/>
+                                    <field name="mechanic_id"/>
+                                    <field name="planned_hours" widget="float_time" sum="Planned"/>
+                                    <field name="spent_hours" widget="float_time" sum="Spent"/>
+                                    <field name="started_at" column_invisible="1"/>
+                                    <button name="action_start" type="object" string="Start" icon="play_arrow" invisible="not id or started_at or done"/>
+                                    <button name="action_stop" type="object" string="Stop" icon="stop" invisible="not started_at"/>
+                                    <field name="done" widget="boolean_toggle"/>
+                                </list>
+                            </field>
+                            <separator string="Recommendations"/>
+                            <field name="recommendations" placeholder="Faults that the customer has not wanted to repair, or advice for the next visit. They are printed on the invoice."/>
+                        </page>
+                        <page string="Estimates" name="estimates" groups="sales_team.group_sale_salesman" invisible="not id">
+                            <field name="sale_order_ids" readonly="1" invisible="not estimate_count">
+                                <list>
+                                    <field name="name"/>
+                                    <field name="date_order" string="Date" widget="datetime" options="{'show_time': false}"/>
+                                    <field name="validity_date" string="Valid until" width="110px"/>
+                                    <field name="partner_id"/>
+                                    <field name="signed_by" optional="show"/>
+                                    <field name="currency_id" column_invisible="1"/>
+                                    <field name="amount_total" string="Total"/>
+                                    <field name="state" widget="badge" decoration-success="state == 'sale'" decoration-info="state == 'sent'" decoration-danger="state == 'cancel'"/>
+                                    <button name="action_open_myndaris_estimate" type="object" string="Open" class="btn-link"/>
+                                </list>
+                            </field>
+                            <div class="text-center text-muted py-4" invisible="estimate_count">
+                                <p class="fw-bold mb-1">No estimates yet</p>
+                                <p>Use the button "Create Estimate". The customer receives it by email and accepts it online with a signature.</p>
+                                <p>If the customer has given up the written estimate, create it when the work is done and confirm it yourself, to make the invoice.</p>
+                            </div>
+                        </page>
+                        <page string="Delivery and Warranty" name="delivery">
+                            <group>
+                                <group string="Delivery">
+                                    <field name="date_ready"/>
+                                    <field name="ready_notified_on"/>
+                                    <field name="date_delivered" readonly="state != 'delivered'"/>
+                                    <label for="odometer_out"/>
+                                    <div class="o_row">
+                                        <field name="odometer_out" class="oe_inline"/>
+                                        <field name="odometer_unit" class="oe_inline ms-1"/>
+                                    </div>
+                                </group>
+                                <group string="Warranty">
+                                    <field name="warranty_until"/>
+                                    <label for="warranty_odometer"/>
+                                    <div class="o_row">
+                                        <field name="warranty_odometer" class="oe_inline"/>
+                                        <field name="odometer_unit" class="oe_inline ms-1"/>
+                                    </div>
+                                    <div class="text-muted" colspan="2" invisible="warranty_until">It is filled in when you deliver a repaired vehicle.</div>
+                                </group>
+                                <group string="Next Visit">
+                                    <field name="next_inspection_date"/>
+                                    <field name="next_service_date"/>
+                                    <label for="next_service_odometer"/>
+                                    <div class="o_row">
+                                        <field name="next_service_odometer" class="oe_inline"/>
+                                        <field name="odometer_unit" class="oe_inline ms-1"/>
+                                    </div>
+                                </group>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="workshop_order_view_search" model="ir.ui.view">
+        <field name="name">myndaris.workshop.order.search</field>
+        <field name="model">myndaris.workshop.order</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="display_name" string="Plate, Customer or Reference"/>
+                <field name="vehicle_id"/>
+                <field name="partner_id" operator="child_of"/>
+                <field name="mechanic_id"/>
+                <field name="request"/>
+                <filter name="open" string="In the Workshop" domain="[('state', '!=', 'delivered')]"/>
+                <filter name="late" string="Late" domain="[('state', 'not in', ('ready', 'delivered')), ('date_promised', '&lt;', context_today().strftime('%Y-%m-%d'))]"/>
+                <filter name="urgent" string="Urgent" domain="[('priority', '=', '1')]"/>
+                <filter name="estimate_to_send" string="Estimate to Send" domain="[('estimate_state', '=', 'draft')]"/>
+                <filter name="estimate_sent" string="Estimate Sent" domain="[('estimate_state', '=', 'sent')]"/>
+                <filter name="not_told" string="Ready, Customer Not Told" domain="[('state', '=', 'ready'), ('ready_notified_on', '=', False)]"/>
+                <separator/>
+                <filter name="my_orders" string="My Job Orders" domain="['|', ('user_id', '=', uid), ('mechanic_id.user_id', '=', uid)]"/>
+                <separator/>
+                <filter name="warranty_repairs" string="Warranty Repairs" domain="[('is_warranty', '=', True)]"/>
+                <filter name="under_warranty" string="Under Warranty" domain="[('warranty_until', '&gt;=', context_today().strftime('%Y-%m-%d'))]"/>
+                <separator/>
+                <filter name="date_in" string="Received on" date="date_in"/>
+                <separator/>
+                <filter name="archived" string="Archived" domain="[('active', '=', False)]"/>
+                <group>
+                    <filter name="group_stage" string="Stage" context="{'group_by': 'stage_id'}"/>
+                    <filter name="group_mechanic" string="Mechanic" context="{'group_by': 'mechanic_id'}"/>
+                    <filter name="group_partner" string="Customer" context="{'group_by': 'partner_id'}"/>
+                    <filter name="group_vehicle" string="Vehicle" context="{'group_by': 'vehicle_id'}"/>
+                    <filter name="group_date_in" string="Received on" context="{'group_by': 'date_in:month'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="workshop_order_action" model="ir.actions.act_window">
+        <field name="name">Job Orders</field>
+        <field name="res_model">myndaris.workshop.order</field>
+        <field name="view_mode">kanban,list,calendar,form,activity</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Receive your first vehicle</p>
+            <p>Write the plate, the customer and what they ask for, take some photos and let them sign. The deposit receipt is ready to print or email.</p>
+        </field>
+    </record>
+
+    <record id="workshop_order_action_history" model="ir.actions.act_window">
+        <field name="name">Vehicle History</field>
+        <field name="res_model">myndaris.workshop.order</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">This vehicle has no job orders yet</p>
+        </field>
+    </record>
+
+</odoo>

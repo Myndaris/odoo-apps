@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- The vehicle on the page where the customer reads and accepts the estimate -->
+    <template id="sale_order_portal_content" name="Workshop: Vehicle of the Estimate" inherit_id="sale.sale_order_portal_content">
+        <xpath expr="//div[@id='introduction']" position="before">
+            <t t-set="job" t-value="sale_order.sudo().myndaris_workshop_order_id"/>
+            <section t-if="job" id="myndaris_workshop_vehicle" class="p-3 p-lg-4 mb-4 rounded-3 border">
+                <h5 class="mb-1">Your vehicle</h5>
+                <hr class="mt-1 mb-2"/>
+                <div class="row g-3">
+                    <div class="col-6 col-lg-3"><div class="small text-muted">License plate</div><strong t-out="job.vehicle_id.license_plate"/></div>
+                    <div class="col-6 col-lg-3"><div class="small text-muted">Make and model</div><strong t-out="job.vehicle_id.description or '-'"/></div>
+                    <div class="col-6 col-lg-3"><div class="small text-muted">Odometer</div><strong t-out="job._format_distance(job.odometer_in) if job.odometer_in else '-'"/></div>
+                    <div class="col-6 col-lg-3"><div class="small text-muted">Status</div><strong t-out="job.stage_id.name"/></div>
+                </div>
+                <div t-if="job.request" class="mt-3">
+                    <div class="small text-muted">Your request</div>
+                    <div style="white-space: pre-line;" t-out="job.request"/>
+                </div>
+                <div t-if="job.diagnosis" class="mt-3">
+                    <div class="small text-muted">What we have found</div>
+                    <div style="white-space: pre-line;" t-out="job.diagnosis"/>
+                </div>
+                <div class="mt-3">
+                    <t t-if="sale_order.state in ('draft', 'sent') and sale_order.myndaris_workshop_days">
+                        Delivery: <strong><t t-out="sale_order.myndaris_workshop_days"/> working days</strong> after you accept the estimate.
+                    </t>
+                    <t t-elif="sale_order.state == 'sale' and job.date_promised and job.state not in ('ready', 'delivered')">
+                        Expected delivery: <strong t-out="job.date_promised" t-options="{'widget': 'date'}"/>
+                    </t>
+                </div>
+            </section>
+        </xpath>
+    </template>
+
+    <!-- Page of the link in the reminders -->
+    <template id="workshop_reminders_page" name="Workshop: Stop the Reminders">
+        <t t-set="additional_title">Vehicle reminders</t>
+        <t t-call="portal.frontend_layout">
+            <div id="wrap" class="o_myndaris_workshop_reminders">
+                <section class="container py-5">
+                    <div class="row justify-content-center">
+                        <div class="col-lg-6 text-center">
+                            <t t-if="vehicle.reminder_consent">
+                                <h1 class="h2">Stop the reminders?</h1>
+                                <p><t t-out="workshop_company.name"/> sends you an email when the inspection or the service of your vehicle <strong t-out="vehicle.license_plate"/> is near.</p>
+                                <form method="post">
+                                    <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                                    <button type="submit" class="btn btn-primary">Stop the reminders</button>
+                                </form>
+                            </t>
+                            <t t-else="">
+                                <h1 class="h2">You will not receive reminders</h1>
+                                <p role="status"><t t-out="workshop_company.name"/> will not send you more reminders about your vehicle <strong t-out="vehicle.license_plate"/>. If you change your mind, tell the workshop.</p>
+                            </t>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </t>
+    </template>
+
+</odoo>

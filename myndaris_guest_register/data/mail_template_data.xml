@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+
+    <record id="mail_template_guest_link" model="mail.template">
+        <field name="name">Guest Register: Private Link</field>
+        <field name="model_id" ref="model_myndaris_guest_stay"/>
+        <field name="subject">Your stay at {{ object.property_id.name }}: traveller registration</field>
+        <field name="email_from">{{ (object.company_id.email_formatted or user.email_formatted) }}</field>
+        <field name="use_default_to" eval="False"/>
+        <field name="email_to">{{ object.contact_email }}</field>
+        <field name="description">Sent to the guest with the private link of the traveller form</field>
+        <field name="body_html" type="html">
+<div style="margin: 0px; padding: 0px;">
+    <p style="margin: 0px 0px 16px 0px; padding: 0px; font-size: 13px;">Hello,</p>
+    <p style="margin: 0px 0px 16px 0px; padding: 0px; font-size: 13px;">
+        We are looking forward to your stay at <strong t-out="object.property_id.name or ''">Olive Tree House</strong>. In Spain the law asks us to register everyone who stays with us. Please fill in the details of all the travellers before you arrive: it takes about two minutes per person and your check-in will be much quicker.
+    </p>
+    <p style="margin: 0px 0px 16px 0px; padding: 0px; font-size: 13px;">
+        Check-in: <strong t-out="object._get_moment_text(object.checkin)">June 12, 2026, 4:00 PM</strong><br/>
+        Check-out: <strong t-out="object._get_moment_text(object.checkout)">June 15, 2026, 11:00 AM</strong>
+    </p>
+    <p style="margin: 24px 0px 24px 0px; padding: 0px; text-align: center;">
+        <a t-att-href="object.link_url" style="display: inline-block; background-color: #0b4f8a; padding: 12px 24px; text-decoration: none; color: #ffffff; border-radius: 6px; font-size: 14px;">Fill in the registration</a>
+    </p>
+    <p style="margin: 0px 0px 16px 0px; padding: 0px; font-size: 13px;">
+        This link is private: do not share it outside your group. We will never ask you for a photo or a copy of your identity document.
+    </p>
+    <p style="margin: 0px; padding: 0px; font-size: 13px;" t-out="object.property_id.partner_id.name or object.company_id.name or ''">YourCompany</p>
+</div>
+        </field>
+        <field name="lang">{{ object.lang or object.company_id.partner_id.lang }}</field>
+        <field name="email_layout_xmlid">mail.mail_notification_light</field>
+        <field name="auto_delete" eval="True"/>
+    </record>
+
+</odoo>

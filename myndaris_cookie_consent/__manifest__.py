@@ -7,7 +7,7 @@ marketing. Google Analytics, Tag Manager, the custom tracking code and the conte
 visitor accepts their category. It includes Google Consent Mode v2, an anonymous record of consents and
 a link to change the choice at any time. No external service is used.
 """,
-    'version': '20.0.1.0.0',
+    'version': '20.0.1.1.0',
     'category': 'Website/Website',
     'author': "Myndaris",
     'website': 'https://myndaris.com',

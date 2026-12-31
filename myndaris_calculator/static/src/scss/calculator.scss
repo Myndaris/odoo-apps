@@ -1,0 +1,419 @@
+@mixin myndaris-calculator-slider-track {
+    height: 0.5rem;
+    border-radius: 0.25rem;
+    background-color: var(--myndaris-calculator-line);
+    background-image: linear-gradient(var(--myndaris-calculator-accent), var(--myndaris-calculator-accent));
+    background-position: left;
+    background-size: var(--myndaris-calculator-fill, 0%) 100%;
+    background-repeat: no-repeat;
+}
+
+@mixin myndaris-calculator-slider-thumb {
+    box-sizing: border-box;
+    width: 1.4rem;
+    height: 1.4rem;
+    border: 3px solid #ffffff;
+    border-radius: 50%;
+    background-color: var(--myndaris-calculator-accent);
+    box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.35), 0 1px 4px rgba(0, 0, 0, 0.3);
+}
+
+.o_myndaris_calculator {
+    --myndaris-calculator-accent: #{$primary};
+    --myndaris-calculator-accent-text: #{color-contrast($primary)};
+    // Visible on light and dark backgrounds.
+    --myndaris-calculator-line: rgba(128, 128, 128, 0.35);
+
+    container: myndaris-calculator / inline-size;
+    padding: 1.5rem;
+    border: 1px solid var(--myndaris-calculator-line);
+    border-radius: 1rem;
+    box-shadow: 0 0.5rem 1.5rem rgba(0, 0, 0, 0.06);
+
+    .o_myndaris_calculator_head {
+        margin-bottom: 1.5rem;
+
+        > :last-child {
+            margin-bottom: 0;
+        }
+    }
+
+    .o_myndaris_calculator_title {
+        margin-bottom: 0.5rem;
+        font-size: clamp(1.4rem, 5cqi, 2rem);
+        overflow-wrap: anywhere;
+    }
+
+    // Texts of several lines, as they were written.
+    .o_myndaris_calculator_text {
+        white-space: pre-line;
+    }
+
+    .o_myndaris_calculator_columns {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 1.5rem 2rem;
+        align-items: start;
+    }
+
+    // Fields
+
+    .o_myndaris_calculator_fields {
+        display: grid;
+        gap: 1.35rem;
+    }
+
+    .form-label {
+        margin-bottom: 0.4rem;
+        font-size: 1em;
+        font-weight: 600;
+    }
+
+    .o_myndaris_calculator_field .input-group {
+        max-width: 16rem;
+    }
+
+    .o_myndaris_calculator_help,
+    .o_myndaris_calculator_limits {
+        margin-top: 0.3rem;
+        font-size: 0.875em;
+        opacity: 0.8;
+    }
+
+    .o_myndaris_calculator_error {
+        margin-top: 0.3rem;
+        color: #b3261e;
+        background-color: #fdecea;
+        border-radius: 0.25rem;
+        padding: 0.25rem 0.5rem;
+        font-size: 0.875em;
+    }
+
+    .o_myndaris_calculator_slider_head,
+    .o_myndaris_calculator_limits {
+        display: flex;
+        justify-content: space-between;
+        gap: 1rem;
+    }
+
+    .o_myndaris_calculator_slider_head {
+        align-items: baseline;
+
+        output {
+            flex-shrink: 0;
+            font-size: 1.15em;
+            font-weight: 700;
+            font-variant-numeric: tabular-nums;
+        }
+    }
+
+    input[type="range"] {
+        display: block;
+        width: 100%;
+        height: 1.75rem;
+        margin: 0;
+        appearance: none;
+        background: none;
+        cursor: pointer;
+
+        &::-webkit-slider-runnable-track {
+            @include myndaris-calculator-slider-track;
+        }
+
+        &::-webkit-slider-thumb {
+            @include myndaris-calculator-slider-thumb;
+            margin-top: -0.45rem;
+            appearance: none;
+        }
+
+        &::-moz-range-track {
+            @include myndaris-calculator-slider-track;
+        }
+
+        &::-moz-range-thumb {
+            @include myndaris-calculator-slider-thumb;
+        }
+    }
+
+    .form-check-input:checked {
+        border-color: var(--myndaris-calculator-accent);
+        background-color: var(--myndaris-calculator-accent);
+    }
+
+    .form-check-label {
+        font-weight: 600;
+    }
+
+    legend {
+        float: none;
+    }
+
+    .o_myndaris_calculator_choices {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+
+        // Not hidden: it receives the focus of the keyboard.
+        input {
+            position: absolute;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        label {
+            padding: 0.5rem 1rem;
+            border: 1px solid var(--myndaris-calculator-line);
+            border-radius: 0.5rem;
+            cursor: pointer;
+            transition: background-color 0.15s, color 0.15s;
+
+            &:hover {
+                border-color: var(--myndaris-calculator-accent);
+            }
+        }
+
+        input:checked + label {
+            border-color: var(--myndaris-calculator-accent);
+            background-color: var(--myndaris-calculator-accent);
+            color: var(--myndaris-calculator-accent-text);
+        }
+    }
+
+    input[type="range"]:focus-visible,
+    input[type="checkbox"]:focus-visible,
+    .o_myndaris_calculator_choices input:focus-visible + label,
+    .o_myndaris_calculator_button:focus-visible {
+        outline: 3px solid currentColor;
+        outline-offset: 2px;
+        box-shadow: none;
+    }
+
+    // Results
+
+    .o_myndaris_calculator_results {
+        padding: 1.5rem;
+        border-radius: 0.75rem;
+        background-color: var(--myndaris-calculator-accent);
+        color: var(--myndaris-calculator-accent-text);
+
+        dl {
+            margin: 0;
+
+            > div {
+                display: flex;
+                justify-content: space-between;
+                align-items: baseline;
+                gap: 1rem;
+                padding: 0.6rem 0;
+                border-top: 1px solid color-mix(in srgb, currentColor 30%, transparent);
+            }
+        }
+
+        dt {
+            font-weight: normal;
+        }
+
+        dd {
+            margin: 0;
+            font-weight: 700;
+            text-align: end;
+        }
+
+        dd,
+        .o_myndaris_calculator_value {
+            font-variant-numeric: tabular-nums;
+        }
+    }
+
+    .o_myndaris_calculator_main {
+        margin-bottom: 1rem;
+    }
+
+    .o_myndaris_calculator_label {
+        font-size: 1.05em;
+    }
+
+    .o_myndaris_calculator_value {
+        font-size: clamp(1.9rem, 9cqi, 2.6rem);
+        font-weight: 700;
+        line-height: 1.2;
+        overflow-wrap: anywhere;
+    }
+
+    .o_myndaris_calculator_buttons {
+        display: grid;
+        gap: 0.6rem;
+        margin-top: 1.25rem;
+    }
+
+    .o_myndaris_calculator_button {
+        padding: 0.65rem 1.25rem;
+        border: 1px solid var(--myndaris-calculator-accent-text);
+        border-radius: 0.5rem;
+        background-color: var(--myndaris-calculator-accent-text);
+        color: var(--myndaris-calculator-accent);
+        font-weight: 600;
+        line-height: 1.4;
+
+        &:hover {
+            text-decoration: underline;
+        }
+
+        &:disabled {
+            opacity: 0.6;
+        }
+    }
+
+    .o_myndaris_calculator_button_light {
+        background-color: transparent;
+        color: inherit;
+    }
+
+    .o_myndaris_calculator_note {
+        margin: 0.75rem 0 0;
+        font-size: 0.875em;
+        opacity: 0.85;
+    }
+
+    .o_myndaris_calculator_credit {
+        margin: 0.5rem 0 0;
+        font-size: 0.8125em;
+        text-align: end;
+
+        a {
+            color: inherit;
+        }
+    }
+
+    // Contact form
+
+    .o_myndaris_calculator_contact,
+    .o_myndaris_calculator_thanks {
+        margin-top: 1.5rem;
+        padding-top: 1.5rem;
+        border-top: 1px solid var(--myndaris-calculator-line);
+    }
+
+    .o_myndaris_calculator_contact_title {
+        margin-bottom: 0.25rem;
+        font-size: 1.35em;
+        font-weight: 700;
+    }
+
+    .o_myndaris_calculator_thanks {
+        font-size: 1.1em;
+        font-weight: 600;
+        outline: none;
+    }
+
+    .o_myndaris_calculator_privacy {
+        font-size: 0.875em;
+    }
+
+    .o_myndaris_calculator_form_error {
+        margin-bottom: 1rem;
+    }
+
+    .o_myndaris_calculator_submit {
+        border-color: var(--myndaris-calculator-accent);
+        background-color: var(--myndaris-calculator-accent);
+        color: var(--myndaris-calculator-accent-text);
+
+        &:focus-visible {
+            outline-color: var(--myndaris-calculator-accent);
+        }
+    }
+
+    .o_myndaris_calculator_trap {
+        position: absolute;
+        left: -10000px;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+    }
+}
+
+// The width that counts is the one of the block, that can be in a narrow column of the page.
+@container myndaris-calculator (min-width: 680px) {
+    .o_myndaris_calculator .o_myndaris_calculator_columns {
+        grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    }
+}
+
+.s_myndaris_calculator:not(.o_myndaris_calculator_show_head) .o_myndaris_calculator_head {
+    display: none;
+}
+
+// The sheet for the printer has its own content: the rest of the page is not printed.
+@media screen {
+    .o_myndaris_calculator_sheet {
+        display: none;
+    }
+}
+
+@media print {
+    .o_myndaris_calculator_printing {
+        &,
+        body {
+            display: block;
+            height: auto;
+            overflow: visible;
+            background: #ffffff;
+        }
+
+        body > *:not(.o_myndaris_calculator_sheet) {
+            display: none !important;
+        }
+    }
+
+    .o_myndaris_calculator_sheet {
+        padding: 1rem;
+        color: #000000;
+
+        h1,
+        h2 {
+            margin: 0 0 1rem;
+            color: inherit;
+        }
+
+        h1 {
+            font-size: 22pt;
+        }
+
+        h2 {
+            margin-top: 1.5rem;
+            font-size: 14pt;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        td {
+            padding: 0.4rem 0;
+            border-bottom: 1px solid #cccccc;
+
+            &:last-child {
+                font-weight: 700;
+                text-align: end;
+            }
+        }
+
+        .o_myndaris_calculator_sheet_main td {
+            font-size: 16pt;
+            font-weight: 700;
+        }
+
+        .o_myndaris_calculator_text {
+            margin-top: 1.5rem;
+            white-space: pre-line;
+        }
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .o_myndaris_calculator .o_myndaris_calculator_choices label {
+        transition: none;
+    }
+}

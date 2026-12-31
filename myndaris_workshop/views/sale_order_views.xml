@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="sale_order_view_form" model="ir.ui.view">
+        <field name="name">sale.order.form.inherit.myndaris.workshop</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_view_myndaris_workshop_order" type="object" class="oe_stat_button" icon="build"
+                        groups="myndaris_workshop.group_workshop_user" invisible="not myndaris_workshop_order_id">
+                    <div class="o_stat_info"><span class="o_stat_text">Job<br/>Order</span></div>
+                </button>
+            </xpath>
+            <xpath expr="//sheet" position="before">
+                <field name="myndaris_workshop_unpriced" invisible="1"/>
+                <div class="alert alert-warning" role="alert" invisible="not myndaris_workshop_unpriced or state not in ('draft', 'sent')">
+                    Some lines have no price. Write the price of the parts before you send the estimate.
+                </div>
+            </xpath>
+            <xpath expr="//group[@name='order_details']" position="inside">
+                <field name="myndaris_workshop_order_id" string="Workshop Job" groups="myndaris_workshop.group_workshop_user"
+                       options="{'no_create': True}" readonly="state in ('sale', 'cancel')"/>
+                <field name="myndaris_workshop_days" string="Working Days to Deliver" groups="myndaris_workshop.group_workshop_user"
+                       invisible="not myndaris_workshop_order_id" readonly="state in ('sale', 'cancel')"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="workshop_estimate_action" model="ir.actions.act_window">
+        <field name="name">Estimates</field>
+        <field name="res_model">sale.order</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('myndaris_workshop_order_id', '!=', False)]</field>
+        <field name="context">{'create': False}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No estimates yet</p>
+            <p>Create them from a job order. They are normal Odoo quotations: the customer accepts them online with a signature.</p>
+        </field>
+    </record>
+
+</odoo>

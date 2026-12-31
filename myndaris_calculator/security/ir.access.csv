@@ -1,0 +1,18 @@
+id,name,model_id,group_id/id,operation,domain
+calculator_public,Calculator: visitors only see the published ones,myndaris.calculator,base.group_everyone,r,"[('is_published', '=', True)]"
+calculator_user,Calculator: internal users,myndaris.calculator,base.group_user,r,
+calculator_designer,Calculator: website designers,myndaris.calculator,website.group_website_designer,crud,
+calculator_company,Calculator: multi-company,myndaris.calculator,,crud,"['|', ('website_id', '=', False), ('website_id.company_id', 'in', company_ids)]"
+calculator_field_editor,Calculator field: website editors,myndaris.calculator.field,website.group_website_restricted_editor,r,
+calculator_field_designer,Calculator field: website designers,myndaris.calculator.field,website.group_website_designer,crud,
+calculator_field_company,Calculator field: multi-company,myndaris.calculator.field,,crud,"['|', ('calculator_id.website_id', '=', False), ('calculator_id.website_id.company_id', 'in', company_ids)]"
+calculator_choice_editor,Calculator choice: website editors,myndaris.calculator.choice,website.group_website_restricted_editor,r,
+calculator_choice_designer,Calculator choice: website designers,myndaris.calculator.choice,website.group_website_designer,crud,
+calculator_choice_company,Calculator choice: multi-company,myndaris.calculator.choice,,crud,"['|', ('field_id.calculator_id.website_id', '=', False), ('field_id.calculator_id.website_id.company_id', 'in', company_ids)]"
+calculator_result_editor,Calculator result: website editors,myndaris.calculator.result,website.group_website_restricted_editor,r,
+calculator_result_designer,Calculator result: website designers,myndaris.calculator.result,website.group_website_designer,crud,
+calculator_result_company,Calculator result: multi-company,myndaris.calculator.result,,crud,"['|', ('calculator_id.website_id', '=', False), ('calculator_id.website_id.company_id', 'in', company_ids)]"
+calculator_request_user,Calculator Request: each user sees the ones assigned to them,myndaris.calculator.request,base.group_user,ru,"[('user_id', '=', user.id)]"
+calculator_request_editor,Calculator Request: website editors,myndaris.calculator.request,website.group_website_restricted_editor,ru,
+calculator_request_designer,Calculator Request: website designers,myndaris.calculator.request,website.group_website_designer,crud,
+calculator_request_company,Calculator Request: multi-company,myndaris.calculator.request,,crud,"[('company_id', 'in', company_ids + [False])]"

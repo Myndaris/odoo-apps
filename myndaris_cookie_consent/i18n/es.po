@@ -17,6 +17,21 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 #. module: myndaris_cookie_consent
+#: model:ir.module.module,description:base.module_myndaris_cookie_consent
+msgid ""
+"\n"
+"Cookie banner for the Odoo website with four categories: necessary, preferences, statistics and\n"
+"marketing. Google Analytics, Tag Manager, the custom tracking code and the content of other websites wait until the\n"
+"visitor accepts their category. It includes Google Consent Mode v2, an anonymous record of consents and\n"
+"a link to change the choice at any time. No external service is used.\n"
+msgstr ""
+"\n"
+"Aviso de cookies para el sitio web de Odoo con cuatro categorías: necesarias, preferencias, estadísticas y\n"
+"marketing. Google Analytics, Tag Manager, el código de seguimiento propio y el contenido de otros sitios web esperan\n"
+"hasta que el visitante acepta su categoría. Incluye Google Consent Mode v2, un registro anónimo de consentimientos y\n"
+"un enlace para cambiar la elección en cualquier momento. No usa ningún servicio externo.\n"
+
+#. module: myndaris_cookie_consent
 #: model_terms:ir.ui.view,arch_db:myndaris_cookie_consent.website_view_form_texts
 msgid "/cookie-policy"
 msgstr "/cookie-policy"
@@ -308,8 +323,8 @@ msgstr "Aviso de cookies"
 
 #. module: myndaris_cookie_consent
 #: model:ir.model.fields,field_description:myndaris_cookie_consent.field_website__cookie_consent_policy_url
-msgid "Cookie Policy Page"
-msgstr "Página de la política de cookies"
+msgid "Cookie Policy Link"
+msgstr "Enlace a la política de cookies"
 
 #. module: myndaris_cookie_consent
 #: model_terms:ir.ui.view,arch_db:myndaris_cookie_consent.cookie_service_view_form
@@ -322,6 +337,11 @@ msgstr "Servicio con cookies"
 #: model_terms:ir.ui.view,arch_db:myndaris_cookie_consent.cookie_service_view_search
 msgid "Cookie Services"
 msgstr "Servicios con cookies"
+
+#. module: myndaris_cookie_consent
+#: model:ir.module.module,summary:base.module_myndaris_cookie_consent
+msgid "Cookie banner by category that blocks trackers and embedded content until the visitor accepts"
+msgstr "Aviso de cookies por categorías que bloquea los rastreadores y el contenido incrustado hasta que el visitante acepta"
 
 #. module: myndaris_cookie_consent
 #: model_terms:ir.ui.view,arch_db:myndaris_cookie_consent.res_config_settings_view_form
@@ -359,6 +379,12 @@ msgstr "Creado por"
 #: model:ir.model.fields,field_description:myndaris_cookie_consent.field_myndaris_cookie_service__create_date
 msgid "Created on"
 msgstr "Creado el"
+
+#. module: myndaris_cookie_consent
+#: model:ir.model.fields,field_description:myndaris_cookie_consent.field_res_config_settings__cookie_consent_credit
+#: model:ir.model.fields,field_description:myndaris_cookie_consent.field_website__cookie_consent_credit
+msgid "Credit Link in the Cookie Banner"
+msgstr "Enlace de crédito en el aviso de cookies"
 
 #. module: myndaris_cookie_consent
 #: model:myndaris.cookie.service,name:myndaris_cookie_consent.cookie_service_crisp
@@ -659,6 +685,11 @@ msgid "Online payment"
 msgstr "Pago en línea"
 
 #. module: myndaris_cookie_consent
+#: model_terms:ir.ui.view,arch_db:myndaris_cookie_consent.res_config_settings_view_form
+msgid "Optional. It appears under the buttons of the banner and helps other people to find this free module."
+msgstr "Opcional. Sale debajo de los botones del aviso y ayuda a otras personas a encontrar este módulo gratuito."
+
+#. module: myndaris_cookie_consent
 #: model:myndaris.cookie.service,name:myndaris_cookie_consent.cookie_service_pinterest
 msgid "Pinterest"
 msgstr "Pinterest"
@@ -791,6 +822,11 @@ msgstr "Servicios y cookies"
 #: model:myndaris.cookie.service,cookie_duration:myndaris_cookie_consent.cookie_service_odoo
 msgid "Session, or up to 1 year"
 msgstr "Sesión, o hasta 1 año"
+
+#. module: myndaris_cookie_consent
+#: model_terms:ir.ui.view,arch_db:myndaris_cookie_consent.res_config_settings_view_form
+msgid "Show a small 'Powered by Myndaris' link"
+msgstr "Mostrar un pequeño enlace «Powered by Myndaris»"
 
 #. module: myndaris_cookie_consent
 #: model:ir.model.fields,help:myndaris_cookie_consent.field_myndaris_cookie_service__is_listed

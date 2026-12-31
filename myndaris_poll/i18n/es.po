@@ -1,0 +1,1021 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* myndaris_poll
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0-20261223\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-31 14:35+0000\n"
+"PO-Revision-Date: 2026-12-31 14:35+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: myndaris_poll
+#: model:ir.module.module,description:base.module_myndaris_poll
+msgid ""
+"\n"
+"A block for the website editor with quick one-question polls: one or several answers, optional\n"
+"pictures, opening and closing dates and live results with animated bars. Every poll also has its own\n"
+"page and can be shown on other websites. No external service is loaded and visitors are not tracked.\n"
+msgstr ""
+"\n"
+"Un bloque para el editor del sitio web con encuestas rápidas de una sola pregunta: una o varias respuestas, fotos opcionales, fechas de apertura y cierre y resultados en directo con barras animadas. Cada encuesta tiene también su propia página y se puede mostrar en otros sitios web. No se carga ningún servicio externo y no se sigue a los visitantes.\n"
+
+#. module: myndaris_poll
+#. odoo-python
+#: code:addons/myndaris_poll/models/poll.py:0
+msgid ""
+"\"Several answers\" cannot be changed once there are votes. Reset the votes "
+"of the poll first, or duplicate the poll."
+msgstr "«Varias respuestas» no se puede cambiar cuando ya hay votos. Pon antes a cero los votos de la encuesta, o duplica la encuesta."
+
+#. module: myndaris_poll
+#. odoo-python
+#: code:addons/myndaris_poll/models/poll.py:0
+msgid "%s (copy)"
+msgstr "%s (copia)"
+
+#. module: myndaris_poll
+#. odoo-python
+#: code:addons/myndaris_poll/models/poll.py:0
+msgid "%s people have voted. The percentages are of voters."
+msgstr "Han votado %s personas. Los porcentajes son de votantes."
+
+#. module: myndaris_poll
+#. odoo-python
+#: code:addons/myndaris_poll/models/poll.py:0
+msgid "%s votes"
+msgstr "%s votos"
+
+#. module: myndaris_poll
+#. odoo-python
+#: code:addons/myndaris_poll/models/poll.py:0
+msgid "%s votes in total"
+msgstr "%s votos en total"
+
+#. module: myndaris_poll
+#: model:ir.model.fields,help:myndaris_poll.field_myndaris_poll__max_choices
+msgid "0 means that there is no maximum."
+msgstr "0 significa que no hay máximo."
+
+#. module: myndaris_poll
+#. odoo-python
+#: code:addons/myndaris_poll/models/poll.py:0
+msgid "1 person has voted. The percentages are of voters."
+msgstr "Ha votado 1 persona. Los porcentajes son de votantes."
+
+#. module: myndaris_poll
+#. odoo-python
+#: code:addons/myndaris_poll/models/poll.py:0
+msgid "1 vote"
+msgstr "1 voto"
+
+#. module: myndaris_poll
+#. odoo-python
+#: code:addons/myndaris_poll/models/poll.py:0
+msgid "1 vote in total"
+msgstr "1 voto en total"
+
+#. module: myndaris_poll
+#: model_terms:ir.ui.view,arch_db:myndaris_poll.s_myndaris_poll
+msgid "<strong>15%</strong>"
+msgstr "<strong>15 %</strong>"
+
+#. module: myndaris_poll
+#: model_terms:ir.ui.view,arch_db:myndaris_poll.s_myndaris_poll
+msgid "<strong>27%</strong>"
+msgstr "<strong>27 %</strong>"
+
+#. module: myndaris_poll
+#: model_terms:ir.ui.view,arch_db:myndaris_poll.s_myndaris_poll
+msgid "<strong>58%</strong>"
+msgstr "<strong>58 %</strong>"
+
+#. module: myndaris_poll
+#: model_terms:ir.ui.view,arch_db:myndaris_poll.poll_content
+msgid "<strong>This poll is closed.</strong>"
+msgstr "<strong>Esta encuesta está cerrada.</strong>"
+
+#. module: myndaris_poll
+#: model_terms:ir.ui.view,arch_db:myndaris_poll.poll_content
+msgid "<strong>Voting opens on</strong>"
+msgstr "<strong>La votación se abre el</strong>"
+
+#. module: myndaris_poll
+#. odoo-python
+#: code:addons/myndaris_poll/models/poll.py:0
+#: model_terms:ir.ui.view,arch_db:myndaris_poll.poll_content
+msgid ""
+"A vote from this device, or from a similar one on the same connection, has "
+"already been counted today."
+msgstr "Hoy ya se ha contado un voto desde este dispositivo, o desde uno parecido en la misma conexión."
+
+#. module: myndaris_poll
+#: model:ir.model.fields.selection,name:myndaris_poll.selection__myndaris_poll__results_visibility__voted
+msgid "After voting"
+msgstr "Después de votar"
+
+#. module: myndaris_poll
+#: model_terms:ir.ui.view,arch_db:myndaris_poll.poll_view_form
+msgid "All the votes of this poll will be deleted. This cannot be undone."
+msgstr "Se borrarán todos los votos de esta encuesta. No se puede deshacer."
+
+#. module: myndaris_poll
+#: model_terms:ir.ui.view,arch_db:myndaris_poll.poll_view_form
+msgid "All websites"
+msgstr "Todos los sitios web"
+
+#. module: myndaris_poll
+#: model:ir.model.fields.selection,name:myndaris_poll.selection__myndaris_poll__results_visibility__always
+msgid "Always, also before voting"
+msgstr "Siempre, también antes de votar"
+
+#. module: myndaris_poll
+#. odoo-python
+#: code:addons/myndaris_poll/controllers/main.py:0
+#: model:ir.model.fields,field_description:myndaris_poll.field_myndaris_poll_option__name
+#: model_terms:ir.ui.view,arch_db:myndaris_poll.poll_vote_view_search
+msgid "Answer"
+msgstr "Respuesta"
+
+#. module: myndaris_poll
+#: model:ir.model.fields,field_description:myndaris_poll.field_myndaris_poll__option_ids
+#: model:ir.model.fields,field_description:myndaris_poll.field_myndaris_poll_vote__option_ids
+#: model_terms:ir.ui.view,arch_db:myndaris_poll.poll_view_form
+#: model_terms:ir.ui.view,arch_db:myndaris_poll.poll_view_search
+msgid "Answers"
+msgstr "Respuestas"
+
+#. module: myndaris_poll
+#. odoo-javascript
+#: code:addons/myndaris_poll/static/src/website_builder/poll_option.xml:0
+msgid "Answers and dates"
+msgstr "Respuestas y fechas"
+
+#. module: myndaris_poll
+#: model:ir.model.fields,field_description:myndaris_poll.field_myndaris_poll__publish_on
+msgid "Auto publish on"
+msgstr "Publicar automáticamente el"
+
+#. module: myndaris_poll
+#: model:ir.model.fields,help:myndaris_poll.field_myndaris_poll__publish_on
+msgid "Automatically publish the page on the chosen date and time."
+msgstr "Publicar la página automáticamente en la fecha y hora elegidas."
+
+#. module: myndaris_poll
+#: model:ir.model.fields,help:myndaris_poll.field_myndaris_poll__one_per_device
+msgid ""
+"Besides the mark kept in the browser, a second vote on the same day from the"
+" same internet connection and the same type of browser is refused. Switch it"
+" off if many people share the connection and have the same device: a "
+"classroom, an office, an event or a very popular poll with many votes from "
+"mobile phones."
+msgstr "Además de la marca que se guarda en el navegador, se rechaza un segundo voto el mismo día desde la misma conexión a internet y el mismo tipo de navegador. Desactívalo si mucha gente comparte la conexión y tiene el mismo dispositivo: un aula, una oficina, un evento o una encuesta con muchísimos votos desde el móvil."
+
+#. module: myndaris_poll
+#: model:ir.model.fields,field_description:myndaris_poll.field_myndaris_poll_vote__mark_hash
+msgid "Browser mark"
+msgstr "Marca del navegador"
+
+#. module: myndaris_poll
+#: model:ir.model.fields,field_description:myndaris_poll.field_myndaris_poll__can_publish
+msgid "Can Publish"
+msgstr "Puede publicar"
+
+#. module: myndaris_poll
+#. odoo-javascript
+#: code:addons/myndaris_poll/static/src/website_builder/poll_option.xml:0
+msgid "Centered"
+msgstr "Centrada"
+
+#. module: myndaris_poll
+#: model_terms:ir.ui.view,arch_db:myndaris_poll.poll_content
+msgid "Change my vote"
+msgstr "Cambiar mi voto"
+
+#. module: myndaris_poll
+#. odoo-javascript
+#: code:addons/myndaris_poll/static/src/website_builder/poll_option.xml:0
+msgid "Choose a poll, or write a new question to create it"
+msgstr "Elige una encuesta, o escribe una pregunta nueva para crearla"
+
+#. module: myndaris_poll
+#: model_terms:ir.ui.view,arch_db:myndaris_poll.poll_view_form
+msgid "Close Now"
+msgstr "Cerrar ya"
+
+#. module: myndaris_poll
+#: model:ir.model.fields.selection,name:myndaris_poll.selection__myndaris_poll__state__closed
+#: model_terms:ir.ui.view,arch_db:myndaris_poll.poll_view_search
+msgid "Closed"
+msgstr "Cerrada"
+
+#. module: myndaris_poll
+#: model:ir.model.fields,field_description:myndaris_poll.field_myndaris_poll__date_close
+msgid "Closes on"
+msgstr "Se cierra el"
+
+#. module: myndaris_poll
+#: model:ir.model,name:myndaris_poll.model_res_config_settings
+msgid "Config Settings"
+msgstr "Ajustes de configuración"
+
+#. module: myndaris_poll
+#: model:ir.model.fields,field_description:myndaris_poll.field_myndaris_poll_vote__connection_key
+msgid "Connection code"
+msgstr "Código de la conexión"
+
+#. module: myndaris_poll
+#. odoo-javascript
+#: code:addons/myndaris_poll/static/src/website_builder/poll_option_plugin.js:0
+msgid "Create"
+msgstr "Crear"
+
+#. module: myndaris_poll
+#: model_terms:ir.actions.act_window,help:myndaris_poll.poll_action
+msgid "Create your first poll"
+msgstr "Crea tu primera encuesta"
+
+#. module: myndaris_poll
+#: model:ir.model.fields,field_description:myndaris_poll.field_myndaris_poll__create_uid
+#: model:ir.model.fields,field_description:myndaris_poll.field_myndaris_poll_option__create_uid
+#: model:ir.model.fields,field_description:myndaris_poll.field_myndaris_poll_vote__create_uid
+msgid "Created by"
+msgstr "Creado por"
+
+#. module: myndaris_poll
+#: model:ir.model.fields,field_description:myndaris_poll.field_myndaris_poll__create_date
+#: model:ir.model.fields,field_description:myndaris_poll.field_myndaris_poll_option__create_date
+msgid "Created on"
+msgstr "Creado el"
+
+#. module: myndaris_poll
+#: model:ir.model.fields,field_description:myndaris_poll.field_res_config_settings__myndaris_poll_credit
+#: model:ir.model.fields,field_description:myndaris_poll.field_website__myndaris_poll_credit
+#: model_terms:ir.ui.view,arch_db:myndaris_poll.res_config_settings_view_form
+msgid "Credit in the polls"
+msgstr "Crédito en las encuestas"
+
+#. module: myndaris_poll
+#: model_terms:ir.ui.view,arch_db:myndaris_poll.poll_vote_view_search
+msgid "Day"
+msgstr "Día"
+
+#. module: myndaris_poll
+#: model:ir.model.fields,field_description:myndaris_poll.field_myndaris_poll_vote__device_key
+msgid "Device code"
+msgstr "Código del dispositivo"
+
+#. module: myndaris_poll
+#: model:ir.model.fields,field_description:myndaris_poll.field_myndaris_poll__display_name
+#: model:ir.model.fields,field_description:myndaris_poll.field_myndaris_poll_option__display_name
+#: model:ir.model.fields,field_description:myndaris_poll.field_myndaris_poll_vote__display_name
+#: model:ir.model.fields,field_description:myndaris_poll.field_res_config_settings__display_name
+#: model:ir.model.fields,field_description:myndaris_poll.field_website__display_name
+msgid "Display Name"
+msgstr "Nombre mostrado"
+
+#. module: myndaris_poll
+#. odoo-javascript
+#: code:addons/myndaris_poll/static/src/website_builder/poll_option.xml:0
+msgid "Edit the poll"
+msgstr "Editar la encuesta"
+
+#. module: myndaris_poll
+#: model:ir.model.fields,field_description:myndaris_poll.field_myndaris_poll__embed_code
+msgid "Embed code"
+msgstr "Código para insertar"
+
+#. module: myndaris_poll
+#: model:ir.model.fields.selection,name:myndaris_poll.selection__myndaris_poll__refresh_interval__15
+msgid "Every 15 seconds"
+msgstr "Cada 15 segundos"
+
+#. module: myndaris_poll
+#: model:ir.model.fields.selection,name:myndaris_poll.selection__myndaris_poll__refresh_interval__5
+msgid "Every 5 seconds"
+msgstr "Cada 5 segundos"
+
+#. module: myndaris_poll
+#: model:ir.model.fields.selection,name:myndaris_poll.selection__myndaris_poll__refresh_interval__60
+msgid "Every minute"
+msgstr "Cada minuto"
+
+#. module: myndaris_poll
+#: model_terms:ir.ui.view,arch_db:myndaris_poll.poll_view_form
+msgid "Export results (CSV)"
+msgstr "Exportar resultados (CSV)"
+
+#. module: myndaris_poll
+#: model_terms:ir.ui.view,arch_db:myndaris_poll.poll_view_form
+msgid "Export votes (CSV)"
+msgstr "Exportar votos (CSV)"
+
+#. module: myndaris_poll
+#: model_terms:ir.ui.view,arch_db:myndaris_poll.s_myndaris_poll
+msgid "First answer"
+msgstr "Primera respuesta"
+
+#. module: myndaris_poll
+#. odoo-javascript
+#: code:addons/myndaris_poll/static/src/website_builder/poll_option.xml:0
+msgid "Frame"
+msgstr "Marco"
+
+#. module: myndaris_poll
+#: model:ir.model.fields,help:myndaris_poll.field_myndaris_poll__embed_enabled
+msgid "Get a piece of code to show this poll on any other website."
+msgstr "Obtén un código para mostrar esta encuesta en cualquier otro sitio web."
+
+#. module: myndaris_poll
+#: model_terms:ir.ui.view,arch_db:myndaris_poll.poll_content
+msgid "Go back to vote"
+msgstr "Volver a la votación"
+
+#. module: myndaris_poll
+#: model:ir.model.fields,help:myndaris_poll.field_myndaris_poll__refresh_interval
+msgid ""
+"How often the results change by themselves on the pages that are open. "
+"Choose \"Every minute\" if thousands of people are going to have them open "
+"at the same time."
+msgstr "Cada cuánto cambian solos los resultados en las páginas que están abiertas. Elige «Cada minuto» si miles de personas las van a tener abiertas a la vez."
+
+#. module: myndaris_poll
+#: model_terms:ir.ui.view,arch_db:myndaris_poll.poll_content
+msgid "How votes are counted"
+msgstr "Cómo se cuentan los votos"
+
+#. module: myndaris_poll
+#: model:ir.model.fields,field_description:myndaris_poll.field_myndaris_poll__id
+#: model:ir.model.fields,field_description:myndaris_poll.field_myndaris_poll_option__id
+#: model:ir.model.fields,field_description:myndaris_poll.field_myndaris_poll_vote__id
+#: model:ir.model.fields,field_description:myndaris_poll.field_res_config_settings__id
+#: model:ir.model.fields,field_description:myndaris_poll.field_website__id
+msgid "ID"
+msgstr "ID"
+
+#. module: myndaris_poll
+#: model:ir.model.fields,help:myndaris_poll.field_myndaris_poll__show_votes
+msgid "If it is off, visitors only see the percentages."
+msgstr "Si está desactivado, los visitantes solo ven los porcentajes."
+
+#. module: myndaris_poll
+#: model:ir.model.fields,field_description:myndaris_poll.field_myndaris_poll__description
+msgid "Introduction"
+msgstr "Introducción"
+
+#. module: myndaris_poll
+#: model:ir.model.fields,field_description:myndaris_poll.field_myndaris_poll__is_published
+msgid "Is Published"
+msgstr "Está publicada"
+
+#. module: myndaris_poll
+#: model:ir.model.fields,help:myndaris_poll.field_myndaris_poll__connection_limit
+msgid "It stops automatic voting. 0 means that there is no limit."
+msgstr "Frena los votos automáticos. 0 significa que no hay límite."
+
+#. module: myndaris_poll
+#: model_terms:ir.ui.view,arch_db:myndaris_poll.poll_content
+msgid "Keep my vote"
+msgstr "Dejar mi voto"
+
+#. module: myndaris_poll
+#: model:ir.model.fields,field_description:myndaris_poll.field_myndaris_poll__write_uid
+#: model:ir.model.fields,field_description:myndaris_poll.field_myndaris_poll_option__write_uid
+#: model:ir.model.fields,field_description:myndaris_poll.field_myndaris_poll_vote__write_uid
+msgid "Last Updated by"
+msgstr "Última actualización por"
+
+#. module: myndaris_poll
+#: model:ir.model.fields,field_description:myndaris_poll.field_myndaris_poll__write_date
+#: model:ir.model.fields,field_description:myndaris_poll.field_myndaris_poll_option__write_date
+#: model:ir.model.fields,field_description:myndaris_poll.field_myndaris_poll_vote__write_date
+msgid "Last Updated on"
+msgstr "Última actualización el"
+
+#. module: myndaris_poll
+#: model:ir.model.fields,help:myndaris_poll.field_myndaris_poll__date_close
+msgid ""
+"Leave it empty to close it by hand. The link between the votes and the "
+"browsers of the voters is deleted 30 days after the poll closes, so it is "
+"kept while the poll is open."
+msgstr "Déjalo vacío para cerrarla a mano. La relación entre los votos y los navegadores de los votantes se borra 30 días después de cerrarse la encuesta, así que se conserva mientras esté abierta."
+
+#. module: myndaris_poll
+#: model:ir.model.fields,help:myndaris_poll.field_myndaris_poll__date_open
+msgid "Leave it empty to open the poll right away."
+msgstr "Déjalo vacío para abrir la encuesta ya."
+
+#. module: myndaris_poll
+#: model:ir.model.fields,help:myndaris_poll.field_myndaris_poll__multiple
+msgid ""
+"Let each visitor choose more than one answer. It cannot be changed once "
+"there are votes."
+msgstr "Cada visitante puede elegir más de una respuesta. No se puede cambiar cuando ya hay votos."
+
+#. module: myndaris_poll
+#: model:ir.model.fields,field_description:myndaris_poll.field_myndaris_poll__allow_change
+msgid "Let visitors change their vote"
+msgstr "Dejar que los visitantes cambien su voto"
+
+#. module: myndaris_poll
+#: model:ir.model.fields,field_description:myndaris_poll.field_myndaris_poll__max_choices
+msgid "Maximum answers"
+msgstr "Máximo de respuestas"
+
+#. module: myndaris_poll
+#: model:ir.model.fields.selection,name:myndaris_poll.selection__myndaris_poll__results_visibility__never
+msgid "Never"
+msgstr "Nunca"
+
+#. module: myndaris_poll
+#. odoo-javascript
+#: code:addons/myndaris_poll/static/src/website_builder/poll_option_plugin.js:0
+msgid "New poll"
+msgstr "Encuesta nueva"
+
+#. module: myndaris_poll
+#. odoo-python
+#: code:addons/myndaris_poll/models/poll.py:0
+#: model:ir.model.fields.selection,name:myndaris_poll.selection__myndaris_poll__refresh_interval__0
+msgid "No"
+msgstr "No"
+
+#. module: myndaris_poll
+#: model_terms:ir.actions.act_window,help:myndaris_poll.poll_vote_action
+msgid "No votes yet"
+msgstr "Aún no hay votos"
+
+#. module: myndaris_poll
+#: model_terms:ir.ui.view,arch_db:myndaris_poll.poll_view_form
+msgid ""
+"Nobody will be able to vote any more. You can open the poll again by "
+"changing its closing date."
+msgstr "Nadie podrá votar más. Puedes volver a abrir la encuesta cambiando su fecha de cierre."
+
+#. module: myndaris_poll
+#: model:ir.model.fields.selection,name:myndaris_poll.selection__myndaris_poll__state__scheduled
+#: model_terms:ir.ui.view,arch_db:myndaris_poll.poll_view_search
+msgid "Not open yet"
+msgstr "Aún sin abrir"
+
+#. module: myndaris_poll
+#: model_terms:ir.ui.view,arch_db:myndaris_poll.poll_view_search
+msgid "Not published"
+msgstr "Sin publicar"
+
+#. module: myndaris_poll
+#: model:ir.model.fields,field_description:myndaris_poll.field_myndaris_poll__vote_count
+msgid "Number of voters"
+msgstr "Número de votantes"
+
+#. module: myndaris_poll
+#: model:ir.model.fields,field_description:myndaris_poll.field_myndaris_poll__one_per_device
+msgid "One vote per device and day"
+msgstr "Un voto por dispositivo y día"
+
+#. module: myndaris_poll
+#: model:ir.module.module,summary:base.module_myndaris_poll
+msgid ""
+"One-question polls for your website: vote, live results with bars, own page "
+"and embed code"
+msgstr "Encuestas de una pregunta para tu sitio web: votos, resultados en directo con barras, página propia y código para insertarlas"
+
+#. module: myndaris_poll
+#: model_terms:ir.ui.view,arch_db:myndaris_poll.poll_missing
+msgid ""
+"Only you can see this message: choose a poll in the options of this block."
+msgstr "Solo tú puedes ver este mensaje: elige una encuesta en las opciones de este bloque."
+
+#. module: myndaris_poll
+#: model_terms:ir.ui.view,arch_db:myndaris_poll.poll_content
+msgid "Only you can see this poll: it is not published on this website yet."
+msgstr "Solo tú puedes ver esta encuesta: aún no está publicada en este sitio web."
+
+#. module: myndaris_poll
+#: model:ir.model.fields.selection,name:myndaris_poll.selection__myndaris_poll__state__open
+#: model_terms:ir.ui.view,arch_db:myndaris_poll.poll_view_search
+msgid "Open"
+msgstr "Abierta"
+
+#. module: myndaris_poll
+#: model:ir.model.fields,field_description:myndaris_poll.field_myndaris_poll__date_open
+msgid "Opens on"
+msgstr "Se abre el"
+
+#. module: myndaris_poll
+#: model_terms:ir.ui.view,arch_db:myndaris_poll.poll_view_form
+msgid "Optional text below the question"
+msgstr "Texto opcional debajo de la pregunta"
+
+#. module: myndaris_poll
+#: model:ir.model.fields,help:myndaris_poll.field_myndaris_poll__description
+msgid "Optional text below the question."
+msgstr "Texto opcional debajo de la pregunta."
+
+#. module: myndaris_poll
+#: model_terms:ir.ui.view,arch_db:myndaris_poll.poll_view_form
+msgid "Options"
+msgstr "Opciones"
+
+#. module: myndaris_poll
+#: model_terms:ir.ui.view,arch_db:myndaris_poll.poll_view_form
+msgid "Paste this code in the other website"
+msgstr "Pega este código en el otro sitio web"
+
+#. module: myndaris_poll
+#. odoo-python
+#: code:addons/myndaris_poll/controllers/main.py:0
+#: model:ir.model.fields,field_description:myndaris_poll.field_myndaris_poll_option__percentage
+msgid "Percentage"
+msgstr "Porcentaje"
+
+#. module: myndaris_poll
+#: model:ir.model.fields,field_description:myndaris_poll.field_myndaris_poll_option__image
+msgid "Picture"
+msgstr "Foto"
+
+#. module: myndaris_poll
+#: model:ir.model.fields,field_description:myndaris_poll.field_myndaris_poll_option__image_512
+msgid "Picture 512"
+msgstr "Foto 512"
+
+#. module: myndaris_poll
+#. odoo-python
+#: code:addons/myndaris_poll/models/poll.py:0
+msgid "Please choose %s answers at most."
+msgstr "Elige %s respuestas como máximo."
+
+#. module: myndaris_poll
+#. odoo-python
+#: code:addons/myndaris_poll/models/poll.py:0
+msgid "Please choose an answer."
+msgstr "Elige una respuesta."
+
+#. module: myndaris_poll
+#. odoo-python
+#: code:addons/myndaris_poll/models/poll.py:0
+msgid "Please choose only one answer."
+msgstr "Elige solo una respuesta."
+
+#. module: myndaris_poll
+#. odoo-javascript
+#: code:addons/myndaris_poll/static/src/website_builder/poll_option.xml:0
+#: model:ir.model.fields,field_description:myndaris_poll.field_myndaris_poll_option__poll_id
+#: model:ir.model.fields,field_description:myndaris_poll.field_myndaris_poll_vote__poll_id
+#: model_terms:ir.ui.view,arch_db:myndaris_poll.poll_vote_view_search
+#: model_terms:ir.ui.view,arch_db:myndaris_poll.snippets
+msgid "Poll"
+msgstr "Encuesta"
+
+#. module: myndaris_poll
+#: model:ir.model,name:myndaris_poll.model_myndaris_poll_option
+msgid "Poll Answer"
+msgstr "Respuesta de la encuesta"
+
+#. module: myndaris_poll
+#: model:ir.model,name:myndaris_poll.model_myndaris_poll_vote
+msgid "Poll Vote"
+msgstr "Voto de la encuesta"
+
+#. module: myndaris_poll
+#: model:ir.actions.act_window,name:myndaris_poll.poll_action
+#: model:ir.ui.menu,name:myndaris_poll.poll_menu
+#: model_terms:ir.ui.view,arch_db:myndaris_poll.res_config_settings_view_form
+msgid "Polls"
+msgstr "Encuestas"
+
+#. module: myndaris_poll
+#: model_terms:ir.ui.view,arch_db:myndaris_poll.poll_content
+msgid "Powered by Myndaris"
+msgstr "Powered by Myndaris"
+
+#. module: myndaris_poll
+#: model_terms:ir.ui.view,arch_db:myndaris_poll.poll_view_form
+msgid "Publish"
+msgstr "Publicar"
+
+#. module: myndaris_poll
+#: model_terms:ir.ui.view,arch_db:myndaris_poll.poll_view_form
+msgid "Publish the poll before using the code."
+msgstr "Publica la encuesta antes de usar el código."
+
+#. module: myndaris_poll
+#: model_terms:ir.ui.view,arch_db:myndaris_poll.poll_view_list
+#: model_terms:ir.ui.view,arch_db:myndaris_poll.poll_view_search
+msgid "Published"
+msgstr "Publicada"
+
+#. module: myndaris_poll
+#: model:ir.model.fields,field_description:myndaris_poll.field_myndaris_poll__published_date
+msgid "Published date"
+msgstr "Fecha de publicación"
+
+#. module: myndaris_poll
+#. odoo-javascript
+#: code:addons/myndaris_poll/static/src/website_builder/poll_option_plugin.js:0
+#: model:ir.model.fields,field_description:myndaris_poll.field_myndaris_poll__name
+msgid "Question"
+msgstr "Pregunta"
+
+#. module: myndaris_poll
+#: model:ir.model.fields,field_description:myndaris_poll.field_myndaris_poll__refresh_interval
+msgid "Refresh the results live"
+msgstr "Actualizar los resultados en directo"
+
+#. module: myndaris_poll
+#: model_terms:ir.ui.view,arch_db:myndaris_poll.poll_view_form
+msgid "Repeated votes"
+msgstr "Votos repetidos"
+
+#. module: myndaris_poll
+#: model_terms:ir.ui.view,arch_db:myndaris_poll.poll_view_form
+msgid "Reset Votes"
+msgstr "Poner los votos a cero"
+
+#. module: myndaris_poll
+#: model:ir.model.fields,help:myndaris_poll.field_myndaris_poll__website_id
+msgid "Restrict to a specific website."
+msgstr "Limitar a un sitio web concreto."
+
+#. module: myndaris_poll
+#: model_terms:ir.ui.view,arch_db:myndaris_poll.poll_view_form
+msgid "Results"
+msgstr "Resultados"
+
+#. module: myndaris_poll
+#: model:ir.model.fields,field_description:myndaris_poll.field_myndaris_poll__is_seo_optimized
+msgid "SEO optimized"
+msgstr "Optimizada para buscadores"
+
+#. module: myndaris_poll
+#: model_terms:ir.ui.view,arch_db:myndaris_poll.s_myndaris_poll
+msgid "Second answer"
+msgstr "Segunda respuesta"
+
+#. module: myndaris_poll
+#: model_terms:ir.ui.view,arch_db:myndaris_poll.poll_content
+msgid "See the results"
+msgstr "Ver los resultados"
+
+#. module: myndaris_poll
+#: model:ir.model.fields,field_description:myndaris_poll.field_myndaris_poll__seo_name
+msgid "Seo name"
+msgstr "Nombre para buscadores"
+
+#. module: myndaris_poll
+#: model:ir.model.fields,field_description:myndaris_poll.field_myndaris_poll_option__sequence
+msgid "Sequence"
+msgstr "Secuencia"
+
+#. module: myndaris_poll
+#: model:ir.model.fields,field_description:myndaris_poll.field_myndaris_poll__multiple
+msgid "Several answers"
+msgstr "Varias respuestas"
+
+#. module: myndaris_poll
+#: model_terms:ir.ui.view,arch_db:myndaris_poll.res_config_settings_view_form
+msgid ""
+"Show a small \"Powered by Myndaris\" link under the polls of this website. "
+"It is optional."
+msgstr "Muestra un pequeño enlace «Powered by Myndaris» debajo de las encuestas de este sitio web. Es opcional."
+
+#. module: myndaris_poll
+#: model:ir.model.fields,field_description:myndaris_poll.field_myndaris_poll__embed_enabled
+msgid "Show it on other websites"
+msgstr "Mostrarla en otros sitios web"
+
+#. module: myndaris_poll
+#: model:ir.model.fields,field_description:myndaris_poll.field_myndaris_poll__results_visibility
+#: model_terms:ir.ui.view,arch_db:myndaris_poll.poll_view_search
+msgid "Show results"
+msgstr "Mostrar los resultados"
+
+#. module: myndaris_poll
+#: model:ir.model.fields,field_description:myndaris_poll.field_myndaris_poll__show_votes
+msgid "Show the number of votes"
+msgstr "Mostrar el número de votos"
+
+#. module: myndaris_poll
+#: model:ir.model.fields,field_description:myndaris_poll.field_myndaris_poll__state
+msgid "Status"
+msgstr "Estado"
+
+#. module: myndaris_poll
+#: model_terms:ir.ui.view,arch_db:myndaris_poll.poll_content
+msgid "Thank you! Your vote has been counted."
+msgstr "¡Gracias! Tu voto se ha contado."
+
+#. module: myndaris_poll
+#: model_terms:ir.ui.view,arch_db:myndaris_poll.poll_content
+msgid "Thank you! Your vote has been counted. You can still change it."
+msgstr "¡Gracias! Tu voto se ha contado. Todavía puedes cambiarlo."
+
+#. module: myndaris_poll
+#: model:ir.model.fields,help:myndaris_poll.field_myndaris_poll__website_absolute_url
+msgid "The full absolute URL to access the document through the website."
+msgstr "La URL absoluta completa para acceder al documento desde el sitio web."
+
+#. module: myndaris_poll
+#: model:ir.model.fields,help:myndaris_poll.field_myndaris_poll__website_url
+msgid "The full relative URL to access the document through the website."
+msgstr "La URL relativa completa para acceder al documento desde el sitio web."
+
+#. module: myndaris_poll
+#. odoo-python
+#: code:addons/myndaris_poll/models/poll.py:0
+msgid "The limits of the poll cannot be negative."
+msgstr "Los límites de la encuesta no pueden ser negativos."
+
+#. module: myndaris_poll
+#. odoo-python
+#: code:addons/myndaris_poll/models/poll.py:0
+msgid "The poll must close after it opens."
+msgstr "La encuesta debe cerrarse después de abrirse."
+
+#. module: myndaris_poll
+#: model_terms:ir.ui.view,arch_db:myndaris_poll.poll_content
+msgid "The results will be shown here when the poll closes."
+msgstr "Los resultados saldrán aquí cuando se cierre la encuesta."
+
+#. module: myndaris_poll
+#: model_terms:ir.actions.act_window,help:myndaris_poll.poll_vote_action
+msgid ""
+"The votes of the visitors of your website will be shown here. They are "
+"anonymous."
+msgstr "Aquí saldrán los votos de los visitantes de tu sitio web. Son anónimos."
+
+#. module: myndaris_poll
+#. odoo-python
+#: code:addons/myndaris_poll/models/poll.py:0
+msgid ""
+"There are too many votes from your internet connection. Please try again "
+"later."
+msgstr "Hay demasiados votos desde tu conexión a internet. Prueba más tarde."
+
+#. module: myndaris_poll
+#: model_terms:ir.ui.view,arch_db:myndaris_poll.s_myndaris_poll
+msgid "Third answer"
+msgstr "Tercera respuesta"
+
+#. module: myndaris_poll
+#: model:ir.model.constraint,message:myndaris_poll.constraint_myndaris_poll_vote_mark_uniq
+msgid "This browser has already voted in the poll."
+msgstr "Este navegador ya ha votado en la encuesta."
+
+#. module: myndaris_poll
+#: model:ir.model.constraint,message:myndaris_poll.constraint_myndaris_poll_vote_device_uniq
+msgid "This device has already voted in the poll."
+msgstr "Este dispositivo ya ha votado en la encuesta."
+
+#. module: myndaris_poll
+#. odoo-python
+#: code:addons/myndaris_poll/controllers/main.py:0
+msgid "This poll is not available."
+msgstr "Esta encuesta no está disponible."
+
+#. module: myndaris_poll
+#. odoo-python
+#: code:addons/myndaris_poll/models/poll.py:0
+msgid "This poll is not open."
+msgstr "Esta encuesta no está abierta."
+
+#. module: myndaris_poll
+#: model_terms:ir.ui.view,arch_db:myndaris_poll.poll_content
+msgid ""
+"To stop repeated and automatic votes, a code calculated from your internet "
+"address and your type of browser is kept with your vote. It is different for"
+" each poll, and your address itself is not stored. The code and the secret "
+"used to calculate it are deleted the next day, and after that nobody can "
+"find out the address from it."
+msgstr "Para frenar los votos repetidos y automáticos, junto a tu voto se guarda un código calculado con tu dirección de internet y tu tipo de navegador. Es distinto en cada encuesta, y tu dirección no se guarda. El código y el secreto con el que se calcula se borran al día siguiente, y desde entonces nadie puede averiguar la dirección a partir de él."
+
+#. module: myndaris_poll
+#: model_terms:ir.ui.view,arch_db:myndaris_poll.poll_view_form
+msgid "View the chart"
+msgstr "Ver el gráfico"
+
+#. module: myndaris_poll
+#: model:ir.model.fields,field_description:myndaris_poll.field_myndaris_poll__website_published
+msgid "Visible on current website"
+msgstr "Visible en el sitio web actual"
+
+#. module: myndaris_poll
+#: model_terms:ir.ui.view,arch_db:myndaris_poll.poll_content
+msgid "Vote"
+msgstr "Votar"
+
+#. module: myndaris_poll
+#. odoo-python
+#: code:addons/myndaris_poll/models/poll_vote.py:0
+msgid "Vote %s"
+msgstr "Voto %s"
+
+#. module: myndaris_poll
+#. odoo-python
+#: code:addons/myndaris_poll/controllers/main.py:0
+#: model:ir.model.fields,field_description:myndaris_poll.field_myndaris_poll_vote__create_date
+#: model_terms:ir.ui.view,arch_db:myndaris_poll.poll_vote_view_search
+msgid "Voted on"
+msgstr "Fecha del voto"
+
+#. module: myndaris_poll
+#: model_terms:ir.ui.view,arch_db:myndaris_poll.poll_view_form
+#: model_terms:ir.ui.view,arch_db:myndaris_poll.poll_view_list
+msgid "Voters"
+msgstr "Votantes"
+
+#. module: myndaris_poll
+#. odoo-python
+#: code:addons/myndaris_poll/controllers/main.py:0
+#: model:ir.actions.act_window,name:myndaris_poll.poll_vote_action
+#: model:ir.model.fields,field_description:myndaris_poll.field_myndaris_poll__vote_ids
+#: model:ir.model.fields,field_description:myndaris_poll.field_myndaris_poll_option__vote_count
+msgid "Votes"
+msgstr "Votos"
+
+#. module: myndaris_poll
+#: model:ir.model.fields,field_description:myndaris_poll.field_myndaris_poll__connection_limit
+msgid "Votes per hour from the same connection"
+msgstr "Votos por hora desde la misma conexión"
+
+#. module: myndaris_poll
+#: model_terms:ir.ui.view,arch_db:myndaris_poll.poll_view_form
+msgid "Voting"
+msgstr "Votación"
+
+#. module: myndaris_poll
+#: model_terms:ir.ui.view,arch_db:myndaris_poll.poll_content
+msgid "Voting closes on"
+msgstr "La votación se cierra el"
+
+#. module: myndaris_poll
+#: model:ir.model,name:myndaris_poll.model_website
+#: model:ir.model.fields,field_description:myndaris_poll.field_myndaris_poll__website_id
+#: model_terms:ir.ui.view,arch_db:myndaris_poll.poll_view_search
+msgid "Website"
+msgstr "Sitio web"
+
+#. module: myndaris_poll
+#: model:ir.model.fields,field_description:myndaris_poll.field_myndaris_poll__website_absolute_url
+msgid "Website Absolute URL"
+msgstr "URL absoluta del sitio web"
+
+#. module: myndaris_poll
+#: model:ir.model,name:myndaris_poll.model_myndaris_poll
+msgid "Website Poll"
+msgstr "Encuesta del sitio web"
+
+#. module: myndaris_poll
+#: model:ir.module.module,shortdesc:base.module_myndaris_poll
+msgid "Website Poll Block"
+msgstr "Bloque de encuestas para el sitio web"
+
+#. module: myndaris_poll
+#: model:ir.model.fields,field_description:myndaris_poll.field_myndaris_poll__website_url
+msgid "Website URL"
+msgstr "URL del sitio web"
+
+#. module: myndaris_poll
+#: model:ir.model.fields,field_description:myndaris_poll.field_myndaris_poll__website_meta_description
+msgid "Website meta description"
+msgstr "Descripción meta del sitio web"
+
+#. module: myndaris_poll
+#: model:ir.model.fields,field_description:myndaris_poll.field_myndaris_poll__website_meta_keywords
+msgid "Website meta keywords"
+msgstr "Palabras clave meta del sitio web"
+
+#. module: myndaris_poll
+#: model:ir.model.fields,field_description:myndaris_poll.field_myndaris_poll__website_meta_title
+msgid "Website meta title"
+msgstr "Título meta del sitio web"
+
+#. module: myndaris_poll
+#: model:ir.model.fields,field_description:myndaris_poll.field_myndaris_poll__website_meta_og_img
+msgid "Website opengraph image"
+msgstr "Imagen Open Graph del sitio web"
+
+#. module: myndaris_poll
+#: model_terms:ir.ui.view,arch_db:myndaris_poll.s_myndaris_poll
+msgid "What should we do next?"
+msgstr "¿Qué hacemos ahora?"
+
+#. module: myndaris_poll
+#: model:ir.model.fields.selection,name:myndaris_poll.selection__myndaris_poll__results_visibility__closed
+msgid "When the poll closes"
+msgstr "Al cerrarse la encuesta"
+
+#. module: myndaris_poll
+#: model_terms:ir.ui.view,arch_db:myndaris_poll.poll_view_form
+msgid "Where it is shown"
+msgstr "Dónde se muestra"
+
+#. module: myndaris_poll
+#: model:ir.model.fields,help:myndaris_poll.field_myndaris_poll__allow_change
+msgid "While the poll is open and with the same browser."
+msgstr "Mientras la encuesta esté abierta y con el mismo navegador."
+
+#. module: myndaris_poll
+#: model:ir.model.fields,help:myndaris_poll.field_myndaris_poll__results_visibility
+msgid "With \"After voting\", everybody can see them once the poll is closed."
+msgstr "Con «Después de votar», todo el mundo los ve cuando la encuesta se cierra."
+
+#. module: myndaris_poll
+#: model_terms:ir.actions.act_window,help:myndaris_poll.poll_action
+msgid ""
+"Write a question and its answers, publish it, and add the \"Poll\" block to "
+"any page with the website editor. Every poll also has its own page."
+msgstr "Escribe una pregunta y sus respuestas, publícala y añade el bloque «Encuesta» a cualquier página con el editor del sitio web. Cada encuesta tiene también su propia página."
+
+#. module: myndaris_poll
+#. odoo-python
+#: code:addons/myndaris_poll/models/poll.py:0
+msgid "Write at least two answers before publishing the poll."
+msgstr "Escribe al menos dos respuestas antes de publicar la encuesta."
+
+#. module: myndaris_poll
+#: model_terms:ir.ui.view,arch_db:myndaris_poll.poll_view_form
+msgid "Write at least two answers. The picture of each one is optional."
+msgstr "Escribe al menos dos respuestas. La foto de cada una es opcional."
+
+#. module: myndaris_poll
+#. odoo-python
+#: code:addons/myndaris_poll/models/poll.py:0
+msgid "Yes"
+msgstr "Sí"
+
+#. module: myndaris_poll
+#. odoo-python
+#: code:addons/myndaris_poll/models/poll.py:0
+msgid "You can choose several answers."
+msgstr "Puedes elegir varias respuestas."
+
+#. module: myndaris_poll
+#. odoo-python
+#: code:addons/myndaris_poll/models/poll.py:0
+msgid "You can choose up to %s answers."
+msgstr "Puedes elegir hasta %s respuestas."
+
+#. module: myndaris_poll
+#. odoo-python
+#: code:addons/myndaris_poll/models/poll_option.py:0
+msgid ""
+"You cannot delete an answer that already has votes. Reset the votes of the "
+"poll first, or duplicate the poll."
+msgstr "No puedes borrar una respuesta que ya tiene votos. Pon antes a cero los votos de la encuesta, o duplica la encuesta."
+
+#. module: myndaris_poll
+#. odoo-python
+#: code:addons/myndaris_poll/models/poll.py:0
+msgid "You have already voted in this poll."
+msgstr "Ya has votado en esta encuesta."
+
+#. module: myndaris_poll
+#: model_terms:ir.ui.view,arch_db:myndaris_poll.poll_content
+msgid "Your vote"
+msgstr "Tu voto"
+
+#. module: myndaris_poll
+#. odoo-python
+#: code:addons/myndaris_poll/controllers/main.py:0
+#: code:addons/myndaris_poll/models/poll.py:0
+msgid "Your vote could not be checked. Please reload the page and try again."
+msgstr "No se ha podido comprobar tu voto. Recarga la página y prueba otra vez."
+
+#. module: myndaris_poll
+#. odoo-python
+#: code:addons/myndaris_poll/models/poll.py:0
+msgid ""
+"Your vote could not be sent. Please check your connection and try again."
+msgstr "No se ha podido enviar tu voto. Comprueba tu conexión y prueba otra vez."
+
+#. module: myndaris_poll
+#: model_terms:ir.ui.view,arch_db:myndaris_poll.poll_content
+msgid ""
+"Your vote is anonymous. When you vote, a random mark is kept in this browser"
+" so that you only vote once and can see your answer again. It is only used "
+"for this poll."
+msgstr "Tu voto es anónimo. Al votar, se guarda en este navegador una marca al azar para que votes una sola vez y puedas volver a ver tu respuesta. Solo se usa para esta encuesta."
+
+#. module: myndaris_poll
+#: model_terms:ir.ui.view,arch_db:myndaris_poll.poll_view_form
+msgid "e.g. Lemon"
+msgstr "p. ej. Limón"
+
+#. module: myndaris_poll
+#: model_terms:ir.ui.view,arch_db:myndaris_poll.poll_view_form
+msgid "e.g. Which new flavor should we bake first?"
+msgstr "p. ej. ¿Qué sabor nuevo horneamos primero?"
+
+#. module: myndaris_poll
+#: model_terms:ir.ui.view,arch_db:myndaris_poll.snippets
+msgid ""
+"vote, survey, question, opinion, results, voting, questionnaire, percentage"
+msgstr "votar, encuesta, sondeo, pregunta, opinión, resultados, votación, cuestionario, porcentaje"

@@ -1,0 +1,205 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="guest_property_view_form" model="ir.ui.view">
+        <field name="name">myndaris.guest.property.form</field>
+        <field name="model">myndaris.guest.property</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_open_stays" type="object" class="oe_stat_button" icon="calendar_today">
+                            <field name="waiting_count" widget="statinfo" string="Waiting for Guest"/>
+                        </button>
+                        <button name="action_open_communications" type="object" class="oe_stat_button" icon="schedule">
+                            <field name="todo_count" widget="statinfo" string="To Communicate"/>
+                        </button>
+                    </div>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <field name="active" invisible="1"/>
+                    <div class="oe_title">
+                        <label for="name" string="Property Name"/>
+                        <h1><field name="name" placeholder="e.g. Olive Tree House"/></h1>
+                    </div>
+                    <group>
+                        <group string="Property">
+                            <field name="property_type"/>
+                            <label for="street" string="Address"/>
+                            <div class="o_address_format">
+                                <field name="street" placeholder="Street and number" class="o_address_street"/>
+                                <field name="zip" placeholder="Postal code" class="o_address_zip"/>
+                                <field name="city" placeholder="Town" class="o_address_city"/>
+                                <field name="state_id" placeholder="Province" class="o_address_state" options="{'no_create': True, 'no_open': True}"/>
+                                <field name="country_id" placeholder="Country" class="o_address_country" options="{'no_create': True, 'no_open': True}"/>
+                            </div>
+                            <field name="room_count"/>
+                            <field name="has_internet"/>
+                            <field name="listing_url" widget="url" placeholder="https://www.example.com/my-house"/>
+                            <field name="authority_code"/>
+                        </group>
+                        <group string="Host">
+                            <field name="activity_type"/>
+                            <field name="partner_id"/>
+                            <field name="user_id" widget="many2one_avatar_user"/>
+                            <field name="tz"/>
+                            <field name="checkin_hour" widget="float_time" options="{'numeric': true}"/>
+                            <field name="checkout_hour" widget="float_time" options="{'numeric': true}"/>
+                            <field name="color" widget="color_picker"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                            <field name="website_id" groups="website.group_multi_website"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Guest Form" name="guest_form">
+                            <group>
+                                <group string="Private Link">
+                                    <label for="auto_send_days"/>
+                                    <div><field name="auto_send_days" class="oe_inline o_input_4ch"/> days before the arrival (0 = only by hand)</div>
+                                    <field name="auto_reminder"/>
+                                    <field name="allow_late_signature"/>
+                                    <field name="show_credit"/>
+                                </group>
+                                <group string="Languages" groups="base.group_system">
+                                    <div colspan="2">
+                                        <p>The guest form is translated into Spanish, French, German, Italian, Portuguese and Dutch, besides English. Guests see the languages that are active on your website.</p>
+                                        <button name="action_install_languages" type="object" string="Add languages to the website" class="btn-link p-0" icon="public"/>
+                                    </div>
+                                </group>
+                            </group>
+                            <group string="Texts">
+                                <field name="guest_message" placeholder="e.g. Reception is open from 9:00 to 21:00. If you arrive later, call us."/>
+                                <field name="privacy_note" placeholder="Empty: the standard notice, with the holder, the purpose, who receives the data, how long it is kept and the rights of the guest."/>
+                            </group>
+                        </page>
+                        <page string="Deadlines and Retention" name="deadlines">
+                            <group>
+                                <group string="Communications to the Authority">
+                                    <field name="track_booking"/>
+                                    <label for="warning_hours"/>
+                                    <div><field name="warning_hours" class="oe_inline o_input_4ch"/> hours before each deadline</div>
+                                    <div colspan="2" class="text-muted">The bookings, cancellations and arrivals have to be communicated within 24 hours (article 6.3 of Royal Decree 933/2021). Odoo warns you, but it does not send anything.</div>
+                                </group>
+                                <group string="Retention">
+                                    <label for="retention_months"/>
+                                    <div><field name="retention_months" class="oe_inline o_input_4ch"/> months after the check-out</div>
+                                    <div colspan="2" class="text-muted">
+                                        <span invisible="activity_type != 'professional'">Professional hosts must keep the register for three years (article 5.3). Then it is deleted automatically.</span>
+                                        <span invisible="activity_type != 'occasional'">Occasional hosts are not obliged to keep the register (article 5.4): you can shorten this period. Then it is deleted automatically.</span>
+                                    </div>
+                                </group>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="guest_property_view_list" model="ir.ui.view">
+        <field name="name">myndaris.guest.property.list</field>
+        <field name="model">myndaris.guest.property</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="property_type"/>
+                <field name="city"/>
+                <field name="activity_type" optional="show"/>
+                <field name="partner_id" optional="show"/>
+                <field name="user_id" widget="many2one_avatar_user" optional="show"/>
+                <field name="company_id" groups="base.group_multi_company" optional="show"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="guest_property_view_search" model="ir.ui.view">
+        <field name="name">myndaris.guest.property.search</field>
+        <field name="model">myndaris.guest.property</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="city"/>
+                <field name="partner_id"/>
+                <filter name="my_properties" string="My Properties" domain="[('user_id', '=', uid)]"/>
+                <separator/>
+                <filter name="archived" string="Archived" domain="[('active', '=', False)]"/>
+                <group>
+                    <filter name="group_type" string="Type" context="{'group_by': 'property_type'}"/>
+                    <filter name="group_partner" string="Holder" context="{'group_by': 'partner_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="guest_property_view_kanban" model="ir.ui.view">
+        <field name="name">myndaris.guest.property.kanban</field>
+        <field name="model">myndaris.guest.property</field>
+        <field name="arch" type="xml">
+            <kanban highlight_color="color" create="0" can_open="0" group_create="0">
+                <field name="late_count"/>
+                <templates>
+                    <t t-name="menu" groups="myndaris_guest_register.group_manager">
+                        <a role="menuitem" type="open" class="dropdown-item">Settings</a>
+                        <field name="color" widget="kanban_color_picker"/>
+                    </t>
+                    <t t-name="card">
+                        <div class="fw-bold fs-4 me-4"><field name="name"/></div>
+                        <div class="text-muted mb-3"><field name="property_type"/><t t-if="record.city.raw_value"> · <field name="city"/></t></div>
+                        <div class="row g-0 mb-3">
+                            <div class="col-5">
+                                <button type="object" name="action_new_stay" class="btn btn-primary">New Stay</button>
+                            </div>
+                            <div class="col-7">
+                                <a type="object" name="action_open_stays" context="{'guest_stay_filter': 'today'}" class="d-flex justify-content-between">
+                                    <span>Arrivals today</span><field name="arrival_count"/>
+                                </a>
+                                <a type="object" name="action_open_stays" context="{'guest_stay_filter': 'waiting'}" class="d-flex justify-content-between">
+                                    <span>Waiting for guest</span><field name="waiting_count"/>
+                                </a>
+                                <a type="object" name="action_open_stays" context="{'guest_stay_filter': 'review'}" class="d-flex justify-content-between">
+                                    <span>To check</span><field name="review_count"/>
+                                </a>
+                                <a type="object" name="action_open_communications" class="d-flex justify-content-between">
+                                    <span>To communicate</span><field name="todo_count"/>
+                                </a>
+                            </div>
+                        </div>
+                        <a t-if="record.late_count.raw_value" type="object" name="action_open_communications" class="text-danger fw-bold">
+                            <field name="late_count"/> overdue: communicate now
+                        </a>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="guest_property_action_overview" model="ir.actions.act_window">
+        <field name="name">Overview</field>
+        <field name="res_model">myndaris.guest.property</field>
+        <field name="view_mode">kanban,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create your first property
+            </p>
+            <p>
+                A manager can add the houses, apartments or hostels in Configuration &gt; Properties.
+            </p>
+        </field>
+    </record>
+
+    <record id="guest_property_action" model="ir.actions.act_window">
+        <field name="name">Properties</field>
+        <field name="res_model">myndaris.guest.property</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create your first property
+            </p>
+            <p>
+                Add each house, apartment or hostel with its address and the usual check-in and check-out
+                times.
+            </p>
+        </field>
+    </record>
+
+</odoo>

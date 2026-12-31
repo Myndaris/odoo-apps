@@ -1,0 +1,63 @@
+<section style="max-width: 880px; margin: 0 auto; padding: 32px 16px; font-family: Arial, Helvetica, sans-serif; color: #2b2b2b; line-height: 1.6;">
+    <img src="banner.png" alt="Privacy Store Locator for Odoo Website: store finder with OpenStreetMap, no Google and no API key" style="display: block; width: 100%; height: auto; margin: 0 0 24px 0;"/>
+    <h1 style="font-size: 30px; margin: 0 0 8px 0;">Privacy Store Locator for Odoo Website</h1>
+    <p style="font-size: 17px; margin: 0 0 24px 0;">A store finder with a map for your shops, dealers or points of sale. It uses OpenStreetMap: no Google Maps, no API key, no account and no monthly bill.</p>
+
+    <h2 style="font-size: 22px; margin: 24px 0 8px 0;">What it does</h2>
+    <ul style="padding-left: 20px;">
+        <li><strong>Page with all your stores:</strong> the list and the map side by side at /stores, with photo, address, opening hours, services, phone and directions. It is added to the menu of your website and adapts to phones.</li>
+        <li><strong>Instant search:</strong> by name, street, city or postcode, without reloading the page. Accents and capital letters do not matter.</li>
+        <li><strong>Near me:</strong> puts the nearest stores first, with the distance in kilometres or miles. The distances are calculated in the browser of the visitor, and the position is never sent to your Odoo. If the map is shown, it moves to that area, so the map service can tell which area it is.</li>
+        <li><strong>Filters by service:</strong> parking, repairs, click and collect, or whatever your stores offer.</li>
+        <li><strong>One page per store for local SEO:</strong> each store has its own address, description for search engines, LocalBusiness structured data (address, position, phone and opening hours) and a place in the sitemap.</li>
+        <li><strong>A map that respects your visitors:</strong> nothing is loaded from the map service until the visitor presses "Show the map". You can also load it at once, or have no map at all.</li>
+        <li><strong>Easy to fill in:</strong> create the stores from your contacts, paste the coordinates from any map, or click on the place in the map of the form. If you are in the store, one button takes your position.</li>
+        <li><strong>Several websites, companies and languages.</strong> Each store can be shown in one website or in all of them. English and Spanish are included.</li>
+    </ul>
+
+    <!-- screenshots -->
+    <h2 style="font-size: 22px; margin: 24px 0 8px 0;">Screenshots</h2>
+    <p style="margin: 16px 0 6px 0;">The list of stores and the map, with search and filters by service.</p>
+    <img src="main_screenshot.jpg" alt="The list of stores and the map, with search and filters by service" style="display: block; width: 100%; height: auto; border: 1px solid #dddddd;"/>
+    <p style="margin: 16px 0 6px 0;">Near me: the nearest stores first, without sending the position to the server.</p>
+    <img src="screenshot_2.jpg" alt="Near me: the nearest stores first, without sending the position to the server" style="display: block; width: 100%; height: auto; border: 1px solid #dddddd;"/>
+    <p style="margin: 16px 0 6px 0;">Nothing is loaded from the map service until the visitor presses the button.</p>
+    <img src="screenshot_3.jpg" alt="Nothing is loaded from the map service until the visitor presses the button" style="display: block; width: 100%; height: auto; border: 1px solid #dddddd;"/>
+    <p style="margin: 16px 0 6px 0;">Each store has its own page, with structured data for local SEO.</p>
+    <img src="screenshot_4.jpg" alt="Each store has its own page, with structured data for local SEO" style="display: block; width: 100%; height: auto; border: 1px solid #dddddd;"/>
+    <p style="margin: 16px 0 6px 0;">Choose the position of the store with a click, or paste its coordinates.</p>
+    <img src="screenshot_5.jpg" alt="Choose the position of the store with a click, or paste its coordinates" style="display: block; width: 100%; height: auto; border: 1px solid #dddddd;"/>
+    <!-- /screenshots -->
+
+    <h2 style="font-size: 22px; margin: 24px 0 8px 0;">How to configure it</h2>
+    <ol style="padding-left: 20px;">
+        <li>Install the module and go to <strong>Website &gt; Site &gt; Content &gt; Stores</strong>.</li>
+        <li>Create a store, or press <strong>Create from contacts</strong> and choose your shops or dealers. The contacts are not published unless you ask for it.</li>
+        <li>In <strong>Position on the Map</strong>, paste the coordinates or press <strong>Choose on the map</strong> and click on the place. Contacts that already have a position keep it.</li>
+        <li>Add the opening hours, the services and, if you want, a photo and a description. In the page of each store, the description can also be edited with the website builder.</li>
+        <li>In <strong>Website &gt; Configuration &gt; Settings &gt; Store Locator</strong>, choose when the map is loaded, the map service, the distances and where the directions open.</li>
+    </ol>
+
+    <h2 style="font-size: 22px; margin: 24px 0 8px 0;">Privacy and the map service</h2>
+    <ul style="padding-left: 20px;">
+        <li>The images of the map come from the servers of OpenStreetMap (tile.openstreetmap.org), or from the service that you choose. That service receives the IP address of the visitor, the address of your website and the area of the map being viewed. After "Near me", that area is the one around the visitor, although the exact position is not sent. That is why the visitor is asked first by default. The same happens to your users when they open the map in the form of a store.</li>
+        <li>The servers of OpenStreetMap are free, kept by volunteers and donations, and have no guarantee. Their tile usage policy allows the normal use of a website with the credit "© OpenStreetMap contributors" always visible, which this module shows, and it does not allow heavy traffic nor downloading areas of the map in advance. If your page has many visits, write the address of another service based on OpenStreetMap, or of your own server, in the settings.</li>
+        <li>The program that draws the map (Leaflet, BSD-2 license) is included and served by your own Odoo.</li>
+        <li>The answer "Show the map" is kept in the browser tab of the visitor and disappears when it is closed. No cookies are added and nothing about the visitors is stored in Odoo.</li>
+        <li>The directions are a plain link to OpenStreetMap or, if you prefer, to Google Maps. It only opens when the visitor clicks it.</li>
+        <li>The data of the stores (name, address, phone and email) are public once you publish them. Do not publish the data of private persons.</li>
+    </ul>
+
+    <h2 style="font-size: 22px; margin: 24px 0 8px 0;">What it does not do</h2>
+    <ul style="padding-left: 20px;">
+        <li>It does not look for the position of an address by itself: that would send your addresses to an external service. Paste the coordinates, click on the map, or use contacts that already have them.</li>
+        <li>It does not say if a store is open right now, and public holidays are only a text.</li>
+        <li>It does not group the pins that are very close. It is meant for some hundreds of stores, not for many thousands: they are all sent in one page.</li>
+        <li>It is not connected with the stock, the point of sale or the delivery methods of Odoo.</li>
+        <li>Browsers only share the position of the visitor on websites with https.</li>
+    </ul>
+
+    <p>A small "Powered by Myndaris" link under the stores is optional and off by default.</p>
+
+    <p style="margin-top: 32px; font-size: 14px; color: #555555;">Free module under the LGPL-3 license, made by Myndaris. OpenStreetMap, Leaflet and Google Maps belong to their owners, which are not related to this module.</p>
+</section>
