@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <template id="report_guest_footer" name="Guest Register: Footer of the Documents">
+        <div class="footer">
+            <div class="row small text-muted border-top pt-1">
+                <div class="col-9"><t t-out="footer_text"/></div>
+                <div class="col-3 text-end">Page <span class="page"/> / <span class="topage"/></div>
+            </div>
+        </div>
+    </template>
+
+    <template id="report_guest_holder" name="Guest Register: Holder and Property">
+        <t t-set="holder" t-value="guest_property.partner_id or guest_property.company_id.partner_id"/>
+        <table class="table table-sm table-borderless mb-2" style="font-size: 12px;">
+            <tr>
+                <td style="width: 50%;" class="ps-0">
+                    <div class="text-muted">Holder</div>
+                    <strong t-out="holder.name"/><br/>
+                    <t t-if="holder.vat">Tax ID: <t t-out="holder.vat"/><br/></t>
+                    <t t-out="', '.join(filter(None, [holder.city, holder.state_id.name]))"/>
+                    <div t-out="' · '.join(filter(None, [holder.phone, holder.email, holder.website]))"/>
+                </td>
+                <td style="width: 50%;">
+                    <div class="text-muted">Property</div>
+                    <strong t-out="guest_property.name"/><br/>
+                    <span t-field="guest_property.property_type"/><br/>
+                    <t t-out="guest_property._get_address()"/><br/>
+                    <t t-if="guest_property.authority_code">Property code: <t t-out="guest_property.authority_code"/> · </t>Rooms: <t t-out="guest_property.room_count"/> · Internet: <t t-if="guest_property.has_internet">yes</t><t t-else="">no</t>
+                    <div t-if="guest_property.listing_url" t-out="guest_property.listing_url"/>
+                </td>
+            </tr>
+        </table>
+    </template>
+
+    <template id="report_guest_entry_form" name="Traveller Entry Form">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="stay">
+                <t t-set="guest_property" t-value="stay.property_id"/>
+                <t t-set="footer_text" t-value="stay.display_name"/>
+                <t t-call="myndaris_guest_register.report_guest_footer"/>
+                <div class="article" t-att-data-oe-model="stay._name" t-att-data-oe-id="stay.id">
+                    <h2 class="mb-1">Traveller entry form</h2>
+                    <p class="text-muted mb-3" style="font-size: 12px;">Royal Decree 933/2021, article 4 and Annex I</p>
+                    <t t-call="myndaris_guest_register.report_guest_holder"/>
+                    <table class="table table-sm table-bordered" style="font-size: 12px;">
+                        <tr>
+                            <td><span class="text-muted">Reference</span><br/><strong t-out="stay.booking_reference or stay.name"/></td>
+                            <td><span class="text-muted">Contract date</span><br/><t t-out="stay._get_timestamp_text(stay.booked_at)"/></td>
+                            <td><span class="text-muted">Check-in</span><br/><strong t-out="stay._get_timestamp_text(stay.checkin)"/></td>
+                            <td><span class="text-muted">Check-out</span><br/><strong t-out="stay._get_timestamp_text(stay.checkout)"/></td>
+                            <td><span class="text-muted">Travellers</span><br/><t t-out="stay.traveller_count"/></td>
+                        </tr>
+                        <tr t-if="stay._get_payment_text()">
+                            <td colspan="5"><span class="text-muted">Payment</span><br/><t t-out="stay._get_payment_text()"/></td>
+                        </tr>
+                    </table>
+                    <div t-foreach="stay.traveller_ids" t-as="traveller" class="mb-3" style="page-break-inside: avoid;">
+                        <table class="table table-sm table-bordered mb-0" style="font-size: 12px;">
+                            <tr class="table-light">
+                                <td colspan="4"><strong><t t-out="traveller_index + 1"/>. <t t-out="traveller.name"/></strong></td>
+                            </tr>
+                            <tr>
+                                <td style="width: 25%;"><span class="text-muted">First name</span><br/><t t-out="traveller.first_name"/></td>
+                                <td style="width: 25%;"><span class="text-muted">First surname</span><br/><t t-out="traveller.surname1 or ''"/></td>
+                                <td style="width: 25%;"><span class="text-muted">Second surname</span><br/><t t-out="traveller.surname2 or ''"/></td>
+                                <td style="width: 25%;"><span class="text-muted">Sex</span><br/><span t-field="traveller.sex"/></td>
+                            </tr>
+                            <tr>
+                                <td><span class="text-muted">Document</span><br/><t t-out="traveller._get_document_text()"/></td>
+                                <td><span class="text-muted">Support number</span><br/><t t-out="traveller.support_number or ''"/></td>
+                                <td><span class="text-muted">Nationality</span><br/><t t-out="traveller.nationality_id.name"/></td>
+                                <td><span class="text-muted">Date of birth</span><br/><span t-field="traveller.birth_date"/></td>
+                            </tr>
+                            <tr>
+                                <td colspan="2"><span class="text-muted">Address</span><br/><t t-out="traveller._get_address_text()"/></td>
+                                <td colspan="2"><span class="text-muted">Contact</span><br/><t t-out="traveller._get_contact_text()"/></td>
+                            </tr>
+                            <tr>
+                                <td colspan="2"><span class="text-muted">Relationship (people under 18)</span><br/><t t-out="traveller._get_relationship_text()"/></td>
+                                <td colspan="2" style="height: 74px;"><span class="text-muted">Signature</span><t t-if="traveller.signature and traveller.signed_at"> <span class="text-muted" t-out="stay._get_timestamp_text(traveller.signed_at)"/></t><br/>
+                                    <img t-if="traveller.signature" t-att-src="image_data_uri(traveller.signature)" style="max-height: 54px; max-width: 240px;" alt="Signature"/>
+                                    <t t-elif="traveller.signature_state == 'not_needed'">Not needed: under 14</t>
+                                </td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+            </t>
+        </t>
+    </template>
+
+</odoo>

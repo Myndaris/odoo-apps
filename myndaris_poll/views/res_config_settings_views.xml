@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.myndaris.poll</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="website.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//block[@id='website_email_marketing']" position="after">
+                <block title="Polls" id="myndaris_poll_settings" invisible="not website_id">
+                    <setting id="myndaris_poll_credit_setting" string="Credit in the polls"
+                             help="Show a small &quot;Powered by Myndaris&quot; link under the polls of this website. It is optional.">
+                        <field name="myndaris_poll_credit"/>
+                    </setting>
+                </block>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

@@ -7,7 +7,7 @@ marketing. Google Analytics, the custom tracking code and the content of other w
 visitor accepts their category. It includes Google Consent Mode v2, an anonymous record of consents and
 a link to change the choice at any time. No external service is used.
 """,
-    'version': '18.0.1.0.0',
+    'version': '18.0.1.1.0',
     'category': 'Website/Website',
     'author': "Myndaris",
     'website': 'https://myndaris.com',

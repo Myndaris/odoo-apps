@@ -1,0 +1,395 @@
+/* The colors come from the style attribute of the body: --o-mbl-bg, --o-mbl-ink… */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+}
+
+.o_mbl_page {
+    --o-mbl-radius: 14px;
+    --o-mbl-gap: 14px;
+    --o-mbl-font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --o-mbl-name-font: var(--o-mbl-font);
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    min-height: 100dvh;
+    margin: 0;
+    padding: 0 20px max(24px, env(safe-area-inset-bottom));
+    background: var(--o-mbl-bg) linear-gradient(170deg, var(--o-mbl-bg), var(--o-mbl-bg-end)) no-repeat;
+    color: var(--o-mbl-ink);
+    font-family: var(--o-mbl-font);
+    font-size: 16px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.o_mbl_main {
+    width: 100%;
+    max-width: 560px;
+    margin: 0 auto;
+    padding-top: 48px;
+    text-align: center;
+}
+
+/* Cover and header */
+
+.o_mbl_has_cover .o_mbl_main {
+    padding-top: 0;
+}
+
+.o_mbl_cover {
+    display: block;
+    width: calc(100% + 40px);
+    height: 200px;
+    margin: 0 -20px;
+    object-fit: cover;
+}
+
+.o_mbl_photo {
+    display: block;
+    width: 116px;
+    height: 116px;
+    margin: 0 auto;
+    border: 4px solid var(--o-mbl-button);
+    background: var(--o-mbl-button);
+    object-fit: cover;
+}
+
+.o_mbl_photo_circle {
+    border-radius: 50%;
+}
+
+.o_mbl_photo_square,
+.o_mbl_photo_natural {
+    border-radius: 26px;
+}
+
+.o_mbl_initial {
+    background: var(--o-mbl-highlight);
+    color: var(--o-mbl-highlight-ink);
+    font-family: var(--o-mbl-name-font);
+    font-size: 52px;
+    font-weight: 700;
+    line-height: 108px;
+}
+
+.o_mbl_logo {
+    display: block;
+    width: auto;
+    max-width: min(280px, 80%);
+    height: auto;
+    max-height: 130px;
+    margin: 0 auto;
+}
+
+.o_mbl_has_cover .o_mbl_photo {
+    position: relative;
+    margin-top: -62px;
+}
+
+.o_mbl_has_cover .o_mbl_logo {
+    margin-top: 28px;
+}
+
+.o_mbl_name {
+    margin: 16px 0 0;
+    font-family: var(--o-mbl-name-font);
+    font-size: 27px;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+}
+
+.o_mbl_bio {
+    max-width: 440px;
+    margin: 8px auto 0;
+    white-space: pre-line;
+    text-wrap: pretty;
+}
+
+/* Social profiles */
+
+.o_mbl_socials {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 4px;
+    margin: 14px 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.o_mbl_socials a {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    color: inherit;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.o_mbl_socials a:hover {
+    background: var(--o-mbl-ink);
+    color: var(--o-mbl-bg);
+}
+
+.o_mbl_icon {
+    display: block;
+    flex: none;
+}
+
+/* Buttons */
+
+.o_mbl_links {
+    display: flex;
+    flex-direction: column;
+    gap: var(--o-mbl-gap);
+    margin-top: 26px;
+}
+
+.o_mbl_heading {
+    margin: 14px 0 0;
+    font-family: var(--o-mbl-name-font);
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+.o_mbl_heading:first-child {
+    margin-top: 0;
+}
+
+.o_mbl_button {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 60px;
+    padding: 14px 18px;
+    border: 1px solid transparent;
+    border-radius: var(--o-mbl-radius);
+    background: var(--o-mbl-button);
+    color: var(--o-mbl-button-ink);
+    font-weight: 600;
+    line-height: 1.3;
+    text-decoration: none;
+    transition: transform 0.2s, box-shadow 0.2s, filter 0.2s;
+}
+
+.o_mbl_button_highlighted {
+    background: var(--o-mbl-highlight);
+    color: var(--o-mbl-highlight-ink);
+}
+
+/* The same space at both sides keeps the text in the middle. */
+.o_mbl_button_icon {
+    flex: none;
+    width: 24px;
+}
+
+.o_mbl_button_text {
+    flex: 1;
+}
+
+.o_mbl_button:hover {
+    transform: translateY(-2px);
+}
+
+.o_mbl_button:active {
+    transform: translateY(0);
+}
+
+/* Bottom of the page */
+
+.o_mbl_footer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    margin-top: auto;
+    padding-top: 36px;
+    font-size: 14px;
+    text-align: center;
+}
+
+.o_mbl_footer nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.o_mbl_footer a {
+    padding: 8px 10px;
+    color: inherit;
+    text-decoration: none;
+}
+
+.o_mbl_footer a:hover,
+.o_mbl_footer a[aria-current] {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+.o_mbl_page a:focus-visible {
+    outline: 3px solid var(--o-mbl-ink);
+    outline-offset: 3px;
+}
+
+/* Style: Clean */
+
+.o_mbl_style_clean .o_mbl_photo,
+.o_mbl_style_clean .o_mbl_button {
+    box-shadow: 0 1px 2px rgba(16, 32, 64, 0.08), 0 6px 16px rgba(16, 32, 64, 0.07);
+}
+
+.o_mbl_style_clean .o_mbl_button:hover {
+    box-shadow: 0 2px 4px rgba(16, 32, 64, 0.1), 0 12px 24px rgba(16, 32, 64, 0.12);
+}
+
+/* Style: Night */
+
+.o_mbl_style_night {
+    --o-mbl-radius: 18px;
+    background:
+        radial-gradient(90% 420px at 50% -80px, color-mix(in srgb, var(--o-mbl-highlight) 34%, transparent), transparent) no-repeat,
+        var(--o-mbl-bg) linear-gradient(170deg, var(--o-mbl-bg), var(--o-mbl-bg-end)) no-repeat;
+}
+
+.o_mbl_style_night .o_mbl_photo {
+    box-shadow: 0 0 0 3px var(--o-mbl-highlight), 0 0 44px var(--o-mbl-highlight);
+}
+
+.o_mbl_style_night .o_mbl_button {
+    border-color: color-mix(in srgb, var(--o-mbl-button-ink) 20%, transparent);
+}
+
+.o_mbl_style_night .o_mbl_button:hover {
+    border-color: var(--o-mbl-highlight);
+}
+
+.o_mbl_style_night .o_mbl_button_highlighted {
+    border-color: transparent;
+    box-shadow: 0 8px 28px color-mix(in srgb, var(--o-mbl-highlight) 55%, transparent);
+}
+
+/* Style: Sunset */
+
+.o_mbl_style_sunset {
+    --o-mbl-radius: 32px;
+}
+
+.o_mbl_style_sunset .o_mbl_button,
+.o_mbl_style_sunset .o_mbl_photo {
+    box-shadow: 0 10px 24px rgba(30, 6, 50, 0.24);
+}
+
+/* Style: Natural */
+
+.o_mbl_style_natural {
+    --o-mbl-radius: 8px;
+    --o-mbl-name-font: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+}
+
+.o_mbl_style_natural .o_mbl_name {
+    font-size: 31px;
+    letter-spacing: 0;
+}
+
+.o_mbl_style_natural .o_mbl_heading {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-size: 19px;
+}
+
+.o_mbl_style_natural .o_mbl_heading::before,
+.o_mbl_style_natural .o_mbl_heading::after {
+    flex: 1;
+    height: 1px;
+    background: currentColor;
+    content: "";
+    opacity: 0.35;
+}
+
+.o_mbl_style_natural .o_mbl_button:hover {
+    filter: brightness(1.12);
+}
+
+/* Style: Pop */
+
+.o_mbl_style_pop {
+    --o-mbl-gap: 18px;
+    --o-mbl-radius: 12px;
+}
+
+.o_mbl_style_pop .o_mbl_photo,
+.o_mbl_style_pop .o_mbl_button {
+    border: 3px solid var(--o-mbl-ink);
+    box-shadow: 5px 5px 0 var(--o-mbl-ink);
+}
+
+.o_mbl_style_pop .o_mbl_initial {
+    line-height: 110px;
+}
+
+.o_mbl_style_pop .o_mbl_name {
+    font-size: 31px;
+    font-weight: 900;
+    letter-spacing: -0.02em;
+}
+
+.o_mbl_style_pop .o_mbl_heading,
+.o_mbl_style_pop .o_mbl_button {
+    font-weight: 800;
+}
+
+.o_mbl_style_pop .o_mbl_button:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 7px 7px 0 var(--o-mbl-ink);
+}
+
+.o_mbl_style_pop .o_mbl_button:active {
+    transform: translate(5px, 5px);
+    box-shadow: 0 0 0 var(--o-mbl-ink);
+}
+
+/* Larger screens */
+
+@media (min-width: 640px) {
+    .o_mbl_main {
+        padding-top: 72px;
+    }
+
+    .o_mbl_has_cover .o_mbl_main {
+        padding-top: 32px;
+    }
+
+    .o_mbl_cover {
+        width: 100%;
+        height: 240px;
+        margin: 0;
+        border-radius: 24px;
+    }
+
+    .o_mbl_style_pop .o_mbl_cover {
+        border: 3px solid var(--o-mbl-ink);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .o_mbl_page * {
+        transition: none !important;
+    }
+
+    .o_mbl_page .o_mbl_button:hover,
+    .o_mbl_page .o_mbl_button:active {
+        transform: none;
+    }
+}

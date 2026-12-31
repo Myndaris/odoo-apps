@@ -1,0 +1,38 @@
+$o-myndaris-workshop-photo-width: 160px;
+$o-myndaris-workshop-photo-height: 120px;
+
+.o_myndaris_workshop_plate {
+    display: inline-block;
+    padding: 1px 8px;
+    border: 1px solid #5b6770;
+    border-left: 6px solid #1a5fb4;
+    border-radius: 4px;
+    background: #ffffff;
+    color: #1b1f23;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    white-space: nowrap;
+}
+
+.o_myndaris_workshop_board .o_kanban_renderer.o_kanban_grouped {
+    @include media-breakpoint-up(md) {
+        --KanbanGroup-width: 264px;
+    }
+}
+
+.o_myndaris_workshop_request {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+}
+
+.o_myndaris_workshop_photo img,
+.o_myndaris_workshop_add_photo {
+    width: $o-myndaris-workshop-photo-width;
+    height: $o-myndaris-workshop-photo-height;
+}
+
+.o_myndaris_workshop_photo img {
+    object-fit: cover;
+}

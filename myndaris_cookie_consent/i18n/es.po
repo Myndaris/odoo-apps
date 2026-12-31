@@ -363,6 +363,12 @@ msgid "Created on"
 msgstr "Creado el"
 
 #. module: myndaris_cookie_consent
+#: model:ir.model.fields,field_description:myndaris_cookie_consent.field_res_config_settings__cookie_consent_credit
+#: model:ir.model.fields,field_description:myndaris_cookie_consent.field_website__cookie_consent_credit
+msgid "Credit Link in the Cookie Banner"
+msgstr "Enlace de crédito en el aviso de cookies"
+
+#. module: myndaris_cookie_consent
 #: model:myndaris.cookie.service,name:myndaris_cookie_consent.cookie_service_crisp
 msgid "Crisp"
 msgstr "Crisp"
@@ -657,6 +663,11 @@ msgid "Online payment"
 msgstr "Pago en línea"
 
 #. module: myndaris_cookie_consent
+#: model_terms:ir.ui.view,arch_db:myndaris_cookie_consent.res_config_settings_view_form
+msgid "Optional. It appears under the buttons of the banner and helps other people to find this free module."
+msgstr "Opcional. Sale debajo de los botones del aviso y ayuda a otras personas a encontrar este módulo gratuito."
+
+#. module: myndaris_cookie_consent
 #: model:myndaris.cookie.service,name:myndaris_cookie_consent.cookie_service_pinterest
 msgid "Pinterest"
 msgstr "Pinterest"
@@ -789,6 +800,11 @@ msgstr "Servicios y cookies"
 #: model:myndaris.cookie.service,cookie_duration:myndaris_cookie_consent.cookie_service_odoo
 msgid "Session, or up to 1 year"
 msgstr "Sesión, o hasta 1 año"
+
+#. module: myndaris_cookie_consent
+#: model_terms:ir.ui.view,arch_db:myndaris_cookie_consent.res_config_settings_view_form
+msgid "Show a small 'Powered by Myndaris' link"
+msgstr "Mostrar un pequeño enlace «Powered by Myndaris»"
 
 #. module: myndaris_cookie_consent
 #: model:ir.model.fields,help:myndaris_cookie_consent.field_myndaris_cookie_service__is_listed

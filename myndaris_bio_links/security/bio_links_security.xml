@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+
+    <record id="bio_page_rule_company" model="ir.rule">
+        <field name="name">Bio Links Page multi-company</field>
+        <field name="model_id" ref="model_myndaris_bio_page"/>
+        <field name="domain_force">[('website_id.company_id', 'in', company_ids)]</field>
+    </record>
+
+    <record id="bio_link_rule_company" model="ir.rule">
+        <field name="name">Bio Links Button multi-company</field>
+        <field name="model_id" ref="model_myndaris_bio_link"/>
+        <field name="domain_force">[('page_id.website_id.company_id', 'in', company_ids)]</field>
+    </record>
+
+    <record id="bio_stat_rule_company" model="ir.rule">
+        <field name="name">Bio Links Statistics multi-company</field>
+        <field name="model_id" ref="model_myndaris_bio_stat"/>
+        <field name="domain_force">[('page_id.website_id.company_id', 'in', company_ids)]</field>
+    </record>
+
+</odoo>

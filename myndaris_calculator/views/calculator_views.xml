@@ -1,0 +1,195 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="calculator_view_form" model="ir.ui.view">
+        <field name="name">myndaris.calculator.view.form</field>
+        <field name="model">myndaris.calculator</field>
+        <field name="arch" type="xml">
+            <form string="Calculator">
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_requests" type="object" class="oe_stat_button" icon="fa-envelope-o">
+                            <field name="request_count" widget="statinfo"/>
+                        </button>
+                        <field name="is_published" widget="website_redirect_button"/>
+                    </div>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <field name="active" invisible="1"/>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" placeholder="e.g. How much does your renovation cost?"/></h1>
+                    </div>
+                    <field name="intro" placeholder="Introduction: a short text under the title"/>
+                    <notebook>
+                        <page string="Fields" name="fields">
+                            <p class="text-muted">What the visitor writes or chooses. Each field has a short name, that you use in the formulas of the results.</p>
+                            <field name="field_ids">
+                                <list string="Fields">
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="label"/>
+                                    <field name="code"/>
+                                    <field name="field_type"/>
+                                    <field name="unit"/>
+                                    <field name="visible_if"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Results" name="results">
+                            <p class="text-muted mb-1">
+                                What the calculator shows, from top to bottom. In the formulas you can use the results above, numbers with a point for the decimals, and these names:
+                            </p>
+                            <field name="names_help" class="mb-2"/>
+                            <field name="result_ids">
+                                <list string="Results" editable="bottom">
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="label"/>
+                                    <field name="code" string="Name"/>
+                                    <field name="formula" placeholder="e.g. length * width"/>
+                                    <field name="result_type"/>
+                                    <field name="decimals"/>
+                                    <field name="unit"/>
+                                    <field name="display"/>
+                                    <field name="has_error" column_invisible="True"/>
+                                    <field name="preview" string="Preview" decoration-danger="has_error" decoration-success="not has_error"/>
+                                </list>
+                            </field>
+                            <div class="alert alert-info mt-3 mb-0" role="status">
+                                <p class="mb-1"><strong>What you can write in a formula</strong></p>
+                                <ul class="mb-0">
+                                    <li><code>+ - * /</code>, <code>^</code> for powers, and parentheses</li>
+                                    <li><code>round(price, 2)</code>, <code>ceil(cans)</code> rounds up and <code>floor(cans)</code> rounds down</li>
+                                    <li><code>min(a, b)</code>, <code>max(a, b)</code> and <code>abs(a)</code></li>
+                                    <li><code>if(area &gt; 50, 12, 15)</code> gives 12 when the area is over 50, and 15 if not. You can compare with <code>&lt; &lt;= &gt; &gt;= = &lt;&gt;</code> and join conditions with <code>and(…, …)</code>, <code>or(…, …)</code> and <code>not(…)</code></li>
+                                    <li>A percentage is a decimal number: 21% is <code>0.21</code></li>
+                                    <li>Hidden results are not shown, but a person with technical knowledge can read all the formulas and values in the page: do not write your costs or margins in them</li>
+                                </ul>
+                            </div>
+                        </page>
+                        <page string="Contact" name="contact">
+                            <group>
+                                <group>
+                                    <field name="contact_enabled"/>
+                                    <field name="user_id" widget="many2one_avatar_user" invisible="not contact_enabled"/>
+                                    <field name="is_crm_installed" invisible="1"/>
+                                    <field name="create_opportunity" invisible="not contact_enabled or not is_crm_installed"/>
+                                </group>
+                                <group invisible="not contact_enabled">
+                                    <field name="contact_button"/>
+                                    <field name="contact_thanks"/>
+                                    <field name="contact_privacy"/>
+                                    <field name="contact_privacy_url" placeholder="/privacy"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="Look and Options" name="options">
+                            <group>
+                                <group>
+                                    <label for="accent_color"/>
+                                    <div class="d-flex align-items-center gap-2">
+                                        <field name="accent_color" widget="color" class="mb-0 w-auto flex-grow-0"/>
+                                        <field name="accent_color" placeholder="Main color of your website" class="mb-0"/>
+                                    </div>
+                                    <field name="currency_id" options="{'no_create': True}"/>
+                                    <field name="allow_print"/>
+                                    <field name="website_id" options="{'no_create': True}" placeholder="All websites" groups="website.group_multi_website"/>
+                                </group>
+                                <group>
+                                    <field name="note" placeholder="e.g. Estimate without obligation. Taxes not included."/>
+                                </group>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="calculator_view_list" model="ir.ui.view">
+        <field name="name">myndaris.calculator.view.list</field>
+        <field name="model">myndaris.calculator</field>
+        <field name="arch" type="xml">
+            <list string="Calculators">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="website_url" widget="url"/>
+                <field name="website_id" groups="website.group_multi_website" optional="show"/>
+                <field name="user_id" widget="many2one_avatar_user" optional="show"/>
+                <field name="request_count"/>
+                <field name="is_published" string="Published" widget="boolean_toggle"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="calculator_view_search" model="ir.ui.view">
+        <field name="name">myndaris.calculator.view.search</field>
+        <field name="model">myndaris.calculator</field>
+        <field name="arch" type="xml">
+            <search string="Calculators">
+                <field name="name"/>
+                <field name="user_id"/>
+                <filter name="published" string="Published" domain="[('is_published', '=', True)]"/>
+                <filter name="unpublished" string="Not Published" domain="[('is_published', '=', False)]"/>
+                <separator/>
+                <filter name="archived" string="Archived" domain="[('active', '=', False)]"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="calculator_action" model="ir.actions.act_window">
+        <field name="name">Calculators</field>
+        <field name="res_model">myndaris.calculator</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Create your first calculator</p>
+            <p>Add the fields that the visitor fills in and the results with their formulas. Then publish it, and place it on any page with the Calculator block.</p>
+        </field>
+    </record>
+
+    <record id="calculator_field_view_form" model="ir.ui.view">
+        <field name="name">myndaris.calculator.field.view.form</field>
+        <field name="model">myndaris.calculator.field</field>
+        <field name="arch" type="xml">
+            <form string="Field">
+                <group>
+                    <group>
+                        <field name="label" placeholder="e.g. Room length"/>
+                        <field name="code" placeholder="e.g. room_length"/>
+                        <field name="field_type"/>
+                        <field name="visible_if" placeholder="e.g. rooms &gt; 1"/>
+                    </group>
+                    <group>
+                        <field name="unit" placeholder="e.g. m²" invisible="field_type not in ('number', 'slider')"/>
+                        <field name="default_value" options="{'min_display_digits': 2}" invisible="field_type not in ('number', 'slider')"/>
+                        <field name="min_value" options="{'min_display_digits': 2}" invisible="field_type not in ('number', 'slider')"/>
+                        <field name="max_value" options="{'min_display_digits': 2}" invisible="field_type not in ('number', 'slider')"/>
+                        <field name="step" options="{'min_display_digits': 2}" invisible="field_type not in ('number', 'slider')"/>
+                        <field name="checked_value" options="{'min_display_digits': 2}" invisible="field_type != 'checkbox'"/>
+                        <field name="checked_by_default" invisible="field_type != 'checkbox'"/>
+                    </group>
+                    <group colspan="2">
+                        <field name="help_text"/>
+                    </group>
+                </group>
+                <div invisible="field_type not in ('buttons', 'list')">
+                    <p class="text-muted mb-1">In the formulas, the field is worth the value of the choice of the visitor.</p>
+                    <field name="choice_ids">
+                        <list string="Choices" editable="bottom">
+                            <field name="sequence" widget="handle"/>
+                            <field name="label" placeholder="e.g. Premium"/>
+                            <field name="value" widget="float" options="{'min_display_digits': 2}"/>
+                            <field name="is_default"/>
+                        </list>
+                    </field>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <menuitem id="calculator_menu_root" name="Calculators" parent="website.menu_website_configuration" sequence="25"/>
+    <menuitem id="calculator_menu" name="Calculators" parent="calculator_menu_root" action="calculator_action" sequence="10"
+              groups="website.group_website_restricted_editor"/>
+    <!-- The responsible users may not edit the website. The record rules show each one only their own requests. -->
+    <menuitem id="calculator_request_menu" name="Requests" parent="calculator_menu_root" action="calculator_request_action" sequence="20"
+              groups="base.group_user"/>
+
+</odoo>

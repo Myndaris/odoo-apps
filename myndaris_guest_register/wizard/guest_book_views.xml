@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="guest_book_view_form" model="ir.ui.view">
+        <field name="name">myndaris.guest.book.form</field>
+        <field name="model">myndaris.guest.book</field>
+        <field name="arch" type="xml">
+            <form>
+                <p>Choose the arrivals to include. Only completed check-ins belong to the register book.</p>
+                <group>
+                    <group>
+                        <field name="date_from"/>
+                        <field name="date_to"/>
+                    </group>
+                    <group>
+                        <field name="property_ids" widget="many2many_tags" placeholder="All the properties"
+                               options="{'no_create': True, 'color_field': 'color'}"/>
+                    </group>
+                </group>
+                <p class="text-muted mb-0">The files contain personal data: keep them in a safe place and delete them when you no longer need them. The CSV is made for your own records and spreadsheets. It is not the file format of the authority's platform.</p>
+                <footer>
+                    <button name="action_print" type="object" string="Print PDF" class="btn-primary" data-hotkey="q"/>
+                    <button name="action_export" type="object" string="Download CSV" class="btn-secondary" data-hotkey="w"/>
+                    <button special="cancel" string="Close" class="btn-secondary" data-hotkey="x"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="guest_book_action" model="ir.actions.act_window">
+        <field name="name">Print or Export the Register Book</field>
+        <field name="res_model">myndaris.guest.book</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="groups_id" eval="[(4, ref('group_manager'))]"/>
+    </record>
+
+</odoo>

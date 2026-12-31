@@ -1,0 +1,310 @@
+.o_myndaris_poll {
+    --o-myndaris-poll-line: rgba(128, 128, 128, 0.35);
+    --o-myndaris-poll-track: rgba(128, 128, 128, 0.18);
+
+    .o_myndaris_poll_content {
+        max-width: 40rem;
+    }
+
+    &.o_myndaris_poll_framed .o_myndaris_poll_content {
+        padding: clamp(1.25rem, 4vw, 2rem);
+        border: 1px solid var(--o-myndaris-poll-line);
+        border-radius: 0.75rem;
+        // The theme colors of the page, also inside a colored section.
+        color: $body-color;
+        background-color: $body-bg;
+        box-shadow: 0 0.5rem 1.5rem rgba(0, 0, 0, 0.06);
+
+        .o_myndaris_poll_question {
+            color: inherit;
+        }
+    }
+
+    &.o_myndaris_poll_centered .o_myndaris_poll_content {
+        margin-inline: auto;
+    }
+}
+
+// A block without a poll that the visitor can see.
+.o_myndaris_poll_empty {
+    display: none !important;
+}
+
+.o_myndaris_poll_body {
+    &[data-view="form"] {
+        .o_myndaris_poll_results,
+        .o_myndaris_poll_results_actions {
+            display: none;
+        }
+    }
+
+    &[data-view="results"] .o_myndaris_poll_form {
+        display: none;
+    }
+
+    p {
+        margin-bottom: 0;
+    }
+
+    ul {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+}
+
+.o_myndaris_poll_question {
+    margin: 0 0 1rem;
+    text-wrap: balance;
+}
+
+.o_myndaris_poll_description {
+    margin-bottom: 1rem;
+    white-space: pre-line;
+}
+
+.o_myndaris_poll_status {
+    outline: none;
+
+    p {
+        margin-bottom: 1rem;
+    }
+}
+
+.o_myndaris_poll_thanks {
+    display: flex;
+    gap: 0.5rem;
+
+    &::before {
+        content: "";
+        flex: none;
+        width: 1.25rem;
+        height: 1.25rem;
+        margin-top: 0.15rem;
+        border-radius: 50%;
+        // White on this green has a contrast ratio above 6:1.
+        background: #1b6e3c url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath fill='none' stroke='%23fff' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round' d='M5.5 10.5l3 3 6-7'/%3E%3C/svg%3E") center / contain no-repeat;
+    }
+}
+
+.o_myndaris_poll_note {
+    font-size: $small-font-size;
+}
+
+// === Voting === //
+
+.o_myndaris_poll_form .o_myndaris_poll_note {
+    margin-bottom: 0.5rem;
+}
+
+.o_myndaris_poll_options {
+    display: grid;
+    gap: 0.6rem;
+}
+
+.o_myndaris_poll_option {
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--o-myndaris-poll-line);
+    border-radius: 0.5rem;
+    overflow: hidden;
+    cursor: pointer;
+    transition: border-color 0.15s, background-color 0.15s;
+
+    &:hover {
+        border-color: $primary;
+    }
+
+    &:has(input:checked) {
+        border-color: $primary;
+        background-color: rgba($primary, 0.08);
+        box-shadow: inset 0 0 0 1px $primary;
+    }
+
+    &:has(input:disabled) {
+        cursor: not-allowed;
+        opacity: 0.6;
+    }
+
+    &:has(input:focus-visible) {
+        outline: 3px solid rgba($primary, 0.5);
+        outline-offset: 2px;
+    }
+
+    .form-check-input {
+        flex: none;
+        width: 1.2em;
+        height: 1.2em;
+        margin: 0.15em 0 0;
+
+        &:not(:checked) {
+            // At least 3:1 on white and on black.
+            border-color: #808080;
+        }
+    }
+}
+
+.o_myndaris_poll_choice {
+    display: flex;
+    gap: 0.75rem;
+    padding: 0.75rem 1rem;
+    overflow-wrap: anywhere;
+}
+
+.o_myndaris_poll_error {
+    margin-top: 1rem;
+}
+
+.o_myndaris_poll_actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 1.25rem;
+}
+
+.o_myndaris_poll_preview li {
+    padding: 0.6rem 0;
+    border-top: 1px solid var(--o-myndaris-poll-line);
+}
+
+// === Results === //
+
+.o_myndaris_poll_bars {
+    display: grid;
+    gap: 1rem;
+}
+
+.o_myndaris_poll_line {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+}
+
+.o_myndaris_poll_name {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0 0.5rem;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.o_myndaris_poll_percentage {
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.o_myndaris_poll_best .o_myndaris_poll_name {
+    font-weight: bold;
+}
+
+.o_myndaris_poll_mine {
+    padding: 0 0.5rem;
+    border: 1px solid currentColor;
+    border-radius: 1rem;
+    font-weight: normal;
+}
+
+.o_myndaris_poll_track {
+    height: 0.75rem;
+    margin-top: 0.35rem;
+    border-radius: 0.375rem;
+    background-color: var(--o-myndaris-poll-track);
+    overflow: hidden;
+}
+
+.o_myndaris_poll_bar {
+    width: var(--o-myndaris-poll-value);
+    height: 100%;
+    border-radius: inherit;
+    background-color: rgba($primary, 0.6);
+    transition: width 0.8s ease-out;
+    animation: o_myndaris_poll_grow 0.8s ease-out;
+
+    .o_myndaris_poll_best & {
+        background-color: $primary;
+    }
+}
+
+@keyframes o_myndaris_poll_grow {
+    from {
+        width: 0;
+    }
+}
+
+.o_myndaris_poll_total {
+    margin-top: 1rem;
+}
+
+// === Answers with pictures === //
+
+.o_myndaris_poll_cards {
+    grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr));
+
+    // With four answers, two rows of two instead of three and one.
+    &:has(> :nth-child(2):last-child),
+    &:has(> :nth-child(4):last-child) {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+.o_myndaris_poll_picture {
+    display: block;
+    aspect-ratio: 4 / 3;
+    background-color: var(--o-myndaris-poll-track);
+    overflow: hidden;
+
+    img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .o_myndaris_poll_result & {
+        margin-bottom: 0.5rem;
+        border-radius: 0.5rem;
+    }
+}
+
+// === Footer === //
+
+.o_myndaris_poll_footer {
+    display: grid;
+    gap: 0.5rem;
+    margin-top: 1.25rem;
+
+    details p {
+        margin-top: 0.5rem;
+    }
+
+    summary {
+        width: fit-content;
+        cursor: pointer;
+    }
+}
+
+.o_myndaris_poll_embed {
+    padding: 4px;
+    background: transparent;
+
+    .o_myndaris_poll_content {
+        box-shadow: none !important;
+    }
+}
+
+.o_myndaris_poll_source {
+    display: inline-block;
+    margin: 0.5rem 0.25rem;
+    font-size: $small-font-size;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .o_myndaris_poll_bar,
+    .o_myndaris_poll_option {
+        animation: none;
+        transition: none;
+    }
+}

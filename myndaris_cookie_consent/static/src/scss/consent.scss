@@ -118,6 +118,18 @@
     border-color: var(--o-mcc-muted);
 }
 
+.o_mcc_credit {
+    flex: 1 0 100%;
+    font-size: .8125rem;
+    text-align: center;
+
+    a:not(.btn) {
+        display: inline-block;
+        padding: .25rem .5rem;
+        color: var(--o-mcc-muted);
+    }
+}
+
 .o_mcc_panel {
     width: calc(100vw - 1rem);
     max-width: 42rem;

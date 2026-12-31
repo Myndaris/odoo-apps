@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+
+    <record id="workshop_service_oil" model="myndaris.workshop.service">
+        <field name="name">Oil and filter change</field>
+        <field name="sequence">10</field>
+        <field name="labour_product_id" ref="product_labour"/>
+        <field name="labour_hours">0.5</field>
+        <field name="part_ids" eval="[
+            (0, 0, {'product_id': ref('product_engine_oil'), 'quantity': 5}),
+            (0, 0, {'product_id': ref('product_oil_filter'), 'quantity': 1}),
+        ]"/>
+    </record>
+    <record id="workshop_service_service" model="myndaris.workshop.service">
+        <field name="name">Full service</field>
+        <field name="sequence">20</field>
+        <field name="labour_product_id" ref="product_labour"/>
+        <field name="labour_hours">1.5</field>
+        <field name="part_ids" eval="[
+            (0, 0, {'product_id': ref('product_engine_oil'), 'quantity': 5}),
+            (0, 0, {'product_id': ref('product_oil_filter'), 'quantity': 1}),
+            (0, 0, {'product_id': ref('product_air_filter'), 'quantity': 1}),
+            (0, 0, {'product_id': ref('product_cabin_filter'), 'quantity': 1}),
+        ]"/>
+    </record>
+    <record id="workshop_service_brake_pads" model="myndaris.workshop.service">
+        <field name="name">Front brake pads</field>
+        <field name="sequence">30</field>
+        <field name="labour_product_id" ref="product_labour"/>
+        <field name="labour_hours">1</field>
+        <field name="part_ids" eval="[
+            (0, 0, {'product_id': ref('product_brake_pads'), 'quantity': 1}),
+        ]"/>
+    </record>
+    <record id="workshop_service_brake_discs" model="myndaris.workshop.service">
+        <field name="name">Front brake discs and pads</field>
+        <field name="sequence">40</field>
+        <field name="labour_product_id" ref="product_labour"/>
+        <field name="labour_hours">1.5</field>
+        <field name="part_ids" eval="[
+            (0, 0, {'product_id': ref('product_brake_discs'), 'quantity': 1}),
+            (0, 0, {'product_id': ref('product_brake_pads'), 'quantity': 1}),
+        ]"/>
+    </record>
+    <record id="workshop_service_brake_fluid" model="myndaris.workshop.service">
+        <field name="name">Brake fluid change</field>
+        <field name="sequence">50</field>
+        <field name="labour_product_id" ref="product_labour"/>
+        <field name="labour_hours">0.75</field>
+        <field name="part_ids" eval="[
+            (0, 0, {'product_id': ref('product_brake_fluid'), 'quantity': 1}),
+        ]"/>
+    </record>
+    <record id="workshop_service_tyres" model="myndaris.workshop.service">
+        <field name="name">Change of two tyres</field>
+        <field name="sequence">60</field>
+        <field name="labour_product_id" ref="product_labour"/>
+        <field name="labour_hours">0.5</field>
+        <field name="part_ids" eval="[
+            (0, 0, {'product_id': ref('product_tyre'), 'quantity': 2}),
+        ]"/>
+    </record>
+    <record id="workshop_service_battery" model="myndaris.workshop.service">
+        <field name="name">Battery replacement</field>
+        <field name="sequence">70</field>
+        <field name="labour_product_id" ref="product_labour"/>
+        <field name="labour_hours">0.3</field>
+        <field name="part_ids" eval="[
+            (0, 0, {'product_id': ref('product_battery'), 'quantity': 1}),
+        ]"/>
+    </record>
+    <record id="workshop_service_spark_plugs" model="myndaris.workshop.service">
+        <field name="name">Spark plug change</field>
+        <field name="sequence">80</field>
+        <field name="labour_product_id" ref="product_labour"/>
+        <field name="labour_hours">0.75</field>
+        <field name="part_ids" eval="[
+            (0, 0, {'product_id': ref('product_spark_plug'), 'quantity': 4}),
+        ]"/>
+    </record>
+    <record id="workshop_service_coolant" model="myndaris.workshop.service">
+        <field name="name">Coolant change</field>
+        <field name="sequence">90</field>
+        <field name="labour_product_id" ref="product_labour"/>
+        <field name="labour_hours">1</field>
+        <field name="part_ids" eval="[
+            (0, 0, {'product_id': ref('product_coolant'), 'quantity': 5}),
+        ]"/>
+    </record>
+    <record id="workshop_service_chain" model="myndaris.workshop.service">
+        <field name="name">Motorbike chain kit</field>
+        <field name="sequence">100</field>
+        <field name="labour_product_id" ref="product_labour"/>
+        <field name="labour_hours">1.25</field>
+        <field name="part_ids" eval="[
+            (0, 0, {'product_id': ref('product_chain_kit'), 'quantity': 1}),
+        ]"/>
+    </record>
+    <record id="workshop_service_inspection" model="myndaris.workshop.service">
+        <field name="name">Check before the official inspection</field>
+        <field name="sequence">110</field>
+        <field name="labour_product_id" ref="product_labour"/>
+        <field name="labour_hours">0.5</field>
+    </record>
+    <record id="workshop_service_diagnosis" model="myndaris.workshop.service">
+        <field name="name">Diagnosis of a fault</field>
+        <field name="sequence">120</field>
+        <field name="labour_product_id" ref="product_labour"/>
+        <field name="labour_hours">1</field>
+    </record>
+
+</odoo>

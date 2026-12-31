@@ -1,0 +1,60 @@
+<section style="max-width: 880px; margin: 0 auto; padding: 32px 16px; font-family: Arial, Helvetica, sans-serif; color: #2b2b2b; line-height: 1.6;">
+    <img src="banner.png" alt="Guest Register Spain for Odoo: traveller register for holiday homes and small hotels" style="display: block; width: 100%; height: auto; margin: 0 0 24px 0;"/>
+    <h1 style="font-size: 30px; margin: 0 0 8px 0;">Guest Register Spain for Odoo: online check-in and traveller register</h1>
+    <p style="font-size: 17px; margin: 0 0 24px 0;">Guest registration (parte de viajeros) for holiday homes, rural houses, hostels and small hotels in Spain. Your guests fill in their data and sign on their phone before they arrive, and you keep the register book that Royal Decree 933/2021 asks for.</p>
+
+    <h2 style="font-size: 22px; margin: 24px 0 8px 0;">What it does</h2>
+    <ul style="padding-left: 20px;">
+        <li><strong>Online guest form with a private link.</strong> Send it by email, by WhatsApp or by copying the address. It has a long random code, it expires and you can replace it at any time.</li>
+        <li><strong>In the language of the guest.</strong> The form is translated into Spanish, French, German, Italian, Portuguese and Dutch, besides English. Guests see the languages that are active on your website.</li>
+        <li><strong>Only what is needed.</strong> It checks the letter of the DNI and NIE, the support number, the dates and the contact details, and asks for the relationship of children with the adult who accompanies them.</li>
+        <li><strong>Signature on the screen</strong> for everyone over fourteen, before arriving or at your reception. If the data changes afterwards, the signature is removed and they sign again. You can also print the entry form and have it signed on paper.</li>
+        <li><strong>24-hour deadlines.</strong> Bookings, cancellations and arrivals appear in a list with their deadline. The person in charge gets a warning some hours before, and you note the date and the reference of each communication as proof.</li>
+        <li><strong>Register book in PDF and CSV</strong> between two dates, for each property, with the holder, the stays, the travellers and their signatures.</li>
+        <li><strong>Several properties and companies</strong>, with an overview of the arrivals of the day, the forms to check and what has to be communicated.</li>
+        <li><strong>Automatic deletion.</strong> The data is kept for three years from the check-out and then it is deleted for good, signatures included.</li>
+    </ul>
+
+    <!-- screenshots -->
+    <h2 style="font-size: 22px; margin: 24px 0 8px 0;">Screenshots</h2>
+    <p style="margin: 16px 0 6px 0;">The host checks the data and the signatures, and completes the check-in.</p>
+    <img src="main_screenshot.jpg" alt="The host checks the data and the signatures, and completes the check-in" style="display: block; width: 100%; height: auto; border: 1px solid #dddddd;"/>
+    <p style="margin: 16px 0 6px 0;">The private page of the guest: who is registered and who is missing.</p>
+    <img src="screenshot_2.jpg" alt="The private page of the guest: who is registered and who is missing" style="display: block; width: 100%; height: auto; border: 1px solid #dddddd;"/>
+    <p style="margin: 16px 0 6px 0;">Every traveller over fourteen signs on the screen.</p>
+    <img src="screenshot_3.jpg" alt="Every traveller over fourteen signs on the screen" style="display: block; width: 100%; height: auto; border: 1px solid #dddddd;"/>
+    <p style="margin: 16px 0 6px 0;">What has to be communicated in the next 24 hours, with its deadline.</p>
+    <img src="screenshot_4.jpg" alt="What has to be communicated in the next 24 hours, with its deadline" style="display: block; width: 100%; height: auto; border: 1px solid #dddddd;"/>
+    <p style="margin: 16px 0 6px 0;">The register book: search it, print it as a PDF or download it as a spreadsheet.</p>
+    <img src="screenshot_5.jpg" alt="The register book: search it, print it as a PDF or download it as a spreadsheet" style="display: block; width: 100%; height: auto; border: 1px solid #dddddd;"/>
+    <!-- /screenshots -->
+
+    <h2 style="font-size: 22px; margin: 24px 0 8px 0;">How to configure it</h2>
+    <ol style="padding-left: 20px;">
+        <li>Install the module and open <strong>Guest Register &gt; Configuration &gt; Properties</strong>. There is already a first property: write its name, address, type and usual times, and add the others.</li>
+        <li>In <strong>Guest Form</strong>, press <strong>Add languages to the website</strong> to install the languages of your guests, and write the message that they see when they finish.</li>
+        <li>If you want, choose how many days before the arrival the link is sent by itself, and whether the guest gets a reminder the day before. Both are off by default.</li>
+        <li>Give access to your team in their user settings: <strong>User</strong> to manage stays and check-ins, <strong>Manager</strong> for the properties, the export of the register book and the corrections.</li>
+        <li>Create a stay with its dates and the email or phone of the guest, and send the private link.</li>
+    </ol>
+
+    <h2 style="font-size: 22px; margin: 24px 0 8px 0;">Personal data and emails</h2>
+    <ul style="padding-left: 20px;">
+        <li>It stores in your own Odoo the data listed in Annex I of the Royal Decree: identity, document number, address, contact, dates, payment and signature. Only the users of its two access groups can read them, and they never appear in the messages of the record or in the notices to your team.</li>
+        <li>It never asks for photos or copies of identity documents, and it does not accept full card numbers.</li>
+        <li>It sends emails to the guest with the private link, and a notice to the person in charge when a form arrives or a deadline is near. The WhatsApp button opens WhatsApp with the message ready: nothing is sent until you press send.</li>
+        <li>The private page loads no analytics, no external scripts and no fonts from other websites, and search engines are told not to show it.</li>
+        <li>A small "Powered by Myndaris" link on the guest form is optional and off by default.</li>
+    </ul>
+
+    <h2 style="font-size: 22px; margin: 24px 0 8px 0;">What it does not do</h2>
+    <ul style="padding-left: 20px;">
+        <li><strong>It does not send any data to the Spanish Ministry of the Interior (SES.HOSPEDAJES)</strong> or to the police of the Basque Country or Catalonia. You send it yourself on their platform and note it here.</li>
+        <li>The CSV is for your own records and spreadsheets. It is not the official file format of those platforms.</li>
+        <li>It is not a booking engine or a channel manager: you create the stays, or import them with the usual import of Odoo.</li>
+        <li>It does not verify who the guests are. The host has to compare the data with the original documents.</li>
+        <li>It helps you to organise the work, but it does not replace legal advice. Check the rules that apply to your property and your region.</li>
+    </ul>
+
+    <p style="margin-top: 32px; font-size: 14px; color: #555555;">Free module under the LGPL-3 license, made by Myndaris. SES.HOSPEDAJES and WhatsApp belong to their owners, which are not related to this module.</p>
+</section>

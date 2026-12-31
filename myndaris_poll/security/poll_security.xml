@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+
+    <record id="poll_company_rule" model="ir.rule">
+        <field name="name">Poll: companies of the website</field>
+        <field name="model_id" ref="model_myndaris_poll"/>
+        <field name="domain_force">['|', ('website_id', '=', False), ('website_id.company_id', 'in', company_ids)]</field>
+    </record>
+
+    <record id="poll_option_company_rule" model="ir.rule">
+        <field name="name">Poll Answer: companies of the website</field>
+        <field name="model_id" ref="model_myndaris_poll_option"/>
+        <field name="domain_force">['|', ('poll_id.website_id', '=', False), ('poll_id.website_id.company_id', 'in', company_ids)]</field>
+    </record>
+
+    <record id="poll_vote_company_rule" model="ir.rule">
+        <field name="name">Poll Vote: companies of the website</field>
+        <field name="model_id" ref="model_myndaris_poll_vote"/>
+        <field name="domain_force">['|', ('poll_id.website_id', '=', False), ('poll_id.website_id.company_id', 'in', company_ids)]</field>
+    </record>
+
+</odoo>

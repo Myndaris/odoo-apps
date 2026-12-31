@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+
+    <record id="store_rule_company" model="ir.rule">
+        <field name="name">Stores: websites of the allowed companies</field>
+        <field name="model_id" ref="model_myndaris_store"/>
+        <field name="domain_force">['|', ('website_id', '=', False), ('website_id.company_id', 'in', company_ids)]</field>
+        <field name="groups" eval="[(4, ref('base.group_user'))]"/>
+    </record>
+
+    <record id="store_rule_public" model="ir.rule">
+        <field name="name">Stores: visitors only see the published ones</field>
+        <field name="model_id" ref="model_myndaris_store"/>
+        <field name="domain_force">[('website_published', '=', True), ('active', '=', True)]</field>
+        <field name="groups" eval="[(4, ref('base.group_public')), (4, ref('base.group_portal'))]"/>
+    </record>
+
+    <record id="store_opening_rule_company" model="ir.rule">
+        <field name="name">Opening hours: websites of the allowed companies</field>
+        <field name="model_id" ref="model_myndaris_store_opening"/>
+        <field name="domain_force">['|', ('store_id.website_id', '=', False), ('store_id.website_id.company_id', 'in', company_ids)]</field>
+    </record>
+
+</odoo>

@@ -1,0 +1,13 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_myndaris_calculator_public,Calculator: visitors,model_myndaris_calculator,base.group_public,1,0,0,0
+access_myndaris_calculator_portal,Calculator: portal users,model_myndaris_calculator,base.group_portal,1,0,0,0
+access_myndaris_calculator_user,Calculator: internal users,model_myndaris_calculator,base.group_user,1,0,0,0
+access_myndaris_calculator_designer,Calculator: website designers,model_myndaris_calculator,website.group_website_designer,1,1,1,1
+access_myndaris_calculator_field_editor,Calculator fields: website editors,model_myndaris_calculator_field,website.group_website_restricted_editor,1,0,0,0
+access_myndaris_calculator_field_designer,Calculator fields: website designers,model_myndaris_calculator_field,website.group_website_designer,1,1,1,1
+access_myndaris_calculator_choice_editor,Calculator choices: website editors,model_myndaris_calculator_choice,website.group_website_restricted_editor,1,0,0,0
+access_myndaris_calculator_choice_designer,Calculator choices: website designers,model_myndaris_calculator_choice,website.group_website_designer,1,1,1,1
+access_myndaris_calculator_result_editor,Calculator results: website editors,model_myndaris_calculator_result,website.group_website_restricted_editor,1,0,0,0
+access_myndaris_calculator_result_designer,Calculator results: website designers,model_myndaris_calculator_result,website.group_website_designer,1,1,1,1
+access_myndaris_calculator_request_user,Calculator requests: responsible users,model_myndaris_calculator_request,base.group_user,1,1,0,0
+access_myndaris_calculator_request_designer,Calculator requests: website designers,model_myndaris_calculator_request,website.group_website_designer,1,1,1,1

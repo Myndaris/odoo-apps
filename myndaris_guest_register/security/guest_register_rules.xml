@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+
+    <record id="guest_property_rule_company" model="ir.rule">
+        <field name="name">Guest Register: properties of the companies</field>
+        <field name="model_id" ref="model_myndaris_guest_property"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+
+    <record id="guest_stay_rule_company" model="ir.rule">
+        <field name="name">Guest Register: stays of the companies</field>
+        <field name="model_id" ref="model_myndaris_guest_stay"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+
+    <record id="guest_traveller_rule_company" model="ir.rule">
+        <field name="name">Guest Register: travellers of the companies</field>
+        <field name="model_id" ref="model_myndaris_guest_traveller"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+
+    <record id="guest_communication_rule_company" model="ir.rule">
+        <field name="name">Guest Register: communications of the companies</field>
+        <field name="model_id" ref="model_myndaris_guest_communication"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+
+    <record id="guest_communicate_rule_own" model="ir.rule">
+        <field name="name">Guest Register: each user marks their own communications</field>
+        <field name="model_id" ref="model_myndaris_guest_communicate"/>
+        <field name="domain_force">[('create_uid', '=', user.id)]</field>
+    </record>
+
+    <record id="guest_book_rule_own" model="ir.rule">
+        <field name="name">Guest Register: each manager sees their own exports</field>
+        <field name="model_id" ref="model_myndaris_guest_book"/>
+        <field name="domain_force">[('create_uid', '=', user.id)]</field>
+    </record>
+
+</odoo>

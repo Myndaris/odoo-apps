@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- What is inside the slot is a preview for the editor: the page loads the calculator on every visit. -->
+    <template id="s_myndaris_calculator" name="Calculator">
+        <t t-set="block_website" t-value="env['website'].get_current_website()"/>
+        <t t-set="calculator" t-value="env['myndaris.calculator']._get_block_calculator(block_website)"/>
+        <t t-set="card" t-value="calculator and calculator._get_card_values(block_website)"/>
+        <section class="s_myndaris_calculator o_myndaris_calculator_show_head pt32 pb32" t-att-data-calculator-id="calculator.id or None">
+            <div class="container">
+                <div class="o_myndaris_calculator_slot o_not_editable" contenteditable="false">
+                    <t t-call="myndaris_calculator.calculator_block_content"/>
+                </div>
+            </div>
+        </section>
+    </template>
+
+    <template id="snippets" name="Calculator Snippet" inherit_id="website.snippets">
+        <xpath expr="//snippets[@id='snippet_structure']/t[@t-snippet='website.s_opening_hours']" position="before">
+            <t t-snippet="myndaris_calculator.s_myndaris_calculator" string="Calculator" group="contact_and_forms">
+                <keywords>calculator, price, quote, budget, estimate, savings, cost, formula, simulator</keywords>
+            </t>
+        </xpath>
+        <xpath expr="//snippets[@id='snippet_content']" position="inside">
+            <t t-snippet="myndaris_calculator.s_myndaris_calculator" string="Calculator"
+               t-thumbnail="/myndaris_calculator/static/src/img/s_myndaris_calculator.svg"/>
+        </xpath>
+    </template>
+
+    <template id="snippet_options" name="Calculator Options" inherit_id="website.snippet_options">
+        <!-- Allow dropping the block in a column, next to a text. -->
+        <xpath expr="//t[@t-set='so_content_addition_selector']" position="after">
+            <t t-set="so_content_addition_selector" t-valuef="#{so_content_addition_selector}, .s_myndaris_calculator"/>
+        </xpath>
+        <xpath expr="." position="inside">
+            <div data-js="MyndarisCalculator" data-selector=".s_myndaris_calculator">
+                <we-many2one string="Calculator" data-model="myndaris.calculator" data-select-data-attribute=""
+                             data-attribute-name="calculatorId" data-no-preview="true" data-default-message="Choose a calculator..."
+                             t-attf-data-domain='[["website_id", "in", [false, #{env["website"].get_current_website().id}]]]'/>
+                <we-checkbox string="Show Title" data-select-class="o_myndaris_calculator_show_head"/>
+                <we-row>
+                    <we-button data-open-calculator="" data-no-preview="true" title="Open its form in a new tab">Edit fields and formulas</we-button>
+                </we-row>
+            </div>
+        </xpath>
+    </template>
+
+</odoo>

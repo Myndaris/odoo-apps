@@ -1,0 +1,674 @@
+# German translation of myndaris_guest_register.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: de\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_overview
+msgid ", not"
+msgstr ", nicht"
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_sign
+msgid ": everyone signs for themselves."
+msgstr ": Jede Person unterschreibt selbst."
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_stay_summary
+msgid "<br/>\n            Check-out:"
+msgstr "<br/>\n            Abreise:"
+
+#. module: myndaris_guest_register
+#: model:mail.template,body_html:myndaris_guest_register.mail_template_guest_link
+msgid "<div style=\"margin: 0px; padding: 0px;\">\n    <p style=\"margin: 0px 0px 16px 0px; padding: 0px; font-size: 13px;\">Hello,</p>\n    <p style=\"margin: 0px 0px 16px 0px; padding: 0px; font-size: 13px;\">\n        We are looking forward to your stay at <strong t-out=\"object.property_id.name or ''\">Olive Tree House</strong>. In Spain the law asks us to register everyone who stays with us. Please fill in the details of all the travellers before you arrive: it takes about two minutes per person and your check-in will be much quicker.\n    </p>\n    <p style=\"margin: 0px 0px 16px 0px; padding: 0px; font-size: 13px;\">\n        Check-in: <strong t-out=\"object._get_moment_text(object.checkin)\">June 12, 2026, 4:00 PM</strong><br/>\n        Check-out: <strong t-out=\"object._get_moment_text(object.checkout)\">June 15, 2026, 11:00 AM</strong>\n    </p>\n    <p style=\"margin: 24px 0px 24px 0px; padding: 0px; text-align: center;\">\n        <a t-att-href=\"object.link_url\" style=\"display: inline-block; background-color: #0b4f8a; padding: 12px 24px; text-decoration: none; color: #ffffff; border-radius: 6px; font-size: 14px;\">Fill in the registration</a>\n    </p>\n    <p style=\"margin: 0px 0px 16px 0px; padding: 0px; font-size: 13px;\">\n        This link is private: do not share it outside your group. We will never ask you for a photo or a copy of your identity document.\n    </p>\n    <p style=\"margin: 0px; padding: 0px; font-size: 13px;\" t-out=\"object.property_id.partner_id.name or object.company_id.name or ''\">YourCompany</p>\n</div>\n        "
+msgstr "<div style=\"margin: 0px; padding: 0px;\">\n    <p style=\"margin: 0px 0px 16px 0px; padding: 0px; font-size: 13px;\">Guten Tag,</p>\n    <p style=\"margin: 0px 0px 16px 0px; padding: 0px; font-size: 13px;\">\n        wir freuen uns auf Ihren Aufenthalt in <strong t-out=\"object.property_id.name or ''\">Haus Olivenbaum</strong>. In Spanien sind wir gesetzlich verpflichtet, alle Personen zu registrieren, die bei uns übernachten. Bitte füllen Sie die Daten aller Reisenden vor Ihrer Ankunft aus: Es dauert etwa zwei Minuten pro Person, und Ihre Anmeldung vor Ort geht viel schneller.\n    </p>\n    <p style=\"margin: 0px 0px 16px 0px; padding: 0px; font-size: 13px;\">\n        Anreise: <strong t-out=\"object._get_moment_text(object.checkin)\">12. Juni 2026, 16:00</strong><br/>\n        Abreise: <strong t-out=\"object._get_moment_text(object.checkout)\">15. Juni 2026, 11:00</strong>\n    </p>\n    <p style=\"margin: 24px 0px 24px 0px; padding: 0px; text-align: center;\">\n        <a t-att-href=\"object.link_url\" style=\"display: inline-block; background-color: #0b4f8a; padding: 12px 24px; text-decoration: none; color: #ffffff; border-radius: 6px; font-size: 14px;\">Anmeldung ausfüllen</a>\n    </p>\n    <p style=\"margin: 0px 0px 16px 0px; padding: 0px; font-size: 13px;\">\n        Dieser Link ist privat: Geben Sie ihn nicht außerhalb Ihrer Gruppe weiter. Wir werden Sie nie um ein Foto oder eine Kopie Ihres Ausweises bitten.\n    </p>\n    <p style=\"margin: 0px; padding: 0px; font-size: 13px;\" t-out=\"object.property_id.partner_id.name or object.company_id.name or ''\">IhrUnternehmen</p>\n</div>\n        "
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_select
+msgid "<option value=\"\">Choose…</option>"
+msgstr "<option value=\"\">Bitte wählen…</option>"
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_overview
+msgid "<span class=\"text-muted\">To fill in</span>"
+msgstr "<span class=\"text-muted\">Noch auszufüllen</span>"
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_traveller
+msgid "<span data-guest-block=\"support-dni\">DNI: three letters and six digits, for example ABC123456. It is printed on the card, on the side of the photo. </span><span data-guest-block=\"support-tie\">TIE: the letter E and eight digits, for example E12345678. It is printed on the card.</span>"
+msgstr "<span data-guest-block=\"support-dni\">DNI: drei Buchstaben und sechs Ziffern, zum Beispiel ABC123456. Die Nummer steht auf der Karte, auf der Seite mit dem Foto. </span><span data-guest-block=\"support-tie\">TIE: der Buchstabe E und acht Ziffern, zum Beispiel E12345678. Die Nummer steht auf der Karte.</span>"
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_privacy
+msgid "<strong>Do you have to give it?</strong> Yes. The law obliges us to ask for it and, without it, we cannot complete your check-in."
+msgstr "<strong>Müssen Sie sie angeben?</strong> Ja. Das Gesetz verpflichtet uns, danach zu fragen, und ohne sie können wir Ihren Check-in nicht abschließen."
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_privacy
+msgid "<strong>How long it is kept:</strong>"
+msgstr "<strong>Wie lange sie gespeichert werden:</strong>"
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_privacy
+msgid "<strong>Who is responsible:</strong>"
+msgstr "<strong>Wer verantwortlich ist:</strong>"
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_privacy
+msgid "<strong>Who receives it:</strong> the competent security authorities in Spain. It is not used for advertising."
+msgstr "<strong>Wer sie erhält:</strong> die zuständigen Sicherheitsbehörden in Spanien. Sie werden nicht für Werbung verwendet."
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_privacy
+msgid "<strong>Why:</strong> in Spain, accommodation providers must register their travellers and communicate their data to the authorities (Royal Decree 933/2021). The legal basis is the fulfilment of a legal obligation, article 6.1.c of the General Data Protection Regulation."
+msgstr "<strong>Warum:</strong> In Spanien müssen Unterkünfte ihre Reisenden registrieren und deren Daten den Behörden melden (Königliches Dekret 933/2021). Rechtsgrundlage ist die Erfüllung einer rechtlichen Verpflichtung, Artikel 6 Absatz 1 Buchstabe c der Datenschutz-Grundverordnung."
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_privacy
+msgid "<strong>Your rights:</strong> you can ask the person responsible to see or correct your data, or to limit its use. It cannot be deleted while the law obliges us to keep it. You can also complain to the Spanish Data Protection Agency (www.aepd.es)."
+msgstr "<strong>Ihre Rechte:</strong> Sie können bei der verantwortlichen Stelle Auskunft über Ihre Daten, deren Berichtigung oder die Einschränkung ihrer Verarbeitung verlangen. Solange wir gesetzlich verpflichtet sind, sie aufzubewahren, können sie nicht gelöscht werden. Sie können sich auch bei der spanischen Datenschutzbehörde beschweren (www.aepd.es)."
+
+#. module: myndaris_guest_register
+#. odoo-python
+#: code:addons/myndaris_guest_register/models/guest_traveller.py:0
+msgid "A DNI has eight digits and a letter."
+msgstr "Eine DNI hat acht Ziffern und einen Buchstaben."
+
+#. module: myndaris_guest_register
+#. odoo-python
+#: code:addons/myndaris_guest_register/models/guest_traveller.py:0
+msgid "A NIE has a letter (X, Y or Z), seven digits and another letter."
+msgstr "Eine NIE hat einen Buchstaben (X, Y oder Z), sieben Ziffern und einen weiteren Buchstaben."
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_traveller
+msgid "Accompanying adult"
+msgstr "Begleitende erwachsene Person"
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_overview
+msgid "Add another traveller"
+msgstr "Weitere reisende Person hinzufügen"
+
+#. module: myndaris_guest_register
+#. odoo-python
+#: code:addons/myndaris_guest_register/controllers/main.py:0
+msgid "Add the other travellers, or tick the box to confirm that nobody else is coming."
+msgstr "Fügen Sie die anderen Reisenden hinzu oder bestätigen Sie mit dem Häkchen, dass niemand mehr kommt."
+
+#. module: myndaris_guest_register
+#. odoo-python
+#: code:addons/myndaris_guest_register/models/guest_traveller.py:0
+msgid "Another traveller already has this number."
+msgstr "Diese Nummer ist bereits bei einer anderen Person eingetragen."
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_traveller
+msgid "As it appears on the identity document."
+msgstr "So wie es im Ausweis steht."
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_traveller
+msgid "At least one of these. For children you can use the details of the adult."
+msgstr "Mindestens eine Angabe. Bei Kindern können Sie die Daten der erwachsenen Person verwenden."
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_sign
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_traveller
+msgid "Back to the list"
+msgstr "Zurück zur Liste"
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_thanks
+msgid "Before you arrive"
+msgstr "Vor Ihrer Ankunft"
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_thanks
+msgid "Bring the identity documents of all the travellers: we have to check them on arrival. If something has changed, contact us and we will open the form again."
+msgstr "Bringen Sie die Ausweise aller Reisenden mit: Wir müssen sie bei der Ankunft prüfen. Wenn sich etwas geändert hat, melden Sie sich bei uns, und wir öffnen das Formular wieder."
+
+#. module: myndaris_guest_register
+#: model:ir.model.fields.selection,name:myndaris_guest_register.selection__myndaris_guest_traveller__relationship__sibling
+msgid "Brother or sister"
+msgstr "Bruder oder Schwester"
+
+#. module: myndaris_guest_register
+#. odoo-python
+#: code:addons/myndaris_guest_register/models/guest_traveller.py:0
+msgid "Check the date of birth."
+msgstr "Prüfen Sie das Geburtsdatum."
+
+#. module: myndaris_guest_register
+#. odoo-python
+#: code:addons/myndaris_guest_register/models/guest_traveller.py:0
+msgid "Check the email address."
+msgstr "Prüfen Sie die E-Mail-Adresse."
+
+#. module: myndaris_guest_register
+#. odoo-python
+#: code:addons/myndaris_guest_register/models/guest_traveller.py:0
+msgid "Check the phone number. For other countries, write it with its prefix."
+msgstr "Prüfen Sie die Telefonnummer. Geben Sie sie bei anderen Ländern mit der Ländervorwahl an."
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_stay_summary
+msgid "Check-in:"
+msgstr "Anreise:"
+
+#. module: myndaris_guest_register
+#. odoo-python
+#: code:addons/myndaris_guest_register/models/guest_traveller.py:0
+msgid "Choose an adult of the same stay."
+msgstr "Wählen Sie eine erwachsene Person desselben Aufenthalts."
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_sign
+msgid "Clear"
+msgstr "Löschen"
+
+#. module: myndaris_guest_register
+#: model:ir.model.fields,field_description:myndaris_guest_register.field_myndaris_guest_traveller__is_complete
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_overview
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_stay_view_form
+msgid "Complete"
+msgstr "Vollständig"
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_stay_view_form
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_stay_view_list
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_traveller
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.report_guest_book
+msgid "Contact"
+msgstr "Kontakt"
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_traveller
+msgid "Country of residence"
+msgstr "Wohnsitzland"
+
+#. module: myndaris_guest_register
+#: model:ir.model.fields.selection,name:myndaris_guest_register.selection__myndaris_guest_traveller__document_type__dni
+msgid "DNI (Spanish identity card)"
+msgstr "DNI (spanischer Personalausweis)"
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_traveller
+msgid "Date of birth"
+msgstr "Geburtsdatum"
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_traveller
+msgid "Document number"
+msgstr "Ausweisnummer"
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_overview
+msgid "Edit"
+msgstr "Bearbeiten"
+
+#. module: myndaris_guest_register
+#. odoo-python
+#: code:addons/myndaris_guest_register/wizard/guest_book.py:0
+#: model:ir.model.fields,field_description:myndaris_guest_register.field_myndaris_guest_traveller__email
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_traveller
+msgid "Email"
+msgstr "E-Mail"
+
+#. module: myndaris_guest_register
+#: model:ir.model.fields.selection,name:myndaris_guest_register.selection__myndaris_guest_traveller__sex__female
+msgid "Female"
+msgstr "Weiblich"
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_overview
+msgid "Fill in"
+msgstr "Ausfüllen"
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_traveller
+msgid "Fill in the data of the accompanying adult first and then come back to this form."
+msgstr "Füllen Sie zuerst die Daten der begleitenden erwachsenen Person aus und kommen Sie dann zu diesem Formular zurück."
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_traveller
+msgid "First name"
+msgstr "Vorname"
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_traveller
+msgid "First surname"
+msgstr "Nachname"
+
+#. module: myndaris_guest_register
+#. odoo-python
+#: code:addons/myndaris_guest_register/models/guest_traveller.py:0
+msgid "From the age of fourteen an identity document is necessary."
+msgstr "Ab vierzehn Jahren ist ein Ausweis erforderlich."
+
+#. module: myndaris_guest_register
+#: model:ir.model.fields.selection,name:myndaris_guest_register.selection__myndaris_guest_traveller__relationship__grandchild
+msgid "Grandchild"
+msgstr "Enkelkind"
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_sign
+msgid "Hand the phone to"
+msgstr "Geben Sie das Telefon an"
+
+#. module: myndaris_guest_register
+#. odoo-python
+#: code:addons/myndaris_guest_register/models/guest_stay.py:0
+msgid "Hello! Please fill in the traveller registration for your stay at %(property)s (%(date)s) with this private link: %(link)s"
+msgstr "Guten Tag! Bitte füllen Sie die Anmeldung der Reisenden für Ihren Aufenthalt in %(property)s (%(date)s) über diesen privaten Link aus: %(link)s"
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_traveller
+msgid "Home address"
+msgstr "Wohnanschrift"
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_sign
+msgid "I confirm that my data in this traveller entry form is correct. Sign with your finger inside the box."
+msgstr "Ich bestätige, dass meine Daten in diesem Meldeschein richtig sind. Unterschreiben Sie mit dem Finger im Feld."
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_sign
+msgid "I prefer to sign on arrival"
+msgstr "Ich möchte lieber bei der Ankunft unterschreiben"
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_traveller
+msgid "Identity document"
+msgstr "Ausweisdokument"
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_invalid
+msgid "It may have expired or been replaced by a newer one. Contact your accommodation and ask for a new link."
+msgstr "Er ist möglicherweise abgelaufen oder wurde durch einen neueren ersetzt. Wenden Sie sich an Ihre Unterkunft und bitten Sie um einen neuen Link."
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_traveller
+msgid "Landline (if you have one)"
+msgstr "Festnetz (falls vorhanden)"
+
+#. module: myndaris_guest_register
+#: model:ir.model.fields,field_description:myndaris_guest_register.field_myndaris_guest_stay__lang
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_layout
+msgid "Language"
+msgstr "Sprache"
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_invalid
+msgid "Link not valid"
+msgstr "Link nicht gültig"
+
+#. module: myndaris_guest_register
+#: model:ir.model.fields.selection,name:myndaris_guest_register.selection__myndaris_guest_traveller__sex__male
+msgid "Male"
+msgstr "Männlich"
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_traveller
+msgid "Mobile phone"
+msgstr "Mobiltelefon"
+
+#. module: myndaris_guest_register
+#. odoo-python
+#: code:addons/myndaris_guest_register/wizard/guest_book.py:0
+#: model:ir.model.fields,field_description:myndaris_guest_register.field_myndaris_guest_traveller__nationality_id
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_traveller
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_traveller_view_search
+msgid "Nationality"
+msgstr "Staatsangehörigkeit"
+
+#. module: myndaris_guest_register
+#: model:ir.model.fields.selection,name:myndaris_guest_register.selection__myndaris_guest_traveller__relationship__nephew
+msgid "Nephew or niece"
+msgstr "Neffe oder Nichte"
+
+#. module: myndaris_guest_register
+#: model:ir.model.fields.selection,name:myndaris_guest_register.selection__myndaris_guest_traveller__document_type__none
+msgid "No document (under 14 only)"
+msgstr "Kein Ausweis (unter 14 Jahren)"
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_overview
+msgid "Nobody else is coming: we are"
+msgstr "Es kommt niemand mehr: Wir sind"
+
+#. module: myndaris_guest_register
+#: model:ir.model.fields.selection,name:myndaris_guest_register.selection__myndaris_guest_traveller__relationship__none
+msgid "Not related"
+msgstr "Nicht verwandt"
+
+#. module: myndaris_guest_register
+#. odoo-python
+#: code:addons/myndaris_guest_register/models/guest_traveller.py:0
+msgid "Only Spanish nationals have a DNI. Choose the passport or the TIE / NIE."
+msgstr "Nur spanische Staatsangehörige haben eine DNI. Wählen Sie den Reisepass oder die TIE / NIE."
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_traveller
+msgid "Only for people under 18"
+msgstr "Nur für Personen unter 18 Jahren"
+
+#. module: myndaris_guest_register
+#: model:ir.model.fields.selection,name:myndaris_guest_register.selection__myndaris_guest_property__property_type__other
+#: model:ir.model.fields.selection,name:myndaris_guest_register.selection__myndaris_guest_stay__payment_type__other
+#: model:ir.model.fields.selection,name:myndaris_guest_register.selection__myndaris_guest_traveller__sex__other
+msgid "Other"
+msgstr "Andere"
+
+#. module: myndaris_guest_register
+#: model:ir.model.fields.selection,name:myndaris_guest_register.selection__myndaris_guest_traveller__document_type__other
+msgid "Other identity card (EU)"
+msgstr "Anderer Personalausweis (EU)"
+
+#. module: myndaris_guest_register
+#: model:ir.model.fields.selection,name:myndaris_guest_register.selection__myndaris_guest_traveller__relationship__relative
+msgid "Other relative"
+msgstr "Andere Verwandtschaft"
+
+#. module: myndaris_guest_register
+#. odoo-python
+#: code:addons/myndaris_guest_register/models/guest_traveller.py:0
+#: model:ir.model.fields.selection,name:myndaris_guest_register.selection__myndaris_guest_traveller__document_type__passport
+msgid "Passport"
+msgstr "Reisepass"
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_traveller
+msgid "Personal details"
+msgstr "Persönliche Daten"
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_traveller
+msgid "Please check the fields marked below."
+msgstr "Bitte prüfen Sie die unten markierten Felder."
+
+#. module: myndaris_guest_register
+#. odoo-python
+#: code:addons/myndaris_guest_register/controllers/main.py:0
+msgid "Please fill in this field."
+msgstr "Bitte füllen Sie dieses Feld aus."
+
+#. module: myndaris_guest_register
+#. odoo-python
+#: code:addons/myndaris_guest_register/controllers/main.py:0
+msgid "Please sign inside the box."
+msgstr "Bitte unterschreiben Sie im Feld."
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_property_view_form
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_traveller
+msgid "Postal code"
+msgstr "Postleitzahl"
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_overview
+msgid "Ready?"
+msgstr "Alles fertig?"
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_thanks
+msgid "Registration received"
+msgstr "Anmeldung erhalten"
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_thanks
+msgid "Registration received. Thank you!"
+msgstr "Anmeldung erhalten. Vielen Dank!"
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_traveller
+msgid "Relationship with the adult"
+msgstr "Verwandtschaft mit der erwachsenen Person"
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_traveller
+msgid "Remove this traveller"
+msgstr "Diese Person entfernen"
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_traveller
+msgid "Save and continue"
+msgstr "Speichern und weiter"
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_sign
+msgid "Save the signature"
+msgstr "Unterschrift speichern"
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_traveller
+msgid "Second surname (if you have one)"
+msgstr "Zweiter Nachname (falls vorhanden)"
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_overview
+msgid "Send the registration"
+msgstr "Anmeldung absenden"
+
+#. module: myndaris_guest_register
+#. odoo-python
+#: code:addons/myndaris_guest_register/wizard/guest_book.py:0
+#: model:ir.model.fields,field_description:myndaris_guest_register.field_myndaris_guest_traveller__sex
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_traveller
+msgid "Sex"
+msgstr "Geschlecht"
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_overview
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_thanks
+msgid "Sign"
+msgstr "Unterschreiben"
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_overview
+msgid "Sign again"
+msgstr "Erneut unterschreiben"
+
+#. module: myndaris_guest_register
+#. odoo-python
+#: code:addons/myndaris_guest_register/wizard/guest_book.py:0
+#: model:ir.model.fields,field_description:myndaris_guest_register.field_myndaris_guest_traveller__signature
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_sign
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_traveller_view_form
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.report_guest_book
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.report_guest_entry_form
+msgid "Signature"
+msgstr "Unterschrift"
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_sign
+msgid "Signature box"
+msgstr "Unterschriftsfeld"
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_sign
+msgid "Signature of"
+msgstr "Unterschrift von"
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_overview
+msgid "Signature pending"
+msgstr "Unterschrift fehlt noch"
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_thanks
+msgid "Signatures pending"
+msgstr "Fehlende Unterschriften"
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_overview
+msgid "Some data is missing"
+msgstr "Es fehlen Daten"
+
+#. module: myndaris_guest_register
+#. odoo-python
+#: code:addons/myndaris_guest_register/controllers/main.py:0
+msgid "Some data is missing. Complete the travellers marked below."
+msgstr "Es fehlen Daten. Vervollständigen Sie die unten markierten Reisenden."
+
+#. module: myndaris_guest_register
+#. odoo-python
+#: code:addons/myndaris_guest_register/controllers/main.py:0
+msgid "Some signatures are missing. Everyone over fourteen has to sign."
+msgstr "Es fehlen Unterschriften. Alle Personen über vierzehn Jahre müssen unterschreiben."
+
+#. module: myndaris_guest_register
+#: model:ir.model.fields.selection,name:myndaris_guest_register.selection__myndaris_guest_traveller__relationship__child
+msgid "Son or daughter"
+msgstr "Sohn oder Tochter"
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_overview
+msgid "Spanish law asks us to register everyone who stays with us, children included. Fill it in now and your arrival will be much quicker. It takes about two minutes per person."
+msgstr "Das spanische Gesetz verpflichtet uns, alle Personen zu registrieren, die bei uns übernachten, auch Kinder. Füllen Sie das Formular jetzt aus, dann geht Ihre Ankunft viel schneller. Es dauert etwa zwei Minuten pro Person."
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_traveller
+msgid "Street, number and floor"
+msgstr "Straße, Hausnummer und Stockwerk"
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_traveller
+msgid "Support number (only DNI and TIE)"
+msgstr "Kartennummer (número de soporte, nur DNI und TIE)"
+
+#. module: myndaris_guest_register
+#: model:ir.model.fields.selection,name:myndaris_guest_register.selection__myndaris_guest_traveller__document_type__tie
+msgid "TIE / NIE (residence in Spain)"
+msgstr "TIE / NIE (Wohnsitz in Spanien)"
+
+#. module: myndaris_guest_register
+#. odoo-python
+#: code:addons/myndaris_guest_register/models/guest_traveller.py:0
+msgid "The final letter does not match the number. Check it."
+msgstr "Der letzte Buchstabe passt nicht zur Nummer. Bitte prüfen Sie ihn."
+
+#. module: myndaris_guest_register
+#. odoo-python
+#: code:addons/myndaris_guest_register/models/guest_traveller.py:0
+msgid "The support number of a DNI has three letters and six digits."
+msgstr "Die Kartennummer (número de soporte) einer DNI hat drei Buchstaben und sechs Ziffern."
+
+#. module: myndaris_guest_register
+#. odoo-python
+#: code:addons/myndaris_guest_register/models/guest_traveller.py:0
+msgid "The support number of a TIE has the letter E and eight digits."
+msgstr "Die Kartennummer (número de soporte) einer TIE hat den Buchstaben E und acht Ziffern."
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_invalid
+msgid "This link is not valid"
+msgstr "Dieser Link ist nicht gültig"
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_traveller
+msgid "Town or city"
+msgstr "Ort"
+
+#. module: myndaris_guest_register
+#: model:ir.model,name:myndaris_guest_register.model_myndaris_guest_traveller
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_overview
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_stay_view_search
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_traveller
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_traveller_view_form
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_traveller_view_search
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.report_guest_book
+msgid "Traveller"
+msgstr "Reisende Person"
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_overview
+msgid "Traveller registration"
+msgstr "Anmeldung der Reisenden"
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_traveller
+msgid "Type of document"
+msgstr "Art des Ausweises"
+
+#. module: myndaris_guest_register
+#: model:ir.model.fields.selection,name:myndaris_guest_register.selection__myndaris_guest_traveller__relationship__ward
+msgid "Under legal guardianship"
+msgstr "Unter gesetzlicher Vormundschaft"
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_traveller
+msgid "We have copied the address and contact details of the first traveller. Change them if they are different."
+msgstr "Wir haben die Anschrift und die Kontaktdaten der ersten Person übernommen. Ändern Sie sie, wenn sie abweichen."
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_traveller
+msgid "We only need the numbers. Never send us a photo or a copy of your document."
+msgstr "Wir brauchen nur die Nummern. Schicken Sie uns nie ein Foto oder eine Kopie Ihres Ausweises."
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_privacy
+msgid "Why do we ask for this data? Privacy notice"
+msgstr "Warum fragen wir nach diesen Daten? Datenschutzhinweis"
+
+#. module: myndaris_guest_register
+#. odoo-python
+#: code:addons/myndaris_guest_register/models/guest_traveller.py:0
+msgid "Write at least a phone number or an email address."
+msgstr "Geben Sie mindestens eine Telefonnummer oder eine E-Mail-Adresse an."
+
+#. module: myndaris_guest_register
+#. odoo-python
+#: code:addons/myndaris_guest_register/models/guest_traveller.py:0
+msgid "Write only the letters and digits of the document number."
+msgstr "Geben Sie nur die Buchstaben und Ziffern der Ausweisnummer an."
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_traveller
+msgid "Yes, delete the data of this traveller"
+msgstr "Ja, die Daten dieser Person löschen"
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_overview
+msgid "You can send the form now. The missing signatures can be given later with this same link or on arrival."
+msgstr "Sie können das Formular jetzt absenden. Die fehlenden Unterschriften können später über denselben Link oder bei der Ankunft geleistet werden."
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_thanks
+msgid "You can sign now or on arrival."
+msgstr "Sie können jetzt oder bei der Ankunft unterschreiben."
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_sign
+msgid "Your browser cannot show the signature box. You can sign on arrival."
+msgstr "Ihr Browser kann das Unterschriftsfeld nicht anzeigen. Sie können bei der Ankunft unterschreiben."
+
+#. module: myndaris_guest_register
+#: model:mail.template,subject:myndaris_guest_register.mail_template_guest_link
+msgid "Your stay at {{ object.property_id.name }}: traveller registration"
+msgstr "Ihr Aufenthalt in {{ object.property_id.name }}: Anmeldung der Reisenden"
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_privacy
+msgid "months from the end of the stay. Then it is deleted."
+msgstr "Monate ab dem Ende des Aufenthalts. Danach werden sie gelöscht."
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_overview
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_stay_view_kanban
+msgid "of"
+msgstr "von"
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_overview
+msgid "travellers completed"
+msgstr "Reisenden vollständig"

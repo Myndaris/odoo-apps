@@ -1,0 +1,387 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Light page of its own: the layout and the styles of the website would load analytics, other
+         scripts and the fonts of Google, and the address of these pages is private. -->
+    <template id="guest_layout" name="Guest Register: Page">
+        <t t-set="html_data" t-value="{'lang': lang.replace('_', '-')}"/>
+        <t t-set="title" t-value="'%s | %s' % (page_title, guest_property.name or website.name)"/>
+        <t t-set="x_icon" t-value="website.image_url(website, 'favicon')"/>
+        <t t-set="body_classname" t-value="'o_guest_register'"/>
+        <t t-set="head">
+            <meta name="viewport" content="width=device-width, initial-scale=1"/>
+            <meta name="robots" content="noindex, nofollow"/>
+            <meta name="referrer" content="no-referrer"/>
+            <t t-call-assets="myndaris_guest_register.assets_guest_form"/>
+        </t>
+        <t t-call="web.layout">
+            <header class="o_guest_header">
+                <div class="container d-flex align-items-center justify-content-between gap-3 py-2">
+                    <img t-if="website.logo" t-att-src="website.image_url(website, 'logo')" t-att-alt="website.name"/>
+                    <strong t-else="" t-out="website.name"/>
+                    <details t-if="len(languages) &gt; 1">
+                        <summary aria-label="Language"><t t-out="''.join(language['name'] for language in languages if language['code'] == lang) or lang"/></summary>
+                        <ul>
+                            <li t-foreach="languages" t-as="language">
+                                <a t-att-href="language['url']"
+                                   t-att-lang="language['code'].replace('_', '-')"
+                                   t-att-aria-current="'true' if language['code'] == lang else None"
+                                   t-out="language['name']"/>
+                            </li>
+                        </ul>
+                    </details>
+                </div>
+            </header>
+            <main class="container px-3 py-4">
+                <t t-out="0"/>
+                <t t-if="guest_property" t-call="myndaris_guest_register.guest_privacy"/>
+                <p t-if="guest_property.show_credit" class="mt-4 mb-0 text-center small">
+                    <a href="https://myndaris.com/" target="_blank" rel="nofollow noopener" t-translation="off">Powered by Myndaris</a>
+                </p>
+            </main>
+        </t>
+    </template>
+
+    <template id="guest_stay_summary" name="Guest Register: Stay">
+        <h1 class="h3 mb-1" t-out="guest_property.name"/>
+        <p class="text-muted mb-3">
+            <t t-if="guest_property._get_address()"><t t-out="guest_property._get_address()"/><br/></t>
+            Check-in: <t t-out="stay._get_moment_text(stay.checkin)"/><br/>
+            Check-out: <t t-out="stay._get_moment_text(stay.checkout)"/>
+        </p>
+    </template>
+
+    <!-- General Data Protection Regulation, article 13. The data kept by legal obligation cannot be
+         erased (17.3.b), but its use can be limited (18), and the notice says whether giving it is
+         compulsory and what happens otherwise (13.2.e). -->
+    <template id="guest_privacy" name="Guest Register: Privacy Notice">
+        <t t-set="holder" t-value="guest_property.partner_id or guest_property.company_id.partner_id"/>
+        <details class="o_guest_card mt-4">
+            <summary class="fw-bold">Why do we ask for this data? Privacy notice</summary>
+            <p t-if="guest_property.privacy_note" class="o_guest_text mt-3 mb-0" t-out="guest_property.privacy_note"/>
+            <div t-else="" class="mt-3">
+                <p><strong>Who is responsible:</strong> <t t-out="holder.name"/><t t-if="holder.vat"> (<t t-out="holder.vat"/>)</t><t t-if="holder.email">, <t t-out="holder.email"/></t>.</p>
+                <p><strong>Why:</strong> in Spain, accommodation providers must register their travellers and communicate their data to the authorities (Royal Decree 933/2021). The legal basis is the fulfilment of a legal obligation, article 6.1.c of the General Data Protection Regulation.</p>
+                <p><strong>Do you have to give it?</strong> Yes. The law obliges us to ask for it and, without it, we cannot complete your check-in.</p>
+                <p><strong>Who receives it:</strong> the competent security authorities in Spain. It is not used for advertising.</p>
+                <p><strong>How long it is kept:</strong> <t t-out="guest_property.retention_months"/> months from the end of the stay. Then it is deleted.</p>
+                <p class="mb-0"><strong>Your rights:</strong> you can ask the person responsible to see or correct your data, or to limit its use. It cannot be deleted while the law obliges us to keep it. You can also complain to the Spanish Data Protection Agency (www.aepd.es).</p>
+            </div>
+        </details>
+    </template>
+
+    <!-- List of travellers -->
+    <template id="guest_overview" name="Guest Register: Travellers">
+        <t t-set="page_title">Traveller registration</t>
+        <t t-call="myndaris_guest_register.guest_layout">
+            <t t-call="myndaris_guest_register.guest_stay_summary"/>
+            <div t-if="error" class="alert alert-danger" role="alert" t-out="error"/>
+            <section class="o_guest_card mb-3">
+                <h2 class="h5">Traveller registration</h2>
+                <p>Spanish law asks us to register everyone who stays with us, children included. Fill it in now and your arrival will be much quicker. It takes about two minutes per person.</p>
+                <div class="o_guest_progress" aria-hidden="true"><div t-attf-style="width: {{progress}}%"/></div>
+                <p class="mt-2 mb-0"><strong><t t-out="done"/> of <t t-out="total"/></strong> travellers completed</p>
+            </section>
+            <ol class="list-unstyled mb-3">
+                <li t-foreach="rows" t-as="row" class="o_guest_card d-flex flex-wrap align-items-center gap-3 mb-2">
+                    <t t-set="traveller" t-value="row['traveller']"/>
+                    <span t-attf-class="o_guest_number {{'is-complete' if row['state'] == 'complete' else 'is-pending'}}" aria-hidden="true" t-out="row_index + 1"/>
+                    <div class="o_guest_traveller">
+                        <strong class="d-block text-break" t-out="traveller.name"/>
+                        <span t-if="row['state'] == 'complete'" class="me-2">Complete</span>
+                        <span t-elif="row['state'] == 'unsigned'">Signature pending</span>
+                        <span t-else="" class="text-danger">Some data is missing</span>
+                        <a t-if="row['state'] == 'complete' and traveller.signature_state == 'signed'" class="d-inline-block py-1" t-attf-href="{{base_url}}/traveller/{{traveller.id}}/sign">Sign again<span class="visually-hidden"> <t t-out="traveller.name"/></span></a>
+                    </div>
+                    <div class="d-flex gap-2">
+                        <a t-if="row['state'] == 'unsigned'" class="btn btn-primary d-inline-flex align-items-center" t-attf-href="{{base_url}}/traveller/{{traveller.id}}/sign">Sign</a>
+                        <a class="btn btn-outline-secondary d-inline-flex align-items-center" t-attf-href="{{base_url}}/traveller/{{traveller.id}}">Edit<span class="visually-hidden"> <t t-out="traveller.name"/></span></a>
+                    </div>
+                </li>
+                <li t-foreach="empty_rows" t-as="empty_number" class="o_guest_card d-flex align-items-center gap-3 mb-2">
+                    <span class="o_guest_number" aria-hidden="true" t-out="empty_number"/>
+                    <div class="flex-grow-1">
+                        <strong class="d-block">Traveller <t t-out="empty_number"/></strong>
+                        <span class="text-muted">To fill in</span>
+                    </div>
+                    <a t-if="empty_number_first" class="btn btn-primary d-inline-flex align-items-center" t-attf-href="{{base_url}}/traveller">Fill in</a>
+                </li>
+            </ol>
+            <p t-if="can_add and not empty_rows"><a class="btn btn-link px-0" t-attf-href="{{base_url}}/traveller">Add another traveller</a></p>
+            <section t-if="can_send" class="o_guest_card">
+                <h2 class="h5">Ready?</h2>
+                <form t-attf-action="{{base_url}}/send" method="post">
+                    <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                    <div t-if="empty_rows" class="form-check mb-3">
+                        <input type="checkbox" class="form-check-input" id="guest_fewer" name="fewer" value="1"/>
+                        <label class="form-check-label" for="guest_fewer">Nobody else is coming: we are <t t-out="done"/>, not <t t-out="total"/>.</label>
+                    </div>
+                    <p t-if="any(row['state'] == 'unsigned' for row in rows) and guest_property.allow_late_signature">You can send the form now. The missing signatures can be given later with this same link or on arrival.</p>
+                    <button type="submit" class="btn btn-primary w-100">Send the registration</button>
+                </form>
+            </section>
+        </t>
+    </template>
+
+    <template id="guest_input" name="Guest Register: Text Field">
+        <div t-attf-class="mb-3 {{css or ''}}">
+            <label class="form-label" t-attf-for="guest_{{name}}"><t t-out="label"/></label>
+            <input t-att-type="type or 'text'" t-att-name="name" t-attf-id="guest_{{name}}"
+                   t-att-maxlength="max_length.get(name)"
+                   t-att-min="min_value" t-att-max="max_value"
+                   t-att-inputmode="inputmode"
+                   t-att-autocomplete="autocomplete if is_first and autocomplete else 'off'"
+                   t-att-autocapitalize="capitalize"
+                   t-attf-class="form-control {{'is-invalid' if errors.get(name) else ''}}"
+                   t-att-aria-invalid="'true' if errors.get(name) else None"
+                   t-att-aria-describedby="' '.join(filter(None, [errors.get(name) and 'guest_%s_error' % name, hint and 'guest_%s_hint' % name])) or None"
+                   t-att-value="values.get(name) or None"/>
+            <div t-if="errors.get(name)" class="invalid-feedback" t-attf-id="guest_{{name}}_error" t-out="errors[name]"/>
+            <div t-if="hint" class="form-text" t-attf-id="guest_{{name}}_hint"><t t-out="hint"/></div>
+        </div>
+    </template>
+
+    <template id="guest_select" name="Guest Register: List Field">
+        <div t-attf-class="mb-3 {{css or ''}}">
+            <label class="form-label" t-attf-for="guest_{{name}}"><t t-out="label"/></label>
+            <select t-att-name="name" t-attf-id="guest_{{name}}"
+                    t-att-autocomplete="autocomplete if is_first and autocomplete else 'off'"
+                    t-attf-class="form-select {{'is-invalid' if errors.get(name) else ''}}"
+                    t-att-aria-invalid="'true' if errors.get(name) else None"
+                    t-att-aria-describedby="'guest_%s_error' % name if errors.get(name) else None">
+                <option value="">Choose…</option>
+                <option t-foreach="choices" t-as="choice" t-att-value="choice[0]"
+                        t-att-selected="'selected' if choice[0] == values.get(name) else None" t-out="choice[1]"/>
+            </select>
+            <div t-if="errors.get(name)" class="invalid-feedback" t-attf-id="guest_{{name}}_error" t-out="errors[name]"/>
+        </div>
+    </template>
+
+    <!-- Data of one traveller -->
+    <template id="guest_traveller" name="Guest Register: Traveller">
+        <t t-set="page_title">Traveller <t t-out="number"/></t>
+        <t t-set="country_choices" t-value="[(country.id, country.name) for country in countries]"/>
+        <t t-set="hint" t-value="False"/>
+        <t t-set="css" t-value="False"/>
+        <t t-set="type" t-value="False"/>
+        <t t-set="inputmode" t-value="None"/>
+        <t t-set="capitalize" t-value="None"/>
+        <t t-set="autocomplete" t-value="False"/>
+        <t t-set="min_value" t-value="None"/>
+        <t t-set="max_value" t-value="None"/>
+        <t t-call="myndaris_guest_register.guest_layout">
+            <p class="mb-2"><a t-att-href="base_url">Back to the list</a></p>
+            <h1 class="h3 mb-3">Traveller <t t-out="number"/></h1>
+            <div t-if="errors" class="alert alert-danger" role="alert">Please check the fields marked below.</div>
+            <form t-attf-action="{{base_url}}/traveller{{'/%s' % traveller.id if traveller else ''}}" method="post"
+                  data-guest-form="traveller" t-att-data-checkin="checkin_day" novalidate="novalidate">
+                <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+
+                <section class="o_guest_card mb-3">
+                    <h2 class="h5 mb-3">Personal details</h2>
+                    <div class="row">
+                        <t t-set="css" t-value="'col-12'"/>
+                        <t t-set="capitalize" t-value="'words'"/>
+                        <t t-set="name" t-value="'first_name'"/>
+                        <t t-set="label">First name</t>
+                        <t t-set="autocomplete" t-value="'given-name'"/>
+                        <t t-set="hint">As it appears on the identity document.</t>
+                        <t t-call="myndaris_guest_register.guest_input"/>
+                        <t t-set="css" t-value="'col-sm-6'"/>
+                        <t t-set="hint" t-value="False"/>
+                        <t t-set="name" t-value="'surname1'"/>
+                        <t t-set="label">First surname</t>
+                        <t t-set="autocomplete" t-value="'family-name'"/>
+                        <t t-call="myndaris_guest_register.guest_input"/>
+                        <t t-set="name" t-value="'surname2'"/>
+                        <t t-set="label">Second surname (if you have one)</t>
+                        <t t-set="autocomplete" t-value="False"/>
+                        <t t-call="myndaris_guest_register.guest_input"/>
+                        <t t-set="capitalize" t-value="None"/>
+                        <t t-set="name" t-value="'birth_date'"/>
+                        <t t-set="label">Date of birth</t>
+                        <t t-set="type" t-value="'date'"/>
+                        <t t-set="min_value" t-value="'1900-01-01'"/>
+                        <t t-set="max_value" t-value="today"/>
+                        <t t-set="autocomplete" t-value="'bday'"/>
+                        <t t-call="myndaris_guest_register.guest_input"/>
+                        <t t-set="type" t-value="False"/>
+                        <t t-set="min_value" t-value="None"/>
+                        <t t-set="max_value" t-value="None"/>
+                        <t t-set="name" t-value="'sex'"/>
+                        <t t-set="label">Sex</t>
+                        <t t-set="choices" t-value="options['sex']"/>
+                        <t t-set="autocomplete" t-value="False"/>
+                        <t t-call="myndaris_guest_register.guest_select"/>
+                        <t t-set="css" t-value="'col-12'"/>
+                        <t t-set="name" t-value="'nationality_id'"/>
+                        <t t-set="label">Nationality</t>
+                        <t t-set="choices" t-value="country_choices"/>
+                        <t t-call="myndaris_guest_register.guest_select"/>
+                    </div>
+                    <div data-guest-block="minor" class="border-top pt-3">
+                        <h3 class="h6">Only for people under 18</h3>
+                        <p t-if="not adults">Fill in the data of the accompanying adult first and then come back to this form.</p>
+                        <div class="row">
+                            <t t-set="css" t-value="'col-sm-6'"/>
+                            <t t-set="name" t-value="'relationship'"/>
+                            <t t-set="label">Relationship with the adult</t>
+                            <t t-set="choices" t-value="options['relationship']"/>
+                            <t t-call="myndaris_guest_register.guest_select"/>
+                            <t t-set="name" t-value="'guardian_id'"/>
+                            <t t-set="label">Accompanying adult</t>
+                            <t t-set="choices" t-value="[(adult.id, adult.name) for adult in adults]"/>
+                            <t t-call="myndaris_guest_register.guest_select"/>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="o_guest_card mb-3">
+                    <h2 class="h5">Identity document</h2>
+                    <p class="text-muted">We only need the numbers. Never send us a photo or a copy of your document.</p>
+                    <t t-set="css" t-value="False"/>
+                    <t t-set="name" t-value="'document_type'"/>
+                    <t t-set="label">Type of document</t>
+                    <t t-set="choices" t-value="options['document_type']"/>
+                    <t t-call="myndaris_guest_register.guest_select"/>
+                    <div data-guest-block="number">
+                        <t t-set="capitalize" t-value="'characters'"/>
+                        <t t-set="name" t-value="'document_number'"/>
+                        <t t-set="label">Document number</t>
+                        <t t-call="myndaris_guest_register.guest_input"/>
+                    </div>
+                    <div t-if="needs_support" data-guest-block="support">
+                        <t t-set="name" t-value="'support_number'"/>
+                        <t t-set="label">Support number (only DNI and TIE)</t>
+                        <t t-set="hint"><span data-guest-block="support-dni">DNI: three letters and six digits, for example ABC123456. It is printed on the card, on the side of the photo. </span><span data-guest-block="support-tie">TIE: the letter E and eight digits, for example E12345678. It is printed on the card.</span></t>
+                        <t t-call="myndaris_guest_register.guest_input"/>
+                        <t t-set="hint" t-value="False"/>
+                    </div>
+                </section>
+
+                <section class="o_guest_card mb-3">
+                    <h2 class="h5">Home address</h2>
+                    <p t-if="not is_first" class="text-muted">We have copied the address and contact details of the first traveller. Change them if they are different.</p>
+                    <div class="row">
+                        <t t-set="capitalize" t-value="None"/>
+                        <t t-set="css" t-value="'col-12'"/>
+                        <t t-set="name" t-value="'country_id'"/>
+                        <t t-set="label">Country of residence</t>
+                        <t t-set="choices" t-value="country_choices"/>
+                        <t t-call="myndaris_guest_register.guest_select"/>
+                        <t t-set="name" t-value="'street'"/>
+                        <t t-set="label">Street, number and floor</t>
+                        <t t-set="autocomplete" t-value="'street-address'"/>
+                        <t t-call="myndaris_guest_register.guest_input"/>
+                        <t t-set="css" t-value="'col-sm-5'"/>
+                        <t t-set="name" t-value="'zip'"/>
+                        <t t-set="label">Postal code</t>
+                        <t t-set="autocomplete" t-value="'postal-code'"/>
+                        <t t-call="myndaris_guest_register.guest_input"/>
+                        <t t-set="css" t-value="'col-sm-7'"/>
+                        <t t-set="name" t-value="'city'"/>
+                        <t t-set="label">Town or city</t>
+                        <t t-set="autocomplete" t-value="'address-level2'"/>
+                        <t t-call="myndaris_guest_register.guest_input"/>
+                    </div>
+                </section>
+
+                <section class="o_guest_card mb-3">
+                    <h2 class="h5">Contact</h2>
+                    <p class="text-muted">At least one of these. For children you can use the details of the adult.</p>
+                    <div class="row">
+                        <t t-set="css" t-value="'col-sm-6'"/>
+                        <t t-set="type" t-value="'tel'"/>
+                        <t t-set="name" t-value="'mobile'"/>
+                        <t t-set="label">Mobile phone</t>
+                        <t t-set="autocomplete" t-value="'tel'"/>
+                        <t t-call="myndaris_guest_register.guest_input"/>
+                        <t t-set="name" t-value="'phone'"/>
+                        <t t-set="label">Landline (if you have one)</t>
+                        <t t-set="autocomplete" t-value="False"/>
+                        <t t-call="myndaris_guest_register.guest_input"/>
+                        <t t-set="css" t-value="'col-12'"/>
+                        <t t-set="type" t-value="'email'"/>
+                        <t t-set="name" t-value="'email'"/>
+                        <t t-set="label">Email</t>
+                        <t t-set="autocomplete" t-value="'email'"/>
+                        <t t-call="myndaris_guest_register.guest_input"/>
+                    </div>
+                </section>
+
+                <button type="submit" class="btn btn-primary w-100">Save and continue</button>
+            </form>
+            <details t-if="traveller" class="mt-4 text-center">
+                <summary>Remove this traveller</summary>
+                <form t-attf-action="{{base_url}}/traveller/{{traveller.id}}/remove" method="post" class="mt-3">
+                    <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                    <button type="submit" class="btn btn-danger">Yes, delete the data of this traveller</button>
+                </form>
+            </details>
+        </t>
+    </template>
+
+    <!-- Signature -->
+    <template id="guest_sign" name="Guest Register: Signature">
+        <t t-set="page_title">Signature</t>
+        <t t-call="myndaris_guest_register.guest_layout">
+            <p class="mb-2"><a t-att-href="base_url">Back to the list</a></p>
+            <h1 class="h3 mb-3">Signature of <t t-out="traveller.name"/></h1>
+            <div t-if="error" class="alert alert-danger" role="alert" t-out="error"/>
+            <noscript><p class="alert alert-warning">Your browser cannot show the signature box. You can sign on arrival.</p></noscript>
+            <p>Hand the phone to <strong t-out="traveller.name"/>: everyone signs for themselves.</p>
+            <form t-attf-action="{{base_url}}/traveller/{{traveller.id}}/sign" method="post" class="o_guest_card" data-guest-form="signature">
+                <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                <input type="hidden" name="signature"/>
+                <p id="guest_signature_help">I confirm that my data in this traveller entry form is correct. Sign with your finger inside the box.</p>
+                <canvas class="o_guest_signature" role="img" aria-label="Signature box" aria-describedby="guest_signature_help"/>
+                <div class="d-flex flex-wrap justify-content-between gap-2 mt-3">
+                    <button type="button" class="btn btn-outline-secondary" data-guest-clear="1">Clear</button>
+                    <button type="submit" class="btn btn-primary flex-grow-1">Save the signature</button>
+                </div>
+            </form>
+            <p t-if="guest_property.allow_late_signature and stay.state == 'waiting' and not traveller.signature" class="mt-3 text-center">
+                <a t-att-href="base_url">I prefer to sign on arrival</a>
+            </p>
+        </t>
+    </template>
+
+    <!-- The form has been sent -->
+    <template id="guest_thanks" name="Guest Register: Sent">
+        <t t-set="page_title">Registration received</t>
+        <t t-call="myndaris_guest_register.guest_layout">
+            <t t-call="myndaris_guest_register.guest_stay_summary"/>
+            <section class="o_guest_card mb-3">
+                <div class="d-flex align-items-center gap-3 mb-2">
+                    <span class="o_guest_number is-complete" aria-hidden="true">✓</span>
+                    <h2 class="h5 mb-0">Registration received. Thank you!</h2>
+                </div>
+                <p class="mb-0">Bring the identity documents of all the travellers: we have to check them on arrival. If something has changed, contact us and we will open the form again.</p>
+            </section>
+            <section t-if="unsigned" class="o_guest_card mb-3">
+                <h2 class="h5">Signatures pending</h2>
+                <p>You can sign now or on arrival.</p>
+                <div t-foreach="unsigned" t-as="traveller" class="d-flex align-items-center justify-content-between gap-3 mb-2">
+                    <span class="text-break" t-out="traveller.first_name"/>
+                    <a class="btn btn-primary d-inline-flex align-items-center" t-attf-href="{{base_url}}/traveller/{{traveller.id}}/sign">Sign<span class="visually-hidden"> <t t-out="traveller.first_name"/></span></a>
+                </div>
+            </section>
+            <section t-if="guest_property.guest_message" class="o_guest_card">
+                <h2 class="h5">Before you arrive</h2>
+                <p class="o_guest_text mb-0" t-out="guest_property.guest_message"/>
+            </section>
+        </t>
+    </template>
+
+    <!-- Wrong, expired or cancelled link -->
+    <template id="guest_invalid" name="Guest Register: Link not Valid">
+        <t t-set="page_title">Link not valid</t>
+        <t t-call="myndaris_guest_register.guest_layout">
+            <section class="o_guest_card text-center">
+                <h1 class="h4">This link is not valid</h1>
+                <p class="mb-0">It may have expired or been replaced by a newer one. Contact your accommodation and ask for a new link.</p>
+            </section>
+        </t>
+    </template>
+
+</odoo>

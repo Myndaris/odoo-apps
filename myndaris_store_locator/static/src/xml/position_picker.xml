@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="myndaris_store_locator.PositionPicker">
+        <div class="o_myndaris_position_picker">
+            <div t-if="!this.props.readonly" class="d-flex flex-wrap gap-2 mb-2">
+                <button t-if="!this.state.open" type="button" class="btn btn-secondary" t-on-click="this.openMap">
+                    <i class="fa fa-map-marker me-1" aria-hidden="true"/>Choose on the map
+                </button>
+                <button type="button" class="btn btn-secondary" t-att-disabled="this.state.locating" t-on-click="this.useMyPosition">
+                    <i class="fa fa-crosshairs me-1" aria-hidden="true"/>I am in the store: use my position
+                </button>
+            </div>
+            <t t-if="this.state.open">
+                <p class="text-muted small mb-2">Zoom in and click on the exact place. You can drag the pin to correct it.</p>
+                <div class="o_myndaris_position_map border rounded" t-ref="map"/>
+            </t>
+        </div>
+    </t>
+
+</templates>
