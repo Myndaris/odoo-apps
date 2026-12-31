@@ -1,0 +1,28 @@
+// The page is drawn at the width of a real phone and then reduced.
+$o-myndaris-bio-phone-width: 390px;
+$o-myndaris-bio-phone-height: 800px;
+$o-myndaris-bio-scale: 0.74;
+
+.o_myndaris_bio_preview {
+    width: calc(#{$o-myndaris-bio-phone-width * $o-myndaris-bio-scale} + 20px);
+    height: calc(#{$o-myndaris-bio-phone-height * $o-myndaris-bio-scale} + 20px);
+    margin: 0 auto;
+    overflow: hidden;
+    border: 10px solid #1f2430;
+    border-radius: 38px;
+    background-color: $o-view-background-color;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.18);
+
+    iframe {
+        display: block;
+        width: $o-myndaris-bio-phone-width;
+        height: $o-myndaris-bio-phone-height;
+        border: 0;
+        transform: scale($o-myndaris-bio-scale);
+        transform-origin: 0 0;
+    }
+
+    .o_myndaris_bio_preview_empty {
+        height: 100%;
+    }
+}

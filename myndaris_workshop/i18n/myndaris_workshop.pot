@@ -1,0 +1,2951 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* myndaris_workshop
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0-20261203\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-31 16:40+0000\n"
+"PO-Revision-Date: 2026-12-31 16:40+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: myndaris_workshop
+#. odoo-python
+#: code:addons/myndaris_workshop/models/workshop_order.py:0
+msgid "%(duration)s from the delivery"
+msgstr ""
+
+#. module: myndaris_workshop
+#. odoo-python
+#: code:addons/myndaris_workshop/models/workshop_order.py:0
+msgid "%(duration)s or %(distance)s from the delivery"
+msgstr ""
+
+#. module: myndaris_workshop
+#. odoo-python
+#: code:addons/myndaris_workshop/models/workshop_order.py:0
+msgid "%s days"
+msgstr ""
+
+#. module: myndaris_workshop
+#. odoo-python
+#: code:addons/myndaris_workshop/models/workshop_order.py:0
+msgid "%s has no email address. Add it, or tell them by phone."
+msgstr ""
+
+#. module: myndaris_workshop
+#. odoo-python
+#: code:addons/myndaris_workshop/models/workshop_order.py:0
+msgid "%s is not a photo. Use JPG, PNG or WEBP images."
+msgstr ""
+
+#. module: myndaris_workshop
+#. odoo-python
+#: code:addons/myndaris_workshop/models/workshop_order.py:0
+msgid "%s months"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:ir.actions.report,print_report_name:myndaris_workshop.action_report_workshop_receipt
+msgid ""
+"'Deposit receipt %s - %s' % (object.name.replace('/', '-'), "
+"object.license_plate)"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model_terms:ir.ui.view,arch_db:myndaris_workshop.workshop_order_view_form
+msgid "). Check it."
+msgstr ""
+
+#. module: myndaris_workshop
+#: model_terms:ir.ui.view,arch_db:myndaris_workshop.report_workshop_receipt_document
+msgid ", taxes included"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model_terms:ir.ui.view,arch_db:myndaris_workshop.report_workshop_receipt_document
+msgid ", taxes included, as in the estimate"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model_terms:ir.ui.view,arch_db:myndaris_workshop.workshop_order_view_form
+msgid ""
+". If the customer comes back for the same fault, tick \"Warranty Repair\" "
+"below."
+msgstr ""
+
+#. module: myndaris_workshop
+#: model_terms:ir.ui.view,arch_db:myndaris_workshop.workshop_reminders_page
+msgid ". If you change your mind, tell the workshop."
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:mail.template,body_html:myndaris_workshop.mail_template_workshop_ready
+msgid ""
+"<div style=\"margin: 0px; padding: 0px; font-size: 13px;\">\n"
+"    <p>Hello <t t-out=\"object.partner_id.name or ''\">Marc Demo</t>,</p>\n"
+"    <p>Good news: your vehicle <strong t-out=\"object.vehicle_id.display_name or ''\">1234 ABC · Norden Ibex</strong> is ready and you can collect it.</p>\n"
+"    <p>Please bring the deposit receipt <strong t-out=\"object.name or ''\">WO/2027/0001</strong>. If you do not have it, bring an identity document.</p>\n"
+"    <p t-if=\"object.recommendations\" style=\"white-space: pre-line;\">Recommendations for your next visit: <t t-out=\"object.recommendations\">The rear tyres are worn.</t></p>\n"
+"    <p>\n"
+"        <t t-out=\"object.company_id.name or ''\">Your workshop</t>\n"
+"        <t t-if=\"object.company_id.phone\"><br/><t t-out=\"object.company_id.phone\">+34 600 000 000</t></t>\n"
+"    </p>\n"
+"</div>\n"
+"        "
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:mail.template,body_html:myndaris_workshop.mail_template_service_reminder
+msgid ""
+"<div style=\"margin: 0px; padding: 0px; font-size: 13px;\">\n"
+"    <p>Hello <t t-out=\"object.partner_id.name or ''\">Marc Demo</t>,</p>\n"
+"    <p>The next service of your vehicle <strong t-out=\"object.display_name or ''\">1234 ABC · Norden Ibex</strong> is planned for <strong t-out=\"format_date(object.next_service_date) or ''\">January 15, 2027</strong><t t-if=\"object.next_service_odometer\"> or at <t t-out=\"object.next_service_odometer\">90000</t> <t t-out=\"object.odometer_unit\">km</t></t>.</p>\n"
+"    <p>Reply to this email or call us to book a day.</p>\n"
+"    <p>\n"
+"        <t t-out=\"object.company_id.name or ''\">Your workshop</t>\n"
+"        <t t-if=\"object.company_id.phone\"><br/><t t-out=\"object.company_id.phone\">+34 600 000 000</t></t>\n"
+"    </p>\n"
+"    <p style=\"font-size: 12px; color: #666666;\">You receive this email because you accepted our reminders. <a t-att-href=\"object._get_reminder_url()\">Stop the reminders</a></p>\n"
+"</div>\n"
+"        "
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:mail.template,body_html:myndaris_workshop.mail_template_workshop_receipt
+msgid ""
+"<div style=\"margin: 0px; padding: 0px; font-size: 13px;\">\n"
+"    <p>Hello <t t-out=\"object.partner_id.name or ''\">Marc Demo</t>,</p>\n"
+"    <p>We have received your vehicle <strong t-out=\"object.vehicle_id.display_name or ''\">1234 ABC · Norden Ibex</strong>. The deposit receipt is attached: keep it, because you need it to collect the vehicle.</p>\n"
+"    <p t-if=\"object.date_promised\">Expected delivery: <strong t-out=\"format_date(object.date_promised) or ''\">January 15, 2027</strong>.</p>\n"
+"    <p>We will tell you as soon as there is news.</p>\n"
+"    <p t-out=\"object.company_id.name or ''\">Your workshop</p>\n"
+"</div>\n"
+"        "
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:mail.template,body_html:myndaris_workshop.mail_template_inspection_reminder
+msgid ""
+"<div style=\"margin: 0px; padding: 0px; font-size: 13px;\">\n"
+"    <p>Hello <t t-out=\"object.partner_id.name or ''\">Marc Demo</t>,</p>\n"
+"    <p>Your vehicle <strong t-out=\"object.display_name or ''\">1234 ABC · Norden Ibex</strong> has to pass its official inspection before <strong t-out=\"format_date(object.next_inspection_date) or ''\">January 15, 2027</strong>.</p>\n"
+"    <p>If you want, we can check it first. Reply to this email or call us to book a day.</p>\n"
+"    <p>\n"
+"        <t t-out=\"object.company_id.name or ''\">Your workshop</t>\n"
+"        <t t-if=\"object.company_id.phone\"><br/><t t-out=\"object.company_id.phone\">+34 600 000 000</t></t>\n"
+"    </p>\n"
+"    <p style=\"font-size: 12px; color: #666666;\">You receive this email because you accepted our reminders. <a t-att-href=\"object._get_reminder_url()\">Stop the reminders</a></p>\n"
+"</div>\n"
+"        "
+msgstr ""
+
+#. module: myndaris_workshop
+#: model_terms:ir.ui.view,arch_db:myndaris_workshop.workshop_order_view_kanban
+msgid "<i class=\"fa fa-calendar me-1\" role=\"img\" aria-label=\"Expected delivery\"/>"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model_terms:ir.ui.view,arch_db:myndaris_workshop.sale_order_view_form
+msgid "<span class=\"o_stat_text\">Job<br/>Order</span>"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model_terms:ir.ui.view,arch_db:myndaris_workshop.workshop_order_view_form
+msgid "<span class=\"o_stat_text\">Vehicle<br/>History</span>"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model_terms:ir.ui.view,arch_db:myndaris_workshop.report_workshop_receipt_document
+msgid "<span class=\"small text-muted\">Expected delivery</span><br/>"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model_terms:ir.ui.view,arch_db:myndaris_workshop.report_workshop_receipt_document
+msgid "<span class=\"small text-muted\">Fuel or battery</span><br/>"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model_terms:ir.ui.view,arch_db:myndaris_workshop.report_workshop_receipt_document
+msgid "<span class=\"small text-muted\">Left for</span><br/>"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model_terms:ir.ui.view,arch_db:myndaris_workshop.workshop_vehicle_block
+msgid "<span class=\"small text-muted\">License plate</span><br/>"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model_terms:ir.ui.view,arch_db:myndaris_workshop.workshop_vehicle_block
+msgid "<span class=\"small text-muted\">Make and model</span><br/>"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model_terms:ir.ui.view,arch_db:myndaris_workshop.workshop_vehicle_block
+msgid "<span class=\"small text-muted\">Odometer</span><br/>"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model_terms:ir.ui.view,arch_db:myndaris_workshop.report_workshop_receipt_document
+msgid "<span class=\"small text-muted\">Received on</span><br/>"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model_terms:ir.ui.view,arch_db:myndaris_workshop.workshop_vehicle_block
+msgid "<span class=\"small text-muted\">VIN</span><br/>"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model_terms:ir.ui.view,arch_db:myndaris_workshop.workshop_order_view_form
+msgid "<span invisible=\"id\">New Job Order</span>"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model_terms:ir.ui.view,arch_db:myndaris_workshop.workshop_order_view_form
+msgid "<span>The customer does not know yet that the vehicle is ready.</span>"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model_terms:ir.ui.view,arch_db:myndaris_workshop.report_invoice_document
+msgid "<strong>Recommendations:</strong>"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model_terms:ir.ui.view,arch_db:myndaris_workshop.workshop_order_view_list
+msgid "Accepted"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:ir.model.fields,field_description:myndaris_workshop.field_myndaris_workshop_order__amount_accepted
+msgid "Accepted Amount"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:ir.model.fields,field_description:myndaris_workshop.field_myndaris_workshop_vehicle__reminder_consent_date
+msgid "Accepted on"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model_terms:ir.ui.view,arch_db:myndaris_workshop.workshop_vehicle_view_search
+msgid "Accepts Reminders"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:ir.model.fields,field_description:myndaris_workshop.field_myndaris_workshop_order__reminder_consent
+#: model:ir.model.fields,field_description:myndaris_workshop.field_myndaris_workshop_vehicle__reminder_consent
+msgid "Accepts Reminders by Email"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model_terms:ir.ui.view,arch_db:myndaris_workshop.workshop_order_view_form
+msgid "Accepts inspection and service reminders by email"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:ir.model.fields,field_description:myndaris_workshop.field_myndaris_workshop_order__used_parts_accepted
+msgid "Accepts used or reconditioned parts"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:ir.model.fields,field_description:myndaris_workshop.field_myndaris_workshop_order__message_needaction
+#: model:ir.model.fields,field_description:myndaris_workshop.field_myndaris_workshop_vehicle__message_needaction
+msgid "Action Needed"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:ir.model.fields,field_description:myndaris_workshop.field_myndaris_workshop_make__active
+#: model:ir.model.fields,field_description:myndaris_workshop.field_myndaris_workshop_mechanic__active
+#: model:ir.model.fields,field_description:myndaris_workshop.field_myndaris_workshop_order__active
+#: model:ir.model.fields,field_description:myndaris_workshop.field_myndaris_workshop_service__active
+#: model:ir.model.fields,field_description:myndaris_workshop.field_myndaris_workshop_vehicle__active
+msgid "Active"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:ir.model.fields,field_description:myndaris_workshop.field_myndaris_workshop_order__activity_ids
+#: model:ir.model.fields,field_description:myndaris_workshop.field_myndaris_workshop_vehicle__activity_ids
+msgid "Activities"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:ir.model.fields,field_description:myndaris_workshop.field_myndaris_workshop_order__activity_exception_decoration
+#: model:ir.model.fields,field_description:myndaris_workshop.field_myndaris_workshop_vehicle__activity_exception_decoration
+msgid "Activity Exception Decoration"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:ir.model.fields,field_description:myndaris_workshop.field_myndaris_workshop_order__activity_state
+#: model:ir.model.fields,field_description:myndaris_workshop.field_myndaris_workshop_vehicle__activity_state
+msgid "Activity State"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:ir.model.fields,field_description:myndaris_workshop.field_myndaris_workshop_order__activity_type_icon
+#: model:ir.model.fields,field_description:myndaris_workshop.field_myndaris_workshop_vehicle__activity_type_icon
+msgid "Activity Type Icon"
+msgstr ""
+
+#. module: myndaris_workshop
+#. odoo-javascript
+#: code:addons/myndaris_workshop/static/src/photos/workshop_photos_field.xml:0
+msgid "Add photos"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model_terms:ir.actions.act_window,help:myndaris_workshop.workshop_mechanic_action
+msgid "Add your first mechanic"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model_terms:ir.ui.view,arch_db:myndaris_workshop.workshop_order_view_form
+msgid "Additional Estimate"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:product.template,name:myndaris_workshop.product_air_filter_product_template
+msgid "Air filter"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:ir.model.fields,field_description:myndaris_workshop.field_myndaris_workshop_order__road_test_accepted
+msgid "Allows a road test"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:res.groups,comment:myndaris_workshop.group_workshop_manager
+msgid ""
+"Also sets up the workshop, manages its products and prices, and sees all the"
+" estimates: it includes the administrator access to Sales and the creation "
+"of products."
+msgstr ""
+
+#. module: myndaris_workshop
+#: model_terms:ir.ui.view,arch_db:myndaris_workshop.workshop_make_view_search
+#: model_terms:ir.ui.view,arch_db:myndaris_workshop.workshop_mechanic_view_search
+#: model_terms:ir.ui.view,arch_db:myndaris_workshop.workshop_order_view_form
+#: model_terms:ir.ui.view,arch_db:myndaris_workshop.workshop_order_view_search
+#: model_terms:ir.ui.view,arch_db:myndaris_workshop.workshop_service_view_form
+#: model_terms:ir.ui.view,arch_db:myndaris_workshop.workshop_service_view_search
+#: model_terms:ir.ui.view,arch_db:myndaris_workshop.workshop_vehicle_view_form
+#: model_terms:ir.ui.view,arch_db:myndaris_workshop.workshop_vehicle_view_search
+msgid "Archived"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:ir.model.fields,field_description:myndaris_workshop.field_myndaris_workshop_order__message_attachment_count
+#: model:ir.model.fields,field_description:myndaris_workshop.field_myndaris_workshop_vehicle__message_attachment_count
+msgid "Attachment Count"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:ir.model.fields,field_description:myndaris_workshop.field_myndaris_workshop_order__authorised_amount
+msgid "Authorised up to"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:product.template,name:myndaris_workshop.product_battery_product_template
+msgid "Battery"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:myndaris.workshop.service,name:myndaris_workshop.workshop_service_battery
+msgid "Battery replacement"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:product.template,name:myndaris_workshop.product_brake_discs_product_template
+msgid "Brake discs (pair)"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:product.template,name:myndaris_workshop.product_brake_fluid_product_template
+msgid "Brake fluid (litre)"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:myndaris.workshop.service,name:myndaris_workshop.workshop_service_brake_fluid
+msgid "Brake fluid change"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:product.template,name:myndaris_workshop.product_brake_pads_product_template
+msgid "Brake pads (set)"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model_terms:ir.ui.view,arch_db:myndaris_workshop.report_workshop_receipt_document
+msgid ""
+"Bring this receipt to collect the vehicle or the estimate. If you lose it, "
+"you will have to identify yourself."
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:product.template,name:myndaris_workshop.product_cabin_filter_product_template
+msgid "Cabin filter"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:ir.model.fields,field_description:myndaris_workshop.field_myndaris_workshop_order__can_invoice
+msgid "Can Invoice"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:ir.model.fields.selection,name:myndaris_workshop.selection__myndaris_workshop_vehicle__vehicle_type__car
+msgid "Car"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:product.template,name:myndaris_workshop.product_chain_kit_product_template
+msgid "Chain and sprocket kit"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model_terms:ir.ui.view,arch_db:myndaris_workshop.workshop_order_view_form
+msgid "Change and Sign Again"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:myndaris.workshop.service,name:myndaris_workshop.workshop_service_tyres
+msgid "Change of two tyres"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:myndaris.workshop.service,name:myndaris_workshop.workshop_service_inspection
+msgid "Check before the official inspection"
+msgstr ""
+
+#. module: myndaris_workshop
+#. odoo-python
+#: code:addons/myndaris_workshop/models/workshop_vehicle.py:0
+msgid ""
+"Check the VIN %s: it has up to 17 letters and digits, and never the letters "
+"I, O or Q (they are the digits 1 and 0)."
+msgstr ""
+
+#. module: myndaris_workshop
+#: model_terms:ir.ui.view,arch_db:myndaris_workshop.workshop_task_view_search
+msgid "Clock Running"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:ir.model.fields,field_description:myndaris_workshop.field_myndaris_workshop_vehicle__paint_color
+msgid "Colour"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:ir.model,name:myndaris_workshop.model_myndaris_workshop_service
+msgid "Common Job"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:ir.actions.act_window,name:myndaris_workshop.workshop_service_action
+#: model:ir.model.fields,field_description:myndaris_workshop.field_myndaris_workshop_order__service_ids
+#: model:ir.ui.menu,name:myndaris_workshop.menu_workshop_services
+#: model_terms:ir.ui.view,arch_db:myndaris_workshop.workshop_order_view_form
+msgid "Common Jobs"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:ir.model,name:myndaris_workshop.model_res_company
+msgid "Companies"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:ir.model.fields,field_description:myndaris_workshop.field_myndaris_workshop_mechanic__company_id
+#: model:ir.model.fields,field_description:myndaris_workshop.field_myndaris_workshop_order__company_id
+#: model:ir.model.fields,field_description:myndaris_workshop.field_myndaris_workshop_task__company_id
+#: model:ir.model.fields,field_description:myndaris_workshop.field_myndaris_workshop_vehicle__company_id
+msgid "Company"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model_terms:ir.actions.act_window,help:myndaris_workshop.workshop_time_action
+msgid "Compare here the planned hours with the hours spent by each mechanic."
+msgstr ""
+
+#. module: myndaris_workshop
+#: model_terms:ir.ui.view,arch_db:myndaris_workshop.workshop_order_view_form
+msgid "Condition of the Vehicle"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model_terms:ir.ui.view,arch_db:myndaris_workshop.report_workshop_receipt_document
+msgid "Condition of the vehicle"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:ir.model.fields,field_description:myndaris_workshop.field_res_company__myndaris_workshop_terms
+#: model:ir.model.fields,field_description:myndaris_workshop.field_res_config_settings__myndaris_workshop_terms
+msgid "Conditions of the Receipt"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model_terms:ir.ui.view,arch_db:myndaris_workshop.res_config_settings_view_form
+msgid "Conditions of the receipt"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:ir.model,name:myndaris_workshop.model_res_config_settings
+msgid "Config Settings"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:ir.ui.menu,name:myndaris_workshop.menu_workshop_config
+msgid "Configuration"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:ir.model,name:myndaris_workshop.model_res_partner
+msgid "Contact"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:product.template,name:myndaris_workshop.product_coolant_product_template
+msgid "Coolant (litre)"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:myndaris.workshop.service,name:myndaris_workshop.workshop_service_coolant
+msgid "Coolant change"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model_terms:ir.ui.view,arch_db:myndaris_workshop.workshop_order_view_form
+msgid "Create Estimate"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model_terms:ir.ui.view,arch_db:myndaris_workshop.workshop_order_view_form
+msgid "Create Invoice"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model_terms:ir.actions.act_window,help:myndaris_workshop.workshop_stage_action
+msgid "Create the first stage of your board"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model_terms:ir.actions.act_window,help:myndaris_workshop.workshop_estimate_action
+msgid ""
+"Create them from a job order. They are normal Odoo quotations: the customer "
+"accepts them online with a signature."
+msgstr ""
+
+#. module: myndaris_workshop
+#: model_terms:ir.actions.act_window,help:myndaris_workshop.workshop_service_action
+msgid "Create your first common job"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model_terms:ir.actions.act_window,help:myndaris_workshop.workshop_product_action
+msgid "Create your first part"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model_terms:ir.actions.act_window,help:myndaris_workshop.workshop_vehicle_action
+msgid "Create your first vehicle"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model_terms:ir.actions.act_window,help:myndaris_workshop.workshop_make_action
+msgid "Create your first vehicle make"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:ir.model.fields,field_description:myndaris_workshop.field_myndaris_workshop_make__create_uid
+#: model:ir.model.fields,field_description:myndaris_workshop.field_myndaris_workshop_mechanic__create_uid
+#: model:ir.model.fields,field_description:myndaris_workshop.field_myndaris_workshop_order__create_uid
+#: model:ir.model.fields,field_description:myndaris_workshop.field_myndaris_workshop_service__create_uid
+#: model:ir.model.fields,field_description:myndaris_workshop.field_myndaris_workshop_service_part__create_uid
+#: model:ir.model.fields,field_description:myndaris_workshop.field_myndaris_workshop_stage__create_uid
+#: model:ir.model.fields,field_description:myndaris_workshop.field_myndaris_workshop_task__create_uid
+#: model:ir.model.fields,field_description:myndaris_workshop.field_myndaris_workshop_vehicle__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:ir.model.fields,field_description:myndaris_workshop.field_myndaris_workshop_make__create_date
+#: model:ir.model.fields,field_description:myndaris_workshop.field_myndaris_workshop_mechanic__create_date
+#: model:ir.model.fields,field_description:myndaris_workshop.field_myndaris_workshop_order__create_date
+#: model:ir.model.fields,field_description:myndaris_workshop.field_myndaris_workshop_service__create_date
+#: model:ir.model.fields,field_description:myndaris_workshop.field_myndaris_workshop_service_part__create_date
+#: model:ir.model.fields,field_description:myndaris_workshop.field_myndaris_workshop_stage__create_date
+#: model:ir.model.fields,field_description:myndaris_workshop.field_myndaris_workshop_task__create_date
+#: model:ir.model.fields,field_description:myndaris_workshop.field_myndaris_workshop_vehicle__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:ir.model.fields,field_description:myndaris_workshop.field_myndaris_workshop_order__currency_id
+msgid "Currency"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:ir.model.fields,field_description:myndaris_workshop.field_myndaris_workshop_order__partner_id
+#: model_terms:ir.ui.view,arch_db:myndaris_workshop.workshop_order_view_search
+msgid "Customer"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:ir.model.fields,field_description:myndaris_workshop.field_myndaris_workshop_order__customer_is_owner
+msgid "Customer Is Owner"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:ir.model.fields,field_description:myndaris_workshop.field_myndaris_workshop_order__ready_notified_on
+msgid "Customer Told on"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:ir.model.fields,field_description:myndaris_workshop.field_myndaris_workshop_order__request
+#: model_terms:ir.ui.view,arch_db:myndaris_workshop.workshop_order_view_form
+msgid "Customer's Request"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:ir.model.fields,field_description:myndaris_workshop.field_myndaris_workshop_order__signature
+msgid "Customer's Signature"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model_terms:ir.ui.view,arch_db:myndaris_workshop.report_workshop_receipt_document
+msgid "Customer:"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:ir.model.fields,field_description:myndaris_workshop.field_myndaris_workshop_order__condition_notes
+msgid "Damage and Objects"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model_terms:ir.ui.view,arch_db:myndaris_workshop.workshop_order_view_form
+msgid "Date"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:ir.model.fields,help:myndaris_workshop.field_myndaris_workshop_order__next_inspection_date
+#: model:ir.model.fields,help:myndaris_workshop.field_myndaris_workshop_vehicle__next_inspection_date
+msgid ""
+"Date of the next periodic technical inspection (ITV in Spain, MOT in the "
+"United Kingdom...)."
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:ir.model.fields,field_description:myndaris_workshop.field_res_company__myndaris_workshop_reminder_days
+#: model:ir.model.fields,field_description:myndaris_workshop.field_res_config_settings__myndaris_workshop_reminder_days
+msgid "Days before the Date"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model_terms:ir.ui.view,arch_db:myndaris_workshop.res_config_settings_view_form
+msgid "Days before the date"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model_terms:ir.ui.view,arch_db:myndaris_workshop.res_config_settings_view_form
+msgid "Days, industrial vehicles"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model_terms:ir.ui.view,arch_db:myndaris_workshop.workshop_order_view_form
+msgid "Decisions of the Customer"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model_terms:ir.ui.view,arch_db:myndaris_workshop.report_workshop_receipt_document
+msgid "Decisions of the customer"
+msgstr ""
+
+#. module: myndaris_workshop
+#. odoo-javascript
+#: code:addons/myndaris_workshop/static/src/photos/workshop_photos_field.xml:0
+msgid "Delete the photo"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model_terms:ir.ui.view,arch_db:myndaris_workshop.res_config_settings_view_form
+msgid ""
+"Delete the photos and the signatures of the vehicles some months after their"
+" delivery, or after their reception if the job order is archived without a "
+"delivery. With 0, they are kept. The documents already sent by email are not"
+" deleted."
+msgstr ""
+
+#. module: myndaris_workshop
+#: model_terms:ir.ui.view,arch_db:myndaris_workshop.workshop_order_view_form
+msgid "Deliver Vehicle"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:ir.model.fields.selection,name:myndaris_workshop.selection__myndaris_workshop_stage__state__delivered
+#: model:myndaris.workshop.stage,name:myndaris_workshop.workshop_stage_delivered
+msgid "Delivered"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:ir.model.fields,field_description:myndaris_workshop.field_myndaris_workshop_order__date_delivered
+msgid "Delivered on"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model_terms:ir.ui.view,arch_db:myndaris_workshop.workshop_order_view_form
+#: model_terms:ir.ui.view,arch_db:myndaris_workshop.workshop_order_view_list
+msgid "Delivery"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model_terms:ir.ui.view,arch_db:myndaris_workshop.workshop_order_view_form
+msgid "Delivery and Warranty"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model_terms:ir.ui.view,arch_db:myndaris_workshop.report_saleorder_document
+#: model_terms:ir.ui.view,arch_db:myndaris_workshop.sale_order_portal_content
+msgid "Delivery:"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:ir.actions.report,name:myndaris_workshop.action_report_workshop_receipt
+#: model_terms:ir.ui.view,arch_db:myndaris_workshop.report_workshop_receipt_document
+msgid "Deposit Receipt"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:mail.template,subject:myndaris_workshop.mail_template_workshop_receipt
+msgid ""
+"Deposit receipt of your vehicle {{ object.license_plate }} ({{ object.name "
+"}})"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:ir.model.fields,field_description:myndaris_workshop.field_myndaris_workshop_order__diagnosis
+#: model:ir.model.fields.selection,name:myndaris_workshop.selection__myndaris_workshop_stage__state__diagnosis
+#: model:myndaris.workshop.stage,name:myndaris_workshop.workshop_stage_diagnosis
+#: model_terms:ir.ui.view,arch_db:myndaris_workshop.workshop_order_view_form
+msgid "Diagnosis"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:myndaris.workshop.service,name:myndaris_workshop.workshop_service_diagnosis
+msgid "Diagnosis of a fault"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:ir.model.fields.selection,name:myndaris_workshop.selection__myndaris_workshop_vehicle__fuel_type__diesel
+msgid "Diesel"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:ir.model.fields,field_description:myndaris_workshop.field_account_move__display_name
+#: model:ir.model.fields,field_description:myndaris_workshop.field_myndaris_workshop_make__display_name
+#: model:ir.model.fields,field_description:myndaris_workshop.field_myndaris_workshop_mechanic__display_name
+#: model:ir.model.fields,field_description:myndaris_workshop.field_myndaris_workshop_order__display_name
+#: model:ir.model.fields,field_description:myndaris_workshop.field_myndaris_workshop_service__display_name
+#: model:ir.model.fields,field_description:myndaris_workshop.field_myndaris_workshop_service_part__display_name
+#: model:ir.model.fields,field_description:myndaris_workshop.field_myndaris_workshop_stage__display_name
+#: model:ir.model.fields,field_description:myndaris_workshop.field_myndaris_workshop_task__display_name
+#: model:ir.model.fields,field_description:myndaris_workshop.field_myndaris_workshop_vehicle__display_name
+#: model:ir.model.fields,field_description:myndaris_workshop.field_res_company__display_name
+#: model:ir.model.fields,field_description:myndaris_workshop.field_res_config_settings__display_name
+#: model:ir.model.fields,field_description:myndaris_workshop.field_res_partner__display_name
+#: model:ir.model.fields,field_description:myndaris_workshop.field_sale_order__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model_terms:ir.ui.view,arch_db:myndaris_workshop.res_config_settings_view_form
+msgid "Distance (km or miles)"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:ir.model.fields,field_description:myndaris_workshop.field_myndaris_workshop_order__parts_declined
+msgid "Does not want the replaced parts back"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:ir.model.fields,field_description:myndaris_workshop.field_myndaris_workshop_task__done
+#: model_terms:ir.ui.view,arch_db:myndaris_workshop.workshop_task_view_search
+msgid "Done"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model_terms:ir.actions.act_window,help:myndaris_workshop.workshop_vehicle_action
+msgid ""
+"Each vehicle keeps its history of jobs, warranties and odometer readings, "
+"even if it changes hands. You can also create it while you receive it, in "
+"the job order."
+msgstr ""
+
+#. module: myndaris_workshop
+#: model_terms:ir.ui.view,arch_db:myndaris_workshop.res_config_settings_view_form
+msgid "Edit the email"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model_terms:ir.ui.view,arch_db:myndaris_workshop.res_config_settings_view_form
+msgid "Edit the inspection email"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model_terms:ir.ui.view,arch_db:myndaris_workshop.res_config_settings_view_form
+msgid "Edit the service email"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:ir.model.fields.selection,name:myndaris_workshop.selection__myndaris_workshop_vehicle__fuel_type__electric
+msgid "Electric"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:ir.model.fields,field_description:myndaris_workshop.field_myndaris_workshop_order__partner_email
+msgid "Email"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model_terms:ir.ui.view,arch_db:myndaris_workshop.res_config_settings_view_form
+msgid "Email the customer when the job order reaches the stage \"Ready\"."
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:ir.model.fields,field_description:myndaris_workshop.field_res_company__myndaris_workshop_ready_mail
+#: model:ir.model.fields,field_description:myndaris_workshop.field_res_config_settings__myndaris_workshop_ready_mail
+msgid "Email when the Vehicle is Ready"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model_terms:ir.ui.view,arch_db:myndaris_workshop.res_config_settings_view_form
+msgid "Emails to the Customers"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model_terms:ir.ui.view,arch_db:myndaris_workshop.workshop_vehicle_view_form
+msgid "Engine code, tyre size, key code, extras..."
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:product.template,name:myndaris_workshop.product_engine_oil_product_template
+msgid "Engine oil (litre)"
+msgstr ""
+
+#. module: myndaris_workshop
+#. odoo-python
+#: code:addons/myndaris_workshop/models/workshop_order.py:0
+#: model:ir.model.fields,field_description:myndaris_workshop.field_myndaris_workshop_order__estimate_state
+msgid "Estimate"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:ir.model.fields,field_description:myndaris_workshop.field_myndaris_workshop_order__estimate_count
+msgid "Estimate Count"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:ir.model.fields,field_description:myndaris_workshop.field_myndaris_workshop_task__sale_line_id
+msgid "Estimate Line"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model_terms:ir.ui.view,arch_db:myndaris_workshop.workshop_order_view_search
+msgid "Estimate Sent"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:ir.model.fields.selection,name:myndaris_workshop.selection__myndaris_workshop_order__estimate_state__sale
+msgid "Estimate accepted"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:ir.model.fields.selection,name:myndaris_workshop.selection__myndaris_workshop_order__estimate_state__cancel
+msgid "Estimate declined"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:ir.model.fields.selection,name:myndaris_workshop.selection__myndaris_workshop_order__deposit_reason__estimate
+msgid "Estimate only"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:ir.model.fields.selection,name:myndaris_workshop.selection__myndaris_workshop_order__estimate_state__sent
+msgid "Estimate sent"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model_terms:ir.ui.view,arch_db:myndaris_workshop.workshop_order_view_search
+msgid "Estimate to Send"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:ir.model.fields.selection,name:myndaris_workshop.selection__myndaris_workshop_order__estimate_state__draft
+msgid "Estimate to send"
+msgstr ""
+
+#. module: myndaris_workshop
+#. odoo-python
+#: code:addons/myndaris_workshop/models/workshop_order.py:0
+#: model:ir.actions.act_window,name:myndaris_workshop.workshop_estimate_action
+#: model:ir.model.fields,field_description:myndaris_workshop.field_myndaris_workshop_order__sale_order_ids
+#: model:ir.ui.menu,name:myndaris_workshop.menu_workshop_estimates
+#: model_terms:ir.ui.view,arch_db:myndaris_workshop.workshop_order_view_form
+msgid "Estimates"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model_terms:ir.ui.view,arch_db:myndaris_workshop.res_config_settings_view_form
+msgid "Estimates and Warranty"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:ir.model.fields,field_description:myndaris_workshop.field_myndaris_workshop_order__date_promised
+msgid "Expected Delivery"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model_terms:ir.ui.view,arch_db:myndaris_workshop.workshop_order_view_kanban
+msgid "Expected delivery"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model_terms:ir.ui.view,arch_db:myndaris_workshop.sale_order_portal_content
+msgid "Expected delivery:"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:ir.model.fields,help:myndaris_workshop.field_myndaris_workshop_order__recommendations
+msgid ""
+"Faults found that the customer has not wanted to repair, or advice for the "
+"next visit. They are printed on the invoice."
+msgstr ""
+
+#. module: myndaris_workshop
+#: model_terms:ir.ui.view,arch_db:myndaris_workshop.workshop_order_view_form
+msgid ""
+"Faults that the customer has not wanted to repair, or advice for the next "
+"visit. They are printed on the invoice."
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:ir.model.fields,field_description:myndaris_workshop.field_myndaris_workshop_vehicle__registration_date
+msgid "First Registration"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:ir.model.fields,field_description:myndaris_workshop.field_myndaris_workshop_stage__fold
+msgid "Folded in the Board"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:ir.model.fields,field_description:myndaris_workshop.field_myndaris_workshop_order__message_follower_ids
+#: model:ir.model.fields,field_description:myndaris_workshop.field_myndaris_workshop_vehicle__message_follower_ids
+msgid "Followers"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:ir.model.fields,field_description:myndaris_workshop.field_myndaris_workshop_order__message_partner_ids
+#: model:ir.model.fields,field_description:myndaris_workshop.field_myndaris_workshop_vehicle__message_partner_ids
+msgid "Followers (Partners)"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:ir.model.fields,help:myndaris_workshop.field_myndaris_workshop_order__activity_type_icon
+#: model:ir.model.fields,help:myndaris_workshop.field_myndaris_workshop_vehicle__activity_type_icon
+msgid "Font awesome icon e.g. fa-tasks"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model_terms:ir.ui.view,arch_db:myndaris_workshop.workshop_signature_box
+msgid "For the workshop:"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:ir.model.fields,help:myndaris_workshop.field_myndaris_workshop_order__is_warranty
+msgid ""
+"Free of charge for the customer: it repairs a job that is still under "
+"warranty."
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:myndaris.workshop.service,name:myndaris_workshop.workshop_service_brake_discs
+msgid "Front brake discs and pads"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:myndaris.workshop.service,name:myndaris_workshop.workshop_service_brake_pads
+msgid "Front brake pads"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:ir.model.fields,field_description:myndaris_workshop.field_myndaris_workshop_vehicle__fuel_type
+msgid "Fuel"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:product.template,name:myndaris_workshop.product_fuel_filter_product_template
+msgid "Fuel filter"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:ir.model.fields,field_description:myndaris_workshop.field_myndaris_workshop_order__fuel_level
+msgid "Fuel or Battery"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:ir.model.fields.selection,name:myndaris_workshop.selection__myndaris_workshop_order__fuel_level__100
+msgid "Full"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:myndaris.workshop.service,name:myndaris_workshop.workshop_service_service
+msgid "Full service"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:ir.model.fields,field_description:myndaris_workshop.field_myndaris_workshop_order__estimate_waived
+msgid "Gives up the written estimate"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:ir.model.fields,field_description:myndaris_workshop.field_myndaris_workshop_order__has_message
+#: model:ir.model.fields,field_description:myndaris_workshop.field_myndaris_workshop_vehicle__has_message
+msgid "Has Message"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model_terms:ir.ui.view,arch_db:myndaris_workshop.workshop_vehicle_view_form
+msgid "History"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:ir.model.fields,field_description:myndaris_workshop.field_myndaris_workshop_order__spent_hours
+#: model:ir.model.fields,field_description:myndaris_workshop.field_myndaris_workshop_task__spent_hours
+msgid "Hours Spent"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:ir.model.fields.selection,name:myndaris_workshop.selection__myndaris_workshop_vehicle__fuel_type__hybrid
+msgid "Hybrid"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model_terms:ir.ui.view,arch_db:myndaris_workshop.workshop_order_view_form
+msgid "I Have Phoned Them"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model_terms:ir.ui.view,arch_db:myndaris_workshop.report_workshop_receipt_document
+msgid ""
+"I accept reminders of the next inspection and service by email. I can stop "
+"them at any time."
+msgstr ""
+
+#. module: myndaris_workshop
+#: model_terms:ir.ui.view,arch_db:myndaris_workshop.report_saleorder_document
+msgid "I accept the estimate. Signature and date:"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model_terms:ir.ui.view,arch_db:myndaris_workshop.report_workshop_receipt_document
+msgid "I accept used or reconditioned parts."
+msgstr ""
+
+#. module: myndaris_workshop
+#: model_terms:ir.ui.view,arch_db:myndaris_workshop.report_workshop_receipt_document
+msgid "I allow the workshop to drive the vehicle on the road to test it."
+msgstr ""
+
+#. module: myndaris_workshop
+#: model_terms:ir.ui.view,arch_db:myndaris_workshop.report_workshop_receipt_document
+msgid "I do not allow the workshop to drive the vehicle on the road."
+msgstr ""
+
+#. module: myndaris_workshop
+#: model_terms:ir.ui.view,arch_db:myndaris_workshop.report_workshop_receipt_document
+msgid "I do not want the replaced parts back."
+msgstr ""
+
+#. module: myndaris_workshop
+#: model_terms:ir.ui.view,arch_db:myndaris_workshop.report_workshop_receipt_document
+msgid "I give up the written estimate and I authorise the work"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model_terms:ir.ui.view,arch_db:myndaris_workshop.report_workshop_receipt_document
+msgid "I want a written estimate before the work starts."
+msgstr ""
+
+#. module: myndaris_workshop
+#: model_terms:ir.ui.view,arch_db:myndaris_workshop.report_workshop_receipt_document
+msgid "I want the replaced parts back."
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:ir.model.fields,field_description:myndaris_workshop.field_account_move__id
+#: model:ir.model.fields,field_description:myndaris_workshop.field_myndaris_workshop_make__id
+#: model:ir.model.fields,field_description:myndaris_workshop.field_myndaris_workshop_mechanic__id
+#: model:ir.model.fields,field_description:myndaris_workshop.field_myndaris_workshop_order__id
+#: model:ir.model.fields,field_description:myndaris_workshop.field_myndaris_workshop_service__id
+#: model:ir.model.fields,field_description:myndaris_workshop.field_myndaris_workshop_service_part__id
+#: model:ir.model.fields,field_description:myndaris_workshop.field_myndaris_workshop_stage__id
+#: model:ir.model.fields,field_description:myndaris_workshop.field_myndaris_workshop_task__id
+#: model:ir.model.fields,field_description:myndaris_workshop.field_myndaris_workshop_vehicle__id
+#: model:ir.model.fields,field_description:myndaris_workshop.field_res_company__id
+#: model:ir.model.fields,field_description:myndaris_workshop.field_res_config_settings__id
+#: model:ir.model.fields,field_description:myndaris_workshop.field_res_partner__id
+#: model:ir.model.fields,field_description:myndaris_workshop.field_sale_order__id
+msgid "ID"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:ir.model.fields,field_description:myndaris_workshop.field_myndaris_workshop_order__activity_exception_icon
+#: model:ir.model.fields,field_description:myndaris_workshop.field_myndaris_workshop_vehicle__activity_exception_icon
+msgid "Icon"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:ir.model.fields,help:myndaris_workshop.field_myndaris_workshop_order__activity_exception_icon
+#: model:ir.model.fields,help:myndaris_workshop.field_myndaris_workshop_vehicle__activity_exception_icon
+msgid "Icon to indicate an exception activity."
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:ir.model.fields,help:myndaris_workshop.field_myndaris_workshop_order__message_needaction
+#: model:ir.model.fields,help:myndaris_workshop.field_myndaris_workshop_vehicle__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:ir.model.fields,help:myndaris_workshop.field_myndaris_workshop_order__message_has_error
+#: model:ir.model.fields,help:myndaris_workshop.field_myndaris_workshop_order__message_has_sms_error
+#: model:ir.model.fields,help:myndaris_workshop.field_myndaris_workshop_vehicle__message_has_error
+#: model:ir.model.fields,help:myndaris_workshop.field_myndaris_workshop_vehicle__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr ""
+
+#. module: myndaris_workshop
+#: model_terms:ir.ui.view,arch_db:myndaris_workshop.workshop_order_view_form
+msgid ""
+"If the customer has given up the written estimate, create it when the work "
+"is done and confirm it yourself, to make the invoice."
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:ir.model.fields.selection,name:myndaris_workshop.selection__myndaris_workshop_stage__state__progress
+#: model:myndaris.workshop.stage,name:myndaris_workshop.workshop_stage_progress
+msgid "In Progress"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model_terms:ir.ui.view,arch_db:myndaris_workshop.workshop_order_view_search
+msgid "In the Workshop"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model_terms:ir.ui.view,arch_db:myndaris_workshop.res_config_settings_view_form
+msgid ""
+"In working days, without counting public holidays. In Spain it must be at "
+"least 12 (Royal Decree 1457/1986, art. 14)."
+msgstr ""
+
+#. module: myndaris_workshop
+#: model_terms:ir.ui.view,arch_db:myndaris_workshop.workshop_vehicle_view_list
+msgid "Inspection"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:ir.model.fields,field_description:myndaris_workshop.field_myndaris_workshop_vehicle__inspection_reminded_date
+msgid "Inspection Reminded Date"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:ir.model.fields,field_description:myndaris_workshop.field_res_company__myndaris_workshop_reminders
+#: model:ir.model.fields,field_description:myndaris_workshop.field_res_config_settings__myndaris_workshop_reminders
+msgid "Inspection and Service Reminders"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model_terms:ir.ui.view,arch_db:myndaris_workshop.res_config_settings_view_form
+msgid "Inspection and service reminders"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model_terms:ir.ui.view,arch_db:myndaris_workshop.workshop_vehicle_view_search
+msgid "Inspection in the Next 30 Days"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:ir.model.fields,field_description:myndaris_workshop.field_myndaris_workshop_order__invoice_count
+msgid "Invoice Count"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model_terms:ir.ui.view,arch_db:myndaris_workshop.workshop_order_view_form
+msgid "Invoices"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:ir.model.fields,field_description:myndaris_workshop.field_myndaris_workshop_order__message_is_follower
+#: model:ir.model.fields,field_description:myndaris_workshop.field_myndaris_workshop_vehicle__message_is_follower
+msgid "Is Follower"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model_terms:ir.ui.view,arch_db:myndaris_workshop.res_config_settings_view_form
+msgid ""
+"It counts from the delivery. In Spain the minimum is 3 months or 2,000 km, "
+"and 15 days or 2,000 km for industrial vehicles (Royal Decree 1457/1986, "
+"art. 16)."
+msgstr ""
+
+#. module: myndaris_workshop
+#: model_terms:ir.ui.view,arch_db:myndaris_workshop.workshop_order_view_form
+msgid "It is filled in when you deliver a repaired vehicle."
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:ir.model.fields,help:myndaris_workshop.field_myndaris_workshop_vehicle__odometer
+msgid "It is updated with the readings of the job orders."
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:ir.model.fields,help:myndaris_workshop.field_myndaris_workshop_service__labour_product_id
+msgid "Its sales price is the price per hour."
+msgstr ""
+
+#. module: myndaris_workshop
+#. odoo-python
+#: code:addons/myndaris_workshop/models/workshop_order.py:0
+msgid "Its tasks that had not started have been deleted."
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:ir.model.fields,field_description:myndaris_workshop.field_myndaris_workshop_service__name
+msgid "Job"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:ir.model.fields,field_description:myndaris_workshop.field_myndaris_workshop_task__order_id
+#: model_terms:ir.ui.view,arch_db:myndaris_workshop.workshop_task_view_search
+msgid "Job Order"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:ir.model.fields,field_description:myndaris_workshop.field_myndaris_workshop_vehicle__order_count
+msgid "Job Order Count"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:ir.model.fields,field_description:myndaris_workshop.field_myndaris_workshop_task__order_state
+msgid "Job Order Status"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:ir.actions.act_window,name:myndaris_workshop.workshop_order_action
+#: model:ir.model.fields,field_description:myndaris_workshop.field_myndaris_workshop_vehicle__order_ids
+#: model:ir.ui.menu,name:myndaris_workshop.menu_workshop_orders
+#: model_terms:ir.ui.view,arch_db:myndaris_workshop.workshop_order_view_activity
+#: model_terms:ir.ui.view,arch_db:myndaris_workshop.workshop_vehicle_view_form
+msgid "Job Orders"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model_terms:ir.ui.view,arch_db:myndaris_workshop.workshop_vehicle_view_list
+msgid "Jobs"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:ir.model,name:myndaris_workshop.model_account_move
+msgid "Journal Entry"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:ir.model.fields.selection,name:myndaris_workshop.selection__myndaris_workshop_vehicle__fuel_type__gas
+msgid "LPG or CNG"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:product.template,name:myndaris_workshop.product_labour_product_template
+msgid "Labour"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:ir.model.fields,field_description:myndaris_workshop.field_myndaris_workshop_service__labour_hours
+msgid "Labour Hours"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:ir.model.fields,field_description:myndaris_workshop.field_res_config_settings__myndaris_workshop_labour_price
+msgid "Labour Price per Hour"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:ir.model.fields,field_description:myndaris_workshop.field_myndaris_workshop_service__labour_product_id
+msgid "Labour Product"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:ir.actions.act_window,name:myndaris_workshop.workshop_product_action
+#: model:ir.ui.menu,name:myndaris_workshop.menu_workshop_products
+msgid "Labour and Parts"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model_terms:ir.ui.view,arch_db:myndaris_workshop.res_config_settings_view_form
+msgid "Labour price"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:ir.model.fields,field_description:myndaris_workshop.field_myndaris_workshop_vehicle__odometer
+msgid "Last Odometer Reading"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:ir.model.fields,field_description:myndaris_workshop.field_myndaris_workshop_make__write_uid
+#: model:ir.model.fields,field_description:myndaris_workshop.field_myndaris_workshop_mechanic__write_uid
+#: model:ir.model.fields,field_description:myndaris_workshop.field_myndaris_workshop_order__write_uid
+#: model:ir.model.fields,field_description:myndaris_workshop.field_myndaris_workshop_service__write_uid
+#: model:ir.model.fields,field_description:myndaris_workshop.field_myndaris_workshop_service_part__write_uid
+#: model:ir.model.fields,field_description:myndaris_workshop.field_myndaris_workshop_stage__write_uid
+#: model:ir.model.fields,field_description:myndaris_workshop.field_myndaris_workshop_task__write_uid
+#: model:ir.model.fields,field_description:myndaris_workshop.field_myndaris_workshop_vehicle__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:ir.model.fields,field_description:myndaris_workshop.field_myndaris_workshop_make__write_date
+#: model:ir.model.fields,field_description:myndaris_workshop.field_myndaris_workshop_mechanic__write_date
+#: model:ir.model.fields,field_description:myndaris_workshop.field_myndaris_workshop_order__write_date
+#: model:ir.model.fields,field_description:myndaris_workshop.field_myndaris_workshop_service__write_date
+#: model:ir.model.fields,field_description:myndaris_workshop.field_myndaris_workshop_service_part__write_date
+#: model:ir.model.fields,field_description:myndaris_workshop.field_myndaris_workshop_stage__write_date
+#: model:ir.model.fields,field_description:myndaris_workshop.field_myndaris_workshop_task__write_date
+#: model:ir.model.fields,field_description:myndaris_workshop.field_myndaris_workshop_vehicle__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:ir.model.fields,field_description:myndaris_workshop.field_myndaris_workshop_order__is_late
+#: model_terms:ir.ui.view,arch_db:myndaris_workshop.workshop_order_view_search
+msgid "Late"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:ir.model.fields,field_description:myndaris_workshop.field_myndaris_workshop_order__deposit_reason
+msgid "Left for"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:ir.model.fields,field_description:myndaris_workshop.field_myndaris_workshop_order__license_plate
+#: model:ir.model.fields,field_description:myndaris_workshop.field_myndaris_workshop_vehicle__license_plate
+msgid "License Plate"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model_terms:ir.ui.view,arch_db:myndaris_workshop.sale_order_portal_content
+msgid "License plate"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:ir.model.fields,field_description:myndaris_workshop.field_myndaris_workshop_make__name
+#: model:ir.model.fields,field_description:myndaris_workshop.field_myndaris_workshop_vehicle__make_id
+#: model_terms:ir.ui.view,arch_db:myndaris_workshop.workshop_vehicle_view_search
+msgid "Make"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:ir.model.fields,field_description:myndaris_workshop.field_myndaris_workshop_order__vehicle_description
+msgid "Make and Model"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model_terms:ir.ui.view,arch_db:myndaris_workshop.sale_order_portal_content
+msgid "Make and model"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:res.groups,name:myndaris_workshop.group_workshop_manager
+msgid "Manager"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:ir.model.fields,help:myndaris_workshop.field_myndaris_workshop_order__authorised_amount
+msgid ""
+"Maximum amount, taxes included, that the customer accepts without an "
+"estimate."
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:ir.model.fields,field_description:myndaris_workshop.field_myndaris_workshop_stage__state
+msgid "Meaning"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:ir.model.fields,field_description:myndaris_workshop.field_myndaris_workshop_order__mechanic_id
+#: model:ir.model.fields,field_description:myndaris_workshop.field_myndaris_workshop_task__mechanic_id
+#: model_terms:ir.ui.view,arch_db:myndaris_workshop.workshop_order_view_search
+#: model_terms:ir.ui.view,arch_db:myndaris_workshop.workshop_task_view_search
+msgid "Mechanic"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:ir.actions.act_window,name:myndaris_workshop.workshop_mechanic_action
+#: model:ir.ui.menu,name:myndaris_workshop.menu_workshop_mechanics
+msgid "Mechanics"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:ir.model.fields,field_description:myndaris_workshop.field_myndaris_workshop_order__message_has_error
+#: model:ir.model.fields,field_description:myndaris_workshop.field_myndaris_workshop_vehicle__message_has_error
+msgid "Message Delivery error"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:ir.model.fields,field_description:myndaris_workshop.field_myndaris_workshop_order__message_ids
+#: model:ir.model.fields,field_description:myndaris_workshop.field_myndaris_workshop_vehicle__message_ids
+msgid "Messages"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:ir.model.fields,field_description:myndaris_workshop.field_myndaris_workshop_order__receipt_missing
+msgid "Missing on the Receipt"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:ir.model.fields,field_description:myndaris_workshop.field_myndaris_workshop_vehicle__model_name
+msgid "Model"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model_terms:ir.ui.view,arch_db:myndaris_workshop.workshop_task_view_search
+msgid "Month"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model_terms:ir.ui.view,arch_db:myndaris_workshop.res_config_settings_view_form
+msgid "Months"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:ir.model.fields,field_description:myndaris_workshop.field_res_company__myndaris_workshop_photo_months
+#: model:ir.model.fields,field_description:myndaris_workshop.field_res_config_settings__myndaris_workshop_photo_months
+msgid "Months to Keep Photos and Signatures"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model_terms:ir.ui.view,arch_db:myndaris_workshop.res_config_settings_view_form
+msgid "Months to keep them"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:ir.model.fields.selection,name:myndaris_workshop.selection__myndaris_workshop_vehicle__vehicle_type__motorbike
+msgid "Motorbike"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:myndaris.workshop.service,name:myndaris_workshop.workshop_service_chain
+msgid "Motorbike chain kit"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model_terms:ir.ui.view,arch_db:myndaris_workshop.workshop_vehicle_view_search
+msgid "Motorbikes"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:ir.model.fields,field_description:myndaris_workshop.field_myndaris_workshop_order__my_activity_date_deadline
+#: model:ir.model.fields,field_description:myndaris_workshop.field_myndaris_workshop_vehicle__my_activity_date_deadline
+msgid "My Activity Deadline"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model_terms:ir.ui.view,arch_db:myndaris_workshop.workshop_order_view_search
+msgid "My Job Orders"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model_terms:ir.ui.view,arch_db:myndaris_workshop.workshop_task_view_search
+msgid "My Tasks"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:ir.model.fields,field_description:myndaris_workshop.field_sale_order__myndaris_workshop_unpriced
+msgid "Myndaris Workshop Unpriced"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:ir.model.fields,field_description:myndaris_workshop.field_myndaris_workshop_mechanic__name
+#: model:ir.model.fields,field_description:myndaris_workshop.field_myndaris_workshop_stage__name
+msgid "Name"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model_terms:ir.ui.view,arch_db:myndaris_workshop.workshop_order_view_form
+msgid "Name of the person who signs"
+msgstr ""
+
+#. module: myndaris_workshop
+#. odoo-python
+#: code:addons/myndaris_workshop/models/workshop_vehicle.py:0
+#: model_terms:ir.ui.view,arch_db:myndaris_workshop.workshop_vehicle_view_form
+msgid "New Job Order"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:ir.model.fields,field_description:myndaris_workshop.field_myndaris_workshop_order__activity_date_deadline
+#: model:ir.model.fields,field_description:myndaris_workshop.field_myndaris_workshop_vehicle__activity_date_deadline
+msgid "Next Activity Deadline"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:ir.model.fields,field_description:myndaris_workshop.field_myndaris_workshop_order__activity_summary
+#: model:ir.model.fields,field_description:myndaris_workshop.field_myndaris_workshop_vehicle__activity_summary
+msgid "Next Activity Summary"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:ir.model.fields,field_description:myndaris_workshop.field_myndaris_workshop_order__activity_type_id
+#: model:ir.model.fields,field_description:myndaris_workshop.field_myndaris_workshop_vehicle__activity_type_id
+msgid "Next Activity Type"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:ir.model.fields,field_description:myndaris_workshop.field_myndaris_workshop_order__next_inspection_date
+#: model:ir.model.fields,field_description:myndaris_workshop.field_myndaris_workshop_vehicle__next_inspection_date
+#: model_terms:ir.ui.view,arch_db:myndaris_workshop.workshop_vehicle_view_search
+msgid "Next Official Inspection"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:ir.model.fields,field_description:myndaris_workshop.field_myndaris_workshop_order__next_service_date
+#: model:ir.model.fields,field_description:myndaris_workshop.field_myndaris_workshop_vehicle__next_service_date
+msgid "Next Service"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:ir.model.fields,field_description:myndaris_workshop.field_myndaris_workshop_order__next_service_odometer
+#: model:ir.model.fields,field_description:myndaris_workshop.field_myndaris_workshop_vehicle__next_service_odometer
+msgid "Next Service at"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model_terms:ir.ui.view,arch_db:myndaris_workshop.workshop_order_view_form
+#: model_terms:ir.ui.view,arch_db:myndaris_workshop.workshop_vehicle_view_form
+msgid "Next Visit"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model_terms:ir.actions.act_window,help:myndaris_workshop.workshop_estimate_action
+#: model_terms:ir.ui.view,arch_db:myndaris_workshop.workshop_order_view_form
+msgid "No estimates yet"
+msgstr ""
+
+#. module: myndaris_workshop
+#. odoo-javascript
+#: code:addons/myndaris_workshop/static/src/photos/workshop_photos_field.xml:0
+msgid "No photos"
+msgstr ""
+
+#. module: myndaris_workshop
+#. odoo-python
+#: code:addons/myndaris_workshop/models/workshop_order.py:0
+msgid "No stage has the meaning \"%s\". Set it in Configuration > Stages."
+msgstr ""
+
+#. module: myndaris_workshop
+#: model_terms:ir.actions.act_window,help:myndaris_workshop.workshop_task_action
+msgid "No tasks to do"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model_terms:ir.actions.act_window,help:myndaris_workshop.workshop_time_action
+msgid "No time recorded yet"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:ir.model.fields.selection,name:myndaris_workshop.selection__myndaris_workshop_order__priority__0
+msgid "Normal"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:ir.model.fields,field_description:myndaris_workshop.field_myndaris_workshop_vehicle__notes
+#: model_terms:ir.ui.view,arch_db:myndaris_workshop.workshop_vehicle_view_form
+msgid "Notes"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:ir.model.fields,field_description:myndaris_workshop.field_myndaris_workshop_order__message_needaction_counter
+#: model:ir.model.fields,field_description:myndaris_workshop.field_myndaris_workshop_vehicle__message_needaction_counter
+msgid "Number of Actions"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:ir.model.fields,field_description:myndaris_workshop.field_myndaris_workshop_order__message_has_error_counter
+#: model:ir.model.fields,field_description:myndaris_workshop.field_myndaris_workshop_vehicle__message_has_error_counter
+msgid "Number of errors"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:ir.model.fields,help:myndaris_workshop.field_myndaris_workshop_order__message_needaction_counter
+#: model:ir.model.fields,help:myndaris_workshop.field_myndaris_workshop_vehicle__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:ir.model.fields,help:myndaris_workshop.field_myndaris_workshop_order__message_has_error_counter
+#: model:ir.model.fields,help:myndaris_workshop.field_myndaris_workshop_vehicle__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model_terms:ir.ui.view,arch_db:myndaris_workshop.res_config_settings_view_form
+#: model_terms:ir.ui.view,arch_db:myndaris_workshop.sale_order_portal_content
+#: model_terms:ir.ui.view,arch_db:myndaris_workshop.workshop_order_view_form
+#: model_terms:ir.ui.view,arch_db:myndaris_workshop.workshop_order_view_list
+#: model_terms:ir.ui.view,arch_db:myndaris_workshop.workshop_vehicle_view_form
+#: model_terms:ir.ui.view,arch_db:myndaris_workshop.workshop_vehicle_view_list
+msgid "Odometer"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:ir.model.fields,field_description:myndaris_workshop.field_myndaris_workshop_order__odometer_unit
+#: model:ir.model.fields,field_description:myndaris_workshop.field_myndaris_workshop_vehicle__odometer_unit
+#: model:ir.model.fields,field_description:myndaris_workshop.field_res_company__myndaris_workshop_odometer_unit
+#: model:ir.model.fields,field_description:myndaris_workshop.field_res_config_settings__myndaris_workshop_odometer_unit
+msgid "Odometer Unit"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:ir.model.fields,field_description:myndaris_workshop.field_myndaris_workshop_order__odometer_in
+msgid "Odometer at Reception"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:ir.model.fields,field_description:myndaris_workshop.field_myndaris_workshop_order__odometer_out
+msgid "Odometer on Delivery"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:ir.model.fields,field_description:myndaris_workshop.field_myndaris_workshop_mechanic__user_id
+msgid "Odoo User"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:myndaris.workshop.service,name:myndaris_workshop.workshop_service_oil
+msgid "Oil and filter change"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:product.template,name:myndaris_workshop.product_oil_filter_product_template
+msgid "Oil filter"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model_terms:ir.ui.view,arch_db:myndaris_workshop.res_config_settings_view_form
+msgid "Old photos and signatures"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model_terms:ir.ui.view,arch_db:myndaris_workshop.res_config_settings_view_form
+msgid ""
+"Only for the vehicles whose owner has accepted them. Each email has a link "
+"to stop them."
+msgstr ""
+
+#. module: myndaris_workshop
+#: model_terms:ir.ui.view,arch_db:myndaris_workshop.workshop_order_view_form
+msgid "Open"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:ir.model.fields,help:myndaris_workshop.field_myndaris_workshop_mechanic__user_id
+msgid ""
+"Optional. The mechanics do not need an Odoo user to appear in the job "
+"orders."
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:ir.model.fields.selection,name:myndaris_workshop.selection__myndaris_workshop_vehicle__fuel_type__other
+#: model:ir.model.fields.selection,name:myndaris_workshop.selection__myndaris_workshop_vehicle__vehicle_type__other
+msgid "Other"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:ir.model.fields,help:myndaris_workshop.field_myndaris_workshop_order__parts_declined
+msgid ""
+"Otherwise the workshop returns them on delivery (art. 9.5 of the Spanish "
+"Royal Decree 1457/1986)."
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:ir.model.fields,field_description:myndaris_workshop.field_myndaris_workshop_vehicle__partner_id
+#: model_terms:ir.ui.view,arch_db:myndaris_workshop.workshop_vehicle_view_form
+#: model_terms:ir.ui.view,arch_db:myndaris_workshop.workshop_vehicle_view_search
+msgid "Owner"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:ir.model.fields,field_description:myndaris_workshop.field_myndaris_workshop_vehicle__partner_email
+msgid "Owner Email"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:ir.model.fields,field_description:myndaris_workshop.field_myndaris_workshop_service_part__product_id
+#: model_terms:ir.ui.view,arch_db:myndaris_workshop.workshop_service_view_search
+msgid "Part"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:ir.model,name:myndaris_workshop.model_myndaris_workshop_service_part
+msgid "Part of a Common Job"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:ir.model.fields,field_description:myndaris_workshop.field_myndaris_workshop_service__part_ids
+#: model_terms:ir.ui.view,arch_db:myndaris_workshop.workshop_service_view_form
+msgid "Parts"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:ir.model.fields.selection,name:myndaris_workshop.selection__myndaris_workshop_vehicle__fuel_type__petrol
+msgid "Petrol"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:ir.model.fields,field_description:myndaris_workshop.field_myndaris_workshop_order__partner_phone
+msgid "Phone"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model_terms:ir.ui.view,arch_db:myndaris_workshop.report_workshop_receipt_document
+msgid "Photo of the vehicle"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:ir.model.fields,field_description:myndaris_workshop.field_myndaris_workshop_order__photo_ids
+#: model_terms:ir.ui.view,arch_db:myndaris_workshop.workshop_order_view_form
+msgid "Photos"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model_terms:ir.ui.view,arch_db:myndaris_workshop.report_workshop_receipt_document
+msgid "Photos at the reception"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model_terms:ir.ui.view,arch_db:myndaris_workshop.workshop_order_view_form
+#: model_terms:ir.ui.view,arch_db:myndaris_workshop.workshop_task_view_list
+msgid "Planned"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:ir.model.fields,field_description:myndaris_workshop.field_myndaris_workshop_order__planned_hours
+#: model:ir.model.fields,field_description:myndaris_workshop.field_myndaris_workshop_task__planned_hours
+msgid "Planned Hours"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:ir.model.fields,field_description:myndaris_workshop.field_myndaris_workshop_vehicle__plate_key
+msgid "Plate without Separators"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model_terms:ir.ui.view,arch_db:myndaris_workshop.workshop_order_view_search
+msgid "Plate, Customer or Reference"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model_terms:ir.ui.view,arch_db:myndaris_workshop.workshop_vehicle_view_search
+msgid "Plate, VIN or Owner"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:ir.model.fields.selection,name:myndaris_workshop.selection__myndaris_workshop_vehicle__fuel_type__plugin_hybrid
+msgid "Plug-in Hybrid"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:ir.model.fields,field_description:myndaris_workshop.field_myndaris_workshop_order__warranty_order_id
+msgid "Previous Job under Warranty"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:ir.model.fields,field_description:myndaris_workshop.field_myndaris_workshop_order__last_odometer
+msgid "Previous Reading"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model_terms:ir.ui.view,arch_db:myndaris_workshop.res_config_settings_view_form
+msgid "Price per hour of the product \"Labour\", without taxes."
+msgstr ""
+
+#. module: myndaris_workshop
+#: model_terms:ir.ui.view,arch_db:myndaris_workshop.report_workshop_receipt_document
+msgid "Price:"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model_terms:ir.ui.view,arch_db:myndaris_workshop.workshop_order_view_form
+msgid "Print Receipt"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model_terms:ir.ui.view,arch_db:myndaris_workshop.res_config_settings_view_form
+msgid ""
+"Printed on the deposit receipts and the estimates. Without it, they have a "
+"space to sign by hand."
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:ir.model.fields,field_description:myndaris_workshop.field_myndaris_workshop_order__priority
+msgid "Priority"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:ir.model.fields,field_description:myndaris_workshop.field_myndaris_workshop_service_part__quantity
+msgid "Quantity"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:ir.model.fields.selection,name:myndaris_workshop.selection__myndaris_workshop_stage__state__ready
+#: model:myndaris.workshop.stage,name:myndaris_workshop.workshop_stage_ready
+msgid "Ready"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:ir.model.fields,field_description:myndaris_workshop.field_myndaris_workshop_order__date_ready
+msgid "Ready on"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model_terms:ir.ui.view,arch_db:myndaris_workshop.workshop_order_view_search
+msgid "Ready, Customer Not Told"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model_terms:ir.actions.act_window,help:myndaris_workshop.workshop_order_action
+msgid "Receive your first vehicle"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:ir.model.fields.selection,name:myndaris_workshop.selection__myndaris_workshop_stage__state__received
+#: model:myndaris.workshop.stage,name:myndaris_workshop.workshop_stage_received
+#: model_terms:ir.ui.view,arch_db:myndaris_workshop.workshop_order_view_list
+#: model_terms:ir.ui.view,arch_db:myndaris_workshop.workshop_vehicle_view_form
+msgid "Received"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:ir.model.fields,field_description:myndaris_workshop.field_myndaris_workshop_order__date_in
+#: model_terms:ir.ui.view,arch_db:myndaris_workshop.workshop_order_view_search
+msgid "Received on"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:res.groups,comment:myndaris_workshop.group_workshop_user
+msgid ""
+"Receives vehicles and works on the job orders. The deposit receipt shows "
+"them the total price of the estimate, but to create and open estimates they "
+"also need access to Sales, preferably as \"User: All Documents\"."
+msgstr ""
+
+#. module: myndaris_workshop
+#: model_terms:ir.ui.view,arch_db:myndaris_workshop.res_config_settings_view_form
+#: model_terms:ir.ui.view,arch_db:myndaris_workshop.workshop_order_view_form
+msgid "Reception"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:ir.model.fields,field_description:myndaris_workshop.field_myndaris_workshop_order__recommendations
+#: model_terms:ir.ui.view,arch_db:myndaris_workshop.workshop_order_view_form
+msgid "Recommendations"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:ir.model.fields,field_description:myndaris_workshop.field_myndaris_workshop_order__name
+msgid "Reference"
+msgstr ""
+
+#. module: myndaris_workshop
+#. odoo-python
+#: code:addons/myndaris_workshop/models/workshop_vehicle.py:0
+msgid "Reminder sent to %(email)s: %(template)s"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model_terms:ir.ui.view,arch_db:myndaris_workshop.workshop_vehicle_view_form
+msgid "Reminders"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:ir.model.fields.selection,name:myndaris_workshop.selection__myndaris_workshop_order__deposit_reason__repair
+msgid "Repair or service"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model_terms:ir.ui.view,arch_db:myndaris_workshop.report_workshop_receipt_document
+msgid "Repair under warranty, free of charge."
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:ir.ui.menu,name:myndaris_workshop.menu_workshop_reporting
+msgid "Reporting"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:ir.model.fields.selection,name:myndaris_workshop.selection__myndaris_workshop_order__fuel_level__0
+msgid "Reserve"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:ir.model.fields,field_description:myndaris_workshop.field_myndaris_workshop_order__activity_user_id
+#: model:ir.model.fields,field_description:myndaris_workshop.field_myndaris_workshop_vehicle__activity_user_id
+msgid "Responsible User"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:ir.model.fields,field_description:myndaris_workshop.field_myndaris_workshop_order__message_has_sms_error
+#: model:ir.model.fields,field_description:myndaris_workshop.field_myndaris_workshop_vehicle__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:ir.model,name:myndaris_workshop.model_sale_order
+msgid "Sales Order"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model_terms:ir.actions.act_window,help:myndaris_workshop.workshop_service_action
+msgid ""
+"Save the hours and parts of the jobs that you do every week. Choose them in "
+"a job order and the estimate is filled in by itself."
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:ir.model.fields,help:myndaris_workshop.field_myndaris_workshop_order__condition_notes
+#: model_terms:ir.ui.view,arch_db:myndaris_workshop.workshop_order_view_form
+msgid "Scratches, dents, warning lights, objects left inside..."
+msgstr ""
+
+#. module: myndaris_workshop
+#: model_terms:ir.ui.view,arch_db:myndaris_workshop.workshop_order_view_form
+msgid "Send Email"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model_terms:ir.ui.view,arch_db:myndaris_workshop.workshop_order_view_form
+msgid "Send Receipt"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:mail.template,description:myndaris_workshop.mail_template_inspection_reminder
+msgid ""
+"Sent before the date of the next inspection to the owners who have accepted "
+"it"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:mail.template,description:myndaris_workshop.mail_template_service_reminder
+msgid ""
+"Sent before the date of the next service to the owners who have accepted it"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:mail.template,description:myndaris_workshop.mail_template_workshop_receipt
+msgid "Sent from a job order, with the deposit receipt in PDF"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:mail.template,description:myndaris_workshop.mail_template_workshop_ready
+msgid "Sent when a job order reaches the stage \"Ready\""
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:ir.model.fields,field_description:myndaris_workshop.field_myndaris_workshop_mechanic__sequence
+#: model:ir.model.fields,field_description:myndaris_workshop.field_myndaris_workshop_service__sequence
+#: model:ir.model.fields,field_description:myndaris_workshop.field_myndaris_workshop_service_part__sequence
+#: model:ir.model.fields,field_description:myndaris_workshop.field_myndaris_workshop_stage__sequence
+#: model:ir.model.fields,field_description:myndaris_workshop.field_myndaris_workshop_task__sequence
+msgid "Sequence"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:ir.model.fields,field_description:myndaris_workshop.field_myndaris_workshop_service_part__service_id
+msgid "Service"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:ir.model.fields,field_description:myndaris_workshop.field_myndaris_workshop_order__user_id
+msgid "Service Adviser"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:ir.model.fields,field_description:myndaris_workshop.field_myndaris_workshop_vehicle__service_reminded_date
+msgid "Service Reminded Date"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model_terms:ir.ui.view,arch_db:myndaris_workshop.workshop_vehicle_view_search
+msgid "Service in the Next 30 Days"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:ir.actions.act_window,name:myndaris_workshop.workshop_settings_action
+#: model:ir.ui.menu,name:myndaris_workshop.menu_workshop_settings
+msgid "Settings"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model_terms:ir.ui.view,arch_db:myndaris_workshop.workshop_order_view_form
+msgid "Signature of the Customer"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model_terms:ir.ui.view,arch_db:myndaris_workshop.report_workshop_receipt_document
+msgid "Signature of the customer"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model_terms:ir.ui.view,arch_db:myndaris_workshop.workshop_signature_box
+msgid "Signature of the workshop"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:ir.model.fields,field_description:myndaris_workshop.field_res_company__myndaris_workshop_signature
+#: model:ir.model.fields,field_description:myndaris_workshop.field_res_config_settings__myndaris_workshop_signature
+msgid "Signature or Stamp of the Workshop"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model_terms:ir.ui.view,arch_db:myndaris_workshop.res_config_settings_view_form
+msgid "Signature or stamp"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:ir.model.fields,field_description:myndaris_workshop.field_myndaris_workshop_order__signed_by
+msgid "Signed by"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:ir.model.fields,field_description:myndaris_workshop.field_myndaris_workshop_order__signed_on
+msgid "Signed on"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model_terms:ir.ui.view,arch_db:myndaris_workshop.sale_order_view_form
+msgid ""
+"Some lines have no price. Write the price of the parts before you send the "
+"estimate."
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:product.template,name:myndaris_workshop.product_part_product_template
+msgid "Spare part"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:product.template,name:myndaris_workshop.product_spark_plug_product_template
+msgid "Spark plug"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:myndaris.workshop.service,name:myndaris_workshop.workshop_service_spark_plugs
+msgid "Spark plug change"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model_terms:ir.ui.view,arch_db:myndaris_workshop.workshop_order_view_form
+#: model_terms:ir.ui.view,arch_db:myndaris_workshop.workshop_task_view_list
+msgid "Spent"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:ir.model.fields,field_description:myndaris_workshop.field_myndaris_workshop_order__stage_id
+#: model_terms:ir.ui.view,arch_db:myndaris_workshop.workshop_order_view_search
+msgid "Stage"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:ir.actions.act_window,name:myndaris_workshop.workshop_stage_action
+#: model:ir.ui.menu,name:myndaris_workshop.menu_workshop_stages
+msgid "Stages"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model_terms:ir.ui.view,arch_db:myndaris_workshop.workshop_order_view_form
+#: model_terms:ir.ui.view,arch_db:myndaris_workshop.workshop_task_view_list
+msgid "Start"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:ir.model.fields,field_description:myndaris_workshop.field_myndaris_workshop_task__started_at
+msgid "Started at"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:ir.model.fields,field_description:myndaris_workshop.field_myndaris_workshop_order__state
+#: model_terms:ir.ui.view,arch_db:myndaris_workshop.sale_order_portal_content
+msgid "Status"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:ir.model.fields,help:myndaris_workshop.field_myndaris_workshop_order__activity_state
+#: model:ir.model.fields,help:myndaris_workshop.field_myndaris_workshop_vehicle__activity_state
+msgid ""
+"Status based on activities\n"
+"Overdue: Due date is already passed\n"
+"Today: Activity date is today\n"
+"Planned: Future activities."
+msgstr ""
+
+#. module: myndaris_workshop
+#: model_terms:ir.ui.view,arch_db:myndaris_workshop.workshop_order_view_form
+#: model_terms:ir.ui.view,arch_db:myndaris_workshop.workshop_task_view_list
+msgid "Stop"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model_terms:ir.ui.view,arch_db:myndaris_workshop.workshop_reminders_page
+msgid "Stop the reminders"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model_terms:ir.ui.view,arch_db:myndaris_workshop.workshop_reminders_page
+msgid "Stop the reminders?"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:ir.model.fields,field_description:myndaris_workshop.field_myndaris_workshop_task__name
+msgid "Task"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:ir.actions.act_window,name:myndaris_workshop.workshop_task_action
+#: model:ir.model.fields,field_description:myndaris_workshop.field_myndaris_workshop_order__task_ids
+#: model:ir.ui.menu,name:myndaris_workshop.menu_workshop_tasks
+#: model_terms:ir.ui.view,arch_db:myndaris_workshop.workshop_order_view_form
+msgid "Tasks"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model_terms:ir.ui.view,arch_db:myndaris_workshop.workshop_signature_box
+msgid "Tax ID"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model_terms:ir.ui.view,arch_db:myndaris_workshop.report_workshop_receipt_document
+msgid "Tax ID:"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model_terms:ir.ui.view,arch_db:myndaris_workshop.workshop_order_view_kanban
+msgid "Tell the customer"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model_terms:ir.ui.view,arch_db:myndaris_workshop.res_config_settings_view_form
+msgid ""
+"Text printed on the deposit receipt: opening hours, storage charges, "
+"complaint forms..."
+msgstr ""
+
+#. module: myndaris_workshop
+#. odoo-python
+#: code:addons/myndaris_workshop/models/workshop_order.py:0
+msgid ""
+"The accepted estimate belongs to another salesperson (%s) and you do not "
+"have access to it. Ask them to create the invoice, or ask your administrator"
+" for the access \"User: All Documents\" to Sales."
+msgstr ""
+
+#. module: myndaris_workshop
+#. odoo-python
+#: code:addons/myndaris_workshop/models/workshop_order.py:0
+msgid "The authorised amount cannot be negative."
+msgstr ""
+
+#. module: myndaris_workshop
+#. odoo-python
+#: code:addons/myndaris_workshop/models/workshop_order.py:0
+msgid "The customer has accepted the estimate %s online."
+msgstr ""
+
+#. module: myndaris_workshop
+#. odoo-python
+#: code:addons/myndaris_workshop/models/workshop_order.py:0
+msgid ""
+"The customer has already signed the decisions of the job order %s. To change"
+" them, use the button \"Change and Sign Again\"."
+msgstr ""
+
+#. module: myndaris_workshop
+#. odoo-python
+#: code:addons/myndaris_workshop/models/workshop_order.py:0
+msgid ""
+"The customer has declined the estimate %s. Their reason is in the estimate."
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:ir.model.fields,help:myndaris_workshop.field_myndaris_workshop_order__diagnosis
+msgid "The customer sees it on the online estimate."
+msgstr ""
+
+#. module: myndaris_workshop
+#: model_terms:ir.ui.view,arch_db:myndaris_workshop.workshop_order_view_form
+msgid "The decisions cannot be changed once the customer has signed them."
+msgstr ""
+
+#. module: myndaris_workshop
+#: model_terms:ir.ui.view,arch_db:myndaris_workshop.workshop_order_view_form
+msgid "The deposit receipt is still missing:"
+msgstr ""
+
+#. module: myndaris_workshop
+#. odoo-python
+#: code:addons/myndaris_workshop/models/workshop_order.py:0
+msgid "The estimate %s is accepted."
+msgstr ""
+
+#. module: myndaris_workshop
+#. odoo-python
+#: code:addons/myndaris_workshop/models/workshop_order.py:0
+msgid "The estimate %s is cancelled."
+msgstr ""
+
+#. module: myndaris_workshop
+#. odoo-python
+#: code:addons/myndaris_workshop/models/res_company.py:0
+msgid "The estimates must be valid for at least one day."
+msgstr ""
+
+#. module: myndaris_workshop
+#. odoo-python
+#: code:addons/myndaris_workshop/models/workshop_task.py:0
+msgid "The hours cannot be negative."
+msgstr ""
+
+#. module: myndaris_workshop
+#: model_terms:ir.ui.view,arch_db:myndaris_workshop.workshop_order_view_form
+msgid ""
+"The inspection and service reminders go to the owner of the vehicle, and "
+"only the owner can accept them."
+msgstr ""
+
+#. module: myndaris_workshop
+#. odoo-python
+#: code:addons/myndaris_workshop/models/workshop_order.py:0
+msgid ""
+"The job orders with an accepted estimate cannot be deleted. Archive them "
+"instead."
+msgstr ""
+
+#. module: myndaris_workshop
+#. odoo-python
+#: code:addons/myndaris_workshop/models/workshop_vehicle.py:0
+msgid "The license plate needs at least one letter or digit."
+msgstr ""
+
+#. module: myndaris_workshop
+#: model_terms:ir.actions.act_window,help:myndaris_workshop.workshop_stage_action
+msgid ""
+"The meaning of each stage tells Odoo what to do: for example, to email the "
+"customer when the vehicle is ready."
+msgstr ""
+
+#. module: myndaris_workshop
+#. odoo-python
+#: code:addons/myndaris_workshop/models/res_company.py:0
+msgid "The numbers of the workshop settings cannot be negative."
+msgstr ""
+
+#. module: myndaris_workshop
+#. odoo-python
+#: code:addons/myndaris_workshop/models/workshop_order.py:0
+msgid "The odometer on delivery cannot be lower than at the reception."
+msgstr ""
+
+#. module: myndaris_workshop
+#. odoo-python
+#: code:addons/myndaris_workshop/models/workshop_order.py:0
+#: code:addons/myndaris_workshop/models/workshop_vehicle.py:0
+msgid "The odometer reading cannot be negative."
+msgstr ""
+
+#. module: myndaris_workshop
+#: model_terms:ir.ui.view,arch_db:myndaris_workshop.workshop_order_view_form
+msgid "The odometer reading is lower than in the last visit ("
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:mail.template,subject:myndaris_workshop.mail_template_inspection_reminder
+msgid ""
+"The official inspection of your vehicle {{ object.license_plate }} is near"
+msgstr ""
+
+#. module: myndaris_workshop
+#. odoo-python
+#: code:addons/myndaris_workshop/controllers/main.py:0
+msgid "The owner has stopped the reminders from the link of an email."
+msgstr ""
+
+#. module: myndaris_workshop
+#: model_terms:ir.actions.act_window,help:myndaris_workshop.workshop_product_action
+msgid ""
+"The parts and the labour are normal Odoo products. Set their prices here, "
+"and add the ones that you use."
+msgstr ""
+
+#. module: myndaris_workshop
+#. odoo-python
+#: code:addons/myndaris_workshop/models/workshop_order.py:0
+msgid "The photo %s is too big (15 MB at most)."
+msgstr ""
+
+#. module: myndaris_workshop
+#: model_terms:ir.ui.view,arch_db:myndaris_workshop.workshop_order_view_form
+msgid ""
+"The signature will be deleted, and the customer will have to sign again. Do "
+"you want to continue?"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model_terms:ir.actions.act_window,help:myndaris_workshop.workshop_task_action
+msgid ""
+"The tasks are created in the job orders: by hand, or by themselves when the "
+"customer accepts an estimate with labour."
+msgstr ""
+
+#. module: myndaris_workshop
+#. odoo-python
+#: code:addons/myndaris_workshop/models/workshop_order.py:0
+msgid "The vehicle cannot be delivered before it is received."
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:ir.model.fields,help:myndaris_workshop.field_myndaris_workshop_order__estimate_waived
+msgid ""
+"The work can start without an estimate if the customer signs this (art. 14.5"
+" of the Spanish Royal Decree 1457/1986)."
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:ir.model.fields,help:myndaris_workshop.field_myndaris_workshop_order__road_test_accepted
+msgid ""
+"The workshop needs the express permission of the owner to use the vehicle "
+"(art. 16.9 of the Spanish Royal Decree 1457/1986)."
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:ir.model.fields,help:myndaris_workshop.field_myndaris_workshop_order__service_ids
+#: model_terms:ir.ui.view,arch_db:myndaris_workshop.workshop_order_view_form
+msgid "Their labour and parts are added to the first estimate."
+msgstr ""
+
+#. module: myndaris_workshop
+#. odoo-python
+#: code:addons/myndaris_workshop/models/workshop_vehicle.py:0
+msgid ""
+"There is already a vehicle with the license plate %s. Look for it and change"
+" its owner if it has been sold: this way you keep its history."
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:ir.model.constraint,message:myndaris_workshop.constraint_myndaris_workshop_vehicle_plate_unique
+msgid "There is already a vehicle with this license plate."
+msgstr ""
+
+#. module: myndaris_workshop
+#. odoo-python
+#: code:addons/myndaris_workshop/models/workshop_order.py:0
+msgid "There is no accepted estimate to invoice."
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:ir.model.fields,help:myndaris_workshop.field_myndaris_workshop_order__used_parts_accepted
+msgid ""
+"They need the written consent of the customer (art. 9.1 of the Spanish Royal"
+" Decree 1457/1986)."
+msgstr ""
+
+#. module: myndaris_workshop
+#: model_terms:ir.ui.view,arch_db:myndaris_workshop.workshop_order_view_form
+msgid "This vehicle has a job under warranty:"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model_terms:ir.actions.act_window,help:myndaris_workshop.workshop_order_action_history
+msgid "This vehicle has no job orders yet"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:ir.model.fields,help:myndaris_workshop.field_myndaris_workshop_order__reminder_consent
+#: model:ir.model.fields,help:myndaris_workshop.field_myndaris_workshop_vehicle__reminder_consent
+msgid ""
+"Tick it only if the customer has said yes. It is unticked when the owner "
+"changes."
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:ir.actions.act_window,name:myndaris_workshop.workshop_time_action
+#: model:ir.ui.menu,name:myndaris_workshop.menu_workshop_time
+msgid "Time by Mechanic"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model_terms:ir.ui.view,arch_db:myndaris_workshop.workshop_task_view_search
+msgid "To Do"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model_terms:ir.ui.view,arch_db:myndaris_workshop.report_workshop_receipt_document
+msgid "To be confirmed"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model_terms:ir.ui.view,arch_db:myndaris_workshop.workshop_order_view_form
+msgid "Total"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:ir.model.fields.selection,name:myndaris_workshop.selection__myndaris_workshop_vehicle__vehicle_type__industrial
+msgid "Truck or Industrial Vehicle"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:ir.model.fields,field_description:myndaris_workshop.field_myndaris_workshop_vehicle__vehicle_type
+#: model_terms:ir.ui.view,arch_db:myndaris_workshop.workshop_vehicle_view_search
+msgid "Type"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:ir.model.fields,help:myndaris_workshop.field_myndaris_workshop_order__activity_exception_decoration
+#: model:ir.model.fields,help:myndaris_workshop.field_myndaris_workshop_vehicle__activity_exception_decoration
+msgid "Type of the exception activity on record."
+msgstr ""
+
+#. module: myndaris_workshop
+#: model_terms:ir.ui.view,arch_db:myndaris_workshop.workshop_order_view_form
+msgid "Type the name of the customer..."
+msgstr ""
+
+#. module: myndaris_workshop
+#: model_terms:ir.ui.view,arch_db:myndaris_workshop.workshop_order_view_form
+msgid "Type the plate..."
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:product.template,name:myndaris_workshop.product_tyre_product_template
+msgid "Tyre"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model_terms:ir.ui.view,arch_db:myndaris_workshop.workshop_order_view_search
+msgid "Under Warranty"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model_terms:ir.ui.view,arch_db:myndaris_workshop.res_config_settings_view_form
+msgid "Unit of the odometer readings."
+msgstr ""
+
+#. module: myndaris_workshop
+#. odoo-python
+#: code:addons/myndaris_workshop/models/workshop_order.py:0
+msgid "Until %(date)s"
+msgstr ""
+
+#. module: myndaris_workshop
+#. odoo-python
+#: code:addons/myndaris_workshop/models/workshop_order.py:0
+msgid "Until %(date)s or %(distance)s on the odometer"
+msgstr ""
+
+#. module: myndaris_workshop
+#. odoo-python
+#: code:addons/myndaris_workshop/models/workshop_order.py:0
+msgid "Upload the photos again from this job order."
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:ir.model.fields.selection,name:myndaris_workshop.selection__myndaris_workshop_order__priority__1
+#: model_terms:ir.ui.view,arch_db:myndaris_workshop.workshop_order_view_search
+msgid "Urgent"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model_terms:ir.ui.view,arch_db:myndaris_workshop.workshop_order_view_form
+msgid ""
+"Use the button \"Create Estimate\". The customer receives it by email and "
+"accepts it online with a signature."
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:res.groups,name:myndaris_workshop.group_workshop_user
+msgid "User"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:ir.model.fields,field_description:myndaris_workshop.field_myndaris_workshop_vehicle__vin
+msgid "VIN"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model_terms:ir.ui.view,arch_db:myndaris_workshop.workshop_order_view_form
+msgid "Valid until"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:ir.model.fields,field_description:myndaris_workshop.field_res_company__myndaris_workshop_validity_days
+#: model:ir.model.fields,field_description:myndaris_workshop.field_res_config_settings__myndaris_workshop_validity_days
+msgid "Validity of the Estimates (Working Days)"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model_terms:ir.ui.view,arch_db:myndaris_workshop.res_config_settings_view_form
+msgid "Validity of the estimates"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:ir.model.fields.selection,name:myndaris_workshop.selection__myndaris_workshop_vehicle__vehicle_type__van
+msgid "Van"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:ir.model.fields,field_description:myndaris_workshop.field_myndaris_workshop_order__vehicle_id
+#: model:ir.model.fields,field_description:myndaris_workshop.field_myndaris_workshop_task__vehicle_id
+#: model:ir.model.fields,field_description:myndaris_workshop.field_myndaris_workshop_vehicle__description
+#: model_terms:ir.ui.view,arch_db:myndaris_workshop.workshop_order_view_search
+#: model_terms:ir.ui.view,arch_db:myndaris_workshop.workshop_vehicle_view_form
+msgid "Vehicle"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:ir.model.fields,field_description:myndaris_workshop.field_res_partner__myndaris_vehicle_count
+#: model:ir.model.fields,field_description:myndaris_workshop.field_res_users__myndaris_vehicle_count
+msgid "Vehicle Count"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:ir.actions.act_window,name:myndaris_workshop.workshop_order_action_history
+msgid "Vehicle History"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:ir.model,name:myndaris_workshop.model_myndaris_workshop_make
+msgid "Vehicle Make"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:ir.actions.act_window,name:myndaris_workshop.workshop_make_action
+#: model:ir.ui.menu,name:myndaris_workshop.menu_workshop_makes
+msgid "Vehicle Makes"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model_terms:ir.ui.view,arch_db:myndaris_workshop.workshop_order_view_form
+msgid "Vehicle Ready"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:ir.model.fields,help:myndaris_workshop.field_myndaris_workshop_vehicle__vin
+msgid ""
+"Vehicle identification number (chassis number): up to 17 letters and digits."
+msgstr ""
+
+#. module: myndaris_workshop
+#: model_terms:ir.ui.view,arch_db:myndaris_workshop.res_config_settings_view_form
+msgid "Vehicle ready"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model_terms:ir.ui.view,arch_db:myndaris_workshop.workshop_reminders_page
+msgid "Vehicle reminders"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:ir.actions.act_window,name:myndaris_workshop.workshop_vehicle_action
+#: model:ir.model.fields,field_description:myndaris_workshop.field_res_partner__myndaris_vehicle_ids
+#: model:ir.model.fields,field_description:myndaris_workshop.field_res_users__myndaris_vehicle_ids
+#: model:ir.ui.menu,name:myndaris_workshop.menu_workshop_vehicles
+#: model_terms:ir.ui.view,arch_db:myndaris_workshop.res_partner_view_form
+msgid "Vehicles"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:ir.model.fields.selection,name:myndaris_workshop.selection__myndaris_workshop_stage__state__approval
+#: model:myndaris.workshop.stage,name:myndaris_workshop.workshop_stage_approval
+msgid "Waiting for Approval"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:ir.model.fields.selection,name:myndaris_workshop.selection__myndaris_workshop_stage__state__parts
+#: model:myndaris.workshop.stage,name:myndaris_workshop.workshop_stage_parts
+msgid "Waiting for Parts"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model_terms:ir.ui.view,arch_db:myndaris_workshop.workshop_order_view_form
+#: model_terms:ir.ui.view,arch_db:myndaris_workshop.workshop_order_view_kanban
+#: model_terms:ir.ui.view,arch_db:myndaris_workshop.workshop_vehicle_view_form
+msgid "Warranty"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:ir.model.fields,field_description:myndaris_workshop.field_res_company__myndaris_workshop_warranty_distance
+#: model:ir.model.fields,field_description:myndaris_workshop.field_res_config_settings__myndaris_workshop_warranty_distance
+msgid "Warranty (Distance)"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:ir.model.fields,field_description:myndaris_workshop.field_res_company__myndaris_workshop_warranty_months
+#: model:ir.model.fields,field_description:myndaris_workshop.field_res_config_settings__myndaris_workshop_warranty_months
+msgid "Warranty (Months)"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:ir.model.fields,field_description:myndaris_workshop.field_myndaris_workshop_order__is_warranty
+msgid "Warranty Repair"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model_terms:ir.ui.view,arch_db:myndaris_workshop.workshop_order_view_search
+msgid "Warranty Repairs"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:ir.model.fields,field_description:myndaris_workshop.field_res_company__myndaris_workshop_warranty_industrial_days
+#: model:ir.model.fields,field_description:myndaris_workshop.field_res_config_settings__myndaris_workshop_warranty_industrial_days
+msgid "Warranty of Industrial Vehicles (Days)"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model_terms:ir.ui.view,arch_db:myndaris_workshop.report_invoice_document
+msgid "Warranty of the repair:"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model_terms:ir.ui.view,arch_db:myndaris_workshop.res_config_settings_view_form
+msgid "Warranty of the repairs"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model_terms:ir.ui.view,arch_db:myndaris_workshop.report_workshop_receipt_document
+msgid "Warranty of the repairs:"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:ir.model.fields,field_description:myndaris_workshop.field_myndaris_workshop_order__warranty_until
+msgid "Warranty until"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:ir.model.fields,field_description:myndaris_workshop.field_myndaris_workshop_order__warranty_odometer
+msgid "Warranty up to"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:ir.model.fields,field_description:myndaris_workshop.field_myndaris_workshop_order__website_message_ids
+#: model:ir.model.fields,field_description:myndaris_workshop.field_myndaris_workshop_vehicle__website_message_ids
+msgid "Website Messages"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:ir.model.fields,help:myndaris_workshop.field_myndaris_workshop_order__website_message_ids
+#: model:ir.model.fields,help:myndaris_workshop.field_myndaris_workshop_vehicle__website_message_ids
+msgid "Website communication history"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:ir.model.fields,help:myndaris_workshop.field_myndaris_workshop_order__state
+#: model:ir.model.fields,help:myndaris_workshop.field_myndaris_workshop_stage__state
+#: model:ir.model.fields,help:myndaris_workshop.field_myndaris_workshop_task__order_state
+msgid ""
+"What Odoo does with the job orders of this stage. For example, a stage that "
+"means \"Ready\" sends the email to the customer, whatever its name is."
+msgstr ""
+
+#. module: myndaris_workshop
+#: model_terms:ir.ui.view,arch_db:myndaris_workshop.workshop_order_view_form
+msgid "What does the customer say or ask for?"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model_terms:ir.ui.view,arch_db:myndaris_workshop.workshop_order_view_form
+msgid "What have you found? The customer reads it on the online estimate."
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:ir.model.fields,help:myndaris_workshop.field_myndaris_workshop_order__request
+msgid "What the customer says or asks for, in their own words."
+msgstr ""
+
+#. module: myndaris_workshop
+#: model_terms:ir.ui.view,arch_db:myndaris_workshop.sale_order_portal_content
+msgid "What we have found"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:product.template,name:myndaris_workshop.product_wiper_blades_product_template
+msgid "Wiper blades (pair)"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model_terms:ir.ui.view,arch_db:myndaris_workshop.workshop_order_view_form
+msgid "Work"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model_terms:ir.ui.view,arch_db:myndaris_workshop.report_workshop_receipt_document
+msgid "Work requested"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:ir.model.fields,field_description:myndaris_workshop.field_sale_order__myndaris_workshop_days
+#: model_terms:ir.ui.view,arch_db:myndaris_workshop.sale_order_view_form
+msgid "Working Days to Deliver"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model_terms:ir.ui.view,arch_db:myndaris_workshop.res_config_settings_view_form
+msgid "Working days"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:ir.model.fields,help:myndaris_workshop.field_sale_order__myndaris_workshop_days
+msgid ""
+"Working days needed to have the vehicle ready after the customer accepts the"
+" estimate. The expected delivery of the job order is set when they accept "
+"it, at 18:00 of the last day."
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:ir.ui.menu,name:myndaris_workshop.menu_workshop_root
+#: model:res.groups.privilege,name:myndaris_workshop.res_groups_privilege_workshop
+#: model_terms:ir.ui.view,arch_db:myndaris_workshop.res_config_settings_view_form
+msgid "Workshop"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model_terms:ir.ui.view,arch_db:myndaris_workshop.sale_order_view_form
+msgid "Workshop Job"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:ir.model,name:myndaris_workshop.model_myndaris_workshop_order
+#: model:ir.model.fields,field_description:myndaris_workshop.field_sale_order__myndaris_workshop_order_id
+msgid "Workshop Job Order"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:ir.model,name:myndaris_workshop.model_myndaris_workshop_mechanic
+msgid "Workshop Mechanic"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:ir.model,name:myndaris_workshop.model_myndaris_workshop_stage
+msgid "Workshop Stage"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:ir.model,name:myndaris_workshop.model_myndaris_workshop_task
+msgid "Workshop Task"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model_terms:ir.ui.view,arch_db:myndaris_workshop.workshop_task_view_graph
+#: model_terms:ir.ui.view,arch_db:myndaris_workshop.workshop_task_view_pivot
+msgid "Workshop Time"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:ir.model,name:myndaris_workshop.model_myndaris_workshop_vehicle
+msgid "Workshop Vehicle"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:mail.template,name:myndaris_workshop.mail_template_workshop_receipt
+msgid "Workshop: Deposit Receipt"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:mail.template,name:myndaris_workshop.mail_template_inspection_reminder
+msgid "Workshop: Inspection Reminder"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:mail.template,name:myndaris_workshop.mail_template_service_reminder
+msgid "Workshop: Service Reminder"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:mail.template,name:myndaris_workshop.mail_template_workshop_ready
+msgid "Workshop: Vehicle Ready"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:ir.actions.server,name:myndaris_workshop.ir_cron_workshop_clean_photos_ir_actions_server
+msgid "Workshop: delete old photos and signatures"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:ir.actions.server,name:myndaris_workshop.ir_cron_workshop_reminders_ir_actions_server
+msgid "Workshop: send inspection and service reminders"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model_terms:ir.actions.act_window,help:myndaris_workshop.workshop_mechanic_action
+msgid ""
+"Write the names of the people who repair the vehicles, to give them jobs and"
+" record their time. They do not need an Odoo user."
+msgstr ""
+
+#. module: myndaris_workshop
+#: model_terms:ir.actions.act_window,help:myndaris_workshop.workshop_order_action
+msgid ""
+"Write the plate, the customer and what they ask for, take some photos and "
+"let them sign. The deposit receipt is ready to print or email."
+msgstr ""
+
+#. module: myndaris_workshop
+#: model_terms:ir.ui.view,arch_db:myndaris_workshop.res_config_settings_view_form
+msgid "Write your conditions..."
+msgstr ""
+
+#. module: myndaris_workshop
+#: model_terms:ir.ui.view,arch_db:myndaris_workshop.workshop_reminders_page
+msgid "You will not receive reminders"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model_terms:ir.ui.view,arch_db:myndaris_workshop.sale_order_portal_content
+msgid "Your request"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model_terms:ir.ui.view,arch_db:myndaris_workshop.sale_order_portal_content
+msgid "Your vehicle"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:mail.template,subject:myndaris_workshop.mail_template_service_reminder
+msgid "Your vehicle {{ object.license_plate }} is due for its service"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:mail.template,subject:myndaris_workshop.mail_template_workshop_ready
+msgid "Your vehicle {{ object.license_plate }} is ready"
+msgstr ""
+
+#. module: myndaris_workshop
+#. odoo-python
+#: code:addons/myndaris_workshop/models/workshop_order.py:0
+msgid "address of the customer"
+msgstr ""
+
+#. module: myndaris_workshop
+#. odoo-python
+#: code:addons/myndaris_workshop/models/workshop_order.py:0
+msgid "address of the workshop"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model_terms:ir.ui.view,arch_db:myndaris_workshop.report_saleorder_document
+msgid "after the acceptance of the estimate."
+msgstr ""
+
+#. module: myndaris_workshop
+#: model_terms:ir.ui.view,arch_db:myndaris_workshop.sale_order_portal_content
+msgid "after you accept the estimate."
+msgstr ""
+
+#. module: myndaris_workshop
+#. odoo-python
+#: code:addons/myndaris_workshop/models/workshop_order.py:0
+msgid "customer's request"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model_terms:ir.ui.view,arch_db:myndaris_workshop.workshop_vehicle_view_form
+msgid "e.g. 1234 ABC"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model_terms:ir.ui.view,arch_db:myndaris_workshop.workshop_order_view_form
+#: model_terms:ir.ui.view,arch_db:myndaris_workshop.workshop_service_view_form
+msgid "e.g. Oil and filter change"
+msgstr ""
+
+#. module: myndaris_workshop
+#. odoo-python
+#: code:addons/myndaris_workshop/models/workshop_order.py:0
+msgid "expected delivery"
+msgstr ""
+
+#. module: myndaris_workshop
+#. odoo-python
+#: code:addons/myndaris_workshop/models/workshop_order.py:0
+msgid "id"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model_terms:ir.ui.view,arch_db:myndaris_workshop.workshop_reminders_page
+msgid "is near."
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:ir.model.fields.selection,name:myndaris_workshop.selection__res_company__myndaris_workshop_odometer_unit__km
+msgid "km"
+msgstr ""
+
+#. module: myndaris_workshop
+#. odoo-python
+#: code:addons/myndaris_workshop/models/workshop_order.py:0
+msgid "make"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model:ir.model.fields.selection,name:myndaris_workshop.selection__res_company__myndaris_workshop_odometer_unit__mi
+msgid "mi"
+msgstr ""
+
+#. module: myndaris_workshop
+#. odoo-python
+#: code:addons/myndaris_workshop/models/workshop_order.py:0
+msgid "model"
+msgstr ""
+
+#. module: myndaris_workshop
+#. odoo-python
+#: code:addons/myndaris_workshop/models/workshop_order.py:0
+msgid "odometer reading"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model_terms:ir.ui.view,arch_db:myndaris_workshop.workshop_reminders_page
+msgid "sends you an email when the inspection or the service of your vehicle"
+msgstr ""
+
+#. module: myndaris_workshop
+#. odoo-python
+#: code:addons/myndaris_workshop/models/workshop_order.py:0
+msgid "tax ID of the workshop"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model_terms:ir.ui.view,arch_db:myndaris_workshop.report_workshop_receipt_document
+msgid "up to"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model_terms:ir.ui.view,arch_db:myndaris_workshop.workshop_reminders_page
+msgid "will not send you more reminders about your vehicle"
+msgstr ""
+
+#. module: myndaris_workshop
+#: model_terms:ir.ui.view,arch_db:myndaris_workshop.report_saleorder_document
+#: model_terms:ir.ui.view,arch_db:myndaris_workshop.sale_order_portal_content
+msgid "working days"
+msgstr ""

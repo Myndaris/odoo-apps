@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="guest_communicate_view_form" model="ir.ui.view">
+        <field name="name">myndaris.guest.communicate.form</field>
+        <field name="model">myndaris.guest.communicate</field>
+        <field name="arch" type="xml">
+            <form>
+                <div class="alert alert-info" role="alert">
+                    This only notes that you have already sent the data to the authority. Odoo does not send it.
+                </div>
+                <group>
+                    <field name="done_at"/>
+                    <field name="reference" placeholder="Number given by the platform"/>
+                    <field name="communication_ids" nolabel="1" colspan="2" readonly="1" force_save="1">
+                        <list>
+                            <field name="stay_id"/>
+                            <field name="kind"/>
+                            <field name="due_at"/>
+                        </list>
+                    </field>
+                </group>
+                <footer>
+                    <button name="action_confirm" type="object" string="Mark as Communicated" class="btn-primary" data-hotkey="q"/>
+                    <button special="cancel" string="Discard" class="btn-secondary" data-hotkey="x"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="guest_communicate_action" model="ir.actions.act_window">
+        <field name="name">Mark as Communicated</field>
+        <field name="res_model">myndaris.guest.communicate</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="context">{'default_communication_ids': active_ids}</field>
+        <field name="binding_model_id" ref="model_myndaris_guest_communication"/>
+        <field name="binding_view_types">list</field>
+        <field name="group_ids" eval="[(4, ref('group_user'))]"/>
+    </record>
+
+</odoo>

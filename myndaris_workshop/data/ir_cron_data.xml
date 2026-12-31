@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+
+    <record id="ir_cron_workshop_reminders" model="ir.cron">
+        <field name="name">Workshop: send inspection and service reminders</field>
+        <field name="model_id" ref="model_myndaris_workshop_vehicle"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_send_reminders()</field>
+        <field name="user_id" ref="base.user_root"/>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+    </record>
+
+    <record id="ir_cron_workshop_clean_photos" model="ir.cron">
+        <field name="name">Workshop: delete old photos and signatures</field>
+        <field name="model_id" ref="model_myndaris_workshop_order"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_clean_photos()</field>
+        <field name="user_id" ref="base.user_root"/>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+    </record>
+
+</odoo>

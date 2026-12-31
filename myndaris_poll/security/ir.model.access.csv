@@ -1,0 +1,4 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_poll_editor,myndaris.poll editor,model_myndaris_poll,website.group_website_restricted_editor,1,1,1,1
+access_poll_option_editor,myndaris.poll.option editor,model_myndaris_poll_option,website.group_website_restricted_editor,1,1,1,1
+access_poll_vote_editor,myndaris.poll.vote editor,model_myndaris_poll_vote,website.group_website_restricted_editor,1,0,0,1

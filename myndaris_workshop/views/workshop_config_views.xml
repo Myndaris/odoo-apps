@@ -1,0 +1,185 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Stages -->
+    <record id="workshop_stage_view_list" model="ir.ui.view">
+        <field name="name">myndaris.workshop.stage.list</field>
+        <field name="model">myndaris.workshop.stage</field>
+        <field name="arch" type="xml">
+            <list editable="bottom">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="state"/>
+                <field name="fold" widget="boolean_toggle"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="workshop_stage_action" model="ir.actions.act_window">
+        <field name="name">Stages</field>
+        <field name="res_model">myndaris.workshop.stage</field>
+        <field name="view_mode">list</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Create the first stage of your board</p>
+            <p>The meaning of each stage tells Odoo what to do: for example, to email the customer when the vehicle is ready.</p>
+        </field>
+    </record>
+
+    <!-- Mechanics -->
+    <record id="workshop_mechanic_view_list" model="ir.ui.view">
+        <field name="name">myndaris.workshop.mechanic.list</field>
+        <field name="model">myndaris.workshop.mechanic</field>
+        <field name="arch" type="xml">
+            <list editable="bottom">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="user_id" widget="many2one_avatar_user" options="{'no_create': True}"/>
+                <field name="company_id" groups="base.group_multi_company" optional="show"/>
+                <field name="active" widget="boolean_toggle" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="workshop_mechanic_view_search" model="ir.ui.view">
+        <field name="name">myndaris.workshop.mechanic.search</field>
+        <field name="model">myndaris.workshop.mechanic</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <filter name="archived" string="Archived" domain="[('active', '=', False)]"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="workshop_mechanic_action" model="ir.actions.act_window">
+        <field name="name">Mechanics</field>
+        <field name="res_model">myndaris.workshop.mechanic</field>
+        <field name="view_mode">list</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Add your first mechanic</p>
+            <p>Write the names of the people who repair the vehicles, to give them jobs and record their time. They do not need an Odoo user.</p>
+        </field>
+    </record>
+
+    <!-- Makes -->
+    <record id="workshop_make_view_list" model="ir.ui.view">
+        <field name="name">myndaris.workshop.make.list</field>
+        <field name="model">myndaris.workshop.make</field>
+        <field name="arch" type="xml">
+            <list editable="top">
+                <field name="name"/>
+                <field name="active" widget="boolean_toggle"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="workshop_make_view_search" model="ir.ui.view">
+        <field name="name">myndaris.workshop.make.search</field>
+        <field name="model">myndaris.workshop.make</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <filter name="archived" string="Archived" domain="[('active', '=', False)]"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="workshop_make_action" model="ir.actions.act_window">
+        <field name="name">Vehicle Makes</field>
+        <field name="res_model">myndaris.workshop.make</field>
+        <field name="view_mode">list</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Create your first vehicle make</p>
+        </field>
+    </record>
+
+    <!-- Common jobs -->
+    <record id="workshop_service_view_list" model="ir.ui.view">
+        <field name="name">myndaris.workshop.service.list</field>
+        <field name="model">myndaris.workshop.service</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="labour_hours" widget="float_time"/>
+                <field name="part_ids" widget="many2many_tags"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="workshop_service_part_view_list" model="ir.ui.view">
+        <field name="name">myndaris.workshop.service.part.list</field>
+        <field name="model">myndaris.workshop.service.part</field>
+        <field name="arch" type="xml">
+            <list editable="bottom">
+                <field name="sequence" widget="handle"/>
+                <field name="product_id"/>
+                <field name="quantity"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="workshop_service_view_form" model="ir.ui.view">
+        <field name="name">myndaris.workshop.service.form</field>
+        <field name="model">myndaris.workshop.service</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <field name="active" invisible="1"/>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" placeholder="e.g. Oil and filter change"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="labour_hours" widget="float_time"/>
+                            <field name="labour_product_id"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Parts" name="parts">
+                            <field name="part_ids"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="workshop_service_view_search" model="ir.ui.view">
+        <field name="name">myndaris.workshop.service.search</field>
+        <field name="model">myndaris.workshop.service</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="part_ids" string="Part" filter_domain="[('part_ids.product_id', 'ilike', self)]"/>
+                <filter name="archived" string="Archived" domain="[('active', '=', False)]"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="workshop_service_action" model="ir.actions.act_window">
+        <field name="name">Common Jobs</field>
+        <field name="res_model">myndaris.workshop.service</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Create your first common job</p>
+            <p>Save the hours and parts of the jobs that you do every week. Choose them in a job order and the estimate is filled in by itself.</p>
+        </field>
+    </record>
+
+    <!-- Labour and parts: normal Odoo products -->
+    <record id="workshop_product_action" model="ir.actions.act_window">
+        <field name="name">Labour and Parts</field>
+        <field name="res_model">product.template</field>
+        <field name="view_mode">list,kanban,form</field>
+        <field name="domain" eval="[('categ_id', 'child_of', [ref('product_category_labour'), ref('product_category_parts')])]"/>
+        <field name="context" eval="{'default_categ_id': ref('product_category_parts')}"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Create your first part</p>
+            <p>The parts and the labour are normal Odoo products. Set their prices here, and add the ones that you use.</p>
+        </field>
+    </record>
+
+</odoo>

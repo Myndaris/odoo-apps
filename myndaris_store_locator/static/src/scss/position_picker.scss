@@ -1,0 +1,12 @@
+.o_myndaris_position_picker {
+    width: 100%;
+}
+
+.o_myndaris_position_map {
+    height: 380px;
+    cursor: crosshair;
+
+    .leaflet-grab {
+        cursor: crosshair;
+    }
+}

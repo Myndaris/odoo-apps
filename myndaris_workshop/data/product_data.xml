@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+
+    <record id="product_category_labour" model="product.category">
+        <field name="name">Workshop Labour</field>
+    </record>
+    <record id="product_category_parts" model="product.category">
+        <field name="name">Workshop Parts</field>
+    </record>
+
+    <!-- The price per hour of the workshop. It is also in Workshop > Configuration > Settings -->
+    <record id="product_labour" model="product.product">
+        <field name="name">Labour</field>
+        <field name="type">service</field>
+        <field name="categ_id" ref="product_category_labour"/>
+        <field name="uom_id" ref="uom.product_uom_hour"/>
+        <field name="list_price">45.0</field>
+        <field name="purchase_ok" eval="False"/>
+    </record>
+
+    <!-- The price of the parts depends on each vehicle: it is written on the estimate -->
+    <record id="product_part" model="product.product">
+        <field name="name">Spare part</field>
+        <field name="type">consu</field>
+        <field name="categ_id" ref="product_category_parts"/>
+        <field name="list_price">0.0</field>
+    </record>
+    <record id="product_engine_oil" model="product.product">
+        <field name="name">Engine oil (litre)</field>
+        <field name="type">consu</field>
+        <field name="categ_id" ref="product_category_parts"/>
+        <field name="list_price">0.0</field>
+    </record>
+    <record id="product_oil_filter" model="product.product">
+        <field name="name">Oil filter</field>
+        <field name="type">consu</field>
+        <field name="categ_id" ref="product_category_parts"/>
+        <field name="list_price">0.0</field>
+    </record>
+    <record id="product_air_filter" model="product.product">
+        <field name="name">Air filter</field>
+        <field name="type">consu</field>
+        <field name="categ_id" ref="product_category_parts"/>
+        <field name="list_price">0.0</field>
+    </record>
+    <record id="product_cabin_filter" model="product.product">
+        <field name="name">Cabin filter</field>
+        <field name="type">consu</field>
+        <field name="categ_id" ref="product_category_parts"/>
+        <field name="list_price">0.0</field>
+    </record>
+    <record id="product_fuel_filter" model="product.product">
+        <field name="name">Fuel filter</field>
+        <field name="type">consu</field>
+        <field name="categ_id" ref="product_category_parts"/>
+        <field name="list_price">0.0</field>
+    </record>
+    <record id="product_spark_plug" model="product.product">
+        <field name="name">Spark plug</field>
+        <field name="type">consu</field>
+        <field name="categ_id" ref="product_category_parts"/>
+        <field name="list_price">0.0</field>
+    </record>
+    <record id="product_brake_pads" model="product.product">
+        <field name="name">Brake pads (set)</field>
+        <field name="type">consu</field>
+        <field name="categ_id" ref="product_category_parts"/>
+        <field name="list_price">0.0</field>
+    </record>
+    <record id="product_brake_discs" model="product.product">
+        <field name="name">Brake discs (pair)</field>
+        <field name="type">consu</field>
+        <field name="categ_id" ref="product_category_parts"/>
+        <field name="list_price">0.0</field>
+    </record>
+    <record id="product_brake_fluid" model="product.product">
+        <field name="name">Brake fluid (litre)</field>
+        <field name="type">consu</field>
+        <field name="categ_id" ref="product_category_parts"/>
+        <field name="list_price">0.0</field>
+    </record>
+    <record id="product_coolant" model="product.product">
+        <field name="name">Coolant (litre)</field>
+        <field name="type">consu</field>
+        <field name="categ_id" ref="product_category_parts"/>
+        <field name="list_price">0.0</field>
+    </record>
+    <record id="product_battery" model="product.product">
+        <field name="name">Battery</field>
+        <field name="type">consu</field>
+        <field name="categ_id" ref="product_category_parts"/>
+        <field name="list_price">0.0</field>
+    </record>
+    <record id="product_tyre" model="product.product">
+        <field name="name">Tyre</field>
+        <field name="type">consu</field>
+        <field name="categ_id" ref="product_category_parts"/>
+        <field name="list_price">0.0</field>
+    </record>
+    <record id="product_wiper_blades" model="product.product">
+        <field name="name">Wiper blades (pair)</field>
+        <field name="type">consu</field>
+        <field name="categ_id" ref="product_category_parts"/>
+        <field name="list_price">0.0</field>
+    </record>
+    <record id="product_chain_kit" model="product.product">
+        <field name="name">Chain and sprocket kit</field>
+        <field name="type">consu</field>
+        <field name="categ_id" ref="product_category_parts"/>
+        <field name="list_price">0.0</field>
+    </record>
+
+</odoo>

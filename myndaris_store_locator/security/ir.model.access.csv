@@ -1,0 +1,10 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_myndaris_store_public,myndaris.store public,model_myndaris_store,base.group_public,1,0,0,0
+access_myndaris_store_portal,myndaris.store portal,model_myndaris_store,base.group_portal,1,0,0,0
+access_myndaris_store_user,myndaris.store user,model_myndaris_store,base.group_user,1,0,0,0
+access_myndaris_store_designer,myndaris.store designer,model_myndaris_store,website.group_website_designer,1,1,1,1
+access_myndaris_store_service_user,myndaris.store.service user,model_myndaris_store_service,base.group_user,1,0,0,0
+access_myndaris_store_service_designer,myndaris.store.service designer,model_myndaris_store_service,website.group_website_designer,1,1,1,1
+access_myndaris_store_opening_user,myndaris.store.opening user,model_myndaris_store_opening,base.group_user,1,0,0,0
+access_myndaris_store_opening_designer,myndaris.store.opening designer,model_myndaris_store_opening,website.group_website_designer,1,1,1,1
+access_myndaris_store_import_designer,myndaris.store.import designer,model_myndaris_store_import,website.group_website_designer,1,1,1,1

@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+
+    <record id="mail_template_workshop_receipt" model="mail.template">
+        <field name="name">Workshop: Deposit Receipt</field>
+        <field name="model_id" ref="model_myndaris_workshop_order"/>
+        <field name="subject">Deposit receipt of your vehicle {{ object.license_plate }} ({{ object.name }})</field>
+        <field name="email_from">{{ (object.company_id.email_formatted or user.email_formatted) }}</field>
+        <field name="use_default_to" eval="False"/>
+        <field name="partner_to">{{ object.partner_id.id }}</field>
+        <field name="lang">{{ object.partner_id.lang }}</field>
+        <field name="description">Sent from a job order, with the deposit receipt in PDF</field>
+        <field name="report_template_ids" eval="[(4, ref('myndaris_workshop.action_report_workshop_receipt'))]"/>
+        <field name="body_html" type="html">
+<div style="margin: 0px; padding: 0px; font-size: 13px;">
+    <p>Hello <t t-out="object.partner_id.name or ''">Marc Demo</t>,</p>
+    <p>We have received your vehicle <strong t-out="object.vehicle_id.display_name or ''">1234 ABC · Norden Ibex</strong>. The deposit receipt is attached: keep it, because you need it to collect the vehicle.</p>
+    <p t-if="object.date_promised">Expected delivery: <strong t-out="format_date(object.date_promised) or ''">January 15, 2027</strong>.</p>
+    <p>We will tell you as soon as there is news.</p>
+    <p t-out="object.company_id.name or ''">Your workshop</p>
+</div>
+        </field>
+    </record>
+
+    <record id="mail_template_workshop_ready" model="mail.template">
+        <field name="name">Workshop: Vehicle Ready</field>
+        <field name="model_id" ref="model_myndaris_workshop_order"/>
+        <field name="subject">Your vehicle {{ object.license_plate }} is ready</field>
+        <field name="email_from">{{ (object.company_id.email_formatted or user.email_formatted) }}</field>
+        <field name="use_default_to" eval="False"/>
+        <field name="partner_to">{{ object.partner_id.id }}</field>
+        <field name="lang">{{ object.partner_id.lang }}</field>
+        <field name="description">Sent when a job order reaches the stage "Ready"</field>
+        <field name="body_html" type="html">
+<div style="margin: 0px; padding: 0px; font-size: 13px;">
+    <p>Hello <t t-out="object.partner_id.name or ''">Marc Demo</t>,</p>
+    <p>Good news: your vehicle <strong t-out="object.vehicle_id.display_name or ''">1234 ABC · Norden Ibex</strong> is ready and you can collect it.</p>
+    <p>Please bring the deposit receipt <strong t-out="object.name or ''">WO/2027/0001</strong>. If you do not have it, bring an identity document.</p>
+    <p t-if="object.recommendations" style="white-space: pre-line;">Recommendations for your next visit: <t t-out="object.recommendations">The rear tyres are worn.</t></p>
+    <p>
+        <t t-out="object.company_id.name or ''">Your workshop</t>
+        <t t-if="object.company_id.phone"><br/><t t-out="object.company_id.phone">+34 600 000 000</t></t>
+    </p>
+</div>
+        </field>
+    </record>
+
+    <record id="mail_template_inspection_reminder" model="mail.template">
+        <field name="name">Workshop: Inspection Reminder</field>
+        <field name="model_id" ref="model_myndaris_workshop_vehicle"/>
+        <field name="subject">The official inspection of your vehicle {{ object.license_plate }} is near</field>
+        <field name="email_from">{{ (object.company_id.email_formatted or user.email_formatted) }}</field>
+        <field name="use_default_to" eval="False"/>
+        <field name="partner_to">{{ object.partner_id.id }}</field>
+        <field name="lang">{{ object.partner_id.lang }}</field>
+        <field name="description">Sent before the date of the next inspection to the owners who have accepted it</field>
+        <field name="body_html" type="html">
+<div style="margin: 0px; padding: 0px; font-size: 13px;">
+    <p>Hello <t t-out="object.partner_id.name or ''">Marc Demo</t>,</p>
+    <p>Your vehicle <strong t-out="object.display_name or ''">1234 ABC · Norden Ibex</strong> has to pass its official inspection before <strong t-out="format_date(object.next_inspection_date) or ''">January 15, 2027</strong>.</p>
+    <p>If you want, we can check it first. Reply to this email or call us to book a day.</p>
+    <p>
+        <t t-out="object.company_id.name or ''">Your workshop</t>
+        <t t-if="object.company_id.phone"><br/><t t-out="object.company_id.phone">+34 600 000 000</t></t>
+    </p>
+    <p style="font-size: 12px; color: #666666;">You receive this email because you accepted our reminders. <a t-att-href="object._get_reminder_url()">Stop the reminders</a></p>
+</div>
+        </field>
+    </record>
+
+    <record id="mail_template_service_reminder" model="mail.template">
+        <field name="name">Workshop: Service Reminder</field>
+        <field name="model_id" ref="model_myndaris_workshop_vehicle"/>
+        <field name="subject">Your vehicle {{ object.license_plate }} is due for its service</field>
+        <field name="email_from">{{ (object.company_id.email_formatted or user.email_formatted) }}</field>
+        <field name="use_default_to" eval="False"/>
+        <field name="partner_to">{{ object.partner_id.id }}</field>
+        <field name="lang">{{ object.partner_id.lang }}</field>
+        <field name="description">Sent before the date of the next service to the owners who have accepted it</field>
+        <field name="body_html" type="html">
+<div style="margin: 0px; padding: 0px; font-size: 13px;">
+    <p>Hello <t t-out="object.partner_id.name or ''">Marc Demo</t>,</p>
+    <p>The next service of your vehicle <strong t-out="object.display_name or ''">1234 ABC · Norden Ibex</strong> is planned for <strong t-out="format_date(object.next_service_date) or ''">January 15, 2027</strong><t t-if="object.next_service_odometer"> or at <t t-out="object.next_service_odometer">90000</t> <t t-out="object.odometer_unit">km</t></t>.</p>
+    <p>Reply to this email or call us to book a day.</p>
+    <p>
+        <t t-out="object.company_id.name or ''">Your workshop</t>
+        <t t-if="object.company_id.phone"><br/><t t-out="object.company_id.phone">+34 600 000 000</t></t>
+    </p>
+    <p style="font-size: 12px; color: #666666;">You receive this email because you accepted our reminders. <a t-att-href="object._get_reminder_url()">Stop the reminders</a></p>
+</div>
+        </field>
+    </record>
+
+</odoo>

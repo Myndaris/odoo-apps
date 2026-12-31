@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- A complete and light page: it does not load the header, footer, styles or scripts of the website.
+         Its style and its script are not in an asset bundle because bundles can leave the session cookie. -->
+    <template id="bio_page" name="Bio Links Page">&lt;!DOCTYPE html&gt;
+<html t-att-lang="html_lang" t-att-dir="html_dir">
+    <head>
+        <meta charset="utf-8"/>
+        <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+        <title t-out="title"/>
+        <meta t-if="description" name="description" t-att-content="description"/>
+        <meta t-if="not is_indexed or is_preview" name="robots" content="noindex"/>
+        <meta name="theme-color" t-att-content="theme_color"/>
+        <link rel="canonical" t-att-href="canonical_url"/>
+        <t t-if="bio_languages">
+            <link t-foreach="bio_languages" t-as="language" rel="alternate"
+                  t-att-hreflang="language['hreflang']" t-att-href="language['url']"/>
+            <link rel="alternate" hreflang="x-default" t-att-href="default_url"/>
+        </t>
+        <link rel="icon" t-att-href="bio_website.image_url(bio_website, 'favicon')"/>
+        <meta property="og:type" content="website"/>
+        <meta property="og:site_name" t-att-content="bio_website.name"/>
+        <meta property="og:title" t-att-content="title"/>
+        <meta t-if="description" property="og:description" t-att-content="description"/>
+        <meta property="og:url" t-att-content="canonical_url"/>
+        <meta property="og:image" t-att-content="image_url"/>
+        <t t-if="image_width">
+            <meta property="og:image:width" t-att-content="image_width"/>
+            <meta property="og:image:height" t-att-content="image_height"/>
+        </t>
+        <meta name="twitter:card" t-att-content="'summary_large_image' if image_width else 'summary'"/>
+        <base t-if="is_preview" target="_blank"/>
+        <link rel="stylesheet" t-attf-href="/myndaris_bio_links/static/src/page/bio_page.css?v=#{assets_version}"/>
+        <script defer="defer" t-attf-src="/myndaris_bio_links/static/src/page/bio_page.js?v=#{assets_version}"/>
+        <script type="application/ld+json"><t t-out="structured_data"/></script>
+    </head>
+    <body t-attf-class="o_mbl_page o_mbl_style_#{style_name}#{' o_mbl_has_cover' if bio_page.cover else ''}"
+          t-att-style="css_variables" t-att-data-page-id="bio_page.id if is_counted else None">
+        <t t-call="myndaris_bio_links.bio_page_content"/>
+    </body>
+</html>
+    </template>
+
+    <!-- Apart from the page: Odoo does not translate the templates that begin with the DOCTYPE. -->
+    <template id="bio_page_content" name="Bio Links Page: content">
+        <main class="o_mbl_main">
+            <img t-if="bio_page.cover" class="o_mbl_cover" t-att-src="bio_page._get_image_url('cover')"
+                 alt="" width="640" height="240" fetchpriority="high"/>
+            <header class="o_mbl_header">
+                <img t-if="bio_page.photo and bio_page.photo_shape == 'natural'" class="o_mbl_logo"
+                     t-att-src="bio_page._get_image_url('logo')" alt="" fetchpriority="high"/>
+                <img t-elif="bio_page.photo" t-attf-class="o_mbl_photo o_mbl_photo_#{bio_page.photo_shape}"
+                     t-att-src="bio_page._get_image_url('photo')" alt="" width="116" height="116"
+                     fetchpriority="high"/>
+                <span t-elif="initial" t-attf-class="o_mbl_photo o_mbl_initial o_mbl_photo_#{bio_page.photo_shape}"
+                      aria-hidden="true" t-out="initial"/>
+                <h1 class="o_mbl_name" t-out="bio_page.name"/>
+                <p t-if="bio" class="o_mbl_bio" t-out="bio"/>
+                <ul t-if="socials" class="o_mbl_socials" aria-label="Social profiles">
+                    <li t-foreach="socials" t-as="social">
+                        <a t-att-href="social['href']" t-att-data-link-id="social['id']"
+                           t-att-aria-label="social['name']" t-att-title="social['name']" rel="me noopener">
+                            <t t-set="icon" t-value="social['icon']"/>
+                            <t t-call="myndaris_bio_links.bio_icon"/>
+                        </a>
+                    </li>
+                </ul>
+            </header>
+            <div t-if="buttons" class="o_mbl_links">
+                <t t-foreach="buttons" t-as="button">
+                    <h2 t-if="button['kind'] == 'heading'" class="o_mbl_heading" t-out="button['name']"/>
+                    <a t-else="" t-att-href="button['href']" t-att-data-link-id="button['id']" rel="noopener"
+                       t-attf-class="o_mbl_button#{' o_mbl_button_highlighted' if button['is_highlighted'] else ''}">
+                        <span class="o_mbl_button_icon">
+                            <t t-set="icon" t-value="button['icon']"/>
+                            <t t-if="icon and icon != 'none'" t-call="myndaris_bio_links.bio_icon"/>
+                        </span>
+                        <span class="o_mbl_button_text" t-out="button['name']"/>
+                        <span class="o_mbl_button_icon"/>
+                    </a>
+                </t>
+            </div>
+        </main>
+        <footer t-if="bio_languages or bio_page.show_credit" class="o_mbl_footer">
+            <nav t-if="bio_languages" aria-label="Language">
+                <a t-foreach="bio_languages" t-as="language"
+                   t-att-href="language['switch_url']" t-att-hreflang="language['code']" t-att-lang="language['code']"
+                   t-att-aria-current="'true' if language['is_current'] else None" t-out="language['name']"/>
+            </nav>
+            <a t-if="bio_page.show_credit" href="https://myndaris.com/" target="_blank"
+               rel="nofollow noopener" t-translation="off">Powered by Myndaris</a>
+        </footer>
+    </template>
+
+</odoo>

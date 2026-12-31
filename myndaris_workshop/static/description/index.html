@@ -1,0 +1,60 @@
+<section style="max-width: 880px; margin: 0 auto; padding: 32px 16px; font-family: Arial, Helvetica, sans-serif; color: #2b2b2b; line-height: 1.6;">
+    <img src="banner.png" alt="Auto Workshop Desk for Odoo: vehicle reception, job orders, online estimates and warranty" style="display: block; width: 100%; height: auto; margin: 0 0 24px 0;"/>
+    <h1 style="font-size: 30px; margin: 0 0 8px 0;">Auto Workshop Desk for Odoo: car repair shop and garage management</h1>
+    <p style="font-size: 17px; margin: 0 0 24px 0;">The reception desk of an auto repair shop, garage or motorcycle workshop: receive each vehicle with photos and a signature, send the estimate to be accepted online, follow the job on a board and keep the whole history by plate.</p>
+
+    <h2 style="font-size: 22px; margin: 24px 0 8px 0;">What it does</h2>
+    <ul style="padding-left: 20px;">
+        <li><strong>Vehicle reception in a minute:</strong> plate, customer, request, odometer, fuel, condition, photos from your phone or tablet, and the signature of the customer on the screen.</li>
+        <li><strong>Deposit receipt in PDF</strong> to print or email, with the photos and the decisions of the customer. Its fields follow the Spanish Royal Decree 1457/1986 on vehicle repair workshops, and it tells you what is still missing. Once the customer has signed, the decisions cannot be changed without a new signature.</li>
+        <li><strong>Estimates accepted online:</strong> they are normal Odoo quotations with labour and parts. The customer reads the diagnosis, signs from their phone, and the job moves on by itself.</li>
+        <li><strong>Job orders on a board:</strong> received, diagnosis, waiting for approval, waiting for parts, in progress, ready and delivered. You can rename the stages and add your own.</li>
+        <li><strong>Common jobs:</strong> oil change, brakes, tyres and nine more, with their hours and parts, ready to edit. Choose them and the first estimate is filled in.</li>
+        <li><strong>Mechanics and time:</strong> tasks created from the accepted labour, a start and stop clock, and planned hours against hours spent. The mechanics do not need an Odoo user.</li>
+        <li><strong>"Your vehicle is ready" email</strong> when the job reaches that stage. If the customer has no email address, the job order reminds you to call.</li>
+        <li><strong>Full history by plate:</strong> jobs, odometer readings, recommendations and warranties. When a vehicle comes back under warranty, you see it at the reception.</li>
+        <li><strong>Invoice from the estimate,</strong> with the vehicle, the warranty and your recommendations printed on it. For the small jobs without a prior estimate, you create it when the work is done.</li>
+        <li><strong>Inspection and service reminders</strong> by email, only for the owners who accept them, with a link to stop them.</li>
+    </ul>
+
+    <!-- screenshots -->
+    <h2 style="font-size: 22px; margin: 24px 0 8px 0;">Screenshots</h2>
+    <p style="margin: 16px 0 6px 0;">The board of the workshop: every vehicle and what it is waiting for.</p>
+    <img src="main_screenshot.jpg" alt="The board of the workshop: every vehicle and what it is waiting for" style="display: block; width: 100%; height: auto; border: 1px solid #dddddd;"/>
+    <p style="margin: 16px 0 6px 0;">Vehicle reception: request, condition, photos, decisions and signature of the customer.</p>
+    <img src="screenshot_2.jpg" alt="Vehicle reception: request, condition, photos, decisions and signature of the customer" style="display: block; width: 100%; height: auto; border: 1px solid #dddddd;"/>
+    <p style="margin: 16px 0 6px 0;">The customer reads the diagnosis and accepts the estimate online.</p>
+    <img src="screenshot_3.jpg" alt="The customer reads the diagnosis and accepts the estimate online" style="display: block; width: 100%; height: auto; border: 1px solid #dddddd;"/>
+    <p style="margin: 16px 0 6px 0;">The deposit receipt, ready to print or email in PDF.</p>
+    <img src="screenshot_4.jpg" alt="The deposit receipt, ready to print or email in PDF" style="display: block; width: 100%; height: auto; border: 1px solid #dddddd;"/>
+    <p style="margin: 16px 0 6px 0;">Each vehicle keeps its history, warranties and next visits.</p>
+    <img src="screenshot_5.jpg" alt="Each vehicle keeps its history, warranties and next visits" style="display: block; width: 100%; height: auto; border: 1px solid #dddddd;"/>
+    <!-- /screenshots -->
+
+    <h2 style="font-size: 22px; margin: 24px 0 8px 0;">How to configure it</h2>
+    <ol style="padding-left: 20px;">
+        <li>Install the module, open the <strong>Workshop</strong> app and go to <strong>Configuration &gt; Settings</strong> (only a system administrator of Odoo can open the settings). Write your labour price per hour (45 is only an example), the warranty that you give and, if you want, upload your signature or stamp.</li>
+        <li>In <strong>Configuration &gt; Mechanics</strong>, write the names of your mechanics.</li>
+        <li>Check the <strong>Common Jobs</strong> and the <strong>Labour and Parts</strong>. The parts come without a price, because it depends on each vehicle: Odoo warns you if an estimate has lines without a price.</li>
+        <li>Give access to your team in <strong>Settings &gt; Users</strong>. A Workshop <strong>User</strong> receives vehicles and works on the jobs, but cannot open the estimates: they only see the total price on the deposit receipt. To create estimates, that user also needs access to Sales. We recommend <strong>User: All Documents</strong>, because with <strong>User: Own Documents Only</strong> they cannot open or invoice the estimates of their colleagues. A Workshop <strong>Manager</strong> also sets the prices, parts, common jobs, mechanics and stages, and includes the administrator access to Sales and the creation of products.</li>
+        <li>Receive your first vehicle in <strong>Workshop &gt; Job Orders &gt; New</strong>.</li>
+    </ol>
+
+    <h2 style="font-size: 22px; margin: 24px 0 8px 0;">Personal data and emails</h2>
+    <ul style="padding-left: 20px;">
+        <li>It stores in your Odoo the plate, VIN and odometer of the vehicles, the photos of the reception, the decisions and the signature of the customer with their name and the date, and the acceptance of the reminders with its date.</li>
+        <li>In the settings you can delete the photos and signatures automatically some months after the delivery, or after the reception if you archive a job that was never delivered. By default they are kept. The photos uploaded but never saved in a job order are always deleted after one day.</li>
+        <li>It sends the "ready" email (you can turn it off), the reminders that the owner has accepted, and the receipts and estimates that you send. All of them go through the email server of your Odoo.</li>
+        <li>It does not connect to any external service.</li>
+    </ul>
+
+    <h2 style="font-size: 22px; margin: 24px 0 8px 0;">What it does not do</h2>
+    <ul style="padding-left: 20px;">
+        <li>It does not include labour time guides or parts catalogues, and it does not look up data by plate or VIN.</li>
+        <li>It does not reserve or buy parts by itself. If you use the Odoo inventory, the accepted estimate creates the delivery as any other sales order.</li>
+        <li>It does not take online appointments and it does not connect to diagnostic tools.</li>
+        <li>It helps you with the documents, but it does not guarantee that your workshop complies with the law. Check the rules of your country or region.</li>
+    </ul>
+
+    <p style="margin-top: 32px; font-size: 14px; color: #555555;">Free module under the LGPL-3 license, made by Myndaris.</p>
+</section>

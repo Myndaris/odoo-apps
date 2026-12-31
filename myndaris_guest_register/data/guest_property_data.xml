@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+
+    <!-- A first property, so that the register can be used right after installing it -->
+    <record id="guest_property_first" model="myndaris.guest.property">
+        <field name="name">My Property</field>
+        <field name="company_id" ref="base.main_company"/>
+        <field name="partner_id" ref="base.main_partner"/>
+        <field name="user_id" eval="False"/>
+    </record>
+
+</odoo>

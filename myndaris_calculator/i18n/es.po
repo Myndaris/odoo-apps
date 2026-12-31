@@ -1,0 +1,1832 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* myndaris_calculator
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"PO-Revision-Date: 2026-12-30 00:00+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: myndaris_calculator
+#. odoo-python
+#: code:addons/myndaris_calculator/models/calculator.py:0
+msgid "%s (copy)"
+msgstr "%s (copia)"
+
+#. module: myndaris_calculator
+#: model_terms:ir.ui.view,arch_db:myndaris_calculator.calculator_view_form
+msgid "/privacy"
+msgstr "/privacy"
+
+#. module: myndaris_calculator
+#: model:myndaris.calculator.choice,label:myndaris_calculator.calculator_paint_coats_1
+msgid "1 coat"
+msgstr "1 capa"
+
+#. module: myndaris_calculator
+#: model:myndaris.calculator.choice,label:myndaris_calculator.calculator_paint_coats_2
+msgid "2 coats"
+msgstr "2 capas"
+
+#. module: myndaris_calculator
+#: model:myndaris.calculator.choice,label:myndaris_calculator.calculator_paint_coats_3
+msgid "3 coats"
+msgstr "3 capas"
+
+#. module: myndaris_calculator
+#: model_terms:ir.ui.view,arch_db:myndaris_calculator.calculator_view_form
+msgid "<code>+ - * /</code>, <code>^</code> for powers, and parentheses"
+msgstr "<code>+ - * /</code>, <code>^</code> para potencias, y paréntesis"
+
+#. module: myndaris_calculator
+#: model_terms:ir.ui.view,arch_db:myndaris_calculator.calculator_view_form
+msgid ""
+"<code>if(area &gt; 50, 12, 15)</code> gives 12 when the area is over 50, and"
+" 15 if not. You can compare with <code>&lt; &lt;= &gt; &gt;= = "
+"&lt;&gt;</code> and join conditions with <code>and(…, …)</code>, <code>or(…,"
+" …)</code> and <code>not(…)</code>"
+msgstr "<code>if(area &gt; 50, 12, 15)</code> da 12 si el área pasa de 50, y 15 si no. Puedes comparar con <code>&lt; &lt;= &gt; &gt;= = &lt;&gt;</code> y unir condiciones con <code>and(…, …)</code>, <code>or(…, …)</code> y <code>not(…)</code>"
+
+#. module: myndaris_calculator
+#: model_terms:ir.ui.view,arch_db:myndaris_calculator.calculator_view_form
+msgid "<code>min(a, b)</code>, <code>max(a, b)</code> and <code>abs(a)</code>"
+msgstr "<code>min(a, b)</code>, <code>max(a, b)</code> y <code>abs(a)</code>"
+
+#. module: myndaris_calculator
+#: model_terms:ir.ui.view,arch_db:myndaris_calculator.calculator_view_form
+msgid ""
+"<code>round(price, 2)</code>, <code>ceil(cans)</code> rounds up and "
+"<code>floor(cans)</code> rounds down"
+msgstr "<code>round(price, 2)</code> redondea, <code>ceil(cans)</code> redondea hacia arriba y <code>floor(cans)</code> hacia abajo"
+
+#. module: myndaris_calculator
+#: model_terms:ir.ui.view,arch_db:myndaris_calculator.calculator_request_view_form
+msgid "<span class=\"o_stat_text\">Opportunity</span>"
+msgstr "<span class=\"o_stat_text\">Oportunidad</span>"
+
+#. module: myndaris_calculator
+#: model_terms:ir.ui.view,arch_db:myndaris_calculator.calculator_view_form
+msgid "<strong>What you can write in a formula</strong>"
+msgstr "<strong>Lo que puedes escribir en una fórmula</strong>"
+
+#. module: myndaris_calculator
+#. odoo-python
+#: code:addons/myndaris_calculator/models/calculator.py:0
+msgid "A closing parenthesis is missing."
+msgstr "Falta cerrar un paréntesis."
+
+#. module: myndaris_calculator
+#: model:ir.model.fields,help:myndaris_calculator.field_myndaris_calculator_field__visible_if
+msgid ""
+"A condition with the fields above this one, for example: rooms > 1. While it"
+" is not met, the field is hidden and counts as 0. Leave it empty to show it "
+"always."
+msgstr "Una condición con los campos que están encima, por ejemplo: rooms > 1. Mientras no se cumple, el campo está oculto y cuenta como 0. Déjala vacía para mostrarlo siempre."
+
+#. module: myndaris_calculator
+#: model_terms:ir.ui.view,arch_db:myndaris_calculator.calculator_view_form
+msgid "A percentage is a decimal number: 21% is <code>0.21</code>"
+msgstr "Un porcentaje es un número decimal: 21 % es <code>0.21</code>"
+
+#. module: myndaris_calculator
+#: model:ir.model.fields,help:myndaris_calculator.field_myndaris_calculator_field__help_text
+msgid "A short explanation under the field."
+msgstr "Una explicación corta debajo del campo."
+
+#. module: myndaris_calculator
+#: model:ir.model.fields,help:myndaris_calculator.field_myndaris_calculator__note
+msgid ""
+"A short text under the results, for example that the price is only an "
+"estimate."
+msgstr "Un texto corto debajo de los resultados, por ejemplo que el precio es solo orientativo."
+
+#. module: myndaris_calculator
+#: model:ir.model.fields,help:myndaris_calculator.field_myndaris_calculator__intro
+msgid "A short text under the title."
+msgstr "Un texto corto debajo del título."
+
+#. module: myndaris_calculator
+#: model:ir.model.fields,field_description:myndaris_calculator.field_myndaris_calculator_request__message_needaction
+msgid "Action Needed"
+msgstr "Acción necesaria"
+
+#. module: myndaris_calculator
+#: model:ir.model.fields,field_description:myndaris_calculator.field_myndaris_calculator__active
+msgid "Active"
+msgstr "Activo"
+
+#. module: myndaris_calculator
+#: model:ir.model.fields,field_description:myndaris_calculator.field_myndaris_calculator_request__activity_ids
+msgid "Activities"
+msgstr "Actividades"
+
+#. module: myndaris_calculator
+#: model:ir.model.fields,field_description:myndaris_calculator.field_myndaris_calculator_request__activity_exception_decoration
+msgid "Activity Exception Decoration"
+msgstr "Decoración de la actividad de excepción"
+
+#. module: myndaris_calculator
+#: model:ir.model.fields,field_description:myndaris_calculator.field_myndaris_calculator_request__activity_state
+msgid "Activity State"
+msgstr "Estado de la actividad"
+
+#. module: myndaris_calculator
+#: model:ir.model.fields,field_description:myndaris_calculator.field_myndaris_calculator_request__activity_type_icon
+msgid "Activity Type Icon"
+msgstr "Icono del tipo de actividad"
+
+#. module: myndaris_calculator
+#. odoo-python
+#: code:addons/myndaris_calculator/models/calculator_field.py:0
+msgid "Add at least one choice to “%s”."
+msgstr "Añade al menos una opción a «%s»."
+
+#. module: myndaris_calculator
+#: model_terms:ir.actions.act_window,help:myndaris_calculator.calculator_action
+msgid ""
+"Add the fields that the visitor fills in and the results with their "
+"formulas. Then publish it, and place it on any page with the Calculator "
+"block."
+msgstr "Añade los campos que rellena el visitante y los resultados con sus fórmulas. Después publícala y colócala en cualquier página con el bloque Calculadora."
+
+#. module: myndaris_calculator
+#: model:ir.model.fields,help:myndaris_calculator.field_myndaris_calculator__contact_privacy_url
+msgid ""
+"Address of the page with your privacy policy, for example /privacy. It is "
+"linked from the form."
+msgstr "Dirección de la página con tu política de privacidad, por ejemplo /privacy. El formulario la enlaza."
+
+#. module: myndaris_calculator
+#: model_terms:ir.ui.view,arch_db:myndaris_calculator.calculator_view_form
+msgid "All websites"
+msgstr "Todos los sitios web"
+
+#. module: myndaris_calculator
+#: model:ir.model.fields,field_description:myndaris_calculator.field_myndaris_calculator_request__details
+#: model_terms:ir.ui.view,arch_db:myndaris_calculator.calculator_request_view_form
+msgid "Answers and Results"
+msgstr "Respuestas y resultados"
+
+#. module: myndaris_calculator
+#: model:myndaris.calculator.result,label:myndaris_calculator.calculator_paint_cost
+msgid "Approximate cost"
+msgstr "Coste aproximado"
+
+#. module: myndaris_calculator
+#: model:myndaris.calculator.result,label:myndaris_calculator.calculator_renovation_weeks
+msgid "Approximate duration"
+msgstr "Duración aproximada"
+
+#. module: myndaris_calculator
+#: model_terms:ir.ui.view,arch_db:myndaris_calculator.calculator_view_form
+#: model_terms:ir.ui.view,arch_db:myndaris_calculator.calculator_view_search
+msgid "Archived"
+msgstr "Archivada"
+
+#. module: myndaris_calculator
+#: model:myndaris.calculator.field,label:myndaris_calculator.calculator_renovation_area
+msgid "Area of the home"
+msgstr "Superficie de la vivienda"
+
+#. module: myndaris_calculator
+#: model:ir.model.fields,field_description:myndaris_calculator.field_myndaris_calculator_request__message_attachment_count
+msgid "Attachment Count"
+msgstr "Número de archivos adjuntos"
+
+#. module: myndaris_calculator
+#: model:myndaris.calculator.choice,label:myndaris_calculator.calculator_renovation_price_1
+msgid "Basic"
+msgstr "Básica"
+
+#. module: myndaris_calculator
+#: model:myndaris.calculator.field,help_text:myndaris_calculator.calculator_renovation_price
+msgid ""
+"Basic: paint and floors. Complete: also electricity and plumbing. Premium: "
+"also top quality materials."
+msgstr "Básica: pintura y suelos. Completa: también electricidad y fontanería. Prémium: además, materiales de primera calidad."
+
+#. module: myndaris_calculator
+#: model:myndaris.calculator.result,label:myndaris_calculator.calculator_renovation_rooms
+msgid "Bathrooms and kitchen"
+msgstr "Baños y cocina"
+
+#. module: myndaris_calculator
+#: model:myndaris.calculator.field,label:myndaris_calculator.calculator_renovation_bathrooms
+msgid "Bathrooms to renovate"
+msgstr "Baños que se reforman"
+
+#. module: myndaris_calculator
+#: model:ir.model.fields,field_description:myndaris_calculator.field_myndaris_calculator__contact_button
+msgid "Button"
+msgstr "Botón"
+
+#. module: myndaris_calculator
+#: model:myndaris.calculator,note:myndaris_calculator.calculator_paint
+msgid ""
+"Calculated with 10 m² per liter and coat. Doors count as 1.9 m² and windows "
+"as 1.5 m²."
+msgstr "Calculado con 10 m² por litro y capa. Las puertas cuentan como 1,9 m² y las ventanas como 1,5 m²."
+
+#. module: myndaris_calculator
+#. odoo-javascript
+#: code:addons/myndaris_calculator/static/src/website_builder/calculator_option.xml:0
+#: model:ir.model.fields,field_description:myndaris_calculator.field_myndaris_calculator_field__calculator_id
+#: model:ir.model.fields,field_description:myndaris_calculator.field_myndaris_calculator_line__calculator_id
+#: model:ir.model.fields,field_description:myndaris_calculator.field_myndaris_calculator_request__calculator_id
+#: model:ir.model.fields,field_description:myndaris_calculator.field_myndaris_calculator_result__calculator_id
+#: model_terms:ir.ui.view,arch_db:myndaris_calculator.calculator_request_view_search
+#: model_terms:ir.ui.view,arch_db:myndaris_calculator.calculator_view_form
+#: model_terms:ir.ui.view,arch_db:myndaris_calculator.snippets
+msgid "Calculator"
+msgstr "Calculadora"
+
+#. module: myndaris_calculator
+#: model:ir.model,name:myndaris_calculator.model_myndaris_calculator_request
+#: model_terms:ir.ui.view,arch_db:myndaris_calculator.calculator_request_view_form
+msgid "Calculator Request"
+msgstr "Solicitud de una calculadora"
+
+#. module: myndaris_calculator
+#: model:ir.actions.act_window,name:myndaris_calculator.calculator_request_action
+#: model_terms:ir.ui.view,arch_db:myndaris_calculator.calculator_request_view_list
+#: model_terms:ir.ui.view,arch_db:myndaris_calculator.calculator_request_view_search
+msgid "Calculator Requests"
+msgstr "Solicitudes de las calculadoras"
+
+#. module: myndaris_calculator
+#: model:ir.actions.act_window,name:myndaris_calculator.calculator_action
+#: model:ir.ui.menu,name:myndaris_calculator.calculator_menu
+#: model:ir.ui.menu,name:myndaris_calculator.calculator_menu_root
+#: model_terms:ir.ui.view,arch_db:myndaris_calculator.calculator_view_list
+#: model_terms:ir.ui.view,arch_db:myndaris_calculator.calculator_view_search
+#: model_terms:ir.ui.view,arch_db:myndaris_calculator.res_config_settings_view_form
+msgid "Calculators"
+msgstr "Calculadoras"
+
+#. module: myndaris_calculator
+#: model:ir.model.fields,field_description:myndaris_calculator.field_myndaris_calculator__can_publish
+msgid "Can Publish"
+msgstr "Puede publicar"
+
+#. module: myndaris_calculator
+#: model:myndaris.calculator.result,label:myndaris_calculator.calculator_paint_cans
+msgid "Cans of 4 liters"
+msgstr "Botes de 4 litros"
+
+#. module: myndaris_calculator
+#: model:ir.model.fields.selection,name:myndaris_calculator.selection__myndaris_calculator_field__field_type__checkbox
+msgid "Checkbox"
+msgstr "Casilla"
+
+#. module: myndaris_calculator
+#: model:ir.model.fields.selection,name:myndaris_calculator.selection__myndaris_calculator_field__field_type__list
+msgid "Choice in a list"
+msgstr "Opciones en una lista"
+
+#. module: myndaris_calculator
+#: model:ir.model,name:myndaris_calculator.model_myndaris_calculator_choice
+msgid "Choice of a Website Calculator"
+msgstr "Opción de una calculadora de la web"
+
+#. module: myndaris_calculator
+#: model:ir.model.fields.selection,name:myndaris_calculator.selection__myndaris_calculator_field__field_type__buttons
+msgid "Choice with buttons"
+msgstr "Opciones con botones"
+
+#. module: myndaris_calculator
+#: model:ir.model.fields,field_description:myndaris_calculator.field_myndaris_calculator_field__choice_ids
+#: model_terms:ir.ui.view,arch_db:myndaris_calculator.calculator_field_view_form
+msgid "Choices"
+msgstr "Opciones"
+
+#. module: myndaris_calculator
+#: model_terms:ir.ui.view,arch_db:myndaris_calculator.calculator_block_content
+msgid ""
+"Choose a calculator in the options of this block. You can create yours in "
+"Website &gt; Calculators."
+msgstr "Elige una calculadora en las opciones de este bloque. Puedes crear las tuyas en Sitio web &gt; Calculadoras."
+
+#. module: myndaris_calculator
+#. odoo-javascript
+#: code:addons/myndaris_calculator/static/src/website_builder/calculator_option.xml:0
+msgid "Choose a calculator..."
+msgstr "Elige una calculadora..."
+
+#. module: myndaris_calculator
+#. odoo-python
+#: code:addons/myndaris_calculator/models/calculator_field.py:0
+msgid "Choose one of the options."
+msgstr "Elige una de las opciones."
+
+#. module: myndaris_calculator
+#: model:ir.model.fields,field_description:myndaris_calculator.field_myndaris_calculator_choice__is_default
+msgid "Chosen at First"
+msgstr "Elegida al principio"
+
+#. module: myndaris_calculator
+#: model:ir.model.fields.selection,name:myndaris_calculator.selection__myndaris_calculator_request__state__closed
+msgid "Closed"
+msgstr "Cerrada"
+
+#. module: myndaris_calculator
+#: model:myndaris.calculator.field,label:myndaris_calculator.calculator_paint_coats
+msgid "Coats of paint"
+msgstr "Capas de pintura"
+
+#. module: myndaris_calculator
+#: model:ir.model.fields,field_description:myndaris_calculator.field_myndaris_calculator__accent_color
+msgid "Color"
+msgstr "Color"
+
+#. module: myndaris_calculator
+#: model:ir.model.fields,help:myndaris_calculator.field_myndaris_calculator__accent_color
+msgid ""
+"Color of the results and the buttons. Leave it empty to use the main color "
+"of your website."
+msgstr "Color de los resultados y de los botones. Déjalo vacío para usar el color principal de tu web."
+
+#. module: myndaris_calculator
+#: model:ir.model.fields,field_description:myndaris_calculator.field_myndaris_calculator_request__company_id
+msgid "Company"
+msgstr "Empresa"
+
+#. module: myndaris_calculator
+#: model:myndaris.calculator,intro:myndaris_calculator.calculator_savings
+msgid ""
+"Compare what you pay today with our price, and see when the installation "
+"pays for itself."
+msgstr "Compara lo que pagas hoy con nuestro precio y mira cuándo se amortiza la instalación."
+
+#. module: myndaris_calculator
+#: model:myndaris.calculator.choice,label:myndaris_calculator.calculator_renovation_price_2
+msgid "Complete"
+msgstr "Completa"
+
+#. module: myndaris_calculator
+#: model:ir.model,name:myndaris_calculator.model_res_config_settings
+msgid "Config Settings"
+msgstr "Ajustes de configuración"
+
+#. module: myndaris_calculator
+#: model_terms:ir.ui.view,arch_db:myndaris_calculator.calculator_request_view_search
+#: model_terms:ir.ui.view,arch_db:myndaris_calculator.calculator_view_form
+msgid "Contact"
+msgstr "Contacto"
+
+#. module: myndaris_calculator
+#: model:ir.model.fields,field_description:myndaris_calculator.field_myndaris_calculator__contact_enabled
+msgid "Contact Form"
+msgstr "Formulario de contacto"
+
+#. module: myndaris_calculator
+#: model:ir.model.fields,field_description:myndaris_calculator.field_myndaris_calculator_request__name
+msgid "Contact Name"
+msgstr "Nombre de contacto"
+
+#. module: myndaris_calculator
+#: model_terms:ir.ui.view,arch_db:myndaris_calculator.calculator_card
+#: model_terms:ir.ui.view,arch_db:myndaris_calculator.calculator_contact
+msgid "Contact us"
+msgstr "Contactar"
+
+#. module: myndaris_calculator
+#: model:ir.model.fields.selection,name:myndaris_calculator.selection__myndaris_calculator_request__state__contacted
+msgid "Contacted"
+msgstr "Contactada"
+
+#. module: myndaris_calculator
+#: model:myndaris.calculator.field,label:myndaris_calculator.calculator_savings_installation
+msgid "Cost of the installation"
+msgstr "Coste de la instalación"
+
+#. module: myndaris_calculator
+#: model:ir.model.fields,field_description:myndaris_calculator.field_myndaris_calculator__create_opportunity
+msgid "Create an Opportunity"
+msgstr "Crear una oportunidad"
+
+#. module: myndaris_calculator
+#: model_terms:ir.ui.view,arch_db:myndaris_calculator.res_config_settings_view_form
+msgid "Create and edit the calculators"
+msgstr "Crear y editar las calculadoras"
+
+#. module: myndaris_calculator
+#: model_terms:ir.actions.act_window,help:myndaris_calculator.calculator_action
+msgid "Create your first calculator"
+msgstr "Crea tu primera calculadora"
+
+#. module: myndaris_calculator
+#: model:ir.model.fields,field_description:myndaris_calculator.field_myndaris_calculator__create_uid
+#: model:ir.model.fields,field_description:myndaris_calculator.field_myndaris_calculator_choice__create_uid
+#: model:ir.model.fields,field_description:myndaris_calculator.field_myndaris_calculator_field__create_uid
+#: model:ir.model.fields,field_description:myndaris_calculator.field_myndaris_calculator_request__create_uid
+#: model:ir.model.fields,field_description:myndaris_calculator.field_myndaris_calculator_result__create_uid
+msgid "Created by"
+msgstr "Creado por"
+
+#. module: myndaris_calculator
+#: model:ir.model.fields,field_description:myndaris_calculator.field_myndaris_calculator__create_date
+#: model:ir.model.fields,field_description:myndaris_calculator.field_myndaris_calculator_choice__create_date
+#: model:ir.model.fields,field_description:myndaris_calculator.field_myndaris_calculator_field__create_date
+#: model:ir.model.fields,field_description:myndaris_calculator.field_myndaris_calculator_request__create_date
+#: model:ir.model.fields,field_description:myndaris_calculator.field_myndaris_calculator_result__create_date
+msgid "Created on"
+msgstr "Creado el"
+
+#. module: myndaris_calculator
+#: model:ir.model.fields,field_description:myndaris_calculator.field_myndaris_calculator__currency_id
+msgid "Currency"
+msgstr "Moneda"
+
+#. module: myndaris_calculator
+#: model:ir.model.fields,field_description:myndaris_calculator.field_myndaris_calculator_result__decimals
+msgid "Decimals"
+msgstr "Decimales"
+
+#. module: myndaris_calculator
+#: model_terms:ir.ui.view,arch_db:myndaris_calculator.res_config_settings_view_form
+msgid "Delete Old Requests"
+msgstr "Borrar las solicitudes antiguas"
+
+#. module: myndaris_calculator
+#: model:ir.model.fields,field_description:myndaris_calculator.field_myndaris_calculator__display_name
+#: model:ir.model.fields,field_description:myndaris_calculator.field_myndaris_calculator_choice__display_name
+#: model:ir.model.fields,field_description:myndaris_calculator.field_myndaris_calculator_field__display_name
+#: model:ir.model.fields,field_description:myndaris_calculator.field_myndaris_calculator_line__display_name
+#: model:ir.model.fields,field_description:myndaris_calculator.field_myndaris_calculator_request__display_name
+#: model:ir.model.fields,field_description:myndaris_calculator.field_myndaris_calculator_result__display_name
+#: model:ir.model.fields,field_description:myndaris_calculator.field_res_config_settings__display_name
+#: model:ir.model.fields,field_description:myndaris_calculator.field_website__display_name
+msgid "Display Name"
+msgstr "Nombre mostrado"
+
+#. module: myndaris_calculator
+#. odoo-python
+#: code:addons/myndaris_calculator/models/calculator.py:0
+msgid "Division by zero. You can avoid it with: if(b = 0, 0, a / b)."
+msgstr "División entre cero. Puedes evitarla con: if(b = 0, 0, a / b)."
+
+#. module: myndaris_calculator
+#: model:myndaris.calculator.field,label:myndaris_calculator.calculator_paint_doors
+msgid "Doors"
+msgstr "Puertas"
+
+#. module: myndaris_calculator
+#. odoo-javascript
+#: code:addons/myndaris_calculator/static/src/website_builder/calculator_option.xml:0
+msgid "Edit fields and formulas"
+msgstr "Editar campos y fórmulas"
+
+#. module: myndaris_calculator
+#: model:ir.model.fields,field_description:myndaris_calculator.field_myndaris_calculator_request__email
+msgid "Email"
+msgstr "Correo electrónico"
+
+#. module: myndaris_calculator
+#: model:myndaris.calculator,note:myndaris_calculator.calculator_renovation
+msgid ""
+"Estimate without obligation. Taxes not included. The final price depends on "
+"a visit."
+msgstr "Estimación sin compromiso. Impuestos no incluidos. El precio final depende de una visita."
+
+#. module: myndaris_calculator
+#: model:myndaris.calculator.result,label:myndaris_calculator.calculator_renovation_budget
+msgid "Estimated budget"
+msgstr "Presupuesto estimado"
+
+#. module: myndaris_calculator
+#: model:ir.model.fields,help:myndaris_calculator.field_myndaris_calculator__create_opportunity
+msgid "Every request also creates an opportunity in the CRM app."
+msgstr "Cada solicitud crea también una oportunidad en la aplicación CRM."
+
+#. module: myndaris_calculator
+#: model:myndaris.calculator.field,label:myndaris_calculator.calculator_savings_saving
+msgid "Expected saving"
+msgstr "Ahorro esperado"
+
+#. module: myndaris_calculator
+#: model:ir.model.fields,field_description:myndaris_calculator.field_myndaris_calculator_choice__field_id
+#: model_terms:ir.ui.view,arch_db:myndaris_calculator.calculator_field_view_form
+msgid "Field"
+msgstr "Campo"
+
+#. module: myndaris_calculator
+#: model:ir.model,name:myndaris_calculator.model_myndaris_calculator_field
+msgid "Field of a Website Calculator"
+msgstr "Campo de una calculadora de la web"
+
+#. module: myndaris_calculator
+#: model:ir.model.fields,field_description:myndaris_calculator.field_myndaris_calculator__field_ids
+#: model_terms:ir.ui.view,arch_db:myndaris_calculator.calculator_view_form
+msgid "Fields"
+msgstr "Campos"
+
+#. module: myndaris_calculator
+#: model:ir.model.fields,field_description:myndaris_calculator.field_myndaris_calculator_request__message_follower_ids
+msgid "Followers"
+msgstr "Seguidores"
+
+#. module: myndaris_calculator
+#: model:ir.model.fields,field_description:myndaris_calculator.field_myndaris_calculator_request__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "Seguidores (contactos)"
+
+#. module: myndaris_calculator
+#: model:ir.model.fields,help:myndaris_calculator.field_myndaris_calculator_request__activity_type_icon
+msgid "Font awesome icon e.g. fa-tasks"
+msgstr "Icono de Font Awesome, p. ej. fa-tasks"
+
+#. module: myndaris_calculator
+#: model:ir.model.fields,field_description:myndaris_calculator.field_myndaris_calculator_result__result_type
+msgid "Format"
+msgstr "Formato"
+
+#. module: myndaris_calculator
+#: model:ir.model.fields,field_description:myndaris_calculator.field_myndaris_calculator_result__formula
+msgid "Formula"
+msgstr "Fórmula"
+
+#. module: myndaris_calculator
+#: model:ir.model.fields,field_description:myndaris_calculator.field_myndaris_calculator_result__has_error
+msgid "Has Error"
+msgstr "Tiene un error"
+
+#. module: myndaris_calculator
+#: model:ir.model.fields,field_description:myndaris_calculator.field_myndaris_calculator_request__has_message
+msgid "Has Message"
+msgstr "Tiene un mensaje"
+
+#. module: myndaris_calculator
+#: model:ir.model.fields,field_description:myndaris_calculator.field_myndaris_calculator_request__has_opportunity
+msgid "Has Opportunity"
+msgstr "Tiene oportunidad"
+
+#. module: myndaris_calculator
+#: model:ir.model.fields,field_description:myndaris_calculator.field_myndaris_calculator_field__help_text
+msgid "Help"
+msgstr "Ayuda"
+
+#. module: myndaris_calculator
+#: model:ir.model.fields.selection,name:myndaris_calculator.selection__myndaris_calculator_result__display__hidden
+msgid "Hidden"
+msgstr "Oculto"
+
+#. module: myndaris_calculator
+#: model_terms:ir.ui.view,arch_db:myndaris_calculator.calculator_view_form
+msgid ""
+"Hidden results are not shown, but a person with technical knowledge can read"
+" all the formulas and values in the page: do not write your costs or margins"
+" in them"
+msgstr "Los resultados ocultos no se muestran, pero una persona con conocimientos técnicos puede leer todas las fórmulas y los valores en la página: no escribas en ellos tus costes ni tus márgenes"
+
+#. module: myndaris_calculator
+#: model:myndaris.calculator.choice,label:myndaris_calculator.calculator_renovation_appliances_3
+msgid "High-end appliances"
+msgstr "Electrodomésticos de gama alta"
+
+#. module: myndaris_calculator
+#: model:myndaris.calculator,name:myndaris_calculator.calculator_savings
+msgid "How much can you save each month?"
+msgstr "¿Cuánto puedes ahorrar cada mes?"
+
+#. module: myndaris_calculator
+#: model:myndaris.calculator,name:myndaris_calculator.calculator_renovation
+msgid "How much does your renovation cost?"
+msgstr "¿Cuánto cuesta tu reforma?"
+
+#. module: myndaris_calculator
+#: model:myndaris.calculator,name:myndaris_calculator.calculator_paint
+msgid "How much paint do you need?"
+msgstr "¿Cuánta pintura necesitas?"
+
+#. module: myndaris_calculator
+#: model:ir.model.fields,help:myndaris_calculator.field_myndaris_calculator_field__step
+msgid ""
+"How much the number changes each time it goes up or down. For example, 0.5 "
+"to move by halves."
+msgstr "Cuánto cambia el número cada vez que sube o baja. Por ejemplo, 0,5 para ir de medio en medio."
+
+#. module: myndaris_calculator
+#: model:ir.model.fields,help:myndaris_calculator.field_myndaris_calculator_field__code
+#: model:ir.model.fields,help:myndaris_calculator.field_myndaris_calculator_line__code
+#: model:ir.model.fields,help:myndaris_calculator.field_myndaris_calculator_result__code
+msgid ""
+"How the formulas call it. It is made from the label, and you can change it."
+msgstr "Cómo lo llaman las fórmulas. Se crea a partir del texto y puedes cambiarlo."
+
+#. module: myndaris_calculator
+#: model:myndaris.calculator.choice,label:myndaris_calculator.calculator_renovation_appliances_1
+msgid "I already have them"
+msgstr "Ya los tengo"
+
+#. module: myndaris_calculator
+#: model:myndaris.calculator.field,label:myndaris_calculator.calculator_renovation_urgent
+msgid "I need it in less than 2 months"
+msgstr "Lo necesito en menos de 2 meses"
+
+#. module: myndaris_calculator
+#: model:ir.model.fields,field_description:myndaris_calculator.field_myndaris_calculator__id
+#: model:ir.model.fields,field_description:myndaris_calculator.field_myndaris_calculator_choice__id
+#: model:ir.model.fields,field_description:myndaris_calculator.field_myndaris_calculator_field__id
+#: model:ir.model.fields,field_description:myndaris_calculator.field_myndaris_calculator_line__id
+#: model:ir.model.fields,field_description:myndaris_calculator.field_myndaris_calculator_request__id
+#: model:ir.model.fields,field_description:myndaris_calculator.field_myndaris_calculator_result__id
+#: model:ir.model.fields,field_description:myndaris_calculator.field_res_config_settings__id
+#: model:ir.model.fields,field_description:myndaris_calculator.field_website__id
+msgid "ID"
+msgstr "ID"
+
+#. module: myndaris_calculator
+#: model:ir.model.fields,field_description:myndaris_calculator.field_myndaris_calculator_request__activity_exception_icon
+msgid "Icon"
+msgstr "Icono"
+
+#. module: myndaris_calculator
+#: model:ir.model.fields,help:myndaris_calculator.field_myndaris_calculator_request__activity_exception_icon
+msgid "Icon to indicate an exception activity."
+msgstr "Icono que indica una actividad de excepción."
+
+#. module: myndaris_calculator
+#: model:ir.model.fields,help:myndaris_calculator.field_myndaris_calculator_request__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr "Si está marcado, hay mensajes nuevos que requieren tu atención."
+
+#. module: myndaris_calculator
+#: model:ir.model.fields,help:myndaris_calculator.field_myndaris_calculator_request__message_has_error
+#: model:ir.model.fields,help:myndaris_calculator.field_myndaris_calculator_request__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr "Si está marcado, algunos mensajes tienen un error de entrega."
+
+#. module: myndaris_calculator
+#: model_terms:ir.ui.view,arch_db:myndaris_calculator.res_config_settings_view_form
+msgid ""
+"If you like this free module, you can thank its maker with a small link "
+"under the calculators. It is optional."
+msgstr "Si te gusta este módulo gratuito, puedes dar las gracias a su autor con un enlace pequeño debajo de las calculadoras. Es opcional."
+
+#. module: myndaris_calculator
+#: model:ir.model.fields,help:myndaris_calculator.field_myndaris_calculator_field__max_value
+msgid "In a number, leave it at 0 if there is no maximum."
+msgstr "En un número, déjalo en 0 si no hay máximo."
+
+#. module: myndaris_calculator
+#: model_terms:ir.ui.view,arch_db:myndaris_calculator.calculator_field_view_form
+msgid ""
+"In the formulas, the field is worth the value of the choice of the visitor."
+msgstr "En las fórmulas, el campo vale lo que vale la opción que elige el visitante."
+
+#. module: myndaris_calculator
+#: model:ir.model.fields,field_description:myndaris_calculator.field_myndaris_calculator_field__default_value
+msgid "Initial Value"
+msgstr "Valor inicial"
+
+#. module: myndaris_calculator
+#: model:ir.model.fields,field_description:myndaris_calculator.field_myndaris_calculator__intro
+msgid "Introduction"
+msgstr "Introducción"
+
+#. module: myndaris_calculator
+#: model_terms:ir.ui.view,arch_db:myndaris_calculator.calculator_view_form
+msgid "Introduction: a short text under the title"
+msgstr "Introducción: un texto corto debajo del título"
+
+#. module: myndaris_calculator
+#: model:ir.model.fields,field_description:myndaris_calculator.field_myndaris_calculator__is_crm_installed
+msgid "Is Crm Installed"
+msgstr "CRM instalado"
+
+#. module: myndaris_calculator
+#: model:ir.model.fields,field_description:myndaris_calculator.field_myndaris_calculator_request__message_is_follower
+msgid "Is Follower"
+msgstr "Es seguidor"
+
+#. module: myndaris_calculator
+#: model:ir.model.fields,field_description:myndaris_calculator.field_myndaris_calculator__is_published
+msgid "Is Published"
+msgstr "Está publicado"
+
+#. module: myndaris_calculator
+#. odoo-python
+#: code:addons/myndaris_calculator/models/calculator.py:0
+msgid "It could not be sent. Please reload the page and try again."
+msgstr "No se ha podido enviar. Recarga la página e inténtalo de nuevo."
+
+#. module: myndaris_calculator
+#. odoo-python
+#: code:addons/myndaris_calculator/models/calculator.py:0
+msgid "It is too long or too complicated. Split it into several results."
+msgstr "Es demasiado larga o complicada. Divídela en varios resultados."
+
+#. module: myndaris_calculator
+#: model:myndaris.calculator.field,label:myndaris_calculator.calculator_renovation_appliances
+msgid "Kitchen appliances"
+msgstr "Electrodomésticos de la cocina"
+
+#. module: myndaris_calculator
+#: model:ir.model.fields,field_description:myndaris_calculator.field_myndaris_calculator_choice__label
+#: model:ir.model.fields,field_description:myndaris_calculator.field_myndaris_calculator_field__label
+#: model:ir.model.fields,field_description:myndaris_calculator.field_myndaris_calculator_line__label
+#: model:ir.model.fields,field_description:myndaris_calculator.field_myndaris_calculator_result__label
+msgid "Label"
+msgstr "Texto"
+
+#. module: myndaris_calculator
+#: model:ir.model.fields.selection,name:myndaris_calculator.selection__myndaris_calculator_result__display__main
+msgid "Large"
+msgstr "Grande"
+
+#. module: myndaris_calculator
+#: model:ir.model.fields,help:myndaris_calculator.field_myndaris_calculator_result__display
+msgid ""
+"Large: the main result. Normal: a line under it. Hidden: only used by the "
+"formulas below it. It is not shown, but a person with technical knowledge "
+"can read its formula and its value in the page."
+msgstr "Grande: el resultado principal. Normal: una línea debajo. Oculto: solo lo usan las fórmulas que están debajo. No se muestra, pero una persona con conocimientos técnicos puede leer su fórmula y su valor en la página."
+
+#. module: myndaris_calculator
+#: model:ir.model.fields,field_description:myndaris_calculator.field_myndaris_calculator__write_uid
+#: model:ir.model.fields,field_description:myndaris_calculator.field_myndaris_calculator_choice__write_uid
+#: model:ir.model.fields,field_description:myndaris_calculator.field_myndaris_calculator_field__write_uid
+#: model:ir.model.fields,field_description:myndaris_calculator.field_myndaris_calculator_request__write_uid
+#: model:ir.model.fields,field_description:myndaris_calculator.field_myndaris_calculator_result__write_uid
+msgid "Last Updated by"
+msgstr "Última actualización por"
+
+#. module: myndaris_calculator
+#: model:ir.model.fields,field_description:myndaris_calculator.field_myndaris_calculator__write_date
+#: model:ir.model.fields,field_description:myndaris_calculator.field_myndaris_calculator_choice__write_date
+#: model:ir.model.fields,field_description:myndaris_calculator.field_myndaris_calculator_field__write_date
+#: model:ir.model.fields,field_description:myndaris_calculator.field_myndaris_calculator_request__write_date
+#: model:ir.model.fields,field_description:myndaris_calculator.field_myndaris_calculator_result__write_date
+msgid "Last Updated on"
+msgstr "Última actualización el"
+
+#. module: myndaris_calculator
+#: model_terms:ir.ui.view,arch_db:myndaris_calculator.calculator_contact
+msgid "Leave this field empty"
+msgstr "Deja este campo vacío"
+
+#. module: myndaris_calculator
+#: model:ir.model,name:myndaris_calculator.model_myndaris_calculator_line
+msgid "Line of a Website Calculator"
+msgstr "Línea de una calculadora de la web"
+
+#. module: myndaris_calculator
+#: model_terms:ir.ui.view,arch_db:myndaris_calculator.calculator_view_form
+msgid "Look and Options"
+msgstr "Aspecto y opciones"
+
+#. module: myndaris_calculator
+#: model_terms:ir.ui.view,arch_db:myndaris_calculator.calculator_view_form
+msgid "Main color of your website"
+msgstr "Color principal de tu web"
+
+#. module: myndaris_calculator
+#: model:ir.model.fields,field_description:myndaris_calculator.field_myndaris_calculator_field__max_value
+msgid "Maximum"
+msgstr "Máximo"
+
+#. module: myndaris_calculator
+#: model:ir.model.fields,field_description:myndaris_calculator.field_myndaris_calculator_request__message
+#: model_terms:ir.ui.view,arch_db:myndaris_calculator.calculator_request_view_form
+msgid "Message"
+msgstr "Mensaje"
+
+#. module: myndaris_calculator
+#: model_terms:ir.ui.view,arch_db:myndaris_calculator.calculator_contact
+msgid "Message (optional)"
+msgstr "Mensaje (opcional)"
+
+#. module: myndaris_calculator
+#: model:ir.model.fields,field_description:myndaris_calculator.field_myndaris_calculator__contact_thanks
+msgid "Message After Sending"
+msgstr "Mensaje después de enviar"
+
+#. module: myndaris_calculator
+#: model:ir.model.fields,field_description:myndaris_calculator.field_myndaris_calculator_request__message_has_error
+msgid "Message Delivery error"
+msgstr "Error al entregar el mensaje"
+
+#. module: myndaris_calculator
+#: model:ir.model.fields,field_description:myndaris_calculator.field_myndaris_calculator_request__message_ids
+msgid "Messages"
+msgstr "Mensajes"
+
+#. module: myndaris_calculator
+#: model:ir.model.fields,field_description:myndaris_calculator.field_myndaris_calculator_field__min_value
+msgid "Minimum"
+msgstr "Mínimo"
+
+#. module: myndaris_calculator
+#: model:ir.model.fields.selection,name:myndaris_calculator.selection__myndaris_calculator_result__result_type__currency
+msgid "Money"
+msgstr "Dinero"
+
+#. module: myndaris_calculator
+#: model:myndaris.calculator.result,label:myndaris_calculator.calculator_savings_monthly
+msgid "Monthly savings"
+msgstr "Ahorro mensual"
+
+#. module: myndaris_calculator
+#: model:ir.model.fields,field_description:myndaris_calculator.field_res_config_settings__myndaris_calculator_retention
+#: model:ir.model.fields,field_description:myndaris_calculator.field_website__myndaris_calculator_retention
+msgid "Months to Keep the Calculator Requests"
+msgstr "Meses que se guardan las solicitudes de las calculadoras"
+
+#. module: myndaris_calculator
+#: model:myndaris.calculator,intro:myndaris_calculator.calculator_renovation
+msgid ""
+"Move the controls and see an estimate at once. If you like it, send it to us"
+" and we will prepare your quote."
+msgstr "Mueve los controles y verás una estimación al momento. Si te gusta, envíanosla y te preparamos el presupuesto."
+
+#. module: myndaris_calculator
+#: model:ir.model.fields,field_description:myndaris_calculator.field_myndaris_calculator_request__my_activity_date_deadline
+msgid "My Activity Deadline"
+msgstr "Fecha límite de mi actividad"
+
+#. module: myndaris_calculator
+#: model_terms:ir.ui.view,arch_db:myndaris_calculator.calculator_request_view_search
+msgid "My Requests"
+msgstr "Mis solicitudes"
+
+#. module: myndaris_calculator
+#: model_terms:ir.ui.view,arch_db:myndaris_calculator.calculator_view_form
+msgid "Name"
+msgstr "Nombre"
+
+#. module: myndaris_calculator
+#: model:ir.model.fields,field_description:myndaris_calculator.field_myndaris_calculator_field__code
+#: model:ir.model.fields,field_description:myndaris_calculator.field_myndaris_calculator_line__code
+#: model:ir.model.fields,field_description:myndaris_calculator.field_myndaris_calculator_result__code
+msgid "Name in Formulas"
+msgstr "Nombre en las fórmulas"
+
+#. module: myndaris_calculator
+#: model:ir.model.fields,field_description:myndaris_calculator.field_myndaris_calculator__names_help
+msgid "Names for the Formulas"
+msgstr "Nombres para las fórmulas"
+
+#. module: myndaris_calculator
+#: model:ir.model.fields.selection,name:myndaris_calculator.selection__myndaris_calculator_request__state__new
+#: model_terms:ir.ui.view,arch_db:myndaris_calculator.calculator_request_view_search
+msgid "New"
+msgstr "Nueva"
+
+#. module: myndaris_calculator
+#: model:myndaris.calculator.field,label:myndaris_calculator.calculator_renovation_kitchen
+msgid "New kitchen"
+msgstr "Cocina nueva"
+
+#. module: myndaris_calculator
+#. odoo-python
+#: code:addons/myndaris_calculator/models/calculator_request.py:0
+msgid "New request: %s"
+msgstr "Nueva solicitud: %s"
+
+#. module: myndaris_calculator
+#: model:ir.model.fields,field_description:myndaris_calculator.field_myndaris_calculator_request__activity_date_deadline
+msgid "Next Activity Deadline"
+msgstr "Fecha límite de la siguiente actividad"
+
+#. module: myndaris_calculator
+#: model:ir.model.fields,field_description:myndaris_calculator.field_myndaris_calculator_request__activity_summary
+msgid "Next Activity Summary"
+msgstr "Resumen de la siguiente actividad"
+
+#. module: myndaris_calculator
+#: model:ir.model.fields,field_description:myndaris_calculator.field_myndaris_calculator_request__activity_type_id
+msgid "Next Activity Type"
+msgstr "Tipo de la siguiente actividad"
+
+#. module: myndaris_calculator
+#. odoo-python
+#: code:addons/myndaris_calculator/models/calculator.py:0
+#: code:addons/myndaris_calculator/models/calculator_field.py:0
+msgid "No"
+msgstr "No"
+
+#. module: myndaris_calculator
+#: model_terms:ir.actions.act_window,help:myndaris_calculator.calculator_request_action
+msgid "No requests yet"
+msgstr "Todavía no hay solicitudes"
+
+#. module: myndaris_calculator
+#: model:ir.model.fields.selection,name:myndaris_calculator.selection__myndaris_calculator_result__display__normal
+msgid "Normal"
+msgstr "Normal"
+
+#. module: myndaris_calculator
+#: model_terms:ir.ui.view,arch_db:myndaris_calculator.calculator_request_view_search
+msgid "Not Closed"
+msgstr "Sin cerrar"
+
+#. module: myndaris_calculator
+#: model_terms:ir.ui.view,arch_db:myndaris_calculator.calculator_view_search
+msgid "Not Published"
+msgstr "Sin publicar"
+
+#. module: myndaris_calculator
+#: model:ir.model.fields.selection,name:myndaris_calculator.selection__myndaris_calculator_field__field_type__number
+#: model:ir.model.fields.selection,name:myndaris_calculator.selection__myndaris_calculator_result__result_type__number
+msgid "Number"
+msgstr "Número"
+
+#. module: myndaris_calculator
+#: model:ir.model.fields,field_description:myndaris_calculator.field_myndaris_calculator_request__message_needaction_counter
+msgid "Number of Actions"
+msgstr "Número de acciones"
+
+#. module: myndaris_calculator
+#: model:ir.model.fields,field_description:myndaris_calculator.field_myndaris_calculator_request__message_has_error_counter
+msgid "Number of errors"
+msgstr "Número de errores"
+
+#. module: myndaris_calculator
+#: model:ir.model.fields,help:myndaris_calculator.field_myndaris_calculator_request__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr "Número de mensajes que requieren una acción"
+
+#. module: myndaris_calculator
+#: model:ir.model.fields,help:myndaris_calculator.field_myndaris_calculator_request__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "Número de mensajes con error de entrega"
+
+#. module: myndaris_calculator
+#. odoo-javascript
+#: code:addons/myndaris_calculator/static/src/website_builder/calculator_option.xml:0
+msgid "Open its form in a new tab"
+msgstr "Abrir su ficha en otra pestaña"
+
+#. module: myndaris_calculator
+#: model:ir.model.fields,field_description:myndaris_calculator.field_myndaris_calculator_request__crm_lead_id
+msgid "Opportunity ID"
+msgstr "ID de la oportunidad"
+
+#. module: myndaris_calculator
+#: model:ir.model.fields,field_description:myndaris_calculator.field_myndaris_calculator__page_content
+msgid "Page Content"
+msgstr "Contenido de la página"
+
+#. module: myndaris_calculator
+#: model:myndaris.calculator.field,label:myndaris_calculator.calculator_paint_price
+msgid "Paint"
+msgstr "Pintura"
+
+#. module: myndaris_calculator
+#: model:myndaris.calculator.result,label:myndaris_calculator.calculator_paint_liters
+msgid "Paint needed"
+msgstr "Pintura necesaria"
+
+#. module: myndaris_calculator
+#: model:myndaris.calculator.field,label:myndaris_calculator.calculator_paint_ceiling
+msgid "Paint the ceiling too"
+msgstr "Pintar también el techo"
+
+#. module: myndaris_calculator
+#. odoo-python
+#: code:addons/myndaris_calculator/controllers/main.py:0
+msgid "Please write a valid email address."
+msgstr "Escribe un correo electrónico válido."
+
+#. module: myndaris_calculator
+#. odoo-python
+#: code:addons/myndaris_calculator/controllers/main.py:0
+msgid "Please write your name."
+msgstr "Escribe tu nombre."
+
+#. module: myndaris_calculator
+#: model:myndaris.calculator.choice,label:myndaris_calculator.calculator_renovation_price_3
+msgid "Premium"
+msgstr "Prémium"
+
+#. module: myndaris_calculator
+#: model:myndaris.calculator.choice,label:myndaris_calculator.calculator_paint_price_3
+msgid "Premium, 45 per can"
+msgstr "Prémium, 45 por bote"
+
+#. module: myndaris_calculator
+#: model_terms:ir.ui.view,arch_db:myndaris_calculator.calculator_view_form
+msgid "Preview"
+msgstr "Vista previa"
+
+#. module: myndaris_calculator
+#: model:ir.model.fields,field_description:myndaris_calculator.field_myndaris_calculator__allow_print
+msgid "Print Button"
+msgstr "Botón de imprimir"
+
+#. module: myndaris_calculator
+#: model_terms:ir.ui.view,arch_db:myndaris_calculator.calculator_card
+msgid "Print or save as PDF"
+msgstr "Imprimir o guardar en PDF"
+
+#. module: myndaris_calculator
+#: model:ir.model.fields,field_description:myndaris_calculator.field_myndaris_calculator__contact_privacy
+msgid "Privacy Note"
+msgstr "Nota de privacidad"
+
+#. module: myndaris_calculator
+#: model:ir.model.fields,field_description:myndaris_calculator.field_myndaris_calculator__contact_privacy_url
+msgid "Privacy Policy"
+msgstr "Política de privacidad"
+
+#. module: myndaris_calculator
+#: model_terms:ir.ui.view,arch_db:myndaris_calculator.calculator_contact
+msgid "Privacy policy"
+msgstr "Política de privacidad"
+
+#. module: myndaris_calculator
+#: model_terms:ir.ui.view,arch_db:myndaris_calculator.calculator_view_list
+#: model_terms:ir.ui.view,arch_db:myndaris_calculator.calculator_view_search
+msgid "Published"
+msgstr "Publicada"
+
+#. module: myndaris_calculator
+#: model_terms:ir.ui.view,arch_db:myndaris_calculator.calculator_request_view_form
+#: model_terms:ir.ui.view,arch_db:myndaris_calculator.calculator_request_view_list
+#: model_terms:ir.ui.view,arch_db:myndaris_calculator.calculator_request_view_search
+msgid "Received On"
+msgstr "Recibida el"
+
+#. module: myndaris_calculator
+#: model:ir.model.fields,help:myndaris_calculator.field_myndaris_calculator__user_id
+msgid ""
+"Receives every request in Odoo or by email, as chosen in the preferences of "
+"this user."
+msgstr "Recibe cada solicitud en Odoo o por correo, según lo elegido en las preferencias de este usuario."
+
+#. module: myndaris_calculator
+#: model:myndaris.calculator.result,label:myndaris_calculator.calculator_renovation_works
+msgid "Renovation of the home"
+msgstr "Reforma de la vivienda"
+
+#. module: myndaris_calculator
+#: model:ir.model.fields,field_description:myndaris_calculator.field_myndaris_calculator__request_ids
+msgid "Request"
+msgstr "Solicitud"
+
+#. module: myndaris_calculator
+#. odoo-python
+#: code:addons/myndaris_calculator/models/calculator.py:0
+#: model:myndaris.calculator,contact_button:myndaris_calculator.calculator_paint
+#: model:myndaris.calculator,contact_button:myndaris_calculator.calculator_renovation
+#: model:myndaris.calculator,contact_button:myndaris_calculator.calculator_savings
+msgid "Request a quote"
+msgstr "Pedir presupuesto"
+
+#. module: myndaris_calculator
+#: model:ir.model.fields,field_description:myndaris_calculator.field_myndaris_calculator__request_count
+#: model:ir.ui.menu,name:myndaris_calculator.calculator_request_menu
+msgid "Requests"
+msgstr "Solicitudes"
+
+#. module: myndaris_calculator
+#: model:ir.model.fields,field_description:myndaris_calculator.field_myndaris_calculator__user_id
+#: model:ir.model.fields,field_description:myndaris_calculator.field_myndaris_calculator_request__user_id
+#: model_terms:ir.ui.view,arch_db:myndaris_calculator.calculator_request_view_search
+msgid "Responsible"
+msgstr "Responsable"
+
+#. module: myndaris_calculator
+#: model:ir.model.fields,field_description:myndaris_calculator.field_myndaris_calculator_request__activity_user_id
+msgid "Responsible User"
+msgstr "Usuario responsable"
+
+#. module: myndaris_calculator
+#: model:ir.model.fields,help:myndaris_calculator.field_myndaris_calculator__website_id
+msgid "Restrict to a specific website."
+msgstr "Limitar a un sitio web concreto."
+
+#. module: myndaris_calculator
+#. odoo-python
+#: code:addons/myndaris_calculator/models/calculator.py:0
+#: model:ir.model.fields,field_description:myndaris_calculator.field_myndaris_calculator_request__result
+msgid "Result"
+msgstr "Resultado"
+
+#. module: myndaris_calculator
+#: model:ir.model,name:myndaris_calculator.model_myndaris_calculator_result
+msgid "Result of a Website Calculator"
+msgstr "Resultado de una calculadora de la web"
+
+#. module: myndaris_calculator
+#: model:ir.model.fields,field_description:myndaris_calculator.field_myndaris_calculator__result_ids
+#: model_terms:ir.ui.view,arch_db:myndaris_calculator.calculator_view_form
+msgid "Results"
+msgstr "Resultados"
+
+#. module: myndaris_calculator
+#: model:myndaris.calculator.field,label:myndaris_calculator.calculator_paint_length
+msgid "Room length"
+msgstr "Largo de la habitación"
+
+#. module: myndaris_calculator
+#: model:myndaris.calculator.field,label:myndaris_calculator.calculator_paint_width
+msgid "Room width"
+msgstr "Ancho de la habitación"
+
+#. module: myndaris_calculator
+#: model:ir.model.fields,field_description:myndaris_calculator.field_myndaris_calculator__is_seo_optimized
+msgid "SEO optimized"
+msgstr "SEO optimizado"
+
+#. module: myndaris_calculator
+#: model:ir.model.fields,field_description:myndaris_calculator.field_myndaris_calculator_request__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr "Error al entregar el SMS"
+
+#. module: myndaris_calculator
+#: model:myndaris.calculator.result,label:myndaris_calculator.calculator_savings_yearly
+msgid "Savings per year"
+msgstr "Ahorro al año"
+
+#. module: myndaris_calculator
+#: model_terms:ir.ui.view,arch_db:myndaris_calculator.calculator_contact
+msgid "Send"
+msgstr "Enviar"
+
+#. module: myndaris_calculator
+#: model:ir.model.fields,field_description:myndaris_calculator.field_myndaris_calculator__seo_name
+msgid "Seo name"
+msgstr "Nombre SEO"
+
+#. module: myndaris_calculator
+#: model:ir.model.fields,field_description:myndaris_calculator.field_myndaris_calculator__sequence
+#: model:ir.model.fields,field_description:myndaris_calculator.field_myndaris_calculator_choice__sequence
+#: model:ir.model.fields,field_description:myndaris_calculator.field_myndaris_calculator_field__sequence
+#: model:ir.model.fields,field_description:myndaris_calculator.field_myndaris_calculator_line__sequence
+#: model:ir.model.fields,field_description:myndaris_calculator.field_myndaris_calculator_result__sequence
+msgid "Sequence"
+msgstr "Secuencia"
+
+#. module: myndaris_calculator
+#: model:ir.model.fields,field_description:myndaris_calculator.field_myndaris_calculator_result__display
+msgid "Show As"
+msgstr "Mostrar como"
+
+#. module: myndaris_calculator
+#: model:ir.model.fields,field_description:myndaris_calculator.field_myndaris_calculator_field__visible_if
+msgid "Show Only If"
+msgstr "Mostrar solo si"
+
+#. module: myndaris_calculator
+#. odoo-javascript
+#: code:addons/myndaris_calculator/static/src/website_builder/calculator_option.xml:0
+msgid "Show Title"
+msgstr "Mostrar título"
+
+#. module: myndaris_calculator
+#: model:ir.model.fields,field_description:myndaris_calculator.field_res_config_settings__myndaris_calculator_credit
+#: model:ir.model.fields,field_description:myndaris_calculator.field_website__myndaris_calculator_credit
+msgid "Show a small 'Powered by Myndaris' link in the calculators"
+msgstr "Mostrar un enlace pequeño «Powered by Myndaris» en las calculadoras"
+
+#. module: myndaris_calculator
+#: model:ir.model.fields,help:myndaris_calculator.field_myndaris_calculator_field__unit
+#: model:ir.model.fields,help:myndaris_calculator.field_myndaris_calculator_line__unit
+#: model:ir.model.fields,help:myndaris_calculator.field_myndaris_calculator_result__unit
+msgid "Shown after the number, for example m², kg or hours."
+msgstr "Se muestra después del número, por ejemplo m², kg u horas."
+
+#. module: myndaris_calculator
+#: model:ir.model.fields,help:myndaris_calculator.field_myndaris_calculator__contact_privacy
+msgid "Shown next to the button that sends the form."
+msgstr "Se muestra junto al botón que envía el formulario."
+
+#. module: myndaris_calculator
+#: model:ir.model.fields.selection,name:myndaris_calculator.selection__myndaris_calculator_field__field_type__slider
+msgid "Slider"
+msgstr "Deslizador"
+
+#. module: myndaris_calculator
+#: model:ir.model.fields,field_description:myndaris_calculator.field_myndaris_calculator__note
+msgid "Small Print"
+msgstr "Letra pequeña"
+
+#. module: myndaris_calculator
+#. odoo-python
+#: code:addons/myndaris_calculator/models/calculator.py:0
+msgid "Something is missing at the end."
+msgstr "Falta algo al final."
+
+#. module: myndaris_calculator
+#: model:myndaris.calculator.choice,label:myndaris_calculator.calculator_renovation_appliances_2
+msgid "Standard appliances"
+msgstr "Electrodomésticos estándar"
+
+#. module: myndaris_calculator
+#: model:myndaris.calculator.choice,label:myndaris_calculator.calculator_paint_price_1
+msgid "Standard, 24 per can"
+msgstr "Estándar, 24 por bote"
+
+#. module: myndaris_calculator
+#: model:ir.model.fields,field_description:myndaris_calculator.field_myndaris_calculator_request__state
+#: model_terms:ir.ui.view,arch_db:myndaris_calculator.calculator_request_view_search
+msgid "Status"
+msgstr "Estado"
+
+#. module: myndaris_calculator
+#: model:ir.model.fields,help:myndaris_calculator.field_myndaris_calculator_request__activity_state
+msgid ""
+"Status based on activities\n"
+"Overdue: Due date is already passed\n"
+"Today: Activity date is today\n"
+"Planned: Future activities."
+msgstr "Estado según las actividades\nVencida: la fecha límite ya ha pasado\nHoy: la actividad es para hoy\nPlanificada: actividades futuras."
+
+#. module: myndaris_calculator
+#: model:ir.model.fields,field_description:myndaris_calculator.field_myndaris_calculator_field__step
+msgid "Step"
+msgstr "Paso"
+
+#. module: myndaris_calculator
+#: model:myndaris.calculator.result,label:myndaris_calculator.calculator_renovation_surcharge
+msgid "Surcharge for urgent work"
+msgstr "Recargo por urgencia"
+
+#. module: myndaris_calculator
+#: model:myndaris.calculator.result,label:myndaris_calculator.calculator_paint_surface
+msgid "Surface to paint"
+msgstr "Superficie que se pinta"
+
+#. module: myndaris_calculator
+#. odoo-python
+#: code:addons/myndaris_calculator/models/calculator.py:0
+#: model:myndaris.calculator,contact_thanks:myndaris_calculator.calculator_paint
+#: model:myndaris.calculator,contact_thanks:myndaris_calculator.calculator_renovation
+#: model:myndaris.calculator,contact_thanks:myndaris_calculator.calculator_savings
+msgid "Thank you! We have received your request and will contact you soon."
+msgstr "¡Gracias! Hemos recibido tu solicitud y te contestaremos pronto."
+
+#. module: myndaris_calculator
+#. odoo-python
+#: code:addons/myndaris_calculator/models/calculator.py:0
+msgid "The address of the privacy policy must start with / or with https://"
+msgstr "La dirección de la política de privacidad tiene que empezar por / o por https://"
+
+#. module: myndaris_calculator
+#. odoo-python
+#: code:addons/myndaris_calculator/models/calculator.py:0
+msgid "The character “%s” is not allowed."
+msgstr "El signo «%s» no está permitido."
+
+#. module: myndaris_calculator
+#. odoo-python
+#: code:addons/myndaris_calculator/models/calculator.py:0
+msgid ""
+"The character “%” is not allowed. Write a percentage as a decimal number: "
+"21% is 0.21."
+msgstr "El signo «%» no está permitido. Escribe el porcentaje como número decimal: 21 % es 0.21."
+
+#. module: myndaris_calculator
+#. odoo-python
+#: code:addons/myndaris_calculator/models/calculator_result.py:0
+msgid "The decimals must be between 0 and %s."
+msgstr "Los decimales tienen que estar entre 0 y %s."
+
+#. module: myndaris_calculator
+#. odoo-python
+#: code:addons/myndaris_calculator/models/calculator.py:0
+msgid "The formula of “%(label)s” is not right. %(reason)s"
+msgstr "La fórmula de «%(label)s» no está bien. %(reason)s"
+
+#. module: myndaris_calculator
+#: model:ir.model.fields,help:myndaris_calculator.field_myndaris_calculator__website_absolute_url
+msgid "The full absolute URL to access the document through the website."
+msgstr "La URL absoluta completa para acceder al documento a través del sitio web."
+
+#. module: myndaris_calculator
+#: model:ir.model.fields,help:myndaris_calculator.field_myndaris_calculator__website_url
+msgid "The full relative URL to access the document through the website."
+msgstr "La URL relativa completa para acceder al documento a través del sitio web."
+
+#. module: myndaris_calculator
+#. odoo-python
+#: code:addons/myndaris_calculator/models/calculator_field.py:0
+msgid "The initial value of “%s” must be between its minimum and its maximum."
+msgstr "El valor inicial de «%s» tiene que estar entre su mínimo y su máximo."
+
+#. module: myndaris_calculator
+#: model:myndaris.calculator.result,label:myndaris_calculator.calculator_savings_payback
+msgid "The installation pays for itself in"
+msgstr "La instalación se amortiza en"
+
+#. module: myndaris_calculator
+#: model:ir.model.fields,help:myndaris_calculator.field_myndaris_calculator_request__result
+msgid "The main result that the visitor saw."
+msgstr "El resultado principal que vio el visitante."
+
+#. module: myndaris_calculator
+#. odoo-python
+#: code:addons/myndaris_calculator/models/calculator_field.py:0
+msgid "The maximum of “%s” must be greater than its minimum."
+msgstr "El máximo de «%s» tiene que ser mayor que su mínimo."
+
+#. module: myndaris_calculator
+#. odoo-python
+#: code:addons/myndaris_calculator/models/calculator.py:0
+msgid "The number of values between the parentheses of “%s” is not right."
+msgstr "El número de valores entre los paréntesis de «%s» no es correcto."
+
+#. module: myndaris_calculator
+#. odoo-python
+#: code:addons/myndaris_calculator/models/calculator_field.py:0
+msgid "The numbers of “%s” are too big."
+msgstr "Los números de «%s» son demasiado grandes."
+
+#. module: myndaris_calculator
+#: model_terms:ir.ui.view,arch_db:myndaris_calculator.res_config_settings_view_form
+msgid ""
+"The requests that visitors send from the calculators have personal data. "
+"They are deleted by themselves after these months. With 0, they are kept "
+"forever. The opportunities of the CRM app are not deleted."
+msgstr "Las solicitudes que envían los visitantes desde las calculadoras tienen datos personales. Se borran solas pasados estos meses. Con 0, se guardan para siempre. Las oportunidades de la aplicación CRM no se borran."
+
+#. module: myndaris_calculator
+#. odoo-python
+#: code:addons/myndaris_calculator/models/calculator.py:0
+msgid "The result is too big or is not a valid number."
+msgstr "El resultado es demasiado grande o no es un número válido."
+
+#. module: myndaris_calculator
+#: model:ir.model.fields,help:myndaris_calculator.field_myndaris_calculator_result__preview
+msgid ""
+"The result with the values that the calculator shows at first, to check the "
+"formula."
+msgstr "El resultado con los valores que la calculadora muestra al principio, para comprobar la fórmula."
+
+#. module: myndaris_calculator
+#: model:myndaris.calculator,note:myndaris_calculator.calculator_savings
+msgid "The savings are an estimate and depend on your use."
+msgstr "El ahorro es una estimación y depende de tu consumo."
+
+#. module: myndaris_calculator
+#. odoo-python
+#: code:addons/myndaris_calculator/models/calculator_field.py:0
+msgid ""
+"The slider “%(label)s” starts at %(minimum)s and moves in steps of %(step)s,"
+" so it cannot stop at %(value)s. The nearest value is %(nearest)s."
+msgstr "El deslizador «%(label)s» empieza en %(minimum)s y se mueve de %(step)s en %(step)s, así que no puede pararse en %(value)s. El valor más cercano es %(nearest)s."
+
+#. module: myndaris_calculator
+#. odoo-python
+#: code:addons/myndaris_calculator/models/calculator_field.py:0
+msgid "The step of “%s” must be greater than 0."
+msgstr "El paso de «%s» tiene que ser mayor que 0."
+
+#. module: myndaris_calculator
+#: model:ir.model.fields,help:myndaris_calculator.field_myndaris_calculator_field__label
+#: model:ir.model.fields,help:myndaris_calculator.field_myndaris_calculator_line__label
+#: model:ir.model.fields,help:myndaris_calculator.field_myndaris_calculator_result__label
+msgid "The text that the visitor sees."
+msgstr "El texto que ve el visitante."
+
+#. module: myndaris_calculator
+#: model:ir.model.fields,help:myndaris_calculator.field_myndaris_calculator__allow_print
+msgid "The visitor can print the result, or save it as a PDF."
+msgstr "El visitante puede imprimir el resultado o guardarlo en PDF."
+
+#. module: myndaris_calculator
+#: model:ir.model.fields,help:myndaris_calculator.field_myndaris_calculator__contact_enabled
+msgid ""
+"The visitor can send you the result with a name, an email address and a "
+"message."
+msgstr "El visitante puede enviarte el resultado con su nombre, su correo y un mensaje."
+
+#. module: myndaris_calculator
+#. odoo-python
+#: code:addons/myndaris_calculator/models/calculator.py:0
+msgid ""
+"There is a comma where it is not expected. For decimals use a point, as in "
+"1.5."
+msgstr "Hay una coma donde no corresponde. Para los decimales usa un punto, como en 1.5."
+
+#. module: myndaris_calculator
+#. odoo-python
+#: code:addons/myndaris_calculator/models/calculator.py:0
+msgid "There is no field or previous result with the name “%s”."
+msgstr "No hay ningún campo ni resultado anterior con el nombre «%s»."
+
+#. module: myndaris_calculator
+#. odoo-python
+#: code:addons/myndaris_calculator/models/calculator.py:0
+msgid ""
+"There is no function with the name “%(name)s”. You can use: %(functions)s."
+msgstr "No hay ninguna función con el nombre «%(name)s». Puedes usar: %(functions)s."
+
+#. module: myndaris_calculator
+#. odoo-python
+#: code:addons/myndaris_calculator/controllers/main.py:0
+msgid "This calculator has changed. Please reload the page and try again."
+msgstr "Esta calculadora ha cambiado. Recarga la página e inténtalo de nuevo."
+
+#. module: myndaris_calculator
+#. odoo-python
+#: code:addons/myndaris_calculator/controllers/main.py:0
+msgid "This calculator is no longer available."
+msgstr "Esta calculadora ya no está disponible."
+
+#. module: myndaris_calculator
+#. odoo-python
+#: code:addons/myndaris_calculator/models/calculator.py:0
+msgid "This value is not valid."
+msgstr "Este valor no es válido."
+
+#. module: myndaris_calculator
+#: model:ir.model.fields,field_description:myndaris_calculator.field_myndaris_calculator_field__checked_by_default
+msgid "Ticked at First"
+msgstr "Marcada al principio"
+
+#. module: myndaris_calculator
+#: model:ir.model.fields,field_description:myndaris_calculator.field_myndaris_calculator__name
+msgid "Title"
+msgstr "Título"
+
+#. module: myndaris_calculator
+#: model:myndaris.calculator.result,label:myndaris_calculator.calculator_savings_total
+msgid "Total savings after those years"
+msgstr "Ahorro total después de esos años"
+
+#. module: myndaris_calculator
+#: model:myndaris.calculator.field,help_text:myndaris_calculator.calculator_paint_coats
+msgid "Two coats are the usual choice."
+msgstr "Lo habitual son dos capas."
+
+#. module: myndaris_calculator
+#. odoo-python
+#: code:addons/myndaris_calculator/models/calculator.py:0
+msgid ""
+"Two fields or results have the same name for the formulas: “%s”. Change one "
+"of them."
+msgstr "Dos campos o resultados tienen el mismo nombre para las fórmulas: «%s». Cambia uno de ellos."
+
+#. module: myndaris_calculator
+#: model:ir.model.fields,field_description:myndaris_calculator.field_myndaris_calculator_field__field_type
+msgid "Type"
+msgstr "Tipo"
+
+#. module: myndaris_calculator
+#: model:myndaris.calculator.field,label:myndaris_calculator.calculator_renovation_price
+msgid "Type of renovation"
+msgstr "Tipo de reforma"
+
+#. module: myndaris_calculator
+#: model:ir.model.fields,help:myndaris_calculator.field_myndaris_calculator_request__activity_exception_decoration
+msgid "Type of the exception activity on record."
+msgstr "Tipo de la actividad de excepción registrada."
+
+#. module: myndaris_calculator
+#: model:ir.model.fields,field_description:myndaris_calculator.field_myndaris_calculator_field__unit
+#: model:ir.model.fields,field_description:myndaris_calculator.field_myndaris_calculator_line__unit
+#: model:ir.model.fields,field_description:myndaris_calculator.field_myndaris_calculator_result__unit
+msgid "Unit"
+msgstr "Unidad"
+
+#. module: myndaris_calculator
+#: model:ir.model.fields,help:myndaris_calculator.field_myndaris_calculator_result__formula
+msgid ""
+"Use the names of the fields and of the results above this one, for example: "
+"area * price"
+msgstr "Usa los nombres de los campos y de los resultados que están encima, por ejemplo: area * price"
+
+#. module: myndaris_calculator
+#: model:ir.model.fields,help:myndaris_calculator.field_myndaris_calculator__currency_id
+msgid "Used by the results shown as an amount of money."
+msgstr "La usan los resultados que se muestran como dinero."
+
+#. module: myndaris_calculator
+#: model:ir.model.fields,field_description:myndaris_calculator.field_myndaris_calculator_choice__value
+msgid "Value"
+msgstr "Valor"
+
+#. module: myndaris_calculator
+#: model:ir.model.fields,field_description:myndaris_calculator.field_myndaris_calculator_field__checked_value
+msgid "Value when Ticked"
+msgstr "Valor si está marcada"
+
+#. module: myndaris_calculator
+#: model:ir.model.fields,field_description:myndaris_calculator.field_myndaris_calculator__website_published
+msgid "Visible on current website"
+msgstr "Visible en el sitio web actual"
+
+#. module: myndaris_calculator
+#: model:myndaris.calculator.field,label:myndaris_calculator.calculator_paint_height
+msgid "Wall height"
+msgstr "Altura de las paredes"
+
+#. module: myndaris_calculator
+#: model:myndaris.calculator.choice,label:myndaris_calculator.calculator_paint_price_2
+msgid "Washable, 32 per can"
+msgstr "Lavable, 32 por bote"
+
+#. module: myndaris_calculator
+#. odoo-python
+#: code:addons/myndaris_calculator/controllers/main.py:0
+msgid ""
+"We have received too many requests in a short time. Please try again in an "
+"hour."
+msgstr "Hemos recibido demasiadas solicitudes en poco tiempo. Inténtalo de nuevo dentro de una hora."
+
+#. module: myndaris_calculator
+#. odoo-python
+#: code:addons/myndaris_calculator/models/calculator.py:0
+#: model:myndaris.calculator,contact_privacy:myndaris_calculator.calculator_paint
+#: model:myndaris.calculator,contact_privacy:myndaris_calculator.calculator_renovation
+#: model:myndaris.calculator,contact_privacy:myndaris_calculator.calculator_savings
+msgid "We will only use your details to answer this request."
+msgstr "Solo usaremos tus datos para responder a esta solicitud."
+
+#. module: myndaris_calculator
+#: model_terms:ir.ui.view,arch_db:myndaris_calculator.calculator_contact
+msgid "We will receive your result together with this form."
+msgstr "Recibiremos tu resultado junto con este formulario."
+
+#. module: myndaris_calculator
+#: model:ir.model,name:myndaris_calculator.model_website
+#: model:ir.model.fields,field_description:myndaris_calculator.field_myndaris_calculator__website_id
+#: model:ir.model.fields,field_description:myndaris_calculator.field_myndaris_calculator_request__website_id
+msgid "Website"
+msgstr "Sitio web"
+
+#. module: myndaris_calculator
+#: model:ir.model.fields,field_description:myndaris_calculator.field_myndaris_calculator__website_absolute_url
+msgid "Website Absolute URL"
+msgstr "URL absoluta del sitio web"
+
+#. module: myndaris_calculator
+#: model:ir.model,name:myndaris_calculator.model_myndaris_calculator
+msgid "Website Calculator"
+msgstr "Calculadora de la web"
+
+#. module: myndaris_calculator
+#: model:ir.model.fields,field_description:myndaris_calculator.field_myndaris_calculator_request__website_message_ids
+msgid "Website Messages"
+msgstr "Mensajes del sitio web"
+
+#. module: myndaris_calculator
+#: model:ir.model.fields,field_description:myndaris_calculator.field_myndaris_calculator__website_url
+msgid "Website URL"
+msgstr "URL del sitio web"
+
+#. module: myndaris_calculator
+#: model:ir.model.fields,help:myndaris_calculator.field_myndaris_calculator_request__website_message_ids
+msgid "Website communication history"
+msgstr "Historial de comunicación del sitio web"
+
+#. module: myndaris_calculator
+#: model:ir.model.fields,field_description:myndaris_calculator.field_myndaris_calculator__website_meta_description
+msgid "Website meta description"
+msgstr "Metadescripción del sitio web"
+
+#. module: myndaris_calculator
+#: model:ir.model.fields,field_description:myndaris_calculator.field_myndaris_calculator__website_meta_keywords
+msgid "Website meta keywords"
+msgstr "Metapalabras clave del sitio web"
+
+#. module: myndaris_calculator
+#: model:ir.model.fields,field_description:myndaris_calculator.field_myndaris_calculator__website_meta_title
+msgid "Website meta title"
+msgstr "Metatítulo del sitio web"
+
+#. module: myndaris_calculator
+#: model:ir.model.fields,field_description:myndaris_calculator.field_myndaris_calculator__website_meta_og_img
+msgid "Website opengraph image"
+msgstr "Imagen Open Graph del sitio web"
+
+#. module: myndaris_calculator
+#: model:ir.model.fields,help:myndaris_calculator.field_myndaris_calculator_field__checked_value
+msgid ""
+"What it is worth in the formulas when it is ticked, for example its price. "
+"When it is not, it is 0."
+msgstr "Lo que vale en las fórmulas cuando está marcada, por ejemplo su precio. Si no lo está, vale 0."
+
+#. module: myndaris_calculator
+#: model_terms:ir.ui.view,arch_db:myndaris_calculator.calculator_view_form
+msgid ""
+"What the calculator shows, from top to bottom. In the formulas you can use "
+"the results above, numbers with a point for the decimals, and these names:"
+msgstr "Lo que muestra la calculadora, de arriba abajo. En las fórmulas puedes usar los resultados anteriores, números con un punto para los decimales y estos nombres:"
+
+#. module: myndaris_calculator
+#: model_terms:ir.ui.view,arch_db:myndaris_calculator.calculator_view_form
+msgid ""
+"What the visitor writes or chooses. Each field has a short name, that you "
+"use in the formulas of the results."
+msgstr "Lo que el visitante escribe o elige. Cada campo tiene un nombre corto, que usas en las fórmulas de los resultados."
+
+#. module: myndaris_calculator
+#: model:ir.model.fields,help:myndaris_calculator.field_myndaris_calculator_choice__value
+msgid ""
+"What this choice is worth in the formulas, for example its price per square "
+"meter."
+msgstr "Lo que vale esta opción en las fórmulas, por ejemplo su precio por metro cuadrado."
+
+#. module: myndaris_calculator
+#: model:ir.model.fields,help:myndaris_calculator.field_myndaris_calculator__page_content
+msgid ""
+"What you add under the calculator on its own page, with the website editor."
+msgstr "Lo que añades debajo de la calculadora en su propia página, con el editor de la web."
+
+#. module: myndaris_calculator
+#: model:myndaris.calculator.field,label:myndaris_calculator.calculator_savings_current
+msgid "What you pay now each month"
+msgstr "Lo que pagas ahora cada mes"
+
+#. module: myndaris_calculator
+#: model_terms:ir.actions.act_window,help:myndaris_calculator.calculator_request_action
+msgid ""
+"When a visitor sends you the result of a calculator, it is saved here with "
+"all the answers."
+msgstr "Cuando un visitante te envía el resultado de una calculadora, se guarda aquí con todas sus respuestas."
+
+#. module: myndaris_calculator
+#: model:myndaris.calculator.field,label:myndaris_calculator.calculator_paint_windows
+msgid "Windows"
+msgstr "Ventanas"
+
+#. module: myndaris_calculator
+#: model:ir.model.fields,field_description:myndaris_calculator.field_myndaris_calculator_result__preview
+msgid "With the Initial Values"
+msgstr "Con los valores iniciales"
+
+#. module: myndaris_calculator
+#. odoo-python
+#: code:addons/myndaris_calculator/models/calculator.py:0
+msgid "Write a formula."
+msgstr "Escribe una fórmula."
+
+#. module: myndaris_calculator
+#. odoo-python
+#: code:addons/myndaris_calculator/models/calculator_field.py:0
+msgid "Write a number between %(minimum)s and %(maximum)s."
+msgstr "Escribe un número entre %(minimum)s y %(maximum)s."
+
+#. module: myndaris_calculator
+#. odoo-python
+#: code:addons/myndaris_calculator/models/calculator_field.py:0
+msgid "Write a number, %s or more."
+msgstr "Escribe un número, %s o más."
+
+#. module: myndaris_calculator
+#. odoo-python
+#: code:addons/myndaris_calculator/models/calculator.py:0
+msgid "Write the color as in #1A5FB4, or leave it empty."
+msgstr "Escribe el color como en #1A5FB4 o déjalo vacío."
+
+#. module: myndaris_calculator
+#: model:myndaris.calculator,intro:myndaris_calculator.calculator_paint
+msgid ""
+"Write the size of the room and we tell you how many liters and cans to buy."
+msgstr "Escribe las medidas de la habitación y te decimos cuántos litros y botes comprar."
+
+#. module: myndaris_calculator
+#: model:myndaris.calculator.field,label:myndaris_calculator.calculator_savings_years
+msgid "Years"
+msgstr "Años"
+
+#. module: myndaris_calculator
+#. odoo-python
+#: code:addons/myndaris_calculator/models/calculator.py:0
+#: code:addons/myndaris_calculator/models/calculator_field.py:0
+msgid "Yes"
+msgstr "Sí"
+
+#. module: myndaris_calculator
+#. odoo-python
+#: code:addons/myndaris_calculator/models/calculator.py:0
+msgid "Your answers"
+msgstr "Tus respuestas"
+
+#. module: myndaris_calculator
+#: model_terms:ir.ui.view,arch_db:myndaris_calculator.calculator_contact
+msgid "Your email"
+msgstr "Tu correo electrónico"
+
+#. module: myndaris_calculator
+#: model_terms:ir.ui.view,arch_db:myndaris_calculator.calculator_contact
+msgid "Your name"
+msgstr "Tu nombre"
+
+#. module: myndaris_calculator
+#: model_terms:ir.ui.view,arch_db:myndaris_calculator.calculator_contact
+msgid "Your request has been sent."
+msgstr "Tu solicitud se ha enviado."
+
+#. module: myndaris_calculator
+#: model_terms:ir.ui.view,arch_db:myndaris_calculator.calculator_unpublished
+msgid ""
+"Your visitors do not see this calculator yet. When it is ready, publish it "
+"in Website &gt; Calculators or on its own page."
+msgstr "Tus visitantes todavía no ven esta calculadora. Cuando esté lista, publícala en Sitio web &gt; Calculadoras o en su propia página."
+
+#. module: myndaris_calculator
+#: model_terms:ir.ui.view,arch_db:myndaris_calculator.snippets
+msgid ""
+"calculator, price, quote, budget, estimate, savings, cost, formula, "
+"simulator"
+msgstr "calculadora, precio, presupuesto, cotización, estimación, ahorro, coste, fórmula, simulador"
+
+#. module: myndaris_calculator
+#: model_terms:ir.ui.view,arch_db:myndaris_calculator.calculator_view_form
+msgid "e.g. Estimate without obligation. Taxes not included."
+msgstr "p. ej. Estimación sin compromiso. Impuestos no incluidos."
+
+#. module: myndaris_calculator
+#: model_terms:ir.ui.view,arch_db:myndaris_calculator.calculator_view_form
+msgid "e.g. How much does your renovation cost?"
+msgstr "p. ej. ¿Cuánto cuesta tu reforma?"
+
+#. module: myndaris_calculator
+#: model_terms:ir.ui.view,arch_db:myndaris_calculator.calculator_field_view_form
+msgid "e.g. Premium"
+msgstr "p. ej. Prémium"
+
+#. module: myndaris_calculator
+#: model_terms:ir.ui.view,arch_db:myndaris_calculator.calculator_field_view_form
+msgid "e.g. Room length"
+msgstr "p. ej. Largo de la habitación"
+
+#. module: myndaris_calculator
+#: model_terms:ir.ui.view,arch_db:myndaris_calculator.calculator_view_form
+msgid "e.g. length * width"
+msgstr "p. ej. length * width"
+
+#. module: myndaris_calculator
+#: model_terms:ir.ui.view,arch_db:myndaris_calculator.calculator_field_view_form
+msgid "e.g. m²"
+msgstr "p. ej. m²"
+
+#. module: myndaris_calculator
+#: model_terms:ir.ui.view,arch_db:myndaris_calculator.calculator_field_view_form
+msgid "e.g. room_length"
+msgstr "p. ej. room_length"
+
+#. module: myndaris_calculator
+#: model_terms:ir.ui.view,arch_db:myndaris_calculator.calculator_field_view_form
+msgid "e.g. rooms > 1"
+msgstr "p. ej. rooms > 1"
+
+#. module: myndaris_calculator
+#: model:myndaris.calculator.result,unit:myndaris_calculator.calculator_paint_liters
+msgid "liters"
+msgstr "litros"
+
+#. module: myndaris_calculator
+#: model:myndaris.calculator.field,unit:myndaris_calculator.calculator_paint_height
+#: model:myndaris.calculator.field,unit:myndaris_calculator.calculator_paint_length
+#: model:myndaris.calculator.field,unit:myndaris_calculator.calculator_paint_width
+msgid "m"
+msgstr "m"
+
+#. module: myndaris_calculator
+#: model:myndaris.calculator.result,unit:myndaris_calculator.calculator_savings_payback
+#: model_terms:ir.ui.view,arch_db:myndaris_calculator.res_config_settings_view_form
+msgid "months"
+msgstr "meses"
+
+#. module: myndaris_calculator
+#: model:myndaris.calculator.field,unit:myndaris_calculator.calculator_renovation_area
+#: model:myndaris.calculator.result,unit:myndaris_calculator.calculator_paint_surface
+msgid "m²"
+msgstr "m²"
+
+#. module: myndaris_calculator
+#: model:myndaris.calculator.result,unit:myndaris_calculator.calculator_renovation_weeks
+msgid "weeks"
+msgstr "semanas"
+
+#. module: myndaris_calculator
+#. odoo-python
+#: code:addons/myndaris_calculator/models/calculator.py:0
+msgid ""
+"“%(name)s” cannot be the name of “%(label)s” in the formulas. Use only small"
+" letters without accents, numbers and _, start with a letter, and do not use"
+" the name of a function."
+msgstr "«%(name)s» no puede ser el nombre de «%(label)s» en las fórmulas. Usa solo letras minúsculas sin acentos, números y _, empieza por una letra y no uses el nombre de una función."
+
+#. module: myndaris_calculator
+#. odoo-python
+#: code:addons/myndaris_calculator/models/calculator.py:0
+msgid "“%s” has no result."
+msgstr "«%s» no tiene resultado."
+
+#. module: myndaris_calculator
+#. odoo-python
+#: code:addons/myndaris_calculator/models/calculator.py:0
+msgid "“%s” is a function: write its values between parentheses."
+msgstr "«%s» es una función: escribe sus valores entre paréntesis."
+
+#. module: myndaris_calculator
+#. odoo-python
+#: code:addons/myndaris_calculator/models/calculator.py:0
+msgid ""
+"“%s” is not expected there. Check the signs, commas and parentheses around "
+"it."
+msgstr "«%s» no puede ir ahí. Revisa los signos, las comas y los paréntesis que tiene al lado."

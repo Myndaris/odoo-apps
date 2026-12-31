@@ -1,0 +1,431 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+
+    <!-- Three examples to start from. They are not published: the prices are not the ones of the company.
+         The type of the choices is written after them, because it asks for at least one choice.
+         With forcecreate="0", what the company deletes does not come back when the module is updated. -->
+
+    <record id="calculator_paint" model="myndaris.calculator" forcecreate="0">
+        <field name="name">How much paint do you need?</field>
+        <field name="sequence" eval="1"/>
+        <field name="intro">Write the size of the room and we tell you how many liters and cans to buy.</field>
+        <field name="note">Calculated with 10 m² per liter and coat. Doors count as 1.9 m² and windows as 1.5 m².</field>
+        <field name="contact_enabled" eval="False"/>
+        <field name="user_id" ref="base.user_admin"/>
+    </record>
+    <record id="calculator_paint_length" model="myndaris.calculator.field" forcecreate="0">
+        <field name="calculator_id" ref="calculator_paint"/>
+        <field name="sequence" eval="1"/>
+        <field name="label">Room length</field>
+        <field name="code">length</field>
+        <field name="field_type">slider</field>
+        <field name="unit">m</field>
+        <field name="default_value" eval="5"/>
+        <field name="min_value" eval="1"/>
+        <field name="max_value" eval="15"/>
+        <field name="step" eval="0.1"/>
+    </record>
+    <record id="calculator_paint_width" model="myndaris.calculator.field" forcecreate="0">
+        <field name="calculator_id" ref="calculator_paint"/>
+        <field name="sequence" eval="2"/>
+        <field name="label">Room width</field>
+        <field name="code">width</field>
+        <field name="field_type">slider</field>
+        <field name="unit">m</field>
+        <field name="default_value" eval="4"/>
+        <field name="min_value" eval="1"/>
+        <field name="max_value" eval="15"/>
+        <field name="step" eval="0.1"/>
+    </record>
+    <record id="calculator_paint_height" model="myndaris.calculator.field" forcecreate="0">
+        <field name="calculator_id" ref="calculator_paint"/>
+        <field name="sequence" eval="3"/>
+        <field name="label">Wall height</field>
+        <field name="code">height</field>
+        <field name="field_type">number</field>
+        <field name="unit">m</field>
+        <field name="default_value" eval="2.5"/>
+        <field name="min_value" eval="1.5"/>
+        <field name="max_value" eval="8"/>
+        <field name="step" eval="0.1"/>
+    </record>
+    <record id="calculator_paint_doors" model="myndaris.calculator.field" forcecreate="0">
+        <field name="calculator_id" ref="calculator_paint"/>
+        <field name="sequence" eval="4"/>
+        <field name="label">Doors</field>
+        <field name="code">doors</field>
+        <field name="field_type">number</field>
+        <field name="default_value" eval="1"/>
+        <field name="min_value" eval="0"/>
+        <field name="max_value" eval="20"/>
+        <field name="step" eval="1"/>
+    </record>
+    <record id="calculator_paint_windows" model="myndaris.calculator.field" forcecreate="0">
+        <field name="calculator_id" ref="calculator_paint"/>
+        <field name="sequence" eval="5"/>
+        <field name="label">Windows</field>
+        <field name="code">windows</field>
+        <field name="field_type">number</field>
+        <field name="default_value" eval="1"/>
+        <field name="min_value" eval="0"/>
+        <field name="max_value" eval="20"/>
+        <field name="step" eval="1"/>
+    </record>
+    <record id="calculator_paint_coats" model="myndaris.calculator.field" forcecreate="0">
+        <field name="calculator_id" ref="calculator_paint"/>
+        <field name="sequence" eval="6"/>
+        <field name="label">Coats of paint</field>
+        <field name="code">coats</field>
+        <field name="help_text">Two coats are the usual choice.</field>
+        <field name="choice_ids">
+            <record id="calculator_paint_coats_1" model="myndaris.calculator.choice">
+                <field name="sequence" eval="1"/>
+                <field name="label">1 coat</field>
+                <field name="value" eval="1"/>
+            </record>
+            <record id="calculator_paint_coats_2" model="myndaris.calculator.choice">
+                <field name="sequence" eval="2"/>
+                <field name="label">2 coats</field>
+                <field name="value" eval="2"/>
+                <field name="is_default" eval="True"/>
+            </record>
+            <record id="calculator_paint_coats_3" model="myndaris.calculator.choice">
+                <field name="sequence" eval="3"/>
+                <field name="label">3 coats</field>
+                <field name="value" eval="3"/>
+            </record>
+        </field>
+    </record>
+    <record id="calculator_paint_coats" model="myndaris.calculator.field" forcecreate="0">
+        <field name="field_type">buttons</field>
+    </record>
+    <record id="calculator_paint_ceiling" model="myndaris.calculator.field" forcecreate="0">
+        <field name="calculator_id" ref="calculator_paint"/>
+        <field name="sequence" eval="7"/>
+        <field name="label">Paint the ceiling too</field>
+        <field name="code">ceiling</field>
+        <field name="field_type">checkbox</field>
+        <field name="checked_value" eval="1"/>
+        <field name="checked_by_default" eval="False"/>
+    </record>
+    <record id="calculator_paint_price" model="myndaris.calculator.field" forcecreate="0">
+        <field name="calculator_id" ref="calculator_paint"/>
+        <field name="sequence" eval="8"/>
+        <field name="label">Paint</field>
+        <field name="code">price</field>
+        <field name="choice_ids">
+            <record id="calculator_paint_price_1" model="myndaris.calculator.choice">
+                <field name="sequence" eval="1"/>
+                <field name="label">Standard, 24 per can</field>
+                <field name="value" eval="24"/>
+            </record>
+            <record id="calculator_paint_price_2" model="myndaris.calculator.choice">
+                <field name="sequence" eval="2"/>
+                <field name="label">Washable, 32 per can</field>
+                <field name="value" eval="32"/>
+                <field name="is_default" eval="True"/>
+            </record>
+            <record id="calculator_paint_price_3" model="myndaris.calculator.choice">
+                <field name="sequence" eval="3"/>
+                <field name="label">Premium, 45 per can</field>
+                <field name="value" eval="45"/>
+            </record>
+        </field>
+    </record>
+    <record id="calculator_paint_price" model="myndaris.calculator.field" forcecreate="0">
+        <field name="field_type">list</field>
+    </record>
+    <record id="calculator_paint_liters" model="myndaris.calculator.result" forcecreate="0">
+        <field name="calculator_id" ref="calculator_paint"/>
+        <field name="sequence" eval="1"/>
+        <field name="label">Paint needed</field>
+        <field name="code">liters</field>
+        <field name="formula">max(0, 2 * (length + width) * height - doors * 1.9 - windows * 1.5 + if(ceiling, length * width, 0)) * coats / 10</field>
+        <field name="result_type">number</field>
+        <field name="decimals" eval="1"/>
+        <field name="unit">liters</field>
+        <field name="display">main</field>
+    </record>
+    <record id="calculator_paint_surface" model="myndaris.calculator.result" forcecreate="0">
+        <field name="calculator_id" ref="calculator_paint"/>
+        <field name="sequence" eval="2"/>
+        <field name="label">Surface to paint</field>
+        <field name="code">surface</field>
+        <field name="formula">liters * 10 / coats</field>
+        <field name="result_type">number</field>
+        <field name="decimals" eval="1"/>
+        <field name="unit">m²</field>
+        <field name="display">normal</field>
+    </record>
+    <record id="calculator_paint_cans" model="myndaris.calculator.result" forcecreate="0">
+        <field name="calculator_id" ref="calculator_paint"/>
+        <field name="sequence" eval="3"/>
+        <field name="label">Cans of 4 liters</field>
+        <field name="code">cans</field>
+        <field name="formula">ceil(liters / 4)</field>
+        <field name="result_type">number</field>
+        <field name="decimals" eval="0"/>
+        <field name="display">normal</field>
+    </record>
+    <record id="calculator_paint_cost" model="myndaris.calculator.result" forcecreate="0">
+        <field name="calculator_id" ref="calculator_paint"/>
+        <field name="sequence" eval="4"/>
+        <field name="label">Approximate cost</field>
+        <field name="code">cost</field>
+        <field name="formula">cans * price</field>
+        <field name="result_type">currency</field>
+        <field name="decimals" eval="2"/>
+        <field name="display">normal</field>
+    </record>
+
+    <record id="calculator_renovation" model="myndaris.calculator" forcecreate="0">
+        <field name="name">How much does your renovation cost?</field>
+        <field name="sequence" eval="2"/>
+        <field name="intro">Move the controls and see an estimate at once. If you like it, send it to us and we will prepare your quote.</field>
+        <field name="note">Estimate without obligation. Taxes not included. The final price depends on a visit.</field>
+        <field name="user_id" ref="base.user_admin"/>
+    </record>
+    <record id="calculator_renovation_area" model="myndaris.calculator.field" forcecreate="0">
+        <field name="calculator_id" ref="calculator_renovation"/>
+        <field name="sequence" eval="1"/>
+        <field name="label">Area of the home</field>
+        <field name="code">area</field>
+        <field name="field_type">slider</field>
+        <field name="unit">m²</field>
+        <field name="default_value" eval="80"/>
+        <field name="min_value" eval="20"/>
+        <field name="max_value" eval="250"/>
+        <field name="step" eval="5"/>
+    </record>
+    <record id="calculator_renovation_price" model="myndaris.calculator.field" forcecreate="0">
+        <field name="calculator_id" ref="calculator_renovation"/>
+        <field name="sequence" eval="2"/>
+        <field name="label">Type of renovation</field>
+        <field name="code">price</field>
+        <field name="help_text">Basic: paint and floors. Complete: also electricity and plumbing. Premium: also top quality materials.</field>
+        <field name="choice_ids">
+            <record id="calculator_renovation_price_1" model="myndaris.calculator.choice">
+                <field name="sequence" eval="1"/>
+                <field name="label">Basic</field>
+                <field name="value" eval="180"/>
+            </record>
+            <record id="calculator_renovation_price_2" model="myndaris.calculator.choice">
+                <field name="sequence" eval="2"/>
+                <field name="label">Complete</field>
+                <field name="value" eval="420"/>
+                <field name="is_default" eval="True"/>
+            </record>
+            <record id="calculator_renovation_price_3" model="myndaris.calculator.choice">
+                <field name="sequence" eval="3"/>
+                <field name="label">Premium</field>
+                <field name="value" eval="750"/>
+            </record>
+        </field>
+    </record>
+    <record id="calculator_renovation_price" model="myndaris.calculator.field" forcecreate="0">
+        <field name="field_type">buttons</field>
+    </record>
+    <record id="calculator_renovation_bathrooms" model="myndaris.calculator.field" forcecreate="0">
+        <field name="calculator_id" ref="calculator_renovation"/>
+        <field name="sequence" eval="3"/>
+        <field name="label">Bathrooms to renovate</field>
+        <field name="code">bathrooms</field>
+        <field name="field_type">number</field>
+        <field name="default_value" eval="1"/>
+        <field name="min_value" eval="0"/>
+        <field name="max_value" eval="10"/>
+        <field name="step" eval="1"/>
+    </record>
+    <record id="calculator_renovation_kitchen" model="myndaris.calculator.field" forcecreate="0">
+        <field name="calculator_id" ref="calculator_renovation"/>
+        <field name="sequence" eval="4"/>
+        <field name="label">New kitchen</field>
+        <field name="code">kitchen</field>
+        <field name="field_type">checkbox</field>
+        <field name="checked_value" eval="6500"/>
+        <field name="checked_by_default" eval="True"/>
+    </record>
+    <record id="calculator_renovation_appliances" model="myndaris.calculator.field" forcecreate="0">
+        <field name="calculator_id" ref="calculator_renovation"/>
+        <field name="sequence" eval="5"/>
+        <field name="label">Kitchen appliances</field>
+        <field name="code">appliances</field>
+        <field name="visible_if">kitchen &gt; 0</field>
+        <field name="choice_ids">
+            <record id="calculator_renovation_appliances_1" model="myndaris.calculator.choice">
+                <field name="sequence" eval="1"/>
+                <field name="label">I already have them</field>
+                <field name="value" eval="0"/>
+                <field name="is_default" eval="True"/>
+            </record>
+            <record id="calculator_renovation_appliances_2" model="myndaris.calculator.choice">
+                <field name="sequence" eval="2"/>
+                <field name="label">Standard appliances</field>
+                <field name="value" eval="2200"/>
+            </record>
+            <record id="calculator_renovation_appliances_3" model="myndaris.calculator.choice">
+                <field name="sequence" eval="3"/>
+                <field name="label">High-end appliances</field>
+                <field name="value" eval="4800"/>
+            </record>
+        </field>
+    </record>
+    <record id="calculator_renovation_appliances" model="myndaris.calculator.field" forcecreate="0">
+        <field name="field_type">list</field>
+    </record>
+    <record id="calculator_renovation_urgent" model="myndaris.calculator.field" forcecreate="0">
+        <field name="calculator_id" ref="calculator_renovation"/>
+        <field name="sequence" eval="6"/>
+        <field name="label">I need it in less than 2 months</field>
+        <field name="code">urgent</field>
+        <field name="field_type">checkbox</field>
+        <field name="checked_value" eval="1"/>
+        <field name="checked_by_default" eval="False"/>
+    </record>
+    <record id="calculator_renovation_works" model="myndaris.calculator.result" forcecreate="0">
+        <field name="calculator_id" ref="calculator_renovation"/>
+        <field name="sequence" eval="1"/>
+        <field name="label">Renovation of the home</field>
+        <field name="code">works</field>
+        <field name="formula">area * price</field>
+        <field name="result_type">currency</field>
+        <field name="decimals" eval="0"/>
+        <field name="display">normal</field>
+    </record>
+    <record id="calculator_renovation_rooms" model="myndaris.calculator.result" forcecreate="0">
+        <field name="calculator_id" ref="calculator_renovation"/>
+        <field name="sequence" eval="2"/>
+        <field name="label">Bathrooms and kitchen</field>
+        <field name="code">rooms</field>
+        <field name="formula">bathrooms * 4500 + kitchen + appliances</field>
+        <field name="result_type">currency</field>
+        <field name="decimals" eval="0"/>
+        <field name="display">normal</field>
+    </record>
+    <record id="calculator_renovation_surcharge" model="myndaris.calculator.result" forcecreate="0">
+        <field name="calculator_id" ref="calculator_renovation"/>
+        <field name="sequence" eval="3"/>
+        <field name="label">Surcharge for urgent work</field>
+        <field name="code">surcharge</field>
+        <field name="formula">if(urgent, (works + rooms) * 0.1, 0)</field>
+        <field name="result_type">currency</field>
+        <field name="decimals" eval="0"/>
+        <field name="display">normal</field>
+    </record>
+    <record id="calculator_renovation_budget" model="myndaris.calculator.result" forcecreate="0">
+        <field name="calculator_id" ref="calculator_renovation"/>
+        <field name="sequence" eval="4"/>
+        <field name="label">Estimated budget</field>
+        <field name="code">budget</field>
+        <field name="formula">round(works + rooms + surcharge, -2)</field>
+        <field name="result_type">currency</field>
+        <field name="decimals" eval="0"/>
+        <field name="display">main</field>
+    </record>
+    <record id="calculator_renovation_weeks" model="myndaris.calculator.result" forcecreate="0">
+        <field name="calculator_id" ref="calculator_renovation"/>
+        <field name="sequence" eval="5"/>
+        <field name="label">Approximate duration</field>
+        <field name="code">weeks</field>
+        <field name="formula">ceil(2 + area / 20 + bathrooms + if(kitchen, 2, 0))</field>
+        <field name="result_type">number</field>
+        <field name="decimals" eval="0"/>
+        <field name="unit">weeks</field>
+        <field name="display">normal</field>
+    </record>
+
+    <record id="calculator_savings" model="myndaris.calculator" forcecreate="0">
+        <field name="name">How much can you save each month?</field>
+        <field name="sequence" eval="3"/>
+        <field name="intro">Compare what you pay today with our price, and see when the installation pays for itself.</field>
+        <field name="note">The savings are an estimate and depend on your use.</field>
+        <field name="user_id" ref="base.user_admin"/>
+    </record>
+    <record id="calculator_savings_current" model="myndaris.calculator.field" forcecreate="0">
+        <field name="calculator_id" ref="calculator_savings"/>
+        <field name="sequence" eval="1"/>
+        <field name="label">What you pay now each month</field>
+        <field name="code">current</field>
+        <field name="field_type">number</field>
+        <field name="default_value" eval="140"/>
+        <field name="min_value" eval="0"/>
+        <field name="max_value" eval="0"/>
+        <field name="step" eval="5"/>
+    </record>
+    <record id="calculator_savings_saving" model="myndaris.calculator.field" forcecreate="0">
+        <field name="calculator_id" ref="calculator_savings"/>
+        <field name="sequence" eval="2"/>
+        <field name="label">Expected saving</field>
+        <field name="code">saving</field>
+        <field name="field_type">slider</field>
+        <field name="unit">%</field>
+        <field name="default_value" eval="35"/>
+        <field name="min_value" eval="5"/>
+        <field name="max_value" eval="80"/>
+        <field name="step" eval="5"/>
+    </record>
+    <record id="calculator_savings_installation" model="myndaris.calculator.field" forcecreate="0">
+        <field name="calculator_id" ref="calculator_savings"/>
+        <field name="sequence" eval="3"/>
+        <field name="label">Cost of the installation</field>
+        <field name="code">installation</field>
+        <field name="field_type">number</field>
+        <field name="default_value" eval="1200"/>
+        <field name="min_value" eval="0"/>
+        <field name="max_value" eval="0"/>
+        <field name="step" eval="50"/>
+    </record>
+    <record id="calculator_savings_years" model="myndaris.calculator.field" forcecreate="0">
+        <field name="calculator_id" ref="calculator_savings"/>
+        <field name="sequence" eval="4"/>
+        <field name="label">Years</field>
+        <field name="code">years</field>
+        <field name="field_type">slider</field>
+        <field name="default_value" eval="5"/>
+        <field name="min_value" eval="1"/>
+        <field name="max_value" eval="20"/>
+        <field name="step" eval="1"/>
+    </record>
+    <record id="calculator_savings_monthly" model="myndaris.calculator.result" forcecreate="0">
+        <field name="calculator_id" ref="calculator_savings"/>
+        <field name="sequence" eval="1"/>
+        <field name="label">Monthly savings</field>
+        <field name="code">monthly</field>
+        <field name="formula">current * saving / 100</field>
+        <field name="result_type">currency</field>
+        <field name="decimals" eval="2"/>
+        <field name="display">main</field>
+    </record>
+    <record id="calculator_savings_yearly" model="myndaris.calculator.result" forcecreate="0">
+        <field name="calculator_id" ref="calculator_savings"/>
+        <field name="sequence" eval="2"/>
+        <field name="label">Savings per year</field>
+        <field name="code">yearly</field>
+        <field name="formula">monthly * 12</field>
+        <field name="result_type">currency</field>
+        <field name="decimals" eval="2"/>
+        <field name="display">normal</field>
+    </record>
+    <record id="calculator_savings_payback" model="myndaris.calculator.result" forcecreate="0">
+        <field name="calculator_id" ref="calculator_savings"/>
+        <field name="sequence" eval="3"/>
+        <field name="label">The installation pays for itself in</field>
+        <field name="code">payback</field>
+        <field name="formula">if(monthly &gt; 0, ceil(installation / monthly), 0)</field>
+        <field name="result_type">number</field>
+        <field name="decimals" eval="0"/>
+        <field name="unit">months</field>
+        <field name="display">normal</field>
+    </record>
+    <record id="calculator_savings_total" model="myndaris.calculator.result" forcecreate="0">
+        <field name="calculator_id" ref="calculator_savings"/>
+        <field name="sequence" eval="4"/>
+        <field name="label">Total savings after those years</field>
+        <field name="code">total</field>
+        <field name="formula">yearly * years - installation</field>
+        <field name="result_type">currency</field>
+        <field name="decimals" eval="2"/>
+        <field name="display">normal</field>
+    </record>
+
+</odoo>

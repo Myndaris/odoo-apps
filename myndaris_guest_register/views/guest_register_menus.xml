@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <menuitem id="menu_guest_register" name="Guest Register" sequence="160"
+        groups="group_user"
+        web_icon="myndaris_guest_register,static/img/menu_icon.png">
+        <menuitem id="menu_guest_overview" name="Overview" action="guest_property_action_overview" sequence="10"/>
+        <menuitem id="menu_guest_stays" name="Stays" action="guest_stay_action" sequence="20"/>
+        <menuitem id="menu_guest_communications" name="Communications" action="guest_communication_action" sequence="30"/>
+        <menuitem id="menu_guest_book" name="Register Book" sequence="40">
+            <menuitem id="menu_guest_book_travellers" name="Travellers" action="guest_traveller_action" sequence="10"/>
+            <menuitem id="menu_guest_book_print" name="Print or Export" action="guest_book_action" groups="group_manager" sequence="20"/>
+        </menuitem>
+        <menuitem id="menu_guest_configuration" name="Configuration" groups="group_manager" sequence="100">
+            <menuitem id="menu_guest_properties" name="Properties" action="guest_property_action" sequence="10"/>
+        </menuitem>
+    </menuitem>
+
+</odoo>

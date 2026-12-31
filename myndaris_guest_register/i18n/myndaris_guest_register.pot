@@ -1,0 +1,3078 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* myndaris_guest_register
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0-20261203\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-31 16:41+0000\n"
+"PO-Revision-Date: 2026-12-31 16:41+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: myndaris_guest_register
+#. odoo-python
+#: code:addons/myndaris_guest_register/models/guest_stay.py:0
+msgid ""
+"%(expected)s travellers were expected and %(registered)s are registered."
+msgstr ""
+
+#. module: myndaris_guest_register
+#. odoo-python
+#: code:addons/myndaris_guest_register/models/guest_communication.py:0
+msgid "%(kind)s: communicate before %(deadline)s"
+msgstr ""
+
+#. module: myndaris_guest_register
+#. odoo-python
+#: code:addons/myndaris_guest_register/models/guest_communication.py:0
+msgid "%(kind)s: marked as communicated on %(date)s. Reference: %(reference)s"
+msgstr ""
+
+#. module: myndaris_guest_register
+#. odoo-python
+#: code:addons/myndaris_guest_register/models/guest_traveller.py:0
+msgid "%(relationship)s - %(adult)s"
+msgstr ""
+
+#. module: myndaris_guest_register
+#. odoo-python
+#: code:addons/myndaris_guest_register/models/guest_stay.py:0
+msgid ""
+"%(stay)s belongs to the register and will be deleted automatically after "
+"%(date)s. If it was a mistake, reopen it first."
+msgstr ""
+
+#. module: myndaris_guest_register
+#. odoo-python
+#: code:addons/myndaris_guest_register/models/guest_property.py:0
+msgid ""
+"%(user)s cannot be the responsible: they need access to Guest Register and "
+"to the company %(company)s."
+msgstr ""
+
+#. module: myndaris_guest_register
+#. odoo-python
+#: code:addons/myndaris_guest_register/models/guest_stay.py:0
+msgid "%s is already checked in and cannot be cancelled."
+msgstr ""
+
+#. module: myndaris_guest_register
+#. odoo-python
+#: code:addons/myndaris_guest_register/models/guest_communication.py:0
+msgid "%s: no longer marked as communicated."
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model:ir.actions.report,print_report_name:myndaris_guest_register.action_report_guest_book
+msgid "'%s - %s' % (object.date_from, object.date_to)"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_overview
+msgid ", not"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_sign
+msgid ": everyone signs for themselves."
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.report_guest_book
+msgid ""
+"<br/>\n"
+"                                        Contract:"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.report_guest_book
+msgid ""
+"<br/>\n"
+"                                        In:"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.report_guest_book
+msgid ""
+"<br/>\n"
+"                                        Out:"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.report_guest_book
+msgid ""
+"<br/>\n"
+"                                        Travellers:"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_stay_summary
+msgid ""
+"<br/>\n"
+"            Check-out:"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.report_guest_book
+msgid "<br/>Royal Decree 933/2021, article 5 and Annex I"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model:mail.template,body_html:myndaris_guest_register.mail_template_guest_link
+msgid ""
+"<div style=\"margin: 0px; padding: 0px;\">\n"
+"    <p style=\"margin: 0px 0px 16px 0px; padding: 0px; font-size: 13px;\">Hello,</p>\n"
+"    <p style=\"margin: 0px 0px 16px 0px; padding: 0px; font-size: 13px;\">\n"
+"        We are looking forward to your stay at <strong t-out=\"object.property_id.name or ''\">Olive Tree House</strong>. In Spain the law asks us to register everyone who stays with us. Please fill in the details of all the travellers before you arrive: it takes about two minutes per person and your check-in will be much quicker.\n"
+"    </p>\n"
+"    <p style=\"margin: 0px 0px 16px 0px; padding: 0px; font-size: 13px;\">\n"
+"        Check-in: <strong t-out=\"object._get_moment_text(object.checkin)\">June 12, 2026, 4:00 PM</strong><br/>\n"
+"        Check-out: <strong t-out=\"object._get_moment_text(object.checkout)\">June 15, 2026, 11:00 AM</strong>\n"
+"    </p>\n"
+"    <p style=\"margin: 24px 0px 24px 0px; padding: 0px; text-align: center;\">\n"
+"        <a t-att-href=\"object.link_url\" style=\"display: inline-block; background-color: #0b4f8a; padding: 12px 24px; text-decoration: none; color: #ffffff; border-radius: 6px; font-size: 14px;\">Fill in the registration</a>\n"
+"    </p>\n"
+"    <p style=\"margin: 0px 0px 16px 0px; padding: 0px; font-size: 13px;\">\n"
+"        This link is private: do not share it outside your group. We will never ask you for a photo or a copy of your identity document.\n"
+"    </p>\n"
+"    <p style=\"margin: 0px; padding: 0px; font-size: 13px;\" t-out=\"object.property_id.partner_id.name or object.company_id.name or ''\">YourCompany</p>\n"
+"</div>\n"
+"        "
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_select
+msgid "<option value=\"\">Choose…</option>"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_thanks
+msgid "<span class=\"o_guest_number is-complete\" aria-hidden=\"true\">✓</span>"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.report_guest_entry_form
+msgid "<span class=\"text-muted\">Address</span><br/>"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.report_guest_entry_form
+msgid "<span class=\"text-muted\">Check-in</span><br/>"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.report_guest_entry_form
+msgid "<span class=\"text-muted\">Check-out</span><br/>"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.report_guest_entry_form
+msgid "<span class=\"text-muted\">Contact</span><br/>"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.report_guest_entry_form
+msgid "<span class=\"text-muted\">Contract date</span><br/>"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.report_guest_entry_form
+msgid "<span class=\"text-muted\">Date of birth</span><br/>"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.report_guest_entry_form
+msgid "<span class=\"text-muted\">Document</span><br/>"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.report_guest_entry_form
+msgid "<span class=\"text-muted\">First name</span><br/>"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.report_guest_entry_form
+msgid "<span class=\"text-muted\">First surname</span><br/>"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.report_guest_entry_form
+msgid "<span class=\"text-muted\">Nationality</span><br/>"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.report_guest_entry_form
+msgid "<span class=\"text-muted\">Payment</span><br/>"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.report_guest_entry_form
+msgid "<span class=\"text-muted\">Reference</span><br/>"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.report_guest_entry_form
+msgid "<span class=\"text-muted\">Relationship (people under 18)</span><br/>"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.report_guest_entry_form
+msgid "<span class=\"text-muted\">Second surname</span><br/>"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.report_guest_entry_form
+msgid "<span class=\"text-muted\">Sex</span><br/>"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.report_guest_entry_form
+msgid "<span class=\"text-muted\">Signature</span>"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.report_guest_entry_form
+msgid "<span class=\"text-muted\">Support number</span><br/>"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_overview
+msgid "<span class=\"text-muted\">To fill in</span>"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.report_guest_entry_form
+msgid "<span class=\"text-muted\">Travellers</span><br/>"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_traveller
+msgid ""
+"<span data-guest-block=\"support-dni\">DNI: three letters and six digits, "
+"for example ABC123456. It is printed on the card, on the side of the photo. "
+"</span><span data-guest-block=\"support-tie\">TIE: the letter E and eight "
+"digits, for example E12345678. It is printed on the card.</span>"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_property_view_form
+msgid ""
+"<span invisible=\"activity_type != 'professional'\">Professional hosts must keep the register for three years (article 5.3). Then it is deleted automatically.</span>\n"
+"                                        <span invisible=\"activity_type != 'occasional'\">Occasional hosts are not obliged to keep the register (article 5.4): you can shorten this period. Then it is deleted automatically.</span>"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_property_view_kanban
+msgid "<span>Arrivals today</span>"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_property_view_kanban
+msgid "<span>To check</span>"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_property_view_kanban
+msgid "<span>To communicate</span>"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_property_view_kanban
+msgid "<span>Waiting for guest</span>"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_stay_view_kanban
+msgid "<span>→</span>"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_privacy
+msgid ""
+"<strong>Do you have to give it?</strong> Yes. The law obliges us to ask for "
+"it and, without it, we cannot complete your check-in."
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_privacy
+msgid "<strong>How long it is kept:</strong>"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_privacy
+msgid "<strong>Who is responsible:</strong>"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_privacy
+msgid ""
+"<strong>Who receives it:</strong> the competent security authorities in "
+"Spain. It is not used for advertising."
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_privacy
+msgid ""
+"<strong>Why:</strong> in Spain, accommodation providers must register their "
+"travellers and communicate their data to the authorities (Royal Decree "
+"933/2021). The legal basis is the fulfilment of a legal obligation, article "
+"6.1.c of the General Data Protection Regulation."
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_privacy
+msgid ""
+"<strong>Your rights:</strong> you can ask the person responsible to see or "
+"correct your data, or to limit its use. It cannot be deleted while the law "
+"obliges us to keep it. You can also complain to the Spanish Data Protection "
+"Agency (www.aepd.es)."
+msgstr ""
+
+#. module: myndaris_guest_register
+#. odoo-python
+#: code:addons/myndaris_guest_register/models/guest_traveller.py:0
+msgid "A DNI has eight digits and a letter."
+msgstr ""
+
+#. module: myndaris_guest_register
+#. odoo-python
+#: code:addons/myndaris_guest_register/models/guest_traveller.py:0
+msgid "A NIE has a letter (X, Y or Z), seven digits and another letter."
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model_terms:ir.actions.act_window,help:myndaris_guest_register.guest_property_action_overview
+msgid ""
+"A manager can add the houses, apartments or hostels in Configuration &gt; "
+"Properties."
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model:ir.model.fields,field_description:myndaris_guest_register.field_myndaris_guest_stay__access_token
+msgid "Access Token"
+msgstr ""
+
+#. module: myndaris_guest_register
+#. odoo-python
+#: code:addons/myndaris_guest_register/wizard/guest_book.py:0
+#: model:ir.model.fields,field_description:myndaris_guest_register.field_myndaris_guest_traveller__guardian_id
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_traveller_view_form
+msgid "Accompanying Adult"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_traveller
+msgid "Accompanying adult"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model:ir.model.fields,field_description:myndaris_guest_register.field_myndaris_guest_stay__message_needaction
+msgid "Action Needed"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model:ir.model.fields,field_description:myndaris_guest_register.field_myndaris_guest_property__active
+msgid "Active"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model:ir.model.fields,field_description:myndaris_guest_register.field_myndaris_guest_stay__activity_ids
+msgid "Activities"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model:ir.model.fields,field_description:myndaris_guest_register.field_myndaris_guest_communication__activity_id
+#: model:ir.model.fields,field_description:myndaris_guest_register.field_myndaris_guest_property__activity_type
+msgid "Activity"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model:ir.model.fields,field_description:myndaris_guest_register.field_myndaris_guest_stay__activity_exception_decoration
+msgid "Activity Exception Decoration"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model:ir.model.fields,field_description:myndaris_guest_register.field_myndaris_guest_stay__activity_state
+msgid "Activity State"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model:ir.model.fields,field_description:myndaris_guest_register.field_myndaris_guest_stay__activity_type_icon
+msgid "Activity Type Icon"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_overview
+msgid "Add another traveller"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model_terms:ir.actions.act_window,help:myndaris_guest_register.guest_property_action
+msgid ""
+"Add each house, apartment or hostel with its address and the usual check-in and check-out\n"
+"                times."
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_property_view_form
+msgid "Add languages to the website"
+msgstr ""
+
+#. module: myndaris_guest_register
+#. odoo-python
+#: code:addons/myndaris_guest_register/controllers/main.py:0
+msgid ""
+"Add the other travellers, or tick the box to confirm that nobody else is "
+"coming."
+msgstr ""
+
+#. module: myndaris_guest_register
+#. odoo-python
+#: code:addons/myndaris_guest_register/models/guest_stay.py:0
+msgid "Add the travellers before completing the check-in."
+msgstr ""
+
+#. module: myndaris_guest_register
+#. odoo-python
+#: code:addons/myndaris_guest_register/wizard/guest_book.py:0
+#: model:ir.model.fields,field_description:myndaris_guest_register.field_myndaris_guest_traveller__street
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_property_view_form
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.report_guest_book
+msgid "Address"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model:ir.model.fields,field_description:myndaris_guest_register.field_myndaris_guest_traveller__age
+msgid "Age at Check-in"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_communication_view_search
+msgid "All Pending"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_book_view_form
+msgid "All the properties"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model:ir.model.fields,field_description:myndaris_guest_register.field_myndaris_guest_property__track_booking
+msgid "Also Track Bookings and Cancellations"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_stay_view_form
+msgid ""
+"Annex I of Royal Decree 933/2021 also asks for the payment. Never write a "
+"full card number here."
+msgstr ""
+
+#. module: myndaris_guest_register
+#. odoo-python
+#: code:addons/myndaris_guest_register/models/guest_traveller.py:0
+msgid "Another traveller already has this number."
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_property_view_form
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_property_view_search
+msgid "Archived"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model:ir.model.fields.selection,name:myndaris_guest_register.selection__myndaris_guest_communication__kind__arrival
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_traveller_view_list
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_traveller_view_search
+msgid "Arrival"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model:ir.model.fields,field_description:myndaris_guest_register.field_myndaris_guest_property__arrival_count
+msgid "Arrival Count"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_stay_view_search
+msgid "Arrivals Today"
+msgstr ""
+
+#. module: myndaris_guest_register
+#. odoo-python
+#: code:addons/myndaris_guest_register/wizard/guest_book.py:0
+msgid "Arrivals from %(start)s to %(end)s"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_traveller
+msgid "As it appears on the identity document."
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_traveller
+msgid ""
+"At least one of these. For children you can use the details of the adult."
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model:ir.model.fields,field_description:myndaris_guest_register.field_myndaris_guest_stay__message_attachment_count
+msgid "Attachment Count"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model:ir.model.fields,field_description:myndaris_guest_register.field_myndaris_guest_stay__delete_on
+msgid "Automatic Deletion"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_sign
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_traveller
+msgid "Back to the list"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model:ir.model.fields.selection,name:myndaris_guest_register.selection__myndaris_guest_stay__payment_type__transfer
+msgid "Bank transfer"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_thanks
+msgid "Before you arrive"
+msgstr ""
+
+#. module: myndaris_guest_register
+#. odoo-python
+#: code:addons/myndaris_guest_register/wizard/guest_book.py:0
+#: model:ir.model.fields,field_description:myndaris_guest_register.field_myndaris_guest_stay__booked_at
+msgid "Booked On"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model:ir.model.fields.selection,name:myndaris_guest_register.selection__myndaris_guest_communication__kind__booking
+msgid "Booking"
+msgstr ""
+
+#. module: myndaris_guest_register
+#. odoo-python
+#: code:addons/myndaris_guest_register/wizard/guest_book.py:0
+#: model:ir.model.fields,field_description:myndaris_guest_register.field_myndaris_guest_stay__booking_reference
+msgid "Booking Reference"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model:ir.model.fields.selection,name:myndaris_guest_register.selection__myndaris_guest_stay__payment_type__platform
+msgid "Booking platform"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_thanks
+msgid ""
+"Bring the identity documents of all the travellers: we have to check them on"
+" arrival. If something has changed, contact us and we will open the form "
+"again."
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model:ir.model.fields.selection,name:myndaris_guest_register.selection__myndaris_guest_traveller__relationship__sibling
+msgid "Brother or sister"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model:ir.model.fields,help:myndaris_guest_register.field_myndaris_guest_stay__link_expires_at
+msgid "By default, 24 hours after the check-in."
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model:ir.model.fields.selection,name:myndaris_guest_register.selection__myndaris_guest_property__property_type__campsite
+msgid "Campsite"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model:ir.model.fields.selection,name:myndaris_guest_register.selection__myndaris_guest_property__tz__atlantic/canary
+msgid "Canary Islands"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_stay_view_form
+msgid "Cancel Booking"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_stay_view_form
+msgid "Cancel this booking? The private link stops working."
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model:ir.model.fields.selection,name:myndaris_guest_register.selection__myndaris_guest_communication__kind__cancellation
+msgid "Cancellation"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model:ir.model.fields.selection,name:myndaris_guest_register.selection__myndaris_guest_stay__state__cancel
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_stay_view_search
+msgid "Cancelled"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model:ir.model.fields,field_description:myndaris_guest_register.field_myndaris_guest_stay__cancelled_at
+msgid "Cancelled On"
+msgstr ""
+
+#. module: myndaris_guest_register
+#. odoo-python
+#: code:addons/myndaris_guest_register/wizard/guest_book.py:0
+#: model:ir.model.fields,field_description:myndaris_guest_register.field_myndaris_guest_stay__payment_card_expiry
+msgid "Card Expiry"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model:ir.model.fields.selection,name:myndaris_guest_register.selection__myndaris_guest_stay__payment_type__cash
+msgid "Cash"
+msgstr ""
+
+#. module: myndaris_guest_register
+#. odoo-python
+#: code:addons/myndaris_guest_register/models/guest_traveller.py:0
+msgid "Check the date of birth."
+msgstr ""
+
+#. module: myndaris_guest_register
+#. odoo-python
+#: code:addons/myndaris_guest_register/models/guest_traveller.py:0
+msgid "Check the email address."
+msgstr ""
+
+#. module: myndaris_guest_register
+#. odoo-python
+#: code:addons/myndaris_guest_register/models/guest_traveller.py:0
+msgid "Check the phone number. For other countries, write it with its prefix."
+msgstr ""
+
+#. module: myndaris_guest_register
+#. odoo-python
+#: code:addons/myndaris_guest_register/wizard/guest_book.py:0
+#: model:ir.model.fields,field_description:myndaris_guest_register.field_myndaris_guest_stay__checkin
+#: model:ir.model.fields,field_description:myndaris_guest_register.field_myndaris_guest_traveller__checkin
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_stay_view_search
+msgid "Check-in"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model:ir.model.fields,field_description:myndaris_guest_register.field_myndaris_guest_stay__completed_uid
+msgid "Check-in Completed By"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model:ir.model.fields,field_description:myndaris_guest_register.field_myndaris_guest_stay__completed_at
+msgid "Check-in Completed On"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model:ir.model.fields,field_description:myndaris_guest_register.field_myndaris_guest_property__checkin_hour
+msgid "Check-in Time"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_traveller_view_search
+msgid "Check-in not Complete"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_stay_summary
+msgid "Check-in:"
+msgstr ""
+
+#. module: myndaris_guest_register
+#. odoo-python
+#: code:addons/myndaris_guest_register/wizard/guest_book.py:0
+#: model:ir.model.fields,field_description:myndaris_guest_register.field_myndaris_guest_stay__checkout
+#: model:ir.model.fields,field_description:myndaris_guest_register.field_myndaris_guest_traveller__checkout
+msgid "Check-out"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model:ir.model.fields,field_description:myndaris_guest_register.field_myndaris_guest_property__checkout_hour
+msgid "Check-out Time"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model:ir.model.fields.selection,name:myndaris_guest_register.selection__myndaris_guest_stay__state__done
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_stay_view_search
+msgid "Checked In"
+msgstr ""
+
+#. module: myndaris_guest_register
+#. odoo-python
+#: code:addons/myndaris_guest_register/models/guest_traveller.py:0
+msgid "Choose an adult of the same stay."
+msgstr ""
+
+#. module: myndaris_guest_register
+#. odoo-python
+#: code:addons/myndaris_guest_register/wizard/guest_communicate.py:0
+msgid "Choose at least one communication that is still pending."
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_book_view_form
+msgid ""
+"Choose the arrivals to include. Only completed check-ins belong to the "
+"register book."
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model:ir.model.fields,field_description:myndaris_guest_register.field_myndaris_guest_property__city
+msgid "City"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_sign
+msgid "Clear"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_book_view_form
+msgid "Close"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model:ir.model.fields,help:myndaris_guest_register.field_myndaris_guest_property__authority_code
+msgid ""
+"Code that the authority's platform gave to this property, if you have it. It"
+" is only printed in the documents so that you have it at hand."
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model:ir.model.fields,field_description:myndaris_guest_register.field_myndaris_guest_property__color
+#: model:ir.model.fields,field_description:myndaris_guest_register.field_myndaris_guest_stay__color
+msgid "Color"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model:ir.model.fields.selection,name:myndaris_guest_register.selection__myndaris_guest_communication__state__done
+#: model:ir.model.fields.selection,name:myndaris_guest_register.selection__myndaris_guest_stay__communication_state__done
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_communication_view_search
+msgid "Communicated"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model:ir.model.fields,field_description:myndaris_guest_register.field_myndaris_guest_communicate__done_at
+#: model:ir.model.fields,field_description:myndaris_guest_register.field_myndaris_guest_communication__done_at
+msgid "Communicated On"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model:ir.model.fields,field_description:myndaris_guest_register.field_myndaris_guest_stay__communication_state
+msgid "Communication"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_stay_view_search
+msgid "Communication Overdue"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model:ir.model,name:myndaris_guest_register.model_myndaris_guest_communication
+msgid "Communication to the Authority"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model:ir.actions.act_window,name:myndaris_guest_register.guest_communication_action
+#: model:ir.model.fields,field_description:myndaris_guest_register.field_myndaris_guest_communicate__communication_ids
+#: model:ir.model.fields,field_description:myndaris_guest_register.field_myndaris_guest_stay__communication_ids
+#: model:ir.ui.menu,name:myndaris_guest_register.menu_guest_communications
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_stay_view_form
+msgid "Communications"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_property_view_form
+msgid "Communications to the Authority"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model:ir.model.fields,field_description:myndaris_guest_register.field_myndaris_guest_communication__company_id
+#: model:ir.model.fields,field_description:myndaris_guest_register.field_myndaris_guest_property__company_id
+#: model:ir.model.fields,field_description:myndaris_guest_register.field_myndaris_guest_stay__company_id
+#: model:ir.model.fields,field_description:myndaris_guest_register.field_myndaris_guest_traveller__company_id
+msgid "Company"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model:ir.model.fields,help:myndaris_guest_register.field_myndaris_guest_property__partner_id
+msgid ""
+"Company or person who runs the property. Their name, tax ID, address, phone,"
+" email and website are printed in the register book and shown in the privacy"
+" notice."
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_traveller_view_form
+msgid ""
+"Compare these data with the original document. Do not keep photos or copies "
+"of it: the Spanish Data Protection Agency considers them excessive."
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model:ir.model.fields,field_description:myndaris_guest_register.field_myndaris_guest_traveller__is_complete
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_overview
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_stay_view_form
+msgid "Complete"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_stay_view_form
+msgid "Complete Check-in"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model:ir.ui.menu,name:myndaris_guest_register.menu_guest_configuration
+msgid "Configuration"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_stay_view_form
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_stay_view_list
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_traveller
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.report_guest_book
+msgid "Contact"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model:ir.model.fields,field_description:myndaris_guest_register.field_myndaris_guest_stay__contact_email
+msgid "Contact Email"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model:ir.model.fields,field_description:myndaris_guest_register.field_myndaris_guest_stay__contact_name
+msgid "Contact Name"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model:ir.model.fields,field_description:myndaris_guest_register.field_myndaris_guest_stay__contact_phone
+msgid "Contact Phone"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model:ir.model.fields,field_description:myndaris_guest_register.field_myndaris_guest_property__country_id
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_property_view_form
+msgid "Country"
+msgstr ""
+
+#. module: myndaris_guest_register
+#. odoo-python
+#: code:addons/myndaris_guest_register/wizard/guest_book.py:0
+#: model:ir.model.fields,field_description:myndaris_guest_register.field_myndaris_guest_traveller__country_id
+msgid "Country of Residence"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_traveller
+msgid "Country of residence"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_stay_view_form
+msgid "Create a New Link"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_stay_view_form
+msgid ""
+"Create a new private link? The one you have already sent stops working."
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model_terms:ir.actions.act_window,help:myndaris_guest_register.guest_property_action
+#: model_terms:ir.actions.act_window,help:myndaris_guest_register.guest_property_action_overview
+msgid "Create your first property"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model_terms:ir.actions.act_window,help:myndaris_guest_register.guest_stay_action
+msgid "Create your first stay"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model:ir.model.fields,field_description:myndaris_guest_register.field_myndaris_guest_book__create_uid
+#: model:ir.model.fields,field_description:myndaris_guest_register.field_myndaris_guest_communicate__create_uid
+#: model:ir.model.fields,field_description:myndaris_guest_register.field_myndaris_guest_communication__create_uid
+#: model:ir.model.fields,field_description:myndaris_guest_register.field_myndaris_guest_property__create_uid
+#: model:ir.model.fields,field_description:myndaris_guest_register.field_myndaris_guest_stay__create_uid
+#: model:ir.model.fields,field_description:myndaris_guest_register.field_myndaris_guest_traveller__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model:ir.model.fields,field_description:myndaris_guest_register.field_myndaris_guest_book__create_date
+#: model:ir.model.fields,field_description:myndaris_guest_register.field_myndaris_guest_communicate__create_date
+#: model:ir.model.fields,field_description:myndaris_guest_register.field_myndaris_guest_communication__create_date
+#: model:ir.model.fields,field_description:myndaris_guest_register.field_myndaris_guest_property__create_date
+#: model:ir.model.fields,field_description:myndaris_guest_register.field_myndaris_guest_stay__create_date
+#: model:ir.model.fields,field_description:myndaris_guest_register.field_myndaris_guest_traveller__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model:ir.model.fields.selection,name:myndaris_guest_register.selection__myndaris_guest_stay__payment_type__card
+msgid "Credit or debit card"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model:ir.model.fields.selection,name:myndaris_guest_register.selection__myndaris_guest_traveller__document_type__dni
+msgid "DNI (Spanish identity card)"
+msgstr ""
+
+#. module: myndaris_guest_register
+#. odoo-python
+#: code:addons/myndaris_guest_register/wizard/guest_book.py:0
+#: model:ir.model.fields,field_description:myndaris_guest_register.field_myndaris_guest_traveller__birth_date
+msgid "Date of Birth"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_traveller
+msgid "Date of birth"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model:ir.model.fields,help:myndaris_guest_register.field_myndaris_guest_property__auto_send_days
+msgid "Days before the arrival. Write 0 to send it only by hand."
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model:ir.model.fields,field_description:myndaris_guest_register.field_myndaris_guest_communication__due_at
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_communication_view_search
+msgid "Deadline"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_property_view_form
+msgid "Deadlines and Retention"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_traveller_view_list
+msgid "Departure"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_communicate_view_form
+msgid "Discard"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model:ir.model.fields,field_description:myndaris_guest_register.field_myndaris_guest_book__display_name
+#: model:ir.model.fields,field_description:myndaris_guest_register.field_myndaris_guest_communicate__display_name
+#: model:ir.model.fields,field_description:myndaris_guest_register.field_myndaris_guest_communication__display_name
+#: model:ir.model.fields,field_description:myndaris_guest_register.field_myndaris_guest_property__display_name
+#: model:ir.model.fields,field_description:myndaris_guest_register.field_myndaris_guest_stay__display_name
+#: model:ir.model.fields,field_description:myndaris_guest_register.field_myndaris_guest_traveller__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: myndaris_guest_register
+#. odoo-python
+#: code:addons/myndaris_guest_register/models/guest_stay.py:0
+msgid ""
+"Do not write the full number of a card: for security, use only the type of "
+"card and its last four digits."
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.report_guest_book
+msgid "Document"
+msgstr ""
+
+#. module: myndaris_guest_register
+#. odoo-python
+#: code:addons/myndaris_guest_register/wizard/guest_book.py:0
+#: model:ir.model.fields,field_description:myndaris_guest_register.field_myndaris_guest_traveller__document_number
+msgid "Document Number"
+msgstr ""
+
+#. module: myndaris_guest_register
+#. odoo-python
+#: code:addons/myndaris_guest_register/wizard/guest_book.py:0
+#: model:ir.model.fields,field_description:myndaris_guest_register.field_myndaris_guest_traveller__document_type
+msgid "Document Type"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_traveller
+msgid "Document number"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_book_view_form
+msgid "Download CSV"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_overview
+msgid "Edit"
+msgstr ""
+
+#. module: myndaris_guest_register
+#. odoo-python
+#: code:addons/myndaris_guest_register/wizard/guest_book.py:0
+#: model:ir.model.fields,field_description:myndaris_guest_register.field_myndaris_guest_traveller__email
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_traveller
+msgid "Email"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_property_view_form
+msgid ""
+"Empty: the standard notice, with the holder, the purpose, who receives the "
+"data, how long it is kept and the rights of the guest."
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_stay_view_list
+msgid "Expected"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model:ir.model.fields.selection,name:myndaris_guest_register.selection__myndaris_guest_traveller__sex__female
+msgid "Female"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_overview
+msgid "Fill in"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_traveller
+msgid ""
+"Fill in the data of the accompanying adult first and then come back to this "
+"form."
+msgstr ""
+
+#. module: myndaris_guest_register
+#. odoo-python
+#: code:addons/myndaris_guest_register/wizard/guest_book.py:0
+#: model:ir.model.fields,field_description:myndaris_guest_register.field_myndaris_guest_traveller__first_name
+msgid "First Name"
+msgstr ""
+
+#. module: myndaris_guest_register
+#. odoo-python
+#: code:addons/myndaris_guest_register/wizard/guest_book.py:0
+#: model:ir.model.fields,field_description:myndaris_guest_register.field_myndaris_guest_traveller__surname1
+msgid "First Surname"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_traveller
+msgid "First name"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_traveller
+msgid "First surname"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model:ir.model.fields,field_description:myndaris_guest_register.field_myndaris_guest_stay__message_follower_ids
+msgid "Followers"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model:ir.model.fields,field_description:myndaris_guest_register.field_myndaris_guest_stay__message_partner_ids
+msgid "Followers (Partners)"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model:ir.model.fields,help:myndaris_guest_register.field_myndaris_guest_stay__activity_type_icon
+msgid "Font awesome icon e.g. fa-tasks"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model:ir.model.fields,help:myndaris_guest_register.field_myndaris_guest_stay__payment_reference
+msgid ""
+"For example the type of card and its last four digits, the bank account or "
+"the number of the operation. Full card numbers are not accepted: storing "
+"them is a security risk."
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model:ir.model.fields,field_description:myndaris_guest_register.field_myndaris_guest_stay__submitted_at
+msgid "Form Received On"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model:ir.model.fields,field_description:myndaris_guest_register.field_myndaris_guest_book__date_from
+msgid "From"
+msgstr ""
+
+#. module: myndaris_guest_register
+#. odoo-python
+#: code:addons/myndaris_guest_register/models/guest_traveller.py:0
+msgid "From the age of fourteen an identity document is necessary."
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model:ir.model.fields,field_description:myndaris_guest_register.field_myndaris_guest_traveller__name
+msgid "Full Name"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model:ir.model.fields.selection,name:myndaris_guest_register.selection__myndaris_guest_traveller__relationship__grandchild
+msgid "Grandchild"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_property_view_form
+msgid "Guest Form"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model:ir.ui.menu,name:myndaris_guest_register.menu_guest_register
+#: model:res.groups.privilege,name:myndaris_guest_register.privilege_guest_register
+msgid "Guest Register"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model:mail.template,name:myndaris_guest_register.mail_template_guest_link
+msgid "Guest Register: Private Link"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model:ir.actions.server,name:myndaris_guest_register.ir_cron_guest_delete_expired_ir_actions_server
+msgid "Guest Register: delete the data at the end of the retention period"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model:ir.actions.server,name:myndaris_guest_register.ir_cron_guest_send_links_ir_actions_server
+msgid "Guest Register: send the private links and reminders"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model:ir.actions.server,name:myndaris_guest_register.ir_cron_guest_warn_deadlines_ir_actions_server
+msgid "Guest Register: warn before the 24-hour deadlines"
+msgstr ""
+
+#. module: myndaris_guest_register
+#. odoo-python
+#: code:addons/myndaris_guest_register/models/guest_stay.py:0
+msgid "Guest form received: %s"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model:ir.model.fields.selection,name:myndaris_guest_register.selection__myndaris_guest_property__property_type__guesthouse
+msgid "Guest house"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model:ir.model.fields,field_description:myndaris_guest_register.field_myndaris_guest_property__allow_late_signature
+msgid "Guests May Sign on Arrival"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_sign
+msgid "Hand the phone to"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model:ir.model.fields,field_description:myndaris_guest_register.field_myndaris_guest_stay__has_message
+msgid "Has Message"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_stay_view_form
+msgid ""
+"Have you compared the data with the original documents of the travellers? "
+"After this, the stay belongs to the register book."
+msgstr ""
+
+#. module: myndaris_guest_register
+#. odoo-python
+#: code:addons/myndaris_guest_register/models/guest_stay.py:0
+msgid ""
+"Hello! Please fill in the traveller registration for your stay at "
+"%(property)s (%(date)s) with this private link: %(link)s"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model_terms:ir.actions.act_window,help:myndaris_guest_register.guest_communication_action
+msgid ""
+"Here you see what has to be communicated to the authority within 24 hours: the bookings,\n"
+"                the arrivals and the cancellations. Send the data yourself on the official platform\n"
+"                (SES.HOSPEDAJES, or the one of your region) and mark it here with its date and reference."
+msgstr ""
+
+#. module: myndaris_guest_register
+#. odoo-python
+#: code:addons/myndaris_guest_register/wizard/guest_book.py:0
+#: model:ir.model.fields,field_description:myndaris_guest_register.field_myndaris_guest_property__partner_id
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_property_view_search
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.report_guest_holder
+msgid "Holder"
+msgstr ""
+
+#. module: myndaris_guest_register
+#. odoo-python
+#: code:addons/myndaris_guest_register/wizard/guest_book.py:0
+msgid "Holder Tax ID"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model:ir.model.fields.selection,name:myndaris_guest_register.selection__myndaris_guest_property__property_type__home
+msgid "Holiday home or apartment"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_traveller
+msgid "Home address"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_property_view_form
+msgid "Host"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model:ir.model.fields.selection,name:myndaris_guest_register.selection__myndaris_guest_property__property_type__hostel
+msgid "Hostel"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model:ir.model.fields.selection,name:myndaris_guest_register.selection__myndaris_guest_property__property_type__hotel
+msgid "Hotel"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model:ir.model.fields,help:myndaris_guest_register.field_myndaris_guest_property__warning_hours
+msgid ""
+"Hours before each 24-hour deadline when the responsible receives a warning."
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_sign
+msgid ""
+"I confirm that my data in this traveller entry form is correct. Sign with "
+"your finger inside the box."
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_sign
+msgid "I prefer to sign on arrival"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model:ir.model.fields,field_description:myndaris_guest_register.field_myndaris_guest_book__id
+#: model:ir.model.fields,field_description:myndaris_guest_register.field_myndaris_guest_communicate__id
+#: model:ir.model.fields,field_description:myndaris_guest_register.field_myndaris_guest_communication__id
+#: model:ir.model.fields,field_description:myndaris_guest_register.field_myndaris_guest_property__id
+#: model:ir.model.fields,field_description:myndaris_guest_register.field_myndaris_guest_stay__id
+#: model:ir.model.fields,field_description:myndaris_guest_register.field_myndaris_guest_traveller__id
+msgid "ID"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model:ir.model.fields,field_description:myndaris_guest_register.field_myndaris_guest_stay__activity_exception_icon
+msgid "Icon"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model:ir.model.fields,help:myndaris_guest_register.field_myndaris_guest_stay__activity_exception_icon
+msgid "Icon to indicate an exception activity."
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_traveller_view_form
+msgid "Identity Document"
+msgstr ""
+
+#. module: myndaris_guest_register
+#. odoo-python
+#: code:addons/myndaris_guest_register/models/guest_traveller.py:0
+msgid "Identity card"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_traveller
+msgid "Identity document"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model:ir.model.fields,help:myndaris_guest_register.field_myndaris_guest_stay__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model:ir.model.fields,help:myndaris_guest_register.field_myndaris_guest_stay__message_has_error
+#: model:ir.model.fields,help:myndaris_guest_register.field_myndaris_guest_stay__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model:ir.model.fields,help:myndaris_guest_register.field_myndaris_guest_property__allow_late_signature
+msgid ""
+"If it is off, the guest cannot send the form until everyone over fourteen "
+"has signed."
+msgstr ""
+
+#. module: myndaris_guest_register
+#. odoo-python
+#: code:addons/myndaris_guest_register/wizard/guest_book.py:0
+msgid "Internet"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model:ir.model.fields,field_description:myndaris_guest_register.field_myndaris_guest_property__has_internet
+msgid "Internet Connection"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model:ir.model.fields,field_description:myndaris_guest_register.field_myndaris_guest_stay__message_is_follower
+msgid "Is Follower"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model:ir.model.fields,field_description:myndaris_guest_register.field_myndaris_guest_traveller__is_minor
+msgid "Is Minor"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_invalid
+msgid ""
+"It may have expired or been replaced by a newer one. Contact your "
+"accommodation and ask for a new link."
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model:ir.model.fields,field_description:myndaris_guest_register.field_myndaris_guest_property__retention_months
+msgid "Keep the Data"
+msgstr ""
+
+#. module: myndaris_guest_register
+#. odoo-python
+#: code:addons/myndaris_guest_register/wizard/guest_book.py:0
+#: model:ir.model.fields,field_description:myndaris_guest_register.field_myndaris_guest_traveller__phone
+msgid "Landline"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_traveller
+msgid "Landline (if you have one)"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model:ir.model.fields,field_description:myndaris_guest_register.field_myndaris_guest_stay__lang
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_layout
+msgid "Language"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model:ir.model.fields,help:myndaris_guest_register.field_myndaris_guest_stay__lang
+msgid ""
+"Language of the messages. The guest can choose another one in the form."
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_property_view_form
+msgid "Languages"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model:ir.model.fields,field_description:myndaris_guest_register.field_myndaris_guest_book__write_uid
+#: model:ir.model.fields,field_description:myndaris_guest_register.field_myndaris_guest_communicate__write_uid
+#: model:ir.model.fields,field_description:myndaris_guest_register.field_myndaris_guest_communication__write_uid
+#: model:ir.model.fields,field_description:myndaris_guest_register.field_myndaris_guest_property__write_uid
+#: model:ir.model.fields,field_description:myndaris_guest_register.field_myndaris_guest_stay__write_uid
+#: model:ir.model.fields,field_description:myndaris_guest_register.field_myndaris_guest_traveller__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model:ir.model.fields,field_description:myndaris_guest_register.field_myndaris_guest_book__write_date
+#: model:ir.model.fields,field_description:myndaris_guest_register.field_myndaris_guest_communicate__write_date
+#: model:ir.model.fields,field_description:myndaris_guest_register.field_myndaris_guest_communication__write_date
+#: model:ir.model.fields,field_description:myndaris_guest_register.field_myndaris_guest_property__write_date
+#: model:ir.model.fields,field_description:myndaris_guest_register.field_myndaris_guest_stay__write_date
+#: model:ir.model.fields,field_description:myndaris_guest_register.field_myndaris_guest_traveller__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model:ir.model.fields,field_description:myndaris_guest_register.field_myndaris_guest_property__late_count
+msgid "Late Count"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model:ir.model.fields,help:myndaris_guest_register.field_myndaris_guest_book__property_ids
+msgid "Leave it empty to include all of them."
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model:ir.model.fields,field_description:myndaris_guest_register.field_myndaris_guest_stay__link_expired
+msgid "Link Expired"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model:ir.model.fields,field_description:myndaris_guest_register.field_myndaris_guest_stay__link_sent_at
+msgid "Link Sent On"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model:ir.model.fields,field_description:myndaris_guest_register.field_myndaris_guest_stay__link_expires_at
+msgid "Link Valid Until"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_invalid
+msgid "Link not valid"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model:ir.model.fields,field_description:myndaris_guest_register.field_myndaris_guest_property__listing_url
+msgid "Listing Address"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model:ir.model.fields.selection,name:myndaris_guest_register.selection__myndaris_guest_traveller__sex__male
+msgid "Male"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model:res.groups,name:myndaris_guest_register.group_manager
+msgid "Manager: properties, register book and deletion"
+msgstr ""
+
+#. module: myndaris_guest_register
+#. odoo-python
+#: code:addons/myndaris_guest_register/models/guest_communication.py:0
+#: model:ir.actions.act_window,name:myndaris_guest_register.guest_communicate_action
+#: model:ir.model,name:myndaris_guest_register.model_myndaris_guest_communicate
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_communicate_view_form
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_communication_view_list
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_stay_view_form
+msgid "Mark as Communicated"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model:ir.model.fields,field_description:myndaris_guest_register.field_myndaris_guest_communication__done_uid
+msgid "Marked By"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model:ir.model.fields,field_description:myndaris_guest_register.field_myndaris_guest_stay__message_has_error
+msgid "Message Delivery error"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model:ir.model.fields,field_description:myndaris_guest_register.field_myndaris_guest_property__guest_message
+msgid "Message for the Guest"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model:ir.model.fields,field_description:myndaris_guest_register.field_myndaris_guest_stay__message_ids
+msgid "Messages"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model:ir.model.fields.selection,name:myndaris_guest_register.selection__myndaris_guest_traveller__signature_state__missing
+msgid "Missing"
+msgstr ""
+
+#. module: myndaris_guest_register
+#. odoo-python
+#: code:addons/myndaris_guest_register/models/guest_traveller.py:0
+msgid "Missing: %s."
+msgstr ""
+
+#. module: myndaris_guest_register
+#. odoo-python
+#: code:addons/myndaris_guest_register/wizard/guest_book.py:0
+#: model:ir.model.fields,field_description:myndaris_guest_register.field_myndaris_guest_traveller__mobile
+msgid "Mobile"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model:ir.model.fields.selection,name:myndaris_guest_register.selection__myndaris_guest_stay__payment_type__mobile
+msgid "Mobile payment"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_traveller
+msgid "Mobile phone"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model:ir.model.fields,help:myndaris_guest_register.field_myndaris_guest_property__retention_months
+msgid ""
+"Months from the check-out. Then the stay, the travellers and their "
+"signatures are deleted automatically."
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model:ir.model.fields,field_description:myndaris_guest_register.field_myndaris_guest_stay__my_activity_date_deadline
+msgid "My Activity Deadline"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_property_view_search
+msgid "My Properties"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model:ir.model.fields,field_description:myndaris_guest_register.field_myndaris_guest_property__name
+msgid "Name"
+msgstr ""
+
+#. module: myndaris_guest_register
+#. odoo-python
+#: code:addons/myndaris_guest_register/wizard/guest_book.py:0
+#: model:ir.model.fields,field_description:myndaris_guest_register.field_myndaris_guest_traveller__nationality_id
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_traveller
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_traveller_view_search
+msgid "Nationality"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.report_guest_book
+msgid "Nationality and birth"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model:ir.model.fields.selection,name:myndaris_guest_register.selection__myndaris_guest_traveller__relationship__nephew
+msgid "Nephew or niece"
+msgstr ""
+
+#. module: myndaris_guest_register
+#. odoo-python
+#: code:addons/myndaris_guest_register/models/guest_property.py:0
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_property_view_kanban
+msgid "New Stay"
+msgstr ""
+
+#. module: myndaris_guest_register
+#. odoo-python
+#: code:addons/myndaris_guest_register/models/guest_stay.py:0
+msgid "New private link created. The old one no longer works."
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model:ir.model.fields,field_description:myndaris_guest_register.field_myndaris_guest_stay__activity_date_deadline
+msgid "Next Activity Deadline"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model:ir.model.fields,field_description:myndaris_guest_register.field_myndaris_guest_stay__activity_summary
+msgid "Next Activity Summary"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model:ir.model.fields,field_description:myndaris_guest_register.field_myndaris_guest_stay__activity_type_id
+msgid "Next Activity Type"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model:ir.model.fields,field_description:myndaris_guest_register.field_myndaris_guest_stay__next_due_at
+msgid "Next Deadline"
+msgstr ""
+
+#. module: myndaris_guest_register
+#. odoo-python
+#: code:addons/myndaris_guest_register/wizard/guest_book.py:0
+msgid "No"
+msgstr ""
+
+#. module: myndaris_guest_register
+#. odoo-python
+#: code:addons/myndaris_guest_register/models/guest_traveller.py:0
+msgid "No document"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model:ir.model.fields.selection,name:myndaris_guest_register.selection__myndaris_guest_traveller__document_type__none
+msgid "No document (under 14 only)"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.report_guest_book
+msgid "No."
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_overview
+msgid "Nobody else is coming: we are"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model:ir.model.fields.selection,name:myndaris_guest_register.selection__myndaris_guest_traveller__signature_state__not_needed
+msgid "Not needed"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.report_guest_entry_form
+msgid "Not needed: under 14"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model:ir.model.fields.selection,name:myndaris_guest_register.selection__myndaris_guest_traveller__relationship__none
+msgid "Not related"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model:ir.model.fields.selection,name:myndaris_guest_register.selection__myndaris_guest_communication__state__upcoming
+#: model:ir.model.fields.selection,name:myndaris_guest_register.selection__myndaris_guest_stay__communication_state__upcoming
+msgid "Not yet"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model_terms:ir.actions.act_window,help:myndaris_guest_register.guest_communication_action
+msgid "Nothing to communicate now"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_communicate_view_form
+msgid "Number given by the platform"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model:ir.model.fields,field_description:myndaris_guest_register.field_myndaris_guest_stay__message_needaction_counter
+msgid "Number of Actions"
+msgstr ""
+
+#. module: myndaris_guest_register
+#. odoo-python
+#: code:addons/myndaris_guest_register/wizard/guest_book.py:0
+msgid "Number of Travellers"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model:ir.model.fields,field_description:myndaris_guest_register.field_myndaris_guest_stay__message_has_error_counter
+msgid "Number of errors"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model:ir.model.fields,help:myndaris_guest_register.field_myndaris_guest_stay__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model:ir.model.fields,help:myndaris_guest_register.field_myndaris_guest_stay__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_stay_view_form
+msgid "Number of the booking or contract"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model:ir.model.fields,help:myndaris_guest_register.field_myndaris_guest_stay__booking_reference
+msgid ""
+"Number of the booking or contract. If it is empty, the number of the stay is"
+" used."
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model:ir.model.fields,help:myndaris_guest_register.field_myndaris_guest_traveller__support_number
+msgid ""
+"Number of the card itself, only for DNI and TIE. DNI: three letters and six "
+"digits. TIE: the letter E and eight digits."
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model:ir.model.fields,help:myndaris_guest_register.field_myndaris_guest_communication__reference
+msgid "Number that the authority gave to the communication."
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model:ir.model.fields,help:myndaris_guest_register.field_myndaris_guest_communicate__reference
+msgid ""
+"Number that the authority's platform gave to the communication, to be able "
+"to prove it."
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model:ir.model.fields.selection,name:myndaris_guest_register.selection__myndaris_guest_property__activity_type__occasional
+msgid "Occasional (not professional)"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_stay_view_form
+msgid ""
+"Odoo does not send anything to the authority. Send the data yourself on the "
+"official platform and note it here to keep the proof."
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model:ir.model.fields,help:myndaris_guest_register.field_myndaris_guest_stay__delete_on
+msgid ""
+"On this day the stay, its travellers and their signatures are deleted for "
+"good."
+msgstr ""
+
+#. module: myndaris_guest_register
+#. odoo-python
+#: code:addons/myndaris_guest_register/models/guest_traveller.py:0
+msgid ""
+"Only Spanish nationals have a DNI. Choose the passport or the TIE / NIE."
+msgstr ""
+
+#. module: myndaris_guest_register
+#. odoo-python
+#: code:addons/myndaris_guest_register/models/guest_stay.py:0
+msgid "Only a manager can reopen a completed check-in."
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_traveller
+msgid "Only for people under 18"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model:ir.model.fields,help:myndaris_guest_register.field_myndaris_guest_traveller__relationship
+msgid ""
+"Only for people under eighteen: what they are to the adult who accompanies "
+"them."
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_stay_view_search
+msgid "Open and Coming"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_stay_view_form
+msgid "Open the Guest Form"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model:ir.model.fields.selection,name:myndaris_guest_register.selection__myndaris_guest_property__property_type__other
+#: model:ir.model.fields.selection,name:myndaris_guest_register.selection__myndaris_guest_stay__payment_type__other
+#: model:ir.model.fields.selection,name:myndaris_guest_register.selection__myndaris_guest_traveller__sex__other
+msgid "Other"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model:ir.model.fields.selection,name:myndaris_guest_register.selection__myndaris_guest_traveller__document_type__other
+msgid "Other identity card (EU)"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model:ir.model.fields.selection,name:myndaris_guest_register.selection__myndaris_guest_traveller__relationship__relative
+msgid "Other relative"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model:ir.model.fields.selection,name:myndaris_guest_register.selection__myndaris_guest_communication__state__late
+#: model:ir.model.fields.selection,name:myndaris_guest_register.selection__myndaris_guest_stay__communication_state__late
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_communication_view_search
+msgid "Overdue"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model:ir.actions.act_window,name:myndaris_guest_register.guest_property_action_overview
+#: model:ir.ui.menu,name:myndaris_guest_register.menu_guest_overview
+msgid "Overview"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.report_guest_footer
+msgid "Page <span class=\"page\"/> / <span class=\"topage\"/>"
+msgstr ""
+
+#. module: myndaris_guest_register
+#. odoo-python
+#: code:addons/myndaris_guest_register/wizard/guest_book.py:0
+#: model:ir.model.fields,field_description:myndaris_guest_register.field_myndaris_guest_stay__payment_holder
+msgid "Paid By"
+msgstr ""
+
+#. module: myndaris_guest_register
+#. odoo-python
+#: code:addons/myndaris_guest_register/models/guest_traveller.py:0
+#: model:ir.model.fields.selection,name:myndaris_guest_register.selection__myndaris_guest_traveller__document_type__passport
+msgid "Passport"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_stay_view_form
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.report_guest_book
+msgid "Payment"
+msgstr ""
+
+#. module: myndaris_guest_register
+#. odoo-python
+#: code:addons/myndaris_guest_register/wizard/guest_book.py:0
+#: model:ir.model.fields,field_description:myndaris_guest_register.field_myndaris_guest_stay__payment_date
+msgid "Payment Date"
+msgstr ""
+
+#. module: myndaris_guest_register
+#. odoo-python
+#: code:addons/myndaris_guest_register/wizard/guest_book.py:0
+#: model:ir.model.fields,field_description:myndaris_guest_register.field_myndaris_guest_stay__payment_reference
+msgid "Payment Details"
+msgstr ""
+
+#. module: myndaris_guest_register
+#. odoo-python
+#: code:addons/myndaris_guest_register/wizard/guest_book.py:0
+#: model:ir.model.fields,field_description:myndaris_guest_register.field_myndaris_guest_stay__payment_type
+msgid "Payment Method"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model:ir.model.fields,field_description:myndaris_guest_register.field_myndaris_guest_stay__pending_text
+#: model:ir.model.fields,field_description:myndaris_guest_register.field_myndaris_guest_traveller__pending_text
+msgid "Pending"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model:ir.model.fields.selection,name:myndaris_guest_register.selection__myndaris_guest_property__tz__europe/madrid
+msgid "Peninsula, Balearic Islands, Ceuta and Melilla"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_traveller_view_form
+msgid "Personal Details"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_traveller
+msgid "Personal details"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_traveller
+msgid "Please check the fields marked below."
+msgstr ""
+
+#. module: myndaris_guest_register
+#. odoo-python
+#: code:addons/myndaris_guest_register/controllers/main.py:0
+msgid "Please fill in this field."
+msgstr ""
+
+#. module: myndaris_guest_register
+#. odoo-python
+#: code:addons/myndaris_guest_register/controllers/main.py:0
+msgid "Please sign inside the box."
+msgstr ""
+
+#. module: myndaris_guest_register
+#. odoo-python
+#: code:addons/myndaris_guest_register/wizard/guest_book.py:0
+#: model:ir.model.fields,field_description:myndaris_guest_register.field_myndaris_guest_property__zip
+#: model:ir.model.fields,field_description:myndaris_guest_register.field_myndaris_guest_traveller__zip
+msgid "Postal Code"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_property_view_form
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_traveller
+msgid "Postal code"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_stay_view_form
+msgid "Print Entry Form"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_book_view_form
+msgid "Print PDF"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model:ir.ui.menu,name:myndaris_guest_register.menu_guest_book_print
+msgid "Print or Export"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model:ir.actions.act_window,name:myndaris_guest_register.guest_book_action
+msgid "Print or Export the Register Book"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model:ir.model.fields,field_description:myndaris_guest_register.field_myndaris_guest_stay__link_url
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_property_view_form
+msgid "Private Link"
+msgstr ""
+
+#. module: myndaris_guest_register
+#. odoo-python
+#: code:addons/myndaris_guest_register/models/guest_stay.py:0
+msgid "Private link sent to the guest by email."
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model:ir.model.fields.selection,name:myndaris_guest_register.selection__myndaris_guest_property__activity_type__professional
+msgid "Professional"
+msgstr ""
+
+#. module: myndaris_guest_register
+#. odoo-python
+#: code:addons/myndaris_guest_register/models/guest_property.py:0
+msgid ""
+"Professional hosts must keep the register for three years (36 months) from "
+"the end of the stay: article 5.3 of Royal Decree 933/2021."
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model:ir.actions.act_window,name:myndaris_guest_register.guest_property_action
+#: model:ir.model.fields,field_description:myndaris_guest_register.field_myndaris_guest_book__property_ids
+#: model:ir.ui.menu,name:myndaris_guest_register.menu_guest_properties
+msgid "Properties"
+msgstr ""
+
+#. module: myndaris_guest_register
+#. odoo-python
+#: code:addons/myndaris_guest_register/wizard/guest_book.py:0
+#: model:ir.model,name:myndaris_guest_register.model_myndaris_guest_property
+#: model:ir.model.fields,field_description:myndaris_guest_register.field_myndaris_guest_communication__property_id
+#: model:ir.model.fields,field_description:myndaris_guest_register.field_myndaris_guest_stay__property_id
+#: model:ir.model.fields,field_description:myndaris_guest_register.field_myndaris_guest_traveller__property_id
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_communication_view_search
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_property_view_form
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_stay_view_search
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_traveller_view_search
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.report_guest_holder
+msgid "Property"
+msgstr ""
+
+#. module: myndaris_guest_register
+#. odoo-python
+#: code:addons/myndaris_guest_register/wizard/guest_book.py:0
+msgid "Property Address"
+msgstr ""
+
+#. module: myndaris_guest_register
+#. odoo-python
+#: code:addons/myndaris_guest_register/wizard/guest_book.py:0
+#: model:ir.model.fields,field_description:myndaris_guest_register.field_myndaris_guest_property__authority_code
+msgid "Property Code"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_property_view_form
+msgid "Property Name"
+msgstr ""
+
+#. module: myndaris_guest_register
+#. odoo-python
+#: code:addons/myndaris_guest_register/wizard/guest_book.py:0
+msgid "Property Type"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.report_guest_holder
+msgid "Property code:"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model:ir.model.fields,field_description:myndaris_guest_register.field_myndaris_guest_property__state_id
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_property_view_form
+msgid "Province"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_overview
+msgid "Ready?"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model:ir.model.fields,help:myndaris_guest_register.field_myndaris_guest_property__user_id
+msgid ""
+"Receives the warnings before the deadlines and the notice when a guest sends"
+" the form."
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model:ir.model.fields,field_description:myndaris_guest_register.field_myndaris_guest_communicate__reference
+#: model:ir.model.fields,field_description:myndaris_guest_register.field_myndaris_guest_communication__reference
+msgid "Reference"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_stay_view_form
+msgid "Register"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model:ir.actions.act_window,name:myndaris_guest_register.guest_traveller_action
+#: model:ir.actions.report,name:myndaris_guest_register.action_report_guest_book
+#: model:ir.model,name:myndaris_guest_register.model_myndaris_guest_book
+#: model:ir.ui.menu,name:myndaris_guest_register.menu_guest_book
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_traveller_view_search
+msgid "Register Book"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_thanks
+msgid "Registration received"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_thanks
+msgid "Registration received. Thank you!"
+msgstr ""
+
+#. module: myndaris_guest_register
+#. odoo-python
+#: code:addons/myndaris_guest_register/wizard/guest_book.py:0
+#: model:ir.model.fields,field_description:myndaris_guest_register.field_myndaris_guest_traveller__relationship
+msgid "Relationship"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_traveller
+msgid "Relationship with the adult"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model:ir.model.fields,field_description:myndaris_guest_register.field_myndaris_guest_property__auto_reminder
+msgid "Remind the Guest the Day Before"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model:ir.model.fields,field_description:myndaris_guest_register.field_myndaris_guest_stay__reminder_sent_at
+msgid "Reminder Sent On"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_traveller_view_form
+msgid "Remove Signature"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_stay_view_form
+msgid "Remove the date and the reference of this communication?"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_traveller_view_form
+msgid "Remove the signature? The traveller has to sign again."
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_traveller
+msgid "Remove this traveller"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_stay_view_form
+msgid "Reopen"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_stay_view_form
+msgid ""
+"Reopen this check-in? It leaves the register book until you complete it "
+"again."
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model:ir.model.fields,help:myndaris_guest_register.field_myndaris_guest_property__privacy_note
+msgid ""
+"Replaces the standard privacy notice of the guest form. Leave it empty to "
+"use the standard one, which is already translated."
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_traveller_view_form
+msgid "Residence and Contact"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model:ir.model.fields,field_description:myndaris_guest_register.field_myndaris_guest_property__user_id
+msgid "Responsible"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model:ir.model.fields,field_description:myndaris_guest_register.field_myndaris_guest_stay__activity_user_id
+msgid "Responsible User"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_property_view_form
+msgid "Retention"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_stay_view_form
+msgid "Return to the Guest"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model:ir.model.fields,field_description:myndaris_guest_register.field_myndaris_guest_property__review_count
+msgid "Review Count"
+msgstr ""
+
+#. module: myndaris_guest_register
+#. odoo-python
+#: code:addons/myndaris_guest_register/wizard/guest_book.py:0
+#: model:ir.model.fields,field_description:myndaris_guest_register.field_myndaris_guest_property__room_count
+msgid "Rooms"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.report_guest_holder
+msgid "Rooms:"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.report_guest_entry_form
+msgid "Royal Decree 933/2021, article 4 and Annex I"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model:ir.model.fields.selection,name:myndaris_guest_register.selection__myndaris_guest_property__property_type__rural
+msgid "Rural house"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model:ir.model.fields,field_description:myndaris_guest_register.field_myndaris_guest_stay__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_traveller
+msgid "Save and continue"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_sign
+msgid "Save the signature"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model:ir.model.fields,help:myndaris_guest_register.field_myndaris_guest_traveller__guardian_id
+msgid "Save the stay first to be able to choose another traveller."
+msgstr ""
+
+#. module: myndaris_guest_register
+#. odoo-python
+#: code:addons/myndaris_guest_register/wizard/guest_book.py:0
+#: model:ir.model.fields,field_description:myndaris_guest_register.field_myndaris_guest_traveller__surname2
+msgid "Second Surname"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_traveller
+msgid "Second surname (if you have one)"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_stay_view_form
+msgid "Send Link Again"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_stay_view_form
+msgid "Send Link by Email"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model:ir.model.fields,field_description:myndaris_guest_register.field_myndaris_guest_property__auto_send_days
+msgid "Send the Link Automatically"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_stay_view_form
+msgid "Send the private link to the guest again?"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_overview
+msgid "Send the registration"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model:ir.model.fields,help:myndaris_guest_register.field_myndaris_guest_property__auto_reminder
+msgid ""
+"Sends the link again the day before the arrival if the form is still not "
+"complete."
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model:mail.template,description:myndaris_guest_register.mail_template_guest_link
+msgid "Sent to the guest with the private link of the traveller form"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model:ir.model.fields,field_description:myndaris_guest_register.field_myndaris_guest_property__sequence
+#: model:ir.model.fields,field_description:myndaris_guest_register.field_myndaris_guest_traveller__sequence
+msgid "Sequence"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_property_view_kanban
+msgid "Settings"
+msgstr ""
+
+#. module: myndaris_guest_register
+#. odoo-python
+#: code:addons/myndaris_guest_register/wizard/guest_book.py:0
+#: model:ir.model.fields,field_description:myndaris_guest_register.field_myndaris_guest_traveller__sex
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_traveller
+msgid "Sex"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model:ir.model.fields,field_description:myndaris_guest_register.field_myndaris_guest_property__show_credit
+msgid "Show a small 'Powered by Myndaris' link"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model:ir.model.fields,help:myndaris_guest_register.field_myndaris_guest_property__guest_message
+msgid ""
+"Shown when the guest has sent the form, for example how to collect the keys."
+" Do not write key codes: anyone with the private link can read it."
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_overview
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_thanks
+msgid "Sign"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_overview
+msgid "Sign again"
+msgstr ""
+
+#. module: myndaris_guest_register
+#. odoo-python
+#: code:addons/myndaris_guest_register/wizard/guest_book.py:0
+#: model:ir.model.fields,field_description:myndaris_guest_register.field_myndaris_guest_traveller__signature
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_sign
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_traveller_view_form
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.report_guest_book
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.report_guest_entry_form
+msgid "Signature"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model:ir.model.fields,field_description:myndaris_guest_register.field_myndaris_guest_traveller__signature_state
+msgid "Signature Status"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_sign
+msgid "Signature box"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_sign
+msgid "Signature of"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_overview
+msgid "Signature pending"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_thanks
+msgid "Signatures pending"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model:ir.model.fields.selection,name:myndaris_guest_register.selection__myndaris_guest_traveller__signature_state__signed
+msgid "Signed"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model:ir.model.fields,field_description:myndaris_guest_register.field_myndaris_guest_traveller__signed_at
+msgid "Signed On"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model:ir.model.fields,field_description:myndaris_guest_register.field_myndaris_guest_traveller__signed_on_paper
+msgid "Signed on Paper"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model:ir.model.fields.selection,name:myndaris_guest_register.selection__myndaris_guest_traveller__signature_state__paper
+msgid "Signed on paper"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_overview
+msgid "Some data is missing"
+msgstr ""
+
+#. module: myndaris_guest_register
+#. odoo-python
+#: code:addons/myndaris_guest_register/controllers/main.py:0
+msgid "Some data is missing. Complete the travellers marked below."
+msgstr ""
+
+#. module: myndaris_guest_register
+#. odoo-python
+#: code:addons/myndaris_guest_register/models/guest_stay.py:0
+msgid ""
+"Some data is missing:\n"
+"%s"
+msgstr ""
+
+#. module: myndaris_guest_register
+#. odoo-python
+#: code:addons/myndaris_guest_register/controllers/main.py:0
+msgid "Some signatures are missing. Everyone over fourteen has to sign."
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model:ir.model.fields.selection,name:myndaris_guest_register.selection__myndaris_guest_traveller__relationship__child
+msgid "Son or daughter"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_overview
+msgid ""
+"Spanish law asks us to register everyone who stays with us, children "
+"included. Fill it in now and your arrival will be much quicker. It takes "
+"about two minutes per person."
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model:ir.model.fields,field_description:myndaris_guest_register.field_myndaris_guest_communication__state
+#: model:ir.model.fields,field_description:myndaris_guest_register.field_myndaris_guest_stay__state
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_stay_view_search
+msgid "Status"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model:ir.model.fields,help:myndaris_guest_register.field_myndaris_guest_stay__activity_state
+msgid ""
+"Status based on activities\n"
+"Overdue: Due date is already passed\n"
+"Today: Activity date is today\n"
+"Planned: Future activities."
+msgstr ""
+
+#. module: myndaris_guest_register
+#. odoo-python
+#: code:addons/myndaris_guest_register/wizard/guest_book.py:0
+#: model:ir.model,name:myndaris_guest_register.model_myndaris_guest_stay
+#: model:ir.model.fields,field_description:myndaris_guest_register.field_myndaris_guest_communication__stay_id
+#: model:ir.model.fields,field_description:myndaris_guest_register.field_myndaris_guest_stay__name
+#: model:ir.model.fields,field_description:myndaris_guest_register.field_myndaris_guest_traveller__stay_id
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_stay_view_form
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_stay_view_search
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_traveller_view_search
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.report_guest_book
+msgid "Stay"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model:ir.model.fields,field_description:myndaris_guest_register.field_myndaris_guest_traveller__stay_state
+msgid "Stay Status"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model:ir.actions.act_window,name:myndaris_guest_register.guest_stay_action
+#: model:ir.model.fields,field_description:myndaris_guest_register.field_myndaris_guest_property__stay_ids
+#: model:ir.ui.menu,name:myndaris_guest_register.menu_guest_stays
+msgid "Stays"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model:ir.model.fields,field_description:myndaris_guest_register.field_myndaris_guest_property__street
+msgid "Street"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_property_view_form
+msgid "Street and number"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_traveller
+msgid "Street, number and floor"
+msgstr ""
+
+#. module: myndaris_guest_register
+#. odoo-python
+#: code:addons/myndaris_guest_register/wizard/guest_book.py:0
+#: model:ir.model.fields,field_description:myndaris_guest_register.field_myndaris_guest_traveller__support_number
+msgid "Support Number"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_traveller
+msgid "Support number (only DNI and TIE)"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.report_guest_book
+msgid "Support:"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model:ir.model.fields.selection,name:myndaris_guest_register.selection__myndaris_guest_traveller__document_type__tie
+msgid "TIE / NIE (residence in Spain)"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.report_guest_holder
+msgid "Tax ID:"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_property_view_form
+msgid "Texts"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model:ir.model.fields,help:myndaris_guest_register.field_myndaris_guest_stay__booked_at
+msgid "The 24 hours to communicate the booking start now."
+msgstr ""
+
+#. module: myndaris_guest_register
+#. odoo-python
+#: code:addons/myndaris_guest_register/models/guest_communication.py:0
+msgid ""
+"The 24-hour deadline of Royal Decree 933/2021 is about to end. Send the data"
+" to the authority yourself and then mark it here as communicated."
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model:ir.model.fields,help:myndaris_guest_register.field_myndaris_guest_property__activity_type
+msgid ""
+"The Royal Decree asks occasional hosts for less data: the support number of "
+"the identity document is not requested, and they are not obliged to keep the"
+" register."
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model:ir.model.fields,help:myndaris_guest_register.field_myndaris_guest_property__track_booking
+msgid ""
+"The Royal Decree sets a 24-hour deadline for the booking and its "
+"cancellation, besides the one for the arrival. Turn it off if someone else "
+"communicates your bookings: the pending ones are removed. If you turn it on "
+"again, only the ones whose deadline has not passed are added."
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_property_view_form
+msgid ""
+"The bookings, cancellations and arrivals have to be communicated within 24 "
+"hours (article 6.3 of Royal Decree 933/2021). Odoo warns you, but it does "
+"not send anything."
+msgstr ""
+
+#. module: myndaris_guest_register
+#. odoo-python
+#: code:addons/myndaris_guest_register/models/guest_property.py:0
+msgid "The check-in and check-out times must be between 00:00 and 23:59."
+msgstr ""
+
+#. module: myndaris_guest_register
+#. odoo-python
+#: code:addons/myndaris_guest_register/models/guest_stay.py:0
+msgid "The check-in of %s is not open."
+msgstr ""
+
+#. module: myndaris_guest_register
+#. odoo-python
+#: code:addons/myndaris_guest_register/models/guest_stay.py:0
+msgid "The check-out must be after the check-in."
+msgstr ""
+
+#. module: myndaris_guest_register
+#. odoo-python
+#: code:addons/myndaris_guest_register/models/guest_property.py:0
+msgid "The data can be kept between 1 and 120 months."
+msgstr ""
+
+#. module: myndaris_guest_register
+#. odoo-python
+#: code:addons/myndaris_guest_register/wizard/guest_communicate.py:0
+msgid "The date of the communication cannot be in the future."
+msgstr ""
+
+#. module: myndaris_guest_register
+#. odoo-python
+#: code:addons/myndaris_guest_register/models/guest_stay.py:0
+msgid "The email address of the contact is not valid."
+msgstr ""
+
+#. module: myndaris_guest_register
+#. odoo-python
+#: code:addons/myndaris_guest_register/models/guest_stay.py:0
+msgid "The email template of the private link no longer exists."
+msgstr ""
+
+#. module: myndaris_guest_register
+#. odoo-python
+#: code:addons/myndaris_guest_register/wizard/guest_book.py:0
+msgid "The end date must be after the start date."
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_book_view_form
+msgid ""
+"The files contain personal data: keep them in a safe place and delete them "
+"when you no longer need them. The CSV is made for your own records and "
+"spreadsheets. It is not the file format of the authority's platform."
+msgstr ""
+
+#. module: myndaris_guest_register
+#. odoo-python
+#: code:addons/myndaris_guest_register/models/guest_traveller.py:0
+msgid "The final letter does not match the number. Check it."
+msgstr ""
+
+#. module: myndaris_guest_register
+#. odoo-python
+#: code:addons/myndaris_guest_register/models/guest_stay.py:0
+msgid "The form of %s has already been received."
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_property_view_form
+msgid ""
+"The guest form is translated into Spanish, French, German, Italian, "
+"Portuguese and Dutch, besides English. Guests see the languages that are "
+"active on your website."
+msgstr ""
+
+#. module: myndaris_guest_register
+#. odoo-python
+#: code:addons/myndaris_guest_register/models/guest_stay.py:0
+msgid ""
+"The guest has sent the form of %s. Check the data and complete the check-in."
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_stay_view_form
+msgid ""
+"The guest has sent the form. Compare the data with the original documents "
+"and complete the check-in."
+msgstr ""
+
+#. module: myndaris_guest_register
+#. odoo-python
+#: code:addons/myndaris_guest_register/models/guest_property.py:0
+msgid "The link can be sent between 0 and 60 days before the arrival."
+msgstr ""
+
+#. module: myndaris_guest_register
+#. odoo-python
+#: code:addons/myndaris_guest_register/models/guest_property.py:0
+msgid "The number of rooms cannot be negative."
+msgstr ""
+
+#. module: myndaris_guest_register
+#. odoo-python
+#: code:addons/myndaris_guest_register/models/guest_stay.py:0
+msgid "The number of travellers must be between 1 and %s."
+msgstr ""
+
+#. module: myndaris_guest_register
+#. odoo-python
+#: code:addons/myndaris_guest_register/models/guest_stay.py:0
+msgid "The payment method is missing (Payment tab)."
+msgstr ""
+
+#. module: myndaris_guest_register
+#. odoo-python
+#: code:addons/myndaris_guest_register/models/guest_stay.py:0
+msgid "The private link has expired. Create a new one first."
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_stay_view_form
+msgid ""
+"The private link has expired. Create a new one if the guest still has to "
+"fill in the form."
+msgstr ""
+
+#. module: myndaris_guest_register
+#. odoo-python
+#: code:addons/myndaris_guest_register/models/guest_stay.py:0
+msgid "The private link is on its way to the guest."
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model_terms:ir.actions.act_window,help:myndaris_guest_register.guest_traveller_action
+msgid "The register book is still empty"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_traveller_view_form
+msgid "The signature is also removed if you change the data of the traveller."
+msgstr ""
+
+#. module: myndaris_guest_register
+#. odoo-python
+#: code:addons/myndaris_guest_register/models/guest_traveller.py:0
+msgid "The signature is missing."
+msgstr ""
+
+#. module: myndaris_guest_register
+#. odoo-python
+#: code:addons/myndaris_guest_register/models/guest_traveller.py:0
+msgid "The support number of a DNI has three letters and six digits."
+msgstr ""
+
+#. module: myndaris_guest_register
+#. odoo-python
+#: code:addons/myndaris_guest_register/models/guest_traveller.py:0
+msgid "The support number of a TIE has the letter E and eight digits."
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model_terms:ir.actions.act_window,help:myndaris_guest_register.guest_traveller_action
+msgid ""
+"The travellers appear here when you complete the check-in of their stay. You can search\n"
+"                them, print the book as a PDF or download it as a spreadsheet."
+msgstr ""
+
+#. module: myndaris_guest_register
+#. odoo-python
+#: code:addons/myndaris_guest_register/models/guest_property.py:0
+msgid "The warning must be between 1 and 23 hours before the deadline."
+msgstr ""
+
+#. module: myndaris_guest_register
+#. odoo-python
+#: code:addons/myndaris_guest_register/wizard/guest_book.py:0
+msgid "There are no completed check-ins between those dates."
+msgstr ""
+
+#. module: myndaris_guest_register
+#. odoo-python
+#: code:addons/myndaris_guest_register/models/guest_stay.py:0
+#: code:addons/myndaris_guest_register/models/guest_traveller.py:0
+msgid ""
+"This check-in is complete and belongs to the register. Reopen it to change "
+"its data."
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_invalid
+msgid "This link is not valid"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_communicate_view_form
+msgid ""
+"This only notes that you have already sent the data to the authority. Odoo "
+"does not send it."
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model:ir.model.fields,help:myndaris_guest_register.field_myndaris_guest_traveller__signed_on_paper
+msgid ""
+"Tick it when the traveller has signed the printed entry form. Keep that "
+"sheet."
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model:ir.model.fields,field_description:myndaris_guest_register.field_myndaris_guest_property__tz
+msgid "Time Zone"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model:ir.model.fields,field_description:myndaris_guest_register.field_myndaris_guest_book__date_to
+msgid "To"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model:ir.model.fields.selection,name:myndaris_guest_register.selection__myndaris_guest_stay__state__review
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_stay_view_search
+msgid "To Check"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_property_view_form
+msgid "To Communicate"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_communication_view_search
+msgid "To Communicate Now"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model:ir.model.fields.selection,name:myndaris_guest_register.selection__myndaris_guest_communication__state__todo
+#: model:ir.model.fields.selection,name:myndaris_guest_register.selection__myndaris_guest_stay__communication_state__todo
+msgid "To communicate"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model:ir.model.fields,field_description:myndaris_guest_register.field_myndaris_guest_property__todo_count
+msgid "Todo Count"
+msgstr ""
+
+#. module: myndaris_guest_register
+#. odoo-python
+#: code:addons/myndaris_guest_register/wizard/guest_book.py:0
+#: model:ir.model.fields,field_description:myndaris_guest_register.field_myndaris_guest_traveller__city
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_property_view_form
+msgid "Town"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_traveller
+msgid "Town or city"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model:ir.model,name:myndaris_guest_register.model_myndaris_guest_traveller
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_overview
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_stay_view_search
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_traveller
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_traveller_view_form
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_traveller_view_search
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.report_guest_book
+msgid "Traveller"
+msgstr ""
+
+#. module: myndaris_guest_register
+#. odoo-python
+#: code:addons/myndaris_guest_register/models/guest_traveller.py:0
+msgid "Traveller %(number)s: %(text)s"
+msgstr ""
+
+#. module: myndaris_guest_register
+#. odoo-python
+#: code:addons/myndaris_guest_register/models/guest_traveller.py:0
+msgid "Traveller %s: signature removed."
+msgstr ""
+
+#. module: myndaris_guest_register
+#. odoo-python
+#: code:addons/myndaris_guest_register/models/guest_traveller.py:0
+msgid ""
+"Traveller %s: the signature has been removed because the data has changed."
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model:ir.actions.report,name:myndaris_guest_register.action_report_guest_entry_form
+msgid "Traveller Entry Form"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.report_guest_entry_form
+msgid "Traveller entry form"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.report_guest_book
+msgid "Traveller register book"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_overview
+msgid "Traveller registration"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model:ir.model.fields,field_description:myndaris_guest_register.field_myndaris_guest_stay__traveller_ids
+#: model:ir.ui.menu,name:myndaris_guest_register.menu_guest_book_travellers
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_stay_view_form
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_stay_view_list
+msgid "Travellers"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model:ir.model.fields,field_description:myndaris_guest_register.field_myndaris_guest_stay__guest_count
+msgid "Travellers Expected"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model:ir.model.fields,field_description:myndaris_guest_register.field_myndaris_guest_stay__traveller_count
+msgid "Travellers Registered"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model:ir.model.fields,field_description:myndaris_guest_register.field_myndaris_guest_property__property_type
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_property_view_search
+msgid "Type"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_traveller
+msgid "Type of document"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model:ir.model.fields,help:myndaris_guest_register.field_myndaris_guest_stay__activity_exception_decoration
+msgid "Type of the exception activity on record."
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model:ir.model.fields.selection,name:myndaris_guest_register.selection__myndaris_guest_traveller__relationship__ward
+msgid "Under legal guardianship"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_stay_view_form
+msgid "Undo"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_stay_view_form
+msgid "Undo Cancellation"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model:res.groups,name:myndaris_guest_register.group_user
+msgid "User: manage stays and check-ins"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_stay_view_form
+msgid "Visa ending in 1234"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model:ir.model.fields,field_description:myndaris_guest_register.field_myndaris_guest_property__waiting_count
+msgid "Waiting Count"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model:ir.model.fields.selection,name:myndaris_guest_register.selection__myndaris_guest_stay__state__waiting
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_property_view_form
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_stay_view_search
+msgid "Waiting for Guest"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model:ir.model.fields,field_description:myndaris_guest_register.field_myndaris_guest_property__warning_hours
+msgid "Warn Me"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model:ir.model.fields,field_description:myndaris_guest_register.field_myndaris_guest_communication__warned_at
+msgid "Warned On"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_traveller
+msgid ""
+"We have copied the address and contact details of the first traveller. "
+"Change them if they are different."
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_traveller
+msgid ""
+"We only need the numbers. Never send us a photo or a copy of your document."
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model:ir.model.fields,help:myndaris_guest_register.field_myndaris_guest_property__listing_url
+msgid "Web address of the advert."
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model:ir.model.fields,field_description:myndaris_guest_register.field_myndaris_guest_property__website_id
+msgid "Website"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model:ir.model.fields,field_description:myndaris_guest_register.field_myndaris_guest_stay__website_message_ids
+msgid "Website Messages"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model:ir.model.fields,help:myndaris_guest_register.field_myndaris_guest_stay__website_message_ids
+msgid "Website communication history"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model:ir.model.fields,help:myndaris_guest_register.field_myndaris_guest_property__website_id
+msgid ""
+"Website whose address and design are used in the private links. If it is "
+"empty, the one of the company is used."
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model:ir.model.fields,field_description:myndaris_guest_register.field_myndaris_guest_communication__kind
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_communication_view_search
+msgid "What"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_stay_view_form
+msgid "WhatsApp"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_privacy
+msgid "Why do we ask for this data? Privacy notice"
+msgstr ""
+
+#. module: myndaris_guest_register
+#. odoo-python
+#: code:addons/myndaris_guest_register/models/guest_traveller.py:0
+msgid "Write at least a phone number or an email address."
+msgstr ""
+
+#. module: myndaris_guest_register
+#. odoo-python
+#: code:addons/myndaris_guest_register/models/guest_traveller.py:0
+msgid "Write only the letters and digits of the document number."
+msgstr ""
+
+#. module: myndaris_guest_register
+#. odoo-python
+#: code:addons/myndaris_guest_register/models/guest_stay.py:0
+msgid "Write the email address of the contact first."
+msgstr ""
+
+#. module: myndaris_guest_register
+#. odoo-python
+#: code:addons/myndaris_guest_register/models/guest_stay.py:0
+msgid "Write the expiry date of the card as month/year, for example 08/2029."
+msgstr ""
+
+#. module: myndaris_guest_register
+#. odoo-python
+#: code:addons/myndaris_guest_register/models/guest_stay.py:0
+msgid ""
+"Write the phone of the contact with its country code, for example +34 600 "
+"000 000."
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model_terms:ir.actions.act_window,help:myndaris_guest_register.guest_stay_action
+msgid ""
+"Write the property, the dates and the email or phone of the guest, and send the private\n"
+"                link: the guests fill in their data and sign on their phone before arriving."
+msgstr ""
+
+#. module: myndaris_guest_register
+#. odoo-python
+#: code:addons/myndaris_guest_register/wizard/guest_book.py:0
+msgid "Yes"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_traveller
+msgid "Yes, delete the data of this traveller"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_overview
+msgid ""
+"You can send the form now. The missing signatures can be given later with "
+"this same link or on arrival."
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_thanks
+msgid "You can sign now or on arrival."
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model:ir.model.fields,field_description:myndaris_guest_register.field_myndaris_guest_property__privacy_note
+msgid "Your Own Privacy Notice"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_sign
+msgid "Your browser cannot show the signature box. You can sign on arrival."
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model:mail.template,subject:myndaris_guest_register.mail_template_guest_link
+msgid "Your stay at {{ object.property_id.name }}: traveller registration"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_property_view_form
+msgid "days before the arrival (0 = only by hand)"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_property_view_form
+msgid "e.g. Olive Tree House"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_property_view_form
+msgid ""
+"e.g. Reception is open from 9:00 to 21:00. If you arrive later, call us."
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_stay_view_form
+msgid "guest@example.com"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_property_view_form
+msgid "hours before each deadline"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_property_view_form
+msgid "https://www.example.com/my-house"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_property_view_form
+msgid "months after the check-out"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_privacy
+msgid "months from the end of the stay. Then it is deleted."
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.report_guest_holder
+msgid "no"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model:ir.actions.report,print_report_name:myndaris_guest_register.action_report_guest_entry_form
+msgid "object.name"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_overview
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_stay_view_kanban
+msgid "of"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_property_view_kanban
+msgid "overdue: communicate now"
+msgstr ""
+
+#. module: myndaris_guest_register
+#. odoo-python
+#: code:addons/myndaris_guest_register/controllers/main.py:0
+msgid "register-book"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_overview
+msgid "travellers completed"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.guest_stay_view_kanban
+msgid "travellers registered"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.report_guest_holder
+msgid "yes"
+msgstr ""
+
+#. module: myndaris_guest_register
+#: model_terms:ir.ui.view,arch_db:myndaris_guest_register.report_guest_holder
+msgid "· Internet:"
+msgstr ""

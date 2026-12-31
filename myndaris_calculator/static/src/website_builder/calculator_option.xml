@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+<t t-name="myndaris_calculator.CalculatorOption">
+    <BuilderRow label.translate="Calculator">
+        <BuilderMany2One
+            action="'myndarisCalculatorSelect'"
+            model="'myndaris.calculator'"
+            domain="[['website_id', 'in', [false, this.env.services.website.currentWebsite.id]]]"
+            allowUnselect="false"
+            defaultMessage.translate="Choose a calculator..."
+        />
+    </BuilderRow>
+    <BuilderRow label.translate="Show Title">
+        <BuilderCheckbox classAction="'o_myndaris_calculator_show_head'"/>
+    </BuilderRow>
+    <BuilderRow>
+        <BuilderButton action="'myndarisCalculatorOpen'" title.translate="Open its form in a new tab">Edit fields and formulas</BuilderButton>
+    </BuilderRow>
+</t>
+
+</templates>

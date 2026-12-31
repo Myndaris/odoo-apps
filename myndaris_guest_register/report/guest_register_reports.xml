@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="paperformat_guest_entry_form" model="report.paperformat">
+        <field name="name">Guest Register: entry form</field>
+        <field name="format">A4</field>
+        <field name="orientation">Portrait</field>
+        <field name="margin_top">12</field>
+        <field name="margin_bottom">18</field>
+        <field name="margin_left">12</field>
+        <field name="margin_right">12</field>
+        <field name="header_line" eval="False"/>
+        <field name="header_spacing">0</field>
+        <field name="dpi">90</field>
+    </record>
+
+    <record id="paperformat_guest_book" model="report.paperformat">
+        <field name="name">Guest Register: register book</field>
+        <field name="format">A4</field>
+        <field name="orientation">Landscape</field>
+        <field name="margin_top">12</field>
+        <field name="margin_bottom">20</field>
+        <field name="margin_left">10</field>
+        <field name="margin_right">10</field>
+        <field name="header_line" eval="False"/>
+        <field name="header_spacing">0</field>
+        <field name="dpi">90</field>
+    </record>
+
+    <record id="action_report_guest_entry_form" model="ir.actions.report">
+        <field name="name">Traveller Entry Form</field>
+        <field name="model">myndaris.guest.stay</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">myndaris_guest_register.report_guest_entry_form</field>
+        <field name="report_file">myndaris_guest_register.report_guest_entry_form</field>
+        <field name="print_report_name">object.name</field>
+        <field name="paperformat_id" ref="paperformat_guest_entry_form"/>
+        <field name="binding_model_id" ref="model_myndaris_guest_stay"/>
+        <field name="binding_type">report</field>
+        <field name="group_ids" eval="[(4, ref('group_user'))]"/>
+    </record>
+
+    <record id="action_report_guest_book" model="ir.actions.report">
+        <field name="name">Register Book</field>
+        <field name="model">myndaris.guest.book</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">myndaris_guest_register.report_guest_book</field>
+        <field name="report_file">myndaris_guest_register.report_guest_book</field>
+        <field name="print_report_name">'%s - %s' % (object.date_from, object.date_to)</field>
+        <field name="paperformat_id" ref="paperformat_guest_book"/>
+        <field name="group_ids" eval="[(4, ref('group_manager'))]"/>
+    </record>
+
+</odoo>

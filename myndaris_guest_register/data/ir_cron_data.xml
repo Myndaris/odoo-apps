@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+
+    <record id="ir_cron_guest_warn_deadlines" model="ir.cron">
+        <field name="name">Guest Register: warn before the 24-hour deadlines</field>
+        <field name="model_id" ref="model_myndaris_guest_communication"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_warn_deadlines()</field>
+        <field name="user_id" ref="base.user_root"/>
+        <field name="interval_number">1</field>
+        <field name="interval_type">hours</field>
+    </record>
+
+    <record id="ir_cron_guest_send_links" model="ir.cron">
+        <field name="name">Guest Register: send the private links and reminders</field>
+        <field name="model_id" ref="model_myndaris_guest_stay"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_send_links()</field>
+        <field name="user_id" ref="base.user_root"/>
+        <field name="interval_number">1</field>
+        <field name="interval_type">hours</field>
+    </record>
+
+    <record id="ir_cron_guest_delete_expired" model="ir.cron">
+        <field name="name">Guest Register: delete the data at the end of the retention period</field>
+        <field name="model_id" ref="model_myndaris_guest_stay"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_delete_expired()</field>
+        <field name="user_id" ref="base.user_root"/>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+    </record>
+
+</odoo>

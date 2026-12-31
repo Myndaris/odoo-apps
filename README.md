@@ -1,26 +1,32 @@
-# Free Odoo apps for websites and online shops
+# Free Odoo apps for websites, online shops and small businesses
 
-Eight free modules for the Odoo website and eCommerce, made by [Myndaris](https://myndaris.com). This branch is for **Odoo 19.0**; there is one branch for each version: `18.0`, `19.0` and `20.0`.
+Fourteen free modules for the Odoo website, the online shop, car workshops and holiday rentals, made by [Myndaris](https://myndaris.com). This branch is for **Odoo 19.0**; there is one branch for each version: `18.0`, `19.0` and `20.0`.
 
 | Module | What it does |
 | --- | --- |
+| [Bio Links Page](myndaris_bio_links) | Link in bio page for Instagram, TikTok and other profiles, on your own website, with QR code and statistics |
 | [Opening Hours & Holidays](myndaris_business_hours) | Show if you are open now, your weekly hours and your closing dates on your website |
+| [Website Calculator Block](myndaris_calculator) | Price, savings and quantity calculators for your website: your own fields and formulas, live results and quote requests |
 | [Contact Buttons WhatsApp](myndaris_contact_buttons) | Floating WhatsApp, phone and email buttons for your website, with opening hours |
 | [Cookie Consent Banner](myndaris_cookie_consent) | Cookie banner by category that blocks trackers and embedded content until the visitor accepts |
 | [Free Shipping Bar](myndaris_free_shipping_bar) | Show in the cart how much is left to get free shipping, using the amounts of your delivery methods |
+| [Guest Register Spain](myndaris_guest_register) | Online guest registration for holiday homes and small hotels in Spain: private link, signature, deadlines and register book |
 | [EU Legal Guarantee Notice](myndaris_legal_guarantee_notice) | Show the official EU notice on the legal guarantee and the GARAN label in your online shop |
 | [Lowest Price in 30 Days](myndaris_lowest_price) | Record the online prices and show the lowest price of the last 30 days next to the price reductions |
+| [Website Poll Block](myndaris_poll) | One-question polls for your website: vote, live results with bars, own page and embed code |
 | [Shop Holiday Mode](myndaris_shop_vacation) | Close your online shop between two dates, or keep selling and tell customers that orders ship when you are back |
+| [Privacy Store Locator](myndaris_store_locator) | Store finder with map, search, near me and opening hours. OpenStreetMap: no Google, no API key |
 | [Withdrawal Button](myndaris_withdrawal_button) | Let online customers withdraw from a contract in two steps, with an email acknowledgement |
+| [Auto Workshop Desk](myndaris_workshop) | Car and motorbike repair shop: vehicle reception with photos, job orders, estimates accepted online, deposit receipt, warranty and reminders |
 
 ## Installation
 
 1. Download this branch and copy the folders of the modules you want into your addons path.
 2. Restart Odoo, turn on the developer mode and choose **Apps > Update Apps List**.
 3. Search for the module by its name and activate it.
-4. Configure it in **Website > Configuration > Settings**.
+4. Most website modules are configured in **Website > Configuration > Settings**. The description of each module (`static/description/index.html`) says where to find everything.
 
-Each module works on its own, and all of them can be installed together. English and Spanish are included. They do not depend on external services.
+Each module works on its own, and all of them can be installed together. English and Spanish are included. None of them needs an account or an API key. The store locator can show OpenStreetMap maps, only when the visitor accepts.
 
 The modules that deal with legal obligations are technical tools, not legal advice.
 

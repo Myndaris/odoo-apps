@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Signature or stamp of the workshop, or a space to sign by hand. Needs: workshop_company.
+         Optional: signature_date -->
+    <template id="workshop_signature_box" name="Workshop: Signature of the Workshop">
+        <div style="height: 56px;">
+            <img t-if="workshop_company.myndaris_workshop_signature" t-att-src="image_data_uri(workshop_company.myndaris_workshop_signature)"
+                 style="max-height: 56px; max-width: 220px;" alt="Signature of the workshop"/>
+        </div>
+        <div class="border-top pt-1 me-4 small">
+            For the workshop: <span t-field="workshop_company.name"/><t t-if="signature_date">, <span t-out="signature_date" t-options='{"widget": "date"}'/></t><br/>
+            <t t-if="workshop_company.vat">Tax ID <span t-field="workshop_company.vat"/> · </t><t t-out="', '.join(filter(None, [workshop_company.street, workshop_company.zip, workshop_company.city]))"/>
+        </div>
+    </template>
+
+    <!-- The data of the vehicle, the same in all the documents. Needs: job -->
+    <template id="workshop_vehicle_block" name="Workshop: Vehicle of a Document">
+        <div class="row mx-0 mb-3 py-2 px-2 border" style="page-break-inside: avoid;">
+            <div class="col-3"><span class="small text-muted">License plate</span><br/><strong t-field="job.vehicle_id.license_plate"/></div>
+            <div class="col-3"><span class="small text-muted">Make and model</span><br/><strong t-out="job.vehicle_id.description or '-'"/></div>
+            <div class="col-4"><span class="small text-muted">VIN</span><br/><strong t-out="job.vehicle_id.vin or '-'"/></div>
+            <div class="col-2"><span class="small text-muted">Odometer</span><br/><strong t-out="job._format_distance(job.odometer_out or job.odometer_in) if job.odometer_in else '-'"/></div>
+        </div>
+    </template>
+
+    <!-- Contents of art. 14.7 of the Spanish Royal Decree 1457/1986 (BOE-A-1986-18896): tax ID and
+         address of the workshop, name and address of the customer, make, model, plate and odometer,
+         whether the vehicle is left for an estimate or a repair, short description of the work with
+         its price if it is known, expected delivery date, date and signature of the workshop. -->
+    <template id="report_workshop_receipt_document">
+        <t t-set="doc" t-value="doc.with_context(lang=doc.partner_id.lang)"/>
+        <t t-set="workshop_company" t-value="doc.company_id.sudo()"/>
+        <t t-set="signature_date" t-value="doc.date_in"/>
+        <t t-set="estimate" t-value="doc._get_receipt_estimate()"/>
+        <t t-set="photos" t-value="doc._get_receipt_photos()"/>
+        <t t-set="address">
+            <div t-field="doc.partner_id" class="mb-0" t-options='{"widget": "contact", "fields": ["address", "name", "phone"], "no_marker": True}'/>
+            <p t-if="doc.partner_id.vat" class="mb-0">Tax ID: <span t-field="doc.partner_id.vat"/></p>
+        </t>
+        <t t-set="layout_document_title">Deposit Receipt <span t-field="doc.name"/></t>
+        <t t-call="web.external_layout">
+            <div class="page o_myndaris_workshop_receipt">
+                <t t-set="job" t-value="doc"/>
+                <t t-call="myndaris_workshop.workshop_vehicle_block"/>
+
+                <div class="row mb-3">
+                    <div class="col-3"><span class="small text-muted">Received on</span><br/><strong t-field="doc.date_in" t-options='{"widget": "datetime", "hide_seconds": True}'/></div>
+                    <div class="col-3"><span class="small text-muted">Expected delivery</span><br/><strong><t t-if="doc.date_promised"><span t-field="doc.date_promised" t-options='{"widget": "date"}'/></t><t t-else="">To be confirmed</t></strong></div>
+                    <div class="col-3"><span class="small text-muted">Left for</span><br/><strong t-field="doc.deposit_reason"/></div>
+                    <div class="col-3"><span class="small text-muted">Fuel or battery</span><br/><strong><t t-if="doc.fuel_level"><span t-field="doc.fuel_level"/></t><t t-else="">-</t></strong></div>
+                </div>
+
+                <h5 class="mb-1">Work requested</h5>
+                <p style="white-space: pre-line;" t-out="doc.request or '-'"/>
+                <ul t-if="doc.service_ids" class="mb-2">
+                    <li t-foreach="doc.service_ids" t-as="service"><span t-field="service.name"/></li>
+                </ul>
+                <p t-if="doc.is_warranty">Repair under warranty, free of charge.</p>
+                <p t-elif="estimate">Price: <strong t-field="estimate.amount_total"/>, taxes included, as in the estimate <strong class="ms-1" t-field="estimate.name"/>.</p>
+
+                <t t-if="doc.condition_notes">
+                    <h5 class="mb-1">Condition of the vehicle</h5>
+                    <p style="white-space: pre-line;" t-field="doc.condition_notes"/>
+                </t>
+
+                <h5 class="mb-1">Decisions of the customer</h5>
+                <ul>
+                    <li t-if="doc.estimate_waived">I give up the written estimate and I authorise the work<t t-if="doc.authorised_amount"> up to <strong t-field="doc.authorised_amount"/>, taxes included</t>.</li>
+                    <li t-else="">I want a written estimate before the work starts.</li>
+                    <li t-if="doc.parts_declined">I do not want the replaced parts back.</li>
+                    <li t-else="">I want the replaced parts back.</li>
+                    <li t-if="doc.used_parts_accepted">I accept used or reconditioned parts.</li>
+                    <li t-if="doc.road_test_accepted">I allow the workshop to drive the vehicle on the road to test it.</li>
+                    <li t-else="">I do not allow the workshop to drive the vehicle on the road.</li>
+                    <li t-if="doc.reminder_consent">I accept reminders of the next inspection and service by email. I can stop them at any time.</li>
+                </ul>
+
+                <p class="small mb-1">Bring this receipt to collect the vehicle or the estimate. If you lose it, you will have to identify yourself.</p>
+                <t t-set="warranty_text" t-value="doc._get_warranty_text()"/>
+                <p t-if="warranty_text" class="small mb-1">Warranty of the repairs: <t t-out="warranty_text"/>.</p>
+                <div t-if="not is_html_empty(workshop_company.myndaris_workshop_terms)" class="small" t-field="workshop_company.with_context(lang=doc.partner_id.lang).myndaris_workshop_terms"/>
+
+                <div class="row mt-3" style="page-break-inside: avoid;">
+                    <div class="col-6"><t t-call="myndaris_workshop.workshop_signature_box"/></div>
+                    <div class="col-6">
+                        <div style="height: 56px;">
+                            <img t-if="doc.signature" t-att-src="image_data_uri(doc.signature)" style="max-height: 56px; max-width: 220px;" alt="Signature of the customer"/>
+                        </div>
+                        <div class="border-top pt-1 small">
+                            Customer: <t t-out="doc.signed_by or doc.partner_id.name"/><t t-if="doc.signed_on">, <span t-field="doc.signed_on" t-options='{"widget": "datetime", "hide_seconds": True}'/></t>
+                        </div>
+                    </div>
+                </div>
+
+                <div t-if="photos" style="page-break-inside: avoid;" class="mt-4">
+                    <h5 class="mb-2">Photos at the reception</h5>
+                    <img t-foreach="photos" t-as="photo" t-att-src="photo" class="border" style="width: 31%; margin: 0 2% 12px 0;" alt="Photo of the vehicle"/>
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <template id="report_workshop_receipt">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="myndaris_workshop.report_workshop_receipt_document" t-lang="doc.partner_id.lang"/>
+            </t>
+        </t>
+    </template>
+
+</odoo>

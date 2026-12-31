@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+<t t-name="myndaris_poll.PollOption">
+    <BuilderRow label.translate="Poll" tooltip.translate="Choose a poll, or write a new question to create it">
+        <BuilderMany2One
+            action="'myndarisPollSelect'"
+            model="'myndaris.poll'"
+            domain="this.domain"
+            allowUnselect="false"
+            createAction="'myndarisPollCreate'"
+        />
+    </BuilderRow>
+    <BuilderRow label.translate="Answers and dates">
+        <BuilderButton action="'myndarisPollEdit'" preview="false">Edit the poll</BuilderButton>
+    </BuilderRow>
+    <BuilderRow label.translate="Frame">
+        <BuilderCheckbox classAction="'o_myndaris_poll_framed'"/>
+    </BuilderRow>
+    <BuilderRow label.translate="Centered">
+        <BuilderCheckbox classAction="'o_myndaris_poll_centered'"/>
+    </BuilderRow>
+</t>
+
+</templates>

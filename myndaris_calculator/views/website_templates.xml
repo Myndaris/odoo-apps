@@ -1,0 +1,212 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- The texts of the visitor side come from the calculator, already in the language of the page. -->
+    <template id="calculator_card" name="Calculator">
+        <t t-set="calculator" t-value="card['calculator']"/>
+        <div class="o_myndaris_calculator o_cc o_cc1" t-att-id="card['uid']" t-att-style="card['style']"
+             t-att-data-calculator-id="calculator.id" t-att-data-config="card['config']">
+            <div class="o_myndaris_calculator_head">
+                <h1 t-if="card['is_page']" class="o_myndaris_calculator_title" t-out="calculator.name"/>
+                <h2 t-else="" class="o_myndaris_calculator_title" t-out="calculator.name"/>
+                <p t-if="calculator.intro" class="o_myndaris_calculator_text" t-out="calculator.intro"/>
+            </div>
+            <div class="o_myndaris_calculator_columns">
+                <div class="o_myndaris_calculator_fields">
+                    <t t-foreach="card['fields']" t-as="item">
+                        <t t-call="myndaris_calculator.calculator_field"/>
+                    </t>
+                </div>
+                <div class="o_myndaris_calculator_side">
+                    <div class="o_myndaris_calculator_results">
+                        <div t-foreach="card['main_results']" t-as="result" class="o_myndaris_calculator_main">
+                            <div class="o_myndaris_calculator_label" t-out="result['label']"/>
+                            <div class="o_myndaris_calculator_value" t-att-data-result="result['code']" t-out="result['text']"/>
+                        </div>
+                        <dl t-if="card['results']">
+                            <div t-foreach="card['results']" t-as="result">
+                                <dt t-out="result['label']"/>
+                                <dd t-att-data-result="result['code']" t-out="result['text']"/>
+                            </div>
+                        </dl>
+                        <!-- The results change with every key: a screen reader gets them here, when the visitor stops. -->
+                        <p class="o_myndaris_calculator_status visually-hidden" role="status"/>
+                        <div t-if="calculator.contact_enabled or calculator.allow_print" class="o_myndaris_calculator_buttons">
+                            <button t-if="calculator.contact_enabled" type="button" class="o_myndaris_calculator_button o_myndaris_calculator_open_contact"
+                                    aria-expanded="false" t-att-aria-controls="card['uid'] + '_contact'">
+                                <t t-if="calculator.contact_button" t-out="calculator.contact_button"/>
+                                <t t-else="">Contact us</t>
+                            </button>
+                            <button t-if="calculator.allow_print" type="button"
+                                    t-attf-class="o_myndaris_calculator_button o_myndaris_calculator_print #{'o_myndaris_calculator_button_light' if calculator.contact_enabled else ''}">
+                                Print or save as PDF
+                            </button>
+                        </div>
+                    </div>
+                    <p t-if="calculator.note" class="o_myndaris_calculator_text o_myndaris_calculator_note" t-out="calculator.note"/>
+                    <p t-if="card['has_credit']" class="o_myndaris_calculator_credit">
+                        <a href="https://myndaris.com/" target="_blank" rel="nofollow noopener" t-translation="off">Powered by Myndaris</a>
+                    </p>
+                </div>
+            </div>
+            <t t-if="calculator.contact_enabled" t-call="myndaris_calculator.calculator_contact"/>
+        </div>
+    </template>
+
+    <template id="calculator_field" name="Calculator Field">
+        <t t-set="field" t-value="item['record']"/>
+        <t t-set="input_id" t-value="card['uid'] + '_' + field.code"/>
+        <t t-set="help_id" t-value="input_id + '_help' if field.help_text else None"/>
+        <t t-set="described_by" t-value="(help_id + ' ' if help_id else '') + input_id + '_error'"/>
+        <div class="o_myndaris_calculator_field" t-att-data-code="field.code" t-att-hidden="None if item['is_shown'] else 'hidden'">
+            <t t-if="field.field_type == 'number'">
+                <label class="form-label" t-att-for="input_id" t-out="field.label"/>
+                <div class="input-group">
+                    <input type="number" class="form-control" inputmode="decimal" t-att-id="input_id" t-att-value="item['initial']"
+                           t-att-min="field._to_input(field.min_value)" t-att-max="field._to_input(field.max_value) if field._has_maximum() else None"
+                           t-att-step="field._to_input(field.step)" t-att-aria-describedby="described_by"/>
+                    <span t-if="field.unit" class="input-group-text" t-out="field.unit"/>
+                </div>
+            </t>
+            <t t-elif="field.field_type == 'slider'">
+                <div class="o_myndaris_calculator_slider_head">
+                    <label class="form-label" t-att-for="input_id" t-out="field.label"/>
+                    <output t-att-for="input_id" t-out="field._format_answer(item['initial'], field.default_value)"/>
+                </div>
+                <input type="range" t-att-id="input_id" t-att-value="item['initial']"
+                       t-attf-style="--myndaris-calculator-fill: #{100 * (field.default_value - field.min_value) / (field.max_value - field.min_value)}%;"
+                       t-att-min="field._to_input(field.min_value)" t-att-max="field._to_input(field.max_value)"
+                       t-att-step="field._to_input(field.step)" t-att-aria-describedby="described_by"/>
+                <div class="o_myndaris_calculator_limits" aria-hidden="true">
+                    <div t-out="field._format_quantity(field.min_value)"/>
+                    <div t-out="field._format_quantity(field.max_value)"/>
+                </div>
+            </t>
+            <t t-elif="field.field_type == 'list'">
+                <label class="form-label" t-att-for="input_id" t-out="field.label"/>
+                <select class="form-select" t-att-id="input_id" t-att-aria-describedby="described_by">
+                    <option t-foreach="field.choice_ids.sorted('sequence')" t-as="choice" t-att-value="choice.id"
+                            t-att-selected="'selected' if str(choice.id) == item['initial'] else None" t-out="choice.label"/>
+                </select>
+            </t>
+            <fieldset t-elif="field.field_type == 'buttons'" t-att-aria-describedby="described_by">
+                <legend class="form-label" t-out="field.label"/>
+                <div class="o_myndaris_calculator_choices">
+                    <t t-foreach="field.choice_ids.sorted('sequence')" t-as="choice">
+                        <input type="radio" t-att-name="input_id" t-attf-id="#{input_id}_#{choice.id}" t-att-value="choice.id"
+                               t-att-checked="'checked' if str(choice.id) == item['initial'] else None"/>
+                        <label t-attf-for="#{input_id}_#{choice.id}" t-out="choice.label"/>
+                    </t>
+                </div>
+            </fieldset>
+            <div t-else="" class="form-check">
+                <input type="checkbox" class="form-check-input" t-att-id="input_id" value="1"
+                       t-att-checked="'checked' if item['initial'] else None" t-att-aria-describedby="described_by"/>
+                <label class="form-check-label" t-att-for="input_id" t-out="field.label"/>
+            </div>
+            <div t-if="help_id" t-att-id="help_id" class="o_myndaris_calculator_help" t-out="field.help_text"/>
+            <div t-attf-id="#{input_id}_error" class="o_myndaris_calculator_error" hidden="hidden"/>
+        </div>
+    </template>
+
+    <template id="calculator_contact" name="Calculator Contact Form">
+        <t t-set="contact_id" t-value="card['uid'] + '_contact'"/>
+        <form class="o_myndaris_calculator_contact" t-att-id="contact_id" t-attf-aria-labelledby="#{contact_id}_title" novalidate="novalidate" hidden="hidden">
+            <p class="o_myndaris_calculator_contact_title" t-attf-id="#{contact_id}_title">
+                <t t-if="calculator.contact_button" t-out="calculator.contact_button"/>
+                <t t-else="">Contact us</t>
+            </p>
+            <p>We will receive your result together with this form.</p>
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label class="form-label" t-attf-for="#{contact_id}_name">Your name</label>
+                    <input type="text" name="name" class="form-control" t-attf-id="#{contact_id}_name" maxlength="100"
+                           autocomplete="name" required="required" t-attf-aria-describedby="#{contact_id}_name_error"/>
+                    <div class="o_myndaris_calculator_error" t-attf-id="#{contact_id}_name_error" hidden="hidden"/>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label class="form-label" t-attf-for="#{contact_id}_email">Your email</label>
+                    <input type="email" name="email" class="form-control" t-attf-id="#{contact_id}_email" maxlength="254"
+                           autocomplete="email" required="required" t-attf-aria-describedby="#{contact_id}_email_error"/>
+                    <div class="o_myndaris_calculator_error" t-attf-id="#{contact_id}_email_error" hidden="hidden"/>
+                </div>
+            </div>
+            <div class="mb-3">
+                <label class="form-label" t-attf-for="#{contact_id}_message">Message (optional)</label>
+                <textarea name="message" class="form-control" rows="3" maxlength="2000" t-attf-id="#{contact_id}_message"/>
+            </div>
+            <!-- A trap for the programs that fill in every field: people do not see it. -->
+            <div class="o_myndaris_calculator_trap" aria-hidden="true">
+                <label t-attf-for="#{contact_id}_website">Leave this field empty</label>
+                <input type="text" name="website" tabindex="-1" autocomplete="off" t-attf-id="#{contact_id}_website"/>
+            </div>
+            <p t-if="calculator.contact_privacy or calculator.contact_privacy_url" class="o_myndaris_calculator_privacy">
+                <span t-if="calculator.contact_privacy" class="o_myndaris_calculator_text" t-out="calculator.contact_privacy"/>
+                <a t-if="calculator.contact_privacy_url" t-att-href="calculator.contact_privacy_url" target="_blank" rel="noopener">Privacy policy</a>
+            </p>
+            <div class="o_myndaris_calculator_error o_myndaris_calculator_form_error" role="alert" hidden="hidden"/>
+            <button type="submit" class="o_myndaris_calculator_button o_myndaris_calculator_submit">Send</button>
+        </form>
+        <div class="o_myndaris_calculator_thanks" tabindex="-1" hidden="hidden">
+            <span t-if="calculator.contact_thanks" class="o_myndaris_calculator_text" t-out="calculator.contact_thanks"/>
+            <t t-else="">Your request has been sent.</t>
+        </div>
+    </template>
+
+    <!-- What the block of the website editor loads. The notices are only for the editors of the website. -->
+    <template id="calculator_block_content" name="Calculator Block Content">
+        <div class="o_myndaris_calculator_loaded">
+            <t t-if="calculator">
+                <t t-if="not calculator.is_published" t-call="myndaris_calculator.calculator_unpublished"/>
+                <t t-call="myndaris_calculator.calculator_card"/>
+            </t>
+            <div t-else="" class="alert alert-info mb-0" role="status">
+                Choose a calculator in the options of this block. You can create yours in Website &gt; Calculators.
+            </div>
+        </div>
+    </template>
+
+    <template id="calculator_unpublished" name="Unpublished Calculator">
+        <div class="alert alert-warning" role="status">
+            Your visitors do not see this calculator yet. When it is ready, publish it in Website &gt; Calculators or on its own page.
+        </div>
+    </template>
+
+    <template id="calculator_page" name="Calculator Page">
+        <t t-call="website.layout">
+            <div id="wrap" class="o_myndaris_calculator_page">
+                <div class="container pt32 pb32">
+                    <t t-if="not calculator.is_published" t-call="myndaris_calculator.calculator_unpublished"/>
+                    <t t-call="myndaris_calculator.calculator_card"/>
+                </div>
+                <div t-field="calculator.page_content" class="oe_structure"/>
+            </div>
+        </t>
+    </template>
+
+    <!-- The answers and results, in the request and in the emails for the company. -->
+    <template id="request_details" name="Calculator Request Details">
+        <table class="table table-sm" style="border-collapse: collapse;">
+            <tbody>
+                <tr t-foreach="answers" t-as="line">
+                    <td style="padding: 4px 24px 4px 0;" t-out="line[0]"/>
+                    <td style="padding: 4px 0;" t-out="line[1]"/>
+                </tr>
+                <tr t-foreach="results" t-as="line">
+                    <td style="padding: 4px 24px 4px 0;"><strong t-out="line[0]"/></td>
+                    <td style="padding: 4px 0;"><strong t-out="line[1]"/></td>
+                </tr>
+            </tbody>
+        </table>
+    </template>
+
+    <template id="request_summary" name="Calculator Request Summary">
+        <p>
+            <strong t-out="record.name"/><br/>
+            <a t-attf-href="mailto:{{ record.email }}" t-out="record.email"/>
+        </p>
+        <p t-if="record.message" style="white-space: pre-line;" t-out="record.message"/>
+        <t t-out="record.details"/>
+    </template>
+
+</odoo>

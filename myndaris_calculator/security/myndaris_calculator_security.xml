@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+
+    <record id="calculator_rule_public" model="ir.rule">
+        <field name="name">Calculator: visitors only see the published ones</field>
+        <field name="model_id" ref="model_myndaris_calculator"/>
+        <field name="domain_force">[('is_published', '=', True)]</field>
+        <field name="groups" eval="[Command.link(ref('base.group_public')), Command.link(ref('base.group_portal'))]"/>
+    </record>
+
+    <record id="calculator_rule_company" model="ir.rule">
+        <field name="name">Calculator: multi-company</field>
+        <field name="model_id" ref="model_myndaris_calculator"/>
+        <field name="domain_force">['|', ('website_id', '=', False), ('website_id.company_id', 'in', company_ids)]</field>
+    </record>
+
+    <record id="calculator_field_rule_company" model="ir.rule">
+        <field name="name">Calculator Field: multi-company</field>
+        <field name="model_id" ref="model_myndaris_calculator_field"/>
+        <field name="domain_force">['|', ('calculator_id.website_id', '=', False), ('calculator_id.website_id.company_id', 'in', company_ids)]</field>
+    </record>
+
+    <record id="calculator_choice_rule_company" model="ir.rule">
+        <field name="name">Calculator Choice: multi-company</field>
+        <field name="model_id" ref="model_myndaris_calculator_choice"/>
+        <field name="domain_force">['|', ('field_id.calculator_id.website_id', '=', False), ('field_id.calculator_id.website_id.company_id', 'in', company_ids)]</field>
+    </record>
+
+    <record id="calculator_result_rule_company" model="ir.rule">
+        <field name="name">Calculator Result: multi-company</field>
+        <field name="model_id" ref="model_myndaris_calculator_result"/>
+        <field name="domain_force">['|', ('calculator_id.website_id', '=', False), ('calculator_id.website_id.company_id', 'in', company_ids)]</field>
+    </record>
+
+    <record id="calculator_request_rule_company" model="ir.rule">
+        <field name="name">Calculator Request: multi-company</field>
+        <field name="model_id" ref="model_myndaris_calculator_request"/>
+        <field name="domain_force">[('company_id', 'in', company_ids + [False])]</field>
+    </record>
+
+    <record id="calculator_request_rule_user" model="ir.rule">
+        <field name="name">Calculator Request: each user sees the ones assigned to them</field>
+        <field name="model_id" ref="model_myndaris_calculator_request"/>
+        <field name="domain_force">[('user_id', '=', user.id)]</field>
+        <field name="groups" eval="[Command.link(ref('base.group_user'))]"/>
+    </record>
+
+    <record id="calculator_request_rule_editor" model="ir.rule">
+        <field name="name">Calculator Request: website editors see all of them</field>
+        <field name="model_id" ref="model_myndaris_calculator_request"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[Command.link(ref('website.group_website_restricted_editor'))]"/>
+    </record>
+
+</odoo>

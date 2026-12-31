@@ -1,0 +1,9 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_guest_property_user,myndaris.guest.property user,model_myndaris_guest_property,group_user,1,0,0,0
+access_guest_property_manager,myndaris.guest.property manager,model_myndaris_guest_property,group_manager,1,1,1,1
+access_guest_stay_user,myndaris.guest.stay user,model_myndaris_guest_stay,group_user,1,1,1,0
+access_guest_stay_manager,myndaris.guest.stay manager,model_myndaris_guest_stay,group_manager,1,1,1,1
+access_guest_traveller_user,myndaris.guest.traveller user,model_myndaris_guest_traveller,group_user,1,1,1,1
+access_guest_communication_user,myndaris.guest.communication user,model_myndaris_guest_communication,group_user,1,1,0,0
+access_guest_communicate_user,myndaris.guest.communicate user,model_myndaris_guest_communicate,group_user,1,1,1,1
+access_guest_book_manager,myndaris.guest.book manager,model_myndaris_guest_book,group_manager,1,1,1,1

@@ -1,0 +1,264 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="guest_stay_view_form" model="ir.ui.view">
+        <field name="name">myndaris.guest.stay.form</field>
+        <field name="model">myndaris.guest.stay</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_complete" type="object" string="Complete Check-in" class="btn-primary"
+                            invisible="state != 'review'" data-hotkey="q"
+                            confirm="Have you compared the data with the original documents of the travellers? After this, the stay belongs to the register book."/>
+                    <button name="action_send_link" type="object" string="Send Link by Email" class="btn-primary"
+                            invisible="state != 'waiting' or link_sent_at" data-hotkey="w"/>
+                    <button name="action_send_link" type="object" string="Send Link Again"
+                            invisible="state != 'waiting' or not link_sent_at"
+                            confirm="Send the private link to the guest again?"/>
+                    <button name="action_whatsapp" type="object" string="WhatsApp"
+                            invisible="state != 'waiting' or not contact_phone"/>
+                    <button name="action_complete" type="object" string="Complete Check-in"
+                            invisible="state != 'waiting'"
+                            confirm="Have you compared the data with the original documents of the travellers? After this, the stay belongs to the register book."/>
+                    <button name="action_return_to_guest" type="object" string="Return to the Guest"
+                            invisible="state != 'review'"/>
+                    <button name="%(action_report_guest_entry_form)d" type="action" string="Print Entry Form"
+                            invisible="not traveller_ids or state == 'cancel'"/>
+                    <button name="action_reopen" type="object" string="Reopen" invisible="state != 'done'"
+                            groups="myndaris_guest_register.group_manager"
+                            confirm="Reopen this check-in? It leaves the register book until you complete it again."/>
+                    <button name="action_restore" type="object" string="Undo Cancellation" invisible="state != 'cancel'"/>
+                    <button name="action_cancel" type="object" string="Cancel Booking"
+                            invisible="state not in ('waiting', 'review')"
+                            confirm="Cancel this booking? The private link stops working."/>
+                    <field name="state" widget="statusbar" statusbar_visible="waiting,review,done"/>
+                </header>
+                <field name="link_expired" invisible="1"/>
+                <div class="alert alert-info mb-0" role="alert" invisible="state != 'review'">
+                    The guest has sent the form. Compare the data with the original documents and complete the check-in.
+                </div>
+                <div class="alert alert-warning mb-0" role="alert" invisible="state not in ('waiting', 'review') or not pending_text">
+                    <field name="pending_text" nolabel="1"/>
+                </div>
+                <div class="alert alert-warning mb-0" role="alert" invisible="state != 'waiting' or not link_expired">
+                    The private link has expired. Create a new one if the guest still has to fill in the form.
+                </div>
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="name"/></h1>
+                    </div>
+                    <group>
+                        <group string="Stay">
+                            <field name="property_id" options="{'no_create': True}" readonly="state == 'done'"/>
+                            <field name="checkin" readonly="state == 'done'"/>
+                            <field name="checkout" readonly="state == 'done'"/>
+                            <field name="guest_count" readonly="state == 'done'"/>
+                            <field name="booking_reference" placeholder="Number of the booking or contract" readonly="state == 'done'"/>
+                            <field name="booked_at" readonly="state == 'done'"/>
+                        </group>
+                        <group string="Contact">
+                            <field name="contact_name"/>
+                            <field name="contact_email" widget="email" placeholder="guest@example.com"/>
+                            <field name="contact_phone" widget="phone" placeholder="+34 600 000 000"/>
+                            <field name="lang"/>
+                            <field name="link_url" widget="CopyClipboardChar" invisible="state not in ('waiting', 'review') or link_expired or not id"/>
+                            <field name="link_expires_at" invisible="state not in ('waiting', 'review')"/>
+                            <field name="link_sent_at" invisible="not link_sent_at or state != 'waiting'"/>
+                            <field name="submitted_at" invisible="not submitted_at"/>
+                            <div colspan="2" class="d-flex flex-wrap gap-3" invisible="state not in ('waiting', 'review') or not id">
+                                <button name="action_open_form" type="object" string="Open the Guest Form" class="btn-link p-0" icon="fa-external-link" invisible="link_expired"/>
+                                <button name="action_new_link" type="object" string="Create a New Link" class="btn-link p-0" icon="fa-refresh"
+                                        confirm="Create a new private link? The one you have already sent stops working."/>
+                            </div>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Travellers" name="travellers">
+                            <field name="traveller_ids" readonly="state in ('done', 'cancel')"
+                                   context="{'form_view_ref': 'myndaris_guest_register.guest_traveller_view_form'}">
+                                <list decoration-warning="not is_complete">
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="name"/>
+                                    <field name="birth_date"/>
+                                    <field name="nationality_id"/>
+                                    <field name="document_type" optional="hide"/>
+                                    <field name="document_number"/>
+                                    <field name="signature_state" widget="badge"
+                                           decoration-success="signature_state in ('signed', 'paper')"
+                                           decoration-warning="signature_state == 'missing'"/>
+                                    <field name="is_complete" widget="boolean" string="Complete"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Communications" name="communications">
+                            <div class="alert alert-info" role="alert">
+                                Odoo does not send anything to the authority. Send the data yourself on the official platform and note it here to keep the proof.
+                            </div>
+                            <field name="communication_ids" readonly="1">
+                                <list create="0" delete="0" decoration-danger="state == 'late'">
+                                    <field name="kind"/>
+                                    <field name="due_at"/>
+                                    <field name="state" widget="badge" decoration-danger="state == 'late'"
+                                           decoration-warning="state == 'todo'" decoration-success="state == 'done'"/>
+                                    <field name="done_at"/>
+                                    <field name="reference"/>
+                                    <button name="action_mark_done" type="object" string="Mark as Communicated" icon="fa-check" invisible="state == 'done'"/>
+                                    <button name="action_undo" type="object" string="Undo" icon="fa-undo" invisible="state != 'done'"
+                                            confirm="Remove the date and the reference of this communication?"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Payment" name="payment">
+                            <group>
+                                <group>
+                                    <field name="payment_type" readonly="state == 'done'"/>
+                                    <field name="payment_reference" placeholder="Visa ending in 1234" readonly="state == 'done'"/>
+                                    <field name="payment_card_expiry" placeholder="08/2029" invisible="payment_type != 'card'" readonly="state == 'done'"/>
+                                </group>
+                                <group>
+                                    <field name="payment_holder" readonly="state == 'done'"/>
+                                    <field name="payment_date" readonly="state == 'done'"/>
+                                </group>
+                            </group>
+                            <p class="text-muted">Annex I of Royal Decree 933/2021 also asks for the payment. Never write a full card number here.</p>
+                        </page>
+                        <page string="Register" name="register">
+                            <group>
+                                <group>
+                                    <field name="completed_at"/>
+                                    <field name="completed_uid" widget="many2one_avatar_user"/>
+                                    <field name="cancelled_at" invisible="not cancelled_at"/>
+                                </group>
+                                <group>
+                                    <field name="delete_on"/>
+                                    <field name="company_id" groups="base.group_multi_company"/>
+                                </group>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="guest_stay_view_list" model="ir.ui.view">
+        <field name="name">myndaris.guest.stay.list</field>
+        <field name="model">myndaris.guest.stay</field>
+        <field name="arch" type="xml">
+            <list decoration-muted="state == 'cancel'">
+                <field name="name"/>
+                <field name="property_id"/>
+                <field name="contact_name" string="Contact" optional="show"/>
+                <field name="booking_reference" optional="hide"/>
+                <field name="checkin" options="{'show_time': false}"/>
+                <field name="checkout" options="{'show_time': false}" optional="show"/>
+                <field name="guest_count" string="Expected" optional="hide"/>
+                <field name="traveller_count" string="Travellers" optional="show"/>
+                <field name="state" widget="badge" decoration-info="state == 'review'"
+                       decoration-warning="state == 'waiting'" decoration-success="state == 'done'"/>
+                <field name="next_due_at" optional="show"/>
+                <field name="communication_state" widget="badge" decoration-danger="communication_state == 'late'"
+                       decoration-warning="communication_state == 'todo'" decoration-success="communication_state == 'done'"/>
+                <field name="activity_ids" widget="list_activity" optional="hide"/>
+                <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="guest_stay_view_kanban" model="ir.ui.view">
+        <field name="name">myndaris.guest.stay.kanban</field>
+        <field name="model">myndaris.guest.stay</field>
+        <field name="arch" type="xml">
+            <kanban highlight_color="color" sample="1">
+                <field name="guest_count"/>
+                <templates>
+                    <t t-name="card">
+                        <div class="d-flex justify-content-between gap-2">
+                            <field name="contact_name" class="fw-bold fs-5" invisible="not contact_name"/>
+                            <field name="name" class="text-muted"/>
+                        </div>
+                        <field name="property_id"/>
+                        <div class="d-flex flex-wrap gap-1">
+                            <field name="checkin" options="{'show_time': false}"/>
+                            <span>→</span>
+                            <field name="checkout" options="{'show_time': false}"/>
+                        </div>
+                        <div><field name="traveller_count"/> of <field name="guest_count"/> travellers registered</div>
+                        <footer>
+                            <field name="state" widget="badge" decoration-info="state == 'review'"
+                                   decoration-warning="state == 'waiting'" decoration-success="state == 'done'"/>
+                            <field name="communication_state" widget="badge" class="ms-auto"
+                                   decoration-danger="communication_state == 'late'"
+                                   decoration-warning="communication_state == 'todo'"
+                                   decoration-success="communication_state == 'done'"/>
+                        </footer>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="guest_stay_view_calendar" model="ir.ui.view">
+        <field name="name">myndaris.guest.stay.calendar</field>
+        <field name="model">myndaris.guest.stay</field>
+        <field name="arch" type="xml">
+            <calendar date_start="checkin" date_stop="checkout" color="property_id" mode="month" quick_create="0"
+                      event_limit="6">
+                <field name="contact_name"/>
+                <field name="property_id" filters="1"/>
+                <field name="traveller_count"/>
+                <field name="state"/>
+            </calendar>
+        </field>
+    </record>
+
+    <record id="guest_stay_view_search" model="ir.ui.view">
+        <field name="name">myndaris.guest.stay.search</field>
+        <field name="model">myndaris.guest.stay</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name" string="Stay"
+                       filter_domain="['|', '|', ('name', 'ilike', self), ('booking_reference', 'ilike', self), ('contact_name', 'ilike', self)]"/>
+                <field name="traveller_ids" string="Traveller"/>
+                <field name="property_id"/>
+                <filter name="today" string="Arrivals Today"
+                        domain="[('checkin', '&gt;=', datetime.datetime.combine(context_today(), datetime.time(0, 0, 0)).to_utc().strftime('%Y-%m-%d %H:%M:%S')), ('checkin', '&lt;', datetime.datetime.combine(context_today() + relativedelta(days=1), datetime.time(0, 0, 0)).to_utc().strftime('%Y-%m-%d %H:%M:%S')), ('state', '!=', 'cancel')]"/>
+                <filter name="current" string="Open and Coming"
+                        domain="['|', ('state', 'in', ('waiting', 'review')), ('next_due_at', '!=', False)]"/>
+                <separator/>
+                <filter name="waiting" string="Waiting for Guest" domain="[('state', '=', 'waiting')]"/>
+                <filter name="review" string="To Check" domain="[('state', '=', 'review')]"/>
+                <filter name="done" string="Checked In" domain="[('state', '=', 'done')]"/>
+                <filter name="cancelled" string="Cancelled" domain="[('state', '=', 'cancel')]"/>
+                <separator/>
+                <filter name="late" string="Communication Overdue"
+                        domain="[('next_due_at', '&lt;', datetime.datetime.now().strftime('%Y-%m-%d %H:%M:%S'))]"/>
+                <separator/>
+                <filter name="checkin" string="Check-in" date="checkin"/>
+                <group>
+                    <filter name="group_property" string="Property" context="{'group_by': 'property_id'}"/>
+                    <filter name="group_state" string="Status" context="{'group_by': 'state'}"/>
+                    <filter name="group_checkin" string="Check-in" context="{'group_by': 'checkin:month'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="guest_stay_action" model="ir.actions.act_window">
+        <field name="name">Stays</field>
+        <field name="res_model">myndaris.guest.stay</field>
+        <field name="view_mode">list,kanban,calendar,form</field>
+        <field name="context">{'search_default_current': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create your first stay
+            </p>
+            <p>
+                Write the property, the dates and the email or phone of the guest, and send the private
+                link: the guests fill in their data and sign on their phone before arriving.
+            </p>
+        </field>
+    </record>
+
+</odoo>

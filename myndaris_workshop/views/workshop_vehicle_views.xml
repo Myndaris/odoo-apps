@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="workshop_vehicle_view_list" model="ir.ui.view">
+        <field name="name">myndaris.workshop.vehicle.list</field>
+        <field name="model">myndaris.workshop.vehicle</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="license_plate" class="fw-bold"/>
+                <field name="description"/>
+                <field name="vehicle_type" optional="hide"/>
+                <field name="partner_id"/>
+                <field name="vin" optional="hide"/>
+                <field name="odometer" string="Odometer" width="130px"/>
+                <field name="odometer_unit" nolabel="1" width="40px"/>
+                <field name="next_inspection_date" string="Inspection" optional="show"/>
+                <field name="next_service_date" optional="show" width="130px"/>
+                <field name="reminder_consent" optional="hide"/>
+                <field name="order_count" string="Jobs" optional="show"/>
+                <field name="activity_ids" widget="list_activity" optional="hide"/>
+                <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="workshop_vehicle_view_kanban" model="ir.ui.view">
+        <field name="name">myndaris.workshop.vehicle.kanban</field>
+        <field name="model">myndaris.workshop.vehicle</field>
+        <field name="arch" type="xml">
+            <kanban>
+                <templates>
+                    <t t-name="card">
+                        <div class="mb-1"><span class="o_myndaris_workshop_plate"><field name="license_plate"/></span></div>
+                        <field name="description" class="fw-bold"/>
+                        <field name="partner_id" class="text-muted"/>
+                        <div class="small text-muted">
+                            <field name="odometer"/> <field name="odometer_unit"/>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="workshop_vehicle_view_form" model="ir.ui.view">
+        <field name="name">myndaris.workshop.vehicle.form</field>
+        <field name="model">myndaris.workshop.vehicle</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_new_order" type="object" string="New Job Order" class="btn-primary" invisible="not id"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_orders" type="object" class="oe_stat_button" icon="fa-wrench" invisible="not id">
+                            <field name="order_count" widget="statinfo" string="Job Orders"/>
+                        </button>
+                    </div>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <field name="active" invisible="1"/>
+                    <div class="oe_title">
+                        <label for="license_plate"/>
+                        <h1><field name="license_plate" placeholder="e.g. 1234 ABC"/></h1>
+                    </div>
+                    <group>
+                        <group string="Vehicle">
+                            <field name="vehicle_type"/>
+                            <field name="make_id"/>
+                            <field name="model_name"/>
+                            <field name="vin"/>
+                            <field name="fuel_type"/>
+                            <field name="paint_color"/>
+                            <field name="registration_date"/>
+                        </group>
+                        <group string="Owner">
+                            <field name="partner_id" context="{'show_address': 1}"/>
+                            <label for="odometer"/>
+                            <div class="o_row">
+                                <field name="odometer" class="oe_inline"/>
+                                <field name="odometer_unit" class="oe_inline ms-1"/>
+                            </div>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                        <group string="Next Visit">
+                            <field name="next_inspection_date"/>
+                            <field name="next_service_date"/>
+                            <label for="next_service_odometer"/>
+                            <div class="o_row">
+                                <field name="next_service_odometer" class="oe_inline"/>
+                                <field name="odometer_unit" class="oe_inline ms-1"/>
+                            </div>
+                        </group>
+                        <group string="Reminders">
+                            <field name="reminder_consent"/>
+                            <field name="reminder_consent_date" invisible="not reminder_consent"/>
+                            <field name="partner_email" invisible="not reminder_consent" readonly="1"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="History" name="history">
+                            <field name="order_ids" readonly="1">
+                                <list default_order="date_in desc">
+                                    <field name="name" width="125px"/>
+                                    <field name="date_in" string="Received" widget="datetime" options="{'show_time': false}"/>
+                                    <field name="odometer_in" string="Odometer" width="130px"/>
+                                    <field name="partner_id" optional="hide"/>
+                                    <field name="request"/>
+                                    <field name="recommendations" optional="show"/>
+                                    <field name="warranty_until" string="Warranty" optional="show" width="110px"/>
+                                    <field name="stage_id" widget="badge" width="150px"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Notes" name="notes">
+                            <field name="notes" placeholder="Engine code, tyre size, key code, extras..."/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="workshop_vehicle_view_search" model="ir.ui.view">
+        <field name="name">myndaris.workshop.vehicle.search</field>
+        <field name="model">myndaris.workshop.vehicle</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="display_name" string="Plate, VIN or Owner"/>
+                <field name="partner_id" operator="child_of"/>
+                <field name="make_id"/>
+                <field name="model_name"/>
+                <filter name="inspection_soon" string="Inspection in the Next 30 Days"
+                        domain="[('next_inspection_date', '&gt;=', context_today().strftime('%Y-%m-%d')), ('next_inspection_date', '&lt;=', (context_today() + relativedelta(days=30)).strftime('%Y-%m-%d'))]"/>
+                <filter name="service_soon" string="Service in the Next 30 Days"
+                        domain="[('next_service_date', '&gt;=', context_today().strftime('%Y-%m-%d')), ('next_service_date', '&lt;=', (context_today() + relativedelta(days=30)).strftime('%Y-%m-%d'))]"/>
+                <separator/>
+                <filter name="accepts_reminders" string="Accepts Reminders" domain="[('reminder_consent', '=', True)]"/>
+                <separator/>
+                <filter name="motorbikes" string="Motorbikes" domain="[('vehicle_type', '=', 'motorbike')]"/>
+                <separator/>
+                <filter name="archived" string="Archived" domain="[('active', '=', False)]"/>
+                <group>
+                    <filter name="group_make" string="Make" context="{'group_by': 'make_id'}"/>
+                    <filter name="group_type" string="Type" context="{'group_by': 'vehicle_type'}"/>
+                    <filter name="group_partner" string="Owner" context="{'group_by': 'partner_id'}"/>
+                    <filter name="group_inspection" string="Next Official Inspection" context="{'group_by': 'next_inspection_date:month'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="workshop_vehicle_action" model="ir.actions.act_window">
+        <field name="name">Vehicles</field>
+        <field name="res_model">myndaris.workshop.vehicle</field>
+        <field name="view_mode">list,kanban,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Create your first vehicle</p>
+            <p>Each vehicle keeps its history of jobs, warranties and odometer readings, even if it changes hands. You can also create it while you receive it, in the job order.</p>
+        </field>
+    </record>
+
+</odoo>

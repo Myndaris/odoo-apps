@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.myndaris.store.locator</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="website.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//block[@id='website_settings']" position="after">
+                <block title="Store Locator" id="myndaris_store_locator_settings" invisible="not website_id">
+                    <setting id="myndaris_stores_map_setting" string="Map of the Stores"
+                             help="The images of the map come from an external service, that receives the IP address of the visitor. By default they are only loaded after the visitor presses a button.">
+                        <field name="myndaris_stores_map" class="w-100" widget="radio" required="1"/>
+                        <div class="mt8">
+                            <button type="action" name="%(myndaris_store_locator.store_action)d"
+                                    string="Create and order the stores" class="btn-link" icon="oi-arrow-right"/>
+                        </div>
+                    </setting>
+                    <setting id="myndaris_stores_links_setting" string="Directions and Distances"
+                             help="The directions are a plain link: nothing is sent until the visitor opens it.">
+                        <div class="content-group">
+                            <div class="row mt16">
+                                <label class="o_light_label col-lg-5" for="myndaris_stores_directions" string="Open directions in"/>
+                                <field name="myndaris_stores_directions" class="col-lg-7" required="1"/>
+                            </div>
+                            <div class="row mt8">
+                                <label class="o_light_label col-lg-5" for="myndaris_stores_unit" string="Distances in"/>
+                                <field name="myndaris_stores_unit" class="col-lg-7" required="1"/>
+                            </div>
+                        </div>
+                    </setting>
+                    <setting id="myndaris_stores_service_setting" string="Map Service"
+                             help="Leave everything empty to use the servers of OpenStreetMap. They are free and kept by volunteers and donations, without any guarantee: their rules allow the normal use of a website, but not heavy traffic. If your page has many visits, write here the address of another service based on OpenStreetMap, or of your own server."
+                             invisible="myndaris_stores_map == 'off'">
+                        <div class="content-group">
+                            <div class="row mt16">
+                                <label class="o_light_label col-lg-4" for="myndaris_stores_tile_url" string="Address of the images"/>
+                                <field name="myndaris_stores_tile_url" class="col-lg-8" placeholder="https://tile.openstreetmap.org/{z}/{x}/{y}.png"/>
+                            </div>
+                            <div invisible="not myndaris_stores_tile_url">
+                                <p class="text-muted small mt8 mb-0">If the service has several subdomains, for example a, b and c, write {s} in their place.</p>
+                                <div class="row mt8">
+                                    <label class="o_light_label col-lg-4" for="myndaris_stores_tile_credit" string="Its credit"/>
+                                    <field name="myndaris_stores_tile_credit" class="col-lg-8" placeholder="e.g. © Name of the service"/>
+                                </div>
+                                <div class="row mt8">
+                                    <label class="o_light_label col-lg-4" for="myndaris_stores_tile_credit_url" string="Its web page"/>
+                                    <field name="myndaris_stores_tile_credit_url" class="col-lg-8" placeholder="https://"/>
+                                </div>
+                                <div class="row mt8">
+                                    <label class="o_light_label col-lg-4" for="myndaris_stores_tile_privacy_url" string="Its privacy policy"/>
+                                    <field name="myndaris_stores_tile_privacy_url" class="col-lg-8" placeholder="https://"/>
+                                </div>
+                                <p class="text-muted small mt8 mb-0">The credit "© OpenStreetMap contributors" is always shown too. If the address has a key, visitors can read it: limit that key to your website in the map service.</p>
+                            </div>
+                            <p class="text-muted small mt8 mb-0" invisible="myndaris_stores_tile_url">Rules of these servers: operations.osmfoundation.org/policies/tiles</p>
+                        </div>
+                    </setting>
+                    <setting id="myndaris_stores_credit_setting"
+                             help="Optional. It is shown under the stores.">
+                        <field name="myndaris_stores_credit"/>
+                    </setting>
+                </block>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

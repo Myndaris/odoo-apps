@@ -25,6 +25,9 @@
                     <button type="button" class="o_mcc_btn" data-mcc-action="reject">Reject all</button>
                     <button type="button" class="o_mcc_btn" data-mcc-action="accept">Accept all</button>
                     <button type="button" class="o_mcc_btn o_mcc_btn_light" data-mcc-action="panel">Choose</button>
+                    <p t-if="website.cookie_consent_credit" class="o_mcc_credit" t-translation="off">
+                        <a href="https://myndaris.com/" target="_blank" rel="nofollow noopener">Powered by Myndaris</a>
+                    </p>
                 </div>
             </section>
 

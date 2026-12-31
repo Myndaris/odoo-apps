@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.myndaris.calculator</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="website.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//block[@id='website_settings']" position="after">
+                <block title="Calculators" id="myndaris_calculator_settings" invisible="not website_id">
+                    <setting id="myndaris_calculator_retention_setting" string="Delete Old Requests"
+                             help="The requests that visitors send from the calculators have personal data. They are deleted by themselves after these months. With 0, they are kept forever. The opportunities of the CRM app are not deleted.">
+                        <div class="content-group">
+                            <field name="myndaris_calculator_retention" class="oe_inline"/> months
+                        </div>
+                        <div class="mt8">
+                            <button type="action" name="%(myndaris_calculator.calculator_action)d"
+                                    string="Create and edit the calculators" class="btn-link" icon="oi-arrow-right"/>
+                        </div>
+                    </setting>
+                    <setting id="myndaris_calculator_credit_setting"
+                             help="If you like this free module, you can thank its maker with a small link under the calculators. It is optional.">
+                        <field name="myndaris_calculator_credit"/>
+                    </setting>
+                </block>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

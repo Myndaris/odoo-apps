@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- What the visitor sees now, from the values of `_get_visitor_values`. The styles hide the form
+         or the results according to `data-view`. -->
+    <template id="poll_content" name="Poll Content">
+        <p t-if="not is_visible" class="alert alert-info">
+            Only you can see this poll: it is not published on this website yet.
+        </p>
+        <div class="o_myndaris_poll_body" t-att-data-view="'form' if can_vote else 'results'">
+            <h1 t-if="is_page" class="o_myndaris_poll_question h2" t-out="poll.name"/>
+            <h3 t-else="" class="o_myndaris_poll_question h4" t-out="poll.name"/>
+            <div t-if="poll.description" class="o_myndaris_poll_description" t-out="poll.description"/>
+
+            <div class="o_myndaris_poll_status" role="status" tabindex="-1">
+                <p t-if="vote and not can_change" class="o_myndaris_poll_thanks">Thank you! Your vote has been counted.</p>
+                <p t-if="can_change" class="o_myndaris_poll_thanks">Thank you! Your vote has been counted. You can still change it.</p>
+                <p t-if="has_voted and not vote">A vote from this device, or from a similar one on the same connection, has already been counted today.</p>
+                <p t-if="has_voted and not show_results and poll.results_visibility == 'closed'">The results will be shown here when the poll closes.</p>
+                <p t-if="poll.state == 'closed'"><strong>This poll is closed.</strong></p>
+                <p t-if="poll.state == 'scheduled'">
+                    <strong>Voting opens on</strong>
+                    <time t-att-datetime="dates['date_open']['iso']" t-out="dates['date_open']['text']"/>
+                </p>
+            </div>
+
+            <ul t-if="poll.state == 'scheduled'" class="o_myndaris_poll_preview">
+                <li t-foreach="poll.option_ids" t-as="option" t-out="option.name"/>
+            </ul>
+
+            <form t-if="can_vote or can_change" class="o_myndaris_poll_form"
+                  t-att-data-max="poll.multiple and poll.max_choices or None">
+                <fieldset>
+                    <legend class="visually-hidden" t-out="poll.name"/>
+                    <p t-if="hint" class="o_myndaris_poll_note" t-out="hint"/>
+                    <div t-attf-class="o_myndaris_poll_options #{'o_myndaris_poll_cards' if has_images else ''}">
+                        <label t-foreach="poll.option_ids" t-as="option" class="o_myndaris_poll_option">
+                            <t t-call="myndaris_poll.poll_option_image"/>
+                            <span class="o_myndaris_poll_choice">
+                                <input t-att-type="'checkbox' if poll.multiple else 'radio'" class="form-check-input"
+                                       name="myndaris_poll_option" autocomplete="off" t-att-value="option.id"
+                                       t-att-checked="'checked' if option in vote.option_ids else None"/>
+                                <span t-out="option.name"/>
+                            </span>
+                        </label>
+                    </div>
+                </fieldset>
+                <p class="o_myndaris_poll_error alert alert-danger" role="alert" hidden="hidden"
+                   t-att-data-default-text="offline_text" t-att-data-empty-text="empty_text"/>
+                <div class="o_myndaris_poll_actions">
+                    <button type="submit" class="btn btn-primary" t-att-disabled="None if is_ready else 'disabled'">Vote</button>
+                    <button t-if="can_vote and show_results" type="button" class="btn btn-link" data-show="results" t-att-disabled="None if is_ready else 'disabled'">See the results</button>
+                    <button t-if="can_change" type="button" class="btn btn-link" data-show="results" t-att-disabled="None if is_ready else 'disabled'">Keep my vote</button>
+                </div>
+            </form>
+
+            <div t-if="show_results" class="o_myndaris_poll_results">
+                <ul t-attf-class="o_myndaris_poll_bars #{'o_myndaris_poll_cards' if has_images else ''}">
+                    <li t-foreach="results" t-as="result" t-att-data-option-id="result['id']"
+                        t-attf-class="o_myndaris_poll_result #{'o_myndaris_poll_best' if result['is_best'] else ''}">
+                        <t t-set="option" t-value="poll.option_ids[result_index]"/>
+                        <t t-call="myndaris_poll.poll_option_image"/>
+                        <div class="o_myndaris_poll_line">
+                            <span class="o_myndaris_poll_name">
+                                <span t-out="option.name"/>
+                                <small t-if="option in vote.option_ids" class="o_myndaris_poll_mine">Your vote</small>
+                            </span>
+                            <strong class="o_myndaris_poll_percentage" t-out="result['percentage_text']"/>
+                        </div>
+                        <div class="o_myndaris_poll_track" aria-hidden="true">
+                            <div class="o_myndaris_poll_bar" t-attf-style="--o-myndaris-poll-value: #{result['percentage']}%"/>
+                        </div>
+                        <small t-if="poll.show_votes" class="o_myndaris_poll_votes" t-out="result['votes_text']"/>
+                    </li>
+                </ul>
+                <p t-if="total_text" class="o_myndaris_poll_note o_myndaris_poll_total" t-out="total_text"/>
+            </div>
+            <div t-if="can_change or (can_vote and show_results)" class="o_myndaris_poll_actions o_myndaris_poll_results_actions">
+                <button t-if="can_change" type="button" class="btn btn-outline-primary" data-show="form" t-att-disabled="None if is_ready else 'disabled'">Change my vote</button>
+                <button t-if="can_vote" type="button" class="btn btn-primary" data-show="form" t-att-disabled="None if is_ready else 'disabled'">Go back to vote</button>
+            </div>
+
+            <div t-if="poll.state == 'open' or show_credit" class="o_myndaris_poll_footer">
+                <p t-if="poll.state == 'open' and poll.date_close" class="o_myndaris_poll_note">
+                    Voting closes on
+                    <time t-att-datetime="dates['date_close']['iso']" t-out="dates['date_close']['text']"/>
+                </p>
+                <details t-if="poll.state == 'open'" class="o_myndaris_poll_note">
+                    <summary>How votes are counted</summary>
+                    <p>Your vote is anonymous. When you vote, a random mark is kept in this browser so that you only vote once and can see your answer again. It is only used for this poll.</p>
+                    <p t-if="poll.one_per_device or poll.connection_limit">To stop repeated and automatic votes, a code calculated from your internet address and your type of browser is kept with your vote. It is different for each poll, and your address itself is not stored. The code and the secret used to calculate it are deleted the next day, and after that nobody can find out the address from it.</p>
+                </details>
+                <small t-if="show_credit" class="o_myndaris_poll_credit"><a href="https://myndaris.com/" target="_blank" rel="nofollow noopener">Powered by Myndaris</a></small>
+            </div>
+        </div>
+    </template>
+
+    <template id="poll_option_image" name="Poll Answer Picture">
+        <span t-if="has_images" class="o_myndaris_poll_picture">
+            <img t-if="option.with_context(bin_size=True).image_512" alt="" loading="lazy"
+                 t-attf-src="/myndaris_poll/image/#{option.id}?unique=#{int(option.write_date.timestamp())}"/>
+        </span>
+    </template>
+
+    <!-- Only for the people who can edit the polls. -->
+    <template id="poll_missing" name="Poll Not Chosen">
+        <p class="alert alert-info">Only you can see this message: choose a poll in the options of this block.</p>
+    </template>
+
+    <template id="poll_page" name="Poll Page">
+        <t t-call="website.layout">
+            <div id="wrap">
+                <div class="oe_structure" id="oe_structure_myndaris_poll_top"/>
+                <section class="container py-5">
+                    <div class="o_myndaris_poll o_myndaris_poll_framed o_myndaris_poll_centered" t-att-data-poll-id="poll.id"
+                         data-is-page="1" t-att-data-key="key">
+                        <div class="o_myndaris_poll_content"><t t-call="myndaris_poll.poll_content"/></div>
+                    </div>
+                </section>
+                <div class="oe_structure" id="oe_structure_myndaris_poll_bottom"/>
+            </div>
+        </t>
+    </template>
+
+    <!-- The styles are those of the website, but without its scripts, so that it loads fast. -->
+    <template id="poll_embed" name="Poll for Other Websites">
+        <html t-att-lang="(request.env.lang or 'en_US').replace('_', '-')">
+            <head>
+                <meta charset="utf-8"/>
+                <meta name="viewport" content="width=device-width, initial-scale=1"/>
+                <meta name="robots" content="noindex"/>
+                <title t-out="poll.name"/>
+                <t t-call-assets="web.assets_frontend" t-js="false"/>
+                <t t-call-assets="myndaris_poll.assets_embed" t-css="false"/>
+            </head>
+            <body class="o_myndaris_poll_embed">
+                <div class="o_myndaris_poll o_myndaris_poll_framed" t-att-data-poll-id="poll.id"
+                     t-att-data-key="key" t-att-data-url-prefix="url_prefix">
+                    <div class="o_myndaris_poll_content"><t t-call="myndaris_poll.poll_content"/></div>
+                    <a class="o_myndaris_poll_source" t-att-href="poll.website_url" target="_blank" t-out="website_name"/>
+                </div>
+            </body>
+        </html>
+    </template>
+
+</odoo>
