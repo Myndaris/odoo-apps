@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="download_category_view_list" model="ir.ui.view">
+        <field name="name">myndaris.download.category.view.list</field>
+        <field name="model">myndaris.download.category</field>
+        <field name="arch" type="xml">
+            <list editable="bottom">
+                <field name="sequence" widget="handle"/>
+                <field name="name" placeholder="e.g. Manuals"/>
+                <field name="description" placeholder="e.g. Installation and use of all our machines"/>
+                <field name="website_id" options="{'no_create': True}" groups="website.group_multi_website"/>
+                <field name="document_count" string="Documents" width="110px"/>
+                <button name="action_view_documents" type="object" string="See Documents" class="btn-link" invisible="not id"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="download_category_view_search" model="ir.ui.view">
+        <field name="name">myndaris.download.category.view.search</field>
+        <field name="model">myndaris.download.category</field>
+        <field name="arch" type="xml">
+            <search string="Search Categories">
+                <field name="name"/>
+                <filter name="inactive" string="Archived" domain="[('active', '=', False)]"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="download_category_action" model="ir.actions.act_window">
+        <field name="name">Download Categories</field>
+        <field name="res_model">myndaris.download.category</field>
+        <field name="view_mode">list</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Create your first category</p>
+            <p>For example: Manuals, Catalogs, Certificates. The order of this list is the one of the website, and visitors only see the categories that have documents.</p>
+        </field>
+    </record>
+
+</odoo>

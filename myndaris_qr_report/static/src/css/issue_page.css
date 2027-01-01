@@ -1,0 +1,626 @@
+/* The color of the company arrives in --issue-color: white text can always be read on it. */
+.o_issue *,
+.o_issue *::before,
+.o_issue *::after {
+    box-sizing: border-box;
+}
+
+.o_issue [hidden] {
+    display: none !important;
+}
+
+html:has(.o_issue) {
+    -webkit-text-size-adjust: 100%;
+}
+
+body.o_issue {
+    margin: 0;
+    background: #eef2f1;
+    color: #1b2528;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 17px;
+    line-height: 1.45;
+}
+
+.o_issue_page {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.o_issue a {
+    color: var(--issue-color);
+}
+
+.o_issue :focus-visible {
+    outline: 3px solid #1b2528;
+    outline-offset: 2px;
+    box-shadow: 0 0 0 2px #fff;
+}
+
+.o_issue_icon {
+    flex: none;
+    width: 28px;
+    height: 28px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* Header */
+.o_issue_header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    min-height: 60px;
+    padding: 10px 20px;
+    background: #fff;
+}
+
+.o_issue_brand img {
+    display: block;
+    max-width: 190px;
+    max-height: 38px;
+}
+
+.o_issue_languages {
+    position: relative;
+    flex: none;
+    font-size: 15px;
+}
+
+.o_issue_languages summary {
+    padding: 8px 12px;
+    border: 1px solid #b9c5c2;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.o_issue_languages ul {
+    position: absolute;
+    z-index: 5;
+    inset-inline-end: 0;
+    margin: 4px 0 0;
+    padding: 6px 0;
+    min-width: 170px;
+    list-style: none;
+    background: #fff;
+    border: 1px solid #b9c5c2;
+    border-radius: 8px;
+    box-shadow: 0 8px 24px rgba(27, 37, 40, 0.16);
+}
+
+.o_issue_languages a {
+    display: block;
+    padding: 10px 16px;
+    color: #1b2528;
+    text-decoration: none;
+}
+
+.o_issue_languages a:hover,
+.o_issue_languages a[aria-current] {
+    background: #eef2f1;
+    font-weight: 600;
+}
+
+/* Content */
+.o_issue_main {
+    flex: 1;
+    width: 100%;
+}
+
+.o_issue_intro {
+    padding: 22px 20px 26px;
+    background: var(--issue-color);
+    color: #fff;
+}
+
+.o_issue_eyebrow {
+    margin: 0 0 2px;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.o_issue_intro h1 {
+    margin: 0;
+    font-size: 27px;
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+}
+
+.o_issue_text {
+    margin: 10px 0 0;
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+}
+
+.o_issue_emergency {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 16px 0 0;
+    padding: 10px 14px;
+    background: #fff3d1;
+    color: #5c3a00;
+    border-radius: 10px;
+    font-weight: 600;
+}
+
+.o_issue_done {
+    display: inline-flex;
+    margin: 0 0 12px;
+    padding: 12px;
+    background: #fff;
+    color: var(--issue-color);
+    border-radius: 50%;
+}
+
+.o_issue_done .o_issue_icon {
+    width: 36px;
+    height: 36px;
+    stroke-width: 2.6;
+}
+
+.o_issue_form {
+    padding: 20px;
+}
+
+.o_issue_form fieldset {
+    margin: 0 0 22px;
+    padding: 0;
+    border: 0;
+    min-width: 0;
+}
+
+.o_issue_form legend,
+.o_issue_legend,
+.o_issue_form .o_issue_field > label,
+.o_issue_contact summary {
+    margin: 0 0 8px;
+    padding: 0;
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.o_issue_legend {
+    margin-top: 22px;
+}
+
+.o_issue_optional {
+    margin-inline-start: 4px;
+    font-size: 15px;
+    font-weight: 400;
+    color: #55636a;
+}
+
+.o_issue_hint {
+    margin: 0 0 10px;
+    font-size: 15px;
+    color: #55636a;
+}
+
+/* Quick options */
+.o_issue_options {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.o_issue_option {
+    position: relative;
+    display: block;
+}
+
+.o_issue_option input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+}
+
+.o_issue_tile {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 6px;
+    height: 100%;
+    min-height: 92px;
+    padding: 12px 14px;
+    background: #fff;
+    border: 2px solid #c6d1ce;
+    border-radius: 12px;
+    font-weight: 600;
+    line-height: 1.25;
+    overflow-wrap: break-word;
+    transition: border-color 0.15s, background-color 0.15s;
+}
+
+.o_issue_tile .o_issue_icon {
+    color: var(--issue-color);
+}
+
+.o_issue_option input:hover + .o_issue_tile {
+    border-color: var(--issue-color);
+}
+
+.o_issue_option input:checked + .o_issue_tile {
+    background: var(--issue-color);
+    border-color: var(--issue-color);
+    color: #fff;
+}
+
+.o_issue_option input:checked + .o_issue_tile .o_issue_icon {
+    color: #fff;
+}
+
+.o_issue_option input:focus-visible + .o_issue_tile {
+    outline: 3px solid #1b2528;
+    outline-offset: 2px;
+}
+
+.o_issue_options_reported {
+    grid-template-columns: minmax(0, 1fr);
+}
+
+.o_issue_option_reported .o_issue_tile {
+    flex-direction: row;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 14px;
+    min-height: 72px;
+    background: #fff8e3;
+    border-color: #d9a514;
+}
+
+.o_issue_me_too {
+    display: block;
+    margin-top: 2px;
+    font-size: 15px;
+}
+
+/* Fields */
+.o_issue_field {
+    margin: 0 0 22px;
+}
+
+.o_issue_field > label {
+    display: block;
+}
+
+.o_issue_form textarea,
+.o_issue_form input[type="text"],
+.o_issue_form input[type="email"],
+.o_issue_form input[type="tel"] {
+    display: block;
+    width: 100%;
+    padding: 12px 14px;
+    background: #fff;
+    border: 1px solid #7d8b90;
+    border-radius: 10px;
+    color: inherit;
+    font: inherit;
+}
+
+.o_issue_form textarea {
+    resize: vertical;
+}
+
+.o_issue_form [aria-invalid="true"] {
+    border: 2px solid #b42318;
+}
+
+.o_issue_error {
+    margin: 0 0 8px;
+    color: #a11b12;
+    font-weight: 600;
+}
+
+.o_issue_alert {
+    margin: 0 0 20px;
+    padding: 12px 16px;
+    background: #fdecea;
+    border-inline-start: 5px solid #b42318;
+    border-radius: 8px;
+    color: #7a1710;
+    font-weight: 600;
+}
+
+.o_issue_trap {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+}
+
+/* Photos */
+.o_issue_photo_list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.o_issue_photo {
+    position: relative;
+}
+
+.o_issue_photo img {
+    display: block;
+    width: 92px;
+    height: 92px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.o_issue_photo button {
+    position: absolute;
+    top: -8px;
+    inset-inline-end: -8px;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    background: #1b2528;
+    border: 2px solid #fff;
+    border-radius: 50%;
+    color: #fff;
+    font-size: 19px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.o_issue_photo_button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    min-height: 56px;
+    margin-bottom: 8px;
+    background: #fff;
+    border: 2px dashed #7d8b90;
+    border-radius: 12px;
+    color: inherit;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.o_issue_photo_button .o_issue_icon {
+    color: var(--issue-color);
+}
+
+.o_issue_contact {
+    margin: 0 0 22px;
+    padding: 14px 16px;
+    background: #fff;
+    border: 1px solid #c6d1ce;
+    border-radius: 12px;
+}
+
+.o_issue_contact summary {
+    margin: 0;
+    font-size: 17px;
+    cursor: pointer;
+}
+
+.o_issue_contact[open] summary {
+    margin-bottom: 8px;
+}
+
+.o_issue_contact .o_issue_field {
+    margin-bottom: 14px;
+}
+
+.o_issue_form .o_issue_contact .o_issue_field > label {
+    margin-bottom: 4px;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+/* Buttons */
+.o_issue_send {
+    position: sticky;
+    bottom: 0;
+    z-index: 2;
+    margin: 0 -20px;
+    padding: 12px 20px calc(12px + env(safe-area-inset-bottom));
+    background: linear-gradient(rgba(238, 242, 241, 0), #eef2f1 14px);
+}
+
+.o_issue_button {
+    display: block;
+    width: 100%;
+    min-height: 56px;
+    padding: 12px 20px;
+    background: var(--issue-color);
+    border: 2px solid var(--issue-color);
+    border-radius: 12px;
+    color: #fff;
+    font: inherit;
+    font-size: 19px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.o_issue_button_light {
+    background: #fff;
+    color: var(--issue-color);
+}
+
+.o_issue_sending,
+.o_issue_button.is-sending > span:first-child {
+    display: none;
+}
+
+.o_issue_button.is-sending .o_issue_sending {
+    display: inline;
+}
+
+.o_issue_button.is-sending {
+    opacity: 0.75;
+    cursor: progress;
+}
+
+.o_issue_link {
+    padding: 8px 0;
+    background: none;
+    border: 0;
+    color: var(--issue-color);
+    font: inherit;
+    text-align: start;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+.o_issue_copied {
+    display: block;
+    margin-top: 8px;
+    font-weight: 600;
+}
+
+/* Follow the repair */
+.o_issue_steps {
+    margin: 4px 0 24px;
+    padding: 0;
+    list-style: none;
+}
+
+.o_issue_steps li {
+    position: relative;
+    min-height: 62px;
+    padding-inline-start: 46px;
+    color: #55636a;
+}
+
+.o_issue_steps li:last-child {
+    min-height: 32px;
+}
+
+.o_issue_steps li::before {
+    content: "";
+    position: absolute;
+    inset-inline-start: 0;
+    top: 0;
+    z-index: 1;
+    width: 28px;
+    height: 28px;
+    background: #fff;
+    border: 3px solid #9fadb0;
+    border-radius: 50%;
+}
+
+.o_issue_steps li:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    inset-inline-start: 12px;
+    top: 26px;
+    bottom: -2px;
+    width: 4px;
+    background: #cbd5d3;
+}
+
+.o_issue_steps li.is-done {
+    color: #1b2528;
+}
+
+.o_issue_steps li.is-done::before {
+    background: var(--issue-color);
+    border-color: var(--issue-color);
+}
+
+.o_issue_steps li.is-done:has(+ .is-done)::after {
+    background: var(--issue-color);
+}
+
+.o_issue_steps strong,
+.o_issue_steps span {
+    display: block;
+}
+
+.o_issue_steps span {
+    font-size: 15px;
+    color: #55636a;
+}
+
+.o_issue_share {
+    margin: 0 0 18px;
+}
+
+/* Footer */
+.o_issue_footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px 20px;
+    padding: 14px 20px 22px;
+    font-size: 14px;
+}
+
+.o_issue_footer:empty {
+    display: none;
+}
+
+.o_issue .o_issue_footer a {
+    color: #46545a;
+}
+
+@media (min-width: 860px) {
+    .o_issue_header,
+    .o_issue_footer {
+        padding-inline: max(40px, calc((100% - 1052px) / 2));
+    }
+
+    .o_issue_main {
+        display: grid;
+        grid-template-columns: minmax(0, 400px) minmax(0, 620px);
+        align-content: start;
+        gap: 32px;
+        max-width: 1132px;
+        margin: 0 auto;
+        padding: 32px 40px;
+    }
+
+    .o_issue_intro {
+        align-self: start;
+        padding: 32px 30px 36px;
+        border-radius: 18px;
+    }
+
+    .o_issue_intro:only-child {
+        grid-column: 1 / -1;
+        justify-self: center;
+        max-width: 620px;
+    }
+
+    .o_issue_intro h1 {
+        font-size: 34px;
+    }
+
+    .o_issue_form {
+        padding: 0;
+    }
+
+    .o_issue_form .o_issue_options:not(.o_issue_options_reported) {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .o_issue_send {
+        position: static;
+        margin: 0;
+        padding: 0;
+        background: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .o_issue_tile {
+        transition: none;
+    }
+}

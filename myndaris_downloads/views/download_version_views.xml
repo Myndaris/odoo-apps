@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="download_version_view_form" model="ir.ui.view">
+        <field name="name">myndaris.download.version.view.form</field>
+        <field name="model">myndaris.download.version</field>
+        <field name="arch" type="xml">
+            <form string="Document Version">
+                <sheet>
+                    <group>
+                        <field name="document_id" invisible="1"/>
+                        <field name="filename" invisible="1"/>
+                        <field name="file" filename="filename"/>
+                        <field name="name" placeholder="e.g. 2.1"/>
+                        <field name="date"/>
+                        <field name="notes" placeholder="e.g. New chapter about the yearly maintenance"/>
+                    </group>
+                    <p class="text-muted mb-0">The link to the document does not change: from now on it gives this file. The previous versions are kept.</p>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+</odoo>

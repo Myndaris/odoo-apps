@@ -1,0 +1,346 @@
+// Quick order page: the form, the cards beside it and the sheet to print.
+.o_myndaris_quick_order {
+    .o_mqo_grid {
+        display: grid;
+        grid-template-columns: 1.5rem minmax(9rem, 13rem) minmax(0, 1fr) 8rem 5.5rem 2rem;
+        gap: 0 .75rem;
+        align-items: start;
+        padding: .625rem 1rem;
+    }
+
+    .o_mqo_head {
+        padding-bottom: .5rem;
+        border-bottom: 1px solid $border-color;
+        background-color: rgba($black, .03);
+    }
+
+    .o_mqo_row {
+        border-left: 3px solid transparent;
+
+        & + .o_mqo_row {
+            border-top: 1px solid $border-color;
+        }
+
+        &[data-status="ok"] {
+            border-left-color: $success;
+        }
+
+        &[data-status="choose"],
+        &[data-status="configure"] {
+            border-left-color: $warning;
+        }
+
+        &[data-status="not_found"],
+        &[data-status="unavailable"] {
+            border-left-color: $danger;
+        }
+
+        &.o_mqo_checking .o_mqo_product,
+        &.o_mqo_checking .o_mqo_amount {
+            opacity: .5;
+        }
+    }
+
+    .o_mqo_rows.o_mqo_only_pending .o_mqo_row:is([data-status="ok"], :not([data-status])) {
+        display: none;
+    }
+
+    // The steps and the cross only make sense once there is something written.
+    .o_mqo_row:not(.o_mqo_filled) :is(.o_mqo_less, .o_mqo_plus, .o_mqo_remove) {
+        visibility: hidden;
+    }
+
+    .o_mqo_row:not(.o_mqo_filled) .o_mqo_units {
+        border-radius: $border-radius !important;
+    }
+
+    // Quiet buttons: the color of the shop is for the important ones.
+    .o_mqo_button {
+        border-color: $border-color;
+        color: inherit;
+
+        &:hover,
+        &:focus-visible,
+        &:active {
+            border-color: currentColor;
+            background-color: rgba($black, .05);
+            color: inherit;
+        }
+    }
+
+    .o_mqo_number,
+    .o_mqo_amount {
+        line-height: 2.375rem;
+    }
+
+    .o_mqo_amount {
+        white-space: nowrap;
+    }
+
+    .o_mqo_search {
+        position: relative;
+    }
+
+    .o_mqo_suggestions {
+        position: absolute;
+        z-index: $zindex-dropdown;
+        top: 100%;
+        left: 0;
+        width: 24rem;
+        max-width: calc(100vw - 4rem);
+        max-height: 22rem;
+        overflow-y: auto;
+        margin-top: .25rem;
+        border: 1px solid $border-color;
+        border-radius: $border-radius;
+        background-color: $body-bg;
+        color: $body-color;
+    }
+
+    .o_mqo_suggestion {
+        display: flex;
+        gap: .625rem;
+        align-items: center;
+        padding: .375rem .625rem;
+        cursor: pointer;
+        line-height: 1.25;
+
+        &:hover,
+        &[aria-selected="true"] {
+            background-color: rgba($primary, .12);
+        }
+    }
+
+    .o_mqo_suggestion img,
+    .o_mqo_usual_item img,
+    .o_mqo_image {
+        flex: none;
+        border-radius: $border-radius-sm;
+        background-color: $white;
+        object-fit: contain;
+    }
+
+    .o_mqo_product {
+        display: flex;
+        gap: .625rem;
+        align-items: flex-start;
+        min-height: 2.375rem;
+        line-height: 1.3;
+    }
+
+    .o_mqo_details {
+        flex: 1;
+        min-width: 0;
+        overflow-wrap: anywhere;
+    }
+
+    .o_mqo_name,
+    .o_mqo_usual_name,
+    .o_mqo_list_name {
+        font-weight: 600;
+    }
+
+    .o_mqo_name,
+    .o_mqo_usual_name {
+        display: block;
+        text-decoration: none;
+
+        &:hover,
+        &:focus-visible {
+            text-decoration: underline;
+        }
+    }
+
+    // Dark enough on white and on light cards.
+    .o_mqo_stock,
+    .o_mqo_notes {
+        color: #8A4B00;
+    }
+
+    .o_mqo_message {
+        color: #B02A37;
+
+        a {
+            color: inherit;
+            text-decoration: underline;
+        }
+    }
+
+    .o_mqo_row[data-status="choose"] .o_mqo_message,
+    .o_mqo_row[data-status="configure"] .o_mqo_message {
+        color: #8A4B00;
+    }
+
+    .o_mqo_quantity {
+        .btn {
+            padding-inline: .5rem;
+            line-height: 1;
+        }
+
+        .o_mqo_units {
+            min-width: 2.75rem;
+            padding-inline: .25rem;
+        }
+    }
+
+    .o_mqo_remove {
+        padding: .4rem .25rem;
+    }
+
+    .o_mqo_result:focus {
+        outline: 0;
+    }
+
+    .o_mqo_result_details ul {
+        max-height: 16rem;
+        overflow-y: auto;
+    }
+
+    .o_mqo_example_table {
+        flex: none;
+        width: auto;
+
+        td {
+            white-space: nowrap;
+            padding-inline: .75rem;
+            background-color: transparent;
+        }
+    }
+
+    .o_mqo_usual_products {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(19rem, 1fr));
+        gap: .75rem;
+    }
+
+    .o_mqo_usual_item {
+        flex-direction: row;
+        gap: .75rem;
+        align-items: center;
+        padding: .625rem .75rem;
+        line-height: 1.3;
+    }
+
+    .o_mqo_list_actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0 .75rem;
+        align-items: center;
+    }
+
+    .o_mqo_file {
+        cursor: pointer;
+
+        &:focus-within {
+            outline: 2px solid $primary;
+            outline-offset: 2px;
+        }
+    }
+
+    &.o_mqo_busy .o_mqo_app {
+        cursor: progress;
+    }
+
+    .o_mqo_rows[inert] {
+        opacity: .6;
+    }
+
+    .o_mqo_sheet {
+        display: none;
+    }
+
+    .o_mqo_bar {
+        position: sticky;
+        z-index: $zindex-sticky;
+        bottom: 0;
+        display: flex;
+        gap: 1rem;
+        align-items: center;
+        justify-content: space-between;
+        margin: 1rem calc(var(--gutter-x, 1.5rem) * -.5) 0;
+        padding: .625rem 1rem;
+        border-top: 1px solid $border-color;
+        background-color: $body-bg;
+        line-height: 1.2;
+    }
+
+    @include media-breakpoint-up(lg) {
+        .o_mqo_bar {
+            display: none;
+        }
+
+        .o_mqo_side {
+            position: sticky;
+            top: 1rem;
+        }
+    }
+
+    @include media-breakpoint-down(md) {
+        .o_mqo_grid {
+            grid-template-columns: minmax(0, 1fr) auto 2rem;
+            gap: .5rem .75rem;
+            padding: .75rem;
+        }
+
+        .o_mqo_head,
+        .o_mqo_number {
+            display: none;
+        }
+
+        .o_mqo_search {
+            grid-column: 1 / 3;
+        }
+
+        .o_mqo_remove {
+            grid-area: 1 / 3;
+        }
+
+        .o_mqo_product {
+            grid-column: 1 / -1;
+            min-height: 0;
+        }
+
+        .o_mqo_row:not([data-status]) .o_mqo_product,
+        .o_mqo_row:not(.o_mqo_filled) :is(.o_mqo_quantity, .o_mqo_amount) {
+            display: none;
+        }
+
+        .o_mqo_quantity {
+            width: 9rem;
+        }
+
+        .o_mqo_amount {
+            grid-column: 2 / -1;
+        }
+    }
+}
+
+// Only the sheet goes to the printer.
+@media print {
+    .o_mqo_page {
+        header, footer, .oe_structure,
+        .o_myndaris_quick_order_page h1,
+        .o_myndaris_quick_order_page h1 + p,
+        .o_mqo_credit,
+        .o_mqo_app,
+        .o_mqo_bar {
+            display: none !important;
+        }
+
+        .o_myndaris_quick_order .o_mqo_sheet {
+            display: block;
+        }
+
+        .o_mqo_sheet tbody td {
+            height: 2rem;
+        }
+
+        .o_mqo_sheet th:nth-child(2) {
+            width: 50%;
+        }
+
+        .o_mqo_sheet_blank p {
+            display: none;
+        }
+    }
+}

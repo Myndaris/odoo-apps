@@ -1,0 +1,15 @@
+.o_myndaris_qr_photo {
+    width: 136px;
+    height: 102px;
+    object-fit: cover;
+}
+
+/* A QR code must be square, with a white margin also in dark mode. */
+.o_myndaris_qr_code img {
+    box-sizing: border-box;
+    width: 84px !important;
+    height: 84px !important;
+    padding: 4px;
+    background: #fff;
+    object-fit: contain;
+}

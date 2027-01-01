@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="create_points_view_form" model="ir.ui.view">
+        <field name="name">myndaris.qr.point.wizard.form</field>
+        <field name="model">myndaris.qr.point.wizard</field>
+        <field name="arch" type="xml">
+            <form>
+                <group>
+                    <field name="source" widget="radio" options="{'horizontal': true}"/>
+                    <field name="kind_id" options="{'no_quick_create': True}"/>
+                    <field name="maintenance_team_id" invisible="not asks_team" options="{'no_create': True}" placeholder="The first team of the company"/>
+                    <field name="asks_team" invisible="1"/>
+                    <field name="company_id" groups="base.group_multi_company" options="{'no_create': True}"/>
+                    <field name="places" invisible="source != 'places'" placeholder="One name in each line, for example:&#10;Room 101&#10;Room 102&#10;Car park"/>
+                </group>
+                <field name="repeated_count" invisible="1"/>
+                <div class="alert alert-info" role="status" invisible="source != 'equipment' or not repeated_count">
+                    Equipment that already has a QR code and is left out: <field name="repeated_count" class="d-inline"/>
+                </div>
+                <field name="equipment_ids" invisible="source != 'equipment'" nolabel="1" options="{'no_create': True}">
+                    <list>
+                        <field name="name"/>
+                        <field name="category_id"/>
+                        <field name="maintenance_team_id"/>
+                    </list>
+                </field>
+                <footer>
+                    <button name="action_create_points" type="object" string="Create QR Codes" class="btn-primary" data-hotkey="q"/>
+                    <button special="cancel" string="Discard" class="btn-secondary" data-hotkey="x"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_create_points" model="ir.actions.act_window">
+        <field name="name">Create QR Report Points</field>
+        <field name="res_model">myndaris.qr.point.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <record id="action_create_points_from_equipment" model="ir.actions.act_window">
+        <field name="name">Create QR Codes to Report Problems</field>
+        <field name="res_model">myndaris.qr.point.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="binding_model_id" ref="maintenance.model_maintenance_equipment"/>
+        <field name="binding_view_types">list,kanban</field>
+        <field name="groups_id" eval="[(4, ref('maintenance.group_equipment_manager'))]"/>
+    </record>
+
+</odoo>

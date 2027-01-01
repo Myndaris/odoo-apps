@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="glossary_import_view_form" model="ir.ui.view">
+        <field name="name">myndaris.glossary.import.form</field>
+        <field name="model">myndaris.glossary.import</field>
+        <field name="arch" type="xml">
+            <form string="Import from CSV">
+                <field name="is_done" invisible="1"/>
+                <div invisible="is_done">
+                    <p>Write your terms in a spreadsheet, one in each row, and save it as CSV. The first row has the names of the columns:</p>
+                    <ul>
+                        <li><strong>term</strong> and <strong>definition</strong>: required.</li>
+                        <li><strong>synonyms</strong>, <strong>categories</strong> and <strong>related</strong>: optional, separated by commas.</li>
+                        <li><strong>text</strong>: optional, the full text of the page.</li>
+                    </ul>
+                    <p><a href="/myndaris_glossary/static/example/glossary-example.csv" download="glossary-example.csv">Download the example file</a></p>
+                    <group>
+                        <field name="filename" invisible="1"/>
+                        <field name="file" filename="filename" options="{'accepted_file_extensions': '.csv,.txt'}"/>
+                        <field name="has_languages" invisible="1"/>
+                        <field name="lang_id" options="{'no_create': True, 'no_open': True}" invisible="not has_languages"/>
+                        <field name="website_id" options="{'no_create': True}" placeholder="All websites" groups="website.group_multi_website"/>
+                        <field name="update_existing"/>
+                        <field name="publish"/>
+                    </group>
+                    <p class="text-muted" invisible="not has_languages">To import translations, add a column called <strong>original</strong> with the name of the term in the main language of your website. The name, the definition and the synonyms of that row are saved in the language of the file.</p>
+                </div>
+                <div invisible="not is_done">
+                    <group>
+                        <field name="created_count" string="New terms"/>
+                        <field name="updated_count" string="Updated terms"/>
+                    </group>
+                    <div class="alert alert-warning" role="status" invisible="not notes">
+                        <field name="notes" nolabel="1"/>
+                    </div>
+                </div>
+                <footer invisible="is_done">
+                    <button name="action_import" type="object" string="Import" class="btn-primary" data-hotkey="q"/>
+                    <button special="cancel" string="Cancel" class="btn-secondary" data-hotkey="x"/>
+                </footer>
+                <footer invisible="not is_done">
+                    <button name="%(myndaris_glossary.glossary_term_action)d" type="action" string="See the terms" class="btn-primary" data-hotkey="q"/>
+                    <button special="cancel" string="Close" class="btn-secondary" data-hotkey="x"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+</odoo>

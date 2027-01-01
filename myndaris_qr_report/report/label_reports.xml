@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="paperformat_labels" model="report.paperformat">
+        <field name="name">QR Problem Report: A4 without margins</field>
+        <field name="format">A4</field>
+        <field name="orientation">Portrait</field>
+        <field name="margin_top">0</field>
+        <field name="margin_bottom">0</field>
+        <field name="margin_left">0</field>
+        <field name="margin_right">0</field>
+        <field name="header_spacing">0</field>
+        <field name="dpi">96</field>
+        <field name="disable_shrinking" eval="True"/>
+    </record>
+
+    <record id="paperformat_sticker" model="report.paperformat">
+        <field name="name">QR Problem Report: 50 x 50 mm label</field>
+        <field name="format">custom</field>
+        <field name="page_width">50</field>
+        <field name="page_height">50</field>
+        <field name="orientation">Portrait</field>
+        <field name="margin_top">0</field>
+        <field name="margin_bottom">0</field>
+        <field name="margin_left">0</field>
+        <field name="margin_right">0</field>
+        <field name="header_spacing">0</field>
+        <field name="dpi">96</field>
+        <field name="disable_shrinking" eval="True"/>
+    </record>
+
+    <record id="action_report_labels" model="ir.actions.report">
+        <field name="name">QR Labels</field>
+        <field name="model">myndaris.qr.label.wizard</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">myndaris_qr_report.report_labels</field>
+        <field name="print_report_name">'QR labels'</field>
+        <field name="paperformat_id" ref="paperformat_labels"/>
+    </record>
+
+    <record id="action_report_sticker" model="ir.actions.report">
+        <field name="name">QR Labels (Label Printer)</field>
+        <field name="model">myndaris.qr.label.wizard</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">myndaris_qr_report.report_sticker</field>
+        <field name="print_report_name">'QR labels'</field>
+        <field name="paperformat_id" ref="paperformat_sticker"/>
+    </record>
+
+</odoo>

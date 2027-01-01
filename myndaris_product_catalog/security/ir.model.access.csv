@@ -1,0 +1,4 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_myndaris_product_catalog_salesman,myndaris.product.catalog salesman,model_myndaris_product_catalog,sales_team.group_sale_salesman,1,1,1,1
+access_myndaris_product_catalog_line_salesman,myndaris.product.catalog.line salesman,model_myndaris_product_catalog_line,sales_team.group_sale_salesman,1,1,1,1
+access_myndaris_product_catalog_part_system,myndaris.product.catalog.part system,model_myndaris_product_catalog_part,base.group_system,1,0,0,0

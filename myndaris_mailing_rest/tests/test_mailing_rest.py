@@ -338,6 +338,19 @@ class TestMailingRest(MailingRestCommon):
         self.assertEqual(self._left_out(mailing), {self.anna.email})
         self.assertEqual(self._sent_to(mailing), {"felix@example.com"})
 
+    def test_resend_of_the_same_mailing(self):
+        """With the module Resend to Non-Openers, the first mailing does not count for its own resend."""
+        if 'myndaris_resend_source_id' not in self.env['mailing.mailing']._fields:
+            self.skipTest("Resend to Non-Openers is not installed")
+        first = self._create_past(self.contacts, 3)
+        self._create_past(self.ben, 1)
+        resend = self._create_mailing(
+            subject="Second chance", myndaris_resend_source_id=first.id, myndaris_resend_mode='not_opened')
+        self.assertEqual(resend.myndaris_rest_count, 1)
+        self._send(resend)
+        self.assertEqual(self._sent_to(resend), {'anna@example.com', 'carla@example.com', 'dario@example.com'})
+        self.assertEqual(self._left_out(resend), {'ben@example.com'})
+
     def test_wrong_numbers(self):
         for values in ({'myndaris_rest_max': 0}, {'myndaris_rest_days': 0}, {'myndaris_rest_days': 400}):
             with self.subTest(values=values):

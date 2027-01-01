@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.myndaris.glossary</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="website.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//block[@id='website_email_marketing']" position="after">
+                <block title="Glossary" id="myndaris_glossary_settings" invisible="not website_id">
+                    <setting id="myndaris_glossary_manage_setting" string="Your Glossary"
+                             help="It is in the page /glossary of your website.">
+                        <button type="action" name="%(myndaris_glossary.glossary_term_action)d"
+                                string="Create and edit the terms" class="btn-link" icon="oi-arrow-right"/>
+                    </setting>
+                    <setting id="myndaris_glossary_tooltip_setting" help="Without it, they are normal links.">
+                        <field name="myndaris_glossary_tooltip"/>
+                    </setting>
+                    <setting id="myndaris_glossary_links_setting" string="Automatic Links"
+                             help="The first time a term appears in a page, it becomes a link to its definition.">
+                        <div class="content-group">
+                            <div class="mt-2">
+                                <field name="myndaris_glossary_link_pages" class="oe_inline"/>
+                                <label for="myndaris_glossary_link_pages" string="In the website pages"/>
+                            </div>
+                            <div invisible="not myndaris_glossary_has_blog">
+                                <field name="myndaris_glossary_has_blog" invisible="1"/>
+                                <field name="myndaris_glossary_link_posts" class="oe_inline"/>
+                                <label for="myndaris_glossary_link_posts" string="In the blog posts"/>
+                            </div>
+                            <div invisible="not myndaris_glossary_has_shop">
+                                <field name="myndaris_glossary_has_shop" invisible="1"/>
+                                <field name="myndaris_glossary_link_products" class="oe_inline"/>
+                                <label for="myndaris_glossary_link_products" string="In the product descriptions"/>
+                            </div>
+                            <div>
+                                <field name="myndaris_glossary_link_terms" class="oe_inline"/>
+                                <label for="myndaris_glossary_link_terms" string="In the glossary itself"/>
+                            </div>
+                            <div class="mt-2">
+                                <label for="myndaris_glossary_max_links" string="Maximum links in a page" class="me-2"/>
+                                <field name="myndaris_glossary_max_links" class="oe_inline" style="width: 4rem;"/>
+                                <span class="text-muted">(0: no limit)</span>
+                            </div>
+                            <div class="text-muted mt-2">
+                                Visitors see the links. You do not see them while you are logged in as a website editor, so that they are never saved in your content. To see them, open your website in a private window.
+                            </div>
+                        </div>
+                    </setting>
+                    <setting id="myndaris_glossary_excluded_setting" string="Pages without Links"
+                             help="For example, a landing page or the legal notice.">
+                        <field name="myndaris_glossary_excluded_page_ids" widget="many2many_tags" options="{'no_create': True}" placeholder="None"/>
+                    </setting>
+                    <setting id="myndaris_glossary_credit_setting" help="Optional and off by default.">
+                        <field name="myndaris_glossary_credit"/>
+                    </setting>
+                </block>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

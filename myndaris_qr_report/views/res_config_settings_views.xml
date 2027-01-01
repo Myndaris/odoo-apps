@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.form.myndaris.qr.report</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="maintenance.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//app[@name='maintenance']" position="inside">
+                <block title="QR Problem Report" id="myndaris_qr_report_settings">
+                    <setting id="myndaris_qr_emergency_setting" string="Emergency Notice" company_dependent="1"
+                             help="Show at the top of every page what to do in case of danger.">
+                        <field name="myndaris_qr_emergency"/>
+                        <div class="mt8" invisible="not myndaris_qr_emergency">
+                            <label for="myndaris_qr_emergency_text" string="Text" class="o_light_label"/>
+                            <field name="myndaris_qr_emergency_text" class="w-100"/>
+                            <div class="text-muted small" invisible="myndaris_qr_emergency_text">
+                                The box is empty, so people see: <field name="myndaris_qr_emergency_default" class="d-inline fw-bold"/>
+                            </div>
+                        </div>
+                    </setting>
+                    <setting id="myndaris_qr_contact_setting" string="Contact Details" company_dependent="1"
+                             help="Offer people to leave their name and a phone or email address to be told when the problem is solved. It is always optional. Each place can have its own choice.">
+                        <field name="myndaris_qr_contact"/>
+                    </setting>
+                    <setting id="myndaris_qr_retention_setting" string="Automatic Deletion" company_dependent="1"
+                             help="Names, phones, email addresses, texts and photos are deleted this number of days after the problem is solved, or one year after the report if nobody solves it. Write 0 to keep them until you delete them yourself.">
+                        <div class="content-group">
+                            <field name="myndaris_qr_retention_days" class="oe_inline"/> days
+                        </div>
+                    </setting>
+                    <setting id="myndaris_qr_privacy_setting" string="Privacy Policy" company_dependent="1"
+                             help="Address of your privacy policy. It is linked at the foot of every page.">
+                        <field name="myndaris_qr_privacy_url" class="w-100" placeholder="https://www.example.com/privacy"/>
+                    </setting>
+                    <setting id="myndaris_qr_limit_setting" string="Protection Against Abuse" company_dependent="1"
+                             help="Each phone can send 5 reports an hour in the same place and 20 a day. Everybody on the same Wi-Fi shares one internet connection, which has its own limit: raise it if you have many visitors. If your Odoo is behind a proxy, it needs proxy_mode, or all your visitors will seem to share one connection.">
+                        <div class="content-group">
+                            <field name="myndaris_qr_network_day" class="oe_inline"/> reports a day from the same connection
+                        </div>
+                    </setting>
+                    <setting id="myndaris_qr_credit_setting" company_dependent="1"
+                             help="Optional. It is a small line at the foot of the public pages.">
+                        <field name="myndaris_qr_credit"/>
+                    </setting>
+                </block>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

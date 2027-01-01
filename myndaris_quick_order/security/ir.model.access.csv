@@ -1,0 +1,7 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_myndaris_quick_order_list_portal,Quick order list: customers,model_myndaris_quick_order_list,base.group_portal,1,0,0,0
+access_myndaris_quick_order_list_user,Quick order list: employees,model_myndaris_quick_order_list,base.group_user,1,0,0,0
+access_myndaris_quick_order_list_salesman,Quick order list: sales team,model_myndaris_quick_order_list,sales_team.group_sale_salesman,1,1,1,1
+access_myndaris_quick_order_list_line_portal,Product of a quick order list: customers,model_myndaris_quick_order_list_line,base.group_portal,1,0,0,0
+access_myndaris_quick_order_list_line_user,Product of a quick order list: employees,model_myndaris_quick_order_list_line,base.group_user,1,0,0,0
+access_myndaris_quick_order_list_line_salesman,Product of a quick order list: sales team,model_myndaris_quick_order_list_line,sales_team.group_sale_salesman,1,1,1,1

@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+
+    <record id="rule_qr_point_company" model="ir.rule">
+        <field name="name">QR Report: places of the companies</field>
+        <field name="model_id" ref="model_myndaris_qr_point"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+
+    <record id="rule_qr_report_company" model="ir.rule">
+        <field name="name">QR Report: reports of the companies</field>
+        <field name="model_id" ref="model_myndaris_qr_report"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+
+    <!-- The same people who can open the maintenance request. -->
+    <record id="rule_qr_report_user" model="ir.rule">
+        <field name="name">QR Report: reports of my maintenance requests</field>
+        <field name="model_id" ref="model_myndaris_qr_report"/>
+        <field name="domain_force">['|', '|', ('request_id.owner_user_id', '=', user.id), ('request_id.message_partner_ids', 'in', [user.partner_id.id]), ('request_id.user_id', '=', user.id)]</field>
+        <field name="groups" eval="[(4, ref('base.group_user'))]"/>
+    </record>
+
+    <record id="rule_qr_report_manager" model="ir.rule">
+        <field name="name">QR Report: managers see every report</field>
+        <field name="model_id" ref="model_myndaris_qr_report"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('maintenance.group_equipment_manager'))]"/>
+    </record>
+
+    <record id="rule_qr_point_wizard_own" model="ir.rule">
+        <field name="name">QR Report: each manager creates their own places</field>
+        <field name="model_id" ref="model_myndaris_qr_point_wizard"/>
+        <field name="domain_force">[('create_uid', '=', user.id)]</field>
+    </record>
+
+    <record id="rule_qr_label_wizard_own" model="ir.rule">
+        <field name="name">QR Report: each manager prints their own labels</field>
+        <field name="model_id" ref="model_myndaris_qr_label_wizard"/>
+        <field name="domain_force">[('create_uid', '=', user.id)]</field>
+    </record>
+
+</odoo>

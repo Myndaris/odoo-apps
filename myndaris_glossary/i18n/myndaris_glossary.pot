@@ -1,0 +1,1002 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* myndaris_glossary
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0-20261223\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2027-01-01 09:22+0000\n"
+"PO-Revision-Date: 2027-01-01 09:22+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: myndaris_glossary
+#. odoo-python
+#: code:addons/myndaris_glossary/controllers/main.py:0
+msgid "%s: Meaning and Definition"
+msgstr ""
+
+#. module: myndaris_glossary
+#: model_terms:ir.ui.view,arch_db:myndaris_glossary.glossary_term_view_form
+msgid ". Only one of the two terms is linked in your pages."
+msgstr ""
+
+#. module: myndaris_glossary
+#: model_terms:ir.ui.view,arch_db:myndaris_glossary.results
+msgid "1 term for \""
+msgstr ""
+
+#. module: myndaris_glossary
+#: model_terms:ir.ui.view,arch_db:myndaris_glossary.search
+#: model_terms:ir.ui.view,arch_db:myndaris_glossary.term
+msgid ""
+"<i class=\"fa fa-search\" aria-hidden=\"true\"/><span class=\"visually-"
+"hidden\">Search</span>"
+msgstr ""
+
+#. module: myndaris_glossary
+#: model_terms:ir.ui.view,arch_db:myndaris_glossary.term
+msgid "<span class=\"small text-muted\">Next</span>"
+msgstr ""
+
+#. module: myndaris_glossary
+#: model_terms:ir.ui.view,arch_db:myndaris_glossary.term
+msgid "<span class=\"small text-muted\">Previous</span>"
+msgstr ""
+
+#. module: myndaris_glossary
+#: model_terms:ir.ui.view,arch_db:myndaris_glossary.res_config_settings_view_form
+msgid "<span class=\"text-muted\">(0: no limit)</span>"
+msgstr ""
+
+#. module: myndaris_glossary
+#: model_terms:ir.ui.view,arch_db:myndaris_glossary.glossary_import_view_form
+msgid ""
+"<strong>synonyms</strong>, <strong>categories</strong> and "
+"<strong>related</strong>: optional, separated by commas."
+msgstr ""
+
+#. module: myndaris_glossary
+#: model_terms:ir.ui.view,arch_db:myndaris_glossary.glossary_import_view_form
+msgid "<strong>term</strong> and <strong>definition</strong>: required."
+msgstr ""
+
+#. module: myndaris_glossary
+#: model_terms:ir.ui.view,arch_db:myndaris_glossary.glossary_import_view_form
+msgid "<strong>text</strong>: optional, the full text of the page."
+msgstr ""
+
+#. module: myndaris_glossary
+#: model:ir.model.fields,field_description:myndaris_glossary.field_myndaris_glossary_term__active
+msgid "Active"
+msgstr ""
+
+#. module: myndaris_glossary
+#: model_terms:ir.ui.view,arch_db:myndaris_glossary.glossary
+msgid "Add terms"
+msgstr ""
+
+#. module: myndaris_glossary
+#: model_terms:ir.ui.view,arch_db:myndaris_glossary.search
+msgid "All"
+msgstr ""
+
+#. module: myndaris_glossary
+#: model_terms:ir.ui.view,arch_db:myndaris_glossary.glossary_import_view_form
+#: model_terms:ir.ui.view,arch_db:myndaris_glossary.glossary_term_view_form
+msgid "All websites"
+msgstr ""
+
+#. module: myndaris_glossary
+#: model_terms:ir.ui.view,arch_db:myndaris_glossary.term
+msgid "Also called:"
+msgstr ""
+
+#. module: myndaris_glossary
+#: model_terms:ir.ui.view,arch_db:myndaris_glossary.glossary_term_view_form
+msgid "Another term uses these words too:"
+msgstr ""
+
+#. module: myndaris_glossary
+#: model_terms:ir.ui.view,arch_db:myndaris_glossary.glossary_term_view_form
+#: model_terms:ir.ui.view,arch_db:myndaris_glossary.glossary_term_view_search
+msgid "Archived"
+msgstr ""
+
+#. module: myndaris_glossary
+#: model_terms:ir.ui.view,arch_db:myndaris_glossary.res_config_settings_view_form
+msgid "Automatic Links"
+msgstr ""
+
+#. module: myndaris_glossary
+#: model_terms:ir.ui.view,arch_db:myndaris_glossary.glossary
+#: model_terms:ir.ui.view,arch_db:myndaris_glossary.term
+msgid "Breadcrumb"
+msgstr ""
+
+#. module: myndaris_glossary
+#: model:ir.model.fields,field_description:myndaris_glossary.field_myndaris_glossary_import__file
+msgid "CSV File"
+msgstr ""
+
+#. module: myndaris_glossary
+#: model:ir.model.fields,field_description:myndaris_glossary.field_myndaris_glossary_term__can_publish
+msgid "Can Publish"
+msgstr ""
+
+#. module: myndaris_glossary
+#: model_terms:ir.ui.view,arch_db:myndaris_glossary.glossary_import_view_form
+msgid "Cancel"
+msgstr ""
+
+#. module: myndaris_glossary
+#: model:ir.model.fields,field_description:myndaris_glossary.field_myndaris_glossary_term__category_ids
+#: model:ir.ui.menu,name:myndaris_glossary.glossary_category_menu
+#: model_terms:ir.ui.view,arch_db:myndaris_glossary.search
+msgid "Categories"
+msgstr ""
+
+#. module: myndaris_glossary
+#: model_terms:ir.ui.view,arch_db:myndaris_glossary.glossary_term_view_search
+msgid "Category"
+msgstr ""
+
+#. module: myndaris_glossary
+#. odoo-python
+#: code:addons/myndaris_glossary/wizard/glossary_import.py:0
+msgid "Choose a CSV file."
+msgstr ""
+
+#. module: myndaris_glossary
+#. odoo-python
+#: code:addons/myndaris_glossary/controllers/main.py:0
+msgid "Clear definitions of %(count)s terms: %(names)s and more."
+msgstr ""
+
+#. module: myndaris_glossary
+#. odoo-python
+#: code:addons/myndaris_glossary/controllers/main.py:0
+msgid "Clear definitions of %(names)s."
+msgstr ""
+
+#. module: myndaris_glossary
+#: model_terms:ir.ui.view,arch_db:myndaris_glossary.glossary_import_view_form
+msgid "Close"
+msgstr ""
+
+#. module: myndaris_glossary
+#: model:ir.model,name:myndaris_glossary.model_res_config_settings
+msgid "Config Settings"
+msgstr ""
+
+#. module: myndaris_glossary
+#: model_terms:ir.ui.view,arch_db:myndaris_glossary.res_config_settings_view_form
+msgid "Create and edit the terms"
+msgstr ""
+
+#. module: myndaris_glossary
+#: model_terms:ir.actions.act_window,help:myndaris_glossary.glossary_category_action
+msgid "Create your first category"
+msgstr ""
+
+#. module: myndaris_glossary
+#: model_terms:ir.actions.act_window,help:myndaris_glossary.glossary_term_action
+#: model_terms:ir.ui.view,arch_db:myndaris_glossary.glossary
+msgid "Create your first term"
+msgstr ""
+
+#. module: myndaris_glossary
+#: model:ir.model.fields,field_description:myndaris_glossary.field_myndaris_glossary_import__created_count
+msgid "Created Count"
+msgstr ""
+
+#. module: myndaris_glossary
+#: model:ir.model.fields,field_description:myndaris_glossary.field_myndaris_glossary_category__create_uid
+#: model:ir.model.fields,field_description:myndaris_glossary.field_myndaris_glossary_import__create_uid
+#: model:ir.model.fields,field_description:myndaris_glossary.field_myndaris_glossary_term__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: myndaris_glossary
+#: model:ir.model.fields,field_description:myndaris_glossary.field_myndaris_glossary_category__create_date
+#: model:ir.model.fields,field_description:myndaris_glossary.field_myndaris_glossary_import__create_date
+#: model:ir.model.fields,field_description:myndaris_glossary.field_myndaris_glossary_term__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: myndaris_glossary
+#: model:ir.model.fields,field_description:myndaris_glossary.field_myndaris_glossary_category__description
+msgid "Description"
+msgstr ""
+
+#. module: myndaris_glossary
+#: model:ir.model.fields,field_description:myndaris_glossary.field_myndaris_glossary_category__display_name
+#: model:ir.model.fields,field_description:myndaris_glossary.field_myndaris_glossary_import__display_name
+#: model:ir.model.fields,field_description:myndaris_glossary.field_myndaris_glossary_term__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: myndaris_glossary
+#: model_terms:ir.ui.view,arch_db:myndaris_glossary.glossary_import_view_form
+msgid "Download the example file"
+msgstr ""
+
+#. module: myndaris_glossary
+#: model_terms:ir.actions.act_window,help:myndaris_glossary.glossary_category_action
+msgid "Each category has its own page with its terms, for example: Taxes."
+msgstr ""
+
+#. module: myndaris_glossary
+#: model:ir.model.fields,help:myndaris_glossary.field_myndaris_glossary_term__related_ids
+msgid "Each of the two terms shows the other one in its page."
+msgstr ""
+
+#. module: myndaris_glossary
+#: model:ir.model.fields,help:myndaris_glossary.field_myndaris_glossary_term__description
+msgid ""
+"Explanation, examples or pictures. It is shown under the short definition."
+msgstr ""
+
+#. module: myndaris_glossary
+#: model_terms:ir.ui.view,arch_db:myndaris_glossary.glossary_term_view_form
+msgid "Explanation, examples, pictures…"
+msgstr ""
+
+#. module: myndaris_glossary
+#: model:ir.model.fields,field_description:myndaris_glossary.field_myndaris_glossary_import__filename
+msgid "Filename"
+msgstr ""
+
+#. module: myndaris_glossary
+#: model_terms:ir.ui.view,arch_db:myndaris_glossary.res_config_settings_view_form
+msgid "For example, a landing page or the legal notice."
+msgstr ""
+
+#. module: myndaris_glossary
+#: model:ir.model.fields,field_description:myndaris_glossary.field_myndaris_glossary_term__description
+#: model_terms:ir.ui.view,arch_db:myndaris_glossary.glossary_term_view_form
+msgid "Full Text"
+msgstr ""
+
+#. module: myndaris_glossary
+#. odoo-python
+#: code:addons/myndaris_glossary/controllers/main.py:0
+#: model:ir.actions.act_window,name:myndaris_glossary.glossary_term_action
+#: model:ir.ui.menu,name:myndaris_glossary.glossary_configuration_menu
+#: model:ir.ui.menu,name:myndaris_glossary.glossary_menu
+#: model:website.menu,name:myndaris_glossary.website_menu_glossary
+#: model_terms:ir.ui.view,arch_db:myndaris_glossary.glossary
+#: model_terms:ir.ui.view,arch_db:myndaris_glossary.glossary_term_view_search
+#: model_terms:ir.ui.view,arch_db:myndaris_glossary.res_config_settings_view_form
+#: model_terms:ir.ui.view,arch_db:myndaris_glossary.term
+msgid "Glossary"
+msgstr ""
+
+#. module: myndaris_glossary
+#: model:ir.actions.act_window,name:myndaris_glossary.glossary_category_action
+msgid "Glossary Categories"
+msgstr ""
+
+#. module: myndaris_glossary
+#: model:ir.model,name:myndaris_glossary.model_myndaris_glossary_category
+msgid "Glossary Category"
+msgstr ""
+
+#. module: myndaris_glossary
+#: model:ir.model,name:myndaris_glossary.model_myndaris_glossary_term
+#: model_terms:ir.ui.view,arch_db:myndaris_glossary.glossary_term_view_form
+msgid "Glossary Term"
+msgstr ""
+
+#. module: myndaris_glossary
+#. odoo-python
+#: code:addons/myndaris_glossary/controllers/main.py:0
+msgid "Glossary from A to Z"
+msgstr ""
+
+#. module: myndaris_glossary
+#. odoo-python
+#: code:addons/myndaris_glossary/controllers/main.py:0
+msgid "Glossary of %s"
+msgstr ""
+
+#. module: myndaris_glossary
+#: model_terms:ir.ui.view,arch_db:myndaris_glossary.glossary_term_view_search
+msgid "Group By"
+msgstr ""
+
+#. module: myndaris_glossary
+#: model:ir.model,name:myndaris_glossary.model_ir_http
+msgid "HTTP Routing"
+msgstr ""
+
+#. module: myndaris_glossary
+#: model:ir.model.fields,field_description:myndaris_glossary.field_myndaris_glossary_import__has_languages
+msgid "Has Languages"
+msgstr ""
+
+#. module: myndaris_glossary
+#: model:ir.model.fields,field_description:myndaris_glossary.field_myndaris_glossary_category__id
+#: model:ir.model.fields,field_description:myndaris_glossary.field_myndaris_glossary_import__id
+#: model:ir.model.fields,field_description:myndaris_glossary.field_myndaris_glossary_term__id
+msgid "ID"
+msgstr ""
+
+#. module: myndaris_glossary
+#: model_terms:ir.ui.view,arch_db:myndaris_glossary.glossary_import_view_form
+msgid "Import"
+msgstr ""
+
+#. module: myndaris_glossary
+#: model:ir.model,name:myndaris_glossary.model_myndaris_glossary_import
+msgid "Import Glossary Terms"
+msgstr ""
+
+#. module: myndaris_glossary
+#. odoo-python
+#: code:addons/myndaris_glossary/wizard/glossary_import.py:0
+#: model:ir.actions.act_window,name:myndaris_glossary.glossary_import_action
+#: model:ir.ui.menu,name:myndaris_glossary.glossary_import_menu
+#: model_terms:ir.ui.view,arch_db:myndaris_glossary.glossary_import_view_form
+#: model_terms:ir.ui.view,arch_db:myndaris_glossary.glossary_term_view_list
+msgid "Import from CSV"
+msgstr ""
+
+#. module: myndaris_glossary
+#: model_terms:ir.ui.view,arch_db:myndaris_glossary.res_config_settings_view_form
+msgid "In the blog posts"
+msgstr ""
+
+#. module: myndaris_glossary
+#: model_terms:ir.ui.view,arch_db:myndaris_glossary.res_config_settings_view_form
+msgid "In the glossary itself"
+msgstr ""
+
+#. module: myndaris_glossary
+#: model_terms:ir.ui.view,arch_db:myndaris_glossary.res_config_settings_view_form
+msgid "In the product descriptions"
+msgstr ""
+
+#. module: myndaris_glossary
+#: model_terms:ir.ui.view,arch_db:myndaris_glossary.res_config_settings_view_form
+msgid "In the website pages"
+msgstr ""
+
+#. module: myndaris_glossary
+#: model:ir.model.fields,field_description:myndaris_glossary.field_myndaris_glossary_import__is_done
+msgid "Is Done"
+msgstr ""
+
+#. module: myndaris_glossary
+#: model:ir.model.fields,field_description:myndaris_glossary.field_myndaris_glossary_term__is_published
+msgid "Is Published"
+msgstr ""
+
+#. module: myndaris_glossary
+#: model_terms:ir.ui.view,arch_db:myndaris_glossary.res_config_settings_view_form
+msgid "It is in the page /glossary of your website."
+msgstr ""
+
+#. module: myndaris_glossary
+#: model_terms:ir.ui.view,arch_db:myndaris_glossary.glossary_term_view_form
+msgid "Keywords"
+msgstr ""
+
+#. module: myndaris_glossary
+#: model:ir.model.fields,field_description:myndaris_glossary.field_myndaris_glossary_import__lang_id
+msgid "Language of the File"
+msgstr ""
+
+#. module: myndaris_glossary
+#: model:ir.model.fields,field_description:myndaris_glossary.field_myndaris_glossary_category__write_uid
+#: model:ir.model.fields,field_description:myndaris_glossary.field_myndaris_glossary_import__write_uid
+#: model:ir.model.fields,field_description:myndaris_glossary.field_myndaris_glossary_term__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: myndaris_glossary
+#: model:ir.model.fields,field_description:myndaris_glossary.field_myndaris_glossary_category__write_date
+#: model:ir.model.fields,field_description:myndaris_glossary.field_myndaris_glossary_import__write_date
+#: model:ir.model.fields,field_description:myndaris_glossary.field_myndaris_glossary_term__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: myndaris_glossary
+#: model:ir.model.fields,help:myndaris_glossary.field_myndaris_glossary_import__website_id
+msgid "Leave it empty to show the terms in all your websites."
+msgstr ""
+
+#. module: myndaris_glossary
+#: model_terms:ir.ui.view,arch_db:myndaris_glossary.results
+msgid "Letters"
+msgstr ""
+
+#. module: myndaris_glossary
+#: model_terms:ir.ui.view,arch_db:myndaris_glossary.glossary_term_view_list
+msgid "Link"
+msgstr ""
+
+#. module: myndaris_glossary
+#: model:ir.model.fields,field_description:myndaris_glossary.field_myndaris_glossary_term__auto_link
+msgid "Link Automatically"
+msgstr ""
+
+#. module: myndaris_glossary
+#: model:ir.model.fields,field_description:myndaris_glossary.field_res_config_settings__myndaris_glossary_link_posts
+#: model:ir.model.fields,field_description:myndaris_glossary.field_website__myndaris_glossary_link_posts
+msgid "Link glossary terms in blog posts"
+msgstr ""
+
+#. module: myndaris_glossary
+#: model:ir.model.fields,field_description:myndaris_glossary.field_res_config_settings__myndaris_glossary_link_products
+#: model:ir.model.fields,field_description:myndaris_glossary.field_website__myndaris_glossary_link_products
+msgid "Link glossary terms in product descriptions"
+msgstr ""
+
+#. module: myndaris_glossary
+#: model:ir.model.fields,field_description:myndaris_glossary.field_res_config_settings__myndaris_glossary_link_terms
+#: model:ir.model.fields,field_description:myndaris_glossary.field_website__myndaris_glossary_link_terms
+msgid "Link glossary terms in the glossary itself"
+msgstr ""
+
+#. module: myndaris_glossary
+#: model:ir.model.fields,field_description:myndaris_glossary.field_res_config_settings__myndaris_glossary_link_pages
+#: model:ir.model.fields,field_description:myndaris_glossary.field_website__myndaris_glossary_link_pages
+msgid "Link glossary terms in website pages"
+msgstr ""
+
+#. module: myndaris_glossary
+#: model:ir.model.fields,help:myndaris_glossary.field_myndaris_glossary_term__auto_link
+msgid "Link this term the first time it appears in the pages of your website."
+msgstr ""
+
+#. module: myndaris_glossary
+#: model:ir.model.fields,field_description:myndaris_glossary.field_res_config_settings__myndaris_glossary_max_links
+#: model:ir.model.fields,field_description:myndaris_glossary.field_website__myndaris_glossary_max_links
+msgid "Maximum glossary links in a page"
+msgstr ""
+
+#. module: myndaris_glossary
+#: model_terms:ir.ui.view,arch_db:myndaris_glossary.res_config_settings_view_form
+msgid "Maximum links in a page"
+msgstr ""
+
+#. module: myndaris_glossary
+#: model_terms:ir.ui.view,arch_db:myndaris_glossary.glossary_term_view_form
+msgid "Meta Description"
+msgstr ""
+
+#. module: myndaris_glossary
+#: model_terms:ir.ui.view,arch_db:myndaris_glossary.term
+msgid "More in this category"
+msgstr ""
+
+#. module: myndaris_glossary
+#: model:ir.model.fields,field_description:myndaris_glossary.field_res_config_settings__myndaris_glossary_has_blog
+msgid "Myndaris Glossary Has Blog"
+msgstr ""
+
+#. module: myndaris_glossary
+#: model:ir.model.fields,field_description:myndaris_glossary.field_res_config_settings__myndaris_glossary_has_shop
+msgid "Myndaris Glossary Has Shop"
+msgstr ""
+
+#. module: myndaris_glossary
+#: model:ir.model.fields,field_description:myndaris_glossary.field_myndaris_glossary_category__name
+msgid "Name"
+msgstr ""
+
+#. module: myndaris_glossary
+#: model_terms:ir.ui.view,arch_db:myndaris_glossary.glossary_import_view_form
+msgid "New terms"
+msgstr ""
+
+#. module: myndaris_glossary
+#: model_terms:ir.ui.view,arch_db:myndaris_glossary.res_config_settings_view_form
+msgid "None"
+msgstr ""
+
+#. module: myndaris_glossary
+#: model_terms:ir.ui.view,arch_db:myndaris_glossary.glossary_term_view_search
+msgid "Not Linked Automatically"
+msgstr ""
+
+#. module: myndaris_glossary
+#: model_terms:ir.ui.view,arch_db:myndaris_glossary.glossary_term_view_search
+msgid "Not Published"
+msgstr ""
+
+#. module: myndaris_glossary
+#: model:ir.model.fields,field_description:myndaris_glossary.field_myndaris_glossary_import__notes
+msgid "Notes"
+msgstr ""
+
+#. module: myndaris_glossary
+#: model:ir.model.fields,help:myndaris_glossary.field_myndaris_glossary_term__definition
+msgid ""
+"One or two sentences. Visitors see it in the index, at the top of the page "
+"of the term and when they point at the term in your pages. Search engines "
+"show it too."
+msgstr ""
+
+#. module: myndaris_glossary
+#: model_terms:ir.ui.view,arch_db:myndaris_glossary.results
+msgid "Only the first ones are shown. Write more letters to find yours."
+msgstr ""
+
+#. module: myndaris_glossary
+#: model_terms:ir.ui.view,arch_db:myndaris_glossary.term
+msgid ""
+"Only you see this note. Visitors see this word linked and with its "
+"definition in your pages. You do not see those links while you are logged in"
+" as a website editor, so that they are never saved in your content. To see "
+"them, open your website in a private window."
+msgstr ""
+
+#. module: myndaris_glossary
+#: model_terms:ir.ui.view,arch_db:myndaris_glossary.res_config_settings_view_form
+msgid "Optional and off by default."
+msgstr ""
+
+#. module: myndaris_glossary
+#: model_terms:ir.ui.view,arch_db:myndaris_glossary.glossary_term_view_form
+msgid ""
+"Optional. Without these texts, the title is the term with \"Meaning and "
+"Definition\", and the description is the short definition."
+msgstr ""
+
+#. module: myndaris_glossary
+#: model_terms:ir.ui.view,arch_db:myndaris_glossary.glossary_term_view_form
+msgid ""
+"Optional. You can also write it on the page of the term, with the blocks of "
+"the website editor."
+msgstr ""
+
+#. module: myndaris_glossary
+#. odoo-python
+#: code:addons/myndaris_glossary/wizard/glossary_import.py:0
+msgid "Other rows with a notice: %s"
+msgstr ""
+
+#. module: myndaris_glossary
+#: model_terms:ir.ui.view,arch_db:myndaris_glossary.term
+msgid "Other terms"
+msgstr ""
+
+#. module: myndaris_glossary
+#: model:ir.model.fields,help:myndaris_glossary.field_myndaris_glossary_term__synonyms
+msgid ""
+"Other ways to write or to call it, separated by commas: plurals, acronyms, "
+"other names. They are also found by the search and linked in your pages."
+msgstr ""
+
+#. module: myndaris_glossary
+#: model_terms:ir.ui.view,arch_db:myndaris_glossary.res_config_settings_view_form
+msgid "Pages without Links"
+msgstr ""
+
+#. module: myndaris_glossary
+#: model:ir.model.fields,field_description:myndaris_glossary.field_res_config_settings__myndaris_glossary_excluded_page_ids
+#: model:ir.model.fields,field_description:myndaris_glossary.field_website__myndaris_glossary_excluded_page_ids
+msgid "Pages without glossary links"
+msgstr ""
+
+#. module: myndaris_glossary
+#: model_terms:ir.ui.view,arch_db:myndaris_glossary.glossary
+msgid "Please come back soon."
+msgstr ""
+
+#. module: myndaris_glossary
+#: model_terms:ir.ui.view,arch_db:myndaris_glossary.glossary_term_view_form
+#: model_terms:ir.ui.view,arch_db:myndaris_glossary.glossary_term_view_list
+msgid "Publish"
+msgstr ""
+
+#. module: myndaris_glossary
+#: model:ir.model.fields,field_description:myndaris_glossary.field_myndaris_glossary_import__publish
+msgid "Publish the new terms"
+msgstr ""
+
+#. module: myndaris_glossary
+#: model_terms:ir.ui.view,arch_db:myndaris_glossary.glossary_term_view_list
+#: model_terms:ir.ui.view,arch_db:myndaris_glossary.glossary_term_view_search
+msgid "Published"
+msgstr ""
+
+#. module: myndaris_glossary
+#: model:ir.model.fields,field_description:myndaris_glossary.field_myndaris_glossary_term__related_from_ids
+msgid "Related From"
+msgstr ""
+
+#. module: myndaris_glossary
+#: model:ir.model.fields,field_description:myndaris_glossary.field_myndaris_glossary_term__related_ids
+msgid "Related Terms"
+msgstr ""
+
+#. module: myndaris_glossary
+#: model_terms:ir.ui.view,arch_db:myndaris_glossary.term
+msgid "Related terms"
+msgstr ""
+
+#. module: myndaris_glossary
+#: model:ir.model.fields,field_description:myndaris_glossary.field_myndaris_glossary_term__repeated_names
+msgid "Repeated Names"
+msgstr ""
+
+#. module: myndaris_glossary
+#: model:ir.model.fields,help:myndaris_glossary.field_myndaris_glossary_term__website_id
+msgid "Restrict to a specific website."
+msgstr ""
+
+#. module: myndaris_glossary
+#. odoo-python
+#: code:addons/myndaris_glossary/wizard/glossary_import.py:0
+msgid "Row %(number)s: \"%(name)s\" already exists."
+msgstr ""
+
+#. module: myndaris_glossary
+#. odoo-python
+#: code:addons/myndaris_glossary/wizard/glossary_import.py:0
+msgid ""
+"Row %(number)s: \"%(name)s\" is shared by all the websites and was not "
+"changed."
+msgstr ""
+
+#. module: myndaris_glossary
+#. odoo-python
+#: code:addons/myndaris_glossary/wizard/glossary_import.py:0
+msgid "Row %(number)s: the related term \"%(name)s\" does not exist."
+msgstr ""
+
+#. module: myndaris_glossary
+#. odoo-python
+#: code:addons/myndaris_glossary/wizard/glossary_import.py:0
+msgid "Row %(number)s: there is no term called \"%(name)s\" to translate."
+msgstr ""
+
+#. module: myndaris_glossary
+#. odoo-python
+#: code:addons/myndaris_glossary/wizard/glossary_import.py:0
+msgid "Row %s: without a term or without a definition, it was not imported."
+msgstr ""
+
+#. module: myndaris_glossary
+#: model:ir.model.fields,field_description:myndaris_glossary.field_myndaris_glossary_category__is_seo_optimized
+#: model:ir.model.fields,field_description:myndaris_glossary.field_myndaris_glossary_term__is_seo_optimized
+msgid "SEO optimized"
+msgstr ""
+
+#. module: myndaris_glossary
+#: model_terms:ir.ui.view,arch_db:myndaris_glossary.glossary_term_view_form
+msgid "Search Engines"
+msgstr ""
+
+#. module: myndaris_glossary
+#: model_terms:ir.ui.view,arch_db:myndaris_glossary.search
+#: model_terms:ir.ui.view,arch_db:myndaris_glossary.term
+msgid "Search a term"
+msgstr ""
+
+#. module: myndaris_glossary
+#: model_terms:ir.ui.view,arch_db:myndaris_glossary.search
+#: model_terms:ir.ui.view,arch_db:myndaris_glossary.term
+msgid "Search the glossary"
+msgstr ""
+
+#. module: myndaris_glossary
+#: model_terms:ir.ui.view,arch_db:myndaris_glossary.term
+msgid "See all the terms"
+msgstr ""
+
+#. module: myndaris_glossary
+#: model_terms:ir.ui.view,arch_db:myndaris_glossary.glossary_import_view_form
+msgid "See the terms"
+msgstr ""
+
+#. module: myndaris_glossary
+#: model:ir.model.fields,field_description:myndaris_glossary.field_myndaris_glossary_category__seo_name
+#: model:ir.model.fields,field_description:myndaris_glossary.field_myndaris_glossary_term__seo_name
+msgid "Seo name"
+msgstr ""
+
+#. module: myndaris_glossary
+#: model:ir.model.fields,field_description:myndaris_glossary.field_myndaris_glossary_category__sequence
+msgid "Sequence"
+msgstr ""
+
+#. module: myndaris_glossary
+#: model:ir.model.fields,field_description:myndaris_glossary.field_myndaris_glossary_term__definition
+msgid "Short Definition"
+msgstr ""
+
+#. module: myndaris_glossary
+#: model:ir.model.fields,field_description:myndaris_glossary.field_res_config_settings__myndaris_glossary_credit
+#: model:ir.model.fields,field_description:myndaris_glossary.field_website__myndaris_glossary_credit
+msgid "Show a small 'Powered by Myndaris' link under the glossary"
+msgstr ""
+
+#. module: myndaris_glossary
+#: model:ir.model.fields,field_description:myndaris_glossary.field_res_config_settings__myndaris_glossary_tooltip
+#: model:ir.model.fields,field_description:myndaris_glossary.field_website__myndaris_glossary_tooltip
+msgid "Show the definition when pointing at a glossary link"
+msgstr ""
+
+#. module: myndaris_glossary
+#: model_terms:ir.ui.view,arch_db:myndaris_glossary.results
+msgid "Show the whole glossary"
+msgstr ""
+
+#. module: myndaris_glossary
+#: model_terms:ir.ui.view,arch_db:myndaris_glossary.glossary_term_view_form
+msgid "Shown at the side of the page"
+msgstr ""
+
+#. module: myndaris_glossary
+#: model:ir.model.fields,help:myndaris_glossary.field_myndaris_glossary_category__description
+msgid ""
+"Shown under the title in the page of the category. Search engines use it "
+"too."
+msgstr ""
+
+#. module: myndaris_glossary
+#: model:ir.model.fields,field_description:myndaris_glossary.field_myndaris_glossary_term__synonyms
+msgid "Synonyms"
+msgstr ""
+
+#. module: myndaris_glossary
+#: model:ir.model.fields,field_description:myndaris_glossary.field_myndaris_glossary_term__name
+#: model_terms:ir.ui.view,arch_db:myndaris_glossary.glossary_term_view_search
+msgid "Term"
+msgstr ""
+
+#. module: myndaris_glossary
+#: model:ir.model.fields,field_description:myndaris_glossary.field_myndaris_glossary_category__term_ids
+msgid "Terms"
+msgstr ""
+
+#. module: myndaris_glossary
+#. odoo-python
+#: code:addons/myndaris_glossary/wizard/glossary_import.py:0
+msgid "The file cannot be read. Save it again as CSV with the UTF-8 encoding."
+msgstr ""
+
+#. module: myndaris_glossary
+#. odoo-python
+#: code:addons/myndaris_glossary/wizard/glossary_import.py:0
+msgid "The file cannot be read: %s"
+msgstr ""
+
+#. module: myndaris_glossary
+#. odoo-python
+#: code:addons/myndaris_glossary/wizard/glossary_import.py:0
+msgid "The file has more than %s rows. Divide it into several files."
+msgstr ""
+
+#. module: myndaris_glossary
+#. odoo-python
+#: code:addons/myndaris_glossary/wizard/glossary_import.py:0
+msgid ""
+"The file is too big. The maximum is 5 MB: divide it into several files."
+msgstr ""
+
+#. module: myndaris_glossary
+#. odoo-python
+#: code:addons/myndaris_glossary/wizard/glossary_import.py:0
+msgid ""
+"The first row must have the names of the columns, at least \"term\" and "
+"\"definition\". Download the example file to see how to write it."
+msgstr ""
+
+#. module: myndaris_glossary
+#: model_terms:ir.ui.view,arch_db:myndaris_glossary.res_config_settings_view_form
+msgid ""
+"The first time a term appears in a page, it becomes a link to its "
+"definition."
+msgstr ""
+
+#. module: myndaris_glossary
+#: model:ir.model.fields,help:myndaris_glossary.field_myndaris_glossary_term__website_url
+msgid "The full URL to access the document through the website."
+msgstr ""
+
+#. module: myndaris_glossary
+#: model:ir.model.constraint,message:myndaris_glossary.constraint_website_myndaris_glossary_max_links_not_negative
+msgid "The maximum number of glossary links cannot be negative."
+msgstr ""
+
+#. module: myndaris_glossary
+#: model_terms:ir.ui.view,arch_db:myndaris_glossary.glossary
+msgid ""
+"The words of our trade, explained in a clear way. Look for a term or choose "
+"a letter."
+msgstr ""
+
+#. module: myndaris_glossary
+#: model_terms:ir.ui.view,arch_db:myndaris_glossary.glossary
+msgid "There are no terms to show yet"
+msgstr ""
+
+#. module: myndaris_glossary
+#: model_terms:ir.ui.view,arch_db:myndaris_glossary.results
+msgid "This category has no terms yet."
+msgstr ""
+
+#. module: myndaris_glossary
+#. odoo-python
+#: code:addons/myndaris_glossary/wizard/glossary_import.py:0
+msgid ""
+"This is a spreadsheet. Open it and save it as CSV, then import that file."
+msgstr ""
+
+#. module: myndaris_glossary
+#: model_terms:ir.ui.view,arch_db:myndaris_glossary.glossary_import_view_form
+msgid ""
+"To import translations, add a column called <strong>original</strong> with "
+"the name of the term in the main language of your website. The name, the "
+"definition and the synonyms of that row are saved in the language of the "
+"file."
+msgstr ""
+
+#. module: myndaris_glossary
+#: model_terms:ir.ui.view,arch_db:myndaris_glossary.results
+msgid "Try with fewer letters or with another word."
+msgstr ""
+
+#. module: myndaris_glossary
+#: model_terms:ir.ui.view,arch_db:myndaris_glossary.glossary_term_view_form
+#: model_terms:ir.ui.view,arch_db:myndaris_glossary.glossary_term_view_list
+msgid "Unpublish"
+msgstr ""
+
+#. module: myndaris_glossary
+#: model_terms:ir.ui.view,arch_db:myndaris_glossary.index_entry
+#: model_terms:ir.ui.view,arch_db:myndaris_glossary.term
+msgid "Unpublished"
+msgstr ""
+
+#. module: myndaris_glossary
+#: model:ir.model.fields,field_description:myndaris_glossary.field_myndaris_glossary_import__update_existing
+msgid "Update the terms that already exist"
+msgstr ""
+
+#. module: myndaris_glossary
+#: model:ir.model.fields,field_description:myndaris_glossary.field_myndaris_glossary_import__updated_count
+msgid "Updated Count"
+msgstr ""
+
+#. module: myndaris_glossary
+#: model_terms:ir.ui.view,arch_db:myndaris_glossary.glossary_import_view_form
+msgid "Updated terms"
+msgstr ""
+
+#. module: myndaris_glossary
+#: model:ir.model.fields,field_description:myndaris_glossary.field_myndaris_glossary_term__website_published
+msgid "Visible on current website"
+msgstr ""
+
+#. module: myndaris_glossary
+#: model_terms:ir.ui.view,arch_db:myndaris_glossary.res_config_settings_view_form
+msgid ""
+"Visitors see the links. You do not see them while you are logged in as a "
+"website editor, so that they are never saved in your content. To see them, "
+"open your website in a private window."
+msgstr ""
+
+#. module: myndaris_glossary
+#: model_terms:ir.ui.view,arch_db:myndaris_glossary.results
+msgid "We have not found that term"
+msgstr ""
+
+#. module: myndaris_glossary
+#: model:ir.model,name:myndaris_glossary.model_website
+#: model:ir.model.fields,field_description:myndaris_glossary.field_myndaris_glossary_import__website_id
+#: model:ir.model.fields,field_description:myndaris_glossary.field_myndaris_glossary_term__website_id
+#: model_terms:ir.ui.view,arch_db:myndaris_glossary.glossary_term_view_search
+msgid "Website"
+msgstr ""
+
+#. module: myndaris_glossary
+#: model:ir.model.fields,field_description:myndaris_glossary.field_myndaris_glossary_term__website_url
+msgid "Website URL"
+msgstr ""
+
+#. module: myndaris_glossary
+#: model:ir.model.fields,field_description:myndaris_glossary.field_myndaris_glossary_category__website_meta_description
+#: model:ir.model.fields,field_description:myndaris_glossary.field_myndaris_glossary_term__website_meta_description
+msgid "Website meta description"
+msgstr ""
+
+#. module: myndaris_glossary
+#: model:ir.model.fields,field_description:myndaris_glossary.field_myndaris_glossary_category__website_meta_keywords
+#: model:ir.model.fields,field_description:myndaris_glossary.field_myndaris_glossary_term__website_meta_keywords
+msgid "Website meta keywords"
+msgstr ""
+
+#. module: myndaris_glossary
+#: model:ir.model.fields,field_description:myndaris_glossary.field_myndaris_glossary_category__website_meta_title
+#: model:ir.model.fields,field_description:myndaris_glossary.field_myndaris_glossary_term__website_meta_title
+msgid "Website meta title"
+msgstr ""
+
+#. module: myndaris_glossary
+#: model:ir.model.fields,field_description:myndaris_glossary.field_myndaris_glossary_category__website_meta_og_img
+#: model:ir.model.fields,field_description:myndaris_glossary.field_myndaris_glossary_term__website_meta_og_img
+msgid "Website opengraph image"
+msgstr ""
+
+#. module: myndaris_glossary
+#: model_terms:ir.ui.view,arch_db:myndaris_glossary.glossary_term_view_search
+msgid "Without Category"
+msgstr ""
+
+#. module: myndaris_glossary
+#: model_terms:ir.ui.view,arch_db:myndaris_glossary.res_config_settings_view_form
+msgid "Without it, they are normal links."
+msgstr ""
+
+#. module: myndaris_glossary
+#: model:ir.model.fields,help:myndaris_glossary.field_myndaris_glossary_import__update_existing
+msgid "Without it, they stay as they are."
+msgstr ""
+
+#. module: myndaris_glossary
+#: model_terms:ir.ui.view,arch_db:myndaris_glossary.glossary
+msgid ""
+"Write the word and a short definition, and publish it. If you already have a"
+" list, import it from a CSV file."
+msgstr ""
+
+#. module: myndaris_glossary
+#: model_terms:ir.actions.act_window,help:myndaris_glossary.glossary_term_action
+msgid ""
+"Write the word and a short definition, and publish it. If you already have a"
+" list, use \"Import from CSV\"."
+msgstr ""
+
+#. module: myndaris_glossary
+#: model_terms:ir.ui.view,arch_db:myndaris_glossary.glossary_import_view_form
+msgid ""
+"Write your terms in a spreadsheet, one in each row, and save it as CSV. The "
+"first row has the names of the columns:"
+msgstr ""
+
+#. module: myndaris_glossary
+#: model_terms:ir.ui.view,arch_db:myndaris_glossary.res_config_settings_view_form
+msgid "Your Glossary"
+msgstr ""
+
+#. module: myndaris_glossary
+#: model_terms:ir.ui.view,arch_db:myndaris_glossary.glossary_term_view_form
+msgid "e.g. Tax that is added to the price of most goods and services."
+msgstr ""
+
+#. module: myndaris_glossary
+#: model_terms:ir.ui.view,arch_db:myndaris_glossary.glossary_category_view_list
+#: model_terms:ir.ui.view,arch_db:myndaris_glossary.glossary_term_view_form
+msgid "e.g. Taxes"
+msgstr ""
+
+#. module: myndaris_glossary
+#: model_terms:ir.ui.view,arch_db:myndaris_glossary.glossary_term_view_form
+msgid "e.g. VAT, sales tax"
+msgstr ""
+
+#. module: myndaris_glossary
+#: model_terms:ir.ui.view,arch_db:myndaris_glossary.glossary_term_view_form
+msgid "e.g. Value added tax"
+msgstr ""
+
+#. module: myndaris_glossary
+#: model_terms:ir.ui.view,arch_db:myndaris_glossary.glossary_category_view_list
+msgid "e.g. What you pay, when and why"
+msgstr ""
+
+#. module: myndaris_glossary
+#: model_terms:ir.ui.view,arch_db:myndaris_glossary.results
+msgid "terms for \""
+msgstr ""

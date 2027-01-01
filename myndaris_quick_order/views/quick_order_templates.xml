@@ -1,0 +1,293 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <template id="quick_order_page" name="Quick Order Form">
+        <t t-call="website.layout">
+            <t t-set="additional_title">Quick order</t>
+            <div id="wrap" class="o_myndaris_quick_order_page">
+                <div class="oe_structure" id="oe_structure_myndaris_quick_order_1"/>
+                <section class="container py-4">
+                    <h1 class="h2 mb-1">Quick order</h1>
+                    <p class="text-muted mb-4">Write the reference and the quantity, and press Enter to go on. You can also paste a whole list from your spreadsheet.</p>
+                    <t t-call="myndaris_quick_order.quick_order_form"/>
+                    <p t-if="website.myndaris_quick_order_credit" class="o_mqo_credit small text-center mt-4 mb-0">
+                        <a href="https://myndaris.com/" target="_blank" rel="nofollow noopener" t-translation="off">Powered by Myndaris</a>
+                    </p>
+                </section>
+                <div class="oe_structure" id="oe_structure_myndaris_quick_order_2"/>
+            </div>
+        </t>
+    </template>
+
+    <template id="quick_order_form" name="Quick Order: the form">
+        <div class="o_myndaris_quick_order o_not_editable"
+             t-att-data-max-lines="max_lines"
+             t-att-data-currency-id="currency.id"
+             t-att-data-storage-key="storage_key"
+             t-att-data-visitor-storage-key="is_signed_in and visitor_storage_key"
+             t-att-data-signed-in="is_signed_in and '1'">
+            <div class="row g-4 o_mqo_app">
+                <div class="col-lg-8 col-xl-9">
+                    <div class="o_mqo_result alert" role="status" hidden="hidden">
+                        <div class="d-flex flex-wrap align-items-center gap-2">
+                            <strong class="o_mqo_result_title me-auto"/>
+                            <a href="/shop/cart" class="o_mqo_result_cart btn btn-sm btn-primary" hidden="hidden">Go to the cart</a>
+                            <button type="button" class="o_mqo_result_close btn-close" aria-label="Close"/>
+                        </div>
+                        <div class="o_mqo_result_badges d-flex flex-wrap gap-1 mt-2"/>
+                        <div class="o_mqo_result_text mt-2"/>
+                        <details class="o_mqo_result_details mt-2">
+                            <summary>See line by line</summary>
+                            <ul class="list-unstyled small mb-0 mt-2"/>
+                        </details>
+                    </div>
+                    <div class="o_mqo_order card">
+                        <div class="o_mqo_head o_mqo_grid small text-muted" aria-hidden="true">
+                            <div/>
+                            <div>Reference, barcode or name</div>
+                            <div>Product</div>
+                            <div class="text-center">Quantity</div>
+                            <div class="text-end">Total</div>
+                            <div/>
+                        </div>
+                        <div class="o_mqo_rows"/>
+                        <div class="o_mqo_loading text-center text-muted py-5">Loading the form…</div>
+                        <div class="o_mqo_tools d-flex flex-wrap align-items-center gap-2 p-3 border-top">
+                            <button type="button" class="o_mqo_more btn btn-sm o_mqo_button" disabled="disabled"><i class="fa fa-plus me-1" aria-hidden="true"/>Add lines</button>
+                            <button type="button" class="o_mqo_print btn btn-sm o_mqo_button" disabled="disabled"><i class="fa fa-print me-1" aria-hidden="true"/>Print order sheet</button>
+                            <button type="button" class="o_mqo_clear btn btn-sm btn-link text-muted" disabled="disabled">Empty the form</button>
+                            <label class="o_mqo_filter form-check form-switch mb-0 ms-md-auto small" hidden="hidden">
+                                <input type="checkbox" class="form-check-input" role="switch"/>
+                                <span class="form-check-label">Only the lines to review</span>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="o_mqo_help card mt-3" hidden="hidden">
+                        <div class="card-body d-flex flex-wrap flex-md-nowrap align-items-center gap-4">
+                            <div class="flex-grow-1">
+                                <h2 class="h6 mb-2">Do you have the list in a spreadsheet?</h2>
+                                <p class="small text-muted mb-2">Copy two columns, the reference and the quantity, and paste them in any line of the form. This is an example with products of this shop:</p>
+                                <button t-if="examples" type="button" class="o_mqo_example btn btn-sm btn-outline-primary">Try this example</button>
+                            </div>
+                            <table class="o_mqo_example_table table table-sm table-bordered small mb-0">
+                                <tbody>
+                                    <tr t-foreach="examples or [{'reference': 'ABC-001', 'quantity': 10}, {'reference': 'ABC-002', 'quantity': 4}]" t-as="example">
+                                        <td t-out="example['reference']"/>
+                                        <td class="text-end" t-out="example['quantity']"/>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <section t-if="is_signed_in" class="o_mqo_usual mt-4" hidden="hidden">
+                        <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2">
+                            <h2 class="h5 mb-0">Products you usually buy</h2>
+                            <button type="button" class="o_mqo_usual_all btn btn-sm btn-outline-primary">Put them all in the form</button>
+                        </div>
+                        <ul class="o_mqo_usual_products list-unstyled mb-0"/>
+                    </section>
+                </div>
+                <div class="col-lg-4 col-xl-3">
+                    <div class="o_mqo_side">
+                        <div class="o_mqo_summary card mb-3">
+                            <div class="card-body">
+                                <h2 class="h6 mb-3">Your order</h2>
+                                <div class="d-flex justify-content-between small text-muted"><span>Products</span><span class="o_mqo_count_products">0</span></div>
+                                <div class="d-flex justify-content-between small text-muted"><span>Units</span><span class="o_mqo_count_units">0</span></div>
+                                <div class="d-flex justify-content-between align-items-baseline mt-2"><span>Total</span><strong class="o_mqo_total fs-4" t-out="currency.format(0)"/></div>
+                                <p class="small text-muted mb-3" t-out="tax_text"/>
+                                <button type="button" class="o_mqo_add btn btn-primary w-100" disabled="disabled">Add all to the cart</button>
+                                <p class="o_mqo_pending small mt-2 mb-0" hidden="hidden">Lines to review: <span class="o_mqo_count_pending"/>. They stay here until you correct them.</p>
+                            </div>
+                        </div>
+                        <div class="o_mqo_paste card mb-3">
+                            <div class="card-body">
+                                <h2 class="h6 mb-1"><label for="o_mqo_paste_text">Paste a list</label></h2>
+                                <p id="o_mqo_paste_help" class="small text-muted mb-2">Two columns: reference and quantity. With or without titles.</p>
+                                <textarea id="o_mqo_paste_text" class="o_mqo_paste_text form-control form-control-sm mb-2" rows="4" spellcheck="false" aria-describedby="o_mqo_paste_help"/>
+                                <div class="d-flex flex-wrap gap-2">
+                                    <button type="button" class="o_mqo_paste_add btn btn-sm btn-primary" disabled="disabled">Read the list</button>
+                                    <label class="o_mqo_file btn btn-sm o_mqo_button mb-0">
+                                        <input type="file" class="visually-hidden" accept=".csv,.tsv,.txt,text/csv,text/plain" disabled="disabled"/>
+                                        <i class="fa fa-upload me-1" aria-hidden="true"/>CSV file
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="o_mqo_lists card">
+                            <div class="card-body">
+                                <h2 class="h6 mb-2">Your lists</h2>
+                                <p t-if="not is_signed_in" class="small text-muted mb-0"><a t-attf-href="/web/login?redirect=/shop/quick-order">Sign in</a> to save your orders as lists and to see the products you usually buy.</p>
+                                <t t-else="">
+                                    <ul class="o_mqo_lists_items list-unstyled mb-0"/>
+                                    <p class="o_mqo_lists_empty small text-muted mb-2">Do you order the same every week? Fill in the form and save it here with a name.</p>
+                                    <form class="o_mqo_save mt-2">
+                                        <label class="visually-hidden" for="o_mqo_save_name">Name of the list</label>
+                                        <div class="input-group input-group-sm">
+                                            <input id="o_mqo_save_name" type="text" class="o_mqo_save_name form-control" maxlength="80" placeholder="e.g. Weekly order" autocomplete="off"/>
+                                            <button type="submit" class="btn btn-outline-primary" disabled="disabled">Save</button>
+                                        </div>
+                                        <label class="o_mqo_save_shared form-check small mt-2 mb-0" hidden="hidden">
+                                            <input type="checkbox" class="form-check-input"/>
+                                            <span class="form-check-label">Share it with my company</span>
+                                        </label>
+                                        <div class="o_mqo_save_replace small mt-2" hidden="hidden">
+                                            You already have a list with this name.
+                                            <div class="mt-1"><button type="button" class="o_mqo_save_replace_yes btn btn-sm btn-primary">Replace it</button></div>
+                                        </div>
+                                        <p class="o_mqo_lists_error small text-danger mt-2 mb-0" role="alert" hidden="hidden"/>
+                                    </form>
+                                </t>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="o_mqo_bar d-lg-none" aria-hidden="true">
+                <span><small class="d-block text-muted">Total</small><strong class="o_mqo_total" t-out="currency.format(0)"/></span>
+                <button type="button" class="o_mqo_add btn btn-primary" tabindex="-1" disabled="disabled">Add all to the cart</button>
+            </div>
+
+            <div class="o_mqo_sheet">
+                <div class="d-flex justify-content-between align-items-end mb-3">
+                    <div>
+                        <h2 class="h4 mb-1">Order sheet</h2>
+                        <div t-out="website.name"/>
+                    </div>
+                    <div class="text-end small">
+                        <div t-if="customer_name" t-out="customer_name"/>
+                        <div t-out="print_date" t-options="{'widget': 'date'}"/>
+                    </div>
+                </div>
+                <table class="table table-sm table-bordered align-middle">
+                    <thead>
+                        <tr><th>Reference</th><th>Product</th><th class="text-end">Quantity</th><th class="text-end">Price</th><th class="text-end">Total</th></tr>
+                    </thead>
+                    <tbody/>
+                </table>
+                <p class="text-end mb-1">Total: <strong class="o_mqo_total"/></p>
+                <p class="text-end small" t-out="tax_text"/>
+            </div>
+
+            <t t-call="myndaris_quick_order.quick_order_pieces"/>
+        </div>
+    </template>
+
+    <!-- Pieces that the script copies, so that all the texts are translated with the page. -->
+    <template id="quick_order_pieces" name="Quick Order: pieces of the form">
+        <template class="o_mqo_row_template">
+            <div class="o_mqo_row o_mqo_grid" role="group">
+                <span class="o_mqo_number small text-muted"/>
+                <div class="o_mqo_search">
+                    <input type="text" class="o_mqo_text form-control" role="combobox" aria-autocomplete="list" aria-expanded="false" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="200" aria-label="Reference, barcode or name" placeholder="Reference or name"/>
+                    <div class="o_mqo_suggestions shadow" role="listbox" aria-label="Products found" hidden="hidden"/>
+                </div>
+                <div class="o_mqo_product">
+                    <img class="o_mqo_image" alt="" width="44" height="44" loading="lazy" hidden="hidden"/>
+                    <div class="o_mqo_details">
+                        <a class="o_mqo_name text-reset" hidden="hidden"/>
+                        <div class="o_mqo_price small text-muted" hidden="hidden">
+                            <del class="o_mqo_list_price me-1"/><span class="o_mqo_unit_price"/><span class="o_mqo_unit_name"/>
+                        </div>
+                        <select class="o_mqo_uom form-select form-select-sm mt-1" aria-label="Unit" hidden="hidden"/>
+                        <div class="o_mqo_stock small" hidden="hidden"/>
+                        <div class="o_mqo_message small" hidden="hidden"><span/> <a hidden="hidden">Open its page</a></div>
+                        <select class="o_mqo_choices form-select form-select-sm mt-1" aria-label="Products with this reference" hidden="hidden"><option value="">Choose a product…</option></select>
+                        <ul class="o_mqo_notes list-unstyled small mb-0" hidden="hidden"/>
+                    </div>
+                </div>
+                <div class="o_mqo_quantity input-group flex-nowrap">
+                    <button type="button" class="o_mqo_less btn o_mqo_button" tabindex="-1" aria-label="One less">−</button>
+                    <input type="text" inputmode="decimal" class="o_mqo_units form-control text-center" maxlength="20" autocomplete="off" aria-label="Quantity"/>
+                    <button type="button" class="o_mqo_plus btn o_mqo_button" tabindex="-1" aria-label="One more">+</button>
+                </div>
+                <div class="o_mqo_amount text-end fw-bold"/>
+                <button type="button" class="o_mqo_remove btn btn-link text-muted" aria-label="Remove the line"><i class="fa fa-times" aria-hidden="true"/></button>
+            </div>
+        </template>
+        <template class="o_mqo_suggestion_template">
+            <div class="o_mqo_suggestion" role="option" aria-selected="false">
+                <img alt="" width="36" height="36"/>
+                <span><span class="o_mqo_suggestion_name d-block"/><small class="o_mqo_suggestion_reference"/></span>
+            </div>
+        </template>
+        <template class="o_mqo_usual_template">
+            <li class="o_mqo_usual_item card">
+                <img alt="" width="48" height="48" loading="lazy"/>
+                <div class="o_mqo_details">
+                    <a class="o_mqo_usual_name text-reset"/>
+                    <div class="small text-muted"><span class="o_mqo_usual_reference"/><span class="o_mqo_usual_price"/></div>
+                    <div class="o_mqo_usual_last small text-muted"/>
+                </div>
+                <button type="button" class="o_mqo_usual_add btn btn-sm btn-outline-primary text-nowrap">Add <span/></button>
+            </li>
+        </template>
+        <template class="o_mqo_list_template">
+            <li class="o_mqo_list py-2 border-bottom">
+                <div class="o_mqo_list_view">
+                    <div class="d-flex align-items-start gap-2">
+                        <div class="flex-grow-1 o_mqo_details">
+                            <div class="o_mqo_list_name"/>
+                            <div class="small text-muted"><span class="o_mqo_list_count"/><span class="o_mqo_list_shared" hidden="hidden"> · Shared</span><span class="o_mqo_list_owner"/></div>
+                        </div>
+                        <button type="button" class="o_mqo_list_open btn btn-sm btn-outline-primary">Order</button>
+                    </div>
+                    <div class="o_mqo_list_actions small">
+                        <button type="button" class="o_mqo_list_rename btn btn-sm btn-link px-0">Rename</button>
+                        <button type="button" class="o_mqo_list_share btn btn-sm btn-link px-0" hidden="hidden">Share</button>
+                        <button type="button" class="o_mqo_list_unshare btn btn-sm btn-link px-0" hidden="hidden">Stop sharing</button>
+                        <button type="button" class="o_mqo_list_delete btn btn-sm btn-link px-0">Delete</button>
+                        <span class="o_mqo_list_confirm" hidden="hidden">Delete the list? <button type="button" class="o_mqo_list_delete_yes btn btn-sm btn-link text-danger px-0">Yes, delete it</button></span>
+                    </div>
+                </div>
+                <form class="o_mqo_list_form input-group input-group-sm" hidden="hidden">
+                    <input type="text" class="form-control" maxlength="80" aria-label="New name of the list"/>
+                    <button type="submit" class="btn btn-outline-primary">Save</button>
+                </form>
+            </li>
+        </template>
+        <template class="o_mqo_texts">
+            <p data-name="limit">The form already has the maximum number of lines.</p>
+            <p data-name="left_out">Left out: the form is full.</p>
+            <p data-name="repeated">It was already in the form, so it is added up:</p>
+            <p data-name="similar">No exact match. Choose one of the products found: Enter shows them.</p>
+            <p data-name="adding">Adding…</p>
+            <p data-name="reading">Reading…</p>
+            <p data-name="count_ready">Ready: %s</p>
+            <p data-name="count_not_found">Not found: %s</p>
+            <p data-name="count_unavailable">Not available: %s</p>
+            <p data-name="count_choose">To choose: %s</p>
+            <p data-name="count_notes">With a note: %s</p>
+            <p data-name="count_without_quantity">Without quantity, left out: %s</p>
+            <p data-name="count_left_out">No room in the form, left out: %s</p>
+            <p data-name="count_changed">Quantities to check: %s</p>
+            <p data-name="connection">The shop did not answer. Check your connection and try again.</p>
+            <p data-name="file">This file cannot be read. Save it as CSV or copy and paste its columns.</p>
+            <p data-name="clear">Empty the form and lose all its lines?</p>
+            <p data-name="line">Line</p>
+        </template>
+    </template>
+
+    <template id="quick_order_refused_page" name="Quick Order: not available">
+        <t t-call="website.layout">
+            <t t-set="additional_title">Quick order</t>
+            <div id="wrap">
+                <section class="container py-5 text-center">
+                    <h1 class="h3">This page is for some customers</h1>
+                    <p class="text-muted">Your account cannot use the quick order form yet. Write to us if you think it should.</p>
+                    <a href="/shop" class="btn btn-primary">Go to the shop</a>
+                </section>
+            </div>
+        </t>
+    </template>
+
+    <template id="quick_order_cart_link" inherit_id="website_sale.cart" name="Quick Order: link in the cart">
+        <xpath expr="//div[@id='oe_structure_website_sale_cart_1']" position="before">
+            <p t-if="website.myndaris_quick_order_cart_link and website._get_myndaris_quick_order_access() == 'allowed'" class="o_myndaris_quick_order_cart_link mt-3">
+                <a href="/shop/quick-order" class="btn btn-sm btn-link px-0"><i class="fa fa-list-ol me-2" aria-hidden="true"/>Add several products by reference</a>
+            </p>
+        </xpath>
+    </template>
+
+</odoo>

@@ -1,0 +1,70 @@
+<section style="max-width: 880px; margin: 0 auto; padding: 32px 16px; font-family: Arial, Helvetica, sans-serif; color: #2b2b2b; line-height: 1.6;">
+    <img src="banner.png" alt="QR Problem Report for Odoo Maintenance: report a fault by scanning a QR code" style="display: block; width: 100%; height: auto; margin: 0 0 24px 0;"/>
+    <h1 style="font-size: 30px; margin: 0 0 8px 0;">QR Problem Report for Odoo Maintenance</h1>
+    <p style="font-size: 17px; margin: 0 0 24px 0;">Stick a QR code on a machine, a lift, a toilet or a room. Anybody can scan it and report a fault with photos, without an account or an app, and Odoo creates the maintenance request for your team.</p>
+
+    <h2 style="font-size: 22px; margin: 24px 0 8px 0;">What it does</h2>
+    <ul style="padding-left: 20px;">
+        <li><strong>Report a problem in seconds.</strong> A very light page opens on the phone with big buttons: does not work, leak, dirty. One touch and send. A short text and up to 3 photos are optional.</li>
+        <li><strong>Normal maintenance requests.</strong> Each report creates a request in the Odoo Maintenance app with its equipment, team, priority and photos. The team members and the technician are told, and they work as always.</li>
+        <li><strong>No duplicates.</strong> If the problem is already reported, the page says so and offers "It happens to me too". The request shows how many people are affected, and the team is told again only when somebody adds a text, a photo or a way to contact them.</li>
+        <li><strong>People know what happens.</strong> A private link shows Received, In progress and Solved. Whoever leaves an email address gets one email when the problem is solved.</li>
+        <li><strong>QR labels ready to print.</strong> Sheets of 24 or 8 labels, A4 posters and 50 x 50 mm stickers for label printers, with your logo, your color and your own text.</li>
+        <li><strong>For any place.</strong> Create the QR codes from your equipment, several at once, or from a list of rooms, toilets, playgrounds, holiday flats, vending machines or vehicles that are not in Odoo.</li>
+        <li><strong>Quick options for each kind of place.</strong> Eight kinds are included, and you can change their buttons, drawings and priorities or add your own.</li>
+        <li><strong>Statistics.</strong> Reports by place, the places that fail most and the average time until solved.</li>
+    </ul>
+
+    <!-- screenshots -->
+    <h2 style="font-size: 22px; margin: 24px 0 8px 0;">Screenshots</h2>
+    <p style="margin: 16px 0 6px 0;">What people see when they scan the QR code: no account, no app.</p>
+    <img src="main_screenshot.jpg" alt="What people see when they scan the QR code: no account, no app" style="display: block; width: 100%; height: auto; border: 1px solid #dddddd;"/>
+    <p style="margin: 16px 0 6px 0;">The maintenance request in Odoo, with the photos, the contact details and the people affected.</p>
+    <img src="screenshot_2.jpg" alt="The maintenance request in Odoo, with the photos, the contact details and the people affected" style="display: block; width: 100%; height: auto; border: 1px solid #dddddd;"/>
+    <p style="margin: 16px 0 6px 0;">Labels ready to print: sheets of 24 or 8, A4 posters and stickers for label printers.</p>
+    <img src="screenshot_3.jpg" alt="Labels ready to print: sheets of 24 or 8, A4 posters and stickers for label printers" style="display: block; width: 100%; height: auto; border: 1px solid #dddddd;"/>
+    <p style="margin: 16px 0 6px 0;">Your QR codes, each with the reports received and not solved yet.</p>
+    <img src="screenshot_4.jpg" alt="Your QR codes, each with the reports received and not solved yet" style="display: block; width: 100%; height: auto; border: 1px solid #dddddd;"/>
+    <p style="margin: 16px 0 6px 0;">The places that fail most. Another chart shows the time until solved.</p>
+    <img src="screenshot_5.jpg" alt="The places that fail most. Another chart shows the time until solved" style="display: block; width: 100%; height: auto; border: 1px solid #dddddd;"/>
+    <!-- /screenshots -->
+
+    <h2 style="font-size: 22px; margin: 24px 0 8px 0;">How to configure it</h2>
+    <ol style="padding-left: 20px;">
+        <li>Check that your website has its public address in <strong>Website &gt; Configuration &gt; Settings &gt; Domain</strong>. It is printed inside the QR codes.</li>
+        <li>In <strong>Maintenance &gt; QR Codes &gt; Create Several</strong>, choose your equipment or write a list of places. You can also select equipment in its own list and use the Actions menu.</li>
+        <li>Add members to the maintenance team: they are the ones who are told about each new problem.</li>
+        <li>Select the places, press <strong>Print Labels</strong>, choose the size and stick them.</li>
+        <li>In <strong>Maintenance &gt; Configuration &gt; Settings &gt; QR Problem Report</strong>, adjust the emergency notice, the contact details, the privacy policy, the automatic deletion and the limit for each internet connection.</li>
+        <li>In <strong>Maintenance &gt; Configuration &gt; Stages</strong>, the column <strong>QR Reports End As</strong> decides if people see Solved or Closed when a request is finished in each stage. Scrap is Closed from the start, so nobody is told that a machine that was thrown away is solved.</li>
+    </ol>
+    <p>Each place can be always open, open only from a date or off, have its own instructions and emergency notice, and open in the language of the phone or in a fixed one. English and Spanish are included.</p>
+
+    <h2 style="font-size: 22px; margin: 24px 0 8px 0;">Privacy and security</h2>
+    <ul style="padding-left: 20px;">
+        <li>The QR code has a long random code, not the number of the equipment. The page only shows the public name, your texts and the quick options already reported: no serial numbers, no names and nothing that other people wrote.</li>
+        <li>If somebody misuses a sticker, give that place a new code and the old one stops working. Whoever reported with the old code can still follow the repair, but does not see the new one.</li>
+        <li>It stores the text and the photos and, only if the person wants, the name, the phone and the email address. They are deleted automatically 90 days after the problem is solved, or the number of days you choose. People can also delete their contact details themselves.</li>
+        <li>The photos are created again on your server, without the place where they were taken or any other hidden data.</li>
+        <li>There are limits against abuse: 5 reports an hour in the same place and 20 a day from each phone, and 60 an hour in each place. The phone is recognized by the session cookie of Odoo.</li>
+        <li>Everybody on the same Wi-Fi shares one internet connection, so connections have higher limits: 30 reports an hour in the same place and 300 a day, a number that you can change. If reports are refused, you see a notice in the place and a line in the log.</li>
+        <li>The IP address is not stored: only unreadable codes that change every day and are deleted after two days.</li>
+        <li>The only email sent to the public is the one that says that the problem is solved. It never repeats what a visitor wrote.</li>
+        <li>Nothing is sent to external services, and there are no analytics.</li>
+        <li>An optional "Powered by Myndaris" link at the foot of the public page is off by default.</li>
+    </ul>
+
+    <h2 style="font-size: 22px; margin: 24px 0 8px 0;">What it does not do</h2>
+    <ul style="padding-left: 20px;">
+        <li>It is not an emergency service. Nobody answers at the moment: that is why the page shows what to do in case of danger.</li>
+        <li>The phone needs an internet connection, and your Odoo must have a public address. The module warns you if the address only works on your own network.</li>
+        <li>If your Odoo is behind a proxy such as Nginx, it needs the usual proxy_mode option. Without it, all your visitors seem to share one connection and its daily limit.</li>
+        <li>The emergency notice says to call 112 if your company is in the European Union. In other countries it does not give a number: write yours in the settings.</li>
+        <li>If the address of your website changes, the printed labels stop working. The module tells you which ones you have to print again.</li>
+        <li>It does not send SMS or WhatsApp messages: if a person only leaves a phone number, your team sees it in the request and calls.</li>
+        <li>For the public, a request is solved when Odoo considers it done. In Odoo 18 and 19 that is a stage marked as Request Done, and in Odoo 20 the Done status: moving the request to Repaired is not enough there, and a notice in the request reminds you.</li>
+        <li>You are still responsible for informing people about the use of their data. You can link your privacy policy.</li>
+    </ul>
+
+    <p style="margin-top: 32px; font-size: 14px; color: #555555;">Free module under the LGPL-3 license, made by Myndaris.</p>
+</section>

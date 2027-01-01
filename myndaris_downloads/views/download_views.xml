@@ -1,0 +1,179 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="download_view_form" model="ir.ui.view">
+        <field name="name">myndaris.download.view.form</field>
+        <field name="model">myndaris.download</field>
+        <field name="arch" type="xml">
+            <form string="Document to Download">
+                <header>
+                    <button name="action_new_version" string="New Version" type="object" class="btn-primary" invisible="not id or not version_id"/>
+                    <field name="state" widget="statusbar" statusbar_visible="hidden,visible"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_counts" type="object" class="oe_stat_button" icon="fa-download" invisible="not id">
+                            <field name="download_count" widget="statinfo"/>
+                        </button>
+                        <button name="action_view_answers" type="object" class="oe_stat_button" icon="fa-address-card-o" invisible="access != 'form' and not answer_count">
+                            <field name="answer_count" widget="statinfo"/>
+                        </button>
+                        <field name="is_published" widget="website_redirect_button" invisible="not id"/>
+                    </div>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <field name="active" invisible="1"/>
+                    <field name="version_id" invisible="1"/>
+                    <field name="has_shop" invisible="1"/>
+                    <field name="cover" widget="image" class="oe_avatar" options="{'size': [0, 120], 'preview_image': 'cover_small'}"/>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" class="text-break" placeholder="e.g. Installation manual"/></h1>
+                    </div>
+                    <field name="summary" nolabel="1" class="mb-3" placeholder="One or two sentences about the document. Visitors and search engines see them."/>
+                    <group>
+                        <group string="Document">
+                            <field name="category_id" placeholder="e.g. Manuals"/>
+                            <field name="language_ids" widget="many2many_tags" options="{'no_create': True}"/>
+                            <field name="keywords" placeholder="e.g. HX-200, heat pump"/>
+                            <field name="website_id" options="{'no_create': True}" groups="website.group_multi_website" placeholder="All the websites"/>
+                            <field name="file_link" widget="CopyClipboardChar" class="d-block" invisible="not version_id"/>
+                        </group>
+                        <group string="Who and When">
+                            <field name="access"/>
+                            <field name="access_tag_ids" widget="many2many_tags" options="{'color_field': 'color'}" invisible="access != 'tag'" required="access == 'tag'"/>
+                            <field name="hide_locked" invisible="access not in ('user', 'tag')"/>
+                            <field name="date_from" options="{'show_seconds': false}"/>
+                            <field name="date_to" options="{'show_seconds': false}"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="File and Versions" name="versions">
+                            <p class="text-muted" invisible="version_id">Add the file here. When there is a new edition, press "New Version": the link does not change, and the older versions are kept.</p>
+                            <field name="version_ids" nolabel="1" context="{'default_document_id': id}">
+                                <list decoration-bf="is_current">
+                                    <field name="is_current"/>
+                                    <field name="name"/>
+                                    <field name="filename"/>
+                                    <field name="date"/>
+                                    <field name="size"/>
+                                    <field name="notes" optional="show"/>
+                                    <button name="action_make_current" type="object" string="Use This One" class="btn-link" invisible="is_current or not id"/>
+                                </list>
+                            </field>
+                            <group>
+                                <field name="show_old_versions"/>
+                            </group>
+                            <p class="text-muted" invisible="not show_old_versions or not version_id">Visitors also see the versions that were added before the current one. If the last one has a mistake, press "Use This One" in another one: the newer ones are no longer offered. Delete the wrong one before you add the corrected file, or visitors will see it as an older version.</p>
+                        </page>
+                        <page string="Description" name="description">
+                            <field name="description" nolabel="1" placeholder="Optional: what the document explains, who it is for…"/>
+                        </page>
+                        <page string="Related Documents" name="related">
+                            <p class="text-muted">Without them, the page suggests others of the same category.</p>
+                            <field name="related_ids" nolabel="1" widget="many2many_tags" options="{'no_create': True}" domain="[('id', '!=', id)]" placeholder="Choose documents"/>
+                        </page>
+                        <page string="Shop Products" name="products" invisible="not has_shop">
+                            <p class="text-muted">The document is shown on the page of these products in your online shop.</p>
+                            <field name="product_ids" nolabel="1">
+                                <list editable="bottom">
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="product_ref" widget="myndaris_downloads_product" options="{'no_create': True}"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="download_view_list" model="ir.ui.view">
+        <field name="name">myndaris.download.view.list</field>
+        <field name="model">myndaris.download</field>
+        <field name="arch" type="xml">
+            <list js_class="myndaris_downloads_list">
+                <header>
+                    <button name="action_publish" type="object" string="Publish"/>
+                    <button name="action_unpublish" type="object" string="Unpublish"/>
+                </header>
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="category_id"/>
+                <field name="file_type"/>
+                <field name="version_id" string="Version" optional="show"/>
+                <field name="language_ids" widget="many2many_tags" optional="hide"/>
+                <field name="access"/>
+                <field name="website_id" groups="website.group_multi_website" optional="show"/>
+                <field name="download_count" optional="show" width="100px"/>
+                <field name="state" string="Status" widget="badge" width="110px" decoration-success="state == 'visible'" decoration-warning="state in ('no_file', 'expired')" decoration-info="state == 'scheduled'"/>
+                <field name="is_published" widget="boolean_toggle" string="Published"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="download_view_kanban" model="ir.ui.view">
+        <field name="name">myndaris.download.view.kanban</field>
+        <field name="model">myndaris.download</field>
+        <field name="arch" type="xml">
+            <kanban js_class="myndaris_downloads_kanban" sample="1">
+                <templates>
+                    <t t-name="card" class="flex-row gap-3">
+                        <aside t-if="record.cover_small.raw_value">
+                            <field name="cover_small" widget="image" options="{'size': [0, 80]}"/>
+                        </aside>
+                        <main class="w-100">
+                            <field name="name" class="fw-bold fs-5"/>
+                            <field name="category_id" class="text-muted"/>
+                            <span><field name="file_type"/> · <field name="version_id"/></span>
+                            <footer class="pt-2 mt-auto">
+                                <span><i class="fa fa-download me-1" title="Downloads"/><field name="download_count"/></span>
+                                <field name="state" widget="badge" class="ms-auto" decoration-success="state == 'visible'" decoration-warning="state in ('no_file', 'expired')" decoration-info="state == 'scheduled'"/>
+                            </footer>
+                        </main>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="download_view_search" model="ir.ui.view">
+        <field name="name">myndaris.download.view.search</field>
+        <field name="model">myndaris.download</field>
+        <field name="arch" type="xml">
+            <search string="Search Documents">
+                <field name="name" string="Document" filter_domain="['|', '|', ('name', 'ilike', self), ('keywords', 'ilike', self), ('version_ids.filename', 'ilike', self)]"/>
+                <field name="category_id"/>
+                <field name="language_ids"/>
+                <filter name="published" string="Published" domain="[('is_published', '=', True)]"/>
+                <filter name="unpublished" string="Not Published" domain="[('is_published', '=', False)]"/>
+                <separator/>
+                <filter name="scheduled" string="Scheduled" domain="[('date_from', '&gt;', datetime.datetime.now().strftime('%Y-%m-%d %H:%M:%S'))]"/>
+                <filter name="expired" string="Expired" domain="[('date_to', '&lt;=', datetime.datetime.now().strftime('%Y-%m-%d %H:%M:%S'))]"/>
+                <filter name="no_file" string="Without File" domain="[('version_id', '=', False)]"/>
+                <separator/>
+                <filter name="form" string="With Form" domain="[('access', '=', 'form')]"/>
+                <filter name="restricted" string="Only for Customers" domain="[('access', 'in', ('user', 'tag'))]"/>
+                <separator/>
+                <filter name="inactive" string="Archived" domain="[('active', '=', False)]"/>
+                <group expand="0" string="Group By">
+                    <filter name="group_category" string="Category" context="{'group_by': 'category_id'}"/>
+                    <filter name="group_type" string="Type of File" context="{'group_by': 'file_type'}"/>
+                    <filter name="group_access" string="Who Can Download" context="{'group_by': 'access'}"/>
+                    <filter name="group_website" string="Website" context="{'group_by': 'website_id'}" groups="website.group_multi_website"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="download_action" model="ir.actions.act_window">
+        <field name="name">Documents</field>
+        <field name="res_model">myndaris.download</field>
+        <field name="view_mode">list,kanban,form</field>
+        <field name="search_view_id" ref="download_view_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Drag your files here</p>
+            <p>Each file becomes a document of the page /downloads of your website. Complete its details and publish it when it is ready.</p>
+        </field>
+    </record>
+
+</odoo>

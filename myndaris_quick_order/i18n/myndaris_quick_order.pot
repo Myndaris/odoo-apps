@@ -1,0 +1,1084 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* myndaris_quick_order
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0-20261223\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2027-01-01 10:43+0000\n"
+"PO-Revision-Date: 2027-01-01 10:43+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: myndaris_quick_order
+#. odoo-python
+#: code:addons/myndaris_quick_order/models/quick_order.py:0
+msgid "\"%(asked)s\" has been read as %(quantity)s."
+msgstr ""
+
+#. module: myndaris_quick_order
+#. odoo-python
+#: code:addons/myndaris_quick_order/models/quick_order.py:0
+msgid "\"%s\" is not a valid quantity, so it is 1 now."
+msgstr ""
+
+#. module: myndaris_quick_order
+#. odoo-python
+#: code:addons/myndaris_quick_order/models/quick_order.py:0
+msgid "%(quantity)s %(unit)s in stock"
+msgstr ""
+
+#. module: myndaris_quick_order
+#: model_terms:ir.ui.view,arch_db:myndaris_quick_order.quick_order_cart_link
+msgid ""
+"<i class=\"fa fa-list-ol me-2\" aria-hidden=\"true\"/>Add several products "
+"by reference"
+msgstr ""
+
+#. module: myndaris_quick_order
+#: model_terms:ir.ui.view,arch_db:myndaris_quick_order.quick_order_form
+msgid "<i class=\"fa fa-plus me-1\" aria-hidden=\"true\"/>Add lines"
+msgstr ""
+
+#. module: myndaris_quick_order
+#: model_terms:ir.ui.view,arch_db:myndaris_quick_order.quick_order_form
+msgid "<i class=\"fa fa-print me-1\" aria-hidden=\"true\"/>Print order sheet"
+msgstr ""
+
+#. module: myndaris_quick_order
+#: model_terms:ir.ui.view,arch_db:myndaris_quick_order.quick_order_form
+msgid "<i class=\"fa fa-upload me-1\" aria-hidden=\"true\"/>CSV file"
+msgstr ""
+
+#. module: myndaris_quick_order
+#: model_terms:ir.ui.view,arch_db:myndaris_quick_order.quick_order_pieces
+msgid ""
+"<select class=\"o_mqo_choices form-select form-select-sm mt-1\" aria-"
+"label=\"Products with this reference\" hidden=\"hidden\"><option "
+"value=\"\">Choose a product…</option></select>"
+msgstr ""
+
+#. module: myndaris_quick_order
+#: model_terms:ir.ui.view,arch_db:myndaris_quick_order.quick_order_pieces
+msgid ""
+"<select class=\"o_mqo_uom form-select form-select-sm mt-1\" aria-"
+"label=\"Unit\" hidden=\"hidden\"/>"
+msgstr ""
+
+#. module: myndaris_quick_order
+#: model_terms:ir.ui.view,arch_db:myndaris_quick_order.quick_order_form
+msgid "<small class=\"d-block text-muted\">Total</small>"
+msgstr ""
+
+#. module: myndaris_quick_order
+#: model_terms:ir.ui.view,arch_db:myndaris_quick_order.quick_order_form
+msgid "<span class=\"form-check-label\">Only the lines to review</span>"
+msgstr ""
+
+#. module: myndaris_quick_order
+#: model_terms:ir.ui.view,arch_db:myndaris_quick_order.quick_order_form
+msgid "<span class=\"form-check-label\">Share it with my company</span>"
+msgstr ""
+
+#. module: myndaris_quick_order
+#: model_terms:ir.ui.view,arch_db:myndaris_quick_order.quick_order_pieces
+msgid ""
+"<span class=\"o_mqo_list_count\"/><span class=\"o_mqo_list_shared\" "
+"hidden=\"hidden\"> · Shared</span><span class=\"o_mqo_list_owner\"/>"
+msgstr ""
+
+#. module: myndaris_quick_order
+#: model_terms:ir.ui.view,arch_db:myndaris_quick_order.quick_order_form
+msgid "<span>Products</span><span class=\"o_mqo_count_products\">0</span>"
+msgstr ""
+
+#. module: myndaris_quick_order
+#: model_terms:ir.ui.view,arch_db:myndaris_quick_order.quick_order_form
+msgid "<span>Total</span>"
+msgstr ""
+
+#. module: myndaris_quick_order
+#: model_terms:ir.ui.view,arch_db:myndaris_quick_order.quick_order_form
+msgid "<span>Units</span><span class=\"o_mqo_count_units\">0</span>"
+msgstr ""
+
+#. module: myndaris_quick_order
+#: model_terms:ir.ui.view,arch_db:myndaris_quick_order.quick_order_pieces
+msgid "Add <span/>"
+msgstr ""
+
+#. module: myndaris_quick_order
+#: model_terms:ir.ui.view,arch_db:myndaris_quick_order.quick_order_form
+msgid "Add all to the cart"
+msgstr ""
+
+#. module: myndaris_quick_order
+#. odoo-python
+#: code:addons/myndaris_quick_order/models/quick_order.py:0
+msgid "Added to the cart: %s."
+msgstr ""
+
+#. module: myndaris_quick_order
+#: model_terms:ir.ui.view,arch_db:myndaris_quick_order.quick_order_pieces
+msgid "Adding…"
+msgstr ""
+
+#. module: myndaris_quick_order
+#: model_terms:ir.ui.view,arch_db:myndaris_quick_order.res_config_settings_view_form
+msgid "After that time they are deleted automatically. 0 to keep them."
+msgstr ""
+
+#. module: myndaris_quick_order
+#: model_terms:ir.ui.view,arch_db:myndaris_quick_order.res_config_settings_view_form
+msgid "All the categories"
+msgstr ""
+
+#. module: myndaris_quick_order
+#: model:ir.model.fields,help:myndaris_quick_order.field_myndaris_quick_order_list__is_shared
+msgid ""
+"All the contacts of the same company see the list and can order it. Only its"
+" owner changes it."
+msgstr ""
+
+#. module: myndaris_quick_order
+#: model_terms:ir.ui.view,arch_db:myndaris_quick_order.quick_order_form
+msgid "Close"
+msgstr ""
+
+#. module: myndaris_quick_order
+#: model:ir.model.fields,field_description:myndaris_quick_order.field_myndaris_quick_order_list__company_id
+msgid "Company"
+msgstr ""
+
+#. module: myndaris_quick_order
+#: model:ir.model.fields,field_description:myndaris_quick_order.field_myndaris_quick_order_list__commercial_partner_id
+#: model_terms:ir.ui.view,arch_db:myndaris_quick_order.quick_order_list_view_search
+msgid "Company of the Customer"
+msgstr ""
+
+#. module: myndaris_quick_order
+#: model:ir.model,name:myndaris_quick_order.model_res_config_settings
+msgid "Config Settings"
+msgstr ""
+
+#. module: myndaris_quick_order
+#: model_terms:ir.ui.view,arch_db:myndaris_quick_order.quick_order_form
+msgid ""
+"Copy two columns, the reference and the quantity, and paste them in any line"
+" of the form. This is an example with products of this shop:"
+msgstr ""
+
+#. module: myndaris_quick_order
+#: model_terms:ir.actions.act_window,help:myndaris_quick_order.quick_order_list_action
+msgid "Create your first order list"
+msgstr ""
+
+#. module: myndaris_quick_order
+#: model:ir.model.fields,field_description:myndaris_quick_order.field_myndaris_quick_order_list__create_uid
+#: model:ir.model.fields,field_description:myndaris_quick_order.field_myndaris_quick_order_list_line__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: myndaris_quick_order
+#: model:ir.model.fields,field_description:myndaris_quick_order.field_myndaris_quick_order_list__create_date
+#: model:ir.model.fields,field_description:myndaris_quick_order.field_myndaris_quick_order_list_line__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: myndaris_quick_order
+#: model:ir.model.fields,field_description:myndaris_quick_order.field_myndaris_quick_order_list__partner_id
+msgid "Customer"
+msgstr ""
+
+#. module: myndaris_quick_order
+#: model_terms:ir.ui.view,arch_db:myndaris_quick_order.quick_order_pieces
+msgid "Delete"
+msgstr ""
+
+#. module: myndaris_quick_order
+#: model_terms:ir.ui.view,arch_db:myndaris_quick_order.quick_order_pieces
+msgid "Delete the list?"
+msgstr ""
+
+#. module: myndaris_quick_order
+#: model:ir.model.fields,field_description:myndaris_quick_order.field_myndaris_quick_order_list_line__name
+msgid "Description"
+msgstr ""
+
+#. module: myndaris_quick_order
+#: model:ir.model.fields,field_description:myndaris_quick_order.field_myndaris_quick_order_list__display_name
+#: model:ir.model.fields,field_description:myndaris_quick_order.field_myndaris_quick_order_list_line__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: myndaris_quick_order
+#: model_terms:ir.ui.view,arch_db:myndaris_quick_order.quick_order_form
+msgid "Do you have the list in a spreadsheet?"
+msgstr ""
+
+#. module: myndaris_quick_order
+#: model_terms:ir.ui.view,arch_db:myndaris_quick_order.quick_order_form
+msgid ""
+"Do you order the same every week? Fill in the form and save it here with a "
+"name."
+msgstr ""
+
+#. module: myndaris_quick_order
+#: model_terms:ir.ui.view,arch_db:myndaris_quick_order.quick_order_form
+msgid "Empty the form"
+msgstr ""
+
+#. module: myndaris_quick_order
+#: model_terms:ir.ui.view,arch_db:myndaris_quick_order.quick_order_pieces
+msgid "Empty the form and lose all its lines?"
+msgstr ""
+
+#. module: myndaris_quick_order
+#: model:ir.model.fields,help:myndaris_quick_order.field_res_config_settings__myndaris_quick_order_category_ids
+#: model:ir.model.fields,help:myndaris_quick_order.field_website__myndaris_quick_order_category_ids
+msgid ""
+"Empty: all the published products. Otherwise, only those of these categories"
+" and the ones below them."
+msgstr ""
+
+#. module: myndaris_quick_order
+#: model:ir.model.fields.selection,name:myndaris_quick_order.selection__website__myndaris_quick_order_access__everybody
+msgid "Everybody"
+msgstr ""
+
+#. module: myndaris_quick_order
+#: model_terms:ir.ui.view,arch_db:myndaris_quick_order.quick_order_form
+msgid "Go to the cart"
+msgstr ""
+
+#. module: myndaris_quick_order
+#: model_terms:ir.ui.view,arch_db:myndaris_quick_order.quick_order_refused_page
+msgid "Go to the shop"
+msgstr ""
+
+#. module: myndaris_quick_order
+#: model:ir.model.fields,field_description:myndaris_quick_order.field_myndaris_quick_order_list__id
+#: model:ir.model.fields,field_description:myndaris_quick_order.field_myndaris_quick_order_list_line__id
+msgid "ID"
+msgstr ""
+
+#. module: myndaris_quick_order
+#: model_terms:ir.ui.view,arch_db:myndaris_quick_order.res_config_settings_view_form
+msgid "In the cart"
+msgstr ""
+
+#. module: myndaris_quick_order
+#: model_terms:ir.ui.view,arch_db:myndaris_quick_order.res_config_settings_view_form
+msgid "In the menu of the website"
+msgstr ""
+
+#. module: myndaris_quick_order
+#: model_terms:ir.ui.view,arch_db:myndaris_quick_order.quick_order_pieces
+msgid "It was already in the form, so it is added up:"
+msgstr ""
+
+#. module: myndaris_quick_order
+#: model:ir.model.fields,field_description:myndaris_quick_order.field_myndaris_quick_order_list__write_uid
+#: model:ir.model.fields,field_description:myndaris_quick_order.field_myndaris_quick_order_list_line__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: myndaris_quick_order
+#: model:ir.model.fields,field_description:myndaris_quick_order.field_myndaris_quick_order_list__write_date
+#: model:ir.model.fields,field_description:myndaris_quick_order.field_myndaris_quick_order_list_line__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: myndaris_quick_order
+#: model:ir.model.fields,field_description:myndaris_quick_order.field_myndaris_quick_order_list__last_used_date
+msgid "Last Used"
+msgstr ""
+
+#. module: myndaris_quick_order
+#. odoo-python
+#: code:addons/myndaris_quick_order/models/quick_order.py:0
+msgid "Last time: %(quantity)s %(unit)s on %(date)s"
+msgstr ""
+
+#. module: myndaris_quick_order
+#: model_terms:ir.ui.view,arch_db:myndaris_quick_order.quick_order_pieces
+msgid "Left out: the form is full."
+msgstr ""
+
+#. module: myndaris_quick_order
+#: model_terms:ir.ui.view,arch_db:myndaris_quick_order.quick_order_pieces
+msgid "Line"
+msgstr ""
+
+#. module: myndaris_quick_order
+#. odoo-python
+#: code:addons/myndaris_quick_order/controllers/main.py:0
+msgid "Lines read: %s"
+msgstr ""
+
+#. module: myndaris_quick_order
+#: model_terms:ir.ui.view,arch_db:myndaris_quick_order.quick_order_form
+msgid ""
+"Lines to review: <span class=\"o_mqo_count_pending\"/>. They stay here until"
+" you correct them."
+msgstr ""
+
+#. module: myndaris_quick_order
+#: model_terms:ir.ui.view,arch_db:myndaris_quick_order.res_config_settings_view_form
+msgid "Links to the Page"
+msgstr ""
+
+#. module: myndaris_quick_order
+#: model:ir.model.fields,field_description:myndaris_quick_order.field_myndaris_quick_order_list_line__list_id
+msgid "List"
+msgstr ""
+
+#. module: myndaris_quick_order
+#: model_terms:ir.ui.view,arch_db:myndaris_quick_order.quick_order_form
+msgid "Loading the form…"
+msgstr ""
+
+#. module: myndaris_quick_order
+#: model:ir.model.fields,field_description:myndaris_quick_order.field_res_config_settings__myndaris_quick_order_max_lines
+#: model:ir.model.fields,field_description:myndaris_quick_order.field_website__myndaris_quick_order_max_lines
+msgid "Maximum Lines of a Quick Order"
+msgstr ""
+
+#. module: myndaris_quick_order
+#: model_terms:ir.ui.view,arch_db:myndaris_quick_order.res_config_settings_view_form
+msgid "Maximum lines per order"
+msgstr ""
+
+#. module: myndaris_quick_order
+#: model:ir.model.fields,field_description:myndaris_quick_order.field_res_config_settings__myndaris_quick_order_list_months
+#: model:ir.model.fields,field_description:myndaris_quick_order.field_website__myndaris_quick_order_list_months
+msgid "Months to Keep the Unused Order Lists"
+msgstr ""
+
+#. module: myndaris_quick_order
+#: model_terms:ir.ui.view,arch_db:myndaris_quick_order.res_config_settings_view_form
+msgid "Months to keep the lists that nobody uses"
+msgstr ""
+
+#. module: myndaris_quick_order
+#: model:ir.model.fields,field_description:myndaris_quick_order.field_myndaris_quick_order_list__name
+msgid "Name"
+msgstr ""
+
+#. module: myndaris_quick_order
+#: model_terms:ir.ui.view,arch_db:myndaris_quick_order.quick_order_form
+msgid "Name of the list"
+msgstr ""
+
+#. module: myndaris_quick_order
+#: model_terms:ir.ui.view,arch_db:myndaris_quick_order.quick_order_pieces
+msgid "New name of the list"
+msgstr ""
+
+#. module: myndaris_quick_order
+#. odoo-python
+#: code:addons/myndaris_quick_order/controllers/main.py:0
+msgid ""
+"No column with quantities has been found, so there is 1 of each product."
+msgstr ""
+
+#. module: myndaris_quick_order
+#: model_terms:ir.ui.view,arch_db:myndaris_quick_order.quick_order_pieces
+msgid "No exact match. Choose one of the products found: Enter shows them."
+msgstr ""
+
+#. module: myndaris_quick_order
+#: model_terms:ir.ui.view,arch_db:myndaris_quick_order.quick_order_pieces
+msgid "No room in the form, left out: %s"
+msgstr ""
+
+#. module: myndaris_quick_order
+#: model:ir.model.fields.selection,name:myndaris_quick_order.selection__website__myndaris_quick_order_access__nobody
+msgid "Nobody: the page is switched off"
+msgstr ""
+
+#. module: myndaris_quick_order
+#: model_terms:ir.ui.view,arch_db:myndaris_quick_order.quick_order_pieces
+msgid "Not available: %s"
+msgstr ""
+
+#. module: myndaris_quick_order
+#. odoo-python
+#: code:addons/myndaris_quick_order/models/quick_order.py:0
+msgid "Not found. Check it, or write part of the name and press Enter."
+msgstr ""
+
+#. module: myndaris_quick_order
+#: model_terms:ir.ui.view,arch_db:myndaris_quick_order.quick_order_pieces
+msgid "Not found: %s"
+msgstr ""
+
+#. module: myndaris_quick_order
+#. odoo-python
+#: code:addons/myndaris_quick_order/controllers/main.py:0
+msgid "Nothing has been added to the cart. Review the lines of the form."
+msgstr ""
+
+#. module: myndaris_quick_order
+#: model:ir.model.fields,field_description:myndaris_quick_order.field_myndaris_quick_order_list__line_count
+msgid "Number of Products"
+msgstr ""
+
+#. module: myndaris_quick_order
+#: model_terms:ir.ui.view,arch_db:myndaris_quick_order.quick_order_pieces
+msgid "One less"
+msgstr ""
+
+#. module: myndaris_quick_order
+#: model_terms:ir.ui.view,arch_db:myndaris_quick_order.quick_order_pieces
+msgid "One more"
+msgstr ""
+
+#. module: myndaris_quick_order
+#. odoo-python
+#: code:addons/myndaris_quick_order/models/quick_order.py:0
+msgid "Only %(quantity)s left: the quantity was %(asked)s."
+msgstr ""
+
+#. module: myndaris_quick_order
+#: model:ir.model.fields.selection,name:myndaris_quick_order.selection__website__myndaris_quick_order_access__tag
+msgid "Only customers with a tag"
+msgstr ""
+
+#. module: myndaris_quick_order
+#. odoo-python
+#: code:addons/myndaris_quick_order/controllers/main.py:0
+msgid "Only the first %s lines are used. Place another order with the rest."
+msgstr ""
+
+#. module: myndaris_quick_order
+#: model_terms:ir.ui.view,arch_db:myndaris_quick_order.res_config_settings_view_form
+msgid "Only those who can use the page see them."
+msgstr ""
+
+#. module: myndaris_quick_order
+#. odoo-python
+#: code:addons/myndaris_quick_order/models/quick_order.py:0
+msgid "Only whole quantities can be ordered: %(asked)s is now %(quantity)s."
+msgstr ""
+
+#. module: myndaris_quick_order
+#: model_terms:ir.ui.view,arch_db:myndaris_quick_order.quick_order_pieces
+msgid "Open its page"
+msgstr ""
+
+#. module: myndaris_quick_order
+#: model_terms:ir.ui.view,arch_db:myndaris_quick_order.res_config_settings_view_form
+msgid ""
+"Optional and off by default. It is a small text at the end of the page."
+msgstr ""
+
+#. module: myndaris_quick_order
+#: model_terms:ir.ui.view,arch_db:myndaris_quick_order.quick_order_pieces
+msgid "Order"
+msgstr ""
+
+#. module: myndaris_quick_order
+#: model_terms:ir.ui.view,arch_db:myndaris_quick_order.res_config_settings_view_form
+msgid "Order lists"
+msgstr ""
+
+#. module: myndaris_quick_order
+#: model_terms:ir.ui.view,arch_db:myndaris_quick_order.quick_order_form
+msgid "Order sheet"
+msgstr ""
+
+#. module: myndaris_quick_order
+#: model_terms:ir.ui.view,arch_db:myndaris_quick_order.quick_order_form
+msgid "Paste a list"
+msgstr ""
+
+#. module: myndaris_quick_order
+#: model_terms:ir.actions.act_window,help:myndaris_quick_order.quick_order_list_action
+msgid ""
+"Prepare the usual order of a customer: they will find it in the quick order "
+"page of the shop, ready to change the quantities and add it to the cart. The"
+" lists that the customers save are also here."
+msgstr ""
+
+#. module: myndaris_quick_order
+#: model_terms:ir.ui.view,arch_db:myndaris_quick_order.quick_order_form
+msgid "Price"
+msgstr ""
+
+#. module: myndaris_quick_order
+#: model:ir.model.fields,field_description:myndaris_quick_order.field_myndaris_quick_order_list_line__product_id
+#: model_terms:ir.ui.view,arch_db:myndaris_quick_order.quick_order_form
+#: model_terms:ir.ui.view,arch_db:myndaris_quick_order.quick_order_list_view_search
+msgid "Product"
+msgstr ""
+
+#. module: myndaris_quick_order
+#: model:ir.model,name:myndaris_quick_order.model_myndaris_quick_order_list_line
+msgid "Product of a Quick Order List"
+msgstr ""
+
+#. module: myndaris_quick_order
+#: model:ir.model.fields,field_description:myndaris_quick_order.field_myndaris_quick_order_list__line_ids
+#: model_terms:ir.ui.view,arch_db:myndaris_quick_order.quick_order_list_view_form
+#: model_terms:ir.ui.view,arch_db:myndaris_quick_order.quick_order_list_view_list
+msgid "Products"
+msgstr ""
+
+#. module: myndaris_quick_order
+#. odoo-python
+#: code:addons/myndaris_quick_order/controllers/main.py:0
+msgid "Products added to the cart: %s"
+msgstr ""
+
+#. module: myndaris_quick_order
+#: model_terms:ir.ui.view,arch_db:myndaris_quick_order.res_config_settings_view_form
+msgid "Products and Lines"
+msgstr ""
+
+#. module: myndaris_quick_order
+#: model_terms:ir.ui.view,arch_db:myndaris_quick_order.quick_order_pieces
+msgid "Products found"
+msgstr ""
+
+#. module: myndaris_quick_order
+#: model_terms:ir.ui.view,arch_db:myndaris_quick_order.quick_order_form
+msgid "Products you usually buy"
+msgstr ""
+
+#. module: myndaris_quick_order
+#. odoo-python
+#: code:addons/myndaris_quick_order/models/quick_order_list.py:0
+msgid "Products: %s"
+msgstr ""
+
+#. module: myndaris_quick_order
+#: model_terms:ir.ui.view,arch_db:myndaris_quick_order.res_config_settings_view_form
+msgid "Put the tag in the contact of the customer or in its company."
+msgstr ""
+
+#. module: myndaris_quick_order
+#: model_terms:ir.ui.view,arch_db:myndaris_quick_order.quick_order_form
+msgid "Put them all in the form"
+msgstr ""
+
+#. module: myndaris_quick_order
+#: model_terms:ir.ui.view,arch_db:myndaris_quick_order.quick_order_pieces
+msgid "Quantities to check: %s"
+msgstr ""
+
+#. module: myndaris_quick_order
+#: model:ir.model.fields,field_description:myndaris_quick_order.field_myndaris_quick_order_list_line__quantity
+#: model_terms:ir.ui.view,arch_db:myndaris_quick_order.quick_order_form
+#: model_terms:ir.ui.view,arch_db:myndaris_quick_order.quick_order_pieces
+msgid "Quantity"
+msgstr ""
+
+#. module: myndaris_quick_order
+#: model:ir.model,name:myndaris_quick_order.model_myndaris_quick_order
+msgid "Quick Order Form"
+msgstr ""
+
+#. module: myndaris_quick_order
+#: model:ir.model.fields,field_description:myndaris_quick_order.field_res_config_settings__myndaris_quick_order_cart_link
+#: model:ir.model.fields,field_description:myndaris_quick_order.field_website__myndaris_quick_order_cart_link
+msgid "Quick Order Link in the Cart"
+msgstr ""
+
+#. module: myndaris_quick_order
+#: model:ir.model.fields,field_description:myndaris_quick_order.field_res_config_settings__myndaris_quick_order_menu
+#: model:ir.model.fields,field_description:myndaris_quick_order.field_website__myndaris_quick_order_menu
+msgid "Quick Order Link in the Menu"
+msgstr ""
+
+#. module: myndaris_quick_order
+#: model:ir.model,name:myndaris_quick_order.model_myndaris_quick_order_list
+msgid "Quick Order List"
+msgstr ""
+
+#. module: myndaris_quick_order
+#: model:ir.actions.act_window,name:myndaris_quick_order.quick_order_list_action
+#: model:ir.ui.menu,name:myndaris_quick_order.menu_quick_order_lists
+msgid "Quick Order Lists"
+msgstr ""
+
+#. module: myndaris_quick_order
+#. odoo-python
+#: code:addons/myndaris_quick_order/models/website.py:0
+#: model:website.menu,name:myndaris_quick_order.website_menu_quick_order
+#: model_terms:ir.ui.view,arch_db:myndaris_quick_order.quick_order_page
+#: model_terms:ir.ui.view,arch_db:myndaris_quick_order.quick_order_refused_page
+msgid "Quick order"
+msgstr ""
+
+#. module: myndaris_quick_order
+#: model_terms:ir.ui.view,arch_db:myndaris_quick_order.quick_order_form
+msgid "Read the list"
+msgstr ""
+
+#. module: myndaris_quick_order
+#: model_terms:ir.ui.view,arch_db:myndaris_quick_order.quick_order_pieces
+msgid "Reading…"
+msgstr ""
+
+#. module: myndaris_quick_order
+#. odoo-python
+#: code:addons/myndaris_quick_order/models/quick_order.py:0
+msgid "Ready to add: %s."
+msgstr ""
+
+#. module: myndaris_quick_order
+#: model_terms:ir.ui.view,arch_db:myndaris_quick_order.quick_order_pieces
+msgid "Ready: %s"
+msgstr ""
+
+#. module: myndaris_quick_order
+#: model_terms:ir.ui.view,arch_db:myndaris_quick_order.quick_order_form
+msgid "Reference"
+msgstr ""
+
+#. module: myndaris_quick_order
+#: model_terms:ir.ui.view,arch_db:myndaris_quick_order.quick_order_pieces
+msgid "Reference or name"
+msgstr ""
+
+#. module: myndaris_quick_order
+#: model_terms:ir.ui.view,arch_db:myndaris_quick_order.quick_order_form
+#: model_terms:ir.ui.view,arch_db:myndaris_quick_order.quick_order_pieces
+msgid "Reference, barcode or name"
+msgstr ""
+
+#. module: myndaris_quick_order
+#: model_terms:ir.ui.view,arch_db:myndaris_quick_order.quick_order_pieces
+msgid "Remove the line"
+msgstr ""
+
+#. module: myndaris_quick_order
+#: model_terms:ir.ui.view,arch_db:myndaris_quick_order.quick_order_pieces
+msgid "Rename"
+msgstr ""
+
+#. module: myndaris_quick_order
+#. odoo-python
+#: code:addons/myndaris_quick_order/models/quick_order.py:0
+msgid "Repeated, so it is added up: %(quantities)s = %(total)s."
+msgstr ""
+
+#. module: myndaris_quick_order
+#: model_terms:ir.ui.view,arch_db:myndaris_quick_order.quick_order_form
+msgid "Replace it"
+msgstr ""
+
+#. module: myndaris_quick_order
+#: model:ir.model,name:myndaris_quick_order.model_sale_order
+msgid "Sales Order"
+msgstr ""
+
+#. module: myndaris_quick_order
+#: model:ir.model,name:myndaris_quick_order.model_sale_order_line
+msgid "Sales Order Line"
+msgstr ""
+
+#. module: myndaris_quick_order
+#: model_terms:ir.ui.view,arch_db:myndaris_quick_order.quick_order_form
+#: model_terms:ir.ui.view,arch_db:myndaris_quick_order.quick_order_pieces
+msgid "Save"
+msgstr ""
+
+#. module: myndaris_quick_order
+#: model_terms:ir.ui.view,arch_db:myndaris_quick_order.res_config_settings_view_form
+msgid "Saved Lists"
+msgstr ""
+
+#. module: myndaris_quick_order
+#: model_terms:ir.ui.view,arch_db:myndaris_quick_order.quick_order_form
+msgid "See line by line"
+msgstr ""
+
+#. module: myndaris_quick_order
+#: model:ir.model.fields,field_description:myndaris_quick_order.field_myndaris_quick_order_list_line__sequence
+msgid "Sequence"
+msgstr ""
+
+#. module: myndaris_quick_order
+#. odoo-python
+#: code:addons/myndaris_quick_order/controllers/main.py:0
+msgid "Several columns have numbers. The quantities are those of column %s."
+msgstr ""
+
+#. module: myndaris_quick_order
+#. odoo-python
+#: code:addons/myndaris_quick_order/models/quick_order.py:0
+msgid "Several products match. Choose one of them."
+msgstr ""
+
+#. module: myndaris_quick_order
+#: model_terms:ir.ui.view,arch_db:myndaris_quick_order.quick_order_pieces
+msgid "Share"
+msgstr ""
+
+#. module: myndaris_quick_order
+#: model_terms:ir.ui.view,arch_db:myndaris_quick_order.quick_order_list_view_list
+msgid "Shared"
+msgstr ""
+
+#. module: myndaris_quick_order
+#: model:ir.model.fields,field_description:myndaris_quick_order.field_myndaris_quick_order_list__is_shared
+msgid "Shared with the Company"
+msgstr ""
+
+#. module: myndaris_quick_order
+#: model_terms:ir.ui.view,arch_db:myndaris_quick_order.quick_order_list_view_search
+msgid "Shared with the company"
+msgstr ""
+
+#. module: myndaris_quick_order
+#: model_terms:ir.ui.view,arch_db:myndaris_quick_order.res_config_settings_view_form
+msgid "Shop - Quick Order Form"
+msgstr ""
+
+#. module: myndaris_quick_order
+#: model:ir.model.fields,field_description:myndaris_quick_order.field_res_config_settings__myndaris_quick_order_category_ids
+#: model:ir.model.fields,field_description:myndaris_quick_order.field_website__myndaris_quick_order_category_ids
+msgid "Shop Categories of the Quick Order Page"
+msgstr ""
+
+#. module: myndaris_quick_order
+#: model:ir.model.fields,field_description:myndaris_quick_order.field_res_config_settings__myndaris_quick_order_credit
+#: model:ir.model.fields,field_description:myndaris_quick_order.field_website__myndaris_quick_order_credit
+msgid "Show a small 'Powered by Myndaris' link under the quick order page"
+msgstr ""
+
+#. module: myndaris_quick_order
+#: model_terms:ir.ui.view,arch_db:myndaris_quick_order.quick_order_form
+msgid "Sign in"
+msgstr ""
+
+#. module: myndaris_quick_order
+#: model:ir.model.fields.selection,name:myndaris_quick_order.selection__website__myndaris_quick_order_access__signed_in
+msgid "Signed-in customers"
+msgstr ""
+
+#. module: myndaris_quick_order
+#: model_terms:ir.ui.view,arch_db:myndaris_quick_order.res_config_settings_view_form
+msgid ""
+"Signed-in customers can save their orders with a name, and your sales team "
+"can prepare lists for them."
+msgstr ""
+
+#. module: myndaris_quick_order
+#: model_terms:ir.ui.view,arch_db:myndaris_quick_order.quick_order_pieces
+msgid "Stop sharing"
+msgstr ""
+
+#. module: myndaris_quick_order
+#: model:ir.model.fields,field_description:myndaris_quick_order.field_res_config_settings__myndaris_quick_order_tag_ids
+#: model:ir.model.fields,field_description:myndaris_quick_order.field_website__myndaris_quick_order_tag_ids
+msgid "Tags of the Quick Order Customers"
+msgstr ""
+
+#. module: myndaris_quick_order
+#: model_terms:ir.ui.view,arch_db:myndaris_quick_order.res_config_settings_view_form
+msgid "Tags of the customers, e.g. Wholesale"
+msgstr ""
+
+#. module: myndaris_quick_order
+#. odoo-python
+#: code:addons/myndaris_quick_order/controllers/main.py:0
+msgid "Taxes and delivery are added at checkout."
+msgstr ""
+
+#. module: myndaris_quick_order
+#. odoo-python
+#: code:addons/myndaris_quick_order/controllers/main.py:0
+msgid "Taxes included. Delivery is added at checkout."
+msgstr ""
+
+#. module: myndaris_quick_order
+#. odoo-python
+#: code:addons/myndaris_quick_order/controllers/main.py:0
+msgid "The first line has been read as the titles: %s."
+msgstr ""
+
+#. module: myndaris_quick_order
+#: model_terms:ir.ui.view,arch_db:myndaris_quick_order.quick_order_pieces
+msgid "The form already has the maximum number of lines."
+msgstr ""
+
+#. module: myndaris_quick_order
+#. odoo-python
+#: code:addons/myndaris_quick_order/controllers/main.py:0
+msgid "The list is too long. Divide it into several ones."
+msgstr ""
+
+#. module: myndaris_quick_order
+#. odoo-python
+#: code:addons/myndaris_quick_order/models/website.py:0
+msgid "The maximum lines of a quick order must be between 1 and %s."
+msgstr ""
+
+#. module: myndaris_quick_order
+#. odoo-python
+#: code:addons/myndaris_quick_order/models/quick_order.py:0
+msgid "The minimum order is %(quantity)s: the quantity was %(asked)s."
+msgstr ""
+
+#. module: myndaris_quick_order
+#. odoo-python
+#: code:addons/myndaris_quick_order/models/website.py:0
+msgid "The months to keep the order lists cannot be negative."
+msgstr ""
+
+#. module: myndaris_quick_order
+#: model_terms:ir.ui.view,arch_db:myndaris_quick_order.res_config_settings_view_form
+msgid ""
+"The page finds the published products of this website. Choose categories to "
+"offer only a part of them."
+msgstr ""
+
+#. module: myndaris_quick_order
+#: model_terms:ir.ui.view,arch_db:myndaris_quick_order.res_config_settings_view_form
+msgid ""
+"The page is /shop/quick-order. Employees who edit the website can always see"
+" it."
+msgstr ""
+
+#. module: myndaris_quick_order
+#. odoo-python
+#: code:addons/myndaris_quick_order/models/quick_order_list.py:0
+msgid "The quantities of the order lists must be 1 or more."
+msgstr ""
+
+#. module: myndaris_quick_order
+#: model:ir.model.fields,help:myndaris_quick_order.field_res_config_settings__myndaris_quick_order_list_months
+#: model:ir.model.fields,help:myndaris_quick_order.field_website__myndaris_quick_order_list_months
+msgid ""
+"The saved lists that nobody has used for this time are deleted "
+"automatically. 0 to keep them."
+msgstr ""
+
+#. module: myndaris_quick_order
+#. odoo-python
+#: code:addons/myndaris_quick_order/models/quick_order.py:0
+msgid "The shop changed the quantity from %(asked)s to %(quantity)s."
+msgstr ""
+
+#. module: myndaris_quick_order
+#: model_terms:ir.ui.view,arch_db:myndaris_quick_order.quick_order_pieces
+msgid "The shop did not answer. Check your connection and try again."
+msgstr ""
+
+#. module: myndaris_quick_order
+#: model:ir.model.fields,help:myndaris_quick_order.field_res_config_settings__myndaris_quick_order_tag_ids
+#: model:ir.model.fields,help:myndaris_quick_order.field_website__myndaris_quick_order_tag_ids
+msgid ""
+"The tag can be in the contact or in its company. The tags below the chosen "
+"ones also count."
+msgstr ""
+
+#. module: myndaris_quick_order
+#. odoo-python
+#: code:addons/myndaris_quick_order/controllers/main.py:0
+msgid ""
+"There are no lines to add. Copy two columns: the reference and the quantity."
+msgstr ""
+
+#. module: myndaris_quick_order
+#. odoo-python
+#: code:addons/myndaris_quick_order/controllers/main.py:0
+msgid "There are no products to save yet."
+msgstr ""
+
+#. module: myndaris_quick_order
+#. odoo-python
+#: code:addons/myndaris_quick_order/controllers/main.py:0
+msgid ""
+"There have been too many requests in a short time. Wait a minute and try "
+"again."
+msgstr ""
+
+#. module: myndaris_quick_order
+#. odoo-python
+#: code:addons/myndaris_quick_order/models/quick_order.py:0
+msgid "There is no stock left right now."
+msgstr ""
+
+#. module: myndaris_quick_order
+#: model_terms:ir.ui.view,arch_db:myndaris_quick_order.quick_order_pieces
+msgid ""
+"This file cannot be read. Save it as CSV or copy and paste its columns."
+msgstr ""
+
+#. module: myndaris_quick_order
+#. odoo-python
+#: code:addons/myndaris_quick_order/controllers/main.py:0
+msgid "This list does not exist any more, or it is not shared with you."
+msgstr ""
+
+#. module: myndaris_quick_order
+#: model_terms:ir.ui.view,arch_db:myndaris_quick_order.quick_order_refused_page
+msgid "This page is for some customers"
+msgstr ""
+
+#. module: myndaris_quick_order
+#. odoo-python
+#: code:addons/myndaris_quick_order/models/quick_order.py:0
+#: code:addons/myndaris_quick_order/models/sale_order.py:0
+msgid "This product cannot be ordered online. See its page."
+msgstr ""
+
+#. module: myndaris_quick_order
+#. odoo-python
+#: code:addons/myndaris_quick_order/models/quick_order.py:0
+msgid "This product has options to choose. Add it from its page."
+msgstr ""
+
+#. module: myndaris_quick_order
+#. odoo-python
+#: code:addons/myndaris_quick_order/models/quick_order.py:0
+msgid "This product is no longer available in the shop."
+msgstr ""
+
+#. module: myndaris_quick_order
+#: model_terms:ir.ui.view,arch_db:myndaris_quick_order.quick_order_pieces
+msgid "To choose: %s"
+msgstr ""
+
+#. module: myndaris_quick_order
+#: model_terms:ir.ui.view,arch_db:myndaris_quick_order.quick_order_form
+msgid "Total"
+msgstr ""
+
+#. module: myndaris_quick_order
+#: model_terms:ir.ui.view,arch_db:myndaris_quick_order.quick_order_form
+msgid "Total: <strong class=\"o_mqo_total\"/>"
+msgstr ""
+
+#. module: myndaris_quick_order
+#: model_terms:ir.ui.view,arch_db:myndaris_quick_order.quick_order_form
+msgid "Try this example"
+msgstr ""
+
+#. module: myndaris_quick_order
+#: model_terms:ir.ui.view,arch_db:myndaris_quick_order.quick_order_form
+msgid "Two columns: reference and quantity. With or without titles."
+msgstr ""
+
+#. module: myndaris_quick_order
+#: model:ir.model,name:myndaris_quick_order.model_website
+#: model:ir.model.fields,field_description:myndaris_quick_order.field_myndaris_quick_order_list__website_id
+#: model_terms:ir.ui.view,arch_db:myndaris_quick_order.quick_order_list_view_search
+msgid "Website"
+msgstr ""
+
+#. module: myndaris_quick_order
+#: model:ir.model,name:myndaris_quick_order.model_website_menu
+msgid "Website Menu"
+msgstr ""
+
+#. module: myndaris_quick_order
+#: model:ir.model.fields,help:myndaris_quick_order.field_myndaris_quick_order_list_line__name
+msgid "What the customer reads if the product is not in the shop any more."
+msgstr ""
+
+#. module: myndaris_quick_order
+#: model_terms:ir.ui.view,arch_db:myndaris_quick_order.res_config_settings_view_form
+msgid "Who Can Use It"
+msgstr ""
+
+#. module: myndaris_quick_order
+#: model:ir.model.fields,field_description:myndaris_quick_order.field_res_config_settings__myndaris_quick_order_access
+#: model:ir.model.fields,field_description:myndaris_quick_order.field_website__myndaris_quick_order_access
+msgid "Who Can Use the Quick Order Page"
+msgstr ""
+
+#. module: myndaris_quick_order
+#: model:ir.model.fields,help:myndaris_quick_order.field_myndaris_quick_order_list__partner_id
+msgid ""
+"Who sees the list in the shop. With a company, mark it as shared so that all"
+" its contacts see it."
+msgstr ""
+
+#. module: myndaris_quick_order
+#: model_terms:ir.ui.view,arch_db:myndaris_quick_order.quick_order_pieces
+msgid "With a note: %s"
+msgstr ""
+
+#. module: myndaris_quick_order
+#: model_terms:ir.ui.view,arch_db:myndaris_quick_order.quick_order_pieces
+msgid "Without quantity, left out: %s"
+msgstr ""
+
+#. module: myndaris_quick_order
+#. odoo-python
+#: code:addons/myndaris_quick_order/controllers/main.py:0
+msgid "Write a name for the list."
+msgstr ""
+
+#. module: myndaris_quick_order
+#: model_terms:ir.ui.view,arch_db:myndaris_quick_order.quick_order_page
+msgid ""
+"Write the reference and the quantity, and press Enter to go on. You can also"
+" paste a whole list from your spreadsheet."
+msgstr ""
+
+#. module: myndaris_quick_order
+#: model_terms:ir.ui.view,arch_db:myndaris_quick_order.quick_order_pieces
+msgid "Yes, delete it"
+msgstr ""
+
+#. module: myndaris_quick_order
+#. odoo-python
+#: code:addons/myndaris_quick_order/controllers/main.py:0
+msgid "You already have %s lists. Delete one of them first."
+msgstr ""
+
+#. module: myndaris_quick_order
+#: model_terms:ir.ui.view,arch_db:myndaris_quick_order.quick_order_form
+msgid "You already have a list with this name."
+msgstr ""
+
+#. module: myndaris_quick_order
+#: model_terms:ir.ui.view,arch_db:myndaris_quick_order.quick_order_refused_page
+msgid ""
+"Your account cannot use the quick order form yet. Write to us if you think "
+"it should."
+msgstr ""
+
+#. module: myndaris_quick_order
+#: model_terms:ir.ui.view,arch_db:myndaris_quick_order.quick_order_form
+msgid "Your lists"
+msgstr ""
+
+#. module: myndaris_quick_order
+#: model_terms:ir.ui.view,arch_db:myndaris_quick_order.quick_order_form
+msgid "Your order"
+msgstr ""
+
+#. module: myndaris_quick_order
+#. odoo-python
+#: code:addons/myndaris_quick_order/controllers/main.py:0
+msgid ""
+"Your session has ended or you cannot use this page any more. Load the page "
+"again."
+msgstr ""
+
+#. module: myndaris_quick_order
+#: model_terms:ir.ui.view,arch_db:myndaris_quick_order.quick_order_list_view_form
+msgid "e.g. Monthly order"
+msgstr ""
+
+#. module: myndaris_quick_order
+#: model_terms:ir.ui.view,arch_db:myndaris_quick_order.quick_order_form
+msgid "e.g. Weekly order"
+msgstr ""
+
+#. module: myndaris_quick_order
+#: model_terms:ir.ui.view,arch_db:myndaris_quick_order.quick_order_form
+msgid "to save your orders as lists and to see the products you usually buy."
+msgstr ""

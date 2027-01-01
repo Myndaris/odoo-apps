@@ -1,0 +1,234 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Drawing of a file with its extension. The color is the one of the type of file. -->
+    <template id="file_icon" name="Icon of a File">
+        <svg t-attf-class="o_myndaris_file_icon o_myndaris_file_{{item['type'] or 'other'}}" viewBox="0 0 48 60" aria-hidden="true" focusable="false">
+            <path class="o_myndaris_file_sheet" d="M6 1h25l16 16v37a5 5 0 0 1-5 5H6a5 5 0 0 1-5-5V6a5 5 0 0 1 5-5z"/>
+            <path class="o_myndaris_file_fold" d="M31 1v11a5 5 0 0 0 5 5h11z"/>
+            <path class="o_myndaris_file_lines" d="M10 15h13M10 22h20"/>
+            <rect class="o_myndaris_file_label" x="1" y="31" width="46" height="17"/>
+            <text class="o_myndaris_file_text" x="24" y="43.5" text-anchor="middle" t-out="(item['extension'] or '?')[:4].upper()"/>
+        </svg>
+    </template>
+
+    <template id="document_thumbnail" name="Cover or Icon of a Document">
+        <img t-if="item['cover_url']" t-att-src="item['cover_url']" class="o_myndaris_download_cover" alt="" loading="lazy"/>
+        <t t-else="" t-call="myndaris_downloads.file_icon"/>
+    </template>
+
+    <!-- The button changes with what the visitor can do now. -->
+    <template id="document_button" name="Download Button of a Document">
+        <a t-if="item['access'] == 'granted'" t-att-href="item['file_url']" t-attf-class="btn btn-primary o_myndaris_download_button {{button_class}}">
+            <svg class="o_myndaris_downloads_icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3v12m-5-5 5 5 5-5M4 20h16"/></svg>
+            <span>Download</span><span class="visually-hidden" t-out="item['document'].name"/>
+        </a>
+        <span t-elif="item['access'] == 'tag'" t-attf-class="small text-muted o_myndaris_download_locked {{button_class}}">
+            <svg class="o_myndaris_downloads_icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 11h12v9H6zM8.5 11V7.5a3.5 3.5 0 0 1 7 0V11"/></svg>
+            <span>Selected customers only</span>
+        </span>
+        <a t-else="" t-attf-href="{{item['url']}}#download" t-attf-class="btn btn-outline-primary o_myndaris_download_button {{button_class}}">
+            <svg t-if="item['access'] == 'login'" class="o_myndaris_downloads_icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 11h12v9H6zM8.5 11V7.5a3.5 3.5 0 0 1 7 0V11"/></svg>
+            <svg t-else="" class="o_myndaris_downloads_icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3v12m-5-5 5 5 5-5M4 20h16"/></svg>
+            <span t-if="item['access'] == 'login'">Sign in to download</span>
+            <span t-else="">Get the document</span><span class="visually-hidden" t-out="item['document'].name"/>
+        </a>
+    </template>
+
+    <template id="document_state" name="Notice of a Document That Is Not Visible">
+        <span t-if="item['state'] == 'hidden'" class="badge text-bg-warning">Not published</span>
+        <span t-elif="item['state'] == 'scheduled'" class="badge text-bg-warning">Scheduled</span>
+        <span t-elif="item['state'] == 'expired'" class="badge text-bg-warning">Expired</span>
+        <span t-elif="item['state'] == 'no_file'" class="badge text-bg-warning">Without file</span>
+    </template>
+
+    <template id="document_cards" name="Documents in Cards">
+        <ul class="o_myndaris_downloads_cards list-unstyled mb-0">
+            <li t-foreach="items" t-as="item" class="o_myndaris_download_card border rounded">
+                <div class="o_myndaris_download_thumbnail"><t t-call="myndaris_downloads.document_thumbnail"/></div>
+                <div class="o_myndaris_download_text">
+                    <p class="o_myndaris_download_title mb-1">
+                        <a t-att-href="item['url']" t-out="item['document'].name"/>
+                        <t t-call="myndaris_downloads.document_state"/>
+                    </p>
+                    <p t-if="item['document'].summary" class="o_myndaris_download_summary small mb-2" t-out="item['document'].summary"/>
+                    <!-- The editor of the website removes the span tags that have no attributes. -->
+                    <p class="o_myndaris_download_facts small text-muted mb-0">
+                        <span class="o_myndaris_download_fact" t-if="item['version']">Version <t t-out="item['version']"/></span>
+                        <span class="o_myndaris_download_fact" t-out="item['date']"/>
+                        <span class="o_myndaris_download_fact" t-out="item['size']"/>
+                        <span class="o_myndaris_download_fact" t-if="item['languages']" t-out="', '.join(item['languages'])"/>
+                    </p>
+                </div>
+                <t t-set="button_class" t-value="'btn-sm'"/>
+                <div class="o_myndaris_download_action"><t t-call="myndaris_downloads.document_button"/></div>
+            </li>
+        </ul>
+    </template>
+
+    <template id="document_table" name="Documents in a Table">
+        <table class="o_myndaris_downloads_table table align-middle mb-0">
+            <thead>
+                <tr>
+                    <th scope="col">Document</th>
+                    <th scope="col" class="d-none d-lg-table-cell o_myndaris_downloads_wide">Language</th>
+                    <th scope="col" class="d-none d-md-table-cell o_myndaris_downloads_narrow">Version</th>
+                    <th scope="col" class="d-none d-md-table-cell o_myndaris_downloads_narrow">Date</th>
+                    <th scope="col" class="d-none d-md-table-cell o_myndaris_downloads_narrow text-end">Size</th>
+                    <th scope="col" class="o_myndaris_downloads_wide"><span class="visually-hidden">Download</span></th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr t-foreach="items" t-as="item">
+                    <td>
+                        <div class="d-flex gap-3 align-items-center">
+                            <div class="o_myndaris_download_thumbnail"><t t-call="myndaris_downloads.file_icon"/></div>
+                            <div class="o_myndaris_download_text">
+                                <p class="o_myndaris_download_title mb-0">
+                                    <a t-att-href="item['url']" t-out="item['document'].name"/>
+                                    <t t-call="myndaris_downloads.document_state"/>
+                                </p>
+                                <p t-if="item['document'].summary" class="o_myndaris_download_summary small text-muted mb-0" t-out="item['document'].summary"/>
+                                <p class="o_myndaris_download_facts small text-muted mb-0 d-md-none">
+                                    <span class="o_myndaris_download_fact" t-if="item['version']">Version <t t-out="item['version']"/></span>
+                                    <span class="o_myndaris_download_fact" t-out="item['date']"/>
+                                    <span class="o_myndaris_download_fact" t-out="item['size']"/>
+                                </p>
+                            </div>
+                        </div>
+                    </td>
+                    <td class="d-none d-lg-table-cell small"><t t-out="', '.join(item['languages'])"/></td>
+                    <td class="d-none d-md-table-cell small"><t t-out="item['version'] or ''"/></td>
+                    <td class="d-none d-md-table-cell small text-nowrap" t-out="item['date']"/>
+                    <td class="d-none d-md-table-cell small text-nowrap text-end" t-out="item['size']"/>
+                    <t t-set="button_class" t-value="'btn-sm'"/>
+                    <td class="text-end"><t t-call="myndaris_downloads.document_button"/></td>
+                </tr>
+            </tbody>
+        </table>
+    </template>
+
+    <template id="document_list" name="List of Documents">
+        <t t-if="design == 'table'" t-call="myndaris_downloads.document_table"/>
+        <t t-else="" t-call="myndaris_downloads.document_cards"/>
+    </template>
+
+    <template id="credit" name="Downloads Credit">
+        <p t-if="website.myndaris_downloads_credit" class="o_myndaris_downloads_credit text-center small text-muted my-4">
+            <a href="https://myndaris.com/" target="_blank" rel="nofollow noopener" class="text-reset" t-translation="off">Powered by Myndaris</a>
+        </p>
+    </template>
+
+    <template id="downloads" name="Downloads">
+        <t t-call="website.layout">
+            <div id="wrap" class="o_myndaris_downloads_page">
+                <script t-if="page_data" type="application/ld+json" t-out="page_data"/>
+                <div class="oe_structure" id="oe_structure_myndaris_downloads_top"/>
+                <section class="o_myndaris_downloads_head o_cc o_cc2 pt40 pb40">
+                    <div class="container">
+                        <t t-if="category">
+                            <nav aria-label="Breadcrumb">
+                                <ol class="breadcrumb small mb-2 p-0 bg-transparent">
+                                    <li class="breadcrumb-item"><a href="/downloads">Downloads</a></li>
+                                    <li class="breadcrumb-item active" aria-current="page" t-out="category.name"/>
+                                </ol>
+                            </nav>
+                            <h1 class="h2 mb-2" t-out="category.name"/>
+                            <p t-if="category.description" class="lead mb-0" t-out="category.description"/>
+                        </t>
+                        <t t-else="">
+                            <h1 class="mb-2">Downloads</h1>
+                            <p class="lead mb-0">Manuals, catalogs and all the documents that you need.</p>
+                        </t>
+                        <form t-if="has_documents" method="get" role="search" t-att-action="filters_url" class="o_myndaris_downloads_filters mt-4">
+                            <div class="o_myndaris_downloads_search">
+                                <svg class="o_myndaris_downloads_icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.5 15.5 21 21"/></svg>
+                                <input type="search" name="search" class="form-control form-control-lg" t-att-value="filters.get('search')" maxlength="100" autocomplete="off" placeholder="Name, model or topic" aria-label="Search the documents"/>
+                            </div>
+                            <select t-if="len(kinds) &gt; 1" name="kind" class="form-select" aria-label="Type of file">
+                                <option value="">All types</option>
+                                <option t-foreach="kinds" t-as="option" t-att-value="option[0]" t-att-selected="option[0] == filters.get('kind')" t-out="option[1]"/>
+                            </select>
+                            <select t-if="len(languages) &gt; 1" name="language" class="form-select" aria-label="Language of the document">
+                                <option value="">All languages</option>
+                                <option t-foreach="languages" t-as="option" t-att-value="option[0]" t-att-selected="option[0] == filters.get('language')" t-out="option[1]"/>
+                            </select>
+                            <button type="submit" class="btn btn-primary">Search</button>
+                        </form>
+                    </div>
+                </section>
+                <section class="pt24 pb48">
+                    <div id="myndaris_downloads_results" class="container">
+                        <nav t-if="categories" class="o_myndaris_downloads_categories mb-4" aria-label="Categories">
+                            <a t-att-href="all_url" t-attf-class="btn btn-sm {{'btn-primary' if not category else 'btn-light border'}}" t-att-aria-current="'page' if not category else None">All <span class="o_myndaris_downloads_count" t-out="all_count"/></a>
+                            <a t-foreach="categories" t-as="option" t-att-href="option[1]" t-attf-class="btn btn-sm {{'btn-primary' if option[0] == category else 'btn-light border'}}" t-att-aria-current="'page' if option[0] == category else None"><t t-out="option[0].name"/> <span class="o_myndaris_downloads_count" t-out="option[2]"/></a>
+                        </nav>
+                        <p t-if="has_documents" role="status" t-attf-class="{{'text-muted small' if filters else 'visually-hidden'}}">
+                            Documents found: <t t-out="total"/>
+                        </p>
+                        <t t-foreach="sections" t-as="section">
+                            <div class="o_myndaris_downloads_section mb-5">
+                                <div t-if="section.get('category')" class="d-flex flex-wrap justify-content-between align-items-baseline gap-2 mb-3">
+                                    <div>
+                                        <h2 class="h4 mb-1"><a t-att-href="section['url']" class="text-reset text-decoration-none" t-out="section['category'].name"/></h2>
+                                        <p t-if="section['category'].description" class="text-muted mb-0" t-out="section['category'].description"/>
+                                    </div>
+                                    <a t-if="section['count'] &gt; sections_limit" t-att-href="section['url']">See all (<t t-out="section['count']"/>)<span class="visually-hidden" t-out="section['category'].name"/></a>
+                                </div>
+                                <h2 t-if="section.get('is_others')" class="h4 mb-3">Other documents</h2>
+                                <t t-set="items" t-value="section['items']"/>
+                                <t t-call="myndaris_downloads.document_list"/>
+                            </div>
+                        </t>
+                        <div t-if="has_documents and not sections" class="text-center py-5">
+                            <p class="h5">No document matches your search</p>
+                            <p class="text-muted">Try with fewer words, or with the name of the product.</p>
+                            <a t-att-href="filters_url" class="btn btn-outline-primary">See all the documents</a>
+                        </div>
+                        <div t-if="not has_documents" class="o_myndaris_downloads_empty text-center py-5">
+                            <svg viewBox="0 0 48 60" class="mb-3" aria-hidden="true" focusable="false"><path d="M6 1h25l16 16v37a5 5 0 0 1-5 5H6a5 5 0 0 1-5-5V6a5 5 0 0 1 5-5zM31 1v11a5 5 0 0 0 5 5h11M24 27v17m-7-7 7 7 7-7"/></svg>
+                            <t t-if="is_downloads_manager">
+                                <p class="h5">Add your first document</p>
+                                <p class="text-muted">Drag your files to the list of documents in Odoo, and publish them. They will appear here.</p>
+                                <a href="/odoo/action-myndaris_downloads.download_action" class="btn btn-primary">Add documents</a>
+                            </t>
+                            <t t-else="">
+                                <p class="h5">There are no documents yet</p>
+                                <p class="text-muted mb-0">Please come back soon, or ask us for what you need.</p>
+                            </t>
+                        </div>
+                        <div t-if="pager and pager['page_count'] &gt; 1" class="d-flex justify-content-center"><t t-call="website.pager"/></div>
+                    </div>
+                    <t t-call="myndaris_downloads.credit"/>
+                </section>
+                <div class="oe_structure" id="oe_structure_myndaris_downloads_bottom"/>
+            </div>
+        </t>
+    </template>
+
+    <template id="downloads_block" name="Downloads Block Content">
+        <div t-if="items" class="o_myndaris_downloads_block"><t t-call="myndaris_downloads.document_list"/></div>
+        <div t-elif="show_help" class="alert alert-info text-center mb-0" role="status">
+            There are no published documents to show here. Add them in Website &gt; Downloads, or choose others in the options of the block. Visitors do not see this message.
+        </div>
+    </template>
+
+    <!-- The page of the product is the one of the online shop, that can be installed or not. -->
+    <template id="product_downloads" name="Downloads of a Product">
+        <t t-set="items" t-value="website._get_myndaris_product_downloads(main_object)"/>
+        <section t-if="items" id="myndaris_product_downloads" class="o_myndaris_product_downloads pt32 pb48">
+            <div class="container">
+                <h2 class="h4 mb-3">Downloads</h2>
+                <t t-set="design" t-value="website.myndaris_downloads_design"/>
+                <t t-call="myndaris_downloads.document_list"/>
+            </div>
+        </section>
+    </template>
+
+    <template id="layout" name="Downloads on the Product Page" inherit_id="website.layout">
+        <xpath expr="//main" position="inside">
+            <t t-if="main_object and main_object._name == 'product.template'" t-call="myndaris_downloads.product_downloads"/>
+        </xpath>
+    </template>
+
+</odoo>

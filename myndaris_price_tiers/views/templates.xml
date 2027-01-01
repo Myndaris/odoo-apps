@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Only one of the three positions is used. -->
+    <template id="product" inherit_id="website_sale.product" name="Quantity Price Table">
+        <xpath expr="//t[@t-placeholder='select']" position="before">
+            <t t-if="website.myndaris_pt_position == 'price'" t-call="myndaris_price_tiers.product_price_tiers"/>
+        </xpath>
+        <xpath expr="//div[@id='o_wsale_cta_wrapper']" position="before">
+            <t t-if="website.myndaris_pt_position == 'before_cart'" t-call="myndaris_price_tiers.product_price_tiers"/>
+        </xpath>
+        <xpath expr="//div[@id='o_wsale_cta_wrapper']" position="after">
+            <t t-if="website.myndaris_pt_position == 'after_cart'" t-call="myndaris_price_tiers.product_price_tiers"/>
+        </xpath>
+    </template>
+
+    <!-- The element is there even if it is empty, because another variant can have quantity prices. -->
+    <template id="product_price_tiers" name="Quantity Prices of a Product">
+        <div t-if="product._myndaris_pt_is_shown(website)"
+             class="o_myndaris_pt o_not_editable"
+             contenteditable="false"
+             t-out="product._myndaris_pt_render(combination_info['combination'], combination_info['product_id'])"/>
+    </template>
+
+    <template id="price_tiers" name="Quantity Prices">
+        <div t-attf-class="o_myndaris_pt_box mb-4 {{'o_myndaris_pt_selectable' if selectable else ''}}"
+             role="group"
+             t-att-aria-label="title">
+            <div class="o_myndaris_pt_title h6 mb-2" t-out="title"/>
+            <!-- A long list scrolls inside its box: with the keyboard, thanks to its buttons or to the tabindex. -->
+            <div t-attf-class="o_myndaris_pt_scroll o_myndaris_pt_{{website.myndaris_pt_layout}}" t-att-tabindex="'0' if len(tiers) &gt; 8 and not selectable else None">
+                <t t-if="website.myndaris_pt_layout == 'cards'" t-call="myndaris_price_tiers.price_tiers_cards"/>
+                <t t-elif="website.myndaris_pt_layout == 'line'" t-call="myndaris_price_tiers.price_tiers_line"/>
+                <t t-else="" t-call="myndaris_price_tiers.price_tiers_table"/>
+            </div>
+            <p t-if="website.myndaris_pt_show_message and selectable"
+               class="o_myndaris_pt_message small mt-2 mb-0"
+               role="status"
+               t-att-data-pt-text="message_text"
+               t-out="message"/>
+        </div>
+    </template>
+
+    <template id="price_tiers_table" name="Quantity Prices: Table">
+        <table class="table table-sm align-middle mb-0">
+            <thead>
+                <tr>
+                    <th scope="col">Quantity</th>
+                    <th t-if="show_price" scope="col" class="text-end">Unit price</th>
+                    <th t-if="website.myndaris_pt_show_saving" scope="col" class="text-end">You save</th>
+                    <th t-if="website.myndaris_pt_show_total" scope="col" class="text-end">Total</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr t-foreach="tiers" t-as="tier"
+                    t-att-class="'o_myndaris_pt_active' if tier_first and selectable else None"
+                    t-att-aria-current="'true' if tier_first and selectable else None"
+                    t-att-data-pt-min="tier['min']"
+                    t-att-data-pt-max="tier['max']"
+                    t-att-data-pt-price="tier['price_label']">
+                    <th scope="row" class="text-nowrap"><t t-call="myndaris_price_tiers.price_tiers_quantity"/></th>
+                    <td t-if="show_price" class="o_myndaris_pt_price text-end text-nowrap" t-out="tier['price_label']"/>
+                    <td t-if="website.myndaris_pt_show_saving" class="text-end text-nowrap">
+                        <span t-if="tier['saving_label']" class="o_myndaris_pt_saving" t-out="tier['saving_label']"/>
+                        <span t-else="" aria-hidden="true">–</span>
+                    </td>
+                    <td t-if="website.myndaris_pt_show_total" class="text-end">
+                        <span class="text-nowrap" t-out="tier['total_label']"/>
+                        <small class="d-block d-sm-inline text-nowrap">for <t t-out="tier['min_label']"/></small>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </template>
+
+    <template id="price_tiers_cards" name="Quantity Prices: Cards">
+        <ul class="list-unstyled mb-0">
+            <li t-foreach="tiers" t-as="tier"
+                t-attf-class="border rounded px-1 py-2 text-center {{'o_myndaris_pt_active' if tier_first and selectable else ''}}"
+                t-att-aria-current="'true' if tier_first and selectable else None"
+                t-att-data-pt-min="tier['min']"
+                t-att-data-pt-max="tier['max']"
+                t-att-data-pt-price="tier['price_label']">
+                <div><t t-call="myndaris_price_tiers.price_tiers_quantity"/></div>
+                <div t-if="show_price" class="fw-bold text-nowrap" t-out="tier['price_label']"/>
+                <div t-if="website.myndaris_pt_show_saving and tier['saving_label']">
+                    <span class="o_myndaris_pt_saving">Save <t t-out="tier['saving_label']"/></span>
+                </div>
+                <small t-if="website.myndaris_pt_show_total" class="d-block">
+                    <t t-out="tier['total_label']"/> for <t t-out="tier['min_label']"/>
+                </small>
+            </li>
+        </ul>
+    </template>
+
+    <template id="price_tiers_line" name="Quantity Prices: One Line">
+        <ul class="list-unstyled d-flex flex-wrap mb-0">
+            <li t-foreach="tiers" t-as="tier"
+                t-attf-class="rounded px-2 py-1 {{'o_myndaris_pt_active' if tier_first and selectable else ''}}"
+                t-att-aria-current="'true' if tier_first and selectable else None"
+                t-att-data-pt-min="tier['min']"
+                t-att-data-pt-max="tier['max']"
+                t-att-data-pt-price="tier['price_label']">
+                <t t-call="myndaris_price_tiers.price_tiers_quantity"/>
+                <strong t-if="show_price" class="text-nowrap" t-out="tier['price_label']"/>
+                <span t-if="website.myndaris_pt_show_saving and tier['saving_label']" class="text-nowrap">(save <t t-out="tier['saving_label']"/>)</span>
+                <small t-if="website.myndaris_pt_show_total" class="text-nowrap">· <t t-out="tier['total_label']"/> for <t t-out="tier['min_label']"/></small>
+            </li>
+        </ul>
+    </template>
+
+    <template id="price_tiers_quantity" name="Quantity Prices: Quantity">
+        <button t-if="selectable"
+                type="button"
+                class="o_myndaris_pt_button text-nowrap"
+                title="Choose this quantity"
+                t-out="tier['quantity_label']"/>
+        <span t-else="" class="text-nowrap" t-out="tier['quantity_label']"/>
+    </template>
+
+    <!-- Shop page -->
+    <template id="products_item" inherit_id="website_sale.products_item" name="Lowest Quantity Price">
+        <xpath expr="//div[hasclass('product_price')]" position="inside">
+            <div t-if="template_price_vals.get('myndaris_pt_from')"
+                 class="o_myndaris_pt_from w-100 small"
+                 contenteditable="false"
+                 t-out="template_price_vals['myndaris_pt_from']"/>
+        </xpath>
+    </template>
+
+    <!-- Cart -->
+    <template id="cart_lines" inherit_id="website_sale.cart_lines" name="Next Quantity Price">
+        <xpath expr="//div[@name='o_wsale_cart_line_button_container']" position="before">
+            <t t-set="myndaris_pt_message" t-value="line._myndaris_pt_get_cart_message()"/>
+            <div t-if="myndaris_pt_message" class="o_myndaris_pt_cart small mt-1" t-out="myndaris_pt_message"/>
+        </xpath>
+    </template>
+
+</odoo>

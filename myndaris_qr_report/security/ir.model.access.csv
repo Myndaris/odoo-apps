@@ -1,0 +1,12 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_qr_kind_user,QR Report: users read the kinds,model_myndaris_qr_kind,base.group_user,1,0,0,0
+access_qr_kind_manager,QR Report: managers edit the kinds,model_myndaris_qr_kind,maintenance.group_equipment_manager,1,1,1,1
+access_qr_option_user,QR Report: users read the options,model_myndaris_qr_option,base.group_user,1,0,0,0
+access_qr_option_manager,QR Report: managers edit the options,model_myndaris_qr_option,maintenance.group_equipment_manager,1,1,1,1
+access_qr_point_user,QR Report: users read the places,model_myndaris_qr_point,base.group_user,1,0,0,0
+access_qr_point_manager,QR Report: managers edit the places,model_myndaris_qr_point,maintenance.group_equipment_manager,1,1,1,1
+access_qr_report_user,QR Report: users read the reports of their requests,model_myndaris_qr_report,base.group_user,1,0,0,0
+access_qr_report_manager,QR Report: managers clean and delete the reports,model_myndaris_qr_report,maintenance.group_equipment_manager,1,1,0,1
+access_qr_wrong_file_system,QR Report: administrators see the wrong files,model_myndaris_qr_wrong_file,base.group_system,1,0,0,0
+access_qr_point_wizard_manager,QR Report: managers create places,model_myndaris_qr_point_wizard,maintenance.group_equipment_manager,1,1,1,1
+access_qr_label_wizard_manager,QR Report: managers print labels,model_myndaris_qr_label_wizard,maintenance.group_equipment_manager,1,1,1,1

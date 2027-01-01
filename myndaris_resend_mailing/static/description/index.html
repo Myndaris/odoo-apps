@@ -1,0 +1,64 @@
+<section style="max-width: 880px; margin: 0 auto; padding: 32px 16px; font-family: Arial, Helvetica, sans-serif; color: #2b2b2b; line-height: 1.6;">
+    <img src="banner.png" alt="Resend to Non-Openers for Odoo Email Marketing: resend a mass mailing only to the contacts who did not open it" style="display: block; width: 100%; height: auto; margin: 0 0 24px 0;"/>
+    <h1 style="font-size: 30px; margin: 0 0 8px 0;">Resend to Non-Openers for Odoo Email Marketing</h1>
+    <p style="font-size: 17px; margin: 0 0 24px 0;">Resend an email campaign, with another subject, only to the contacts who did not open it or did not click. With a button or automatically some days later, without building lists or filters of unopened emails by hand.</p>
+
+    <h2 style="font-size: 22px; margin: 24px 0 8px 0;">What it does</h2>
+    <ul style="padding-left: 20px;">
+        <li><strong>A second chance for your mailing.</strong> Press "Resend to non-openers" on a mailing that has been sent, write a new subject and preview text, and it goes out again to the people who missed it.</li>
+        <li><strong>You choose who.</strong> Those who did not open it, those who opened it but did not click, or those who did not click whether they opened it or not.</li>
+        <li><strong>You see the numbers first.</strong> How many received the first mailing, how many are left out and why, and how many will receive the resend.</li>
+        <li><strong>Nobody who should not receive it.</strong> Whoever has unsubscribed, is in the blacklist, bounced, answered, or is no longer in the list or filter of the mailing is left out. Everything is checked again at the moment of sending, so whoever opens the first email in the meantime does not get the second one.</li>
+        <li><strong>Automatic resend.</strong> In a new mailing, tick an option: "resend it after 3 days only to those who have not opened it", with its own subject. If something prevents it, the resend is left as a draft and Odoo notifies the person responsible for the mailing.</li>
+        <li><strong>Now or scheduled, with a minimum wait.</strong> People have some days to open the first email before they receive it again. You decide how many.</li>
+        <li><strong>A limit per person.</strong> By default nobody receives more than one resend of the same mailing. If another resend is already waiting, the module tells you and does not send a second one on top of it.</li>
+        <li><strong>Results of both mailings together.</strong> How many people opened, clicked or answered at least one of them, each person counted once, and how many of them thanks to the resend.</li>
+        <li><strong>A normal Odoo mailing.</strong> The resend is linked to the first one and you can see it, change its design, test it or cancel it like any other.</li>
+        <li>Works with every kind of recipient of Email Marketing: mailing lists, contacts, customers, leads, event attendees, orders and the others that Odoo allows. Made for large lists: the people are looked up by the database. English and Spanish are included.</li>
+    </ul>
+
+    <!-- screenshots -->
+    <h2 style="font-size: 22px; margin: 24px 0 8px 0;">Screenshots</h2>
+    <p style="margin: 16px 0 6px 0;">Results of the mailing and its resend together: each person counts once.</p>
+    <img src="main_screenshot.jpg" alt="Results of the mailing and its resend together: each person counts once" style="display: block; width: 100%; height: auto; border: 1px solid #dddddd;"/>
+    <p style="margin: 16px 0 6px 0;">One button: who will receive it, how many they are and when it goes out.</p>
+    <img src="screenshot_2.jpg" alt="One button: who will receive it, how many they are and when it goes out" style="display: block; width: 100%; height: auto; border: 1px solid #dddddd;"/>
+    <p style="margin: 16px 0 6px 0;">The resend is a normal mailing that you can see, change or cancel. Its recipients are checked again when it is sent.</p>
+    <img src="screenshot_3.jpg" alt="The resend is a normal mailing that you can see, change or cancel. Its recipients are checked again when it is sent" style="display: block; width: 100%; height: auto; border: 1px solid #dddddd;"/>
+    <p style="margin: 16px 0 6px 0;">Automatic option: resend it some days later if they have not opened it.</p>
+    <img src="screenshot_4.jpg" alt="Automatic option: resend it some days later if they have not opened it" style="display: block; width: 100%; height: auto; border: 1px solid #dddddd;"/>
+    <p style="margin: 16px 0 6px 0;">The usual wait and the limit of resends per person, in the settings of Email Marketing.</p>
+    <img src="screenshot_5.jpg" alt="The usual wait and the limit of resends per person, in the settings of Email Marketing" style="display: block; width: 100%; height: auto; border: 1px solid #dddddd;"/>
+    <!-- /screenshots -->
+
+    <h2 style="font-size: 22px; margin: 24px 0 8px 0;">How to configure it</h2>
+    <ol style="padding-left: 20px;">
+        <li>Install the module. It works without any configuration, also with the mailings that you sent before installing it.</li>
+        <li>Open a mailing that has been sent and press <strong>Resend to non-openers</strong>. You can send it, schedule it or prepare it as a draft to change its design.</li>
+        <li>To do it automatically, open the <strong>Resend</strong> tab of a mailing before you send it and tick <strong>Resend it automatically</strong>.</li>
+        <li>The usual wait (3 days) and the limit of resends per person (1) are in <strong>Email Marketing &gt; Configuration &gt; Settings &gt; Resends to Non-Openers</strong>.</li>
+    </ol>
+
+    <h2 style="font-size: 22px; margin: 24px 0 8px 0;">Opens are an estimate</h2>
+    <p>Odoo, like the other email marketing tools, knows that an email has been opened because a small image is loaded. This is not exact:</p>
+    <ul style="padding-left: 20px;">
+        <li>Some email programs block the images. A person can read your mailing, count as "not opened" and receive the resend.</li>
+        <li>Others, such as Apple Mail with its privacy protection, load the images by themselves. The mailing counts as opened although nobody has read it, and that person does not receive the resend.</li>
+        <li>A click always counts as an open, and clicks are more reliable. If many of your contacts use Apple Mail, resend to those who did not click.</li>
+    </ul>
+
+    <h2 style="font-size: 22px; margin: 24px 0 8px 0;">What it does not do</h2>
+    <ul style="padding-left: 20px;">
+        <li>It does not resend text messages (SMS), only mass mailings by email.</li>
+        <li>It does not write the new subject for you, and it does not promise a number of opens.</li>
+        <li>The recipients are checked when the sending starts. In a very large mailing, someone who opens the first email while the resend is already going out may still receive it.</li>
+        <li>The numbers that you see before sending count only the recipients that you have permission to see in Odoo. As in any Odoo mailing, it is sent to all of them.</li>
+        <li>Emails that could not be sent are not part of a resend: Odoo already has the Retry button for them.</li>
+        <li>In an A/B test, each version is resent to the people who received that version. The resend itself cannot be an A/B test.</li>
+        <li>The people are found through the statistics that Odoo keeps. If you delete the first mailing, its resends cannot find anyone and nobody receives them.</li>
+        <li>A copy of a resend is for the same people. To use it for the whole list, press <strong>Turn it into a normal mailing</strong> in the draft.</li>
+        <li>The module sends emails only through the queue and the mail server of your Odoo. It does not connect to any external service, adds no tracking and does not store new personal data. If you uninstall it, the resends that are waiting become drafts with a fixed list of recipients.</li>
+    </ul>
+
+    <p style="margin-top: 32px; font-size: 14px; color: #555555;">Free module under the LGPL-3 license, made by Myndaris.</p>
+</section>

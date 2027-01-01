@@ -1,0 +1,204 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="problem_report_view_list" model="ir.ui.view">
+        <field name="name">myndaris.qr.report.list</field>
+        <field name="model">myndaris.qr.report</field>
+        <field name="arch" type="xml">
+            <list create="0" edit="0">
+                <field name="create_date" string="Received On" width="160px" options="{'show_seconds': false}"/>
+                <field name="point_id" width="180px"/>
+                <field name="problem" width="170px"/>
+                <field name="me_too" string="Joined" optional="show" width="80px"/>
+                <field name="details" optional="show"/>
+                <field name="contact_name" optional="show" width="130px"/>
+                <field name="contact_phone" widget="phone" optional="hide"/>
+                <field name="contact_email" widget="email" optional="hide"/>
+                <field name="closed_on" optional="hide" options="{'show_seconds': false}"/>
+                <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+                <field name="status" widget="badge" decoration-info="status == 'received'" decoration-warning="status == 'in_progress'" decoration-success="status == 'solved'" width="120px"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="problem_report_view_form" model="ir.ui.view">
+        <field name="name">myndaris.qr.report.form</field>
+        <field name="model">myndaris.qr.report</field>
+        <field name="arch" type="xml">
+            <form create="0" edit="0">
+                <header>
+                    <button name="action_open_request" type="object" string="Open the Maintenance Request" class="btn-primary"/>
+                    <button name="action_open_status_page" type="object" string="See What This Person Sees"/>
+                    <button name="action_delete_personal_data" type="object" string="Delete Personal Data"
+                            groups="maintenance.group_equipment_manager" invisible="is_cleaned"
+                            confirm="The name, the contact details, the text and the photos of this person will be deleted for good. The maintenance request stays."/>
+                    <field name="status" widget="statusbar" statusbar_visible="received,in_progress,solved"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="problem"/></h1>
+                        <h3><field name="point_id"/></h3>
+                    </div>
+                    <div class="alert alert-info" role="status" invisible="not is_cleaned">
+                        The personal data of this report has been deleted.
+                    </div>
+                    <group>
+                        <group>
+                            <field name="create_date" string="Received On" options="{'show_seconds': false}"/>
+                            <field name="closed_on" invisible="not closed_on" options="{'show_seconds': false}"/>
+                            <field name="me_too" invisible="not me_too"/>
+                            <field name="equipment_id" invisible="not equipment_id"/>
+                            <field name="request_id"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                        <group>
+                            <field name="contact_name" invisible="not contact_name"/>
+                            <field name="contact_phone" widget="phone" invisible="not contact_phone"/>
+                            <field name="contact_email" widget="email" invisible="not contact_email"/>
+                            <field name="mail_sent_on" invisible="not mail_sent_on" options="{'show_seconds': false}"/>
+                            <field name="is_cleaned" invisible="1"/>
+                        </group>
+                    </group>
+                    <field name="details" nolabel="1" invisible="not details"/>
+                    <field name="photo_ids" invisible="1"/>
+                    <field name="photo_preview" nolabel="1" invisible="not photo_ids"/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="problem_report_view_search" model="ir.ui.view">
+        <field name="name">myndaris.qr.report.search</field>
+        <field name="model">myndaris.qr.report</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="point_id"/>
+                <field name="problem"/>
+                <field name="equipment_id"/>
+                <field name="contact_name" string="Person" filter_domain="['|', '|', ('contact_name', 'ilike', self), ('contact_phone', 'ilike', self), ('contact_email', 'ilike', self)]"/>
+                <filter name="not_solved" string="Not Solved Yet" domain="[('status', 'in', ('received', 'in_progress'))]"/>
+                <filter name="solved" string="Solved" domain="[('status', '=', 'solved')]"/>
+                <separator/>
+                <filter name="first" string="Without Repeated Reports" domain="[('me_too', '=', False)]"/>
+                <filter name="with_photos" string="With Photos" domain="[('photo_ids', '!=', False)]"/>
+                <filter name="with_contact" string="Waiting for an Answer" domain="[('status', 'in', ('received', 'in_progress')), '|', ('contact_phone', '!=', False), ('contact_email', '!=', False)]"/>
+                <separator/>
+                <filter name="create_date" string="Received On" date="create_date"/>
+                <group>
+                    <filter name="group_point" string="Place" context="{'group_by': 'point_id'}"/>
+                    <filter name="group_kind" string="Kind of Place" context="{'group_by': 'kind_id'}"/>
+                    <filter name="group_problem" string="Problem" context="{'group_by': 'problem'}"/>
+                    <filter name="group_status" string="Status" context="{'group_by': 'status'}"/>
+                    <filter name="group_month" string="Month" context="{'group_by': 'create_date:month'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="problem_report_view_kanban" model="ir.ui.view">
+        <field name="name">myndaris.qr.report.kanban</field>
+        <field name="model">myndaris.qr.report</field>
+        <field name="arch" type="xml">
+            <kanban create="0" edit="0">
+                <templates>
+                    <t t-name="card">
+                        <div class="d-flex justify-content-between gap-2">
+                            <field name="problem" class="fw-bold fs-5"/>
+                            <field name="status" widget="badge" decoration-info="status == 'received'" decoration-warning="status == 'in_progress'" decoration-success="status == 'solved'"/>
+                        </div>
+                        <field name="point_id"/>
+                        <field name="details" class="text-muted text-break"/>
+                        <field name="create_date" class="small text-muted" options="{'show_seconds': false}"/>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="action_problem_report" model="ir.actions.act_window">
+        <field name="name">Problem Reports</field>
+        <field name="res_model">myndaris.qr.report</field>
+        <field name="view_mode">list,kanban,form</field>
+        <field name="context">{'search_default_not_solved': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Nobody has reported a problem yet</p>
+            <p>Every time somebody scans one of your QR codes and sends the page, you see it here and a maintenance request is created.</p>
+        </field>
+    </record>
+
+    <!-- Statistics -->
+    <record id="problem_report_view_graph" model="ir.ui.view">
+        <field name="name">myndaris.qr.report.graph</field>
+        <field name="model">myndaris.qr.report</field>
+        <field name="arch" type="xml">
+            <graph type="bar" order="DESC">
+                <field name="point_id"/>
+                <field name="hours_to_solve" invisible="1"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="problem_report_view_pivot" model="ir.ui.view">
+        <field name="name">myndaris.qr.report.pivot</field>
+        <field name="model">myndaris.qr.report</field>
+        <field name="arch" type="xml">
+            <pivot>
+                <field name="point_id" type="row"/>
+                <field name="status" type="col"/>
+                <field name="hours_to_solve" invisible="1"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="action_problem_report_analysis" model="ir.actions.act_window">
+        <field name="name">Places That Fail Most</field>
+        <field name="res_model">myndaris.qr.report</field>
+        <field name="view_mode">graph,pivot,list,form</field>
+        <field name="context">{'search_default_first': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">There is nothing to count yet</p>
+            <p>When people start to send reports, this chart shows the places with more problems.</p>
+        </field>
+    </record>
+
+    <record id="problem_report_view_graph_time" model="ir.ui.view">
+        <field name="name">myndaris.qr.report.graph.time</field>
+        <field name="model">myndaris.qr.report</field>
+        <field name="priority">50</field>
+        <field name="arch" type="xml">
+            <graph type="bar" order="DESC">
+                <field name="point_id"/>
+                <field name="hours_to_solve" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="problem_report_view_pivot_time" model="ir.ui.view">
+        <field name="name">myndaris.qr.report.pivot.time</field>
+        <field name="model">myndaris.qr.report</field>
+        <field name="priority">50</field>
+        <field name="arch" type="xml">
+            <pivot>
+                <field name="point_id" type="row"/>
+                <field name="hours_to_solve" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="action_problem_report_time" model="ir.actions.act_window">
+        <field name="name">Time Until Solved</field>
+        <field name="res_model">myndaris.qr.report</field>
+        <field name="view_mode">graph,pivot,list,form</field>
+        <field name="view_ids" eval="[
+            (5, 0, 0),
+            (0, 0, {'view_mode': 'graph', 'view_id': ref('problem_report_view_graph_time')}),
+            (0, 0, {'view_mode': 'pivot', 'view_id': ref('problem_report_view_pivot_time')}),
+        ]"/>
+        <field name="domain">[('status', '=', 'solved'), ('me_too', '=', False)]</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No problem has been solved yet</p>
+            <p>This chart shows the average hours from the first report until your team marks the request as done.</p>
+        </field>
+    </record>
+
+</odoo>

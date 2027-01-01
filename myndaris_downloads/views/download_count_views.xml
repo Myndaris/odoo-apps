@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="download_count_view_graph" model="ir.ui.view">
+        <field name="name">myndaris.download.count.view.graph</field>
+        <field name="model">myndaris.download.count</field>
+        <field name="arch" type="xml">
+            <graph string="Downloads per Day" type="bar">
+                <field name="date" interval="day"/>
+                <field name="count" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="download_count_view_pivot" model="ir.ui.view">
+        <field name="name">myndaris.download.count.view.pivot</field>
+        <field name="model">myndaris.download.count</field>
+        <field name="arch" type="xml">
+            <pivot string="Downloads per Day">
+                <field name="document_id" type="row"/>
+                <field name="date" interval="month" type="col"/>
+                <field name="count" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="download_count_view_list" model="ir.ui.view">
+        <field name="name">myndaris.download.count.view.list</field>
+        <field name="model">myndaris.download.count</field>
+        <field name="arch" type="xml">
+            <list create="0" edit="0" delete="0" default_group_by="document_id">
+                <field name="date"/>
+                <field name="document_id"/>
+                <field name="category_id"/>
+                <field name="count" sum="Total" width="120px"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="download_count_view_search" model="ir.ui.view">
+        <field name="name">myndaris.download.count.view.search</field>
+        <field name="model">myndaris.download.count</field>
+        <field name="arch" type="xml">
+            <search string="Search Downloads">
+                <field name="document_id"/>
+                <field name="category_id"/>
+                <filter name="date" string="Date" date="date"/>
+                <group expand="0" string="Group By">
+                    <filter name="group_document" string="Document" context="{'group_by': 'document_id'}"/>
+                    <filter name="group_category" string="Category" context="{'group_by': 'category_id'}"/>
+                    <filter name="group_date" string="Date" context="{'group_by': 'date'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="download_count_action" model="ir.actions.act_window">
+        <field name="name">Downloads per Day</field>
+        <field name="res_model">myndaris.download.count</field>
+        <field name="view_mode">graph,pivot,list</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">There are no downloads yet</p>
+            <p>Only the total of each document and day is saved, without anything about who downloads it. Your own downloads and the ones of the search engines are not counted.</p>
+        </field>
+    </record>
+
+</odoo>

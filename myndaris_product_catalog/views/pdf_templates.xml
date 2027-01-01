@@ -1,0 +1,350 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Every box has its size in pixels and every text line is a block of fixed height: the pages are planned
+         beforehand (tools/page_plan.py). Simple CSS on purpose, for the old browser engine of wkhtmltopdf.
+         The lines of class "whole" come measured (tools/text_ruler.py): the engine must not cut their last word. -->
+
+    <template id="pdf_styles" name="Product Catalog: Styles of the PDF">
+        <style>
+            @font-face { font-family: "Catalog"; font-weight: normal; src: url(<t t-out="fonts[0]"/>) format("truetype"); }
+            @font-face { font-family: "Catalog"; font-weight: bold; src: url(<t t-out="fonts[1]"/>) format("truetype"); }
+            * { margin: 0; padding: 0; box-sizing: border-box; -webkit-box-sizing: border-box; }
+            body { font-family: Catalog, "Noto Sans CJK SC", "Noto Sans", "DejaVu Sans", sans-serif; color: #1F2A2E; background: #FFFFFF; }
+            a { color: inherit; text-decoration: none; }
+            img { display: block; }
+            .page { position: relative; overflow: hidden; page-break-after: always; page-break-inside: avoid; }
+            .last { page-break-after: auto; }
+            .abs { position: absolute; }
+            .line { display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+            .whole { overflow: visible; text-overflow: clip; }
+            .bold { font-weight: bold; }
+            .right { text-align: right; }
+            .center { text-align: center; }
+            .caps { text-transform: uppercase; letter-spacing: 1px; padding-right: 2px; }
+            .muted { color: #5D6B70; }
+            .body-text { color: #3C484D; }
+            .accent { color: <t t-out="color['primary_text']"/>; }
+            .card { border: 1px solid #E1E6E8; border-radius: 7px; overflow: hidden; background: #FFFFFF; }
+            .empty { background: <t t-out="color['primary_soft']"/>; color: <t t-out="color['primary_line']"/>; text-align: center; font-weight: bold; overflow: hidden; }
+            .soft { background: <t t-out="color['primary_soft']"/>; }
+            .rule { background: #E1E6E8; height: 1px; overflow: hidden; }
+            .full { background: <t t-out="color['primary']"/>; color: <t t-out="color['primary_ink']"/>; }
+            .mark { background: <t t-out="color['secondary']"/>; color: <t t-out="color['secondary_ink']"/>; }
+        </style>
+    </template>
+
+    <template id="pdf_document" name="Product Catalog: PDF">
+        <html t-att-lang="(env.lang or 'en').replace('_', '-')">
+            <head>
+                <meta charset="utf-8"/>
+                <title t-out="catalog._get_title()"/>
+                <t t-call="myndaris_product_catalog.pdf_styles"/>
+            </head>
+            <body>
+                <t t-foreach="pages" t-as="page">
+                    <div t-attf-class="page {{'last' if page_last else ''}}" t-attf-style="width: {{plan.width}}px; height: {{plan.height}}px;">
+                        <t t-if="page['kind'] == 'cover'" t-call="myndaris_product_catalog.pdf_cover"/>
+                        <t t-elif="page['kind'] == 'back'" t-call="myndaris_product_catalog.pdf_back"/>
+                        <t t-else="">
+                            <t t-call="myndaris_product_catalog.pdf_frame"/>
+                            <div class="abs" t-attf-style="left: {{margin}}px; top: {{top}}px; width: {{plan.body_width}}px; height: {{plan.body_height}}px;">
+                                <t t-if="page['kind'] == 'introduction'" t-call="myndaris_product_catalog.pdf_introduction"/>
+                                <t t-elif="page['kind'] == 'contents'" t-call="myndaris_product_catalog.pdf_contents"/>
+                                <t t-else="" t-foreach="page['blocks']" t-as="block">
+                                    <div class="abs" t-attf-style="left: 0; top: {{block['y']}}px; width: {{plan.body_width}}px; height: {{block['height']}}px;">
+                                        <t t-if="block['type'] == 'heading'">
+                                            <div class="abs line bold accent" t-attf-style="left: 0; top: 7px; width: {{plan.body_width}}px; height: 28px; font-size: 20px; line-height: 28px;" t-out="block['name']"/>
+                                            <div class="abs rule" t-attf-style="left: 0; top: 38px; width: {{plan.body_width}}px;"/>
+                                            <div class="abs mark" style="left: 0; top: 37px; width: 54px; height: 3px;"/>
+                                        </t>
+                                        <t t-elif="block['type'] == 'titles'" t-call="myndaris_product_catalog.pdf_price_list_titles"/>
+                                        <t t-else="" t-foreach="block['cards']" t-as="card">
+                                            <t t-if="plan.columns &gt; 1" t-call="myndaris_product_catalog.pdf_grid"/>
+                                            <t t-elif="catalog.layout == 'list'" t-call="myndaris_product_catalog.pdf_list"/>
+                                            <t t-elif="catalog.layout == 'sheet'" t-call="myndaris_product_catalog.pdf_sheet"/>
+                                            <t t-else="" t-call="myndaris_product_catalog.pdf_price_list"/>
+                                        </t>
+                                    </div>
+                                </t>
+                            </div>
+                        </t>
+                    </div>
+                </t>
+            </body>
+        </html>
+    </template>
+
+    <template id="pdf_frame" name="Product Catalog: Header and Footer of the Pages">
+        <div class="abs full" t-attf-style="left: 0; top: 0; width: {{plan.width}}px; height: 9px;"/>
+        <div class="abs line caps muted" t-attf-style="left: {{margin}}px; top: 27px; width: {{plan.body_width // 2 - 10}}px; height: 16px; font-size: 9.5px; line-height: 16px;" t-out="page['header'][0]"/>
+        <div class="abs line caps muted right" t-attf-style="left: {{margin + plan.body_width // 2 + 10}}px; top: 27px; width: {{plan.body_width // 2 - 10}}px; height: 16px; font-size: 9.5px; line-height: 16px;" t-out="page['header'][1]"/>
+        <div class="abs rule" t-attf-style="left: {{margin}}px; top: {{plan.height - 44}}px; width: {{plan.body_width}}px;"/>
+        <div class="abs line muted" t-attf-style="left: {{margin}}px; top: {{plan.height - 35}}px; width: {{plan.body_width - 50}}px; height: 16px; font-size: 9.5px; line-height: 16px;" t-out="note if page['kind'] == 'products' else company.name"/>
+        <div class="abs line full center bold" t-attf-style="left: {{plan.width - margin - 34}}px; top: {{plan.height - 44}}px; width: 34px; height: 24px; font-size: 11px; line-height: 24px;" t-out="page['number']"/>
+    </template>
+
+    <!-- Photo, or the first letter of the product when it has none -->
+    <template id="pdf_photo" name="Product Catalog: Photo">
+        <t t-if="photo"><a t-att-href="card['url'] or None"><img class="abs" t-att-src="photo['uri']" t-attf-style="left: {{photo['left']}}px; top: {{photo['top']}}px; width: {{photo['width']}}px; height: {{photo['height']}}px;" alt=""/></a></t>
+        <div t-else="" class="abs empty" t-attf-style="left: 0; top: 0; width: {{box_width}}px; height: {{box_height}}px; font-size: {{min(box_width, box_height) // 2}}px; line-height: {{box_height}}px;" t-out="(card['name'] or ' ')[0].upper()"/>
+    </template>
+
+    <template id="pdf_price" name="Product Catalog: Price">
+        <span t-if="price['from']" class="muted" t-attf-style="font-size: {{max(8.5, price_size * 0.55)}}px; margin-right: 4px;">From</span><span class="bold accent" t-attf-style="font-size: {{price_size}}px;" t-out="price['text']"/><span t-if="price['unit']" class="muted" t-attf-style="font-size: {{max(8.5, price_size * 0.55)}}px;"> / <t t-out="price['unit']"/></span>
+    </template>
+
+    <!-- Variants of a product: name, reference and price -->
+    <template id="pdf_variants" name="Product Catalog: Table of Variants">
+        <t t-set="with_price" t-value="any(variant['price'] for variant in card['variants'])"/>
+        <!-- The small cards only have room for the name and another column -->
+        <t t-set="with_reference" t-value="any(variant['reference'] for variant in card['variants']) and (table_width &gt; 200 or not with_price)"/>
+        <t t-set="with_barcode" t-value="any(variant['barcode'] for variant in card['variants']) and table_width &gt; 420"/>
+        <t t-set="price_width" t-value="min(110, table_width * 0.42) if with_price else 0"/>
+        <t t-set="reference_width" t-value="min(120, table_width * (0.27 if with_price else 0.45)) if with_reference else 0"/>
+        <t t-set="barcode_width" t-value="120 if with_barcode else 0"/>
+        <div t-foreach="card['variants']" t-as="variant" t-attf-class="abs {{'soft' if variant_index % 2 == 0 else ''}}" t-attf-style="left: 0; top: {{variant_index * plan.variant_line}}px; width: {{table_width}}px; height: {{plan.variant_line}}px; font-size: {{table_size}}px; line-height: {{plan.variant_line}}px;">
+            <div class="abs line" t-attf-style="left: 5px; top: 0; width: {{table_width - price_width - reference_width - barcode_width - 8}}px;" t-out="variant['name']"/>
+            <div t-if="with_reference" class="abs line muted" t-attf-style="left: {{table_width - price_width - reference_width - barcode_width}}px; top: 0; width: {{reference_width - 6}}px;" t-out="variant['reference']"/>
+            <div t-if="with_barcode" class="abs line muted" t-attf-style="left: {{table_width - price_width - barcode_width}}px; top: 0; width: {{barcode_width - 6}}px;" t-out="variant['barcode']"/>
+            <div t-if="with_price" class="abs line bold right" t-attf-style="left: {{table_width - price_width}}px; top: 0; width: {{price_width - 5}}px;" t-out="variant['price']"/>
+        </div>
+        <div t-if="card['more']" class="abs line muted" t-attf-style="left: 5px; top: {{len(card['variants']) * plan.variant_line}}px; width: {{table_width - 8}}px; font-size: {{table_size}}px; line-height: {{plan.variant_line}}px;" t-out="card['more']"/>
+    </template>
+
+    <template id="pdf_grid" name="Product Catalog: Card of a Grid">
+        <div class="abs card" t-attf-style="left: {{card['left']}}px; top: 0; width: {{plan.card_width}}px; height: {{block['height']}}px;">
+            <div class="abs" t-attf-style="left: 0; top: 0; width: {{plan.card_width - 2}}px; height: {{card['photo_height']}}px;">
+                <t t-set="photo" t-value="card['photo']"/>
+                <t t-set="box_width" t-value="plan.card_width - 2"/>
+                <t t-set="box_height" t-value="card['photo_height']"/>
+                <t t-call="myndaris_product_catalog.pdf_photo"/>
+            </div>
+            <t t-set="inner" t-value="plan.card_width - 2 - 2 * style['padding']"/>
+            <div class="abs" t-attf-style="left: {{style['padding']}}px; top: {{card['photo_height'] + style['padding']}}px; width: {{inner}}px;">
+                <a t-foreach="card['name_lines']" t-as="line" class="line whole bold" t-att-href="card['url'] or None" t-attf-style="height: {{style['name'][1]}}px; font-size: {{style['name'][0]}}px; line-height: {{style['name'][1]}}px;" t-out="line"/>
+                <div t-if="card['reference']" class="line muted" t-attf-style="height: {{style['meta'][1]}}px; font-size: {{style['meta'][0]}}px; line-height: {{style['meta'][1]}}px;">Ref. <t t-out="card['reference']"/></div>
+                <div t-foreach="card['description_lines']" t-as="line" class="line whole body-text" t-attf-style="height: {{style['description'][1]}}px; font-size: {{style['description'][0]}}px; line-height: {{style['description'][1]}}px;" t-out="line"/>
+                <div t-foreach="card['attribute_lines']" t-as="line" class="line whole accent" t-attf-style="height: {{style['attributes'][1]}}px; font-size: {{style['attributes'][0]}}px; line-height: {{style['attributes'][1]}}px;" t-out="line"/>
+            </div>
+            <div t-if="card['variants']" class="abs" t-attf-style="left: {{style['padding']}}px; top: {{block['height'] - block['variants_height'] - card['foot'] - style['padding'] + 4}}px; width: {{inner}}px;">
+                <t t-set="table_width" t-value="inner"/>
+                <t t-set="table_size" t-value="style['variant']"/>
+                <t t-call="myndaris_product_catalog.pdf_variants"/>
+            </div>
+            <div t-if="card['foot']" class="abs" t-attf-style="left: {{style['padding']}}px; top: {{block['height'] - card['foot'] - style['padding'] + 2}}px; width: {{inner}}px; height: {{card['foot']}}px;">
+                <div t-if="card['price']" class="abs line" t-attf-style="left: 0; top: {{card['foot'] - style['foot'] - (style['code'] if catalog.show_barcode else 0)}}px; width: {{inner - (style['qr'] + 6 if card['qr'] else 0)}}px; height: {{style['foot']}}px; line-height: {{style['foot']}}px;">
+                    <t t-set="price" t-value="card['price']"/>
+                    <t t-set="price_size" t-value="style['price']"/>
+                    <t t-call="myndaris_product_catalog.pdf_price"/>
+                </div>
+                <div t-if="card['barcode_image']" class="abs" t-attf-style="left: 0; top: {{card['foot'] - style['code'] + 4}}px;">
+                    <img t-att-src="card['barcode_image']['uri']" t-attf-style="width: {{card['barcode_image']['width']}}px; height: {{card['barcode_image']['height']}}px;" alt=""/>
+                    <div class="line muted" style="height: 12px; font-size: 8.5px; line-height: 12px;" t-out="card['barcode']"/>
+                </div>
+                <a t-if="card['qr']" t-att-href="card['url']"><img class="abs" t-att-src="card['qr']['uri']" t-attf-style="left: {{inner - style['qr']}}px; top: {{card['foot'] - style['qr'] - (style['code'] if card['barcode_image'] and plan.stacked_codes else 0)}}px; width: {{style['qr']}}px; height: {{style['qr']}}px;" alt=""/></a>
+            </div>
+        </div>
+    </template>
+
+    <template id="pdf_list" name="Product Catalog: Row of the List">
+        <div class="abs card" t-attf-style="left: 0; top: 10px; width: {{card['side']}}px; height: {{card['side']}}px;">
+            <t t-set="photo" t-value="card['photo']"/>
+            <t t-set="box_width" t-value="card['side']"/>
+            <t t-set="box_height" t-value="card['side']"/>
+            <t t-call="myndaris_product_catalog.pdf_photo"/>
+        </div>
+        <div class="abs" t-attf-style="left: {{card['text_left']}}px; top: 12px; width: {{card['text_width']}}px;">
+            <a t-foreach="card['name_lines']" t-as="line" class="line whole bold" t-att-href="card['url'] or None" style="height: 20px; font-size: 15px; line-height: 20px;" t-out="line"/>
+            <div t-if="card['reference']" class="line muted" style="height: 16px; font-size: 10.5px; line-height: 16px;">Ref. <t t-out="card['reference']"/></div>
+            <div t-foreach="card['description_lines']" t-as="line" class="line whole body-text" style="height: 15px; font-size: 11px; line-height: 15px;" t-out="line"/>
+            <div t-foreach="card['attribute_lines']" t-as="line" class="line whole accent" style="height: 15px; font-size: 10.5px; line-height: 15px;" t-out="line"/>
+        </div>
+        <div class="abs right" t-attf-style="left: {{plan.body_width - list_right}}px; top: 10px; width: {{list_right}}px;">
+            <div t-if="card['price']" class="line" style="height: 26px; line-height: 26px;">
+                <t t-set="price" t-value="card['price']"/>
+                <t t-set="price_size" t-value="18"/>
+                <t t-call="myndaris_product_catalog.pdf_price"/>
+            </div>
+            <div t-if="card['barcode_image']" class="abs" t-attf-style="left: {{list_right - card['barcode_image']['width']}}px; top: 34px; width: {{card['barcode_image']['width']}}px;">
+                <img t-att-src="card['barcode_image']['uri']" t-attf-style="width: {{card['barcode_image']['width']}}px; height: {{card['barcode_image']['height']}}px;" alt=""/>
+                <div class="line muted" style="height: 12px; font-size: 8.5px; line-height: 13px;" t-out="card['barcode']"/>
+            </div>
+            <a t-if="card['qr']" t-att-href="card['url']"><img class="abs" t-att-src="card['qr']['uri']" t-attf-style="left: {{list_right - card['qr']['width'] - (card['barcode_image']['width'] + 14 if card['barcode_image'] else 0)}}px; top: 34px; width: {{card['qr']['width']}}px; height: {{card['qr']['height']}}px;" alt=""/></a>
+        </div>
+        <div t-if="card['variants']" class="abs" t-attf-style="left: {{card['text_left']}}px; top: {{block['height'] - block['variants_height']}}px; width: {{card['table_width']}}px;">
+            <t t-set="table_width" t-value="card['table_width']"/>
+            <t t-set="table_size" t-value="10.5"/>
+            <t t-call="myndaris_product_catalog.pdf_variants"/>
+        </div>
+        <div class="abs rule" t-attf-style="left: 0; top: {{block['height'] - 1}}px; width: {{plan.body_width}}px;"/>
+    </template>
+
+    <template id="pdf_price_list_titles" name="Product Catalog: Titles of the Price List">
+        <div class="abs full bold" t-attf-style="left: 0; top: 0; width: {{plan.body_width}}px; height: {{titles_height - 4}}px; font-size: 10.5px; line-height: {{titles_height - 4}}px;">
+            <div t-if="widths['reference']" class="abs line" t-attf-style="left: 8px; top: 0; width: {{widths['reference'] - 12}}px;">Reference</div>
+            <div class="abs line" t-attf-style="left: {{widths['reference'] + 8}}px; top: 0; width: {{widths['name'] - 16}}px;">Product</div>
+            <div t-if="widths['barcode']" class="abs line" t-attf-style="left: {{widths['reference'] + widths['name']}}px; top: 0; width: {{widths['barcode'] - 8}}px;">Barcode</div>
+            <div t-if="widths['unit']" class="abs line" t-attf-style="left: {{widths['reference'] + widths['name'] + widths['barcode']}}px; top: 0; width: {{widths['unit'] - 8}}px;">Unit</div>
+            <div t-if="widths['price']" class="abs line right" t-attf-style="left: {{plan.body_width - widths['price']}}px; top: 0; width: {{widths['price'] - 8}}px;">Price</div>
+        </div>
+    </template>
+
+    <template id="pdf_price_list" name="Product Catalog: Row of the Price List">
+        <t t-set="lines" t-value="[card] + card['variants']"/>
+        <t t-set="first" t-value="block['height'] - block['variants_height']"/>
+        <t t-foreach="lines" t-as="item">
+            <div class="abs" t-attf-style="left: 0; top: {{first + (item_index - 1) * plan.variant_line if item_index else 0}}px; width: {{plan.body_width}}px; height: {{plan.variant_line if item_index else first}}px; font-size: {{10.5 if item_index else 11.5}}px; line-height: {{plan.variant_line if item_index else 25}}px;">
+                <div t-if="widths['reference']" class="abs line muted" t-attf-style="left: 8px; top: 0; width: {{widths['reference'] - 12}}px; font-size: 10px;" t-out="item['reference']"/>
+                <div t-if="not item_index" class="abs" t-attf-style="left: {{widths['reference'] + 8}}px; top: 0; width: {{widths['name'] - 16}}px;">
+                    <span t-foreach="card['name_lines']" t-as="line" class="line bold"><t t-out="line"/><span t-if="card['continued']" class="muted"> (continued)</span></span>
+                    <div t-foreach="card['description_lines']" t-as="line" class="line whole muted" style="height: 13px; margin-top: -4px; font-size: 9.5px; line-height: 13px;" t-out="line"/>
+                </div>
+                <div t-else="" class="abs line body-text" t-attf-style="left: {{widths['reference'] + 22}}px; top: 0; width: {{widths['name'] - 30}}px;" t-out="item['name']"/>
+                <div t-if="widths['barcode']" class="abs line muted" t-attf-style="left: {{widths['reference'] + widths['name']}}px; top: 0; width: {{widths['barcode'] - 8}}px; font-size: 10px;" t-out="item['barcode']"/>
+                <t t-if="item_index">
+                    <div t-if="widths['price']" class="abs line bold right" t-attf-style="left: {{plan.body_width - widths['price']}}px; top: 0; width: {{widths['price'] - 8}}px;" t-out="item['price']"/>
+                </t>
+                <t t-elif="card['price']">
+                    <div t-if="widths['unit']" class="abs line muted" t-attf-style="left: {{widths['reference'] + widths['name'] + widths['barcode']}}px; top: 0; width: {{widths['unit'] - 8}}px; font-size: 10px;" t-out="card['price']['unit'] or ''"/>
+                    <div t-if="not card['variants'] or catalog.price_mode == 'from'" class="abs line right" t-attf-style="left: {{plan.body_width - widths['price']}}px; top: 0; width: {{widths['price'] - 8}}px;">
+                        <span t-if="card['price']['from']" class="muted" style="font-size: 9.5px; margin-right: 4px;">From</span><span class="bold accent" t-out="card['price']['text']"/>
+                    </div>
+                </t>
+            </div>
+        </t>
+        <div class="abs rule" t-attf-style="left: 0; top: {{block['height'] - 1}}px; width: {{plan.body_width}}px;"/>
+    </template>
+
+    <template id="pdf_sheet" name="Product Catalog: Page of a Product">
+        <div class="abs line caps bold accent" t-attf-style="left: 0; top: 0; width: {{plan.body_width}}px; height: 18px; font-size: 10.5px; line-height: 18px;" t-out="page['category']"/>
+        <div class="abs" t-attf-style="left: 0; top: 22px; width: {{plan.body_width}}px;">
+            <a t-foreach="card['name_lines']" t-as="line" class="line whole bold" t-att-href="card['url'] or None" style="height: 36px; font-size: 28px; line-height: 36px;" t-out="line"/>
+            <div t-if="card['reference']" class="line muted" style="height: 20px; font-size: 12px; line-height: 20px;">Ref. <t t-out="card['reference']"/></div>
+        </div>
+        <t t-if="not card['continued']">
+            <div class="abs" t-attf-style="left: 0; top: {{card['photo_top']}}px; width: {{plan.body_width}}px; height: {{card['photo_height']}}px;">
+                <t t-set="photo" t-value="card['photo']"/>
+                <t t-set="box_width" t-value="plan.body_width"/>
+                <t t-set="box_height" t-value="card['photo_height']"/>
+                <t t-call="myndaris_product_catalog.pdf_photo"/>
+            </div>
+            <div class="abs" t-attf-style="left: 0; top: {{card['info_top']}}px; width: {{card['left_width']}}px;">
+                <div t-foreach="card['description_lines']" t-as="line" class="line whole body-text" style="height: 19px; font-size: 12.5px; line-height: 19px;"><t t-out="line"/></div>
+                <div t-if="card['description_lines'] and card['attribute_rows']" style="height: 12px;"/>
+                <div t-foreach="card['attribute_rows']" t-as="row" t-attf-style="position: relative; height: {{17 * len(row[1]) + 9}}px; border-top: 1px solid #E1E6E8; font-size: 11.5px; line-height: 17px;">
+                    <div class="abs line muted" style="left: 0; top: 4px; width: 116px;" t-out="' '.join(row[0])"/>
+                    <div class="abs" t-attf-style="left: 124px; top: 4px; width: {{card['left_width'] - 124}}px;"><span t-foreach="row[1]" t-as="line" class="line whole bold" t-out="line"/></div>
+                </div>
+            </div>
+            <div class="abs" t-attf-style="left: {{plan.body_width - card['right_width']}}px; top: {{card['info_top']}}px; width: {{card['right_width']}}px;">
+                <div t-if="card['price']" class="soft" style="padding: 14px 16px 12px; border-radius: 7px; margin-bottom: 16px;">
+                    <div class="line" style="height: 38px; line-height: 38px;">
+                        <t t-set="price" t-value="card['price']"/>
+                        <t t-set="price_size" t-value="27"/>
+                        <t t-call="myndaris_product_catalog.pdf_price"/>
+                    </div>
+                    <div class="line muted" style="height: 16px; font-size: 10.5px; line-height: 16px;"><t t-if="catalog.tax_mode == 'included'">Taxes included</t><t t-else="">Taxes not included</t></div>
+                </div>
+                <div t-if="card['barcode_image']" style="padding: 0 16px; margin-bottom: 14px;">
+                    <img t-att-src="card['barcode_image']['uri']" t-attf-style="width: {{card['barcode_image']['width']}}px; height: {{card['barcode_image']['height']}}px;" alt=""/>
+                    <div class="line muted" style="height: 16px; font-size: 10.5px; line-height: 16px;" t-out="card['barcode']"/>
+                </div>
+                <div t-if="card['qr']" style="position: relative; height: 92px; padding: 0 16px;">
+                    <a t-att-href="card['url']"><img class="abs" t-att-src="card['qr']['uri']" style="left: 16px; top: 0; width: 92px; height: 92px;" alt=""/></a>
+                    <div class="abs accent bold" style="left: 120px; top: 28px; width: 96px; font-size: 11.5px; line-height: 16px;">See it in our online shop</div>
+                </div>
+            </div>
+        </t>
+        <div t-if="card['variants']" class="abs" t-attf-style="left: 0; top: {{card['table_top']}}px; width: {{plan.body_width}}px;">
+            <div class="line bold accent" style="height: 28px; font-size: 12.5px; line-height: 24px;">Options<span t-if="card['continued']"> (continued)</span></div>
+            <div style="position: relative;">
+                <t t-set="table_width" t-value="plan.body_width"/>
+                <t t-set="table_size" t-value="11.5"/>
+                <t t-call="myndaris_product_catalog.pdf_variants"/>
+            </div>
+        </div>
+    </template>
+
+    <template id="pdf_introduction" name="Product Catalog: Introduction">
+        <t t-if="page['first']">
+            <div class="abs bold accent" t-attf-style="left: 0; top: 20px; width: {{plan.body_width}}px; font-size: 32px; line-height: 40px; overflow: hidden; height: 40px; white-space: nowrap;" t-out="catalog.intro_title or ''"/>
+            <div t-if="catalog.intro_title" class="abs mark" style="left: 0; top: 70px; width: 64px; height: 4px;"/>
+        </t>
+        <div class="abs body-text" t-attf-style="left: 0; top: {{page['title_height']}}px; width: {{plan.body_width}}px; font-size: {{page['size']}}px;">
+            <div t-foreach="page['lines']" t-as="line" class="line whole" t-attf-style="height: {{page['line_height']}}px; line-height: {{page['line_height']}}px;"><t t-out="line"/></div>
+        </div>
+    </template>
+
+    <template id="pdf_contents" name="Product Catalog: Table of Contents">
+        <div class="abs bold accent" style="left: 0; top: 10px; font-size: 30px; line-height: 38px;">Contents</div>
+        <div class="abs mark" style="left: 0; top: 54px; width: 64px; height: 4px;"/>
+        <div t-foreach="page['entries']" t-as="entry" class="abs" t-attf-style="left: 0; top: {{page['title_height'] + entry_index * page['line']}}px; width: {{plan.body_width}}px; height: {{page['line']}}px; font-size: {{page['size']}}px; line-height: {{page['line']}}px;">
+            <div class="abs" t-attf-style="left: 0; top: {{(page['line'] + page['size']) // 2}}px; width: {{plan.body_width}}px; height: 1px; border-top: 1px dotted #AEB8BC;"/>
+            <span class="abs" style="left: 0; top: 0; padding-right: 8px; background: #FFFFFF; white-space: nowrap;" t-out="entry['name']"/>
+            <span class="abs bold accent" style="right: 0; top: 0; padding-left: 8px; background: #FFFFFF;" t-out="entry['number']"/>
+        </div>
+    </template>
+
+    <template id="pdf_logo" name="Product Catalog: Logo">
+        <div t-if="logo" style="display: inline-block; padding: 14px 18px; border-radius: 8px; background: #FFFFFF;">
+            <img t-att-src="logo['uri']" t-attf-style="width: {{logo['width']}}px; height: {{logo['height']}}px;" alt=""/>
+        </div>
+        <div t-else="" class="bold" style="font-size: 22px; line-height: 30px;" t-out="company.name"/>
+    </template>
+
+    <template id="pdf_cover" name="Product Catalog: Cover">
+        <t t-set="logo" t-value="page['logo']"/>
+        <div class="abs full" t-attf-style="left: 0; top: 0; width: {{plan.width}}px; height: {{plan.height}}px;"/>
+        <t t-if="page['photo']">
+            <img class="abs" t-att-src="page['photo']['uri']" t-attf-style="left: 0; top: 0; width: {{plan.width}}px; height: {{page['photo_height']}}px;" alt=""/>
+            <div class="abs mark" t-attf-style="left: 0; top: {{page['photo_height']}}px; width: {{plan.width}}px; height: 8px;"/>
+        </t>
+        <t t-else="">
+            <div class="abs" t-attf-style="left: {{plan.width - 470}}px; top: -190px; width: 660px; height: 660px; border-radius: 330px; background: {{color['primary_shape']}};"/>
+            <div class="abs mark" t-attf-style="left: {{plan.width - 250}}px; top: 300px; width: 170px; height: 170px; border-radius: 85px;"/>
+            <div class="abs" t-attf-style="left: -120px; top: {{plan.height - 230}}px; width: 340px; height: 340px; border-radius: 170px; background: {{color['primary_shape']}};"/>
+        </t>
+        <div t-if="logo or not page['photo']" class="abs" style="left: 60px; top: 56px; color: inherit;">
+            <div t-attf-style="color: {{color['primary_ink']}};"><t t-call="myndaris_product_catalog.pdf_logo"/></div>
+        </div>
+        <div class="abs" t-attf-style="left: 60px; top: {{page['photo_height'] + 50}}px; width: {{plan.width - 120}}px; color: {{color['primary_ink']}};">
+            <div t-if="catalog.cover_season" style="height: 44px;"><span class="mark bold caps" style="display: inline-block; padding: 5px 14px; border-radius: 4px; font-size: 13px; line-height: 20px; white-space: nowrap;" t-out="catalog.cover_season"/></div>
+            <div t-foreach="page['title_lines']" t-as="line" class="line whole bold" t-attf-style="font-size: {{page['title_size']}}px; line-height: {{int(page['title_size'] * 1.2)}}px;" t-out="line"/>
+            <div style="height: 12px;"/>
+            <div t-foreach="page['subtitle_lines']" t-as="line" class="line whole" style="font-size: 18px; line-height: 27px;" t-out="line"/>
+        </div>
+        <div class="abs" t-attf-style="left: 60px; top: {{plan.height - 74}}px; width: {{plan.width - 120}}px; height: 22px; font-size: 13px; line-height: 22px; color: {{color['primary_ink']}};">
+            <div class="abs line" t-attf-style="left: 0; top: 0; width: {{plan.width - 400}}px;"><t t-if="catalog.partner_id">Prepared for <span class="bold" style="margin-left: 3px;" t-out="catalog.partner_id.display_name"/></t><t t-else="" t-out="company.website or ''"/></div>
+            <div t-if="catalog._get_valid_until()" class="abs line right" style="right: 0; top: 0; width: 270px;">Valid until <span t-field="catalog.valid_until"/></div>
+        </div>
+    </template>
+
+    <template id="pdf_back" name="Product Catalog: Back Cover">
+        <t t-set="logo" t-value="page['logo']"/>
+        <div class="abs full" t-attf-style="left: 0; top: 0; width: {{plan.width}}px; height: {{plan.height}}px;"/>
+        <div class="abs" t-attf-style="left: -190px; top: -190px; width: 560px; height: 560px; border-radius: 280px; background: {{color['primary_shape']}};"/>
+        <div class="abs" t-attf-style="left: {{plan.width - 230}}px; top: {{plan.height - 300}}px; width: 420px; height: 420px; border-radius: 210px; background: {{color['primary_shape']}};"/>
+        <div class="abs" t-attf-style="left: 100px; top: 230px; width: {{plan.width - 200}}px; color: {{color['primary_ink']}};">
+            <t t-call="myndaris_product_catalog.pdf_logo"/>
+            <div style="height: 46px;"/>
+            <div class="bold" style="font-size: 38px; line-height: 46px;"><t t-if="catalog.back_title" t-out="catalog.back_title"/><t t-else="">Shall we talk?</t></div>
+            <div class="mark" style="width: 64px; height: 4px; margin: 14px 0 20px;"/>
+            <div t-foreach="page['text_lines']" t-as="line" class="line whole" style="height: 25px; font-size: 16px; line-height: 25px;" t-out="line"/>
+            <div t-if="page['text_lines']" style="height: 22px;"/>
+            <div style="font-size: 15px; line-height: 25px;">
+                <div t-if="logo" class="bold" t-out="company.name"/>
+                <div t-foreach="page['address']" t-as="line" t-out="line"/>
+                <div style="height: 12px;"/>
+                <div t-if="company.phone"><a t-attf-href="tel:{{company.phone.replace(' ', '')}}" t-out="company.phone"/></div>
+                <div t-if="company.email"><a t-attf-href="mailto:{{company.email}}" t-out="company.email"/></div>
+                <div t-if="company.website"><a t-att-href="company.website" t-out="company.website.split('://')[-1].strip('/')"/></div>
+            </div>
+        </div>
+        <div class="abs" t-attf-style="left: 100px; top: {{plan.height - 96}}px; width: {{plan.width - 200}}px; font-size: 11px; line-height: 17px; color: {{color['primary_ink']}};">
+            <div class="line" t-out="note"/>
+            <div t-if="catalog.show_credit"><a href="https://myndaris.com/" target="_blank" rel="nofollow noopener" t-translation="off">Powered by Myndaris</a></div>
+        </div>
+    </template>
+
+</odoo>

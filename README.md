@@ -1,19 +1,22 @@
 # Free Odoo apps for websites, online shops and small businesses
 
-28 free modules for the Odoo website, the online shop and small businesses such as clubs, car workshops, holiday homes and vehicle rentals, made by [Myndaris](https://myndaris.com). This branch is for **Odoo 18.0**; there is one branch for each version: `18.0`, `19.0` and `20.0`.
+36 free modules for the Odoo website, the online shop and small businesses such as clubs, car workshops, holiday homes and vehicle rentals, made by [Myndaris](https://myndaris.com). This branch is for **Odoo 18.0**; there is one branch for each version: `18.0`, `19.0` and `20.0`.
 
 | Module | What it does |
 | --- | --- |
+| [Before After Slider](myndaris_before_after) | Before and after photo comparison slider for the website builder: one photo over the other with a handle to drag, or a gallery |
 | [Bio Links Page](myndaris_bio_links) | Link in bio page for Instagram, TikTok and other profiles, on your own website, with QR code and statistics |
 | [Opening Hours & Holidays](myndaris_business_hours) | Show if you are open now, your weekly hours and your closing dates on your website |
 | [Website Calculator Block](myndaris_calculator) | Price, savings and quantity calculators for your website: your own fields and formulas, live results and quote requests |
 | [Club Members Hub](myndaris_club_members) | Membership management for clubs and associations: members, annual fees, renewals, online join form and membership cards with QR code |
 | [Contact Buttons WhatsApp](myndaris_contact_buttons) | Floating WhatsApp, phone and email buttons for your website, with opening hours |
 | [Cookie Consent Banner](myndaris_cookie_consent) | Cookie banner by category that blocks trackers and embedded content until the visitor accepts |
+| [Downloads Page](myndaris_downloads) | Download center for your website: manuals, catalogs, price lists and forms, with search and versions |
 | [Automatic Email Control](myndaris_email_control) | See and stop the automatic emails Odoo sends to customers and colleagues, pause them all and log what was stopped |
 | [Food Safety Log](myndaris_food_safety) | HACCP records for restaurants and food shops: temperature log, cleaning schedule, goods reception, allergens and monthly PDF |
 | [Form Inbox & Auto Reply](myndaris_form_inbox) | Inbox for website contact form messages, with automatic reply to the visitor, team alerts and Excel export |
 | [Free Shipping Bar](myndaris_free_shipping_bar) | Show in the cart how much is left to get free shipping, using the amounts of your delivery methods |
+| [Glossary Pages](myndaris_glossary) | Website glossary from A to Z, with automatic links and tooltips in your pages, blog and products |
 | [Guest Register Spain](myndaris_guest_register) | Online guest registration for holiday homes and small hotels in Spain: private link, signature, deadlines and register book |
 | [EU Legal Guarantee Notice](myndaris_legal_guarantee_notice) | Show the official EU notice on the legal guarantee and the GARAN label in your online shop |
 | [Lowest Price in 30 Days](myndaris_lowest_price) | Record the online prices and show the lowest price of the last 30 days next to the price reductions |
@@ -23,9 +26,14 @@
 | [PDF Logo Size](myndaris_pdf_logo) | Make the company logo bigger or smaller on invoices, quotations, delivery slips and other PDF reports |
 | [Online Petition Page](myndaris_petition) | Collect signatures on your website: goal, counter, sign form, email confirmation and share links |
 | [Website Poll Block](myndaris_poll) | One-question polls for your website: vote, live results with bars, own page and embed code |
+| [Quantity Price Table](myndaris_price_tiers) | Show the quantity discounts of your pricelists as a price table on the product page (tier and volume pricing) |
+| [Product Catalog PDF](myndaris_product_catalog) | Make a PDF product catalog or price list with photos, prices, cover and contents, and send it to your customers |
 | [Embed Product Cards](myndaris_product_embed) | Show your shop products on blogs, partner and press websites with an embed code: live price, stock and link |
 | [Product Finder Quiz](myndaris_product_quiz) | Guided selling quiz for your eCommerce: a few questions and each visitor gets the products that suit them |
+| [QR Problem Report](myndaris_qr_report) | Report a fault by scanning a QR code: photo and text from the phone, no account or app, straight into Maintenance |
+| [Quick Order Form](myndaris_quick_order) | B2B quick order page: customers order by SKU, barcode or pasted CSV list and fill the cart at once |
 | [Recipe Pages](myndaris_recipes) | Recipes on your website: servings calculator, cooking mode, print and Google recipe data |
+| [Resend to Non-Openers](myndaris_resend_mailing) | Resend a mass mailing, with another subject, only to the contacts who did not open it or did not click, by hand or automatically |
 | [Shop Holiday Mode](myndaris_shop_vacation) | Close your online shop between two dates, or keep selling and tell customers that orders ship when you are back |
 | [Privacy Store Locator](myndaris_store_locator) | Store finder with map, search, near me and opening hours. OpenStreetMap: no Google, no API key |
 | [Testimonial Collector](myndaris_testimonials) | Ask your customers for testimonials with a private link, review them and show them on your website |

@@ -1,0 +1,336 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* myndaris_price_tiers
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0-20261223\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2027-01-01 12:34+0000\n"
+"PO-Revision-Date: 2027-01-01 12:34+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: myndaris_price_tiers
+#. odoo-python
+#: code:addons/myndaris_price_tiers/models/product_template.py:0
+msgid "%(percentage)s%%"
+msgstr ""
+
+#. module: myndaris_price_tiers
+#: model_terms:ir.ui.view,arch_db:myndaris_price_tiers.price_tiers_line
+msgid "(save"
+msgstr ""
+
+#. module: myndaris_price_tiers
+#: model:ir.model.fields.selection,name:myndaris_price_tiers.selection__website__myndaris_pt_position__before_cart
+msgid "Above the Add to Cart button"
+msgstr ""
+
+#. module: myndaris_price_tiers
+#. odoo-python
+#: code:addons/myndaris_price_tiers/models/website.py:0
+#: model_terms:ir.ui.view,arch_db:myndaris_price_tiers.res_config_settings_view_form
+#: model_terms:ir.ui.view,arch_db:myndaris_price_tiers.website_view_form_price_tiers_texts
+msgid "Add {quantity} more and pay {price} each."
+msgstr ""
+
+#. module: myndaris_price_tiers
+#: model:ir.model.fields.selection,name:myndaris_price_tiers.selection__website__myndaris_pt_position__after_cart
+msgid "Below the Add to Cart button"
+msgstr ""
+
+#. module: myndaris_price_tiers
+#: model:ir.model.fields.selection,name:myndaris_price_tiers.selection__website__myndaris_pt_position__price
+msgid "Below the price"
+msgstr ""
+
+#. module: myndaris_price_tiers
+#: model:ir.model.fields.selection,name:myndaris_price_tiers.selection__website__myndaris_pt_layout__cards
+msgid "Cards"
+msgstr ""
+
+#. module: myndaris_price_tiers
+#: model_terms:ir.ui.view,arch_db:myndaris_price_tiers.price_tiers_quantity
+msgid "Choose this quantity"
+msgstr ""
+
+#. module: myndaris_price_tiers
+#: model_terms:ir.ui.view,arch_db:myndaris_price_tiers.website_view_form_price_tiers_texts
+msgid ""
+"Click on the language code of a text to translate it. An empty text uses the"
+" default one, available in English and Spanish."
+msgstr ""
+
+#. module: myndaris_price_tiers
+#: model:ir.model,name:myndaris_price_tiers.model_res_config_settings
+msgid "Config Settings"
+msgstr ""
+
+#. module: myndaris_price_tiers
+#: model:ir.model.fields,help:myndaris_price_tiers.field_product_product__myndaris_pt_hidden
+#: model:ir.model.fields,help:myndaris_price_tiers.field_product_template__myndaris_pt_hidden
+msgid ""
+"Do not show the prices by quantity of this product in the online shop. The "
+"prices themselves do not change."
+msgstr ""
+
+#. module: myndaris_price_tiers
+#. odoo-python
+#: code:addons/myndaris_price_tiers/models/website.py:0
+#: model_terms:ir.ui.view,arch_db:myndaris_price_tiers.res_config_settings_view_form
+#: model_terms:ir.ui.view,arch_db:myndaris_price_tiers.website_view_form_price_tiers_texts
+msgid "From {price} ({quantity}+)"
+msgstr ""
+
+#. module: myndaris_price_tiers
+#: model:ir.model.fields,field_description:myndaris_price_tiers.field_product_product__myndaris_pt_hidden
+#: model:ir.model.fields,field_description:myndaris_price_tiers.field_product_template__myndaris_pt_hidden
+msgid "Hide Quantity Prices"
+msgstr ""
+
+#. module: myndaris_price_tiers
+#: model_terms:ir.ui.view,arch_db:myndaris_price_tiers.res_config_settings_view_form
+msgid "In the cart"
+msgstr ""
+
+#. module: myndaris_price_tiers
+#: model_terms:ir.ui.view,arch_db:myndaris_price_tiers.res_config_settings_view_form
+msgid "Layout"
+msgstr ""
+
+#. module: myndaris_price_tiers
+#: model:ir.model.fields,field_description:myndaris_price_tiers.field_res_config_settings__myndaris_pt_layout
+#: model:ir.model.fields,field_description:myndaris_price_tiers.field_website__myndaris_pt_layout
+msgid "Layout of the Quantity Prices"
+msgstr ""
+
+#. module: myndaris_price_tiers
+#: model_terms:ir.ui.view,arch_db:myndaris_price_tiers.res_config_settings_view_form
+msgid ""
+"Leave a text empty to use the default one, already translated. In your own "
+"texts, {quantity} and {price} are replaced with their values."
+msgstr ""
+
+#. module: myndaris_price_tiers
+#: model:ir.model.fields,field_description:myndaris_price_tiers.field_res_config_settings__myndaris_pt_in_shop
+#: model:ir.model.fields,field_description:myndaris_price_tiers.field_website__myndaris_pt_in_shop
+msgid "Lowest Quantity Price in the Shop"
+msgstr ""
+
+#. module: myndaris_price_tiers
+#: model_terms:ir.ui.view,arch_db:myndaris_price_tiers.res_config_settings_view_form
+msgid "Next Price Message"
+msgstr ""
+
+#. module: myndaris_price_tiers
+#: model:ir.model.fields,field_description:myndaris_price_tiers.field_res_config_settings__myndaris_pt_show_message
+#: model:ir.model.fields,field_description:myndaris_price_tiers.field_website__myndaris_pt_show_message
+msgid "Next Quantity Price Message"
+msgstr ""
+
+#. module: myndaris_price_tiers
+#: model:ir.model.fields,field_description:myndaris_price_tiers.field_res_config_settings__myndaris_pt_in_cart
+#: model:ir.model.fields,field_description:myndaris_price_tiers.field_website__myndaris_pt_in_cart
+msgid "Next Quantity Price in the Cart"
+msgstr ""
+
+#. module: myndaris_price_tiers
+#: model_terms:ir.ui.view,arch_db:myndaris_price_tiers.res_config_settings_view_form
+msgid "On the product page"
+msgstr ""
+
+#. module: myndaris_price_tiers
+#: model:ir.model.fields.selection,name:myndaris_price_tiers.selection__website__myndaris_pt_layout__line
+msgid "One line of text"
+msgstr ""
+
+#. module: myndaris_price_tiers
+#: model_terms:ir.ui.view,arch_db:myndaris_price_tiers.res_config_settings_view_form
+msgid "Position"
+msgstr ""
+
+#. module: myndaris_price_tiers
+#: model:ir.model.fields,field_description:myndaris_price_tiers.field_res_config_settings__myndaris_pt_position
+#: model:ir.model.fields,field_description:myndaris_price_tiers.field_website__myndaris_pt_position
+msgid "Position of the Quantity Prices"
+msgstr ""
+
+#. module: myndaris_price_tiers
+#: model:ir.model.fields,field_description:myndaris_price_tiers.field_res_config_settings__myndaris_pt_show_price
+#: model:ir.model.fields,field_description:myndaris_price_tiers.field_website__myndaris_pt_show_price
+msgid "Price per Unit by Quantity"
+msgstr ""
+
+#. module: myndaris_price_tiers
+#: model_terms:ir.ui.view,arch_db:myndaris_price_tiers.res_config_settings_view_form
+msgid "Price per unit"
+msgstr ""
+
+#. module: myndaris_price_tiers
+#: model:ir.model,name:myndaris_price_tiers.model_product_template
+msgid "Product"
+msgstr ""
+
+#. module: myndaris_price_tiers
+#: model_terms:ir.ui.view,arch_db:myndaris_price_tiers.price_tiers_table
+msgid "Quantity"
+msgstr ""
+
+#. module: myndaris_price_tiers
+#. odoo-python
+#: code:addons/myndaris_price_tiers/models/product_template.py:0
+#: model_terms:ir.ui.view,arch_db:myndaris_price_tiers.res_config_settings_view_form
+#: model_terms:ir.ui.view,arch_db:myndaris_price_tiers.website_view_form_price_tiers_texts
+msgid "Quantity prices"
+msgstr ""
+
+#. module: myndaris_price_tiers
+#: model:ir.model,name:myndaris_price_tiers.model_sale_order_line
+msgid "Sales Order Line"
+msgstr ""
+
+#. module: myndaris_price_tiers
+#: model_terms:ir.ui.view,arch_db:myndaris_price_tiers.price_tiers_cards
+msgid "Save"
+msgstr ""
+
+#. module: myndaris_price_tiers
+#: model:ir.model.fields,field_description:myndaris_price_tiers.field_res_config_settings__myndaris_pt_show_saving
+#: model:ir.model.fields,field_description:myndaris_price_tiers.field_website__myndaris_pt_show_saving
+msgid "Saving by Quantity"
+msgstr ""
+
+#. module: myndaris_price_tiers
+#: model_terms:ir.ui.view,arch_db:myndaris_price_tiers.res_config_settings_view_form
+msgid "Saving, in percentage"
+msgstr ""
+
+#. module: myndaris_price_tiers
+#: model_terms:ir.ui.view,arch_db:myndaris_price_tiers.res_config_settings_view_form
+msgid "Shop - Quantity Price Table"
+msgstr ""
+
+#. module: myndaris_price_tiers
+#: model:ir.model.fields,field_description:myndaris_price_tiers.field_res_config_settings__myndaris_pt_enabled
+#: model:ir.model.fields,field_description:myndaris_price_tiers.field_website__myndaris_pt_enabled
+msgid "Show Quantity Prices"
+msgstr ""
+
+#. module: myndaris_price_tiers
+#: model_terms:ir.ui.view,arch_db:myndaris_price_tiers.res_config_settings_view_form
+msgid ""
+"Show in the product list the lowest price that can be reached by buying more"
+" units"
+msgstr ""
+
+#. module: myndaris_price_tiers
+#: model_terms:ir.ui.view,arch_db:myndaris_price_tiers.res_config_settings_view_form
+msgid ""
+"Show on the product page the prices by quantity of the customer's pricelist"
+msgstr ""
+
+#. module: myndaris_price_tiers
+#: model:ir.model.fields.selection,name:myndaris_price_tiers.selection__website__myndaris_pt_layout__table
+msgid "Table"
+msgstr ""
+
+#. module: myndaris_price_tiers
+#: model_terms:ir.ui.view,arch_db:myndaris_price_tiers.res_config_settings_view_form
+msgid "Tell customers how many more units they need to pay less"
+msgstr ""
+
+#. module: myndaris_price_tiers
+#: model_terms:ir.ui.view,arch_db:myndaris_price_tiers.res_config_settings_view_form
+msgid "Text"
+msgstr ""
+
+#. module: myndaris_price_tiers
+#: model:ir.model.fields,field_description:myndaris_price_tiers.field_res_config_settings__myndaris_pt_from_text
+#: model:ir.model.fields,field_description:myndaris_price_tiers.field_website__myndaris_pt_from_text
+msgid "Text of the Lowest Quantity Price"
+msgstr ""
+
+#. module: myndaris_price_tiers
+#: model:ir.model.fields,field_description:myndaris_price_tiers.field_res_config_settings__myndaris_pt_message
+#: model:ir.model.fields,field_description:myndaris_price_tiers.field_website__myndaris_pt_message
+msgid "Text of the Next Quantity Price"
+msgstr ""
+
+#. module: myndaris_price_tiers
+#. odoo-python
+#: code:addons/myndaris_price_tiers/models/res_config_settings.py:0
+#: model_terms:ir.ui.view,arch_db:myndaris_price_tiers.website_view_form_price_tiers_texts
+msgid "Texts of the Quantity Prices"
+msgstr ""
+
+#. module: myndaris_price_tiers
+#: model_terms:ir.ui.view,arch_db:myndaris_price_tiers.res_config_settings_view_form
+msgid "Title"
+msgstr ""
+
+#. module: myndaris_price_tiers
+#: model:ir.model.fields,field_description:myndaris_price_tiers.field_res_config_settings__myndaris_pt_title
+#: model:ir.model.fields,field_description:myndaris_price_tiers.field_website__myndaris_pt_title
+msgid "Title of the Quantity Prices"
+msgstr ""
+
+#. module: myndaris_price_tiers
+#: model_terms:ir.ui.view,arch_db:myndaris_price_tiers.price_tiers_table
+msgid "Total"
+msgstr ""
+
+#. module: myndaris_price_tiers
+#: model_terms:ir.ui.view,arch_db:myndaris_price_tiers.res_config_settings_view_form
+msgid "Total for the minimum quantity"
+msgstr ""
+
+#. module: myndaris_price_tiers
+#: model:ir.model.fields,field_description:myndaris_price_tiers.field_res_config_settings__myndaris_pt_show_total
+#: model:ir.model.fields,field_description:myndaris_price_tiers.field_website__myndaris_pt_show_total
+msgid "Total of Each Quantity"
+msgstr ""
+
+#. module: myndaris_price_tiers
+#: model_terms:ir.ui.view,arch_db:myndaris_price_tiers.res_config_settings_view_form
+msgid "Translate the texts"
+msgstr ""
+
+#. module: myndaris_price_tiers
+#: model_terms:ir.ui.view,arch_db:myndaris_price_tiers.res_config_settings_view_form
+msgid ""
+"Turn on Pricelists in the Shop settings above and add rules with a minimum "
+"quantity: they are the prices that are shown."
+msgstr ""
+
+#. module: myndaris_price_tiers
+#: model_terms:ir.ui.view,arch_db:myndaris_price_tiers.price_tiers_table
+msgid "Unit price"
+msgstr ""
+
+#. module: myndaris_price_tiers
+#: model:ir.model,name:myndaris_price_tiers.model_website
+#: model_terms:ir.ui.view,arch_db:myndaris_price_tiers.website_view_form_price_tiers_texts
+msgid "Website"
+msgstr ""
+
+#. module: myndaris_price_tiers
+#: model_terms:ir.ui.view,arch_db:myndaris_price_tiers.price_tiers_table
+msgid "You save"
+msgstr ""
+
+#. module: myndaris_price_tiers
+#: model_terms:ir.ui.view,arch_db:myndaris_price_tiers.res_config_settings_view_form
+msgid "Your Own Texts"
+msgstr ""
+
+#. module: myndaris_price_tiers
+#: model_terms:ir.ui.view,arch_db:myndaris_price_tiers.price_tiers_cards
+#: model_terms:ir.ui.view,arch_db:myndaris_price_tiers.price_tiers_line
+#: model_terms:ir.ui.view,arch_db:myndaris_price_tiers.price_tiers_table
+msgid "for"
+msgstr ""

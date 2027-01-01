@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.myndaris.quick.order</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="website_sale.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <block id="sale_product_catalog_settings" position="after">
+                <block title="Shop - Quick Order Form" id="myndaris_quick_order_settings">
+                    <setting id="myndaris_quick_order_access_setting" string="Who Can Use It" help="The page is /shop/quick-order. Employees who edit the website can always see it.">
+                        <field name="myndaris_quick_order_access" widget="radio"/>
+                        <div class="mt-2" invisible="myndaris_quick_order_access != 'tag'">
+                            <field name="myndaris_quick_order_tag_ids" widget="many2many_tags" options="{'no_create_edit': True}" placeholder="Tags of the customers, e.g. Wholesale" required="myndaris_quick_order_access == 'tag'" class="w-100"/>
+                            <div class="text-muted">Put the tag in the contact of the customer or in its company.</div>
+                        </div>
+                    </setting>
+                    <setting id="myndaris_quick_order_links_setting" string="Links to the Page" help="Only those who can use the page see them." invisible="myndaris_quick_order_access == 'nobody'">
+                        <div>
+                            <field name="myndaris_quick_order_menu"/>
+                            <label for="myndaris_quick_order_menu" string="In the menu of the website" class="o_light_label"/>
+                        </div>
+                        <div>
+                            <field name="myndaris_quick_order_cart_link"/>
+                            <label for="myndaris_quick_order_cart_link" string="In the cart" class="o_light_label"/>
+                        </div>
+                    </setting>
+                    <setting id="myndaris_quick_order_products_setting" string="Products and Lines" help="The page finds the published products of this website. Choose categories to offer only a part of them." invisible="myndaris_quick_order_access == 'nobody'">
+                        <field name="myndaris_quick_order_category_ids" widget="many2many_tags" options="{'no_create': True}" domain="[('website_id', 'in', [False, website_id])]" placeholder="All the categories" class="w-100"/>
+                        <div class="mt-2">
+                            <label for="myndaris_quick_order_max_lines" string="Maximum lines per order" class="o_light_label me-2"/>
+                            <field name="myndaris_quick_order_max_lines" class="oe_inline" style="max-width: 5rem"/>
+                        </div>
+                    </setting>
+                    <setting id="myndaris_quick_order_lists_setting" string="Saved Lists" help="Signed-in customers can save their orders with a name, and your sales team can prepare lists for them." invisible="myndaris_quick_order_access == 'nobody'">
+                        <div>
+                            <label for="myndaris_quick_order_list_months" string="Months to keep the lists that nobody uses" class="o_light_label me-2"/>
+                            <field name="myndaris_quick_order_list_months" class="oe_inline" style="max-width: 4rem"/>
+                            <div class="text-muted">After that time they are deleted automatically. 0 to keep them.</div>
+                        </div>
+                        <button type="action" name="%(myndaris_quick_order.quick_order_list_action)d" string="Order lists" class="btn-link mt-2" icon="oi-arrow-right"/>
+                    </setting>
+                    <setting id="myndaris_quick_order_credit_setting" help="Optional and off by default. It is a small text at the end of the page." invisible="myndaris_quick_order_access == 'nobody'">
+                        <field name="myndaris_quick_order_credit"/>
+                    </setting>
+                </block>
+            </block>
+        </field>
+    </record>
+
+</odoo>

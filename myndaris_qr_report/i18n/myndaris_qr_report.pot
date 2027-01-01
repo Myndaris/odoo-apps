@@ -1,0 +1,2157 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* myndaris_qr_report
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0-20261223\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2027-01-01 11:53+0000\n"
+"PO-Revision-Date: 2027-01-01 11:53+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: myndaris_qr_report
+#. odoo-python
+#: code:addons/myndaris_qr_report/models/report_point.py:0
+msgid "%(place)s: %(problem)s"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model:ir.actions.report,print_report_name:myndaris_qr_report.action_report_labels
+#: model:ir.actions.report,print_report_name:myndaris_qr_report.action_report_sticker
+msgid "'QR labels'"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model_terms:ir.ui.view,arch_db:myndaris_qr_report.report_point_view_form
+msgid ""
+", which only works on your own network.\n"
+"                        Write the public address of your website in Website &gt; Configuration &gt; Settings &gt; Domain before printing the labels."
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model_terms:ir.ui.view,arch_db:myndaris_qr_report.print_labels_view_form
+msgid ""
+", which only works on your own network.\n"
+"                    Write the public address of your website in Website &gt; Configuration &gt; Settings &gt; Domain before printing them."
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model_terms:ir.ui.view,arch_db:myndaris_qr_report.print_labels_view_form
+msgid ""
+". If you change that address later, you will have to print the labels again."
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model:mail.template,body_html:myndaris_qr_report.mail_template_solved
+msgid ""
+"<div style=\"margin: 0px; padding: 0px; font-size: 14px;\">\n"
+"    <p style=\"margin: 0px 0px 16px 0px;\">Hello,</p>\n"
+"    <p style=\"margin: 0px 0px 16px 0px;\">\n"
+"        Good news: the problem reported in <strong t-out=\"object.point_id.name or ''\">Coffee machine</strong> on <t t-out=\"format_date(object.create_date) or ''\">01/15/2027</t> has been marked as solved.\n"
+"    </p>\n"
+"    <p style=\"margin: 0px 0px 16px 0px;\">Thank you for telling us.</p>\n"
+"    <p style=\"margin: 0px 0px 24px 0px;\">\n"
+"        <a t-att-href=\"object._get_status_url()\" t-attf-style=\"display: inline-block; padding: 10px 18px; border-radius: 6px; color: #ffffff; text-decoration: none; background-color: {{ object.company_id._get_myndaris_qr_color() }};\">See the report</a>\n"
+"    </p>\n"
+"    <p style=\"margin: 0px 0px 16px 0px; font-size: 12px; color: #666666;\">\n"
+"        You receive this single email because somebody left this address when reporting the problem. If it was not you, you can ignore it.\n"
+"    </p>\n"
+"    <p style=\"margin: 0px;\" t-out=\"object.company_id.name or ''\">YourCompany</p>\n"
+"</div>\n"
+"        "
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model_terms:ir.ui.view,arch_db:myndaris_qr_report.maintenance_request_view_kanban
+msgid ""
+"<i class=\"fa fa-qrcode me-1\" role=\"img\" title=\"Reported by QR code\" "
+"aria-label=\"Reported by QR code\"/>People affected:"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model_terms:ir.ui.view,arch_db:myndaris_qr_report.issue_status
+msgid ""
+"<span class=\"o_issue_copied\" role=\"status\" hidden=\"hidden\">Link "
+"copied</span>"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model_terms:ir.ui.view,arch_db:myndaris_qr_report.report_point_view_form
+msgid "<span class=\"o_stat_text\">Hours to Solve</span>"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model_terms:ir.ui.view,arch_db:myndaris_qr_report.issue_form
+msgid "<span>Add a photo</span>"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model_terms:ir.ui.view,arch_db:myndaris_qr_report.issue_form
+msgid "<span>Send</span><span class=\"o_issue_sending\">Sending...</span>"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model_terms:ir.ui.view,arch_db:myndaris_qr_report.issue_status
+msgid "<strong>In progress</strong>"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model_terms:ir.ui.view,arch_db:myndaris_qr_report.issue_status
+msgid "<strong>Received</strong>"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model_terms:ir.ui.view,arch_db:myndaris_qr_report.issue_status
+msgid "<strong>Solved</strong>"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model:myndaris.qr.option,name:myndaris_qr_report.option_lift_button
+msgid "A button does not work"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model:ir.model.fields.selection,name:myndaris_qr_report.selection__myndaris_qr_label_wizard__size__poster
+msgid "A4 poster"
+msgstr ""
+
+#. module: myndaris_qr_report
+#. odoo-python
+#: code:addons/myndaris_qr_report/models/res_company.py:0
+msgid "Accept at least one QR report a day from each connection."
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model:ir.model.fields,field_description:myndaris_qr_report.field_myndaris_qr_kind__active
+#: model:ir.model.fields,field_description:myndaris_qr_report.field_myndaris_qr_point__active
+msgid "Active"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model:ir.model.fields,field_description:myndaris_qr_report.field_myndaris_qr_label_wizard__address
+#: model:ir.model.fields,field_description:myndaris_qr_report.field_myndaris_qr_point__url
+msgid "Address"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model_terms:ir.ui.view,arch_db:myndaris_qr_report.res_config_settings_view_form
+msgid ""
+"Address of your privacy policy. It is linked at the foot of every page."
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model_terms:ir.ui.view,arch_db:myndaris_qr_report.issue_form
+msgid "Already reported here"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model:ir.model.fields.selection,name:myndaris_qr_report.selection__myndaris_qr_point__opening__open
+msgid "Always open"
+msgstr ""
+
+#. module: myndaris_qr_report
+#. odoo-python
+#: code:addons/myndaris_qr_report/controllers/main.py:0
+#: code:addons/myndaris_qr_report/models/report_point.py:0
+msgid "Another problem"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model_terms:ir.ui.view,arch_db:myndaris_qr_report.issue_form
+msgid ""
+"Anything that can help us? <span class=\"o_issue_optional\">Optional</span>"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model_terms:ir.ui.view,arch_db:myndaris_qr_report.report_kind_view_form
+#: model_terms:ir.ui.view,arch_db:myndaris_qr_report.report_kind_view_search
+#: model_terms:ir.ui.view,arch_db:myndaris_qr_report.report_point_view_form
+#: model_terms:ir.ui.view,arch_db:myndaris_qr_report.report_point_view_search
+msgid "Archived"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model:ir.model.fields.selection,name:myndaris_qr_report.selection__myndaris_qr_point__contact_mode__settings
+msgid "As in the settings"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model:ir.model.fields,field_description:myndaris_qr_report.field_myndaris_qr_point__contact_mode
+msgid "Ask for Contact Details"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model:ir.model.fields,field_description:myndaris_qr_report.field_res_company__myndaris_qr_contact
+#: model:ir.model.fields,field_description:myndaris_qr_report.field_res_config_settings__myndaris_qr_contact
+msgid "Ask for Contact Details on the QR Pages"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model:ir.model.fields,field_description:myndaris_qr_report.field_myndaris_qr_point_wizard__asks_team
+msgid "Asks Team"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model_terms:ir.ui.view,arch_db:myndaris_qr_report.res_config_settings_view_form
+msgid "Automatic Deletion"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model:ir.model.fields,field_description:myndaris_qr_report.field_myndaris_qr_point__average_hours
+msgid "Average Hours Until Solved"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model:myndaris.qr.option,name:myndaris_qr_report.option_toilet_blocked
+msgid "Blocked"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model:ir.model.fields.selection,name:myndaris_qr_report.selection__myndaris_qr_option__icon__supplies
+msgid "Box"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model:ir.model.fields.selection,name:myndaris_qr_report.selection__myndaris_qr_option__icon__dirty
+msgid "Broom"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model:myndaris.qr.option,name:myndaris_qr_report.option_vehicle_bump
+msgid "Bump or scratch"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model:ir.model.fields,help:myndaris_qr_report.field_myndaris_qr_kind__option_ids
+msgid ""
+"Buttons that people see after scanning the code. The last one, for anything "
+"else, is always added."
+msgstr ""
+
+#. module: myndaris_qr_report
+#. odoo-python
+#: code:addons/myndaris_qr_report/controllers/main.py:0
+msgid "Check the email address, for example: name@example.com"
+msgstr ""
+
+#. module: myndaris_qr_report
+#. odoo-python
+#: code:addons/myndaris_qr_report/controllers/main.py:0
+msgid "Check the phone number: it can only have numbers and spaces."
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model_terms:ir.actions.act_window,help:myndaris_qr_report.action_report_point
+msgid ""
+"Choose a machine, a room or any other place, print its label and stick it "
+"there. Anybody who scans it can tell you that something is wrong."
+msgstr ""
+
+#. module: myndaris_qr_report
+#. odoo-python
+#: code:addons/myndaris_qr_report/wizard/create_points.py:0
+msgid "Choose at least one piece of equipment without a QR code."
+msgstr ""
+
+#. module: myndaris_qr_report
+#. odoo-python
+#: code:addons/myndaris_qr_report/models/report_point.py:0
+msgid "Choose the date from which the problems can be reported."
+msgstr ""
+
+#. module: myndaris_qr_report
+#. odoo-python
+#: code:addons/myndaris_qr_report/controllers/main.py:0
+msgid "Choose what the problem is."
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model:ir.model.fields.selection,name:myndaris_qr_report.selection__myndaris_qr_report__status__closed
+msgid "Closed"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model:ir.model.fields.selection,name:myndaris_qr_report.selection__maintenance_stage__myndaris_qr_result__closed
+msgid "Closed without repair"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model:ir.model.fields,field_description:myndaris_qr_report.field_myndaris_qr_point__code
+msgid "Code"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model:ir.model.fields,field_description:myndaris_qr_report.field_myndaris_qr_report__point_code
+msgid "Code Used"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model:ir.model.fields.selection,name:myndaris_qr_report.selection__myndaris_qr_option__icon__money
+msgid "Coins"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model:ir.model,name:myndaris_qr_report.model_res_company
+msgid "Companies"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model:ir.model.fields,field_description:myndaris_qr_report.field_myndaris_qr_point__company_id
+#: model:ir.model.fields,field_description:myndaris_qr_report.field_myndaris_qr_point_wizard__company_id
+#: model:ir.model.fields,field_description:myndaris_qr_report.field_myndaris_qr_report__company_id
+msgid "Company"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model:ir.model,name:myndaris_qr_report.model_res_config_settings
+msgid "Config Settings"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model:ir.model.fields,field_description:myndaris_qr_report.field_myndaris_qr_report__network_hash
+#: model:ir.model.fields,field_description:myndaris_qr_report.field_myndaris_qr_wrong_file__network_hash
+msgid "Connection Mark"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model_terms:ir.ui.view,arch_db:myndaris_qr_report.res_config_settings_view_form
+msgid "Contact Details"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model:ir.model.fields,field_description:myndaris_qr_report.field_myndaris_qr_label_wizard__copies
+msgid "Copies of Each Label"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model:ir.model.fields.selection,name:myndaris_qr_report.selection__myndaris_qr_option__icon__broken
+msgid "Crack"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model_terms:ir.ui.view,arch_db:myndaris_qr_report.create_points_view_form
+msgid "Create QR Codes"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model:ir.actions.act_window,name:myndaris_qr_report.action_create_points_from_equipment
+msgid "Create QR Codes to Report Problems"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model:ir.actions.act_window,name:myndaris_qr_report.action_create_points
+#: model:ir.model,name:myndaris_qr_report.model_myndaris_qr_point_wizard
+msgid "Create QR Report Points"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model:ir.ui.menu,name:myndaris_qr_report.menu_create_points
+msgid "Create Several"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model:ir.model.fields,field_description:myndaris_qr_report.field_myndaris_qr_point_wizard__source
+msgid "Create Them"
+msgstr ""
+
+#. module: myndaris_qr_report
+#. odoo-python
+#: code:addons/myndaris_qr_report/wizard/create_points.py:0
+msgid "Create at most %s places at a time."
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model_terms:ir.actions.act_window,help:myndaris_qr_report.action_report_point
+msgid "Create your first QR code"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model_terms:ir.actions.act_window,help:myndaris_qr_report.action_report_kind
+msgid "Create your first kind of place"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model:ir.model.fields,field_description:myndaris_qr_report.field_myndaris_qr_kind__create_uid
+#: model:ir.model.fields,field_description:myndaris_qr_report.field_myndaris_qr_label_wizard__create_uid
+#: model:ir.model.fields,field_description:myndaris_qr_report.field_myndaris_qr_option__create_uid
+#: model:ir.model.fields,field_description:myndaris_qr_report.field_myndaris_qr_point__create_uid
+#: model:ir.model.fields,field_description:myndaris_qr_report.field_myndaris_qr_point_wizard__create_uid
+#: model:ir.model.fields,field_description:myndaris_qr_report.field_myndaris_qr_report__create_uid
+#: model:ir.model.fields,field_description:myndaris_qr_report.field_myndaris_qr_wrong_file__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model:ir.model.fields,field_description:myndaris_qr_report.field_myndaris_qr_kind__create_date
+#: model:ir.model.fields,field_description:myndaris_qr_report.field_myndaris_qr_label_wizard__create_date
+#: model:ir.model.fields,field_description:myndaris_qr_report.field_myndaris_qr_option__create_date
+#: model:ir.model.fields,field_description:myndaris_qr_report.field_myndaris_qr_point__create_date
+#: model:ir.model.fields,field_description:myndaris_qr_report.field_myndaris_qr_point_wizard__create_date
+#: model:ir.model.fields,field_description:myndaris_qr_report.field_myndaris_qr_report__create_date
+#: model:ir.model.fields,field_description:myndaris_qr_report.field_myndaris_qr_wrong_file__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model:ir.model.fields,field_description:myndaris_qr_report.field_res_company__myndaris_qr_retention_days
+#: model:ir.model.fields,field_description:myndaris_qr_report.field_res_config_settings__myndaris_qr_retention_days
+msgid "Days to Keep the Data of the QR Reports"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model_terms:ir.ui.view,arch_db:myndaris_qr_report.problem_report_view_form
+msgid "Delete Personal Data"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model_terms:ir.ui.view,arch_db:myndaris_qr_report.issue_status
+msgid "Delete my name and contact details now"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model:ir.model.fields,field_description:myndaris_qr_report.field_myndaris_qr_report__details
+msgid "Details"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model:myndaris.qr.option,name:myndaris_qr_report.option_lift_dirty
+#: model:myndaris.qr.option,name:myndaris_qr_report.option_machine_dirty
+#: model:myndaris.qr.option,name:myndaris_qr_report.option_public_place_dirty
+#: model:myndaris.qr.option,name:myndaris_qr_report.option_room_dirty
+#: model:myndaris.qr.option,name:myndaris_qr_report.option_toilet_dirty
+#: model:myndaris.qr.option,name:myndaris_qr_report.option_vending_dirty
+msgid "Dirty"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model:myndaris.qr.option,name:myndaris_qr_report.option_vehicle_dirty
+msgid "Dirty inside"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model_terms:ir.ui.view,arch_db:myndaris_qr_report.create_points_view_form
+#: model_terms:ir.ui.view,arch_db:myndaris_qr_report.print_labels_view_form
+msgid "Discard"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model:ir.model.fields,field_description:myndaris_qr_report.field_myndaris_qr_kind__display_name
+#: model:ir.model.fields,field_description:myndaris_qr_report.field_myndaris_qr_label_wizard__display_name
+#: model:ir.model.fields,field_description:myndaris_qr_report.field_myndaris_qr_option__display_name
+#: model:ir.model.fields,field_description:myndaris_qr_report.field_myndaris_qr_point__display_name
+#: model:ir.model.fields,field_description:myndaris_qr_report.field_myndaris_qr_point_wizard__display_name
+#: model:ir.model.fields,field_description:myndaris_qr_report.field_myndaris_qr_report__display_name
+#: model:ir.model.fields,field_description:myndaris_qr_report.field_myndaris_qr_wrong_file__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model_terms:ir.ui.view,arch_db:myndaris_qr_report.issue_form
+msgid ""
+"Do you want to know when it is solved? <span "
+"class=\"o_issue_optional\">Optional</span>"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model:myndaris.qr.option,name:myndaris_qr_report.option_vehicle_does_not_start
+msgid "Does not start"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model:myndaris.qr.option,name:myndaris_qr_report.option_lift_does_not_work
+#: model:myndaris.qr.option,name:myndaris_qr_report.option_machine_does_not_work
+#: model:myndaris.qr.option,name:myndaris_qr_report.option_vending_does_not_work
+msgid "Does not work"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model:ir.model.fields.selection,name:myndaris_qr_report.selection__myndaris_qr_option__icon__door
+msgid "Door"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model:myndaris.qr.option,name:myndaris_qr_report.option_room_door
+msgid "Door, window or lock"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model:ir.model.fields,field_description:myndaris_qr_report.field_myndaris_qr_option__icon
+msgid "Drawing"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model_terms:ir.actions.act_window,help:myndaris_qr_report.action_report_kind
+msgid "Each kind has its own quick options, such as \"Does not work\" or \"Dirty\"."
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model_terms:ir.ui.view,arch_db:myndaris_qr_report.res_config_settings_view_form
+msgid ""
+"Each phone can send 5 reports an hour in the same place and 20 a day. "
+"Everybody on the same Wi-Fi shares one internet connection, which has its "
+"own limit: raise it if you have many visitors. If your Odoo is behind a "
+"proxy, it needs proxy_mode, or all your visitors will seem to share one "
+"connection."
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model:ir.model.constraint,message:myndaris_qr_report.constraint_myndaris_qr_report_unique_token
+msgid "Each problem report needs its own private link."
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model:ir.model.constraint,message:myndaris_qr_report.constraint_myndaris_qr_point_unique_code
+msgid "Each report point needs its own code."
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model:ir.model.fields,field_description:myndaris_qr_report.field_myndaris_qr_report__contact_email
+#: model_terms:ir.ui.view,arch_db:myndaris_qr_report.issue_form
+msgid "Email"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model:ir.model.fields,field_description:myndaris_qr_report.field_myndaris_qr_point__emergency_text
+#: model_terms:ir.ui.view,arch_db:myndaris_qr_report.res_config_settings_view_form
+msgid "Emergency Notice"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model:ir.model.fields,field_description:myndaris_qr_report.field_res_company__myndaris_qr_emergency
+#: model:ir.model.fields,field_description:myndaris_qr_report.field_res_config_settings__myndaris_qr_emergency
+msgid "Emergency Notice on the QR Pages"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model:ir.model.fields,field_description:myndaris_qr_report.field_myndaris_qr_point__equipment_id
+#: model:ir.model.fields,field_description:myndaris_qr_report.field_myndaris_qr_point_wizard__equipment_ids
+#: model:ir.model.fields,field_description:myndaris_qr_report.field_myndaris_qr_report__equipment_id
+#: model_terms:ir.ui.view,arch_db:myndaris_qr_report.report_point_view_search
+msgid "Equipment"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model_terms:ir.ui.view,arch_db:myndaris_qr_report.create_points_view_form
+msgid "Equipment that already has a QR code and is left out:"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model:ir.model.fields,help:myndaris_qr_report.field_myndaris_qr_point_wizard__maintenance_team_id
+msgid "Equipment that already has a team keeps its own."
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model_terms:ir.actions.act_window,help:myndaris_qr_report.action_problem_report
+msgid ""
+"Every time somebody scans one of your QR codes and sends the page, you see "
+"it here and a maintenance request is created."
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model:ir.model.fields,field_description:myndaris_qr_report.field_myndaris_qr_report__closed_on
+msgid "Finished On"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model_terms:ir.actions.act_window,help:myndaris_qr_report.action_report_point
+msgid "For many places at once, use the menu Create Several."
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model:ir.model.fields.selection,name:myndaris_qr_report.selection__myndaris_qr_point__opening__from
+msgid "From a date"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model:ir.model.fields.selection,name:myndaris_qr_report.selection__myndaris_qr_point_wizard__source__places
+msgid "From a list of places"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model:ir.model.fields.selection,name:myndaris_qr_report.selection__myndaris_qr_point_wizard__source__equipment
+msgid "From my equipment"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model_terms:ir.ui.view,arch_db:myndaris_qr_report.report_point_view_form
+msgid "Give a New Code"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model:myndaris.qr.option,name:myndaris_qr_report.option_room_heating
+msgid "Heating or air conditioning"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model:ir.model.fields.selection,name:myndaris_qr_report.selection__myndaris_qr_option__priority__3
+msgid "High"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model:ir.model.fields,field_description:myndaris_qr_report.field_myndaris_qr_report__hours_to_solve
+msgid "Hours Until Solved"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model_terms:ir.ui.view,arch_db:myndaris_qr_report.report_point_view_list
+msgid "Hours to Solve"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model:ir.model.fields,field_description:myndaris_qr_report.field_myndaris_qr_kind__id
+#: model:ir.model.fields,field_description:myndaris_qr_report.field_myndaris_qr_label_wizard__id
+#: model:ir.model.fields,field_description:myndaris_qr_report.field_myndaris_qr_option__id
+#: model:ir.model.fields,field_description:myndaris_qr_report.field_myndaris_qr_point__id
+#: model:ir.model.fields,field_description:myndaris_qr_report.field_myndaris_qr_point_wizard__id
+#: model:ir.model.fields,field_description:myndaris_qr_report.field_myndaris_qr_report__id
+#: model:ir.model.fields,field_description:myndaris_qr_report.field_myndaris_qr_wrong_file__id
+msgid "ID"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model_terms:ir.ui.view,arch_db:myndaris_qr_report.report_point_view_form
+msgid ""
+"If somebody is misusing the sticker, give the place a new code and print its"
+" label again."
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model_terms:ir.ui.view,arch_db:myndaris_qr_report.issue_closed
+msgid "If something is wrong, please tell the staff directly."
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model_terms:ir.ui.view,arch_db:myndaris_qr_report.print_labels_view_form
+msgid ""
+"If you leave the texts empty, each label uses the language of its place."
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model_terms:ir.ui.view,arch_db:myndaris_qr_report.report_point_view_form
+msgid ""
+"If your visitors share one Wi-Fi, raise the limit in Maintenance &gt; "
+"Configuration &gt; Settings &gt; QR Problem Report. If your Odoo is behind a"
+" proxy, it also needs proxy_mode."
+msgstr ""
+
+#. module: myndaris_qr_report
+#. odoo-python
+#: code:addons/myndaris_qr_report/models/res_company.py:0
+msgid "In case of danger, call 112."
+msgstr ""
+
+#. module: myndaris_qr_report
+#. odoo-python
+#: code:addons/myndaris_qr_report/models/res_company.py:0
+msgid "In case of danger, call the emergency services."
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model:ir.model.fields.selection,name:myndaris_qr_report.selection__myndaris_qr_report__status__in_progress
+msgid "In progress"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model:ir.model.fields,field_description:myndaris_qr_report.field_myndaris_qr_point__instructions
+msgid "Instructions"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model:ir.model.fields,field_description:myndaris_qr_report.field_myndaris_qr_label_wizard__is_local
+#: model:ir.model.fields,field_description:myndaris_qr_report.field_myndaris_qr_point__is_local
+msgid "Is Local"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model_terms:ir.ui.view,arch_db:myndaris_qr_report.issue_form
+msgid "Is it something different?"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model:ir.model.fields,field_description:myndaris_qr_report.field_myndaris_qr_report__me_too
+msgid "It Happens to Me Too"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model:ir.model.fields,help:myndaris_qr_report.field_myndaris_qr_point__kind_id
+#: model:ir.model.fields,help:myndaris_qr_report.field_myndaris_qr_report__kind_id
+msgid "It decides the quick options that people can choose."
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model:ir.model.fields,help:myndaris_qr_report.field_myndaris_qr_point_wizard__kind_id
+msgid ""
+"It decides the quick options that people can choose. You can change it later"
+" in each place."
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model:myndaris.qr.option,name:myndaris_qr_report.option_vending_payment
+msgid "It does not take cards or coins"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model_terms:ir.ui.view,arch_db:myndaris_qr_report.issue_option
+#: model_terms:ir.ui.view,arch_db:myndaris_qr_report.maintenance_request_view_form
+msgid "It happens to me too"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model_terms:ir.ui.view,arch_db:myndaris_qr_report.issue_status
+msgid "It is solved. Thank you!"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model:myndaris.qr.option,name:myndaris_qr_report.option_vending_money
+msgid "It kept my money"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model:myndaris.qr.option,name:myndaris_qr_report.option_machine_leak
+msgid "It leaks"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model_terms:ir.ui.view,arch_db:myndaris_qr_report.issue_unknown
+msgid ""
+"It may be an old label. If something is wrong, please tell the staff "
+"directly."
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model:myndaris.qr.option,name:myndaris_qr_report.option_lift_jerks
+msgid "It shakes or makes noise"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model_terms:ir.ui.view,arch_db:myndaris_qr_report.problem_report_view_list
+msgid "Joined"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model:ir.model,name:myndaris_qr_report.model_myndaris_qr_kind
+#: model:ir.model.fields,field_description:myndaris_qr_report.field_myndaris_qr_option__kind_id
+#: model:ir.model.fields,field_description:myndaris_qr_report.field_myndaris_qr_point__kind_id
+#: model:ir.model.fields,field_description:myndaris_qr_report.field_myndaris_qr_point_wizard__kind_id
+#: model:ir.model.fields,field_description:myndaris_qr_report.field_myndaris_qr_report__kind_id
+#: model_terms:ir.ui.view,arch_db:myndaris_qr_report.problem_report_view_search
+#: model_terms:ir.ui.view,arch_db:myndaris_qr_report.report_point_view_search
+msgid "Kind of Place"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model:ir.actions.act_window,name:myndaris_qr_report.action_report_kind
+msgid "Kinds of Place"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model:ir.ui.menu,name:myndaris_qr_report.menu_report_kind
+msgid "Kinds of Place for QR Codes"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model:ir.model.fields.selection,name:myndaris_qr_report.selection__myndaris_qr_label_wizard__size__sticker
+msgid "Label printer (50 x 50 mm)"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model:ir.model.fields,field_description:myndaris_qr_report.field_myndaris_qr_label_wizard__label_count
+msgid "Labels"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model:ir.model.fields,field_description:myndaris_qr_report.field_myndaris_qr_label_wizard__used_labels
+msgid "Labels Already Used"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model_terms:ir.ui.view,arch_db:myndaris_qr_report.report_point_view_search
+msgid "Labels Not Printed Yet"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model:ir.model.fields,field_description:myndaris_qr_report.field_myndaris_qr_point__printed_on
+msgid "Labels Printed On"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model:ir.model.fields,field_description:myndaris_qr_report.field_myndaris_qr_point__needs_reprint
+#: model_terms:ir.ui.view,arch_db:myndaris_qr_report.report_point_view_search
+msgid "Labels to Replace"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model:ir.model.fields,field_description:myndaris_qr_report.field_myndaris_qr_report__lang
+#: model_terms:ir.ui.view,arch_db:myndaris_qr_report.issue_layout
+msgid "Language"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model:ir.model.fields,field_description:myndaris_qr_report.field_myndaris_qr_point__lang
+msgid "Language of the Page"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model:ir.model.fields,field_description:myndaris_qr_report.field_myndaris_qr_point__refused_on
+msgid "Last Refused Report"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model:ir.model.fields,field_description:myndaris_qr_report.field_myndaris_qr_point__last_report_on
+msgid "Last Report"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model:ir.model.fields,field_description:myndaris_qr_report.field_myndaris_qr_kind__write_uid
+#: model:ir.model.fields,field_description:myndaris_qr_report.field_myndaris_qr_label_wizard__write_uid
+#: model:ir.model.fields,field_description:myndaris_qr_report.field_myndaris_qr_option__write_uid
+#: model:ir.model.fields,field_description:myndaris_qr_report.field_myndaris_qr_point__write_uid
+#: model:ir.model.fields,field_description:myndaris_qr_report.field_myndaris_qr_point_wizard__write_uid
+#: model:ir.model.fields,field_description:myndaris_qr_report.field_myndaris_qr_report__write_uid
+#: model:ir.model.fields,field_description:myndaris_qr_report.field_myndaris_qr_wrong_file__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model:ir.model.fields,field_description:myndaris_qr_report.field_myndaris_qr_kind__write_date
+#: model:ir.model.fields,field_description:myndaris_qr_report.field_myndaris_qr_label_wizard__write_date
+#: model:ir.model.fields,field_description:myndaris_qr_report.field_myndaris_qr_option__write_date
+#: model:ir.model.fields,field_description:myndaris_qr_report.field_myndaris_qr_point__write_date
+#: model:ir.model.fields,field_description:myndaris_qr_report.field_myndaris_qr_point_wizard__write_date
+#: model:ir.model.fields,field_description:myndaris_qr_report.field_myndaris_qr_report__write_date
+#: model:ir.model.fields,field_description:myndaris_qr_report.field_myndaris_qr_wrong_file__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model:ir.model.fields,help:myndaris_qr_report.field_myndaris_qr_point__equipment_id
+msgid ""
+"Leave it empty for places that are not in your equipment list, such as a "
+"room."
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model:ir.model.fields,help:myndaris_qr_report.field_myndaris_qr_point__lang
+msgid ""
+"Leave it empty to open the page in the language of each phone, among those "
+"of your website."
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model:ir.model.fields,help:myndaris_qr_report.field_myndaris_qr_point__emergency_text
+msgid "Leave it empty to show the one in the settings."
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model_terms:ir.ui.view,arch_db:myndaris_qr_report.issue_form
+msgid "Leave this box empty"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model:myndaris.qr.kind,name:myndaris_qr_report.kind_lift
+msgid "Lift"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model:ir.model.fields.selection,name:myndaris_qr_report.selection__myndaris_qr_option__icon__light
+msgid "Light bulb"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model:myndaris.qr.option,name:myndaris_qr_report.option_room_light
+msgid "Light or socket"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model:ir.model.fields.selection,name:myndaris_qr_report.selection__myndaris_qr_option__icon__noise
+msgid "Loudspeaker"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model:ir.model.fields.selection,name:myndaris_qr_report.selection__myndaris_qr_option__priority__1
+msgid "Low"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model:myndaris.qr.kind,name:myndaris_qr_report.kind_machine
+msgid "Machine or tool"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model:ir.model,name:myndaris_qr_report.model_maintenance_equipment
+msgid "Maintenance Equipment"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model:ir.model,name:myndaris_qr_report.model_maintenance_request
+#: model:ir.model.fields,field_description:myndaris_qr_report.field_myndaris_qr_report__request_id
+msgid "Maintenance Request"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model:ir.model,name:myndaris_qr_report.model_maintenance_stage
+msgid "Maintenance Stage"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model:ir.model.fields,field_description:myndaris_qr_report.field_myndaris_qr_point__maintenance_team_id
+#: model:ir.model.fields,field_description:myndaris_qr_report.field_myndaris_qr_point_wizard__maintenance_team_id
+#: model_terms:ir.ui.view,arch_db:myndaris_qr_report.report_point_view_search
+msgid "Maintenance Team"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model_terms:ir.ui.view,arch_db:myndaris_qr_report.problem_report_view_search
+msgid "Month"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model:myndaris.qr.option,name:myndaris_qr_report.option_vending_stuck
+msgid "My product is stuck"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model:ir.model.fields,field_description:myndaris_qr_report.field_myndaris_qr_kind__name
+#: model:ir.model.fields,field_description:myndaris_qr_report.field_myndaris_qr_report__contact_name
+#: model_terms:ir.ui.view,arch_db:myndaris_qr_report.issue_form
+msgid "Name"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model:ir.model.fields,help:myndaris_qr_report.field_myndaris_qr_point__name
+msgid ""
+"Name that people see on the label and on the page. Do not write serial "
+"numbers or private data."
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model:ir.model.fields,field_description:myndaris_qr_report.field_myndaris_qr_point_wizard__places
+msgid "Names"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model_terms:ir.ui.view,arch_db:myndaris_qr_report.res_config_settings_view_form
+msgid ""
+"Names, phones, email addresses, texts and photos are deleted this number of "
+"days after the problem is solved, or one year after the report if nobody "
+"solves it. Write 0 to keep them until you delete them yourself."
+msgstr ""
+
+#. module: myndaris_qr_report
+#. odoo-python
+#: code:addons/myndaris_qr_report/models/maintenance_request.py:0
+msgid ""
+"New problem reported with the QR code of %(place)s. Open the request to see "
+"the details and the photos."
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model:ir.model.fields.selection,name:myndaris_qr_report.selection__myndaris_qr_point__contact_mode__no
+msgid "No"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model:myndaris.qr.option,name:myndaris_qr_report.option_room_hot_water
+msgid "No hot water"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model:myndaris.qr.option,name:myndaris_qr_report.option_lift_light
+#: model:myndaris.qr.option,name:myndaris_qr_report.option_public_place_light
+#: model:myndaris.qr.option,name:myndaris_qr_report.option_toilet_light
+msgid "No light"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model:myndaris.qr.option,name:myndaris_qr_report.option_toilet_supplies
+msgid "No paper or soap"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model_terms:ir.actions.act_window,help:myndaris_qr_report.action_problem_report_time
+msgid "No problem has been solved yet"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model:ir.model.fields,field_description:myndaris_qr_report.field_myndaris_qr_point__nobody_notified
+msgid "Nobody Notified"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model_terms:ir.actions.act_window,help:myndaris_qr_report.action_problem_report
+msgid "Nobody has reported a problem yet"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model_terms:ir.ui.view,arch_db:myndaris_qr_report.report_point_view_form
+msgid ""
+"Nobody is told about the new problems of this place: add members to the "
+"maintenance team, or a technician to the equipment."
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model:ir.model.fields.selection,name:myndaris_qr_report.selection__myndaris_qr_option__priority__2
+msgid "Normal"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model_terms:ir.ui.view,arch_db:myndaris_qr_report.report_point_view_form
+msgid "Not Solved"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model:ir.model.fields,field_description:myndaris_qr_report.field_myndaris_qr_point__open_count
+#: model_terms:ir.ui.view,arch_db:myndaris_qr_report.problem_report_view_search
+msgid "Not Solved Yet"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model:ir.model.fields,help:myndaris_qr_report.field_myndaris_qr_label_wizard__used_labels
+msgid "Number of labels missing from the first sheet, to use up the rest."
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model:ir.model.fields.selection,name:myndaris_qr_report.selection__myndaris_qr_point__opening__off
+msgid "Off"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model_terms:ir.ui.view,arch_db:myndaris_qr_report.res_config_settings_view_form
+msgid ""
+"Offer people to leave their name and a phone or email address to be told "
+"when the problem is solved. It is always optional. Each place can have its "
+"own choice."
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model_terms:ir.ui.view,arch_db:myndaris_qr_report.create_points_view_form
+msgid ""
+"One name in each line, for example:\n"
+"Room 101\n"
+"Room 102\n"
+"Car park"
+msgstr ""
+
+#. module: myndaris_qr_report
+#. odoo-python
+#: code:addons/myndaris_qr_report/controllers/main.py:0
+msgid ""
+"One of the files is not a photo or is too big. Use JPG or PNG photos of less"
+" than 12 MB."
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model:ir.model.fields,field_description:myndaris_qr_report.field_myndaris_qr_point__open_from
+msgid "Open From"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model_terms:ir.ui.view,arch_db:myndaris_qr_report.problem_report_view_form
+msgid "Open the Maintenance Request"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model_terms:ir.ui.view,arch_db:myndaris_qr_report.report_point_view_form
+msgid "Open the Page"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model_terms:ir.ui.view,arch_db:myndaris_qr_report.report_point_view_search
+msgid "Opening"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model_terms:ir.ui.view,arch_db:myndaris_qr_report.issue_form
+msgid "Optional, up to"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model_terms:ir.ui.view,arch_db:myndaris_qr_report.res_config_settings_view_form
+msgid "Optional. It is a small line at the foot of the public pages."
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model:myndaris.qr.kind,name:myndaris_qr_report.kind_public_place
+msgid "Other place"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model:ir.model.fields,field_description:myndaris_qr_report.field_maintenance_request__myndaris_qr_report_count
+msgid "People Affected"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model:ir.model.fields,help:myndaris_qr_report.field_maintenance_request__myndaris_qr_report_count
+msgid "People who have reported this problem with the QR code."
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model_terms:ir.ui.view,arch_db:myndaris_qr_report.problem_report_view_search
+msgid "Person"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model:ir.model.fields,field_description:myndaris_qr_report.field_myndaris_qr_report__is_cleaned
+msgid "Personal Data Deleted"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model:ir.model.fields,field_description:myndaris_qr_report.field_myndaris_qr_report__contact_phone
+#: model_terms:ir.ui.view,arch_db:myndaris_qr_report.issue_form
+msgid "Phone"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model:ir.model.fields,field_description:myndaris_qr_report.field_myndaris_qr_report__visitor_hash
+#: model:ir.model.fields,field_description:myndaris_qr_report.field_myndaris_qr_wrong_file__visitor_hash
+msgid "Phone Mark"
+msgstr ""
+
+#. module: myndaris_qr_report
+#. odoo-python
+#: code:addons/myndaris_qr_report/models/problem_report.py:0
+msgid "Photo %(number)s of the report %(report)s.jpg"
+msgstr ""
+
+#. module: myndaris_qr_report
+#. odoo-python
+#: code:addons/myndaris_qr_report/models/problem_report.py:0
+msgid "Photo %s"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model:ir.model.fields,field_description:myndaris_qr_report.field_myndaris_qr_report__photo_preview
+msgid "Photo Preview"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model:ir.model.fields,field_description:myndaris_qr_report.field_myndaris_qr_report__photo_ids
+#: model_terms:ir.ui.view,arch_db:myndaris_qr_report.issue_form
+msgid "Photos"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model:ir.model.fields,field_description:myndaris_qr_report.field_myndaris_qr_report__point_id
+#: model_terms:ir.ui.view,arch_db:myndaris_qr_report.problem_report_view_search
+msgid "Place"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model:ir.model.fields,field_description:myndaris_qr_report.field_myndaris_qr_kind__point_count
+#: model:ir.model.fields,field_description:myndaris_qr_report.field_myndaris_qr_label_wizard__point_ids
+msgid "Places"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model:ir.actions.act_window,name:myndaris_qr_report.action_problem_report_analysis
+#: model:ir.ui.menu,name:myndaris_qr_report.menu_problem_report_analysis
+msgid "Places That Fail Most"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model_terms:ir.ui.view,arch_db:myndaris_qr_report.report_point_view_search
+msgid "Places Without Equipment"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model:myndaris.qr.kind,name:myndaris_qr_report.kind_playground
+msgid "Playground"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model_terms:ir.ui.view,arch_db:myndaris_qr_report.issue_form
+msgid "Please do not take photos of people."
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model:ir.model.fields.selection,name:myndaris_qr_report.selection__myndaris_qr_option__icon__power
+msgid "Power"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model_terms:ir.ui.view,arch_db:myndaris_qr_report.print_labels_view_form
+msgid "Print"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model_terms:ir.ui.view,arch_db:myndaris_qr_report.report_point_view_list
+msgid "Print Again"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model_terms:ir.ui.view,arch_db:myndaris_qr_report.report_point_view_form
+#: model_terms:ir.ui.view,arch_db:myndaris_qr_report.report_point_view_list
+msgid "Print Labels"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model:ir.actions.act_window,name:myndaris_qr_report.action_print_labels
+#: model:ir.model,name:myndaris_qr_report.model_myndaris_qr_label_wizard
+msgid "Print QR Labels"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model_terms:ir.ui.view,arch_db:myndaris_qr_report.report_point_view_kanban
+msgid "Print again"
+msgstr ""
+
+#. module: myndaris_qr_report
+#. odoo-python
+#: code:addons/myndaris_qr_report/wizard/print_labels.py:0
+msgid "Print at least one copy of each label."
+msgstr ""
+
+#. module: myndaris_qr_report
+#. odoo-python
+#: code:addons/myndaris_qr_report/wizard/print_labels.py:0
+msgid "Print at most %s labels at a time."
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model:ir.model.fields,field_description:myndaris_qr_report.field_myndaris_qr_point__printed_url
+msgid "Printed Url"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model:ir.model.fields,field_description:myndaris_qr_report.field_myndaris_qr_option__priority
+msgid "Priority"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model:ir.model.fields,help:myndaris_qr_report.field_myndaris_qr_option__priority
+msgid "Priority of the maintenance request that is created with this option."
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model_terms:ir.ui.view,arch_db:myndaris_qr_report.res_config_settings_view_form
+msgid "Privacy Policy"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model:ir.model.fields,field_description:myndaris_qr_report.field_res_company__myndaris_qr_privacy_url
+#: model:ir.model.fields,field_description:myndaris_qr_report.field_res_config_settings__myndaris_qr_privacy_url
+msgid "Privacy Policy Linked from the QR Pages"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model_terms:ir.ui.view,arch_db:myndaris_qr_report.issue_layout
+msgid "Privacy policy"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model:ir.model.fields,field_description:myndaris_qr_report.field_myndaris_qr_option__name
+#: model:ir.model.fields,field_description:myndaris_qr_report.field_myndaris_qr_report__problem
+#: model_terms:ir.ui.view,arch_db:myndaris_qr_report.problem_report_view_search
+msgid "Problem"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model:ir.model,name:myndaris_qr_report.model_myndaris_qr_report
+msgid "Problem Report"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model:ir.actions.act_window,name:myndaris_qr_report.action_problem_report
+#: model:ir.model.fields,field_description:myndaris_qr_report.field_myndaris_qr_point__report_ids
+#: model:ir.ui.menu,name:myndaris_qr_report.menu_problem_report
+msgid "Problem Reports"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model_terms:ir.ui.view,arch_db:myndaris_qr_report.issue_closed
+msgid "Problems cannot be reported here at the moment"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model:ir.model.fields,help:myndaris_qr_report.field_myndaris_qr_point__open_count
+msgid ""
+"Problems that are still open, without counting the other people who reported"
+" the same one."
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model_terms:ir.ui.view,arch_db:myndaris_qr_report.res_config_settings_view_form
+msgid "Protection Against Abuse"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model:ir.model.fields,field_description:myndaris_qr_report.field_myndaris_qr_point__name
+msgid "Public Name"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model:ir.model.fields,field_description:myndaris_qr_report.field_myndaris_qr_point__qr_image
+msgid "QR Code"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model:ir.model.fields,field_description:myndaris_qr_report.field_maintenance_equipment__myndaris_qr_point_count
+#: model:ir.ui.menu,name:myndaris_qr_report.menu_qr_report
+#: model_terms:ir.ui.view,arch_db:myndaris_qr_report.maintenance_equipment_view_form
+msgid "QR Codes"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model:ir.actions.report,name:myndaris_qr_report.action_report_labels
+msgid "QR Labels"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model:ir.actions.report,name:myndaris_qr_report.action_report_sticker
+msgid "QR Labels (Label Printer)"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model_terms:ir.ui.view,arch_db:myndaris_qr_report.res_config_settings_view_form
+msgid "QR Problem Report"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model:mail.template,name:myndaris_qr_report.mail_template_solved
+msgid "QR Problem Report: Solved"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model:ir.actions.server,name:myndaris_qr_report.ir_cron_delete_personal_data_ir_actions_server
+msgid "QR Problem Report: delete old personal data and photos"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model:ir.model.fields,field_description:myndaris_qr_report.field_maintenance_request__myndaris_qr_point_id
+msgid "QR Report Point"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model:ir.actions.act_window,name:myndaris_qr_report.action_report_point
+#: model:ir.model.fields,field_description:myndaris_qr_report.field_maintenance_equipment__myndaris_qr_point_ids
+#: model:ir.ui.menu,name:myndaris_qr_report.menu_report_point
+msgid "QR Report Points"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model:ir.model,name:myndaris_qr_report.model_myndaris_qr_wrong_file
+msgid "QR Report with a Wrong File"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model:ir.model.fields,field_description:myndaris_qr_report.field_res_company__myndaris_qr_network_day
+#: model:ir.model.fields,field_description:myndaris_qr_report.field_res_config_settings__myndaris_qr_network_day
+msgid "QR Reports Accepted from One Connection in a Day"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model:ir.model.fields,field_description:myndaris_qr_report.field_maintenance_stage__myndaris_qr_result
+msgid "QR Reports End As"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model:ir.model,name:myndaris_qr_report.model_myndaris_qr_option
+#: model:ir.model.fields,field_description:myndaris_qr_report.field_myndaris_qr_report__option_id
+msgid "Quick Option"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model:ir.model.fields,field_description:myndaris_qr_report.field_myndaris_qr_kind__option_ids
+msgid "Quick Options"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model:ir.model.fields,field_description:myndaris_qr_report.field_myndaris_qr_point__refused_reason
+msgid "Reason of the Refusal"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model:ir.model.fields.selection,name:myndaris_qr_report.selection__myndaris_qr_report__status__received
+msgid "Received"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model_terms:ir.ui.view,arch_db:myndaris_qr_report.problem_report_view_form
+#: model_terms:ir.ui.view,arch_db:myndaris_qr_report.problem_report_view_list
+#: model_terms:ir.ui.view,arch_db:myndaris_qr_report.problem_report_view_search
+msgid "Received On"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model_terms:ir.ui.view,arch_db:myndaris_qr_report.issue_form
+msgid "Remove this photo"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model:ir.model.fields,field_description:myndaris_qr_report.field_myndaris_qr_point_wizard__repeated_count
+msgid "Repeated Count"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model:ir.model,name:myndaris_qr_report.model_myndaris_qr_point
+msgid "Report Point"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model_terms:ir.ui.view,arch_db:myndaris_qr_report.issue_closed
+#: model_terms:ir.ui.view,arch_db:myndaris_qr_report.issue_form
+#: model_terms:ir.ui.view,arch_db:myndaris_qr_report.issue_unknown
+msgid "Report a problem"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model_terms:ir.ui.view,arch_db:myndaris_qr_report.issue_status
+msgid "Report another problem here"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model_terms:ir.ui.view,arch_db:myndaris_qr_report.maintenance_request_view_search
+msgid "Reported by QR Code"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model:ir.model.fields,field_description:myndaris_qr_report.field_myndaris_qr_point__opening
+#: model_terms:ir.ui.view,arch_db:myndaris_qr_report.report_point_view_form
+msgid "Reports"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model:ir.model.fields,field_description:myndaris_qr_report.field_myndaris_qr_point__was_refused
+msgid "Reports Refused"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model:ir.model.fields,field_description:myndaris_qr_report.field_maintenance_request__myndaris_qr_report_ids
+#: model_terms:ir.ui.view,arch_db:myndaris_qr_report.maintenance_request_view_form
+msgid "Reports by QR Code"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model_terms:ir.ui.view,arch_db:myndaris_qr_report.report_point_view_kanban
+msgid "Reports refused"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model:myndaris.qr.kind,name:myndaris_qr_report.kind_room
+msgid "Room or holiday flat"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model:myndaris.qr.option,name:myndaris_qr_report.option_playground_dirty
+msgid "Rubbish or broken glass"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model_terms:ir.ui.view,arch_db:myndaris_qr_report.issue_status
+msgid "Save the link"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model_terms:ir.ui.view,arch_db:myndaris_qr_report.issue_status
+msgid ""
+"Save this page to see how the repair is going. The link is private: only you"
+" have it."
+msgstr ""
+
+#. module: myndaris_qr_report
+#. odoo-python
+#: code:addons/myndaris_qr_report/wizard/print_labels.py:0
+#: model_terms:ir.ui.view,arch_db:myndaris_qr_report.print_labels_view_form
+msgid "Scan to tell us. No app, no account."
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model:ir.model.fields.selection,name:myndaris_qr_report.selection__myndaris_qr_option__icon__screen
+msgid "Screen"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model_terms:ir.ui.view,arch_db:myndaris_qr_report.problem_report_view_form
+msgid "See What This Person Sees"
+msgstr ""
+
+#. module: myndaris_qr_report
+#. odoo-python
+#: code:addons/myndaris_qr_report/controllers/main.py:0
+msgid "Send at most %s photos."
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model:mail.template,description:myndaris_qr_report.mail_template_solved
+msgid ""
+"Sent once to the people who reported a problem with the QR code and left "
+"their email address"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model:ir.model.fields,field_description:myndaris_qr_report.field_myndaris_qr_kind__sequence
+#: model:ir.model.fields,field_description:myndaris_qr_report.field_myndaris_qr_option__sequence
+msgid "Sequence"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model:ir.model.fields.selection,name:myndaris_qr_report.selection__myndaris_qr_label_wizard__size__small
+msgid "Sheet of 24 labels (70 x 37 mm)"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model:ir.model.fields.selection,name:myndaris_qr_report.selection__myndaris_qr_label_wizard__size__large
+msgid "Sheet of 8 labels (105 x 74 mm)"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model:ir.model.fields,field_description:myndaris_qr_report.field_myndaris_qr_label_wizard__text
+msgid "Short Text"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model:ir.model.fields,help:myndaris_qr_report.field_myndaris_qr_point__instructions
+msgid ""
+"Short text at the top of the page, for example: If the machine keeps your "
+"coin, write down the time."
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model:ir.model.fields,help:myndaris_qr_report.field_myndaris_qr_option__name
+msgid "Short text of the button, for example: Does not work"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model:ir.model.fields,field_description:myndaris_qr_report.field_myndaris_qr_label_wizard__cut_lines
+msgid "Show Cutting Lines"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model:ir.model.fields,field_description:myndaris_qr_report.field_res_company__myndaris_qr_credit
+#: model:ir.model.fields,field_description:myndaris_qr_report.field_res_config_settings__myndaris_qr_credit
+msgid "Show a small \"Powered by Myndaris\" link under the QR report pages"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model_terms:ir.ui.view,arch_db:myndaris_qr_report.res_config_settings_view_form
+msgid "Show at the top of every page what to do in case of danger."
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model:ir.model.fields,field_description:myndaris_qr_report.field_myndaris_qr_label_wizard__show_logo
+msgid "Show the Company Logo"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model:ir.model.fields,field_description:myndaris_qr_report.field_myndaris_qr_label_wizard__size
+msgid "Size"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model:myndaris.qr.option,name:myndaris_qr_report.option_machine_smoke
+msgid "Smoke, sparks or burning smell"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model:ir.model.fields.selection,name:myndaris_qr_report.selection__maintenance_stage__myndaris_qr_result__solved
+#: model:ir.model.fields.selection,name:myndaris_qr_report.selection__myndaris_qr_report__status__solved
+#: model_terms:ir.ui.view,arch_db:myndaris_qr_report.problem_report_view_search
+msgid "Solved"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model:mail.template,subject:myndaris_qr_report.mail_template_solved
+msgid "Solved: the problem reported in {{ object.point_id.name }}"
+msgstr ""
+
+#. module: myndaris_qr_report
+#. odoo-python
+#: code:addons/myndaris_qr_report/models/report_point.py:0
+msgid ""
+"Some of these places already have problem reports. Archive them instead: "
+"their QR codes stop working and the history is kept."
+msgstr ""
+
+#. module: myndaris_qr_report
+#. odoo-python
+#: code:addons/myndaris_qr_report/models/report_kind.py:0
+msgid ""
+"Some places use this kind. Archive it instead, or choose another kind for "
+"them."
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model_terms:ir.ui.view,arch_db:myndaris_qr_report.report_point_view_form
+msgid "Some reports of this place have been refused. Reason:"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model:myndaris.qr.option,name:myndaris_qr_report.option_playground_danger
+#: model:myndaris.qr.option,name:myndaris_qr_report.option_public_place_danger
+msgid "Somebody could get hurt"
+msgstr ""
+
+#. module: myndaris_qr_report
+#. odoo-python
+#: code:addons/myndaris_qr_report/models/maintenance_request.py:0
+msgid ""
+"Somebody else has reported this problem in %(place)s and has added "
+"information. Open the request to see it. People who have reported it with "
+"the QR code: %(count)s"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model_terms:ir.ui.view,arch_db:myndaris_qr_report.issue_form
+msgid "Something else"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model:myndaris.qr.option,name:myndaris_qr_report.option_machine_broken
+#: model:myndaris.qr.option,name:myndaris_qr_report.option_playground_broken
+#: model:myndaris.qr.option,name:myndaris_qr_report.option_public_place_broken
+msgid "Something is broken"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model:myndaris.qr.option,name:myndaris_qr_report.option_playground_loose
+msgid "Something is loose"
+msgstr ""
+
+#. module: myndaris_qr_report
+#. odoo-python
+#: code:addons/myndaris_qr_report/wizard/print_labels.py:0
+#: model_terms:ir.ui.view,arch_db:myndaris_qr_report.print_labels_view_form
+msgid "Something wrong?"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model:ir.model.fields,field_description:myndaris_qr_report.field_myndaris_qr_report__status
+#: model_terms:ir.ui.view,arch_db:myndaris_qr_report.problem_report_view_search
+msgid "Status"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model:myndaris.qr.option,name:myndaris_qr_report.option_machine_noise
+msgid "Strange noise"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model:ir.model.fields,field_description:myndaris_qr_report.field_myndaris_qr_report__submission_key
+msgid "Submission Key"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model:myndaris.qr.option,name:myndaris_qr_report.option_room_screen
+msgid "TV or Wi-Fi"
+msgstr ""
+
+#. module: myndaris_qr_report
+#. odoo-python
+#: code:addons/myndaris_qr_report/controllers/main.py:0
+msgid "Tell us in a few words what the problem is."
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model_terms:ir.ui.view,arch_db:myndaris_qr_report.res_config_settings_view_form
+msgid "Text"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model:ir.model.fields,field_description:myndaris_qr_report.field_res_company__myndaris_qr_emergency_text
+#: model:ir.model.fields,field_description:myndaris_qr_report.field_res_config_settings__myndaris_qr_emergency_text
+msgid "Text of the QR Emergency Notice"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model_terms:ir.ui.view,arch_db:myndaris_qr_report.report_point_view_form
+msgid "Texts of the Page"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model_terms:ir.ui.view,arch_db:myndaris_qr_report.issue_status
+#: model_terms:ir.ui.view,arch_db:myndaris_qr_report.issue_thanks
+msgid "Thank you! We have received it"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model_terms:ir.ui.view,arch_db:myndaris_qr_report.report_point_view_form
+msgid "The QR code opens"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model_terms:ir.ui.view,arch_db:myndaris_qr_report.print_labels_view_form
+msgid "The QR codes open"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model:ir.model.fields,help:myndaris_qr_report.field_myndaris_qr_point__needs_reprint
+msgid ""
+"The address or the code has changed since the labels were printed, so the "
+"old ones do not work."
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model_terms:ir.ui.view,arch_db:myndaris_qr_report.report_point_view_form
+msgid ""
+"The address or the code has changed since you printed the labels. The old "
+"ones do not work: print them again."
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model_terms:ir.ui.view,arch_db:myndaris_qr_report.res_config_settings_view_form
+msgid "The box is empty, so people see:"
+msgstr ""
+
+#. module: myndaris_qr_report
+#. odoo-python
+#: code:addons/myndaris_qr_report/wizard/create_points.py:0
+msgid ""
+"The company %s has no maintenance team. Create one in Maintenance > "
+"Configuration > Maintenance Teams and try again."
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model:myndaris.qr.option,name:myndaris_qr_report.option_toilet_door
+msgid "The door or lock is broken"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model:myndaris.qr.option,name:myndaris_qr_report.option_lift_doors
+msgid "The doors do not close well"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model_terms:ir.ui.view,arch_db:myndaris_qr_report.create_points_view_form
+msgid "The first team of the company"
+msgstr ""
+
+#. module: myndaris_qr_report
+#. odoo-python
+#: code:addons/myndaris_qr_report/wizard/print_labels.py:0
+msgid "The labels already used must be between 0 and %s."
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model_terms:ir.ui.view,arch_db:myndaris_qr_report.report_point_view_form
+msgid "The language of each phone"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model:ir.model.fields,help:myndaris_qr_report.field_myndaris_qr_point__maintenance_team_id
+msgid ""
+"The members of this team and the technician of the equipment are told about "
+"every new problem."
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model_terms:ir.ui.view,arch_db:myndaris_qr_report.problem_report_view_form
+msgid ""
+"The name, the contact details, the text and the photos of this person will "
+"be deleted for good. The maintenance request stays."
+msgstr ""
+
+#. module: myndaris_qr_report
+#. odoo-python
+#: code:addons/myndaris_qr_report/models/res_company.py:0
+msgid ""
+"The number of days to keep the data of the QR reports cannot be negative."
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model_terms:ir.ui.view,arch_db:myndaris_qr_report.report_point_view_form
+msgid "The one in the settings"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model_terms:ir.ui.view,arch_db:myndaris_qr_report.maintenance_request_view_form
+#: model_terms:ir.ui.view,arch_db:myndaris_qr_report.problem_report_view_form
+msgid "The personal data of this report has been deleted."
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model:ir.model.fields,help:myndaris_qr_report.field_myndaris_qr_report__me_too
+msgid ""
+"The problem was already reported, and this person has joined the same "
+"maintenance request."
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model_terms:ir.actions.act_window,help:myndaris_qr_report.action_problem_report_analysis
+msgid "There is nothing to count yet"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model:ir.model.fields.selection,name:myndaris_qr_report.selection__myndaris_qr_option__icon__temperature
+msgid "Thermometer"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model_terms:ir.ui.view,arch_db:myndaris_qr_report.report_kind_view_form
+msgid ""
+"These are the big buttons that people see after scanning the code. Four to six are enough:\n"
+"                        \"Something else\" is always added at the end, with a box to explain it."
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model_terms:ir.ui.view,arch_db:myndaris_qr_report.print_labels_view_form
+msgid "These labels would open"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model_terms:ir.ui.view,arch_db:myndaris_qr_report.issue_form
+msgid "They are deleted automatically, at most"
+msgstr ""
+
+#. module: myndaris_qr_report
+#. odoo-python
+#: code:addons/myndaris_qr_report/models/report_point.py:0
+msgid ""
+"This also happens to somebody else. People who have reported it with the QR "
+"code: %s"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model_terms:ir.actions.act_window,help:myndaris_qr_report.action_problem_report_time
+msgid ""
+"This chart shows the average hours from the first report until your team "
+"marks the request as done."
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model_terms:ir.ui.view,arch_db:myndaris_qr_report.issue_unknown
+msgid "This code does not work any more"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model_terms:ir.ui.view,arch_db:myndaris_qr_report.issue_status
+msgid "This report has been closed"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model:ir.actions.act_window,name:myndaris_qr_report.action_problem_report_time
+#: model:ir.ui.menu,name:myndaris_qr_report.menu_problem_report_time
+msgid "Time Until Solved"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model:ir.model.fields,field_description:myndaris_qr_report.field_myndaris_qr_label_wizard__title
+msgid "Title"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model:myndaris.qr.kind,name:myndaris_qr_report.kind_toilet
+msgid "Toilet"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model:ir.model.fields,field_description:myndaris_qr_report.field_myndaris_qr_report__token
+msgid "Token"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model:ir.model.fields,field_description:myndaris_qr_report.field_myndaris_qr_report__mail_sent_on
+msgid "Told by Email On"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model:ir.model.fields.selection,name:myndaris_qr_report.selection__myndaris_qr_option__icon__wrench
+msgid "Tool"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model:ir.model.fields,field_description:myndaris_qr_report.field_myndaris_qr_point__report_count
+msgid "Total Reports"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model:myndaris.qr.option,name:myndaris_qr_report.option_vehicle_wheel
+msgid "Tyre or wheel"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model_terms:ir.ui.view,arch_db:myndaris_qr_report.report_point_view_form
+msgid ""
+"Use this if somebody is misusing the sticker. The labels printed until now "
+"stop working and you will have to print and stick new ones."
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model:ir.model.fields,help:myndaris_qr_report.field_myndaris_qr_label_wizard__cut_lines
+msgid "Useful with normal paper. Leave it off with sheets of precut labels."
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model:ir.model.fields,field_description:myndaris_qr_report.field_res_company__myndaris_qr_emergency_default
+#: model:ir.model.fields,field_description:myndaris_qr_report.field_res_config_settings__myndaris_qr_emergency_default
+msgid "Usual QR Emergency Notice"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model:myndaris.qr.kind,name:myndaris_qr_report.kind_vehicle
+msgid "Vehicle"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model:myndaris.qr.kind,name:myndaris_qr_report.kind_vending
+msgid "Vending machine"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model:ir.model.fields.selection,name:myndaris_qr_report.selection__myndaris_qr_option__priority__0
+msgid "Very Low"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model_terms:ir.ui.view,arch_db:myndaris_qr_report.problem_report_view_search
+msgid "Waiting for an Answer"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model:myndaris.qr.option,name:myndaris_qr_report.option_vehicle_warning
+msgid "Warning light on"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model:ir.model.fields.selection,name:myndaris_qr_report.selection__myndaris_qr_option__icon__danger
+msgid "Warning sign"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model:ir.model.fields.selection,name:myndaris_qr_report.selection__myndaris_qr_option__icon__water
+msgid "Water drop"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model:myndaris.qr.option,name:myndaris_qr_report.option_toilet_leak
+msgid "Water leak"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model:myndaris.qr.option,name:myndaris_qr_report.option_public_place_water
+msgid "Water on the floor"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model_terms:ir.ui.view,arch_db:myndaris_qr_report.issue_form
+msgid ""
+"We already know about this. If it happens to you too, choose it and press "
+"Send."
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model_terms:ir.ui.view,arch_db:myndaris_qr_report.issue_status
+msgid "We are working on it"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model_terms:ir.ui.view,arch_db:myndaris_qr_report.issue_form
+msgid "We have already received another report about this place."
+msgstr ""
+
+#. module: myndaris_qr_report
+#. odoo-python
+#: code:addons/myndaris_qr_report/controllers/main.py:0
+msgid ""
+"We have received many reports in a short time. Please wait a while and try "
+"again, or tell the staff directly."
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model_terms:ir.ui.view,arch_db:myndaris_qr_report.issue_status
+msgid "We have received your report"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model_terms:ir.ui.view,arch_db:myndaris_qr_report.issue_status
+msgid "We have your phone number, to tell you when it is solved."
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model_terms:ir.ui.view,arch_db:myndaris_qr_report.issue_form
+msgid "We only use these details to answer you about this problem."
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model_terms:ir.ui.view,arch_db:myndaris_qr_report.issue_status
+msgid "We will send you one email when it is solved."
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model:ir.model.fields,field_description:myndaris_qr_report.field_myndaris_qr_point__website_id
+msgid "Website"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model_terms:ir.ui.view,arch_db:myndaris_qr_report.report_point_view_form
+msgid "Website of the company"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model:ir.model.fields,help:myndaris_qr_report.field_myndaris_qr_point__website_id
+msgid ""
+"Website whose address is printed in the QR code. Leave it empty to use the "
+"one of the company."
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model_terms:ir.ui.view,arch_db:myndaris_qr_report.report_point_view_form
+msgid "What Is It"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model_terms:ir.ui.view,arch_db:myndaris_qr_report.issue_form
+msgid "What is the problem?"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model:ir.model.fields,help:myndaris_qr_report.field_maintenance_stage__myndaris_qr_result
+msgid ""
+"What the people who reported a problem with a QR code see when the request "
+"is finished in this stage. With Closed without repair they get no email, and"
+" the request does not count in the time until solved."
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model:ir.model.fields.selection,name:myndaris_qr_report.selection__myndaris_qr_option__icon__wheel
+msgid "Wheel"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model_terms:ir.ui.view,arch_db:myndaris_qr_report.report_point_view_form
+msgid "When and How"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model_terms:ir.actions.act_window,help:myndaris_qr_report.action_problem_report_analysis
+msgid ""
+"When people start to send reports, this chart shows the places with more "
+"problems."
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model_terms:ir.ui.view,arch_db:myndaris_qr_report.problem_report_view_search
+msgid "With Photos"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model_terms:ir.ui.view,arch_db:myndaris_qr_report.report_point_view_search
+msgid "With Problems Not Solved"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model_terms:ir.ui.view,arch_db:myndaris_qr_report.problem_report_view_search
+msgid "Without Repeated Reports"
+msgstr ""
+
+#. module: myndaris_qr_report
+#. odoo-python
+#: code:addons/myndaris_qr_report/wizard/print_labels.py:0
+msgid ""
+"Write a short text of at most %s characters, so that it fits on the label."
+msgstr ""
+
+#. module: myndaris_qr_report
+#. odoo-python
+#: code:addons/myndaris_qr_report/wizard/print_labels.py:0
+msgid "Write a title of at most %s characters, so that it fits on the label."
+msgstr ""
+
+#. module: myndaris_qr_report
+#. odoo-python
+#: code:addons/myndaris_qr_report/wizard/create_points.py:0
+msgid "Write at least one name."
+msgstr ""
+
+#. module: myndaris_qr_report
+#. odoo-python
+#: code:addons/myndaris_qr_report/models/res_company.py:0
+msgid ""
+"Write the address of your privacy policy like this: "
+"https://www.example.com/privacy or /privacy"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model:ir.model.fields.selection,name:myndaris_qr_report.selection__myndaris_qr_point__contact_mode__yes
+msgid "Yes, optional"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model_terms:ir.ui.view,arch_db:myndaris_qr_report.issue_status
+#: model_terms:ir.ui.view,arch_db:myndaris_qr_report.issue_thanks
+msgid "Your report"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model_terms:ir.ui.view,arch_db:myndaris_qr_report.issue_form
+msgid ""
+"Your report has not been sent yet. Please check the boxes in red. If you had"
+" added photos, add them again."
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model_terms:ir.ui.view,arch_db:myndaris_qr_report.res_config_settings_view_form
+msgid "days"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model_terms:ir.ui.view,arch_db:myndaris_qr_report.issue_form
+msgid "days after it is solved."
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model_terms:ir.ui.view,arch_db:myndaris_qr_report.report_kind_view_form
+msgid "e.g. Coffee machine"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model_terms:ir.ui.view,arch_db:myndaris_qr_report.report_point_view_form
+msgid "e.g. Coffee machine, 2nd floor"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model_terms:ir.ui.view,arch_db:myndaris_qr_report.report_kind_view_form
+msgid "e.g. Does not work"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model_terms:ir.ui.view,arch_db:myndaris_qr_report.report_point_view_form
+msgid ""
+"e.g. If the machine keeps your coin, write down the time and we will give it"
+" back to you."
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model_terms:ir.ui.view,arch_db:myndaris_qr_report.res_config_settings_view_form
+msgid "https://www.example.com/privacy"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model_terms:ir.ui.view,arch_db:myndaris_qr_report.report_point_view_kanban
+msgid "not solved"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model_terms:ir.ui.view,arch_db:myndaris_qr_report.report_point_view_kanban
+msgid "received"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model_terms:ir.ui.view,arch_db:myndaris_qr_report.res_config_settings_view_form
+msgid "reports a day from the same connection"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model:ir.model.fields.selection,name:myndaris_qr_report.selection__myndaris_qr_point__refused_reason__place
+msgid "too many for this place in one hour"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model:ir.model.fields.selection,name:myndaris_qr_report.selection__myndaris_qr_point__refused_reason__network
+msgid "too many from the same internet connection"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model:ir.model.fields.selection,name:myndaris_qr_report.selection__myndaris_qr_point__refused_reason__visitor
+msgid "too many from the same phone"
+msgstr ""
+
+#. module: myndaris_qr_report
+#: model:ir.model.fields.selection,name:myndaris_qr_report.selection__myndaris_qr_point__refused_reason__email
+msgid "too many with the same email address"
+msgstr ""

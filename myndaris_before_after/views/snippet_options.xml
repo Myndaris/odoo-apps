@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- The style of a comparison, or of all the comparisons of a gallery at once. -->
+    <template id="style_options">
+        <we-select string="Proportions" t-att-data-apply-to="myndaris_ba_target"
+                   title="Both photos fill this shape. They match best when they are taken from the same place.">
+            <we-button data-select-class="o_myndaris_ba_ratio_21_9">Panoramic 21:9</we-button>
+            <we-button data-select-class="o_myndaris_ba_ratio_16_9">Wide 16:9</we-button>
+            <we-button data-select-class="">Photo 3:2</we-button>
+            <we-button data-select-class="o_myndaris_ba_ratio_4_3">Photo 4:3</we-button>
+            <we-button data-select-class="o_myndaris_ba_ratio_1_1">Square 1:1</we-button>
+            <we-button data-select-class="o_myndaris_ba_ratio_4_5">Portrait 4:5</we-button>
+            <we-button data-select-class="o_myndaris_ba_ratio_3_4">Portrait 3:4</we-button>
+            <we-button data-select-class="o_myndaris_ba_ratio_9_16">Phone 9:16</we-button>
+        </we-select>
+        <we-select string="Direction" t-att-data-apply-to="myndaris_ba_target">
+            <we-button data-select-class="">Left to Right</we-button>
+            <we-button data-select-class="o_myndaris_ba_vertical" data-name="myndaris_ba_vertical_opt">Top to Bottom</we-button>
+        </we-select>
+        <we-select string="Move It" t-att-data-apply-to="myndaris_ba_target"
+                   title="On phones and tablets it always moves with the finger.">
+            <we-button data-select-class="">By Dragging</we-button>
+            <we-button data-select-class="o_myndaris_ba_hover">With the Mouse Over</we-button>
+        </we-select>
+        <we-select string="Handle" t-att-data-apply-to="myndaris_ba_target">
+            <we-button data-select-class="">Circle</we-button>
+            <we-button data-select-class="o_myndaris_ba_handle_bar">Bar</we-button>
+            <we-button data-select-class="o_myndaris_ba_handle_line">Only the Line</we-button>
+        </we-select>
+        <we-row string="Colors" class="o_we_sublevel_1">
+            <we-colorpicker title="Handle Color" data-select-style="true" data-css-property="background-color"
+                            data-color-prefix="bg-" t-att-data-apply-to="myndaris_ba_handle"/>
+            <we-colorpicker title="Arrows Color" data-select-style="true" data-css-property="color"
+                            data-color-prefix="text-" t-att-data-apply-to="myndaris_ba_handle"/>
+        </we-row>
+        <we-row string="Labels" title="Click on a label of the page to write another text.">
+            <we-select t-att-data-apply-to="myndaris_ba_target" data-dependencies="!myndaris_ba_vertical_opt">
+                <we-button data-select-class="">Bottom</we-button>
+                <we-button data-select-class="o_myndaris_ba_labels_top">Top</we-button>
+                <we-button data-select-class="o_myndaris_ba_labels_none" data-name="myndaris_ba_labels_none_opt">Hidden</we-button>
+            </we-select>
+            <we-select t-att-data-apply-to="myndaris_ba_target" data-dependencies="myndaris_ba_vertical_opt">
+                <we-button data-select-class="">Left</we-button>
+                <we-button data-select-class="o_myndaris_ba_labels_top">Right</we-button>
+                <we-button data-select-class="o_myndaris_ba_labels_none">Hidden</we-button>
+            </we-select>
+            <we-select t-att-data-apply-to="myndaris_ba_target" data-dependencies="!myndaris_ba_labels_none_opt">
+                <we-button data-select-class="">Dark</we-button>
+                <we-button data-select-class="o_myndaris_ba_labels_light">Light</we-button>
+            </we-select>
+        </we-row>
+        <we-select string="Corners" t-att-data-apply-to="myndaris_ba_target">
+            <we-button data-select-class="o_myndaris_ba_corners_none">Square</we-button>
+            <we-button data-select-class="">Rounded</we-button>
+            <we-button data-select-class="o_myndaris_ba_corners_large">Very Rounded</we-button>
+        </we-select>
+    </template>
+
+    <template id="snippet_options" name="Before After Options" inherit_id="website.snippet_options">
+        <!-- The alignment, the shape and the padding of an image would break the comparison. -->
+        <xpath expr="//div[hasclass('o_we_image_options')]" position="attributes">
+            <attribute name="data-exclude" add=".o_myndaris_ba_photo" separator=", "/>
+        </xpath>
+        <!-- Allow dropping the block in a column, next to a text. -->
+        <xpath expr="//t[@t-set='so_content_addition_selector']" position="after">
+            <t t-set="so_content_addition_selector" t-valuef="#{so_content_addition_selector}, .s_myndaris_before_after"/>
+        </xpath>
+        <xpath expr="." position="inside">
+            <div data-js="MyndarisBeforeAfterPhotos" data-selector=".s_myndaris_before_after">
+                <we-row string="Before Photo">
+                    <we-button class="o_we_bg_success" title="Choose the photo of before" data-replace-photo="before"
+                               data-no-preview="true">Replace</we-button>
+                </we-row>
+                <we-row string="After Photo">
+                    <we-button class="o_we_bg_success" title="Choose the photo of after" data-replace-photo="after"
+                               data-no-preview="true">Replace</we-button>
+                </we-row>
+                <we-row string="Order">
+                    <we-button data-swap-photos="true" data-no-preview="true">Swap the Photos</we-button>
+                </we-row>
+                <we-range string="Start Position" title="Part of the photo of before that the visitor sees at first."
+                          data-start-position="" data-min="0" data-max="100" data-step="1" data-unit="%"
+                          data-display-range-value="true" data-display-range-value-unit="%"/>
+            </div>
+            <div data-selector=".s_myndaris_before_after" data-exclude=".s_myndaris_before_after_gallery .s_myndaris_before_after">
+                <t t-call="myndaris_before_after.style_options">
+                    <t t-set="myndaris_ba_handle" t-value="'.o_myndaris_ba_handle'"/>
+                </t>
+            </div>
+            <div data-selector=".s_myndaris_before_after_gallery">
+                <t t-call="myndaris_before_after.style_options">
+                    <t t-set="myndaris_ba_target" t-value="'.s_myndaris_before_after'"/>
+                    <t t-set="myndaris_ba_handle" t-value="'.o_myndaris_ba_handle'"/>
+                </t>
+            </div>
+            <div data-js="MyndarisBeforeAfterCredit"
+                 data-selector=".s_myndaris_before_after_gallery, .s_myndaris_before_after"
+                 data-exclude=".s_myndaris_before_after_gallery .s_myndaris_before_after">
+                <we-checkbox string="Credit Link" title="Show a small 'Powered by Myndaris' link under the comparison. Thank you!"
+                             data-show-credit="true" data-no-preview="true"/>
+            </div>
+        </xpath>
+    </template>
+
+</odoo>
