@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="mailing_trace_view_search" model="ir.ui.view">
+        <field name="name">mailing.trace.search.myndaris.mailing.rest</field>
+        <field name="model">mailing.trace</field>
+        <field name="inherit_id" ref="mass_mailing.mailing_trace_view_search"/>
+        <field name="arch" type="xml">
+            <filter name="filter_canceled" position="after">
+                <filter string="Left Out: Resting" name="filter_myndaris_rest"
+                        domain="[('failure_type', '=', 'myndaris_rest')]"/>
+            </filter>
+        </field>
+    </record>
+
+    <record id="mailing_trace_view_list" model="ir.ui.view">
+        <field name="name">mailing.trace.list.myndaris.mailing.rest</field>
+        <field name="model">mailing.trace</field>
+        <field name="priority">100</field>
+        <field name="arch" type="xml">
+            <list string="Left Out of the Mailing" create="0" action="action_view_contact" type="object">
+                <field name="email"/>
+                <field name="failure_reason" string="Details"/>
+                <field name="create_date" string="Left out on"/>
+                <field name="mass_mailing_id" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+</odoo>

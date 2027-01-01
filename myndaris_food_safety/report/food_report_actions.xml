@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="action_report_food_month" model="ir.actions.report">
+        <field name="name">Food Safety Monthly Report</field>
+        <field name="model">myndaris.food.report</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">myndaris_food_safety.report_food_month</field>
+        <field name="print_report_name">object._get_report_file_name()</field>
+        <field name="paperformat_id" ref="paperformat_landscape"/>
+    </record>
+
+    <record id="action_report_allergen_poster" model="ir.actions.report">
+        <field name="name">Allergen Page QR Code</field>
+        <field name="model">myndaris.food.site</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">myndaris_food_safety.report_allergen_poster</field>
+        <field name="paperformat_id" ref="paperformat_poster"/>
+    </record>
+
+    <record id="action_report_allergen_chart" model="ir.actions.report">
+        <field name="name">Allergen Chart</field>
+        <field name="model">myndaris.food.dish</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">myndaris_food_safety.report_allergen_chart</field>
+        <field name="paperformat_id" ref="paperformat_landscape"/>
+        <field name="binding_model_id" ref="model_myndaris_food_dish"/>
+        <field name="binding_type">report</field>
+    </record>
+
+</odoo>

@@ -1,0 +1,49 @@
+id,name,model_id,group_id/id,operation,domain
+rule_food_site_company,Food Safety site: multi-company,myndaris.food.site,,crud,"[('company_id', 'in', company_ids)]"
+access_food_site_user,myndaris.food.site user,myndaris.food.site,myndaris_food_safety.group_food_user,r,
+access_food_site_manager,myndaris.food.site manager,myndaris.food.site,myndaris_food_safety.group_food_manager,crud,
+rule_food_staff_company,Food Safety staff: multi-company,myndaris.food.staff,,crud,"[('company_id', 'in', company_ids)]"
+access_food_staff_user,myndaris.food.staff user,myndaris.food.staff,myndaris_food_safety.group_food_user,r,
+access_food_staff_manager,myndaris.food.staff manager,myndaris.food.staff,myndaris_food_safety.group_food_manager,crud,
+rule_food_equipment_company,Food Safety equipment: multi-company,myndaris.food.equipment,,crud,"[('company_id', 'in', company_ids)]"
+access_food_equipment_user,myndaris.food.equipment user,myndaris.food.equipment,myndaris_food_safety.group_food_user,r,
+access_food_equipment_manager,myndaris.food.equipment manager,myndaris.food.equipment,myndaris_food_safety.group_food_manager,crud,
+rule_food_area_company,Food Safety area: multi-company,myndaris.food.area,,crud,"[('company_id', 'in', company_ids)]"
+access_food_area_user,myndaris.food.area user,myndaris.food.area,myndaris_food_safety.group_food_user,r,
+access_food_area_manager,myndaris.food.area manager,myndaris.food.area,myndaris_food_safety.group_food_manager,crud,
+rule_food_task_company,Food Safety task: multi-company,myndaris.food.task,,crud,"[('company_id', 'in', company_ids)]"
+access_food_task_user,myndaris.food.task user,myndaris.food.task,myndaris_food_safety.group_food_user,r,
+access_food_task_manager,myndaris.food.task manager,myndaris.food.task,myndaris_food_safety.group_food_manager,crud,
+rule_food_goods_type_company,Food Safety goods type: multi-company,myndaris.food.goods.type,,crud,"[('company_id', 'in', company_ids + [False])]"
+access_food_goods_type_user,myndaris.food.goods.type user,myndaris.food.goods.type,myndaris_food_safety.group_food_user,r,
+access_food_goods_type_manager,myndaris.food.goods.type manager,myndaris.food.goods.type,myndaris_food_safety.group_food_manager,crud,
+rule_food_closure_company,Food Safety closure: multi-company,myndaris.food.closure,,crud,"[('company_id', 'in', company_ids)]"
+access_food_closure_user,myndaris.food.closure user,myndaris.food.closure,myndaris_food_safety.group_food_user,r,
+access_food_closure_manager,myndaris.food.closure manager,myndaris.food.closure,myndaris_food_safety.group_food_manager,crud,
+rule_food_correction_company,Food Safety correction: multi-company,myndaris.food.correction,,crud,"[('company_id', 'in', company_ids)]"
+access_food_correction_user,myndaris.food.correction user,myndaris.food.correction,myndaris_food_safety.group_food_user,r,
+access_food_correction_manager,myndaris.food.correction manager,myndaris.food.correction,myndaris_food_safety.group_food_manager,r,
+rule_food_reading_company,Food Safety reading: multi-company,myndaris.food.reading,,crud,"[('company_id', 'in', company_ids)]"
+access_food_reading_user,myndaris.food.reading user,myndaris.food.reading,myndaris_food_safety.group_food_user,cr,
+rule_food_reading_own,Food Safety reading: users correct their own records,myndaris.food.reading,myndaris_food_safety.group_food_user,u,"[('user_id', '=', user.id)]"
+access_food_reading_manager,myndaris.food.reading manager,myndaris.food.reading,myndaris_food_safety.group_food_manager,cru,
+rule_food_cleaning_company,Food Safety cleaning: multi-company,myndaris.food.cleaning,,crud,"[('company_id', 'in', company_ids)]"
+access_food_cleaning_user,myndaris.food.cleaning user,myndaris.food.cleaning,myndaris_food_safety.group_food_user,cr,
+rule_food_cleaning_own,Food Safety cleaning: users correct their own records,myndaris.food.cleaning,myndaris_food_safety.group_food_user,u,"[('user_id', '=', user.id)]"
+access_food_cleaning_manager,myndaris.food.cleaning manager,myndaris.food.cleaning,myndaris_food_safety.group_food_manager,cru,
+rule_food_reception_company,Food Safety reception: multi-company,myndaris.food.reception,,crud,"[('company_id', 'in', company_ids)]"
+access_food_reception_user,myndaris.food.reception user,myndaris.food.reception,myndaris_food_safety.group_food_user,cr,
+rule_food_reception_own,Food Safety reception: users correct their own records,myndaris.food.reception,myndaris_food_safety.group_food_user,u,"[('user_id', '=', user.id)]"
+access_food_reception_manager,myndaris.food.reception manager,myndaris.food.reception,myndaris_food_safety.group_food_manager,cru,
+rule_food_incident_company,Food Safety incident: multi-company,myndaris.food.incident,,crud,"[('company_id', 'in', company_ids)]"
+access_food_incident_user,myndaris.food.incident user,myndaris.food.incident,myndaris_food_safety.group_food_user,cru,
+access_food_incident_manager,myndaris.food.incident manager,myndaris.food.incident,myndaris_food_safety.group_food_manager,cru,
+access_food_allergen_user,myndaris.food.allergen user,myndaris.food.allergen,myndaris_food_safety.group_food_user,r,
+access_food_allergen_manager,myndaris.food.allergen manager,myndaris.food.allergen,myndaris_food_safety.group_food_manager,cru,
+rule_food_dish_category_company,Food Safety dish category: multi-company,myndaris.food.dish.category,,crud,"[('company_id', 'in', company_ids + [False])]"
+access_food_dish_category_user,myndaris.food.dish.category user,myndaris.food.dish.category,myndaris_food_safety.group_food_user,r,
+access_food_dish_category_manager,myndaris.food.dish.category manager,myndaris.food.dish.category,myndaris_food_safety.group_food_manager,crud,
+rule_food_dish_company,Food Safety dish: multi-company,myndaris.food.dish,,crud,"[('company_id', 'in', company_ids)]"
+access_food_dish_user,myndaris.food.dish user,myndaris.food.dish,myndaris_food_safety.group_food_user,r,
+access_food_dish_manager,myndaris.food.dish manager,myndaris.food.dish,myndaris_food_safety.group_food_manager,crud,
+access_food_report_user,myndaris.food.report user,myndaris.food.report,myndaris_food_safety.group_food_user,crud,

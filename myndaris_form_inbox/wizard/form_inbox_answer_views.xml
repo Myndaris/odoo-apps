@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="answer_view_form" model="ir.ui.view">
+        <field name="name">myndaris.form.inbox.answer.form</field>
+        <field name="model">myndaris.form.inbox.answer</field>
+        <field name="arch" type="xml">
+            <form string="Reply">
+                <field name="message_id" invisible="1"/>
+                <group>
+                    <field name="email" widget="email"/>
+                    <field name="subject"/>
+                </group>
+                <field name="body" class="o_myndaris_form_inbox_reply_text" placeholder="Write your reply..."/>
+                <group class="mt-3">
+                    <field name="quote_message"/>
+                    <field name="attachment_ids" widget="many2many_binary"/>
+                </group>
+                <footer>
+                    <button name="action_send" type="object" string="Send" class="btn-primary" data-hotkey="q"/>
+                    <button string="Discard" class="btn-secondary" special="cancel" data-hotkey="x"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+</odoo>

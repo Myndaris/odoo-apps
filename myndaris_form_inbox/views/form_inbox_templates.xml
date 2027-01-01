@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Answers of the visitor, in the message -->
+    <template id="message_answers">
+        <div class="o_myndaris_form_inbox_answers container-fluid px-0">
+            <div t-foreach="answers" t-as="answer" class="row g-0 py-2 border-bottom">
+                <div class="col-12 col-md-4 pe-md-3 text-muted text-break" t-out="answer['label']"/>
+                <div class="col-12 col-md-8 text-break" style="white-space: pre-wrap;" t-out="answer['value']"/>
+            </div>
+            <p t-if="not answers" class="text-muted mb-0">The visitor sent the form without filling in any field.</p>
+        </div>
+    </template>
+
+    <!-- The message of the visitor below the reply of the team -->
+    <template id="message_quote">
+        <div style="margin-top: 24px; padding: 4px 0 4px 16px; border-left: 3px solid #d5dbd9; color: #5b6662;">
+            <p style="margin: 0 0 8px 0;">Your message of <t t-out="message.create_date" t-options="{'widget': 'date'}"/>:</p>
+            <t t-foreach="message.answers or []" t-as="answer">
+                <p t-if="not answer.get('internal')" style="margin: 0 0 8px 0;">
+                    <strong t-out="answer['visitor_label']"/><br/>
+                    <span style="white-space: pre-wrap;" t-out="answer['value']"/>
+                </p>
+            </t>
+        </div>
+    </template>
+
+    <!-- Copy of the answers in the automatic reply -->
+    <template id="email_copy">
+        <t t-if="answers">
+            <p style="margin: 24px 0 8px 0;"><strong>What you sent us</strong></p>
+            <table border="0" cellpadding="0" cellspacing="0" width="100%" style="border-collapse: collapse; font-size: 15px; line-height: 1.5; color: #24302c;">
+                <tr t-foreach="answers" t-as="answer">
+                    <td valign="top" width="38%" style="padding: 8px 12px 8px 0; border-top: 1px solid #e3e8e6; color: #5b6662;" t-out="answer['label']"/>
+                    <td valign="top" style="padding: 8px 0; border-top: 1px solid #e3e8e6; white-space: pre-wrap;" t-out="answer['value']"/>
+                </tr>
+            </table>
+        </t>
+    </template>
+
+    <!-- Automatic reply -->
+    <template id="email_automatic_reply">
+        <html t-att-lang="lang">
+            <body style="margin: 0; padding: 0; background-color: #f3f5f4;">
+                <table border="0" cellpadding="0" cellspacing="0" width="100%" style="background-color: #f3f5f4;">
+                    <tr>
+                        <td align="center" style="padding: 24px 12px;">
+                            <table border="0" cellpadding="0" cellspacing="0" width="100%" style="max-width: 600px; background-color: #ffffff; border: 1px solid #e3e8e6; border-radius: 8px; font-family: Arial, Helvetica, sans-serif; font-size: 15px; line-height: 1.6; color: #24302c;">
+                                <tr>
+                                    <td style="padding: 24px 32px 0 32px;">
+                                        <img t-attf-src="{{base_url}}/logo.png?company={{company.id}}" t-att-alt="company.name" height="40" style="height: 40px; max-width: 280px; object-fit: contain; object-position: left;"/>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 20px 32px 24px 32px;" t-out="body"/>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 16px 32px 20px 32px; border-top: 1px solid #e3e8e6; font-size: 12px; line-height: 1.5; color: #5b6662;">
+                                        <strong t-out="company.name"/><t t-if="company.phone"> · <t t-out="company.phone"/></t><t t-if="company.email"> · <t t-out="company.email"/></t><br/>
+                                        This is an automatic reply to a form of <a t-att-href="base_url" style="color: #5b6662;" t-out="base_url.split('//')[-1]"/>. If you did not send it, somebody wrote your address by mistake and you can ignore this e-mail.
+                                    </td>
+                                </tr>
+                            </table>
+                        </td>
+                    </tr>
+                </table>
+            </body>
+        </html>
+    </template>
+
+    <!-- Notice to the team -->
+    <template id="email_new_message">
+        <p t-if="answer_body">
+            <strong t-out="message.name"/> has written again about the message <strong t-out="message.reference"/>.
+        </p>
+        <p t-else="">
+            <strong t-out="message.name"/> has written from the form <strong t-out="message.form_id.name or message.website_id.name"/>.
+        </p>
+        <p t-if="message.email" style="margin: 0 0 16px 0; padding: 8px 12px; border-left: 3px solid #0e7c6f; background-color: #eef6f4;">
+            To answer <strong t-out="message.email"/>, open the message in Odoo and press "Reply". If you reply to this notice, the visitor will not receive it.
+        </p>
+        <div t-if="answer_body" t-out="answer_body"/>
+        <table t-else="" border="0" cellpadding="0" cellspacing="0" width="100%" style="border-collapse: collapse;">
+            <tr t-foreach="message.answers or []" t-as="answer">
+                <td valign="top" width="32%" style="padding: 8px 12px 8px 0; border-top: 1px solid #e3e8e6; color: #5b6662;" t-out="answer['label']"/>
+                <td valign="top" style="padding: 8px 0; border-top: 1px solid #e3e8e6; white-space: pre-wrap;" t-out="answer['value']"/>
+            </tr>
+        </table>
+    </template>
+
+</odoo>

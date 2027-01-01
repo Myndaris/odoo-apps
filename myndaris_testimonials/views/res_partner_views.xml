@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="res_partner_view_form" model="ir.ui.view">
+        <field name="name">res.partner.view.form.inherit.myndaris.testimonials</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_view_myndaris_testimonials" type="object" class="oe_stat_button" icon="star"
+                        groups="myndaris_testimonials.group_testimonial_user" invisible="not myndaris_testimonial_count">
+                    <field name="myndaris_testimonial_count" widget="statinfo" string="Testimonials"/>
+                </button>
+            </xpath>
+            <xpath expr="//page[@name='sales_purchases']//group[@name='misc']" position="inside">
+                <field name="myndaris_testimonial_optout" groups="myndaris_testimonials.group_testimonial_user"/>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

@@ -1,0 +1,10 @@
+id,name,model_id,group_id/id,operation,domain
+pdf_checkup_admin,PDF checkup,myndaris.pdf.checkup,base.group_system,crud,
+pdf_checkup_line_admin,PDF checkup: results,myndaris.pdf.checkup.line,base.group_system,crud,
+pdf_change_admin,PDF checkup: changes made,myndaris.pdf.change,base.group_system,cru,
+pdf_incident_admin,PDF checkup: documents without design,myndaris.pdf.incident,base.group_system,rd,
+pdf_fix_admin,PDF checkup: confirm a solution,myndaris.pdf.fix,base.group_system,crud,
+pdf_checkup_company,PDF checkup of the allowed companies,myndaris.pdf.checkup,,crud,"[('company_id', 'in', company_ids)]"
+pdf_checkup_line_company,PDF checkup results of the allowed companies,myndaris.pdf.checkup.line,,crud,"[('checkup_id.company_id', 'in', company_ids)]"
+pdf_change_company,PDF checkup changes of the allowed companies,myndaris.pdf.change,,crud,"[('company_id', 'in', company_ids + [False])]"
+pdf_incident_company,Documents without design of the allowed companies,myndaris.pdf.incident,,crud,"[('company_id', 'in', company_ids + [False])]"

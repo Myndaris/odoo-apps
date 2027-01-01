@@ -1,0 +1,15 @@
+id,name,model_id,group_id/id,operation,domain
+testimonial_rule_company,Testimonials: allowed companies,myndaris.testimonial,,crud,"[('company_id', 'in', company_ids)]"
+testimonial_translation_rule_company,Testimonial translations: allowed companies,myndaris.testimonial.translation,,crud,"[('testimonial_id.company_id', 'in', company_ids)]"
+testimonial_request_rule_company,Testimonial requests: allowed companies,myndaris.testimonial.request,,crud,"[('company_id', 'in', company_ids)]"
+testimonial_ask_rule_own,Ask for a testimonial: only the own windows,myndaris.testimonial.ask,,crud,"[('create_uid', '=', user.id)]"
+access_myndaris_testimonial_user,Testimonials: who asks for them reads them,myndaris.testimonial,myndaris_testimonials.group_testimonial_user,r,
+access_myndaris_testimonial_manager,Testimonials: reviewers,myndaris.testimonial,myndaris_testimonials.group_testimonial_manager,crud,
+access_myndaris_testimonial_translation_user,Testimonial translations: who asks for them reads them,myndaris.testimonial.translation,myndaris_testimonials.group_testimonial_user,r,
+access_myndaris_testimonial_translation_manager,Testimonial translations: reviewers,myndaris.testimonial.translation,myndaris_testimonials.group_testimonial_manager,crud,
+access_myndaris_testimonial_request_user,Testimonial requests: who asks for them reads them,myndaris.testimonial.request,myndaris_testimonials.group_testimonial_user,r,
+access_myndaris_testimonial_request_manager,Testimonial requests: reviewers,myndaris.testimonial.request,myndaris_testimonials.group_testimonial_manager,rd,
+access_myndaris_testimonial_tag_employee,Testimonial tags: employees,myndaris.testimonial.tag,base.group_user,r,
+access_myndaris_testimonial_tag_manager,Testimonial tags: reviewers,myndaris.testimonial.tag,myndaris_testimonials.group_testimonial_manager,crud,
+access_myndaris_testimonial_ask_user,Ask for a testimonial: who asks for them,myndaris.testimonial.ask,myndaris_testimonials.group_testimonial_user,cru,
+access_myndaris_testimonial_hide_manager,Hide a testimonial: reviewers,myndaris.testimonial.hide,myndaris_testimonials.group_testimonial_manager,cru,

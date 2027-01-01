@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="myndaris_form_inbox.Badge">
+        <div t-if="this.state.hasAccess" class="o_myndaris_form_inbox_badge">
+            <button type="button" class="o_nav_entry" title="Form Inbox" t-on-click="this.openInbox">
+                <i class="oi" data-icon="mail" role="img" aria-label="Form Inbox"/>
+                <span t-if="this.state.count" class="badge rounded-pill" t-out="this.state.count"/>
+            </button>
+        </div>
+    </t>
+</templates>

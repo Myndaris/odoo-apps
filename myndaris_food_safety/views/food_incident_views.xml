@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_food_incident_form" model="ir.ui.view">
+        <field name="name">myndaris.food.incident.form</field>
+        <field name="model">myndaris.food.incident</field>
+        <field name="arch" type="xml">
+            <form string="Incident" duplicate="0">
+                <field name="id" invisible="1"/>
+                <field name="is_void" invisible="1"/>
+                <header>
+                    <button name="action_close" type="object" string="Checked: close it" class="btn-primary" invisible="not id or state != 'open'" groups="myndaris_food_safety.group_food_manager"/>
+                    <button name="action_reopen" type="object" string="Reopen" invisible="state != 'closed'" groups="myndaris_food_safety.group_food_manager"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <widget name="web_ribbon" title="By mistake" bg_color="text-bg-secondary" invisible="not is_void"/>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" placeholder="e.g. The cold room was open all night" readonly="state == 'closed'"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="site_id" options="{'no_create': True, 'no_open': True}" readonly="id"/>
+                            <field name="date" readonly="state == 'closed'"/>
+                            <field name="staff_id" options="{'no_create': True, 'no_open': True}" readonly="state == 'closed'"/>
+                            <field name="done_by" string="Registered by" invisible="not id"/>
+                        </group>
+                        <group>
+                            <field name="responsible_id" widget="many2one_avatar_user" readonly="state == 'closed'"/>
+                            <field name="reading_id" invisible="not reading_id"/>
+                            <field name="reception_id" invisible="not reception_id"/>
+                            <field name="closed_by_id" invisible="state != 'closed'"/>
+                            <field name="closed_date" invisible="state != 'closed'"/>
+                        </group>
+                    </group>
+                    <separator string="Details"/>
+                    <field name="description" nolabel="1" readonly="state == 'closed'" placeholder="What you saw, which food was affected and since when."/>
+                    <separator string="Corrective action"/>
+                    <field name="corrective_action" nolabel="1" readonly="state == 'closed'" placeholder="What was done with the food, with the equipment, and to prevent it from happening again."/>
+                    <group string="Registered by mistake" invisible="not id or state == 'closed'" groups="myndaris_food_safety.group_food_manager">
+                        <field name="correcting" string="Change this mark" widget="boolean_toggle" options="{'autosave': False}"/>
+                        <field name="is_void" invisible="not correcting and not is_void" readonly="not correcting"/>
+                        <field name="correction_reason" string="Reason" invisible="not correcting" required="correcting" placeholder="e.g. It was the same incident twice"/>
+                    </group>
+                    <group string="Previous values" invisible="not correction_ids">
+                        <field name="correction_ids" nolabel="1" colspan="2" readonly="1" context="{'list_view_ref': 'myndaris_food_safety.view_food_correction_sublist'}"/>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_food_incident_list" model="ir.ui.view">
+        <field name="name">myndaris.food.incident.list</field>
+        <field name="model">myndaris.food.incident</field>
+        <field name="arch" type="xml">
+            <list decoration-muted="is_void" delete="0" duplicate="0">
+                <field name="date"/>
+                <field name="name" width="330px"/>
+                <field name="corrective_action" optional="show"/>
+                <field name="done_by" string="Registered by" width="130px"/>
+                <field name="responsible_id" widget="many2one_avatar_user" optional="show"/>
+                <field name="activity_ids" widget="list_activity" optional="show"/>
+                <field name="state" widget="badge" decoration-warning="state == 'open'" decoration-success="state == 'closed'"/>
+                <field name="is_void" optional="hide"/>
+                <field name="site_id" optional="hide"/>
+                <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_food_incident_kanban" model="ir.ui.view">
+        <field name="name">myndaris.food.incident.kanban</field>
+        <field name="model">myndaris.food.incident</field>
+        <field name="arch" type="xml">
+            <kanban>
+                <templates>
+                    <t t-name="card">
+                        <div class="d-flex justify-content-between gap-2">
+                            <field name="name" class="fw-bold"/>
+                            <field name="state" widget="badge" decoration-warning="state == 'open'" decoration-success="state == 'closed'"/>
+                        </div>
+                        <field name="corrective_action" class="text-muted"/>
+                        <footer>
+                            <field name="date"/>
+                            <div class="d-flex ms-auto align-items-center">
+                                <field name="activity_ids" widget="kanban_activity"/>
+                                <field name="responsible_id" widget="many2one_avatar_user" class="ms-1"/>
+                            </div>
+                        </footer>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="view_food_incident_search" model="ir.ui.view">
+        <field name="name">myndaris.food.incident.search</field>
+        <field name="model">myndaris.food.incident</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name" string="Incident" filter_domain="['|', '|', ('name', 'ilike', self), ('description', 'ilike', self), ('corrective_action', 'ilike', self)]"/>
+                <field name="responsible_id"/>
+                <field name="done_by"/>
+                <field name="site_id"/>
+                <filter name="open" string="Open" domain="[('state', '=', 'open')]"/>
+                <filter name="closed" string="Closed" domain="[('state', '=', 'closed')]"/>
+                <separator/>
+                <filter name="valid" string="Valid records" domain="[('is_void', '=', False)]"/>
+                <filter name="void" string="Registered by mistake" domain="[('is_void', '=', True)]"/>
+                <separator/>
+                <filter name="date" string="Date" date="date"/>
+                <group>
+                    <filter name="group_state" string="Status" context="{'group_by': 'state'}"/>
+                    <filter name="group_responsible" string="Person in charge" context="{'group_by': 'responsible_id'}"/>
+                    <filter name="group_month" string="Month" context="{'group_by': 'date:month'}"/>
+                    <filter name="group_site" string="Premises" context="{'group_by': 'site_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_food_incident" model="ir.actions.act_window">
+        <field name="name">Incidents</field>
+        <field name="res_model">myndaris.food.incident</field>
+        <field name="view_mode">list,kanban,form,activity</field>
+        <field name="context">{'search_default_valid': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No incidents, good work!</p>
+            <p>They are created automatically when a temperature is out of range or the goods arrive in bad condition. You can also write them by hand.</p>
+        </field>
+    </record>
+
+</odoo>

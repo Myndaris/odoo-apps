@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.form.myndaris.mailing.rest</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="mass_mailing.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <block name="managa_mail_campaigns_setting_container" position="after">
+                <block title="Rest Period" name="myndaris_mailing_rest_block">
+                    <setting name="myndaris_mailing_rest_limit" company_dependent="1"
+                             help="Whoever has already received this number of mailings is left out of the next one. Every mailing can have another limit, or none.">
+                        <field name="myndaris_rest_active"/>
+                        <div class="content-group mt-3" invisible="not myndaris_rest_active">
+                            <div class="d-flex align-items-baseline flex-wrap gap-1">
+                                <label for="myndaris_rest_max" string="No more than"/>
+                                <field name="myndaris_rest_max" class="text-center" style="width: 4rem"/>
+                                <label for="myndaris_rest_days" string="email(s) every"/>
+                                <field name="myndaris_rest_days" class="text-center" style="width: 4rem"/>
+                                <span>day(s)</span>
+                            </div>
+                        </div>
+                    </setting>
+                    <setting name="myndaris_mailing_rest_later" company_dependent="1" invisible="not myndaris_rest_active"
+                             help="New mailings are sent again, only to the people who were left out, when they have rested. You can change it in each mailing.">
+                        <field name="myndaris_rest_later"/>
+                    </setting>
+                    <setting name="myndaris_mailing_rest_companies" company_dependent="1" invisible="not myndaris_rest_active"
+                             groups="base.group_multi_company"
+                             help="If it is off, only the mailings of the same company count.">
+                        <field name="myndaris_rest_all_companies"/>
+                    </setting>
+                </block>
+            </block>
+        </field>
+    </record>
+
+</odoo>

@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Poster with the QR code of the public page -->
+    <template id="report_allergen_poster">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="site">
+                <div class="article">
+                    <div class="page" style="text-align: center; padding-top: 60px; color: #1f2a2e; page-break-after: always;">
+                        <div style="font-size: 26px;" t-out="site.name"/>
+                        <div style="font-size: 54px; font-weight: 700; margin: 30px 0 10px 0;">Allergens</div>
+                        <div style="font-size: 24px; margin-bottom: 40px;">Scan the code to see the allergens of each dish</div>
+                        <div style="display: inline-block; border: 6px solid #0e7c6f; border-radius: 24px; padding: 24px;">
+                            <img t-att-src="site._get_allergen_qr()" style="width: 420px; height: 420px;" alt="QR code"/>
+                        </div>
+                        <div style="font-size: 16px; margin-top: 30px;" t-out="site.allergen_page_url"/>
+                        <div style="font-size: 20px; margin-top: 40px;">Any questions? Ask our staff before you order.</div>
+                    </div>
+                </div>
+            </t>
+        </t>
+    </template>
+
+    <!-- Dishes by allergens, for the kitchen and the counter -->
+    <template id="report_allergen_chart">
+        <t t-call="web.html_container">
+            <t t-set="company" t-value="docs[:1].company_id.sudo() or res_company"/>
+            <t t-set="o" t-value="docs[:1]"/>
+            <t t-set="allergens" t-value="docs.env['myndaris.food.allergen'].search([])"/>
+            <t t-call="web.internal_layout">
+                <div class="page o_mfs_report">
+                    <t t-call="myndaris_food_safety.report_food_style"/>
+                    <h1>Allergen chart</h1>
+                    <p style="margin: 4px 0 10px 0;"><strong>●</strong> contains, <strong>○</strong> may contain traces of. Dishes marked "To check" have not been reviewed yet.</p>
+                    <table style="table-layout: fixed;">
+                        <thead>
+                            <tr>
+                                <th style="width: 190px;">Dish</th>
+                                <th t-foreach="allergens" t-as="allergen" style="font-size: 9px; text-align: center; padding: 3px 1px; overflow: hidden;" t-out="allergen.name"/>
+                                <th style="width: 78px;">Checked on</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr t-foreach="docs" t-as="dish">
+                                <td><strong t-out="dish.name"/></td>
+                                <td t-foreach="allergens" t-as="allergen" style="text-align: center; font-size: 15px; line-height: 1;"><t t-if="allergen in dish.allergen_ids">●</t><t t-elif="allergen in dish.trace_ids">○</t></td>
+                                <td><t t-if="dish.is_checked"><span t-out="dish.checked_date" t-options="{'widget': 'date'}"/></t><strong t-else="">To check</strong></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </t>
+        </t>
+    </template>
+
+</odoo>

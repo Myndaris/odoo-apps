@@ -1,0 +1,14 @@
+id,name,model_id,group_id/id,operation,domain
+access_message_user,Form Inbox: users answer the messages,myndaris.form.inbox.message,myndaris_form_inbox.group_user,ru,
+access_message_manager,Form Inbox: managers can also delete the messages,myndaris.form.inbox.message,myndaris_form_inbox.group_manager,rud,
+access_form_user,Form Inbox: users see the forms,myndaris.form.inbox.form,myndaris_form_inbox.group_user,r,
+access_form_manager,Form Inbox: managers configure the forms,myndaris.form.inbox.form,myndaris_form_inbox.group_manager,rud,
+access_reply_user,Form Inbox: users see the automatic replies,myndaris.form.inbox.reply,myndaris_form_inbox.group_user,r,
+access_reply_manager,Form Inbox: managers write the automatic replies,myndaris.form.inbox.reply,myndaris_form_inbox.group_manager,crud,
+access_answer_user,Form Inbox: users reply to the visitors,myndaris.form.inbox.answer,myndaris_form_inbox.group_user,crud,
+access_export_user,Form Inbox: users export the messages,myndaris.form.inbox.export,myndaris_form_inbox.group_user,crud,
+rule_message_company,Form Inbox: messages of the companies,myndaris.form.inbox.message,,crud,"[('company_id', 'in', company_ids + [False])]"
+rule_form_company,Form Inbox: forms of the companies,myndaris.form.inbox.form,,crud,"[('company_id', 'in', company_ids + [False])]"
+rule_reply_company,Form Inbox: automatic replies of the companies,myndaris.form.inbox.reply,,crud,"[('company_id', 'in', company_ids + [False])]"
+rule_answer_own,Form Inbox: each user sees their own drafts,myndaris.form.inbox.answer,,crud,"[('create_uid', '=', user.id)]"
+rule_export_own,Form Inbox: each user sees their own exports,myndaris.form.inbox.export,,crud,"[('create_uid', '=', user.id)]"

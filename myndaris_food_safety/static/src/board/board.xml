@@ -1,0 +1,187 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="myndaris_food_safety.Board">
+        <div class="o_action o_mfs_board overflow-auto h-100">
+            <header class="o_mfs_header border-bottom bg-view">
+                <div class="container-xl py-3">
+                    <div class="d-flex flex-wrap align-items-end gap-3">
+                        <div class="me-auto">
+                            <h1 class="h3 mb-0 o_mfs_day" t-out="this.state.board.day or ''"/>
+                            <div t-if="this.state.board.sites.length === 1" class="text-muted" t-out="this.state.board.sites[0].name"/>
+                        </div>
+                        <div t-if="this.state.board.sites.length > 1" class="o_mfs_select">
+                            <label class="form-label small text-muted mb-1" for="o_mfs_site">Premises</label>
+                            <select id="o_mfs_site" class="form-select" t-on-change="(ev) => this.onSiteChange(ev)">
+                                <option t-foreach="this.state.board.sites" t-as="site" t-key="site.id" t-att-value="site.id" t-att-selected="site.id === this.state.board.site_id" t-out="site.name"/>
+                            </select>
+                        </div>
+                        <div t-if="this.state.board.staff.length" class="o_mfs_select">
+                            <label class="form-label small text-muted mb-1" for="o_mfs_staff">Who is filling this in?</label>
+                            <select id="o_mfs_staff" class="form-select" t-on-change="(ev) => this.onStaffChange(ev)">
+                                <option value="0" t-att-selected="!this.state.staffId" t-out="this.state.board.user_name"/>
+                                <option t-foreach="this.state.board.staff" t-as="person" t-key="person.id" t-att-value="person.id" t-att-selected="person.id === this.state.staffId" t-out="person.name"/>
+                            </select>
+                        </div>
+                    </div>
+                    <div t-if="this.state.board.total" class="d-flex align-items-center gap-3 mt-3">
+                        <div class="progress flex-grow-1" role="progressbar" aria-label="Done today" aria-valuemin="0" aria-valuemax="100" t-att-aria-valuenow="this.percentage">
+                            <div t-attf-class="progress-bar {{ this.state.board.pending ? 'bg-primary' : 'bg-success' }}" t-attf-style="width: {{ this.percentage }}%"/>
+                        </div>
+                        <strong class="o_mfs_progress text-nowrap"><t t-out="this.doneCount"/> of <t t-out="this.state.board.total"/> done</strong>
+                    </div>
+                </div>
+            </header>
+
+            <div class="container-xl py-3">
+                <div t-if="!this.state.board.site_id" class="o_mfs_empty text-center py-5">
+                    <h2 class="h4">There are no premises yet</h2>
+                    <p class="text-muted">Create your restaurant, shop or kitchen, with its fridges and its cleaning plan.</p>
+                    <button t-if="this.state.board.is_manager" type="button" class="btn btn-primary btn-lg" t-on-click="() => this.openPlan()">Create the premises</button>
+                </div>
+                <div t-elif="!this.hasPlan" class="o_mfs_empty text-center py-5">
+                    <h2 class="h4">The plan is still empty</h2>
+                    <p class="text-muted">Add the fridges, freezers and cleaning tasks of these premises. They will appear here on their day.</p>
+                    <button t-if="this.state.board.is_manager" type="button" class="btn btn-primary btn-lg" t-on-click="() => this.openPlan()">Prepare the plan</button>
+                </div>
+
+                <t t-else="">
+                    <div t-if="!this.state.board.is_open" class="alert alert-info" role="status">Today the premises are closed: nothing is pending. You can still register what you need.</div>
+                    <div t-elif="!this.state.board.pending" class="alert alert-success" role="status"><strong>Everything is done for today.</strong> Good work!</div>
+
+                    <div class="row g-3">
+                        <div class="col-lg-7 col-xl-8">
+                            <h2 class="h5 mb-2">Temperatures</h2>
+                            <p t-if="!this.equipment.length" class="text-muted">There is no equipment to check in these premises.</p>
+                            <div class="row row-cols-1 row-cols-md-2 g-3">
+                                <div t-foreach="this.equipment" t-as="item" t-key="item.id" class="col">
+                                    <section t-attf-class="card h-100 o_mfs_card {{ item.left ? 'o_mfs_todo' : '' }} {{ item.last_wrong ? 'o_mfs_bad' : '' }}" t-att-data-equipment="item.id">
+                                        <div class="card-body">
+                                            <div class="d-flex align-items-start gap-2">
+                                                <img t-attf-src="/myndaris_food_safety/static/img/equipment/{{ item.type }}.svg" alt="" width="36" height="36"/>
+                                                <div class="flex-grow-1">
+                                                    <h3 class="h6 mb-0 fw-bold" t-out="item.name"/>
+                                                    <div class="text-muted small" t-out="item.limit_text"/>
+                                                </div>
+                                                <span t-if="item.left and item.daily and item.left + item.done > 1" class="badge rounded-pill text-bg-warning"><t t-out="item.done"/> of <t t-out="item.left + item.done"/> today</span>
+                                                <span t-elif="item.left" class="badge rounded-pill text-bg-warning">Pending</span>
+                                                <span t-elif="item.done" class="badge rounded-pill text-bg-success">Done</span>
+                                                <span t-else="" class="badge rounded-pill text-bg-light" t-out="item.when"/>
+                                            </div>
+
+                                            <div t-if="item.last_text" class="mt-2 o_mfs_last">
+                                                <strong t-attf-class="fs-4 {{ item.last_wrong ? 'text-danger' : 'text-success' }}" t-out="item.last_text"/>
+                                                <span class="text-muted small ms-2" t-out="item.last_by"/>
+                                            </div>
+                                            <details t-if="item.instructions and this.isOpened(item)" class="small mt-2">
+                                                <summary>How to measure it</summary>
+                                                <span class="o_mfs_pre" t-out="item.instructions"/>
+                                            </details>
+
+                                            <t t-if="this.isOpened(item)">
+                                                <div class="input-group input-group-lg mt-3 o_mfs_entry">
+                                                    <button type="button" t-attf-class="btn o_mfs_sign {{ this.isNegative(item) ? 'btn-secondary' : 'btn-outline-secondary' }}" t-on-click="() => this.toggleSign(item)" t-att-aria-pressed="this.isNegative(item) ? 'true' : 'false'" aria-label="Below zero" title="Below zero" t-out="this.isNegative(item) ? '\u2212' : '\u00B1'"/>
+                                                    <input type="text" inputmode="decimal" enterkeyhint="done" autocomplete="off" maxlength="7"
+                                                           t-att-id="'o_mfs_value_' + item.id"
+                                                           t-attf-class="form-control text-center fw-bold {{ this.state.wrong === item.id ? 'is-invalid' : '' }}"
+                                                           t-att-aria-label="item.name" t-att-aria-invalid="this.state.wrong === item.id ? 'true' : 'false'"
+                                                           t-att-value="this.state.texts[item.id] or ''"
+                                                           t-on-input="(ev) => this.onInput(item, ev)"
+                                                           t-on-keydown="(ev) => this.onKeydown(item, ev)"/>
+                                                    <span class="input-group-text" t-out="item.unit"/>
+                                                    <button type="button" class="btn btn-outline-secondary" aria-label="Half a degree less" t-on-click="() => this.step(item, -0.5)">&#9660;</button>
+                                                    <button type="button" class="btn btn-outline-secondary" aria-label="Half a degree more" t-on-click="() => this.step(item, 0.5)">&#9650;</button>
+                                                </div>
+                                                <div t-if="this.state.wrong === item.id" class="text-danger small mt-1" role="alert">Write a number, for example 3.5</div>
+                                                <button t-if="this.state.problem !== item.id" type="button" class="btn btn-primary btn-lg w-100 mt-2 o_mfs_save" t-att-disabled="this.state.saving" t-on-click="() => this.save(item)">Save</button>
+
+                                                <div t-if="this.state.problem === item.id" class="alert alert-danger mt-3 mb-0 o_mfs_problem" role="alert">
+                                                    <strong>Out of range.</strong> The limit is: <t t-out="item.limit_text"/>.
+                                                    <label class="form-label d-block fw-bold mt-2 mb-1" t-att-for="'o_mfs_action_' + item.id">What did you do about it?</label>
+                                                    <div class="d-flex flex-wrap gap-1 mb-2">
+                                                        <button t-foreach="this.quickActions" t-as="text" t-key="text" type="button" class="btn btn-sm btn-light border text-start" t-on-click="() => this.addQuickAction(text)" t-out="text"/>
+                                                    </div>
+                                                    <textarea rows="3" t-attf-class="form-control {{ this.state.problemEmpty ? 'is-invalid' : '' }}"
+                                                              t-att-id="'o_mfs_action_' + item.id"
+                                                              t-att-value="this.state.problemText"
+                                                              t-on-input="(ev) => this.onProblemInput(ev)"/>
+                                                    <div t-if="this.state.problemEmpty" class="small fw-bold mt-1">Write the corrective action to save this temperature.</div>
+                                                    <div class="d-flex flex-wrap gap-2 mt-2">
+                                                        <button type="button" class="btn btn-danger flex-grow-1 o_mfs_save_problem" t-att-disabled="this.state.saving" t-on-click="() => this.saveProblem(item)">Save and open an incident</button>
+                                                        <button type="button" class="btn btn-light border" t-on-click="() => this.changeValue(item)">Change the value</button>
+                                                    </div>
+                                                </div>
+                                            </t>
+                                            <button t-else="" type="button" class="btn btn-link px-0 mt-1" t-on-click="() => this.open(item)">Add a reading</button>
+                                        </div>
+                                    </section>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-lg-5 col-xl-4">
+                            <h2 class="h5 mb-2">Cleaning</h2>
+                            <section class="card mb-3 o_mfs_cleaning">
+                                <div class="card-body">
+                                    <p t-if="!this.pendingAreas.length" class="text-muted mb-2">No cleaning tasks pending.</p>
+                                    <div t-foreach="this.pendingAreas" t-as="area" t-key="area.id" class="mb-3">
+                                        <h3 class="h6 text-uppercase text-muted small mb-1" t-out="area.name"/>
+                                        <div t-foreach="area.tasks" t-as="task" t-key="task.id" class="border-bottom">
+                                            <label class="o_mfs_task d-flex align-items-center gap-3 py-2">
+                                                <input type="checkbox" class="form-check-input m-0 flex-shrink-0" t-att-checked="this.state.ticks[task.id] or false" t-on-change="(ev) => this.onTick(task, ev)"/>
+                                                <span class="flex-grow-1">
+                                                    <t t-out="task.name"/>
+                                                    <span class="d-block small text-muted"><t t-out="task.when"/><t t-if="task.product">. <t t-out="task.product"/></t></span>
+                                                </span>
+                                                <span t-if="task.late_since" class="badge text-bg-warning">Since <t t-out="task.late_since"/></span>
+                                                <span t-elif="task.left > 1" class="badge rounded-pill text-bg-light"><t t-out="task.left"/> left</span>
+                                            </label>
+                                            <details t-if="task.instructions" class="small pb-2 ps-5">
+                                                <summary>How to do it</summary>
+                                                <span class="o_mfs_pre" t-out="task.instructions"/>
+                                            </details>
+                                        </div>
+                                    </div>
+                                    <details t-if="this.otherTasks.length" class="mb-2 o_mfs_other">
+                                        <summary class="py-2">Another task that is not pending</summary>
+                                        <label t-foreach="this.otherTasks" t-as="task" t-key="task.id" class="o_mfs_task d-flex align-items-center gap-3 py-2 border-bottom">
+                                            <input type="checkbox" class="form-check-input m-0 flex-shrink-0" t-att-checked="this.state.ticks[task.id] or false" t-on-change="(ev) => this.onTick(task, ev)"/>
+                                            <span><t t-out="task.name"/><span class="d-block small text-muted"><t t-out="task.area"/>. <t t-out="task.when"/></span></span>
+                                        </label>
+                                    </details>
+                                    <button t-if="this.tickedIds.length" type="button" class="btn btn-primary btn-lg w-100 o_mfs_save_cleaning" t-att-disabled="this.state.saving" t-on-click="() => this.saveCleaning()" t-out="this.cleaningLabel"/>
+                                    <p t-elif="this.pendingAreas.length" class="small text-muted mb-0">Tick what is done and register it all at once.</p>
+                                    <div t-if="this.doneTasks.length" class="mt-3 small">
+                                        <strong>Done today</strong>
+                                        <div t-foreach="this.doneTasks" t-as="task" t-key="task.id" class="d-flex gap-2 py-1">
+                                            <span class="text-success fw-bold" aria-hidden="true">&#10003;</span>
+                                            <span class="flex-grow-1" t-out="task.name"/>
+                                            <span class="text-muted text-end" t-out="task.done.join(' / ')"/>
+                                        </div>
+                                    </div>
+                                </div>
+                            </section>
+
+                            <h2 class="h5 mb-2">Goods and incidents</h2>
+                            <section class="card">
+                                <div class="card-body d-grid gap-2">
+                                    <button type="button" class="btn btn-secondary btn-lg text-start o_mfs_reception" t-on-click="() => this.openForm('myndaris.food.reception')">Register goods received
+                                        <span t-if="this.state.board.receptions" class="badge rounded-pill text-bg-light ms-1"><t t-out="this.state.board.receptions"/> today</span>
+                                    </button>
+                                    <button type="button" class="btn btn-secondary btn-lg text-start" t-on-click="() => this.openForm('myndaris.food.incident')">Report an incident</button>
+                                    <div t-if="this.state.board.incidents.length" class="mt-2">
+                                        <strong class="small">Open incidents</strong>
+                                        <button t-foreach="this.state.board.incidents" t-as="incident" t-key="incident.id" type="button" class="btn btn-link d-block text-start px-0 py-2 border-bottom w-100 o_mfs_incident" t-on-click="() => this.openForm('myndaris.food.incident', incident.id)">
+                                            <span class="text-danger fw-bold" t-out="incident.date"/>&#160; <t t-out="incident.name"/>
+                                        </button>
+                                    </div>
+                                </div>
+                            </section>
+                        </div>
+                    </div>
+                </t>
+            </div>
+        </div>
+    </t>
+
+</templates>

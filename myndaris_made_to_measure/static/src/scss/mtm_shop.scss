@@ -1,0 +1,28 @@
+.o_mtm_priced .o_mtm_from,
+// The comparison price belongs to the lowest price of the product, not to the one of a size
+.o_mtm_priced .oe_compare_list_price,
+.o_mtm_error:empty,
+.o_mtm_extra_price:empty {
+    display: none;
+}
+
+.o_mtm_option {
+    border: 1px solid rgba($body-color, 0.45);
+    color: inherit;
+
+    &:hover {
+        border-color: currentColor;
+        color: inherit;
+    }
+
+    .o_mtm_extra:checked + & {
+        border-color: currentColor;
+        box-shadow: inset 0 0 0 1px currentColor;
+        font-weight: 600;
+    }
+
+    .o_mtm_extra:focus-visible + & {
+        outline: 2px solid currentColor;
+        outline-offset: 2px;
+    }
+}

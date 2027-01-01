@@ -1,0 +1,221 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_food_site_form" model="ir.ui.view">
+        <field name="name">myndaris.food.site.form</field>
+        <field name="model">myndaris.food.site</field>
+        <field name="arch" type="xml">
+            <form string="Premises">
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_open_today" type="object" class="oe_stat_button" icon="check_circle">
+                            <field name="pending_count" widget="statinfo" string="Pending today"/>
+                        </button>
+                        <button name="action_open_incidents" type="object" class="oe_stat_button" icon="warning">
+                            <field name="open_incident_count" widget="statinfo" string="Open incidents"/>
+                        </button>
+                    </div>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" placeholder="e.g. Restaurant, main street"/></h1>
+                    </div>
+                    <field name="active" invisible="1"/>
+                    <group>
+                        <group string="Premises">
+                            <field name="address"/>
+                            <field name="responsible_id" widget="many2one_avatar_user"/>
+                            <field name="tz" placeholder="The one of the person in charge"/>
+                            <field name="company_id" groups="base.group_multi_company" options="{'no_create': True}"/>
+                        </group>
+                        <group string="Reminder and records">
+                            <field name="reminder"/>
+                            <field name="reminder_time" widget="float_time" options="{'numeric': True}" invisible="not reminder"/>
+                            <field name="keep_months"/>
+                        </group>
+                    </group>
+                    <group>
+                        <group string="Opening days">
+                            <div colspan="2">
+                                <widget name="week_days"/>
+                                <div class="text-muted">On the days that you are closed, nothing is pending. A change also applies to the reports of past months: for holidays, use the closed dates.</div>
+                            </div>
+                        </group>
+                        <group string="End of the day">
+                            <field name="day_end" widget="float_time" options="{'numeric': True}"/>
+                            <div colspan="2" class="text-muted">If you close after midnight, write for example 05:00: until then, what you register still counts for the day before.</div>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Equipment and limits" name="equipment">
+                            <field name="equipment_ids" context="{'form_view_ref': 'myndaris_food_safety.view_food_equipment_form_in_site'}">
+                                <list>
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="name"/>
+                                    <field name="equipment_type"/>
+                                    <field name="limit_text"/>
+                                    <field name="frequency_text"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Cleaning plan" name="cleaning">
+                            <field name="area_ids">
+                                <list>
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="name" string="Area"/>
+                                    <field name="task_ids" widget="many2many_tags"/>
+                                </list>
+                                <form string="Area">
+                                    <group>
+                                        <field name="name"/>
+                                    </group>
+                                    <field name="task_ids">
+                                        <list editable="bottom">
+                                            <field name="sequence" widget="handle"/>
+                                            <field name="name"/>
+                                            <field name="frequency"/>
+                                            <field name="times_per_day" invisible="frequency != 'daily'"/>
+                                            <field name="weekday" invisible="frequency != 'weekly'" required="frequency == 'weekly'"/>
+                                            <field name="start_date" optional="hide"/>
+                                            <field name="product_used" optional="show"/>
+                                        </list>
+                                    </field>
+                                </form>
+                            </field>
+                        </page>
+                        <page string="Closed dates" name="closures">
+                            <p class="text-muted">Holidays and other dates on which you do not open. Nothing is pending on them, and the monthly report shows them as closed.</p>
+                            <field name="closure_ids">
+                                <list editable="bottom">
+                                    <field name="date_from"/>
+                                    <field name="date_to"/>
+                                    <field name="reason" placeholder="e.g. Summer holidays"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Allergen page" name="allergens">
+                            <p class="text-muted">A public page of your website with the allergens of your dishes. Print its QR code for the tables or the counter. Only the dishes with the allergens checked are shown.</p>
+                            <group>
+                                <group>
+                                    <field name="allergen_page"/>
+                                    <field name="website_id" groups="website.group_multi_website,base.group_multi_company" invisible="not allergen_page" options="{'no_create': True}"/>
+                                    <field name="allergen_credit" invisible="not allergen_page"/>
+                                </group>
+                                <div colspan="2" invisible="not allergen_page or not id or allergen_page_url" class="alert alert-warning" role="alert">Choose the website that shows the page: the company of these premises does not have its own.</div>
+                                <group invisible="not allergen_page or not id or not allergen_page_url">
+                                    <field name="allergen_page_url" widget="CopyClipboardChar"/>
+                                    <div colspan="2" class="d-flex gap-2">
+                                        <button name="action_open_allergen_page" type="object" string="Open the page" class="btn-secondary"/>
+                                        <button name="action_print_allergen_poster" type="object" string="Print the QR code" class="btn-secondary"/>
+                                    </div>
+                                </group>
+                            </group>
+                            <group invisible="not allergen_page">
+                                <field name="allergen_note" placeholder="If you have an allergy or an intolerance, tell our staff before you order. Traces of other allergens are always possible, because the dishes are prepared in the same kitchen."/>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_food_site_list" model="ir.ui.view">
+        <field name="name">myndaris.food.site.list</field>
+        <field name="model">myndaris.food.site</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="responsible_id" widget="many2one_avatar_user"/>
+                <field name="pending_count"/>
+                <field name="open_incident_count"/>
+                <field name="allergen_page"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_food_site_kanban" model="ir.ui.view">
+        <field name="name">myndaris.food.site.kanban</field>
+        <field name="model">myndaris.food.site</field>
+        <field name="arch" type="xml">
+            <kanban>
+                <templates>
+                    <t t-name="card">
+                        <div class="d-flex justify-content-between">
+                            <field name="name" class="fw-bold fs-5"/>
+                            <field name="responsible_id" widget="many2one_avatar_user"/>
+                        </div>
+                        <field name="address" class="text-muted"/>
+                        <footer>
+                            <span t-attf-class="badge rounded-pill #{record.pending_count.raw_value ? 'text-bg-warning' : 'text-bg-success'}"><field name="pending_count"/> pending today</span>
+                            <span t-if="record.open_incident_count.raw_value" class="badge rounded-pill text-bg-danger"><field name="open_incident_count"/> open incidents</span>
+                            <field name="activity_ids" widget="kanban_activity" class="ms-auto"/>
+                        </footer>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="view_food_site_search" model="ir.ui.view">
+        <field name="name">myndaris.food.site.search</field>
+        <field name="model">myndaris.food.site</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="responsible_id"/>
+                <filter name="archived" string="Archived" domain="[('active', '=', False)]"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_food_site" model="ir.actions.act_window">
+        <field name="name">Premises</field>
+        <field name="res_model">myndaris.food.site</field>
+        <field name="view_mode">kanban,list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Create your first premises</p>
+            <p>Each restaurant, shop or kitchen has its own equipment, cleaning plan and records. To open another one, duplicate the first: it copies the whole plan.</p>
+        </field>
+    </record>
+
+    <record id="view_food_staff_list" model="ir.ui.view">
+        <field name="name">myndaris.food.staff.list</field>
+        <field name="model">myndaris.food.staff</field>
+        <field name="arch" type="xml">
+            <list editable="bottom">
+                <field name="name"/>
+                <field name="site_ids" widget="many2many_tags" options="{'no_create': True}"/>
+                <field name="user_id" widget="many2one_avatar_user"/>
+                <field name="active" widget="boolean_toggle"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_food_staff_search" model="ir.ui.view">
+        <field name="name">myndaris.food.staff.search</field>
+        <field name="model">myndaris.food.staff</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="site_ids"/>
+                <filter name="archived" string="Archived" domain="[('active', '=', False)]"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_food_staff" model="ir.actions.act_window">
+        <field name="name">Staff</field>
+        <field name="res_model">myndaris.food.staff</field>
+        <field name="view_mode">list</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Add the people who fill in the records</p>
+            <p>With one shared phone or tablet, each person chooses their name on the Today screen. They do not need their own Odoo user.</p>
+        </field>
+    </record>
+
+</odoo>

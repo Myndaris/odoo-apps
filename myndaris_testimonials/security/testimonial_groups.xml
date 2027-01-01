@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="privilege_testimonial" model="res.groups.privilege">
+        <field name="name">Testimonials</field>
+        <field name="category_id" ref="base.module_category_website"/>
+    </record>
+
+    <record id="group_testimonial_user" model="res.groups">
+        <field name="name">Ask for Testimonials</field>
+        <field name="privilege_id" ref="privilege_testimonial"/>
+        <field name="sequence">10</field>
+        <field name="comment">Asks customers for testimonials and reads the ones that arrive.</field>
+    </record>
+
+    <record id="group_testimonial_manager" model="res.groups">
+        <field name="name">Review Testimonials</field>
+        <field name="privilege_id" ref="privilege_testimonial"/>
+        <field name="sequence">20</field>
+        <field name="implied_ids" eval="[(4, ref('group_testimonial_user'))]"/>
+        <field name="user_ids" eval="[(4, ref('base.user_root')), (4, ref('base.user_admin'))]"/>
+        <field name="comment">Also publishes, hides and answers the testimonials, and manages the tags.</field>
+    </record>
+
+</odoo>

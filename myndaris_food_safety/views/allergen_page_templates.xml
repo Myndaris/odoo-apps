@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <template id="allergen_page" name="Allergens of the Dishes">
+        <t t-call="website.layout" additional_title.translate="Allergens">
+            <div id="wrap" class="o_mfs_allergens">
+                <section class="container py-5">
+                    <h1>Allergens</h1>
+                    <p class="lead mb-2" t-out="food_site.name"/>
+                    <p t-if="food_site.allergen_note" class="o_mfs_note o_mfs_own_note" t-out="food_site.allergen_note"/>
+                    <p t-else="" class="o_mfs_note">If you have an allergy or an intolerance, tell our staff before you order. Traces of other allergens are always possible, because the dishes are prepared in the same kitchen.</p>
+
+                    <t t-if="dishes">
+                        <form method="get" t-att-action="food_site._get_allergen_path()" class="o_mfs_filter my-4" role="search">
+                            <fieldset>
+                                <legend class="h5">Show only dishes without</legend>
+                                <div class="d-flex flex-wrap gap-2">
+                                    <div t-foreach="allergens" t-as="allergen" class="o_mfs_chip">
+                                        <input type="checkbox" class="btn-check" name="without" autocomplete="off"
+                                               t-attf-id="o_mfs_without_#{allergen.id}" t-att-value="allergen.id" t-att-data-name="allergen.name"
+                                               t-att-checked="'checked' if allergen in without else None"/>
+                                        <label class="btn d-flex align-items-center gap-2" t-attf-for="o_mfs_without_#{allergen.id}">
+                                            <img t-att-src="allergen._get_icon_url()" alt="" width="24" height="24" loading="lazy"/>
+                                            <t t-out="allergen.name"/>
+                                        </label>
+                                    </div>
+                                </div>
+                            </fieldset>
+                            <div class="d-flex flex-wrap align-items-center gap-3 mt-3">
+                                <noscript><button type="submit" class="btn btn-primary">Apply</button></noscript>
+                                <a t-att-href="food_site._get_allergen_path()" t-attf-class="o_mfs_show_all #{'' if without else 'd-none'}">Show all the dishes</a>
+                            </div>
+                        </form>
+
+                        <div aria-live="polite">
+                            <div t-attf-class="alert alert-info o_mfs_notice #{'' if without else 'd-none'}" role="status">
+                                <strong>Hidden dishes: <span class="o_mfs_hidden_count" t-out="len(hidden)"/>.</strong> They contain, or may contain traces of: <span class="o_mfs_hidden_names" t-out="', '.join(without.mapped('name'))"/>. Even so, tell our staff about your allergy before you order.
+                            </div>
+                            <p t-attf-class="o_mfs_none #{'d-none' if dishes - hidden else ''}">No dish fits your choice. Ask our staff: they may be able to prepare something for you.</p>
+                        </div>
+                    </t>
+                    <p t-else="" class="mt-4">We are preparing this information. Please ask our staff about the allergens of our dishes.</p>
+
+                    <div t-foreach="dish_groups" t-as="group" t-attf-class="o_mfs_group #{'' if group[1] - hidden else 'd-none'}">
+                        <h2 t-if="group[0]" class="h3 mt-4 mb-3" t-out="group[0]"/>
+                        <h2 t-elif="group_size > 1" class="h3 mt-4 mb-3">Other dishes</h2>
+                        <div class="row g-3">
+                            <div t-foreach="group[1]" t-as="dish" t-attf-class="col-md-6 o_mfs_item #{'d-none' if dish in hidden else ''}" t-att-data-allergens="' '.join(str(i) for i in (dish.allergen_ids | dish.trace_ids).ids)">
+                                <article class="card h-100 o_mfs_dish">
+                                    <div class="card-body">
+                                        <h3 class="h5 mb-1" t-out="dish.name"/>
+                                        <p t-if="dish.description" class="mb-2 opacity-75" t-out="dish.description"/>
+                                        <t t-if="dish.allergen_ids">
+                                            <p class="small fw-bold mb-1">Contains</p>
+                                            <ul class="list-unstyled d-flex flex-wrap gap-2 mb-2">
+                                                <li t-foreach="dish.allergen_ids.sorted()" t-as="allergen" class="o_mfs_tag">
+                                                    <img t-att-src="allergen._get_icon_url()" alt="" width="28" height="28" loading="lazy"/>
+                                                    <span t-out="allergen.name"/>
+                                                </li>
+                                            </ul>
+                                        </t>
+                                        <p t-else="" class="mb-2">Without any of the <t t-out="len(allergens)"/> allergens as an ingredient.</p>
+                                        <p t-if="dish.trace_ids" class="small mb-0"><strong>May contain traces of:</strong> <t t-out="', '.join(dish.trace_ids.sorted().mapped('name'))"/>.</p>
+                                    </div>
+                                </article>
+                            </div>
+                        </div>
+                    </div>
+
+                    <p t-if="last_check" class="small mt-4 mb-0">Last check of this information: <t t-out="last_check" t-options="{'widget': 'date'}"/>.</p>
+                    <p t-if="food_site.allergen_credit" class="small mt-3 mb-0 o_mfs_credit" t-translation="off"><a href="https://myndaris.com/" target="_blank" rel="nofollow noopener">Powered by Myndaris</a></p>
+                </section>
+            </div>
+        </t>
+    </template>
+
+    <template id="allergen_sites" name="Allergens: Choose the Premises">
+        <t t-call="website.layout" additional_title.translate="Allergens">
+            <div id="wrap" class="o_mfs_allergens">
+                <section class="container py-5">
+                    <h1>Allergens</h1>
+                    <p class="lead">Where are you going to eat?</p>
+                    <div class="list-group">
+                        <a t-foreach="food_sites" t-as="food_site" t-att-href="food_site._get_allergen_path()" class="list-group-item list-group-item-action py-3">
+                            <strong t-out="food_site.name"/>
+                            <span t-if="food_site.address" class="d-block small" t-out="food_site.address"/>
+                        </a>
+                    </div>
+                </section>
+            </div>
+        </t>
+    </template>
+
+</odoo>

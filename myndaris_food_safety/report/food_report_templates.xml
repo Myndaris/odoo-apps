@@ -1,0 +1,198 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <template id="report_food_style">
+        <style>
+            .o_mfs_report { font-size: 11px; color: #1f2a2e; }
+            .o_mfs_report h1 { font-size: 22px; margin: 0; font-weight: 600; }
+            .o_mfs_report h2 { font-size: 15px; margin: 18px 0 6px 0; font-weight: 600; color: #0e5f56; page-break-inside: avoid; }
+            /* Room for the first rows: a title is never left alone at the end of a page */
+            .o_mfs_report h2:after { content: ""; display: block; height: 90px; margin-bottom: -90px; }
+            .o_mfs_report table { width: 100%; border-collapse: collapse; }
+            .o_mfs_report thead { display: table-header-group; }
+            .o_mfs_report tr { page-break-inside: avoid; }
+            .o_mfs_report .o_mfs_plain, .o_mfs_report .o_mfs_plain tbody, .o_mfs_report .o_mfs_plain tr { border: 0 none; }
+            .o_mfs_report th, .o_mfs_report td { border: 1px solid #b9c7c3; padding: 2px 4px; vertical-align: top; }
+            .o_mfs_report th { background: #e8f1ef; font-weight: 600; text-align: left; }
+            .o_mfs_report .o_mfs_limit { font-weight: 400; color: #44585f; }
+            .o_mfs_report .o_mfs_wrong { background: #f9dcd9; font-weight: 700; color: #8c1d13; }
+            .o_mfs_report .o_mfs_closed { background: #f0f0f0; color: #5f6b70; }
+            .o_mfs_report .o_mfs_who { color: #44585f; }
+            .o_mfs_report .o_mfs_missing { color: #8c1d13; }
+            .o_mfs_report .o_mfs_void td { color: #5f6b70; text-decoration: line-through; }
+            .o_mfs_report .o_mfs_void td.o_mfs_status { text-decoration: none; }
+            .o_mfs_report .o_mfs_text { white-space: pre-line; }
+            .o_mfs_report .o_mfs_page { page-break-before: always; }
+            .o_mfs_report .o_mfs_days td { padding: 0 4px; font-size: 10px; line-height: 1.45; }
+            .o_mfs_report .o_mfs_matrix { table-layout: fixed; }
+            .o_mfs_report .o_mfs_matrix th, .o_mfs_report .o_mfs_matrix td { padding: 1px; text-align: center; font-size: 9px; line-height: 1.15; }
+            .o_mfs_report .o_mfs_matrix .o_mfs_task { text-align: left; padding: 2px 4px; font-size: 10px; }
+            .o_mfs_report .o_mfs_summary td { border: 0; padding: 0 8px 0 0; width: 16%; }
+            .o_mfs_report .o_mfs_box { border: 1px solid #b9c7c3; border-radius: 4px; padding: 5px 9px; }
+            .o_mfs_report .o_mfs_box b { font-size: 18px; display: block; }
+            .o_mfs_report .o_mfs_sign td { border: 0; padding-top: 34px; width: 33%; }
+        </style>
+    </template>
+
+    <template id="report_food_month">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-set="data" t-value="doc._get_report_data()"/>
+                <t t-set="company" t-value="data['company'].sudo()"/>
+                <t t-call="web.internal_layout">
+                    <div class="page o_mfs_report">
+                        <t t-call="myndaris_food_safety.report_food_style"/>
+                        <t t-call="myndaris_food_safety.report_food_month_body"/>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+
+    <template id="report_food_month_body">
+        <h1>Food safety records: <t t-out="data['title']"/></h1>
+        <p style="margin: 4px 0 8px 0;">
+            <strong t-out="data['site'].name"/><t t-if="data['site'].address">, <t t-out="data['site'].address"/></t>
+            <t t-if="company.vat or company.name != data['site'].name"><br/><t t-out="company.name"/><t t-if="company.vat">, <t t-out="company.vat"/></t></t>
+            <br/>Period: <t t-out="data['period']"/>. Printed on <t t-out="data['printed']"/>.
+        </p>
+        <table class="o_mfs_summary o_mfs_plain">
+            <tr>
+                <td t-foreach="data['summary']" t-as="box"><div class="o_mfs_box"><b t-out="box[1]"/><t t-out="box[0]"/></div></td>
+            </tr>
+        </table>
+        <p style="margin: 8px 0 0 0;">The plan, the limits and the frequencies are decided by the business. Marks: <strong>*</strong> corrected record (see the list of corrections), <strong>+</strong> typed in more than one hour later, <strong>1/2</strong> done once instead of twice.
+            <t t-if="data['initials']"><br/>Initials: <t t-foreach="data['initials']" t-as="person"><strong t-out="person[0]"/> <t t-out="person[1]"/><t t-if="not person_last">, </t></t>.</t>
+        </p>
+
+        <t t-foreach="data['tables']" t-as="table">
+            <h2 t-attf-class="#{'' if table_first else 'o_mfs_page'}">Temperatures</h2>
+            <table class="o_mfs_days">
+                <thead>
+                    <tr>
+                        <th style="width: 52px;">Day</th>
+                        <th t-foreach="table['equipment']" t-as="item">
+                            <t t-out="item.name"/><br/>
+                            <span class="o_mfs_limit"><t t-out="item.limit_text"/>. <t t-out="item.frequency_text"/></span>
+                        </th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr t-foreach="table['rows']" t-as="row" t-att-class="None if row['day']['open'] else 'o_mfs_closed'">
+                        <td><strong t-out="row['day']['number']"/> <t t-out="row['day']['weekday']"/></td>
+                        <td t-foreach="row['cells']" t-as="cell">
+                            <t t-foreach="cell['readings']" t-as="reading">
+                                <span t-att-class="'o_mfs_wrong' if reading['wrong'] else None"><strong t-out="reading['value']"/></span><t t-if="reading['corrected']">*</t><t t-if="reading['late']">+</t>
+                                <span class="o_mfs_who"><t t-out="reading['time']"/> <t t-out="reading['who']"/></span><t t-if="not reading_last">&#160;&#160; </t>
+                            </t>
+                            <t t-if="not cell['readings'] and not row['day']['open']">Closed</t>
+                            <span t-if="cell['missing']" class="o_mfs_missing">
+                                <t t-if="cell['readings']"><t t-out="cell['missing'][0]"/>/<t t-out="cell['missing'][1]"/></t>
+                                <t t-else="">No record</t>
+                            </span>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </t>
+
+        <t t-if="data['areas']">
+            <h2 class="o_mfs_page">Cleaning</h2>
+            <table class="o_mfs_matrix">
+                <thead>
+                    <tr>
+                        <th class="o_mfs_task" style="width: 185px;">Task</th>
+                        <th t-foreach="data['days']" t-as="day" t-att-class="None if day['open'] else 'o_mfs_closed'"><t t-out="day['number']"/><br/><t t-out="day['weekday']"/></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <t t-foreach="data['areas']" t-as="area">
+                        <tr><th class="o_mfs_task" t-att-colspan="len(data['days']) + 1" t-out="area['name']"/></tr>
+                        <tr t-foreach="area['tasks']" t-as="task">
+                            <td class="o_mfs_task"><t t-out="task['name']"/><br/><span class="o_mfs_who" t-out="task['when']"/></td>
+                            <td t-foreach="task['cells']" t-as="cell" t-att-class="None if data['days'][cell_index]['open'] else 'o_mfs_closed'">
+                                <t t-foreach="cell['cleanings']" t-as="done"><strong t-out="done['who']"/><t t-out="done['mark']"/><br/><t t-out="done['time']"/><br t-if="not done_last"/></t>
+                                <div t-if="cell['missing']" class="o_mfs_missing"><t t-out="cell['missing'][0]"/>/<t t-out="cell['missing'][1]"/></div>
+                            </td>
+                        </tr>
+                    </t>
+                </tbody>
+            </table>
+        </t>
+
+        <h2>Goods received</h2>
+        <p t-if="not data['receptions']">Nothing registered in this month.</p>
+        <table t-else="">
+            <thead>
+                <tr>
+                    <th>Date</th><th>Goods</th><th>Supplier</th><th>Delivery note</th><th>Batch</th><th>Use-by date</th>
+                    <th>Temperature</th><th>Packaging</th><th>Labelling</th><th>Decision</th><th>Done by</th>
+                </tr>
+            </thead>
+            <tbody>
+                <t t-foreach="data['receptions']" t-as="reception">
+                    <tr>
+                        <td><t t-out="doc._format(reception.date)"/><t t-if="reception.is_corrected">*</t><t t-if="reception.is_late">+</t></td>
+                        <td><t t-out="reception.product_name"/><t t-if="reception.quantity"> (<t t-out="reception.quantity"/>)</t></td>
+                        <td><t t-out="reception.supplier_name"/></td>
+                        <td><t t-out="reception.delivery_note"/></td>
+                        <td><t t-out="reception.lot"/></td>
+                        <td t-att-class="'o_mfs_wrong' if reception.is_expired else None"><span t-field="reception.expiry_date"/></td>
+                        <td t-att-class="'o_mfs_wrong' if reception.is_temperature_wrong else None">
+                            <t t-if="reception.has_temperature"><t t-out="reception._get_temperature_text()"/> <span class="o_mfs_limit">(<t t-out="reception.limit_text"/>)</span></t>
+                        </td>
+                        <td t-att-class="'o_mfs_wrong' if reception.packaging == 'bad' else None"><span t-field="reception.packaging"/></td>
+                        <td t-att-class="'o_mfs_wrong' if reception.labelling == 'bad' else None"><span t-field="reception.labelling"/></td>
+                        <td><span t-field="reception.decision"/></td>
+                        <td><t t-out="reception.done_by"/></td>
+                    </tr>
+                </t>
+            </tbody>
+        </table>
+
+        <h2>Incidents and corrective actions</h2>
+        <p t-if="not data['incidents']">No incidents in this month.</p>
+        <table t-else="">
+            <thead>
+                <tr><th style="width: 95px;">Date</th><th>What happened</th><th>Corrective action</th><th>Registered by</th><th>Status</th></tr>
+            </thead>
+            <tbody>
+                <tr t-foreach="data['incidents']" t-as="incident" t-att-class="'o_mfs_void' if incident.is_void else None">
+                    <td><t t-out="doc._format(incident.date)"/><t t-if="incident.is_corrected">*</t></td>
+                    <td><t t-out="incident.name"/><div t-if="incident.description" class="o_mfs_text" t-out="incident.description"/></td>
+                    <td class="o_mfs_text"><t t-out="incident.corrective_action"/></td>
+                    <td><t t-out="incident.done_by"/></td>
+                    <td class="o_mfs_status">
+                        <t t-if="incident.is_void">Registered by mistake</t>
+                        <t t-elif="incident.state == 'closed'">Closed on <t t-out="doc._format(incident.closed_date)"/>, checked by <t t-out="incident.closed_by_id.sudo().name"/></t>
+                        <strong t-else="">Open</strong>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h2>Corrections</h2>
+        <p t-if="not data['corrections']">No record has been corrected.</p>
+        <table t-else="">
+            <thead>
+                <tr><th style="width: 95px;">Corrected on</th><th>Record</th><th>Data</th><th>Before</th><th>After</th><th>Reason</th><th>Corrected by</th></tr>
+            </thead>
+            <tbody>
+                <tr t-foreach="data['corrections']" t-as="correction">
+                    <td><t t-out="doc._format(correction.create_date)"/></td>
+                    <td><t t-out="correction.record_name"/> (<t t-out="doc._format(correction.record_date)"/>)</td>
+                    <td><t t-out="correction.field_label"/></td>
+                    <td><t t-out="correction.old_value"/></td>
+                    <td><t t-out="correction.new_value"/></td>
+                    <td><t t-out="correction.reason"/></td>
+                    <td><t t-out="correction.user_id.sudo().name"/></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <table class="o_mfs_sign o_mfs_plain">
+            <tr><td>Reviewed by: ______________________________</td><td>Date: ____________________</td><td>Signature: ______________________________</td></tr>
+        </table>
+    </template>
+
+</odoo>

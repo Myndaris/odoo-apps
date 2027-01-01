@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_food_equipment_form" model="ir.ui.view">
+        <field name="name">myndaris.food.equipment.form</field>
+        <field name="model">myndaris.food.equipment</field>
+        <field name="arch" type="xml">
+            <form string="Equipment">
+                <field name="id" invisible="1"/>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_open_readings" type="object" class="oe_stat_button" icon="area_chart" string="Graph" invisible="not id"/>
+                    </div>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" placeholder="e.g. Vegetable fridge"/></h1>
+                    </div>
+                    <field name="active" invisible="1"/>
+                    <group>
+                        <group string="Limits">
+                            <field name="equipment_type"/>
+                            <field name="unit"/>
+                            <field name="limit_type"/>
+                            <field name="limit_min" invisible="limit_type == 'max'"/>
+                            <field name="limit_max" invisible="limit_type == 'min'"/>
+                            <div colspan="2" class="text-muted">The suggested limits are only a starting point. Write the ones of your own food safety plan.</div>
+                        </group>
+                        <group string="When to check it">
+                            <field name="frequency"/>
+                            <field name="times_per_day" invisible="frequency != 'daily'"/>
+                            <field name="weekday" invisible="frequency != 'weekly'" required="frequency == 'weekly'"/>
+                            <field name="start_date" invisible="frequency == 'manual'"/>
+                            <field name="site_id" options="{'no_create': True}"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="instructions" placeholder="e.g. Leave the thermometer inside, away from the door."/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Inside the form of the premises, which may not be saved yet: nobody has to choose them -->
+    <record id="view_food_equipment_form_in_site" model="ir.ui.view">
+        <field name="name">myndaris.food.equipment.form.in.site</field>
+        <field name="model">myndaris.food.equipment</field>
+        <field name="inherit_id" ref="view_food_equipment_form"/>
+        <field name="mode">primary</field>
+        <field name="priority">50</field>
+        <field name="arch" type="xml">
+            <div name="button_box" position="replace"/>
+            <field name="site_id" position="replace"/>
+        </field>
+    </record>
+
+    <record id="view_food_equipment_list" model="ir.ui.view">
+        <field name="name">myndaris.food.equipment.list</field>
+        <field name="model">myndaris.food.equipment</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="equipment_type"/>
+                <field name="limit_text"/>
+                <field name="frequency_text"/>
+                <field name="site_id"/>
+                <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_food_equipment_search" model="ir.ui.view">
+        <field name="name">myndaris.food.equipment.search</field>
+        <field name="model">myndaris.food.equipment</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="site_id"/>
+                <filter name="archived" string="Archived" domain="[('active', '=', False)]"/>
+                <group>
+                    <filter name="group_site" string="Premises" context="{'group_by': 'site_id'}"/>
+                    <filter name="group_type" string="Type" context="{'group_by': 'equipment_type'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_food_equipment" model="ir.actions.act_window">
+        <field name="name">Equipment and Limits</field>
+        <field name="res_model">myndaris.food.equipment</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Create your first fridge or freezer</p>
+            <p>Each piece of equipment has its limits and how often you check it. It will appear on the Today screen.</p>
+        </field>
+    </record>
+
+</odoo>

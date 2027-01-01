@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+<t t-name="myndaris_testimonials.TestimonialsOption">
+    <BuilderRow label.translate="Design">
+        <BuilderSelect dataAttributeAction="'design'" preview="false" id="'myndaris_testimonials_design_opt'">
+            <BuilderSelectItem dataAttributeActionValue="'cards'">Cards</BuilderSelectItem>
+            <BuilderSelectItem dataAttributeActionValue="'wall'">Wall</BuilderSelectItem>
+            <BuilderSelectItem dataAttributeActionValue="'slider'">Slider</BuilderSelectItem>
+            <BuilderSelectItem dataAttributeActionValue="'quote'">Large quote</BuilderSelectItem>
+            <BuilderSelectItem dataAttributeActionValue="'badge'">Average badge</BuilderSelectItem>
+        </BuilderSelect>
+    </BuilderRow>
+    <BuilderRow label.translate="Tags" tooltip.translate="Without tags, it shows all the published ones" preview="false">
+        <BuilderMany2Many model="'myndaris.testimonial.tag'" limit="10" dataAttributeAction="'tagIds'"/>
+    </BuilderRow>
+    <BuilderRow label.translate="How many">
+        <BuilderSelect dataAttributeAction="'limit'" preview="false">
+            <BuilderSelectItem dataAttributeActionValue="'3'">3</BuilderSelectItem>
+            <BuilderSelectItem dataAttributeActionValue="'4'">4</BuilderSelectItem>
+            <BuilderSelectItem dataAttributeActionValue="'6'">6</BuilderSelectItem>
+            <BuilderSelectItem dataAttributeActionValue="'9'">9</BuilderSelectItem>
+            <BuilderSelectItem dataAttributeActionValue="'12'">12</BuilderSelectItem>
+            <BuilderSelectItem dataAttributeActionValue="'24'">24</BuilderSelectItem>
+        </BuilderSelect>
+    </BuilderRow>
+    <BuilderRow label.translate="Order">
+        <BuilderSelect dataAttributeAction="'order'" preview="false">
+            <BuilderSelectItem dataAttributeActionValue="'chosen'">As in Odoo</BuilderSelectItem>
+            <BuilderSelectItem dataAttributeActionValue="'newest'">Newest first</BuilderSelectItem>
+        </BuilderSelect>
+    </BuilderRow>
+</t>
+
+<t t-inherit="website.BuilderOptions" t-inherit-mode="extension">
+    <xpath expr="//t[@id='snippet_specific_options']" position="after">
+        <myndaris_testimonials_option
+            template="myndaris_testimonials.TestimonialsOption"
+            selector=".s_myndaris_testimonials"/>
+    </xpath>
+</t>
+
+</templates>

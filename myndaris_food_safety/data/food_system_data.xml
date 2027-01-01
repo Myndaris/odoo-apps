@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+
+    <record id="mail_activity_type_reminder" model="mail.activity.type">
+        <field name="name">Food safety reminder</field>
+        <field name="summary">Pending food safety checks</field>
+        <field name="icon">check</field>
+        <field name="res_model">myndaris.food.site</field>
+        <field name="sequence">90</field>
+    </record>
+
+    <record id="mail_activity_type_incident" model="mail.activity.type">
+        <field name="name">Food safety incident</field>
+        <field name="summary">Check the incident and close it</field>
+        <field name="icon">warning</field>
+        <field name="res_model">myndaris.food.incident</field>
+        <field name="sequence">91</field>
+    </record>
+
+    <record id="ir_cron_reminders" model="ir.cron">
+        <field name="name">Food Safety: daily reminder of pending checks</field>
+        <field name="model_id" ref="model_myndaris_food_site"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_send_reminders()</field>
+        <field name="interval_number">30</field>
+        <field name="interval_type">minutes</field>
+    </record>
+
+    <record id="ir_cron_delete_old" model="ir.cron">
+        <field name="name">Food Safety: delete old records</field>
+        <field name="model_id" ref="model_myndaris_food_site"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_delete_old_records()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+    </record>
+
+    <record id="paperformat_landscape" model="report.paperformat">
+        <field name="name">Food Safety: A4 landscape</field>
+        <field name="format">A4</field>
+        <field name="orientation">Landscape</field>
+        <field name="margin_top">14</field>
+        <field name="margin_bottom">10</field>
+        <field name="margin_left">8</field>
+        <field name="margin_right">8</field>
+        <field name="header_spacing">8</field>
+        <field name="dpi">90</field>
+    </record>
+
+    <record id="paperformat_poster" model="report.paperformat">
+        <field name="name">Food Safety: A4 poster</field>
+        <field name="format">A4</field>
+        <field name="orientation">Portrait</field>
+        <field name="margin_top">10</field>
+        <field name="margin_bottom">10</field>
+        <field name="margin_left">10</field>
+        <field name="margin_right">10</field>
+        <field name="header_spacing">0</field>
+        <field name="dpi">90</field>
+    </record>
+
+</odoo>

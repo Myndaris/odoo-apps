@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="action_report_sample" model="ir.actions.report">
+        <field name="name">PDF Print Checkup: Test Page</field>
+        <field name="model">myndaris.pdf.checkup</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">myndaris_pdf_checkup.report_sample</field>
+    </record>
+
+    <template id="report_sample">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <div class="h2 mt-4">Test document</div>
+                        <p>If you see columns, colors, your font and the drawing below, your invoices and quotations are printed as they should.</p>
+                        <table class="o_main_table table table-borderless mt-4">
+                            <thead>
+                                <tr>
+                                    <th class="text-start">Description</th>
+                                    <th class="text-end">Quantity</th>
+                                    <th class="text-end">Price</th>
+                                    <th class="text-end">Amount</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Styles: this table has its columns aligned</td>
+                                    <td class="text-end">2.00</td>
+                                    <td class="text-end">15.00</td>
+                                    <td class="text-end">30.00</td>
+                                </tr>
+                                <tr>
+                                    <td>Characters: á é í ó ú ü ñ ç ø ß € £</td>
+                                    <td class="text-end">1.00</td>
+                                    <td class="text-end">45.50</td>
+                                    <td class="text-end">45.50</td>
+                                </tr>
+                                <tr>
+                                    <td>Font: the one of your document layout</td>
+                                    <td class="text-end">3.00</td>
+                                    <td class="text-end">8.00</td>
+                                    <td class="text-end">24.00</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <div class="row">
+                            <div class="col-6">
+                                <img src="/myndaris_pdf_checkup/static/src/img/test_image.png" alt="The images do not load" style="width: 230px;"/>
+                            </div>
+                            <div class="col-6">
+                                <table class="o_total_table table table-borderless">
+                                    <tr class="o_total">
+                                        <td><strong>Total</strong></td>
+                                        <td class="text-end"><strong>99.50</strong></td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+
+</odoo>

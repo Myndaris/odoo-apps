@@ -1,0 +1,8 @@
+id,name,model_id,group_id/id,operation,domain
+access_mtm_choice_user,Made to measure: users read the choices,myndaris.mtm.choice,base.group_user,r,
+access_mtm_choice_manager,Made to measure: sales managers edit the choices,myndaris.mtm.choice,sales_team.group_sale_manager,crud,
+access_mtm_choice_product_manager,Made to measure: product managers edit the choices,myndaris.mtm.choice,product.group_product_manager,crud,
+access_mtm_extra_user,Made to measure: users read the extras,myndaris.mtm.extra,base.group_user,r,
+access_mtm_extra_manager,Made to measure: sales managers edit the extras,myndaris.mtm.extra,sales_team.group_sale_manager,crud,
+access_mtm_extra_product_manager,Made to measure: product managers edit the extras,myndaris.mtm.extra,product.group_product_manager,crud,
+mtm_extra_rule_company,Made to measure: extras of the products of the company,myndaris.mtm.extra,,crud,"['|', ('product_tmpl_id.company_id', '=', False), ('product_tmpl_id.company_id', 'parent_of', company_ids)]"

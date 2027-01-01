@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="myndaris_made_to_measure.MtmTryPrice">
+        <button type="button" class="o_mtm_try btn btn-secondary mt-2" t-on-click="() => this.onClick()">
+            <i class="oi me-1" data-icon="calculate" aria-hidden="true"/>Try a size
+        </button>
+    </t>
+
+</templates>

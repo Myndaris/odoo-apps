@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="myndaris_made_to_measure.MtmPriceTable">
+        <div class="o_mtm_price_table" t-ref="this.root">
+            <div t-if="!this.props.readonly" class="d-flex flex-wrap gap-2 mb-2">
+                <button type="button" class="o_mtm_paste btn btn-secondary" t-on-click="() => this.togglePasting()" t-att-aria-expanded="this.state.isPasting ? 'true' : 'false'">
+                    <i class="oi me-1" data-icon="assignment" aria-hidden="true"/>Paste from a spreadsheet
+                </button>
+                <button t-if="!this.table.widths.length" type="button" class="o_mtm_start btn btn-secondary" t-on-click="() => this.startTable()">Write it here</button>
+                <t t-else="">
+                    <button type="button" class="btn btn-secondary" t-on-click="() => this.addStep('widths')">Add a width</button>
+                    <button type="button" class="btn btn-secondary" t-on-click="() => this.addStep('heights')">Add a height</button>
+                    <button type="button" class="btn btn-secondary" t-on-click="() => this.swapTable()">Swap widths and heights</button>
+                </t>
+            </div>
+            <div t-if="this.state.isPasting" class="border rounded p-3 mb-3">
+                <label class="form-label" for="mtm_paste_area">
+                    Copy the whole table in your spreadsheet, with the widths in the first row and the heights in the first column, and paste it here.
+                </label>
+                <textarea id="mtm_paste_area" class="form-control font-monospace" rows="6" t-ref="this.pasteArea"/>
+                <div t-if="this.state.error" class="text-danger mt-1" role="alert" t-out="this.state.error"/>
+                <div class="d-flex gap-2 mt-2">
+                    <button type="button" class="o_mtm_apply_paste btn btn-primary" t-on-click="() => this.applyPaste()">Use this table</button>
+                    <button type="button" class="btn btn-secondary" t-on-click="() => this.togglePasting()">Cancel</button>
+                </div>
+            </div>
+            <p t-if="!this.table.widths.length and !this.state.isPasting" class="text-muted">
+                There are no prices yet. Paste your price list from a spreadsheet or write it here.
+            </p>
+            <div t-if="this.table.widths.length" class="o_mtm_grid table-responsive border rounded">
+                <table class="table table-sm mb-0 align-middle">
+                    <thead>
+                        <tr>
+                            <th class="o_mtm_corner small text-muted fw-normal" scope="col">
+                                <t t-out="this.heightLabel"/> \ <t t-out="this.widthLabel"/> (<t t-out="this.unit"/>)
+                            </th>
+                            <th t-foreach="this.table.widths" t-as="width" t-key="width" scope="col">
+                                <span t-if="this.props.readonly" t-out="this.format(width)"/>
+                                <div t-else="" class="d-flex align-items-center">
+                                    <input
+                                        type="text"
+                                        inputmode="decimal"
+                                        class="form-control form-control-sm text-end fw-bold"
+                                        t-att-value="this.format(width)"
+                                        t-attf-aria-label="{{this.widthLabel}} {{width_index + 1}}"
+                                        t-on-change="(ev) => this.onStepChange('widths', width_index, ev)"
+                                    />
+                                    <button
+                                        type="button"
+                                        class="btn btn-link btn-sm text-muted px-1 oi"
+                                        data-icon="close"
+                                        tabindex="-1"
+                                        aria-label="Remove this width"
+                                        data-tooltip="Remove this width"
+                                        t-on-click="() => this.removeStep('widths', width_index)"
+                                    />
+                                </div>
+                            </th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr t-foreach="this.table.heights" t-as="height" t-key="height">
+                            <th scope="row">
+                                <span t-if="this.props.readonly" t-out="this.format(height)"/>
+                                <div t-else="" class="d-flex align-items-center">
+                                    <input
+                                        type="text"
+                                        inputmode="decimal"
+                                        class="form-control form-control-sm text-end fw-bold"
+                                        t-att-value="this.format(height)"
+                                        t-attf-aria-label="{{this.heightLabel}} {{height_index + 1}}"
+                                        t-on-change="(ev) => this.onStepChange('heights', height_index, ev)"
+                                    />
+                                    <button
+                                        type="button"
+                                        class="btn btn-link btn-sm text-muted px-1 oi"
+                                        data-icon="close"
+                                        tabindex="-1"
+                                        aria-label="Remove this height"
+                                        data-tooltip="Remove this height"
+                                        t-on-click="() => this.removeStep('heights', height_index)"
+                                    />
+                                </div>
+                            </th>
+                            <td t-foreach="this.table.widths" t-as="width" t-key="width" class="text-end">
+                                <span t-if="this.props.readonly" t-out="this.format(this.table.prices[height_index][width_index])"/>
+                                <input
+                                    t-else=""
+                                    type="text"
+                                    inputmode="decimal"
+                                    class="form-control form-control-sm text-end"
+                                    placeholder="–"
+                                    t-att-data-cell="height_index + '-' + width_index"
+                                    t-att-value="this.format(this.table.prices[height_index][width_index])"
+                                    t-attf-aria-label="{{this.widthLabel}} {{this.format(width)}}, {{this.heightLabel}} {{this.format(height)}}"
+                                    t-on-change="(ev) => this.onPriceChange(height_index, width_index, ev)"
+                                    t-on-keydown="(ev) => this.onKeydown(height_index, width_index, ev)"
+                                    t-on-paste="(ev) => this.onPaste(height_index, width_index, ev)"
+                                />
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <p t-if="this.table.widths.length" class="text-muted small mt-2 mb-0">
+                Each price covers the pieces up to that width and that height. An empty price means that the size is not made.
+            </p>
+        </div>
+    </t>
+
+</templates>

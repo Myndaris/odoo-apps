@@ -1,0 +1,49 @@
+.o_mtm_price_table {
+    .o_mtm_grid {
+        max-height: 60vh;
+        overflow: auto;
+    }
+
+    th,
+    td {
+        min-width: 6.5rem;
+        padding: 0.15rem 0.25rem;
+    }
+
+    thead th,
+    tbody th {
+        position: sticky;
+        background-color: $o-view-background-color;
+    }
+
+    thead th {
+        top: 0;
+        z-index: 1;
+    }
+
+    tbody th,
+    .o_mtm_corner {
+        left: 0;
+    }
+
+    .o_mtm_corner {
+        z-index: 2;
+        white-space: nowrap;
+    }
+
+    .form-control {
+        min-width: 4.5rem;
+    }
+}
+
+.o_mtm_dialog {
+    .btn-check:checked + .btn {
+        border-color: currentColor;
+        box-shadow: inset 0 0 0 1px currentColor;
+        font-weight: 600;
+    }
+
+    .o_mtm_quote {
+        background-color: $o-gray-100;
+    }
+}

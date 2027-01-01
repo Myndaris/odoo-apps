@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="reply_view_list" model="ir.ui.view">
+        <field name="name">myndaris.form.inbox.reply.list</field>
+        <field name="model">myndaris.form.inbox.reply</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="subject"/>
+                <field name="include_copy" widget="boolean_toggle"/>
+                <field name="company_id" groups="base.group_multi_company" optional="show" placeholder="All the companies"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="reply_view_form" model="ir.ui.view">
+        <field name="name">myndaris.form.inbox.reply.form</field>
+        <field name="model">myndaris.form.inbox.reply</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_send_test" type="object" string="Send me a test"/>
+                </header>
+                <sheet>
+                    <div class="oe_title mb-3">
+                        <label for="name"/>
+                        <h1><field name="name" placeholder="e.g. Quote requests"/></h1>
+                    </div>
+                    <group>
+                        <field name="subject" placeholder="e.g. We have received your message"/>
+                        <field name="company_id" groups="base.group_multi_company" placeholder="All the companies"/>
+                    </group>
+                    <separator string="Text"/>
+                    <field name="body" nolabel="1" placeholder="Thank the visitor and say when you will answer..."/>
+                    <p class="text-muted mt-2">
+                        You can write these words in the subject and in the text, and each e-mail will show the right data:
+                        <code>{reference}</code> (number of the message), <code>{date}</code>, <code>{form}</code> (name of the form)
+                        and <code>{company}</code>. The logo and the contact details of your company are added around your text.
+                    </p>
+                    <group string="Copy for the visitor" class="mt-3">
+                        <field name="include_copy" widget="boolean_toggle"/>
+                    </group>
+                    <div class="alert alert-info mb-0" role="status" invisible="not include_copy">
+                        Anybody can write the address of another person in a form. So that nobody uses your website to send texts to
+                        strangers, the copy only has the options chosen from your lists, the dates and the short numbers. It is
+                        complete, with the typed texts, for your own users and for the customers signed in with an account that you
+                        invited them to create.
+                    </div>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_replies" model="ir.actions.act_window">
+        <field name="name">Automatic Replies</field>
+        <field name="res_model">myndaris.form.inbox.reply</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Create your first automatic reply</p>
+            <p>It is the e-mail that visitors receive when they send a form, in their own language.</p>
+        </field>
+    </record>
+
+</odoo>

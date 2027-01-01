@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="testimonial_tag_view_list" model="ir.ui.view">
+        <field name="name">myndaris.testimonial.tag.list</field>
+        <field name="model">myndaris.testimonial.tag</field>
+        <field name="arch" type="xml">
+            <list editable="bottom">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="color" widget="color_picker"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="testimonial_tag_action" model="ir.actions.act_window">
+        <field name="name">Testimonial Tags</field>
+        <field name="res_model">myndaris.testimonial.tag</field>
+        <field name="view_mode">list</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Create your first tag</p>
+            <p>Use one for each service or product. Visitors can filter by them, and each block of the website can show only some of them.</p>
+        </field>
+    </record>
+
+</odoo>
