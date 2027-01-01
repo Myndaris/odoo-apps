@@ -1,0 +1,195 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_club_fee_form" model="ir.ui.view">
+        <field name="name">myndaris.club.fee.form</field>
+        <field name="model">myndaris.club.fee</field>
+        <field name="arch" type="xml">
+            <form string="Membership Fee" duplicate="0">
+                <header>
+                    <button name="action_create_invoice" type="object" string="Create Invoice" class="btn-primary" groups="account.group_account_invoice" invisible="not id or state != 'to_invoice'"/>
+                    <button name="action_mark_paid" type="object" string="Paid without Invoice" class="btn-secondary" groups="myndaris_club_members.group_club_manager" invisible="not id or state != 'to_invoice'"/>
+                    <button name="action_send_fee" type="object" string="Email the Fee" class="btn-secondary" invisible="not id or state not in ('to_invoice', 'open') or is_overdue"
+                            confirm="Whoever pays this fee will receive an email with the amount, the last day to pay and, if there is one, a link to the invoice."/>
+                    <button name="action_send_reminder" type="object" string="Send Reminder" class="btn-secondary" invisible="not id or state not in ('to_invoice', 'open') or not is_overdue"
+                            confirm="Whoever pays this fee will receive an email that says that it is unpaid."/>
+                    <button name="action_cancel" type="object" string="Cancel" class="btn-secondary" groups="myndaris_club_members.group_club_manager" invisible="not id or state not in ('to_invoice', 'paid') or invoice_id"/>
+                    <button name="action_reset" type="object" string="Undo" class="btn-secondary" groups="myndaris_club_members.group_club_manager" invisible="not is_paid_by_hand and not is_cancelled"/>
+                    <field name="state" widget="statusbar" statusbar_visible="to_invoice,open,paid"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_open_invoice" type="object" class="oe_stat_button" icon="edit_square" groups="account.group_account_invoice" invisible="not invoice_id">
+                            <div class="o_stat_info"><span class="o_stat_text">Invoice</span></div>
+                        </button>
+                    </div>
+                    <widget name="web_ribbon" title="Overdue" bg_color="text-bg-danger" invisible="not is_overdue"/>
+                    <field name="is_overdue" invisible="1"/>
+                    <field name="is_paid_by_hand" invisible="1"/>
+                    <field name="is_cancelled" invisible="1"/>
+                    <field name="invoice_id" invisible="1"/>
+                    <field name="currency_id" invisible="1"/>
+                    <div class="oe_title">
+                        <label for="member_ids" string="Members"/>
+                        <h2><field name="member_ids" widget="many2many_tags" readonly="state != 'to_invoice'" options="{'no_create': True}" placeholder="Choose the members covered by this fee"/></h2>
+                    </div>
+                    <group>
+                        <group string="Period">
+                            <field name="type_id" readonly="state != 'to_invoice'" options="{'no_create': True}"/>
+                            <field name="date_start" readonly="state != 'to_invoice'"/>
+                            <field name="date_end" readonly="state != 'to_invoice'"/>
+                            <field name="company_id" groups="base.group_multi_company" readonly="id"/>
+                        </group>
+                        <group string="Payment">
+                            <field name="amount" readonly="state != 'to_invoice'"/>
+                            <field name="joining_amount" readonly="state != 'to_invoice'"/>
+                            <field name="total" class="fw-bold"/>
+                            <field name="total_included" class="fw-bold" invisible="total_included == total"/>
+                            <field name="payer_id" readonly="state != 'to_invoice'"/>
+                            <field name="date_due" readonly="state != 'to_invoice'"/>
+                            <field name="reminder_count" invisible="not reminder_count"/>
+                            <field name="last_reminder_date" invisible="not reminder_count"/>
+                            <field name="no_reminders" invisible="state in ('paid', 'cancel')"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_club_fee_list" model="ir.ui.view">
+        <field name="name">myndaris.club.fee.list</field>
+        <field name="model">myndaris.club.fee</field>
+        <field name="arch" type="xml">
+            <list sample="1" decoration-muted="state == 'cancel'">
+                <header>
+                    <button name="action_create_invoice" type="object" string="Create Invoices" groups="account.group_account_invoice"/>
+                    <button name="action_mark_paid" type="object" string="Paid without Invoice" groups="myndaris_club_members.group_club_manager"/>
+                    <button name="action_send_fee" type="object" string="Email the Fee" confirm="Whoever pays the selected fees will receive an email with the amount, the last day to pay and, if there is one, a link to the invoice."/>
+                    <button name="action_send_reminder" type="object" string="Send Reminder" confirm="Whoever pays the selected fees will receive an email that says that they are unpaid."/>
+                </header>
+                <field name="is_overdue" column_invisible="1"/>
+                <field name="currency_id" column_invisible="1"/>
+                <field name="name"/>
+                <field name="type_id"/>
+                <field name="payer_id" optional="show"/>
+                <field name="date_start" optional="show"/>
+                <field name="date_end" optional="show"/>
+                <field name="date_due" widget="relative_date" optional="show" invisible="state in ('paid', 'cancel')"/>
+                <field name="total" sum="Total"/>
+                <field name="reminder_count" optional="hide"/>
+                <field name="last_reminder_date" optional="hide"/>
+                <field name="state" widget="badge" decoration-success="state == 'paid'" decoration-warning="state in ('to_invoice', 'draft')" decoration-danger="is_overdue and state == 'open'" decoration-info="state == 'open' and not is_overdue"/>
+                <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_club_fee_kanban" model="ir.ui.view">
+        <field name="name">myndaris.club.fee.kanban</field>
+        <field name="model">myndaris.club.fee</field>
+        <field name="arch" type="xml">
+            <kanban sample="1">
+                <field name="currency_id"/>
+                <field name="is_overdue"/>
+                <templates>
+                    <t t-name="card">
+                        <div class="d-flex justify-content-between gap-2">
+                            <field name="name" class="fw-bold"/>
+                            <field name="total" class="fw-bold text-nowrap"/>
+                        </div>
+                        <div class="text-muted"><field name="type_id"/> · <field name="date_start"/></div>
+                        <footer class="pt-1">
+                            <span class="small" invisible="state in ('paid', 'cancel')">Pay before <field name="date_due"/></span>
+                            <field name="state" widget="badge" class="ms-auto" decoration-success="state == 'paid'" decoration-warning="state in ('to_invoice', 'draft')" decoration-danger="is_overdue and state == 'open'" decoration-info="state == 'open' and not is_overdue"/>
+                        </footer>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="view_club_fee_pivot" model="ir.ui.view">
+        <field name="name">myndaris.club.fee.pivot</field>
+        <field name="model">myndaris.club.fee</field>
+        <field name="arch" type="xml">
+            <pivot string="Fees" sample="1">
+                <field name="date_start" interval="year" type="row"/>
+                <field name="type_id" type="row"/>
+                <field name="state" type="col"/>
+                <field name="total" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="view_club_fee_graph" model="ir.ui.view">
+        <field name="name">myndaris.club.fee.graph</field>
+        <field name="model">myndaris.club.fee</field>
+        <field name="arch" type="xml">
+            <graph string="Fees" sample="1">
+                <field name="type_id"/>
+                <field name="state"/>
+                <field name="total" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="view_club_fee_search" model="ir.ui.view">
+        <field name="name">myndaris.club.fee.search</field>
+        <field name="model">myndaris.club.fee</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="payer_id"/>
+                <field name="type_id"/>
+                <filter name="overdue" string="Overdue" domain="[('is_overdue', '=', True)]"/>
+                <filter name="not_paid" string="Not Paid" domain="[('state', 'in', ('to_invoice', 'draft', 'open'))]"/>
+                <separator/>
+                <filter name="to_invoice" string="To Invoice" domain="[('state', '=', 'to_invoice')]"/>
+                <filter name="paid" string="Paid" domain="[('state', '=', 'paid')]"/>
+                <separator/>
+                <filter name="filter_date_start" string="Start of the Period" date="date_start"/>
+                <group>
+                    <filter name="group_state" string="Status" context="{'group_by': 'state'}"/>
+                    <filter name="group_type" string="Membership Type" context="{'group_by': 'type_id'}"/>
+                    <filter name="group_payer" string="Invoiced to" context="{'group_by': 'payer_id'}"/>
+                    <filter name="group_date_start" string="Start of the Period" context="{'group_by': 'date_start:month'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_club_fee" model="ir.actions.act_window">
+        <field name="name">Fees</field>
+        <field name="res_model">myndaris.club.fee</field>
+        <field name="view_mode">list,kanban,form,pivot,graph</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">There are no fees yet</p>
+            <p>Use Fees &gt; Renewals to create the fees of all the members at once, with or without invoices.</p>
+        </field>
+    </record>
+
+    <record id="action_club_fee_unpaid" model="ir.actions.act_window">
+        <field name="name">Unpaid Fees</field>
+        <field name="res_model">myndaris.club.fee</field>
+        <field name="view_mode">list,kanban,form,pivot,graph</field>
+        <field name="domain">[('state', 'in', ('to_invoice', 'draft', 'open'))]</field>
+        <field name="context">{'search_default_overdue': 1, 'create': False}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Good news: nobody owes a fee</p>
+            <p>Remove the filter "Overdue" to see also the fees that still have days to be paid.</p>
+        </field>
+    </record>
+
+    <record id="action_club_fee_report" model="ir.actions.act_window">
+        <field name="name">Income from Fees</field>
+        <field name="res_model">myndaris.club.fee</field>
+        <field name="view_mode">pivot,graph,list</field>
+        <field name="domain">[('state', '!=', 'cancel')]</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">There are no fees yet</p>
+            <p>Here you will see what has been charged and what is still unpaid, by year and by type.</p>
+        </field>
+    </record>
+
+</odoo>

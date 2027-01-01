@@ -1,0 +1,11 @@
+id,name,model_id,group_id/id,operation,domain
+quiz_editor,Product Quiz: website editor,myndaris.quiz,website.group_website_restricted_editor,crud,
+quiz_company,Product Quiz: companies of the website,myndaris.quiz,,crud,"['|', ('website_id', '=', False), ('website_id.company_id', 'in', company_ids)]"
+quiz_question_editor,Product Quiz Question: website editor,myndaris.quiz.question,website.group_website_restricted_editor,crud,
+quiz_question_company,Product Quiz Question: companies of the website,myndaris.quiz.question,,crud,"['|', ('quiz_id.website_id', '=', False), ('quiz_id.website_id.company_id', 'in', company_ids)]"
+quiz_answer_editor,Product Quiz Answer: website editor,myndaris.quiz.answer,website.group_website_restricted_editor,crud,
+quiz_answer_company,Product Quiz Answer: companies of the website,myndaris.quiz.answer,,crud,"['|', ('question_id.quiz_id.website_id', '=', False), ('question_id.quiz_id.website_id.company_id', 'in', company_ids)]"
+quiz_rule_editor,Product Quiz Rule: website editor,myndaris.quiz.rule,website.group_website_restricted_editor,crud,
+quiz_rule_company,Product Quiz Rule: companies of the website,myndaris.quiz.rule,,crud,"['|', ('answer_id.question_id.quiz_id.website_id', '=', False), ('answer_id.question_id.quiz_id.website_id.company_id', 'in', company_ids)]"
+quiz_stat_editor,Product Quiz Statistics: website editor,myndaris.quiz.stat,website.group_website_restricted_editor,rd,
+quiz_stat_company,Product Quiz Statistics: companies of the website,myndaris.quiz.stat,,crud,"['|', ('quiz_id.website_id', '=', False), ('quiz_id.website_id.company_id', 'in', company_ids)]"

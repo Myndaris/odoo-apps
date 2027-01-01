@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="action_report_rental_contract" model="ir.actions.report">
+        <field name="name">Rental Contract</field>
+        <field name="model">myndaris.rental.booking</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">myndaris_vehicle_rental.report_rental_contract</field>
+        <field name="print_report_name">'Contract %s' % object.name.replace('/', '-')</field>
+        <field name="group_ids" eval="[(4, ref('group_identity'))]"/>
+    </record>
+
+    <record id="action_report_rental_return" model="ir.actions.report">
+        <field name="name">Return Receipt</field>
+        <field name="model">myndaris.rental.booking</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">myndaris_vehicle_rental.report_rental_return</field>
+        <field name="print_report_name">'Return %s' % object.name.replace('/', '-')</field>
+        <field name="group_ids" eval="[(4, ref('group_user'))]"/>
+    </record>
+
+</odoo>

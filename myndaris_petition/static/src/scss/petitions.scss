@@ -1,0 +1,282 @@
+$-myndaris-petition-soft: rgba($primary, 0.08);
+$-myndaris-petition-line: rgba($body-color, 0.15);
+
+.o_myndaris_petition_progress {
+    height: 0.75rem;
+    border-radius: 50rem;
+    background-color: rgba($primary, 0.18);
+
+    .progress-bar {
+        border-radius: 50rem;
+        background-color: $primary;
+        transition: none;
+    }
+}
+
+.o_myndaris_petition_victory {
+    color: #0b4a2b;
+    background-color: #d3f0df;
+
+    h2 {
+        color: inherit;
+    }
+}
+
+//------------------------------------------------------------------------------
+// List
+//------------------------------------------------------------------------------
+
+.o_myndaris_petitions_filter {
+    border: 1px solid rgba($body-color, 0.35);
+    color: $body-color;
+
+    &:hover {
+        border-color: $primary;
+    }
+
+    &.active {
+        border-color: $primary;
+        color: color-contrast($primary);
+        background-color: $primary;
+    }
+}
+
+.o_myndaris_petition_card {
+    transition: box-shadow 0.15s;
+
+    &:hover,
+    &:focus-within {
+        box-shadow: 0 0.5rem 1.25rem rgba(0, 0, 0, 0.12);
+    }
+
+    .stretched-link:focus-visible {
+        outline: none;
+
+        &::after {
+            outline: 3px solid $primary;
+            outline-offset: -3px;
+        }
+    }
+}
+
+.o_myndaris_petition_card_image {
+    display: flex;
+    position: relative;
+    align-items: center;
+    justify-content: center;
+    aspect-ratio: 16 / 9;
+    color: rgba($primary, 0.5);
+    background-color: $-myndaris-petition-soft;
+
+    img {
+        object-fit: cover;
+    }
+}
+
+.o_myndaris_petition_card_summary {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+}
+
+//------------------------------------------------------------------------------
+// Petition
+//------------------------------------------------------------------------------
+
+.o_myndaris_petition_grid {
+    display: grid;
+    gap: 2.5rem;
+    grid-template-columns: minmax(0, 1fr);
+}
+
+@include media-breakpoint-up(lg) {
+    .o_myndaris_petition_grid {
+        column-gap: 3rem;
+        grid-template-areas:
+            "main aside"
+            "more aside";
+        grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+        grid-template-rows: auto 1fr;
+    }
+
+    .o_myndaris_petition_main {
+        grid-area: main;
+    }
+
+    .o_myndaris_petition_aside {
+        align-self: start;
+        grid-area: aside;
+    }
+
+    .o_myndaris_petition_more {
+        grid-area: more;
+    }
+}
+
+// The form only stays on the screen if all of it fits: otherwise, its button would be out of reach.
+@media (min-width: 992px) and (min-height: 1400px) {
+    .o_myndaris_petition_aside {
+        position: sticky;
+        top: 6rem;
+    }
+}
+
+.o_myndaris_petition_to {
+    display: inline-block;
+    padding: 0.25rem 0.75rem;
+    border-radius: 0.25rem;
+    background-color: $-myndaris-petition-soft;
+}
+
+.o_myndaris_petition_image {
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+}
+
+.o_myndaris_petition_text {
+    font-size: 1.0625rem;
+    line-height: 1.7;
+}
+
+.o_myndaris_petition_aside {
+    scroll-margin-top: 6rem;
+}
+
+.o_myndaris_petition_box {
+    border-top: 4px solid $primary;
+    box-shadow: 0 0.5rem 1.5rem rgba(0, 0, 0, 0.08);
+}
+
+.o_myndaris_petition_number {
+    margin-right: 0.25rem;
+    font-size: 2.5rem;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.1;
+}
+
+// Hidden for people, but not with "display: none", which the robots know.
+.o_myndaris_petition_extra {
+    position: absolute;
+    left: -10000px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+}
+
+.o_myndaris_petition details {
+    summary {
+        cursor: pointer;
+        text-decoration: underline;
+        text-underline-offset: 0.2em;
+    }
+}
+
+.o_myndaris_petition_share:not(.o_myndaris_petition_share_text) .btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    padding: 0;
+    border-radius: 50%;
+    font-size: 1.125rem;
+}
+
+.o_myndaris_petition_bar {
+    display: flex;
+    position: sticky;
+    z-index: 10;
+    bottom: 0;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin: 0 (-$grid-gutter-width * 0.5);
+    padding: 0.75rem ($grid-gutter-width * 0.5);
+    border-top: 1px solid $-myndaris-petition-line;
+    background-color: $body-bg;
+    box-shadow: 0 -0.25rem 1rem rgba(0, 0, 0, 0.08);
+    transition: opacity 0.2s;
+
+    &.o_myndaris_petition_bar_hidden {
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+    }
+}
+
+.o_myndaris_petition_news_item {
+    margin-left: 0.5rem;
+    padding: 0 0 1.5rem 1.5rem;
+    border-left: 3px solid rgba($primary, 0.35);
+
+    > :last-child {
+        margin-bottom: 0;
+    }
+}
+
+.o_myndaris_petition_comments {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(auto-fill, minmax(#{"min(100%, 260px)"}, 1fr));
+
+    figure {
+        background-color: $-myndaris-petition-soft;
+    }
+
+    blockquote {
+        white-space: pre-line;
+        overflow-wrap: anywhere;
+    }
+}
+
+.o_myndaris_petition_signers {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(auto-fill, minmax(#{"min(100%, 240px)"}, 1fr));
+
+    li {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        line-height: 1.35;
+        overflow-wrap: anywhere;
+    }
+}
+
+.o_myndaris_petition_initial {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 50%;
+    color: color-contrast($primary);
+    background-color: $primary;
+    font-weight: bold;
+}
+
+//------------------------------------------------------------------------------
+// Pages of the signer
+//------------------------------------------------------------------------------
+
+.o_myndaris_petition_message {
+    max-width: 680px;
+}
+
+.o_myndaris_petition_icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 4.5rem;
+    height: 4.5rem;
+    border-radius: 50%;
+    color: color-contrast($primary);
+    background-color: $primary;
+    font-size: 2rem;
+}
+
+.o_myndaris_petition_thank_you {
+    white-space: pre-line;
+}

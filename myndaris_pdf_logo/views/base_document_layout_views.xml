@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_base_document_layout" model="ir.ui.view">
+        <field name="name">base.document.layout.view.form.inherit.myndaris.pdf.logo</field>
+        <field name="model">base.document.layout</field>
+        <field name="inherit_id" ref="web.view_base_document_layout"/>
+        <field name="arch" type="xml">
+            <field name="logo" position="after">
+                <field name="myndaris_logo_has_sides" invisible="1"/>
+                <field name="myndaris_logo_size" widget="badges_selection" invisible="not logo"/>
+                <field name="myndaris_logo_height" string="Maximum height" widget="myndaris_mm_slider"
+                       options="{'min': 5, 'max': 100}" invisible="not logo or myndaris_logo_size != 'custom'"/>
+                <field name="myndaris_logo_width" string="Maximum width" widget="myndaris_mm_slider"
+                       options="{'min': 10, 'max': 190}" invisible="not logo or myndaris_logo_size != 'custom'"/>
+                <field name="myndaris_logo_side" widget="badges_selection"
+                       invisible="not logo or not myndaris_logo_has_sides"/>
+                <field name="myndaris_logo_info" nolabel="1" colspan="2" class="o_myndaris_logo_info text-muted small"
+                       invisible="not myndaris_logo_info"/>
+            </field>
+        </field>
+    </record>
+
+</odoo>

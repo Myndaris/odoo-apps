@@ -1,0 +1,2040 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* myndaris_email_control
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0-20261223\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-31 21:59+0000\n"
+"PO-Revision-Date: 2026-12-31 21:59+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: myndaris_email_control
+#: model:ir.module.module,description:base.module_myndaris_email_control
+msgid ""
+"\n"
+"One panel with every email that Odoo sends on its own: order confirmation, delivery confirmation, \"you have been\n"
+"assigned\", activities, reminders, stage templates and follower notifications. Each one has a switch, says who receives it\n"
+"and when. The emails to customers can be paused until a date during migrations and tests.\n"
+msgstr ""
+
+#. module: myndaris_email_control
+#. odoo-python
+#: code:addons/myndaris_email_control/models/email_stopped.py:0
+msgid "%s (deleted)"
+msgstr ""
+
+#. module: myndaris_email_control
+#: model_terms:ir.ui.view,arch_db:myndaris_email_control.email_pause_view_form
+msgid "<strong>What is still sent</strong>"
+msgstr ""
+
+#. module: myndaris_email_control
+#: model_terms:ir.ui.view,arch_db:myndaris_email_control.email_pause_view_form
+msgid "<strong>What stops</strong>"
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:myndaris.email.rule,name:myndaris_email_control.rule_project_stage
+msgid "A project reaches a stage"
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:myndaris.email.rule,name:myndaris_email_control.rule_event_track
+msgid "A proposed talk reaches a stage"
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:myndaris.email.rule,name:myndaris_email_control.rule_project_task_stage
+msgid "A task reaches a stage"
+msgstr ""
+
+#. module: myndaris_email_control
+#. odoo-python
+#: code:addons/myndaris_email_control/models/email_rule.py:0
+msgid "A test email is on its way to %(email)s, filled with %(document)s."
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:myndaris.email.rule,name:myndaris_email_control.rule_website_sale_cart
+msgid "Abandoned cart reminder"
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:ir.model,name:myndaris_email_control.model_mail_activity
+msgid "Activity"
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:myndaris.email.rule,name:myndaris_email_control.rule_activity_assigned
+msgid "Activity assigned to you"
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:myndaris.email.rule,moment:myndaris_email_control.rule_sale_invoice
+msgid ""
+"After an online payment or an order at zero, only if automatic invoices are "
+"on in the Sales settings."
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:ir.model.fields,field_description:myndaris_email_control.field_myndaris_email_rule__locked
+msgid "Always Sent"
+msgstr ""
+
+#. module: myndaris_email_control
+#: model_terms:ir.ui.view,arch_db:myndaris_email_control.email_rule_view_kanban
+#: model_terms:ir.ui.view,arch_db:myndaris_email_control.email_rule_view_search
+msgid "Always sent"
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:myndaris.email.rule,name:myndaris_email_control.rule_hr_applicant_stage
+msgid "An application reaches a stage"
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:myndaris.email.rule,name:myndaris_email_control.rule_stage_other
+msgid "Another document reaches a stage"
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:ir.model.fields,field_description:myndaris_email_control.field_myndaris_email_rule__app_id
+#: model:ir.model.fields,field_description:myndaris_email_control.field_myndaris_email_stopped__app_id
+#: model_terms:ir.ui.view,arch_db:myndaris_email_control.email_rule_view_search
+#: model_terms:ir.ui.view,arch_db:myndaris_email_control.email_stopped_view_search
+msgid "App"
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:ir.model,name:myndaris_email_control.model_myndaris_email_app
+msgid "App that Sends Automatic Emails"
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:ir.model,name:myndaris_email_control.model_myndaris_email_rule
+msgid "Automatic Email"
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:ir.module.module,shortdesc:base.module_myndaris_email_control
+#: model_terms:ir.ui.view,arch_db:myndaris_email_control.res_config_settings_view_form
+msgid "Automatic Email Control"
+msgstr ""
+
+#. module: myndaris_email_control
+#. odoo-python
+#: code:addons/myndaris_email_control/models/mail_mail.py:0
+msgid ""
+"Automatic Email Control stopped this email and did not keep its content. "
+"Send it again from its document."
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:ir.actions.act_window,name:myndaris_email_control.action_email_rule
+#: model:ir.actions.server,name:myndaris_email_control.action_open_panel
+#: model:ir.ui.menu,name:myndaris_email_control.menu_root
+#: model_terms:ir.ui.view,arch_db:myndaris_email_control.res_config_settings_view_form
+msgid "Automatic Emails"
+msgstr ""
+
+#. module: myndaris_email_control
+#. odoo-javascript
+#: code:addons/myndaris_email_control/static/src/email_control/panel_header.xml:0
+msgid ""
+"Automatic emails to people outside the company are not sent now, nor later."
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:ir.model.fields,field_description:myndaris_email_control.field_myndaris_email_rule__available
+msgid "Available"
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:myndaris.email.rule,name:myndaris_email_control.rule_gamification
+msgid "Badges, ranks and goals"
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:myndaris.email.rule,moment:myndaris_email_control.rule_calendar_reminder
+msgid "Before the meeting, if it has a reminder by email."
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:myndaris.email.app,name:myndaris_email_control.app_crm
+msgid "CRM"
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:myndaris.email.app,name:myndaris_email_control.app_calendar
+msgid "Calendar"
+msgstr ""
+
+#. module: myndaris_email_control
+#: model_terms:ir.ui.view,arch_db:myndaris_email_control.email_pause_view_form
+msgid "Cancel"
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:myndaris.email.rule,name:myndaris_email_control.rule_survey_certification
+msgid "Certificate"
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:myndaris.email.rule,name:myndaris_email_control.rule_website_slides_failed
+msgid "Certification failed"
+msgstr ""
+
+#. module: myndaris_email_control
+#: model_terms:ir.ui.view,arch_db:myndaris_email_control.email_rule_view_form
+msgid "Change the Text"
+msgstr ""
+
+#. module: myndaris_email_control
+#. odoo-python
+#: code:addons/myndaris_email_control/wizard/email_pause.py:0
+msgid "Choose a date in the future."
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:ir.model.fields,field_description:myndaris_email_control.field_myndaris_email_rule__code
+msgid "Code"
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:ir.model.fields.selection,name:myndaris_email_control.selection__myndaris_email_rule__audience__internal
+#: model:ir.model.fields.selection,name:myndaris_email_control.selection__myndaris_email_stopped__audience__internal
+msgid "Colleagues"
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:myndaris.email.rule,recipient_info:myndaris_email_control.rule_updates_internal
+msgid "Colleagues who follow the document"
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:myndaris.email.rule,recipient_info:myndaris_email_control.rule_event_updates
+msgid "Colleagues who follow the event"
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:myndaris.email.rule,recipient_info:myndaris_email_control.rule_account_updates
+msgid "Colleagues who follow the invoice or its sales team"
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:myndaris.email.rule,recipient_info:myndaris_email_control.rule_crm_updates
+msgid "Colleagues who follow the opportunity or its sales team"
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:myndaris.email.rule,recipient_info:myndaris_email_control.rule_sale_updates
+msgid "Colleagues who follow the order or its sales team"
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:myndaris.email.rule,recipient_info:myndaris_email_control.rule_purchase_updates
+msgid "Colleagues who follow the purchase"
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:myndaris.email.rule,recipient_info:myndaris_email_control.rule_maintenance_updates
+msgid "Colleagues who follow the request or the machine"
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:myndaris.email.rule,recipient_info:myndaris_email_control.rule_survey_updates
+msgid "Colleagues who follow the survey"
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:myndaris.email.rule,recipient_info:myndaris_email_control.rule_project_updates
+msgid "Colleagues who follow the task or the project"
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:ir.model.fields,field_description:myndaris_email_control.field_myndaris_email_pause__company_ids
+msgid "Companies"
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:ir.model.fields,help:myndaris_email_control.field_myndaris_email_rule__stopped_company_ids
+msgid "Companies where this email is not sent."
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:ir.model,name:myndaris_email_control.model_res_company
+#: model:ir.model.fields,field_description:myndaris_email_control.field_myndaris_email_stopped__company_id
+msgid "Company"
+msgstr ""
+
+#. module: myndaris_email_control
+#. odoo-javascript
+#: code:addons/myndaris_email_control/static/src/email_control/panel_header.xml:0
+msgid "Company:"
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:ir.model,name:myndaris_email_control.model_res_config_settings
+msgid "Config Settings"
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:myndaris.email.rule,name:myndaris_email_control.rule_security_mail_group
+msgid "Confirmation of a mailing list"
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:myndaris.email.rule,name:myndaris_email_control.rule_security_profile
+msgid "Confirmation of an email address"
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:ir.ui.menu,name:myndaris_email_control.menu_panel
+msgid "Control Panel"
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:myndaris.email.rule,name:myndaris_email_control.rule_account_subscribers
+msgid "Copy of the invoices of a journal"
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:myndaris.email.rule,name:myndaris_email_control.rule_website_slides_completed
+msgid "Course completed"
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:ir.model.fields,field_description:myndaris_email_control.field_myndaris_email_app__create_uid
+#: model:ir.model.fields,field_description:myndaris_email_control.field_myndaris_email_pause__create_uid
+#: model:ir.model.fields,field_description:myndaris_email_control.field_myndaris_email_rule__create_uid
+#: model:ir.model.fields,field_description:myndaris_email_control.field_myndaris_email_stopped__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:ir.model.fields,field_description:myndaris_email_control.field_myndaris_email_app__create_date
+#: model:ir.model.fields,field_description:myndaris_email_control.field_myndaris_email_pause__create_date
+#: model:ir.model.fields,field_description:myndaris_email_control.field_myndaris_email_rule__create_date
+#: model:ir.model.fields,field_description:myndaris_email_control.field_myndaris_email_stopped__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:ir.model.fields,field_description:myndaris_email_control.field_res_company__myndaris_email_pause_until
+msgid "Customer Emails Paused Until"
+msgstr ""
+
+#. module: myndaris_email_control
+#. odoo-javascript
+#: code:addons/myndaris_email_control/static/src/email_control/pause_systray.xml:0
+msgid "Customer emails paused"
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:ir.model.fields.selection,name:myndaris_email_control.selection__myndaris_email_rule__audience__external
+#: model:ir.model.fields.selection,name:myndaris_email_control.selection__myndaris_email_stopped__audience__external
+msgid "Customers"
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:ir.model.fields.selection,name:myndaris_email_control.selection__myndaris_email_rule__audience__both
+msgid "Customers and colleagues"
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:myndaris.email.rule,recipient_info:myndaris_email_control.rule_updates_customer
+msgid "Customers and other outside people who follow the document"
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:myndaris.email.rule,recipient_info:myndaris_email_control.rule_website_sale_cart
+msgid "Customers who left products in the cart"
+msgstr ""
+
+#. module: myndaris_email_control
+#: model_terms:ir.ui.view,arch_db:myndaris_email_control.email_stopped_view_list
+#: model_terms:ir.ui.view,arch_db:myndaris_email_control.email_stopped_view_search
+msgid "Date"
+msgstr ""
+
+#. module: myndaris_email_control
+#: model_terms:ir.ui.view,arch_db:myndaris_email_control.email_stopped_view_search
+msgid "Day"
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:ir.model.fields,field_description:myndaris_email_control.field_res_config_settings__myndaris_email_log_days
+msgid "Days in the Log"
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:myndaris.email.rule,name:myndaris_email_control.rule_stock_delivery
+msgid "Delivery confirmation"
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:myndaris.email.app,name:myndaris_email_control.app_loyalty
+msgid "Discounts and Loyalty"
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:ir.model.fields,field_description:myndaris_email_control.field_ir_actions_server__display_name
+#: model:ir.model.fields,field_description:myndaris_email_control.field_ir_http__display_name
+#: model:ir.model.fields,field_description:myndaris_email_control.field_mail_activity__display_name
+#: model:ir.model.fields,field_description:myndaris_email_control.field_mail_compose_message__display_name
+#: model:ir.model.fields,field_description:myndaris_email_control.field_mail_mail__display_name
+#: model:ir.model.fields,field_description:myndaris_email_control.field_mail_template__display_name
+#: model:ir.model.fields,field_description:myndaris_email_control.field_mail_thread__display_name
+#: model:ir.model.fields,field_description:myndaris_email_control.field_myndaris_email_app__display_name
+#: model:ir.model.fields,field_description:myndaris_email_control.field_myndaris_email_pause__display_name
+#: model:ir.model.fields,field_description:myndaris_email_control.field_myndaris_email_rule__display_name
+#: model:ir.model.fields,field_description:myndaris_email_control.field_myndaris_email_stopped__display_name
+#: model:ir.model.fields,field_description:myndaris_email_control.field_res_company__display_name
+#: model:ir.model.fields,field_description:myndaris_email_control.field_res_config_settings__display_name
+#: model:ir.model.fields,field_description:myndaris_email_control.field_res_users__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:ir.model.fields,field_description:myndaris_email_control.field_myndaris_email_stopped__document_name
+msgid "Document"
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:ir.model.fields,field_description:myndaris_email_control.field_myndaris_email_stopped__res_id
+msgid "Document ID"
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:ir.model.fields,field_description:myndaris_email_control.field_myndaris_email_stopped__rule_id
+#: model_terms:ir.ui.view,arch_db:myndaris_email_control.email_rule_view_list
+#: model_terms:ir.ui.view,arch_db:myndaris_email_control.email_rule_view_search
+#: model_terms:ir.ui.view,arch_db:myndaris_email_control.email_stopped_view_search
+msgid "Email"
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:myndaris.email.app,name:myndaris_email_control.app_mass_mailing
+msgid "Email Marketing"
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:ir.model.fields,field_description:myndaris_email_control.field_myndaris_email_stopped__title
+msgid "Email Stopped"
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:ir.model,name:myndaris_email_control.model_mail_template
+#: model:ir.model.fields,field_description:myndaris_email_control.field_myndaris_email_rule__template_id
+msgid "Email Template"
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:ir.model,name:myndaris_email_control.model_mail_thread
+msgid "Email Thread"
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:ir.model,name:myndaris_email_control.model_mail_compose_message
+msgid "Email composition wizard"
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:myndaris.email.rule,name:myndaris_email_control.rule_account_product
+msgid "Email linked to a product"
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:myndaris.email.rule,name:myndaris_email_control.rule_automation
+msgid "Emails of automation rules"
+msgstr ""
+
+#. module: myndaris_email_control
+#: model_terms:ir.ui.view,arch_db:myndaris_email_control.email_pause_view_form
+msgid "Emails to colleagues."
+msgstr ""
+
+#. module: myndaris_email_control
+#. odoo-javascript
+#: code:addons/myndaris_email_control/static/src/email_control/panel_header.xml:0
+msgid "Emails to customers are paused until"
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:myndaris.email.app,name:myndaris_email_control.app_hr
+msgid "Employees"
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:myndaris.email.app,name:myndaris_email_control.app_event
+msgid "Events"
+msgstr ""
+
+#. module: myndaris_email_control
+#: model_terms:ir.ui.view,arch_db:myndaris_email_control.email_pause_view_form
+msgid ""
+"Every automatic email to customers, vendors and other people outside your "
+"company."
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:myndaris.email.rule,moment:myndaris_email_control.rule_lunch_supplier
+msgid "Every day at the time set in the vendor."
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:myndaris.email.rule,moment:myndaris_email_control.rule_mail_group_moderation
+msgid "Every day while there are messages to review."
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:myndaris.email.rule,moment:myndaris_email_control.rule_digest
+msgid "Every day, week, month or quarter, as set in the digest."
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:myndaris.email.rule,moment:myndaris_email_control.rule_hr_expense_pending
+msgid "Every week while there are expenses to approve."
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:myndaris.email.rule,name:myndaris_email_control.rule_hr_expense_updates
+msgid "Expense approved, refused or paid"
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:myndaris.email.rule,name:myndaris_email_control.rule_hr_expense_received
+msgid "Expense created from an email"
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:myndaris.email.app,name:myndaris_email_control.app_hr_expense
+msgid "Expenses"
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:myndaris.email.rule,name:myndaris_email_control.rule_hr_expense_pending
+msgid "Expenses waiting for approval"
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:myndaris.email.rule,moment:myndaris_email_control.rule_invitation_reminder
+msgid "Five days after inviting a colleague who has not entered Odoo yet."
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:ir.model.fields,field_description:myndaris_email_control.field_myndaris_email_rule__audience
+#: model:ir.model.fields,field_description:myndaris_email_control.field_myndaris_email_stopped__audience
+#: model_terms:ir.ui.view,arch_db:myndaris_email_control.email_rule_view_search
+msgid "For"
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:myndaris.email.rule,name:myndaris_email_control.rule_loyalty
+msgid "Gift cards, coupons and points"
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:myndaris.email.app,name:myndaris_email_control.app_gamification
+msgid "Goals and Badges"
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:myndaris.email.rule,name:myndaris_email_control.rule_mail_group_guidelines
+msgid "Guidelines of a mailing group"
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:ir.model,name:myndaris_email_control.model_ir_http
+msgid "HTTP Routing"
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:ir.model.fields,help:myndaris_email_control.field_myndaris_email_stopped__recipient_count
+msgid "How many people did not receive it."
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:ir.model.fields,field_description:myndaris_email_control.field_ir_actions_server__id
+#: model:ir.model.fields,field_description:myndaris_email_control.field_ir_http__id
+#: model:ir.model.fields,field_description:myndaris_email_control.field_mail_activity__id
+#: model:ir.model.fields,field_description:myndaris_email_control.field_mail_compose_message__id
+#: model:ir.model.fields,field_description:myndaris_email_control.field_mail_mail__id
+#: model:ir.model.fields,field_description:myndaris_email_control.field_mail_template__id
+#: model:ir.model.fields,field_description:myndaris_email_control.field_mail_thread__id
+#: model:ir.model.fields,field_description:myndaris_email_control.field_myndaris_email_app__id
+#: model:ir.model.fields,field_description:myndaris_email_control.field_myndaris_email_pause__id
+#: model:ir.model.fields,field_description:myndaris_email_control.field_myndaris_email_rule__id
+#: model:ir.model.fields,field_description:myndaris_email_control.field_myndaris_email_stopped__id
+#: model:ir.model.fields,field_description:myndaris_email_control.field_res_company__id
+#: model:ir.model.fields,field_description:myndaris_email_control.field_res_config_settings__id
+#: model:ir.model.fields,field_description:myndaris_email_control.field_res_users__id
+msgid "ID"
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:myndaris.email.app,name:myndaris_email_control.app_stock
+msgid "Inventory"
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:myndaris.email.rule,name:myndaris_email_control.rule_project_task_copy
+msgid "Invitation to follow a task"
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:myndaris.email.rule,name:myndaris_email_control.rule_security_portal
+msgid "Invitation to the customer portal"
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:myndaris.email.rule,name:myndaris_email_control.rule_sale_invoice
+msgid "Invoice after an online payment"
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:myndaris.email.app,name:myndaris_email_control.app_account
+msgid "Invoicing"
+msgstr ""
+
+#. module: myndaris_email_control
+#: model_terms:ir.ui.view,arch_db:myndaris_email_control.res_config_settings_view_form
+msgid ""
+"It keeps the date, the document and the kind of email, never its content. "
+"Older lines are deleted every day."
+msgstr ""
+
+#. module: myndaris_email_control
+#: model_terms:ir.ui.view,arch_db:myndaris_email_control.res_config_settings_view_form
+msgid "Keep it for"
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:ir.model.fields,field_description:myndaris_email_control.field_myndaris_email_app__write_uid
+#: model:ir.model.fields,field_description:myndaris_email_control.field_myndaris_email_pause__write_uid
+#: model:ir.model.fields,field_description:myndaris_email_control.field_myndaris_email_rule__write_uid
+#: model:ir.model.fields,field_description:myndaris_email_control.field_myndaris_email_stopped__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:ir.model.fields,field_description:myndaris_email_control.field_myndaris_email_app__write_date
+#: model:ir.model.fields,field_description:myndaris_email_control.field_myndaris_email_pause__write_date
+#: model:ir.model.fields,field_description:myndaris_email_control.field_myndaris_email_rule__write_date
+#: model:ir.model.fields,field_description:myndaris_email_control.field_myndaris_email_stopped__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: myndaris_email_control
+#: model_terms:ir.ui.view,arch_db:myndaris_email_control.res_config_settings_view_form
+msgid "List of Stopped Emails"
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:myndaris.email.app,name:myndaris_email_control.app_lunch
+msgid "Lunch"
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:myndaris.email.rule,name:myndaris_email_control.rule_lunch_notice
+msgid "Lunch notices"
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:myndaris.email.rule,name:myndaris_email_control.rule_lunch_supplier
+msgid "Lunch order"
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:ir.model.fields,field_description:myndaris_email_control.field_myndaris_email_stopped__mail_id
+msgid "Mail"
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:myndaris.email.app,name:myndaris_email_control.app_maintenance
+msgid "Maintenance"
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:myndaris.email.rule,name:myndaris_email_control.rule_calendar_invitation
+msgid "Meeting invitation"
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:myndaris.email.rule,name:myndaris_email_control.rule_calendar_date
+msgid "Meeting moved to another date"
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:myndaris.email.rule,name:myndaris_email_control.rule_calendar_reminder
+msgid "Meeting reminder"
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:ir.model.fields.selection,name:myndaris_email_control.selection__myndaris_email_rule__match__notice
+msgid "Message in a document"
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:myndaris.email.app,name:myndaris_email_control.app_mail
+msgid "Messages and Activities"
+msgstr ""
+
+#. module: myndaris_email_control
+#: model_terms:ir.ui.view,arch_db:myndaris_email_control.email_pause_view_form
+msgid ""
+"Messages that somebody writes or sends with a button, and Email Marketing "
+"campaigns."
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:myndaris.email.rule,name:myndaris_email_control.rule_mail_group_moderation
+msgid "Messages waiting for a moderator"
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:ir.model.fields,field_description:myndaris_email_control.field_myndaris_email_rule__methods
+msgid "Methods"
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:ir.model.fields,field_description:myndaris_email_control.field_myndaris_email_rule__match_models
+msgid "Models"
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:ir.model.fields,field_description:myndaris_email_control.field_myndaris_email_app__name
+#: model:ir.model.fields,field_description:myndaris_email_control.field_myndaris_email_rule__name
+msgid "Name"
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:myndaris.email.rule,name:myndaris_email_control.rule_survey_updates
+msgid "New answers to a survey"
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:myndaris.email.rule,name:myndaris_email_control.rule_website_blog
+msgid "New blog post"
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:myndaris.email.rule,name:myndaris_email_control.rule_website_slides_published
+msgid "New content in a course"
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:ir.model.fields.selection,name:myndaris_email_control.selection__myndaris_email_rule__match__assign
+msgid "New person in charge"
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:myndaris.email.rule,name:myndaris_email_control.rule_website_forum
+msgid "New questions and answers in the forum"
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:myndaris.email.rule,name:myndaris_email_control.rule_website_sale_withdrawal_notice
+msgid "New withdrawal request"
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:myndaris.email.rule,name:myndaris_email_control.rule_hr_applicant_updates
+msgid "News about applications"
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:myndaris.email.rule,name:myndaris_email_control.rule_updates_customer
+msgid "News about documents, to customers"
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:myndaris.email.rule,name:myndaris_email_control.rule_hr_updates
+msgid "News about employees"
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:myndaris.email.rule,name:myndaris_email_control.rule_event_updates
+msgid "News about events"
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:myndaris.email.rule,name:myndaris_email_control.rule_account_updates
+msgid "News about invoices"
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:myndaris.email.rule,name:myndaris_email_control.rule_maintenance_updates
+msgid "News about maintenance"
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:myndaris.email.rule,name:myndaris_email_control.rule_crm_updates
+msgid "News about opportunities"
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:myndaris.email.rule,name:myndaris_email_control.rule_purchase_updates
+msgid "News about purchases"
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:myndaris.email.rule,name:myndaris_email_control.rule_sale_updates
+msgid "News about quotations and orders"
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:myndaris.email.rule,name:myndaris_email_control.rule_project_updates
+msgid "News about tasks and projects"
+msgstr ""
+
+#. module: myndaris_email_control
+#: model_terms:ir.actions.act_window,help:myndaris_email_control.action_email_rule
+msgid "No automatic email matches your search"
+msgstr ""
+
+#. module: myndaris_email_control
+#. odoo-python
+#: code:addons/myndaris_email_control/models/email_stopped.py:0
+msgid "No document"
+msgstr ""
+
+#. module: myndaris_email_control
+#: model_terms:ir.actions.act_window,help:myndaris_email_control.action_email_stopped
+msgid "Nothing has been stopped"
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:myndaris.email.rule,moment:myndaris_email_control.rule_mass_mailing
+msgid "One day after sending it."
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:myndaris.email.app,name:myndaris_email_control.app_website_sale
+msgid "Online Shop"
+msgstr ""
+
+#. module: myndaris_email_control
+#: model_terms:ir.ui.view,arch_db:myndaris_email_control.res_config_settings_view_form
+msgid "Open the Panel"
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:myndaris.email.rule,name:myndaris_email_control.rule_sale_confirmation
+msgid "Order confirmation"
+msgstr ""
+
+#. module: myndaris_email_control
+#. odoo-python
+#: code:addons/myndaris_email_control/models/email_stopped.py:0
+msgid "Other email of an app"
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:myndaris.email.rule,name:myndaris_email_control.rule_updates_internal
+msgid "Other news about documents"
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:myndaris.email.rule,name:myndaris_email_control.rule_notices_other
+msgid "Other notices to colleagues"
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:myndaris.email.rule,name:myndaris_email_control.rule_out_of_office
+msgid "Out-of-office reply"
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:ir.model,name:myndaris_email_control.model_mail_mail
+msgid "Outgoing Mail"
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:myndaris.email.rule,name:myndaris_email_control.rule_security_password
+msgid "Password reset and invitations to users"
+msgstr ""
+
+#. module: myndaris_email_control
+#: model_terms:ir.ui.view,arch_db:myndaris_email_control.email_pause_view_form
+msgid "Passwords, invitations and security codes."
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:ir.model.fields,help:myndaris_email_control.field_myndaris_email_rule__locked
+msgid ""
+"Passwords, invitations and security messages. They cannot be switched off."
+msgstr ""
+
+#. module: myndaris_email_control
+#: model_terms:ir.ui.view,arch_db:myndaris_email_control.email_pause_view_form
+msgid "Pause Emails"
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:ir.actions.act_window,name:myndaris_email_control.action_email_pause
+#: model_terms:ir.ui.view,arch_db:myndaris_email_control.email_pause_view_form
+msgid "Pause Emails to Customers"
+msgstr ""
+
+#. module: myndaris_email_control
+#. odoo-javascript
+#: code:addons/myndaris_email_control/static/src/email_control/panel_header.xml:0
+msgid "Pause Emails to Customers…"
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:ir.model,name:myndaris_email_control.model_myndaris_email_pause
+msgid "Pause the Emails to Customers"
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:ir.model.fields.selection,name:myndaris_email_control.selection__myndaris_email_stopped__reason__pause
+#: model_terms:ir.ui.view,arch_db:myndaris_email_control.email_stopped_view_search
+msgid "Paused"
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:myndaris.email.rule,name:myndaris_email_control.rule_sale_payment
+msgid "Payment received for an order"
+msgstr ""
+
+#. module: myndaris_email_control
+#: model_terms:ir.ui.view,arch_db:myndaris_email_control.email_rule_view_form
+#: model_terms:ir.ui.view,arch_db:myndaris_email_control.email_rule_view_list
+msgid "Preview"
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:ir.model.fields,field_description:myndaris_email_control.field_myndaris_email_rule__preview_template_id
+msgid "Preview Template"
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:myndaris.email.rule,name:myndaris_email_control.rule_website_sale_feed
+msgid "Problem with a product feed"
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:myndaris.email.rule,name:myndaris_email_control.rule_website_sale_back
+msgid "Product back in stock"
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:myndaris.email.app,name:myndaris_email_control.app_project
+msgid "Project"
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:myndaris.email.app,name:myndaris_email_control.app_purchase
+msgid "Purchase"
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:ir.model.fields,field_description:myndaris_email_control.field_myndaris_email_pause__queue_count
+msgid "Queue Count"
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:ir.model.fields,field_description:myndaris_email_control.field_myndaris_email_stopped__reason
+#: model_terms:ir.ui.view,arch_db:myndaris_email_control.email_stopped_view_search
+msgid "Reason"
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:myndaris.email.rule,name:myndaris_email_control.rule_website_sale_withdrawal
+msgid "Receipt of a withdrawal request"
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:ir.model.fields,field_description:myndaris_email_control.field_myndaris_email_stopped__recipient_count
+#: model_terms:ir.ui.view,arch_db:myndaris_email_control.email_stopped_view_list
+msgid "Recipients"
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:ir.model.fields,field_description:myndaris_email_control.field_myndaris_email_rule__match
+msgid "Recognised By"
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:myndaris.email.app,name:myndaris_email_control.app_hr_recruitment
+msgid "Recruitment"
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:myndaris.email.rule,name:myndaris_email_control.rule_event_communication
+msgid "Registration confirmation and event reminders"
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:myndaris.email.rule,name:myndaris_email_control.rule_purchase_reminder
+msgid "Reminder before the delivery date"
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:myndaris.email.rule,name:myndaris_email_control.rule_invitation_reminder
+msgid "Reminder of unused invitations"
+msgstr ""
+
+#. module: myndaris_email_control
+#: model_terms:ir.actions.act_window,help:myndaris_email_control.action_email_rule
+msgid ""
+"Remove the filters to see every email that your apps send on their own."
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:myndaris.email.rule,name:myndaris_email_control.rule_bounce
+msgid "Reply to an email that Odoo does not accept"
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:myndaris.email.rule,name:myndaris_email_control.rule_website_sale_rating
+msgid "Request to rate an order"
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:myndaris.email.rule,name:myndaris_email_control.rule_project_rating
+msgid "Request to rate the work"
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:myndaris.email.rule,name:myndaris_email_control.rule_mass_mailing
+msgid "Results of a mailing"
+msgstr ""
+
+#. module: myndaris_email_control
+#. odoo-javascript
+#: code:addons/myndaris_email_control/static/src/email_control/panel_header.xml:0
+msgid "Resume Emails Now"
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:myndaris.email.app,name:myndaris_email_control.app_sale
+msgid "Sales"
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:myndaris.email.rule,name:myndaris_email_control.rule_security_alert
+msgid "Security alert about an account"
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:ir.module.module,summary:base.module_myndaris_email_control
+msgid ""
+"See and stop the automatic emails Odoo sends to customers and colleagues, "
+"pause them all and log what was stopped"
+msgstr ""
+
+#. module: myndaris_email_control
+#: model_terms:ir.ui.view,arch_db:myndaris_email_control.res_config_settings_view_form
+msgid "See and switch off the emails that Odoo sends on its own."
+msgstr ""
+
+#. module: myndaris_email_control
+#: model_terms:ir.ui.view,arch_db:myndaris_email_control.email_pause_view_form
+msgid "See them"
+msgstr ""
+
+#. module: myndaris_email_control
+#: model_terms:ir.ui.view,arch_db:myndaris_email_control.email_rule_view_form
+msgid "Send Me a Test"
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:ir.model.fields,field_description:myndaris_email_control.field_myndaris_email_rule__enabled
+#: model_terms:ir.ui.view,arch_db:myndaris_email_control.email_rule_view_form
+#: model_terms:ir.ui.view,arch_db:myndaris_email_control.email_rule_view_list
+#: model_terms:ir.ui.view,arch_db:myndaris_email_control.email_rule_view_search
+msgid "Sent"
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:ir.model.fields,field_description:myndaris_email_control.field_myndaris_email_app__sequence
+#: model:ir.model.fields,field_description:myndaris_email_control.field_myndaris_email_rule__sequence
+msgid "Sequence"
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:ir.model,name:myndaris_email_control.model_ir_actions_server
+msgid "Server Action"
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:ir.model.fields,field_description:myndaris_email_control.field_myndaris_email_pause__several_companies
+msgid "Several Companies"
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:myndaris.email.rule,moment:myndaris_email_control.rule_website_sale_rating
+msgid ""
+"Some days after the order, only if the option is on in the website settings."
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:myndaris.email.rule,moment:myndaris_email_control.rule_purchase_reminder
+msgid ""
+"Some days before the expected arrival, only if the reminder is on in the "
+"vendor or in the order."
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:myndaris.email.rule,moment:myndaris_email_control.rule_website_sale_cart
+msgid ""
+"Some hours after leaving the cart, only if the option is on in the website "
+"settings."
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:ir.model.fields,field_description:myndaris_email_control.field_myndaris_email_rule__stopped_count
+msgid "Stopped (30 Days)"
+msgstr ""
+
+#. module: myndaris_email_control
+#: model_terms:ir.ui.view,arch_db:myndaris_email_control.email_rule_view_form
+#: model_terms:ir.ui.view,arch_db:myndaris_email_control.email_rule_view_list
+msgid "Stopped (30 days)"
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:ir.model,name:myndaris_email_control.model_myndaris_email_stopped
+msgid "Stopped Email"
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:ir.actions.act_window,name:myndaris_email_control.action_email_stopped
+#: model:ir.ui.menu,name:myndaris_email_control.menu_stopped
+msgid "Stopped Emails"
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:ir.model.fields,field_description:myndaris_email_control.field_myndaris_email_rule__stopped_company_ids
+msgid "Stopped In"
+msgstr ""
+
+#. module: myndaris_email_control
+#. odoo-python
+#: code:addons/myndaris_email_control/models/mail_mail.py:0
+msgid "Stopped by Automatic Email Control."
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:myndaris.email.rule,name:myndaris_email_control.rule_digest
+msgid "Summary of your figures"
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:myndaris.email.app,name:myndaris_email_control.app_survey
+msgid "Surveys"
+msgstr ""
+
+#. module: myndaris_email_control
+#: model_terms:ir.ui.view,arch_db:myndaris_email_control.email_rule_view_list
+msgid "Switch Off"
+msgstr ""
+
+#. module: myndaris_email_control
+#: model_terms:ir.ui.view,arch_db:myndaris_email_control.email_rule_view_list
+msgid "Switch On"
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:ir.model.fields,help:myndaris_email_control.field_myndaris_email_rule__enabled
+msgid ""
+"Switch it off and Odoo stops sending this email for the current company."
+msgstr ""
+
+#. module: myndaris_email_control
+#. odoo-javascript
+#: code:addons/myndaris_email_control/static/src/email_control/panel_header.xml:0
+msgid ""
+"Switch off the ones you do not want. What a person writes is never stopped."
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:ir.model.fields.selection,name:myndaris_email_control.selection__myndaris_email_stopped__reason__switch
+#: model_terms:ir.ui.view,arch_db:myndaris_email_control.email_rule_view_search
+#: model_terms:ir.ui.view,arch_db:myndaris_email_control.email_stopped_view_search
+msgid "Switched off"
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:ir.model.fields,field_description:myndaris_email_control.field_myndaris_email_rule__module
+msgid "Technical Name of the App"
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:ir.model.fields,field_description:myndaris_email_control.field_myndaris_email_stopped__res_model
+msgid "Technical Name of the Document"
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:ir.model.fields.selection,name:myndaris_email_control.selection__myndaris_email_rule__match__stage
+msgid "Template of a stage"
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:ir.model.fields.selection,name:myndaris_email_control.selection__myndaris_email_rule__match__template
+msgid "Template without its own line"
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:ir.model.fields,field_description:myndaris_email_control.field_myndaris_email_rule__templates
+msgid "Templates"
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:myndaris.email.rule,recipient_info:myndaris_email_control.rule_account_subscribers
+msgid "The addresses written in the journal"
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:myndaris.email.rule,recipient_info:myndaris_email_control.rule_hr_applicant_stage
+msgid "The applicant"
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:myndaris.email.rule,recipient_info:myndaris_email_control.rule_website_slides_completed
+#: model:myndaris.email.rule,recipient_info:myndaris_email_control.rule_website_slides_failed
+msgid "The attendee"
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:myndaris.email.rule,recipient_info:myndaris_email_control.rule_website_slides_published
+msgid "The attendees of the course"
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:myndaris.email.rule,recipient_info:myndaris_email_control.rule_notices_other
+msgid "The colleague concerned"
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:myndaris.email.rule,recipient_info:myndaris_email_control.rule_activity_assigned
+msgid "The colleague who has to do it"
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:myndaris.email.rule,recipient_info:myndaris_email_control.rule_project_task_assigned
+msgid "The colleagues added to the task"
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:myndaris.email.rule,recipient_info:myndaris_email_control.rule_digest
+msgid "The colleagues subscribed to the digest"
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:myndaris.email.rule,recipient_info:myndaris_email_control.rule_lunch_notice
+msgid "The colleagues who order lunch"
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:myndaris.email.rule,recipient_info:myndaris_email_control.rule_account_product
+#: model:myndaris.email.rule,recipient_info:myndaris_email_control.rule_loyalty
+#: model:myndaris.email.rule,recipient_info:myndaris_email_control.rule_sale_confirmation
+#: model:myndaris.email.rule,recipient_info:myndaris_email_control.rule_sale_invoice
+#: model:myndaris.email.rule,recipient_info:myndaris_email_control.rule_sale_payment
+#: model:myndaris.email.rule,recipient_info:myndaris_email_control.rule_stock_delivery
+#: model:myndaris.email.rule,recipient_info:myndaris_email_control.rule_website_sale_rating
+#: model:myndaris.email.rule,recipient_info:myndaris_email_control.rule_website_sale_withdrawal
+msgid "The customer"
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:myndaris.email.rule,recipient_info:myndaris_email_control.rule_project_stage
+msgid "The customer of the project"
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:myndaris.email.rule,recipient_info:myndaris_email_control.rule_project_rating
+#: model:myndaris.email.rule,recipient_info:myndaris_email_control.rule_project_task_stage
+msgid "The customer of the task"
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:myndaris.email.rule,recipient_info:myndaris_email_control.rule_security_portal
+msgid "The customer you invite"
+msgstr ""
+
+#. module: myndaris_email_control
+#. odoo-python
+#: code:addons/myndaris_email_control/models/email_stopped.py:0
+msgid "The document of this email does not exist any more."
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:ir.model.fields,help:myndaris_email_control.field_myndaris_email_pause__until
+msgid "The emails start again by themselves at that moment."
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:myndaris.email.rule,recipient_info:myndaris_email_control.rule_hr_leave
+msgid "The employee and whoever approves the time off"
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:myndaris.email.rule,recipient_info:myndaris_email_control.rule_hr_expense_updates
+msgid "The employee and whoever follows the expense"
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:myndaris.email.rule,recipient_info:myndaris_email_control.rule_hr_expense_received
+msgid "The employee who sent the email"
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:myndaris.email.rule,recipient_info:myndaris_email_control.rule_hr_applicant_updates
+msgid "The interviewers and the colleagues who follow the job position"
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:myndaris.email.rule,recipient_info:myndaris_email_control.rule_lunch_supplier
+msgid "The lunch vendor"
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:myndaris.email.rule,recipient_info:myndaris_email_control.rule_hr_expense_pending
+msgid "The manager"
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:myndaris.email.rule,recipient_info:myndaris_email_control.rule_mail_group_guidelines
+msgid "The members of the group"
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:myndaris.email.rule,recipient_info:myndaris_email_control.rule_mail_group_moderation
+msgid "The moderators of the mailing group"
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:myndaris.email.rule,recipient_info:myndaris_email_control.rule_purchase_assigned
+msgid "The new buyer"
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:myndaris.email.rule,recipient_info:myndaris_email_control.rule_assigned_other
+#: model:myndaris.email.rule,recipient_info:myndaris_email_control.rule_stock_assigned
+msgid "The new person in charge"
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:myndaris.email.rule,recipient_info:myndaris_email_control.rule_project_assigned
+msgid "The new project manager"
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:myndaris.email.rule,recipient_info:myndaris_email_control.rule_crm_assigned
+#: model:myndaris.email.rule,recipient_info:myndaris_email_control.rule_sale_assigned
+msgid "The new salesperson"
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:myndaris.email.rule,recipient_info:myndaris_email_control.rule_survey_certification
+msgid "The participant who passed"
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:myndaris.email.rule,recipient_info:myndaris_email_control.rule_hr_updates
+msgid "The people in charge of Employees and those who follow the employee"
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:myndaris.email.rule,recipient_info:myndaris_email_control.rule_project_task_copy
+msgid "The people in copy of the email that created the task"
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:myndaris.email.rule,recipient_info:myndaris_email_control.rule_calendar_date
+#: model:myndaris.email.rule,recipient_info:myndaris_email_control.rule_calendar_invitation
+#: model:myndaris.email.rule,recipient_info:myndaris_email_control.rule_calendar_reminder
+msgid "The people invited to the meeting"
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:myndaris.email.rule,recipient_info:myndaris_email_control.rule_event_communication
+msgid "The people registered for the event"
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:myndaris.email.rule,recipient_info:myndaris_email_control.rule_website_blog
+msgid "The people who follow the blog"
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:myndaris.email.rule,recipient_info:myndaris_email_control.rule_website_forum
+msgid "The people who follow the question, its tags or the forum"
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:myndaris.email.rule,recipient_info:myndaris_email_control.rule_mass_mailing
+msgid "The person responsible for the mailing"
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:myndaris.email.rule,recipient_info:myndaris_email_control.rule_invitation_reminder
+msgid "The person who sent the invitation"
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:myndaris.email.rule,recipient_info:myndaris_email_control.rule_gamification
+msgid "The person who wins the badge or takes part in the challenge"
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:myndaris.email.rule,recipient_info:myndaris_email_control.rule_website_sale_feed
+msgid "The salesperson of the website"
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:myndaris.email.rule,recipient_info:myndaris_email_control.rule_event_track
+msgid "The speaker"
+msgstr ""
+
+#. module: myndaris_email_control
+#. odoo-python
+#: code:addons/myndaris_email_control/models/email_rule.py:0
+msgid "The test email could not be sent: %s"
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:myndaris.email.rule,recipient_info:myndaris_email_control.rule_security_alert
+#: model:myndaris.email.rule,recipient_info:myndaris_email_control.rule_security_code
+#: model:myndaris.email.rule,recipient_info:myndaris_email_control.rule_security_password
+msgid "The user"
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:myndaris.email.rule,recipient_info:myndaris_email_control.rule_purchase_reminder
+msgid "The vendor"
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:myndaris.email.rule,recipient_info:myndaris_email_control.rule_security_profile
+msgid "The visitor who signs up on the website"
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:ir.model.constraint,message:myndaris_email_control.constraint_myndaris_email_rule_code_unique
+msgid "There is already an automatic email with this code."
+msgstr ""
+
+#. module: myndaris_email_control
+#. odoo-python
+#: code:addons/myndaris_email_control/models/email_rule.py:0
+msgid ""
+"There is no document to fill the email with yet. Create one and try again."
+msgstr ""
+
+#. module: myndaris_email_control
+#: model_terms:ir.ui.view,arch_db:myndaris_email_control.email_rule_view_form
+msgid ""
+"There is no preview because Odoo writes this email each time, without a "
+"template."
+msgstr ""
+
+#. module: myndaris_email_control
+#. odoo-javascript
+#: code:addons/myndaris_email_control/static/src/email_control/panel_header.xml:0
+msgid "These are the emails that Odoo sends on its own"
+msgstr ""
+
+#. module: myndaris_email_control
+#: model_terms:ir.ui.view,arch_db:myndaris_email_control.email_pause_view_form
+msgid ""
+"They are not sent later: they are cancelled and noted in the list of stopped"
+" emails."
+msgstr ""
+
+#. module: myndaris_email_control
+#: model_terms:ir.ui.view,arch_db:myndaris_email_control.email_rule_view_form
+msgid ""
+"This email is always sent, also during a pause: people need it to enter "
+"Odoo, to keep their account safe or as proof of a request."
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:myndaris.email.app,name:myndaris_email_control.app_hr_holidays
+msgid "Time Off"
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:myndaris.email.rule,name:myndaris_email_control.rule_hr_leave
+msgid "Time off requested, approved or refused"
+msgstr ""
+
+#. module: myndaris_email_control
+#: model_terms:ir.ui.view,arch_db:myndaris_email_control.email_rule_view_search
+#: model_terms:ir.ui.view,arch_db:myndaris_email_control.email_stopped_view_search
+msgid "To colleagues"
+msgstr ""
+
+#. module: myndaris_email_control
+#: model_terms:ir.ui.view,arch_db:myndaris_email_control.email_rule_view_search
+#: model_terms:ir.ui.view,arch_db:myndaris_email_control.email_stopped_view_search
+msgid "To customers"
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:myndaris.email.rule,name:myndaris_email_control.rule_security_code
+msgid "Two-step verification code"
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:ir.model.fields,field_description:myndaris_email_control.field_myndaris_email_pause__until
+msgid "Until"
+msgstr ""
+
+#. module: myndaris_email_control
+#: model_terms:ir.ui.view,arch_db:myndaris_email_control.email_pause_view_form
+msgid ""
+"Useful when you import data, move to a new system or try something with real"
+" documents."
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:ir.model,name:myndaris_email_control.model_res_users
+msgid "User"
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:myndaris.email.app,name:myndaris_email_control.app_security
+msgid "Users and Security"
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:myndaris.email.rule,recipient_info:myndaris_email_control.rule_website_sale_back
+msgid "Visitors who asked to be told"
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:myndaris.email.app,name:myndaris_email_control.app_website
+msgid "Website"
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:ir.model.fields,field_description:myndaris_email_control.field_myndaris_email_rule__moment
+msgid "When It Is Sent"
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:myndaris.email.rule,moment:myndaris_email_control.rule_updates_internal
+msgid ""
+"When Odoo writes an automatic message in a document of an app without its "
+"own line here."
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:myndaris.email.rule,moment:myndaris_email_control.rule_updates_customer
+msgid ""
+"When Odoo writes an automatic message in an order, a task or any other "
+"document they follow."
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:myndaris.email.rule,moment:myndaris_email_control.rule_loyalty
+msgid ""
+"When a card or coupon is created or reaches the points set in its program."
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:myndaris.email.rule,moment:myndaris_email_control.rule_out_of_office
+msgid "When a colleague has written an out-of-office message."
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:myndaris.email.rule,moment:myndaris_email_control.rule_website_sale_withdrawal_notice
+msgid "When a customer asks to withdraw from an online order."
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:myndaris.email.rule,moment:myndaris_email_control.rule_website_sale_withdrawal
+msgid ""
+"When a customer asks to withdraw from an online order. It is the proof of "
+"the request."
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:myndaris.email.rule,moment:myndaris_email_control.rule_stock_delivery
+msgid ""
+"When a delivery is validated, only if the email confirmation is on in the "
+"Inventory settings."
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:myndaris.email.rule,moment:myndaris_email_control.rule_stage_other
+msgid ""
+"When a document of an app without its own line here enters a stage that has "
+"an email template."
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:myndaris.email.rule,moment:myndaris_email_control.rule_website_blog
+msgid "When a post is published."
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:myndaris.email.rule,moment:myndaris_email_control.rule_website_sale_back
+msgid "When a product they were waiting for is available again."
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:myndaris.email.rule,moment:myndaris_email_control.rule_project_stage
+msgid "When a project enters a stage that has an email template."
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:myndaris.email.rule,moment:myndaris_email_control.rule_purchase_updates
+msgid ""
+"When a purchase is sent, confirmed or approved, depending on what each "
+"follower chose."
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:myndaris.email.rule,moment:myndaris_email_control.rule_sale_updates
+msgid ""
+"When a quotation is sent or viewed and when an order is confirmed, depending"
+" on what each follower chose."
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:myndaris.email.rule,moment:myndaris_email_control.rule_hr_leave
+msgid "When a request changes status."
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:myndaris.email.rule,moment:myndaris_email_control.rule_maintenance_updates
+msgid "When a request is created or changes status."
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:myndaris.email.rule,moment:myndaris_email_control.rule_project_task_stage
+msgid "When a task enters a stage that has an email template."
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:myndaris.email.rule,moment:myndaris_email_control.rule_project_rating
+msgid ""
+"When a task enters a stage with customer ratings, or from time to time, as "
+"set in the project."
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:myndaris.email.rule,moment:myndaris_email_control.rule_project_task_copy
+msgid "When a task is created from an email with other people in copy."
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:myndaris.email.rule,moment:myndaris_email_control.rule_project_updates
+msgid ""
+"When a task is created, changes stage, is done or is rated, depending on "
+"what each follower chose."
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:myndaris.email.rule,moment:myndaris_email_control.rule_notices_other
+msgid ""
+"When an app warns somebody directly, for example because a scheduled message"
+" could not be sent."
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:myndaris.email.rule,moment:myndaris_email_control.rule_hr_applicant_updates
+msgid "When an application arrives, changes stage or gets a new interviewer."
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:myndaris.email.rule,moment:myndaris_email_control.rule_hr_applicant_stage
+msgid ""
+"When an application enters a stage that has an email template, for example "
+"the message that says it was received."
+msgstr ""
+
+#. module: myndaris_email_control
+#: model_terms:ir.actions.act_window,help:myndaris_email_control.action_email_stopped
+msgid ""
+"When an automatic email is switched off or paused, you will see here the "
+"date, the document and the kind of email. Its content is never kept."
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:myndaris.email.rule,moment:myndaris_email_control.rule_automation
+msgid "When an automation rule or a server action sends an email template."
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:myndaris.email.rule,moment:myndaris_email_control.rule_bounce
+msgid ""
+"When an email arrives at an address of your Odoo that does not exist or is "
+"private."
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:myndaris.email.rule,moment:myndaris_email_control.rule_hr_updates
+msgid "When an employee changes personal data or a contract is about to end."
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:myndaris.email.rule,moment:myndaris_email_control.rule_hr_expense_received
+msgid "When an expense arrives by email and is registered."
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:myndaris.email.rule,moment:myndaris_email_control.rule_hr_expense_updates
+msgid "When an expense changes status."
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:myndaris.email.rule,moment:myndaris_email_control.rule_account_updates
+msgid ""
+"When an invoice is created, confirmed or paid, depending on what each "
+"follower chose."
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:myndaris.email.rule,moment:myndaris_email_control.rule_account_subscribers
+msgid ""
+"When an invoice of that journal is sent or arrives as an electronic invoice."
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:myndaris.email.rule,moment:myndaris_email_control.rule_crm_updates
+msgid ""
+"When an opportunity is created, changes stage, is won or is lost, depending "
+"on what each follower chose."
+msgstr ""
+
+#. module: myndaris_email_control
+#: model_terms:ir.ui.view,arch_db:myndaris_email_control.email_rule_view_form
+msgid ""
+"When it is switched off, only the email stops. If it belongs to a message of"
+" a document, the message stays there, marked as cancelled, and colleagues "
+"who read their notifications inside Odoo still see it."
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:myndaris.email.rule,moment:myndaris_email_control.rule_website_forum
+msgid "When somebody asks or answers."
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:myndaris.email.rule,moment:myndaris_email_control.rule_security_mail_group
+msgid "When somebody asks to join or leave a mailing list."
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:myndaris.email.rule,moment:myndaris_email_control.rule_event_updates
+msgid ""
+"When somebody books a stand or proposes a talk, depending on what each "
+"follower chose."
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:myndaris.email.rule,moment:myndaris_email_control.rule_project_task_assigned
+msgid "When somebody else adds a colleague to a task."
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:myndaris.email.rule,moment:myndaris_email_control.rule_activity_assigned
+msgid ""
+"When somebody else plans a call, a to-do or another activity for a "
+"colleague."
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:myndaris.email.rule,moment:myndaris_email_control.rule_stock_assigned
+msgid ""
+"When somebody else puts a colleague in charge of a delivery, a receipt or "
+"another transfer."
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:myndaris.email.rule,moment:myndaris_email_control.rule_assigned_other
+msgid ""
+"When somebody else puts a colleague in charge of a document of an app "
+"without its own line here."
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:myndaris.email.rule,moment:myndaris_email_control.rule_crm_assigned
+msgid ""
+"When somebody else puts a colleague in charge of a lead or an opportunity."
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:myndaris.email.rule,moment:myndaris_email_control.rule_project_assigned
+msgid "When somebody else puts a colleague in charge of a project."
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:myndaris.email.rule,moment:myndaris_email_control.rule_purchase_assigned
+msgid "When somebody else puts a colleague in charge of a purchase order."
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:myndaris.email.rule,moment:myndaris_email_control.rule_sale_assigned
+msgid ""
+"When somebody else puts a colleague in charge of a quotation or an order."
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:myndaris.email.rule,moment:myndaris_email_control.rule_security_code
+msgid "When somebody enters with two-step verification or is asked to use it."
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:myndaris.email.rule,moment:myndaris_email_control.rule_website_slides_failed
+msgid "When somebody fails a certification and has no attempts left."
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:myndaris.email.rule,moment:myndaris_email_control.rule_website_slides_completed
+msgid "When somebody finishes a course."
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:myndaris.email.rule,moment:myndaris_email_control.rule_survey_updates
+msgid ""
+"When somebody finishes a survey, depending on what each follower chose."
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:myndaris.email.rule,moment:myndaris_email_control.rule_security_password
+msgid "When somebody forgets the password, is invited or creates an account."
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:myndaris.email.rule,moment:myndaris_email_control.rule_mail_group_guidelines
+msgid "When somebody joins a group that sends its guidelines."
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:myndaris.email.rule,moment:myndaris_email_control.rule_survey_certification
+msgid "When somebody passes a certification."
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:myndaris.email.rule,moment:myndaris_email_control.rule_security_profile
+msgid "When somebody signs up in the forum or in the courses."
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:myndaris.email.rule,moment:myndaris_email_control.rule_gamification
+msgid ""
+"When somebody wins a badge or a rank, and in the reports of each challenge."
+msgstr ""
+
+#. module: myndaris_email_control
+#. odoo-python
+#: code:addons/myndaris_email_control/models/email_rule.py:0
+msgid "When the app sends this template on its own."
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:myndaris.email.rule,moment:myndaris_email_control.rule_sale_payment
+msgid ""
+"When the customer pays online but the order cannot be confirmed yet (pending"
+" or partial payment)."
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:myndaris.email.rule,moment:myndaris_email_control.rule_sale_confirmation
+msgid ""
+"When the customer signs, pays or buys online. If you confirm it by hand, "
+"only when the quotation template has its own email."
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:myndaris.email.rule,moment:myndaris_email_control.rule_calendar_date
+msgid "When the date or the time of a meeting changes."
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:myndaris.email.rule,moment:myndaris_email_control.rule_website_sale_feed
+msgid "When the list of products for shopping sites cannot be prepared."
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:myndaris.email.rule,moment:myndaris_email_control.rule_lunch_notice
+msgid "When the lunch arrives and at the time of each notice."
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:myndaris.email.rule,moment:myndaris_email_control.rule_security_alert
+msgid "When the password, the login or another security option changes."
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:myndaris.email.rule,moment:myndaris_email_control.rule_event_track
+msgid ""
+"When the proposal enters a stage that has an email template, for example "
+"when it is accepted."
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:myndaris.email.rule,moment:myndaris_email_control.rule_event_communication
+msgid ""
+"When they register and on the dates set in the Communication tab of each "
+"event."
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:myndaris.email.rule,moment:myndaris_email_control.rule_calendar_invitation
+msgid "When you add somebody to a meeting."
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:myndaris.email.rule,moment:myndaris_email_control.rule_account_product
+msgid ""
+"When you confirm an invoice with a product that has its own email template."
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:myndaris.email.rule,moment:myndaris_email_control.rule_security_portal
+msgid "When you give somebody access to the portal."
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:myndaris.email.rule,moment:myndaris_email_control.rule_website_slides_published
+msgid "When you publish a lesson."
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:ir.model.fields,field_description:myndaris_email_control.field_myndaris_email_rule__recipient_info
+msgid "Who Receives It"
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:myndaris.email.rule,recipient_info:myndaris_email_control.rule_security_mail_group
+msgid "Whoever joins or leaves the list"
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:myndaris.email.rule,recipient_info:myndaris_email_control.rule_bounce
+msgid "Whoever sent that email"
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:myndaris.email.rule,recipient_info:myndaris_email_control.rule_automation
+msgid "Whoever the rule says"
+msgstr ""
+
+#. module: myndaris_email_control
+#. odoo-python
+#: code:addons/myndaris_email_control/models/email_rule.py:0
+#: model:myndaris.email.rule,recipient_info:myndaris_email_control.rule_stage_other
+msgid "Whoever the template is addressed to"
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:myndaris.email.rule,recipient_info:myndaris_email_control.rule_out_of_office
+msgid "Whoever writes to a colleague who is away"
+msgstr ""
+
+#. module: myndaris_email_control
+#. odoo-python
+#: code:addons/myndaris_email_control/models/email_rule.py:0
+msgid "Write your email address in your user profile first."
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:myndaris.email.rule,name:myndaris_email_control.rule_project_assigned
+msgid "You have been assigned to a project"
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:myndaris.email.rule,name:myndaris_email_control.rule_purchase_assigned
+msgid "You have been assigned to a purchase"
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:myndaris.email.rule,name:myndaris_email_control.rule_project_task_assigned
+msgid "You have been assigned to a task"
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:myndaris.email.rule,name:myndaris_email_control.rule_stock_assigned
+msgid "You have been assigned to a transfer"
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:myndaris.email.rule,name:myndaris_email_control.rule_crm_assigned
+msgid "You have been assigned to an opportunity"
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:myndaris.email.rule,name:myndaris_email_control.rule_sale_assigned
+msgid "You have been assigned to an order"
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:myndaris.email.rule,name:myndaris_email_control.rule_assigned_other
+msgid "You have been assigned to another document"
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:myndaris.email.rule,recipient_info:myndaris_email_control.rule_website_sale_withdrawal_notice
+msgid "Your team"
+msgstr ""
+
+#. module: myndaris_email_control
+#. odoo-python
+#: code:addons/myndaris_email_control/models/email_rule.py:0
+msgid "[Test] %s"
+msgstr ""
+
+#. module: myndaris_email_control
+#. odoo-javascript
+#: code:addons/myndaris_email_control/static/src/email_control/panel_header.xml:0
+msgid "automatic emails"
+msgstr ""
+
+#. module: myndaris_email_control
+#: model_terms:ir.ui.view,arch_db:myndaris_email_control.res_config_settings_view_form
+msgid "days"
+msgstr ""
+
+#. module: myndaris_email_control
+#: model:myndaris.email.app,name:myndaris_email_control.app_website_slides
+msgid "eLearning"
+msgstr ""
+
+#. module: myndaris_email_control
+#: model_terms:ir.ui.view,arch_db:myndaris_email_control.email_pause_view_form
+msgid ""
+"emails created before the pause are waiting to go out and will be sent."
+msgstr ""
+
+#. module: myndaris_email_control
+#. odoo-javascript
+#: code:addons/myndaris_email_control/static/src/email_control/panel_header.xml:0
+msgid "stopped in 30 days"
+msgstr ""
+
+#. module: myndaris_email_control
+#. odoo-javascript
+#: code:addons/myndaris_email_control/static/src/email_control/panel_header.xml:0
+msgid "switched off"
+msgstr ""
+
+#. module: myndaris_email_control
+#. odoo-python
+#: code:addons/myndaris_email_control/models/email_rule.py:0
+msgid "unknown reason"
+msgstr ""
+
+#. module: myndaris_email_control
+#. odoo-python
+#: code:addons/myndaris_email_control/models/email_rule.py:0
+msgid ""
+"“%s” cannot be switched off: people need it to enter Odoo or to keep their "
+"account safe."
+msgstr ""

@@ -1,0 +1,11 @@
+id,name,model_id,group_id/id,operation,domain
+access_myndaris_petition_public,Petitions: everybody sees the published ones,myndaris.petition,base.group_everyone,r,"[('website_published', '=', True)]"
+access_myndaris_petition_user,Petitions: employees see those of their companies,myndaris.petition,base.group_user,r,"['|', ('website_id', '=', False), ('website_id.company_id', 'in', company_ids)]"
+access_myndaris_petition_designer,Petitions: website designers edit those of their companies,myndaris.petition,website.group_website_designer,cru,"['|', ('website_id', '=', False), ('website_id.company_id', 'in', company_ids)]"
+access_myndaris_petition_manager,Petitions: managers have full access to those of their companies,myndaris.petition,myndaris_petition.group_petition_manager,crud,"['|', ('website_id', '=', False), ('website_id.company_id', 'in', company_ids)]"
+access_myndaris_petition_news_public,Petition news: everybody sees the published ones,myndaris.petition.news,base.group_everyone,r,"[('is_published', '=', True), ('petition_id.website_published', '=', True)]"
+access_myndaris_petition_news_user,Petition news: employees see those of their companies,myndaris.petition.news,base.group_user,r,"['|', ('petition_id.website_id', '=', False), ('petition_id.website_id.company_id', 'in', company_ids)]"
+access_myndaris_petition_news_designer,Petition news: website designers edit those of their companies,myndaris.petition.news,website.group_website_designer,crud,"['|', ('petition_id.website_id', '=', False), ('petition_id.website_id.company_id', 'in', company_ids)]"
+access_myndaris_petition_news_manager,Petition news: managers have full access to those of their companies,myndaris.petition.news,myndaris_petition.group_petition_manager,crud,"['|', ('petition_id.website_id', '=', False), ('petition_id.website_id.company_id', 'in', company_ids)]"
+petition_signature_rule_company,Petition signatures: websites of the allowed companies,myndaris.petition.signature,,crud,"['|', ('petition_id.website_id', '=', False), ('petition_id.website_id.company_id', 'in', company_ids)]"
+access_myndaris_petition_signature_manager,Petition signatures: managers,myndaris.petition.signature,myndaris_petition.group_petition_manager,rud,

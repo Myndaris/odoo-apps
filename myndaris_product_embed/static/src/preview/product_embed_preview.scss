@@ -1,0 +1,17 @@
+.o_myndaris_product_embed_preview {
+    padding: 20px;
+    border-radius: 12px;
+    background-color: $gray-200;
+
+    iframe {
+        display: block;
+        width: 100%;
+        border: 0;
+    }
+}
+
+.o_myndaris_product_embed_code {
+    overflow-wrap: anywhere;
+    font-family: $font-family-monospace;
+    font-size: 0.8125rem;
+}

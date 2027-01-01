@@ -1,0 +1,265 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* myndaris_pdf_logo
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0-20261223\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2027-01-01 00:52+0000\n"
+"PO-Revision-Date: 2027-01-01 00:52+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: myndaris_pdf_logo
+#: model:ir.module.module,description:base.module_myndaris_pdf_logo
+msgid ""
+"\n"
+"Choose the size and the side of the company logo on every PDF that uses Odoo's document layouts:\n"
+"invoices, quotations, sales orders, purchase orders, delivery slips... Pick a size or set the\n"
+"millimeters with a slider, with a live preview, and the text moves down when a tall logo needs it.\n"
+"Each company has its own settings.\n"
+msgstr ""
+
+#. module: myndaris_pdf_logo
+#: model:ir.model.fields.selection,name:myndaris_pdf_logo.selection__res_company__myndaris_logo_side__layout
+msgid "As in the layout"
+msgstr ""
+
+#. module: myndaris_pdf_logo
+#: model:ir.model,name:myndaris_pdf_logo.model_res_company
+msgid "Company"
+msgstr ""
+
+#. module: myndaris_pdf_logo
+#: model:ir.model,name:myndaris_pdf_logo.model_base_document_layout
+msgid "Company Document Layout"
+msgstr ""
+
+#. module: myndaris_pdf_logo
+#: model:ir.model,name:myndaris_pdf_logo.model_res_config_settings
+msgid "Config Settings"
+msgstr ""
+
+#. module: myndaris_pdf_logo
+#: model:ir.model.fields.selection,name:myndaris_pdf_logo.selection__res_company__myndaris_logo_size__custom
+msgid "Custom"
+msgstr ""
+
+#. module: myndaris_pdf_logo
+#: model:ir.model.fields,field_description:myndaris_pdf_logo.field_base_document_layout__display_name
+#: model:ir.model.fields,field_description:myndaris_pdf_logo.field_ir_actions_report__display_name
+#: model:ir.model.fields,field_description:myndaris_pdf_logo.field_res_company__display_name
+#: model:ir.model.fields,field_description:myndaris_pdf_logo.field_res_config_settings__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: myndaris_pdf_logo
+#: model:ir.model.fields.selection,name:myndaris_pdf_logo.selection__res_company__myndaris_logo_size__xlarge
+msgid "Extra large"
+msgstr ""
+
+#. module: myndaris_pdf_logo
+#: model:ir.model.fields,field_description:myndaris_pdf_logo.field_base_document_layout__id
+#: model:ir.model.fields,field_description:myndaris_pdf_logo.field_ir_actions_report__id
+#: model:ir.model.fields,field_description:myndaris_pdf_logo.field_res_company__id
+#: model:ir.model.fields,field_description:myndaris_pdf_logo.field_res_config_settings__id
+msgid "ID"
+msgstr ""
+
+#. module: myndaris_pdf_logo
+#: model:ir.model.fields,help:myndaris_pdf_logo.field_base_document_layout__myndaris_logo_height
+#: model:ir.model.fields,help:myndaris_pdf_logo.field_base_document_layout__myndaris_logo_width
+#: model:ir.model.fields,help:myndaris_pdf_logo.field_res_company__myndaris_logo_height
+#: model:ir.model.fields,help:myndaris_pdf_logo.field_res_company__myndaris_logo_width
+#: model:ir.model.fields,help:myndaris_pdf_logo.field_res_config_settings__myndaris_logo_height
+#: model:ir.model.fields,help:myndaris_pdf_logo.field_res_config_settings__myndaris_logo_width
+msgid "In millimeters on paper."
+msgstr ""
+
+#. module: myndaris_pdf_logo
+#. odoo-python
+#: code:addons/myndaris_pdf_logo/models/base_document_layout.py:0
+msgid "It is the widest logo that fits in this layout."
+msgstr ""
+
+#. module: myndaris_pdf_logo
+#: model:ir.model.fields.selection,name:myndaris_pdf_logo.selection__res_company__myndaris_logo_size__large
+msgid "Large"
+msgstr ""
+
+#. module: myndaris_pdf_logo
+#: model:ir.model.fields.selection,name:myndaris_pdf_logo.selection__res_company__myndaris_logo_side__left
+msgid "Left"
+msgstr ""
+
+#. module: myndaris_pdf_logo
+#: model:ir.model.fields,field_description:myndaris_pdf_logo.field_base_document_layout__myndaris_logo_side
+#: model:ir.model.fields,field_description:myndaris_pdf_logo.field_res_company__myndaris_logo_side
+#: model:ir.model.fields,field_description:myndaris_pdf_logo.field_res_config_settings__myndaris_logo_side
+msgid "Logo position"
+msgstr ""
+
+#. module: myndaris_pdf_logo
+#: model:ir.model.fields,field_description:myndaris_pdf_logo.field_base_document_layout__myndaris_logo_size
+#: model:ir.model.fields,field_description:myndaris_pdf_logo.field_res_company__myndaris_logo_size
+#: model:ir.model.fields,field_description:myndaris_pdf_logo.field_res_config_settings__myndaris_logo_size
+msgid "Logo size"
+msgstr ""
+
+#. module: myndaris_pdf_logo
+#: model:ir.module.module,summary:base.module_myndaris_pdf_logo
+msgid ""
+"Make the company logo bigger or smaller on invoices, quotations, delivery "
+"slips and other PDF reports"
+msgstr ""
+
+#. module: myndaris_pdf_logo
+#: model_terms:ir.ui.view,arch_db:myndaris_pdf_logo.res_config_settings_view_form
+msgid "Max. height (mm)"
+msgstr ""
+
+#. module: myndaris_pdf_logo
+#: model_terms:ir.ui.view,arch_db:myndaris_pdf_logo.res_config_settings_view_form
+msgid "Max. width (mm)"
+msgstr ""
+
+#. module: myndaris_pdf_logo
+#: model_terms:ir.ui.view,arch_db:myndaris_pdf_logo.view_base_document_layout
+msgid "Maximum height"
+msgstr ""
+
+#. module: myndaris_pdf_logo
+#: model:ir.model.fields,field_description:myndaris_pdf_logo.field_base_document_layout__myndaris_logo_height
+#: model:ir.model.fields,field_description:myndaris_pdf_logo.field_res_company__myndaris_logo_height
+#: model:ir.model.fields,field_description:myndaris_pdf_logo.field_res_config_settings__myndaris_logo_height
+msgid "Maximum logo height"
+msgstr ""
+
+#. module: myndaris_pdf_logo
+#: model:ir.model.fields,field_description:myndaris_pdf_logo.field_base_document_layout__myndaris_logo_width
+#: model:ir.model.fields,field_description:myndaris_pdf_logo.field_res_company__myndaris_logo_width
+#: model:ir.model.fields,field_description:myndaris_pdf_logo.field_res_config_settings__myndaris_logo_width
+msgid "Maximum logo width"
+msgstr ""
+
+#. module: myndaris_pdf_logo
+#: model_terms:ir.ui.view,arch_db:myndaris_pdf_logo.view_base_document_layout
+msgid "Maximum width"
+msgstr ""
+
+#. module: myndaris_pdf_logo
+#. odoo-javascript
+#: code:addons/myndaris_pdf_logo/static/src/logo_slider/logo_slider.xml:0
+msgid "Millimeters"
+msgstr ""
+
+#. module: myndaris_pdf_logo
+#. odoo-javascript
+#: code:addons/myndaris_pdf_logo/static/src/logo_slider/logo_slider.js:0
+msgid "Millimeters slider"
+msgstr ""
+
+#. module: myndaris_pdf_logo
+#: model:ir.model.fields,field_description:myndaris_pdf_logo.field_base_document_layout__myndaris_logo_has_sides
+#: model:ir.model.fields,field_description:myndaris_pdf_logo.field_res_config_settings__myndaris_logo_has_sides
+msgid "Myndaris Logo Has Sides"
+msgstr ""
+
+#. module: myndaris_pdf_logo
+#: model:ir.model.fields,field_description:myndaris_pdf_logo.field_base_document_layout__myndaris_logo_info
+msgid "Myndaris Logo Info"
+msgstr ""
+
+#. module: myndaris_pdf_logo
+#: model:ir.model.fields.selection,name:myndaris_pdf_logo.selection__res_company__myndaris_logo_size__normal
+msgid "Normal"
+msgstr ""
+
+#. module: myndaris_pdf_logo
+#. odoo-python
+#: code:addons/myndaris_pdf_logo/models/base_document_layout.py:0
+msgid "On paper: %(width)s × %(height)s mm."
+msgstr ""
+
+#. module: myndaris_pdf_logo
+#: model:ir.module.module,shortdesc:base.module_myndaris_pdf_logo
+msgid "PDF Logo Size"
+msgstr ""
+
+#. module: myndaris_pdf_logo
+#: model:ir.model,name:myndaris_pdf_logo.model_ir_actions_report
+msgid "Report Action"
+msgstr ""
+
+#. module: myndaris_pdf_logo
+#: model:ir.model.fields.selection,name:myndaris_pdf_logo.selection__res_company__myndaris_logo_side__right
+msgid "Right"
+msgstr ""
+
+#. module: myndaris_pdf_logo
+#: model:ir.model.fields,help:myndaris_pdf_logo.field_base_document_layout__myndaris_logo_side
+#: model:ir.model.fields,help:myndaris_pdf_logo.field_res_company__myndaris_logo_side
+#: model:ir.model.fields,help:myndaris_pdf_logo.field_res_config_settings__myndaris_logo_side
+msgid ""
+"Side of the header where the logo is printed. The company details go to the "
+"other side."
+msgstr ""
+
+#. module: myndaris_pdf_logo
+#: model:ir.model.fields,help:myndaris_pdf_logo.field_base_document_layout__myndaris_logo_size
+#: model:ir.model.fields,help:myndaris_pdf_logo.field_res_company__myndaris_logo_size
+#: model:ir.model.fields,help:myndaris_pdf_logo.field_res_config_settings__myndaris_logo_size
+msgid ""
+"Size of the logo on the PDF documents. Normal is the usual size of Odoo in "
+"the chosen layout."
+msgstr ""
+
+#. module: myndaris_pdf_logo
+#: model:ir.model.fields.selection,name:myndaris_pdf_logo.selection__res_company__myndaris_logo_size__small
+msgid "Small"
+msgstr ""
+
+#. module: myndaris_pdf_logo
+#. odoo-python
+#: code:addons/myndaris_pdf_logo/models/base_document_layout.py:0
+msgid ""
+"The image is small for this size and may look blurry. Upload a bigger one if"
+" you can."
+msgstr ""
+
+#. module: myndaris_pdf_logo
+#. odoo-python
+#: code:addons/myndaris_pdf_logo/models/res_company.py:0
+msgid "The maximum height of the logo must be between %(min)s and %(max)s mm."
+msgstr ""
+
+#. module: myndaris_pdf_logo
+#. odoo-python
+#: code:addons/myndaris_pdf_logo/models/res_company.py:0
+msgid "The maximum width of the logo must be between %(min)s and %(max)s mm."
+msgstr ""
+
+#. module: myndaris_pdf_logo
+#. odoo-python
+#: code:addons/myndaris_pdf_logo/models/base_document_layout.py:0
+msgid ""
+"The text of the documents starts %s mm lower, so that the logo does not "
+"cover it."
+msgstr ""
+
+#. module: myndaris_pdf_logo
+#. odoo-python
+#: code:addons/myndaris_pdf_logo/models/base_document_layout.py:0
+msgid "This layout has its own logo size, which is not changed here."
+msgstr ""
+
+#. module: myndaris_pdf_logo
+#. odoo-javascript
+#: code:addons/myndaris_pdf_logo/static/src/logo_slider/logo_slider.xml:0
+msgid "mm"
+msgstr ""

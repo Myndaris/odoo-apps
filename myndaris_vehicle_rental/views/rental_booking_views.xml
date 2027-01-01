@@ -1,0 +1,483 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="rental_booking_view_form" model="ir.ui.view">
+        <field name="name">myndaris.rental.booking.form</field>
+        <field name="model">myndaris.rental.booking</field>
+        <field name="arch" type="xml">
+            <form class="o_myndaris_rental_booking">
+                <field name="company_id" invisible="1"/>
+                <field name="currency_id" invisible="1"/>
+                <field name="available_vehicle_ids" invisible="1"/>
+                <field name="to_invoice" invisible="1"/>
+                <field name="is_rental_invoiced" invisible="1"/>
+                <field name="is_late" invisible="1"/>
+                <field name="signed_on" invisible="1"/>
+                <field name="spain_register" invisible="1"/>
+                <field name="driver_count" invisible="1"/>
+                <field name="partner_is_company" invisible="1"/>
+                <field name="signed_copy_missing" invisible="1"/>
+                <header>
+                    <button name="action_book" type="object" string="Confirm Booking" class="btn-primary" invisible="state != 'draft' or not rental_amount"/>
+                    <button name="action_book" type="object" string="Confirm Booking" class="btn-primary" invisible="state != 'draft' or rental_amount"
+                            confirm="The price of this rental is 0. Confirm it anyway?"/>
+                    <button name="action_check_out" type="object" string="Check Out" class="btn-primary" invisible="state != 'booked'"/>
+                    <button name="action_open_signature" type="object" string="Sign Contract" class="btn-primary"
+                            groups="myndaris_vehicle_rental.group_identity" invisible="state != 'out' or signed_on"/>
+                    <button name="action_check_in" type="object" string="Return Vehicle" class="btn-primary" invisible="state != 'out'"/>
+                    <button name="action_create_invoice" type="object" string="Create Invoice" class="btn-primary"
+                            groups="account.group_account_invoice" invisible="not to_invoice or state != 'returned'"/>
+                    <button name="action_create_invoice" type="object" string="Create Invoice"
+                            groups="account.group_account_invoice" invisible="not to_invoice or state not in ('booked', 'out')"/>
+                    <button name="action_open_signature" type="object" string="Sign Contract"
+                            groups="myndaris_vehicle_rental.group_identity" invisible="state != 'booked' or signed_on"/>
+                    <button name="action_print_contract" type="object" string="Print Contract"
+                            groups="myndaris_vehicle_rental.group_identity" invisible="state not in ('booked', 'out', 'returned') or data_deleted_on"/>
+                    <button name="action_send_confirmation" type="object" string="Send Confirmation" invisible="state != 'booked'"/>
+                    <button name="action_print_return" type="object" string="Return Receipt" invisible="state != 'returned'"/>
+                    <button name="action_step_back" type="object" string="Undo Last Step" groups="myndaris_vehicle_rental.group_manager"
+                            invisible="state not in ('booked', 'out', 'returned')"
+                            confirm="Go back to the previous step? The date and the automatic charges of this step are deleted."/>
+                    <button name="action_cancel" type="object" string="Cancel Rental" invisible="state not in ('draft', 'booked') or deposit_state == 'held'"
+                            confirm="Cancel this rental?"/>
+                    <button name="action_cancel" type="object" string="Cancel Rental" invisible="state not in ('draft', 'booked') or deposit_state != 'held'"
+                            confirm="You are holding the deposit of this customer. Cancel the rental and return the deposit afterwards?"/>
+                    <button name="action_draft" type="object" string="Reopen" invisible="state != 'cancelled' or data_deleted_on"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,booked,out,returned"/>
+                </header>
+                <div class="alert alert-danger mb-0" role="alert" invisible="not availability_warning">
+                    <field name="availability_warning"/>
+                </div>
+                <div class="alert alert-danger mb-0" role="alert" invisible="not is_late">
+                    This vehicle should be back already. Call the customer, or change the return date if you agree an extension.
+                </div>
+                <div class="alert alert-warning mb-0" role="alert" invisible="not driver_warning or state not in ('draft', 'booked')">
+                    <field name="driver_warning"/>
+                </div>
+                <div class="alert alert-warning mb-0" role="alert" invisible="state not in ('draft', 'booked') or not vehicle_id or (rate_id and rental_amount)">
+                    This rental has no rate or its price is 0. Check it before you confirm the booking.
+                </div>
+                <div class="alert alert-warning mb-0" role="alert" invisible="state not in ('draft', 'booked') or deposit_state != 'held' or rate_deposit &lt;= deposit_amount">
+                    The deposit of this rate is <field name="rate_deposit" class="oe_inline" readonly="1"/> and you have received <field name="deposit_amount" class="oe_inline" readonly="1"/>.
+                </div>
+                <div class="alert alert-warning mb-0" role="alert" invisible="state not in ('returned', 'cancelled') or deposit_state != 'held'">
+                    You are still holding the deposit of this customer. Return it from the tab "Deposit and Payment".
+                </div>
+                <div class="alert alert-warning d-flex flex-wrap align-items-center gap-2 mb-0" role="alert" groups="myndaris_vehicle_rental.group_identity" invisible="not signed_copy_missing">
+                    <span>The contract is signed, but its PDF could not be made: there is no copy of what the customer signed. Make it now, before any data changes.</span>
+                    <button name="action_store_signed_contract" type="object" string="Make the Copy" class="btn btn-sm btn-secondary"/>
+                </div>
+                <div class="alert alert-info mb-0" role="status" invisible="not data_deleted_on">
+                    The personal data of the drivers, the signature and the photos were deleted on <field name="data_deleted_on" class="oe_inline" readonly="1"/>, at the end of their retention period.
+                </div>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_invoices" type="object" class="oe_stat_button" icon="edit_square"
+                                groups="account.group_account_invoice,account.group_account_readonly" invisible="not invoice_count">
+                            <field name="invoice_count" widget="statinfo" string="Invoices"/>
+                        </button>
+                    </div>
+                    <widget name="web_ribbon" title="Late" bg_color="text-bg-danger" invisible="not is_late"/>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" readonly="1" invisible="name == '/'"/>
+                            <span invisible="name != '/'">New Rental</span>
+                        </h1>
+                    </div>
+                    <group>
+                        <group name="customer">
+                            <field name="partner_id" context="{'show_address': 1}" placeholder="Type the name of the customer..."
+                                   readonly="signed_on or state in ('returned', 'cancelled')"/>
+                            <field name="partner_phone" widget="phone"/>
+                            <field name="partner_email" widget="email"/>
+                            <field name="vehicle_id" domain="[('id', 'in', available_vehicle_ids)]" placeholder="Free vehicles on those dates..."
+                                   context="{'form_view_ref': 'myndaris_vehicle_rental.fleet_vehicle_view_form_rental', 'default_myndaris_rental_ok': True}"
+                                   options="{'no_quick_create': True}" readonly="signed_on or state not in ('draft', 'booked')"/>
+                            <field name="rate_id" options="{'no_create': True, 'no_open': True}" placeholder="Choose a rate..."
+                                   readonly="signed_on or is_rental_invoiced or state not in ('draft', 'booked')"/>
+                        </group>
+                        <group name="dates">
+                            <field name="date_start" readonly="signed_on or state not in ('draft', 'booked')"/>
+                            <field name="pickup_location_id" options="{'no_quick_create': True}" readonly="signed_on or state not in ('draft', 'booked')"/>
+                            <field name="date_end" readonly="(signed_on and state != 'out') or state in ('returned', 'cancelled')" decoration-danger="is_late"/>
+                            <field name="return_location_id" options="{'no_quick_create': True}" readonly="state in ('returned', 'cancelled')"/>
+                            <field name="days"/>
+                            <field name="user_id" widget="many2one_avatar_user"/>
+                            <field name="company_id" groups="base.group_multi_company" readonly="state != 'draft'"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Price" name="price">
+                            <group>
+                                <group string="Rental">
+                                    <field name="rental_amount" readonly="signed_on or is_rental_invoiced or state not in ('draft', 'booked')"/>
+                                    <field name="price_details" invisible="not price_details"/>
+                                    <label for="km_included" string="Distance Included"/>
+                                    <div class="o_row">
+                                        <field name="km_included" class="oe_inline" readonly="signed_on or state in ('returned', 'cancelled')"/>
+                                        <field name="odometer_unit" class="oe_inline ms-1"/>
+                                        <span class="text-muted ms-2" invisible="km_included">(unlimited)</span>
+                                    </div>
+                                </group>
+                                <group string="Prices on Return">
+                                    <field name="price_km" readonly="signed_on or state in ('returned', 'cancelled')"/>
+                                    <field name="price_fuel" readonly="signed_on or state in ('returned', 'cancelled')"/>
+                                    <field name="price_late_hour" readonly="signed_on or state in ('returned', 'cancelled')"/>
+                                </group>
+                            </group>
+                            <separator string="Extras"/>
+                            <field name="extra_ids" context="{'default_kind': 'extra'}" readonly="signed_on or state in ('returned', 'cancelled')">
+                                <list editable="bottom">
+                                    <field name="kind" column_invisible="1"/>
+                                    <field name="currency_id" column_invisible="1"/>
+                                    <field name="is_invoiced" column_invisible="1"/>
+                                    <field name="extra_id" required="1" options="{'no_quick_create': True}" readonly="is_invoiced" placeholder="Child seat, additional driver..."/>
+                                    <field name="name" column_invisible="1"/>
+                                    <field name="quantity" readonly="is_invoiced"/>
+                                    <field name="days"/>
+                                    <field name="price_unit" readonly="is_invoiced"/>
+                                    <field name="amount" sum="Total"/>
+                                </list>
+                            </field>
+                            <separator string="Later Charges" invisible="state in ('draft', 'cancelled')"/>
+                            <field name="charge_ids" invisible="state in ('draft', 'cancelled')">
+                                <list editable="bottom">
+                                    <field name="currency_id" column_invisible="1"/>
+                                    <field name="is_invoiced" column_invisible="1"/>
+                                    <field name="automatic" column_invisible="1"/>
+                                    <field name="kind" widget="filterable_selection" options="{'blacklisted_values': ['extra', 'extension']}" readonly="is_invoiced or automatic"/>
+                                    <field name="name" readonly="is_invoiced" placeholder="Cleaning, traffic fine..."/>
+                                    <field name="quantity" readonly="is_invoiced"/>
+                                    <field name="price_unit" readonly="is_invoiced"/>
+                                    <field name="amount" sum="Total"/>
+                                </list>
+                            </field>
+                            <button name="action_update_return_charges" type="object" string="Calculate the charges of the return again" class="btn-link ps-0"
+                                    invisible="state != 'returned'"/>
+                            <group class="oe_subtotal_footer">
+                                <field name="amount_untaxed"/>
+                                <field name="amount_tax"/>
+                                <field name="amount_total" class="oe_subtotal_footer_separator"/>
+                            </group>
+                        </page>
+                        <page string="Drivers" name="drivers" groups="myndaris_vehicle_rental.group_identity">
+                            <field name="person_ids" readonly="signed_on or state in ('returned', 'cancelled')"
+                                   context="{'form_view_ref': 'myndaris_vehicle_rental.rental_person_view_form', 'default_role': 'additional' if driver_count else 'main'}">
+                                <list>
+                                    <field name="role"/>
+                                    <field name="name"/>
+                                    <field name="document_number" string="Document"/>
+                                    <field name="licence_number" string="Licence"/>
+                                    <field name="licence_class" string="Class"/>
+                                    <field name="licence_expiry" string="Valid until"/>
+                                    <field name="licence_warning" class="text-danger"/>
+                                    <field name="register_missing" column_invisible="not parent.spain_register" class="text-muted"/>
+                                </list>
+                            </field>
+                            <button name="action_add_customer_as_driver" type="object" string="The customer is the main driver" class="btn btn-secondary mt-2"
+                                    invisible="not id or driver_count or partner_is_company or signed_on or state in ('returned', 'cancelled')"/>
+                            <button name="action_open_drivers" type="object" string="Correct their data" class="btn btn-secondary mt-2"
+                                    invisible="not driver_count or data_deleted_on or not (signed_on or state in ('returned', 'cancelled'))"/>
+                            <p class="text-muted mt-2">Write the document number first: if the person has rented before, the rest is filled in. Do not attach copies of the identity documents.</p>
+                        </page>
+                        <page string="Check-out and Return" name="inspection">
+                            <group>
+                                <group string="Check-out">
+                                    <field name="date_out" readonly="state != 'out'" invisible="not date_out or state in ('draft', 'booked')"/>
+                                    <label for="odometer_out" string="Odometer"/>
+                                    <div class="o_row">
+                                        <field name="odometer_out" class="oe_inline" readonly="state not in ('booked', 'out')"/>
+                                        <field name="odometer_unit" class="oe_inline ms-1"/>
+                                    </div>
+                                    <field name="fuel_out" string="Fuel or Battery" readonly="state not in ('booked', 'out')"/>
+                                    <field name="notes_out" string="Notes" placeholder="Documents, spare wheel, objects inside..." readonly="state not in ('booked', 'out')"/>
+                                </group>
+                                <group string="Return">
+                                    <field name="date_in" readonly="1" invisible="state != 'returned'"/>
+                                    <label for="odometer_in" string="Odometer"/>
+                                    <div class="o_row">
+                                        <field name="odometer_in" class="oe_inline" readonly="1"/>
+                                        <field name="odometer_unit" class="oe_inline ms-1"/>
+                                    </div>
+                                    <field name="km_driven" invisible="not km_driven"/>
+                                    <field name="fuel_in" string="Fuel or Battery" readonly="1"/>
+                                    <field name="notes_in" string="Notes" readonly="state != 'returned'"/>
+                                </group>
+                            </group>
+                            <div class="row">
+                                <div class="col-lg-6">
+                                    <separator string="Photos on Check-out"/>
+                                    <field name="photo_out_ids" widget="myndaris_rental_photos" readonly="state not in ('booked', 'out')"/>
+                                    <separator string="Damages before the Rental"/>
+                                    <field name="known_damage_ids" readonly="1" invisible="not known_damage_ids">
+                                        <list create="0" delete="0" no_open="1"><field name="position"/><field name="kind"/><field name="description"/></list>
+                                    </field>
+                                    <p class="text-muted" invisible="known_damage_ids">No known damages.</p>
+                                </div>
+                                <div class="col-lg-6">
+                                    <separator string="Photos on Return"/>
+                                    <field name="photo_in_ids" widget="myndaris_rental_photos" readonly="state != 'returned'"/>
+                                    <separator string="New Damages"/>
+                                    <field name="damage_in_ids" context="{'default_found': 'in', 'default_vehicle_id': vehicle_id}" readonly="state != 'returned'"
+                                           invisible="state != 'returned' and not damage_in_ids">
+                                        <list editable="bottom">
+                                            <field name="company_id" column_invisible="1"/>
+                                            <field name="currency_id" column_invisible="1"/>
+                                            <field name="vehicle_id" column_invisible="1"/>
+                                            <field name="found" column_invisible="1"/>
+                                            <field name="position"/>
+                                            <field name="kind"/>
+                                            <field name="description"/>
+                                            <field name="amount"/>
+                                        </list>
+                                    </field>
+                                    <p class="text-muted" invisible="state == 'returned' or damage_in_ids">You write them down when the vehicle comes back.</p>
+                                </div>
+                            </div>
+                        </page>
+                        <page string="Deposit and Payment" name="deposit">
+                            <group>
+                                <group string="Deposit">
+                                    <field name="deposit_amount" readonly="signed_on or deposit_state != 'pending'"/>
+                                    <field name="deposit_method" invisible="not deposit_amount" readonly="deposit_state not in ('pending', 'held')"/>
+                                    <field name="deposit_state" widget="badge" invisible="not deposit_amount" decoration-warning="deposit_state == 'pending'"
+                                           decoration-info="deposit_state == 'held'" decoration-success="deposit_state == 'returned'"/>
+                                    <field name="deposit_held_on" invisible="not deposit_held_on"/>
+                                    <field name="deposit_returned" string="Amount Returned" invisible="not deposit_returned_on" readonly="1"/>
+                                    <field name="deposit_returned_on" invisible="not deposit_returned_on"/>
+                                    <field name="deposit_note" invisible="not deposit_note" readonly="1"/>
+                                    <div colspan="2">
+                                        <button name="action_deposit_held" type="object" string="Deposit Received" class="btn btn-secondary"
+                                                invisible="not id or not deposit_amount or deposit_state != 'pending' or state in ('draft', 'cancelled')"/>
+                                        <button name="action_deposit_return" type="object" string="Return the Deposit" class="btn btn-secondary" invisible="deposit_state != 'held'"/>
+                                    </div>
+                                    <div class="text-muted" colspan="2">This is only a record: it does not charge the card or create accounting entries.</div>
+                                </group>
+                                <group string="Payment of the Rental" groups="myndaris_vehicle_rental.group_identity">
+                                    <field name="payment_type"/>
+                                    <field name="payment_reference" placeholder="e.g. Visa 1234, last 4 digits only" invisible="payment_type == 'cash'"/>
+                                    <field name="payment_card_expiry" placeholder="MM/YYYY" invisible="payment_type != 'card'"/>
+                                    <field name="payment_holder"/>
+                                    <field name="payment_date"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="Contract" name="contract">
+                            <group>
+                                <group string="Signature">
+                                    <div class="text-muted" colspan="2" invisible="signed_on">The contract is not signed yet. The customer can sign it on this screen, on a tablet or on paper.</div>
+                                    <field name="signed_on" invisible="not signed_on"/>
+                                    <field name="signed_on_paper" invisible="not signed_on_paper"/>
+                                    <field name="signed_by" groups="myndaris_vehicle_rental.group_identity" readonly="1" invisible="not signed_on"/>
+                                    <field name="signature" widget="image" options="{'size': [0, 90]}" groups="myndaris_vehicle_rental.group_identity" readonly="1" invisible="not signature"/>
+                                    <div colspan="2" groups="myndaris_vehicle_rental.group_identity">
+                                        <button name="action_send_contract" type="object" string="Email the Signed Contract" class="btn btn-secondary me-1"
+                                                invisible="not signed_on or signed_on_paper"/>
+                                        <button name="action_change_contract" type="object" string="Change Contract" class="btn btn-secondary"
+                                                invisible="not signed_on or state not in ('booked', 'out')"
+                                                confirm="The signature is deleted and the customer has to sign again. Continue?"/>
+                                    </div>
+                                </group>
+                            </group>
+                            <separator string="Conditions"/>
+                            <field name="terms" class="small"/>
+                        </page>
+                        <page string="Spanish Register" name="register" groups="myndaris_vehicle_rental.group_identity" invisible="not spain_register">
+                            <div class="alert alert-info" role="status">
+                                Royal Decree 933/2021 asks rental companies in Spain to send this data to the authority within 24 hours. <strong>This app does not send anything:</strong> make the communication yourself and mark it here.
+                            </div>
+                            <field name="communication_ids">
+                                <list create="0" delete="0" edit="0" no_open="1" decoration-danger="state == 'late'" decoration-warning="state == 'urgent'" decoration-muted="state == 'done'">
+                                    <field name="kind" width="145px"/>
+                                    <field name="event_at"/>
+                                    <field name="due_at"/>
+                                    <field name="done_at"/>
+                                    <field name="reference"/>
+                                    <field name="state" widget="badge" width="125px" decoration-danger="state == 'late'" decoration-warning="state == 'urgent'" decoration-success="state == 'done'"/>
+                                    <button name="action_mark_done" type="object" string="Mark as Communicated" class="btn-link" invisible="done_at"/>
+                                </list>
+                            </field>
+                            <div invisible="not register_missing" class="mt-3">
+                                <strong>Data that is still missing:</strong>
+                                <field name="register_missing"/>
+                            </div>
+                            <p class="text-success mt-3" invisible="register_missing">All the data that this app keeps for the register is complete.</p>
+                            <p class="text-muted mt-3" invisible="payment_type != 'card'">Annex II also asks for the number of the card. For safety, this app only keeps its type and last four digits: if the form of the authority asks for the full number, write it there.</p>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="rental_booking_view_list" model="ir.ui.view">
+        <field name="name">myndaris.rental.booking.list</field>
+        <field name="model">myndaris.rental.booking</field>
+        <field name="arch" type="xml">
+            <list decoration-danger="is_late" decoration-muted="state == 'cancelled'" sample="1">
+                <field name="name" class="fw-bold"/>
+                <field name="date_start"/>
+                <field name="date_end"/>
+                <field name="vehicle_id"/>
+                <field name="partner_id"/>
+                <field name="partner_phone" optional="hide"/>
+                <field name="pickup_location_id" optional="hide"/>
+                <field name="return_location_id" optional="hide"/>
+                <field name="days" optional="show"/>
+                <field name="user_id" widget="many2one_avatar_user" optional="hide"/>
+                <field name="currency_id" column_invisible="1"/>
+                <field name="amount_total" optional="show"/>
+                <field name="deposit_amount" optional="hide"/>
+                <field name="deposit_state" optional="hide"/>
+                <field name="activity_ids" widget="list_activity" optional="hide"/>
+                <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+                <field name="is_late" column_invisible="1"/>
+                <field name="state" widget="badge" decoration-info="state == 'booked'" decoration-success="state == 'out' and not is_late"
+                       decoration-danger="is_late" decoration-muted="state in ('returned', 'cancelled')"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="rental_booking_view_kanban" model="ir.ui.view">
+        <field name="name">myndaris.rental.booking.kanban</field>
+        <field name="model">myndaris.rental.booking</field>
+        <field name="arch" type="xml">
+            <kanban group_create="0" group_edit="0" group_delete="0" records_draggable="0" quick_create="false" sample="1">
+                <field name="is_late"/>
+                <field name="currency_id"/>
+                <templates>
+                    <t t-name="card">
+                        <div class="d-flex align-items-center justify-content-between gap-2 mb-1">
+                            <field name="partner_id" class="fw-bold text-truncate"/>
+                            <field name="state" widget="badge" decoration-info="state == 'booked'" decoration-success="state == 'out' and not is_late"
+                                   decoration-danger="is_late" decoration-muted="state in ('returned', 'cancelled')"/>
+                        </div>
+                        <field name="vehicle_id"/>
+                        <div class="text-muted small"><field name="date_start"/> - <field name="date_end"/></div>
+                        <footer class="pt-1">
+                            <span class="small text-muted"><field name="name"/></span>
+                            <span t-if="record.is_late.raw_value" class="badge text-bg-danger ms-2">Late</span>
+                            <field name="amount_total" widget="monetary" class="ms-auto fw-bold"/>
+                        </footer>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="rental_booking_view_calendar" model="ir.ui.view">
+        <field name="name">myndaris.rental.booking.calendar</field>
+        <field name="model">myndaris.rental.booking</field>
+        <field name="arch" type="xml">
+            <calendar date_start="date_start" date_stop="date_end" color="vehicle_id" mode="month" quick_create="0" event_limit="6">
+                <field name="partner_id" avatar_field="avatar_128"/>
+                <field name="vehicle_id" filters="1"/>
+                <field name="state"/>
+            </calendar>
+        </field>
+    </record>
+
+    <record id="rental_booking_view_activity" model="ir.ui.view">
+        <field name="name">myndaris.rental.booking.activity</field>
+        <field name="model">myndaris.rental.booking</field>
+        <field name="arch" type="xml">
+            <activity string="Rentals">
+                <templates>
+                    <div t-name="activity-box" class="d-block">
+                        <field name="name" display="full" class="o_text_block o_text_bold"/>
+                        <field name="partner_id" muted="1" display="full" class="o_text_block"/>
+                    </div>
+                </templates>
+            </activity>
+        </field>
+    </record>
+
+    <record id="rental_booking_view_graph" model="ir.ui.view">
+        <field name="name">myndaris.rental.booking.graph</field>
+        <field name="model">myndaris.rental.booking</field>
+        <field name="arch" type="xml">
+            <graph type="bar" sample="1">
+                <field name="date_start" interval="month"/>
+                <field name="rate_id"/>
+                <field name="amount_untaxed" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="rental_booking_view_pivot" model="ir.ui.view">
+        <field name="name">myndaris.rental.booking.pivot</field>
+        <field name="model">myndaris.rental.booking</field>
+        <field name="arch" type="xml">
+            <pivot sample="1">
+                <field name="vehicle_id" type="row"/>
+                <field name="amount_untaxed" type="measure"/>
+                <field name="days" type="measure"/>
+                <field name="km_driven" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="rental_booking_view_search" model="ir.ui.view">
+        <field name="name">myndaris.rental.booking.search</field>
+        <field name="model">myndaris.rental.booking</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="display_name" string="Reference, Customer or Plate"/>
+                <field name="partner_id" operator="child_of"/>
+                <field name="vehicle_id"/>
+                <field name="rate_id"/>
+                <filter name="open" string="Pending" domain="['|', '|', ('state', 'in', ('draft', 'booked', 'out')), ('deposit_state', '=', 'held'), '&amp;', ('state', '=', 'returned'), ('to_invoice', '=', True)]"/>
+                <separator/>
+                <filter name="draft" string="Enquiries" domain="[('state', '=', 'draft')]"/>
+                <filter name="booked" string="Booked" domain="[('state', '=', 'booked')]"/>
+                <filter name="out" string="On Rent" domain="[('state', '=', 'out')]"/>
+                <filter name="returned" string="Returned" domain="[('state', '=', 'returned')]"/>
+                <separator/>
+                <filter name="late" string="Late" domain="[('state', '=', 'out'), ('date_end', '&lt;', datetime.datetime.now().strftime('%Y-%m-%d %H:%M:%S'))]"/>
+                <filter name="deposit_held" string="Deposit Held" domain="[('deposit_state', '=', 'held')]"/>
+                <filter name="to_invoice" string="To Invoice" domain="[('to_invoice', '=', True)]"/>
+                <filter name="unsigned" string="Contract Not Signed" domain="[('state', 'in', ('booked', 'out')), ('signed_on', '=', False)]"/>
+                <separator/>
+                <filter name="date_start" string="Pick-up" date="date_start"/>
+                <filter name="date_end" string="Return" date="date_end"/>
+                <group>
+                    <filter name="group_state" string="Status" context="{'group_by': 'state'}"/>
+                    <filter name="group_vehicle" string="Vehicle" context="{'group_by': 'vehicle_id'}"/>
+                    <filter name="group_rate" string="Rate" context="{'group_by': 'rate_id'}"/>
+                    <filter name="group_partner" string="Customer" context="{'group_by': 'partner_id'}"/>
+                    <filter name="group_date" string="Pick-up" context="{'group_by': 'date_start:month'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="rental_booking_action" model="ir.actions.act_window">
+        <field name="name">Rentals</field>
+        <field name="res_model">myndaris.rental.booking</field>
+        <field name="view_mode">list,kanban,calendar,form,activity</field>
+        <field name="context">{'search_default_open': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Create your first rental</p>
+            <p>Choose the dates, a free vehicle and the customer: the price is calculated with your rates. Then add the drivers, hand over the vehicle with photos and let the customer sign on the screen.</p>
+        </field>
+    </record>
+
+    <record id="rental_booking_action_report" model="ir.actions.act_window">
+        <field name="name">Rental Analysis</field>
+        <field name="res_model">myndaris.rental.booking</field>
+        <field name="view_mode">graph,pivot,list,form</field>
+        <field name="domain">[('state', 'in', ('booked', 'out', 'returned'))]</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">There is nothing to analyse yet</p>
+            <p>Confirm some rentals to see the income, the days and the distance of each vehicle and rate.</p>
+        </field>
+    </record>
+
+    <record id="rental_planning_action" model="ir.actions.client">
+        <field name="name">Planning</field>
+        <field name="tag">myndaris_vehicle_rental.planning</field>
+        <field name="path">vehicle-rental</field>
+    </record>
+
+</odoo>

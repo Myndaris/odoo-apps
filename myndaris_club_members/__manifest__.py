@@ -1,0 +1,62 @@
+{
+    'name': "Club Members Hub",
+    'summary': "Membership management for clubs and associations: members, annual fees, renewals, online join form and membership cards with QR code",
+    'description': """
+Members of associations, clubs, parents' associations and fan clubs: membership types with their fee,
+families, minors and their guardians, online join form with approval, batch renewals that create
+the invoices, unpaid fees with email reminders, and membership cards in PDF and on the phone with a
+QR code that tells whether the member is valid today.
+""",
+    'version': '20.0.1.0.0',
+    'category': 'Services',
+    'author': "Myndaris",
+    'website': 'https://myndaris.com',
+    'license': 'LGPL-3',
+    'depends': ['account', 'website'],
+    'data': [
+        'security/club_groups.xml',
+        'security/ir.access.csv',
+        'data/club_member_data.xml',
+        'data/club_type_data.xml',
+        'data/mail_template_data.xml',
+        'data/ir_cron_data.xml',
+        'report/club_card_reports.xml',
+        'report/club_card_templates.xml',
+        'report/club_evolution_views.xml',
+        'wizard/club_renewal_views.xml',
+        'wizard/club_leave_views.xml',
+        'views/club_fee_views.xml',
+        'views/club_member_views.xml',
+        'views/club_application_views.xml',
+        'views/club_family_views.xml',
+        'views/club_type_views.xml',
+        'views/res_partner_views.xml',
+        'views/res_config_settings_views.xml',
+        'views/club_menus.xml',
+        'views/club_join_templates.xml',
+        'views/club_card_templates.xml',
+    ],
+    'assets': {
+        'web.assets_frontend': [
+            'myndaris_club_members/static/src/scss/club_join.scss',
+            'myndaris_club_members/static/src/js/club_join.js',
+        ],
+        'myndaris_club_members.assets_card': [
+            ('include', 'web._assets_helpers'),
+            ('include', 'web._assets_frontend_helpers'),
+            'web/static/src/scss/pre_variables.scss',
+            'web/static/lib/bootstrap/scss/_variables.scss',
+            'web/static/lib/bootstrap/scss/_variables-dark.scss',
+            'web/static/lib/bootstrap/scss/_maps.scss',
+            ('include', 'web._assets_bootstrap_frontend'),
+            'myndaris_club_members/static/src/scss/club_card.scss',
+        ],
+    },
+    'images': [
+        'static/description/banner.png',
+        'static/description/main_screenshot.jpg',
+    ],
+    'uninstall_hook': 'uninstall_hook',
+    'installable': True,
+    'application': True,
+}

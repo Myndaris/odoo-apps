@@ -1,0 +1,211 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <template id="join_form" name="Club Members: Join Form">
+        <t t-call="website.layout" additional_title.translate="Become a member">
+            <div id="wrap" class="o_myndaris_club_join">
+                <section class="container py-5">
+                    <div class="row justify-content-center">
+                        <div class="col-lg-9">
+                            <h1 t-if="family">Add another member of the family</h1>
+                            <h1 t-else="">Become a member</h1>
+                            <p t-if="website.myndaris_club_intro" class="lead o_myndaris_club_text" t-out="website.myndaris_club_intro"/>
+                            <p t-elif="not family" class="lead">Choose your membership and send us your details. We will check them and write to you.</p>
+                            <p t-if="family">They will be in the same family as <strong t-out="family.name"/>. We have copied the contact details: change them if they are different.</p>
+                            <div t-if="errors" class="alert alert-danger" role="alert">
+                                <t t-if="errors.get('common')" t-out="errors['common']"/>
+                                <t t-else="">Please check the fields marked below.</t>
+                            </div>
+                            <div t-if="not club_types" class="alert alert-info" role="status">The club is not accepting new members on the website at the moment. Please contact us.</div>
+                            <form t-else="" action="/club-membership" method="post" class="o_myndaris_club_form">
+                                <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                                <input t-if="family" type="hidden" name="family" value="1"/>
+                                <div class="o_myndaris_club_trap" aria-hidden="true">
+                                    <label for="club_website">Leave this field empty</label>
+                                    <input type="text" name="club_website" id="club_website" tabindex="-1" autocomplete="off"/>
+                                </div>
+
+                                <fieldset class="mb-4">
+                                    <legend class="h4">Membership type</legend>
+                                    <div t-if="errors.get('type_id')" class="text-danger mb-2" id="club_type_error" t-out="errors['type_id']"/>
+                                    <div class="o_myndaris_club_types">
+                                        <div t-foreach="club_types" t-as="club_type" t-attf-style="--club-color: #{club_type._get_card_colors()[0]}">
+                                            <input type="radio" name="type_id" required="required" t-attf-id="club_type_#{club_type.id}" t-att-value="club_type.id"
+                                                   t-att-aria-describedby="'club_type_error' if errors.get('type_id') else None"
+                                                   t-att-checked="'checked' if values.get('type_id') == str(club_type.id) or len(club_types) == 1 else None"/>
+                                            <label t-attf-for="club_type_#{club_type.id}">
+                                                <svg class="o_myndaris_club_check_mark" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13l5 5L20 6"/></svg>
+                                                <span class="fw-bold fs-5" t-out="club_type.name"/>
+                                                <span t-if="club_type.fee" class="mb-2"><span class="fs-3 fw-bold" t-out="club_type._get_total_with_taxes(club_type.fee)" t-options="{'widget': 'monetary', 'display_currency': club_type.currency_id}"/> <t t-out="club_type.period_text"/></span>
+                                                <span t-else="" class="fs-3 fw-bold mb-2">Free</span>
+                                                <span t-if="club_type.description" class="small o_myndaris_club_text" t-out="club_type.description"/>
+                                                <span t-if="club_type.joining_fee" class="small mt-2">Joining fee, only once: <t t-out="club_type._get_total_with_taxes(club_type.joining_fee)" t-options="{'widget': 'monetary', 'display_currency': club_type.currency_id}"/></span>
+                                                <span t-if="club_type.trial_days" class="small fw-bold mt-2">The first <t t-out="club_type.trial_days"/> days are free</span>
+                                            </label>
+                                        </div>
+                                    </div>
+                                </fieldset>
+
+                                <h2 class="h4">New member</h2>
+                                <div class="row g-3 mb-4">
+                                <div class="col-md-6">
+                                    <label class="form-label" for="club_name">First and last name</label>
+                                    <input type="text" name="name" id="club_name" maxlength="80" autocomplete="name" required="required"
+                                           t-attf-class="form-control #{'is-invalid' if errors.get('name') else ''}"
+                                           t-att-aria-invalid="'true' if errors.get('name') else None" t-att-aria-describedby="'club_name_error' if errors.get('name') else None"
+                                           t-att-value="values.get('name')"/>
+                                    <div class="invalid-feedback" id="club_name_error" t-if="errors.get('name')" t-out="errors['name']"/>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label" for="club_birthdate">Date of birth</label>
+                                    <input type="date" name="birthdate" id="club_birthdate" autocomplete="bday" required="required"
+                                           t-attf-class="form-control #{'is-invalid' if errors.get('birthdate') else ''}"
+                                           t-att-aria-invalid="'true' if errors.get('birthdate') else None" t-att-aria-describedby="'club_birthdate_error' if errors.get('birthdate') else None"
+                                           t-att-value="values.get('birthdate')"/>
+                                    <div class="invalid-feedback" id="club_birthdate_error" t-if="errors.get('birthdate')" t-out="errors['birthdate']"/>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label" for="club_email">Email<span class="o_myndaris_club_optional d-none"> (optional)</span></label>
+                                    <input type="email" name="email" id="club_email" maxlength="254" autocomplete="email"
+                                           t-attf-class="form-control #{'is-invalid' if errors.get('email') else ''}"
+                                           t-att-aria-invalid="'true' if errors.get('email') else None" t-att-aria-describedby="'club_email_error' if errors.get('email') else None"
+                                           t-att-value="values.get('email')"/>
+                                    <div class="invalid-feedback" id="club_email_error" t-if="errors.get('email')" t-out="errors['email']"/>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label" for="club_phone">Phone (optional)</label>
+                                    <input type="tel" name="phone" id="club_phone" maxlength="30" autocomplete="tel"
+                                           t-attf-class="form-control #{'is-invalid' if errors.get('phone') else ''}"
+                                           t-att-aria-invalid="'true' if errors.get('phone') else None" t-att-aria-describedby="'club_phone_error' if errors.get('phone') else None"
+                                           t-att-value="values.get('phone')"/>
+                                    <div class="invalid-feedback" id="club_phone_error" t-if="errors.get('phone')" t-out="errors['phone']"/>
+                                </div>
+                                    <t t-if="website.myndaris_club_ask_address">
+                                    <div class="col-12">
+                                        <label class="form-label" for="club_street">Address</label>
+                                        <input type="text" name="street" id="club_street" maxlength="120" autocomplete="street-address" required="required"
+                                               t-attf-class="form-control #{'is-invalid' if errors.get('street') else ''}"
+                                               t-att-aria-invalid="'true' if errors.get('street') else None" t-att-aria-describedby="'club_street_error' if errors.get('street') else None"
+                                               t-att-value="values.get('street')"/>
+                                        <div class="invalid-feedback" id="club_street_error" t-if="errors.get('street')" t-out="errors['street']"/>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <label class="form-label" for="club_zip">ZIP code</label>
+                                        <input type="text" name="zip" id="club_zip" maxlength="12" autocomplete="postal-code" required="required"
+                                               t-attf-class="form-control #{'is-invalid' if errors.get('zip') else ''}"
+                                               t-att-aria-invalid="'true' if errors.get('zip') else None" t-att-aria-describedby="'club_zip_error' if errors.get('zip') else None"
+                                               t-att-value="values.get('zip')"/>
+                                        <div class="invalid-feedback" id="club_zip_error" t-if="errors.get('zip')" t-out="errors['zip']"/>
+                                    </div>
+                                    <div class="col-md-8">
+                                        <label class="form-label" for="club_city">City</label>
+                                        <input type="text" name="city" id="club_city" maxlength="60" autocomplete="address-level2" required="required"
+                                               t-attf-class="form-control #{'is-invalid' if errors.get('city') else ''}"
+                                               t-att-aria-invalid="'true' if errors.get('city') else None" t-att-aria-describedby="'club_city_error' if errors.get('city') else None"
+                                               t-att-value="values.get('city')"/>
+                                        <div class="invalid-feedback" id="club_city_error" t-if="errors.get('city')" t-out="errors['city']"/>
+                                    </div>
+                                    </t>
+                                </div>
+
+                                <fieldset t-attf-class="o_myndaris_club_guardian card mb-4 #{'d-none' if not any(errors.get(name) for name in ('guardian_name', 'guardian_email', 'guardian_phone')) else ''}">
+                                    <div class="card-body row g-3">
+                                        <legend class="h5 mb-0">Parent or guardian</legend>
+                                        <p class="small text-muted mt-1 mb-0">The new member is under 18, so we will write to this person.</p>
+                                    <div class="col-12">
+                                        <label class="form-label" for="club_guardian_name">First and last name</label>
+                                        <input type="text" name="guardian_name" id="club_guardian_name" maxlength="80" autocomplete="off"
+                                               t-attf-class="form-control #{'is-invalid' if errors.get('guardian_name') else ''}"
+                                               t-att-aria-invalid="'true' if errors.get('guardian_name') else None" t-att-aria-describedby="'club_guardian_name_error' if errors.get('guardian_name') else None"
+                                               t-att-value="values.get('guardian_name')"/>
+                                        <div class="invalid-feedback" id="club_guardian_name_error" t-if="errors.get('guardian_name')" t-out="errors['guardian_name']"/>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label" for="club_guardian_email">Email</label>
+                                        <input type="email" name="guardian_email" id="club_guardian_email" maxlength="254" autocomplete="off"
+                                               t-attf-class="form-control #{'is-invalid' if errors.get('guardian_email') else ''}"
+                                               t-att-aria-invalid="'true' if errors.get('guardian_email') else None" t-att-aria-describedby="'club_guardian_email_error' if errors.get('guardian_email') else None"
+                                               t-att-value="values.get('guardian_email')"/>
+                                        <div class="invalid-feedback" id="club_guardian_email_error" t-if="errors.get('guardian_email')" t-out="errors['guardian_email']"/>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label" for="club_guardian_phone">Phone</label>
+                                        <input type="tel" name="guardian_phone" id="club_guardian_phone" maxlength="30" autocomplete="off"
+                                               t-attf-class="form-control #{'is-invalid' if errors.get('guardian_phone') else ''}"
+                                               t-att-aria-invalid="'true' if errors.get('guardian_phone') else None" t-att-aria-describedby="'club_guardian_phone_error' if errors.get('guardian_phone') else None"
+                                               t-att-value="values.get('guardian_phone')"/>
+                                        <div class="invalid-feedback" id="club_guardian_phone_error" t-if="errors.get('guardian_phone')" t-out="errors['guardian_phone']"/>
+                                    </div>
+                                    </div>
+                                </fieldset>
+
+                                <div class="mb-4">
+                                    <label class="form-label" for="club_message">Message (optional)</label>
+                                    <textarea name="message" id="club_message" rows="3" maxlength="1000" class="form-control" t-out="values.get('message') or ''"/>
+                                </div>
+
+                                <t t-call="myndaris_club_members.join_privacy"/>
+                                <div class="form-check mb-4">
+                                    <input type="checkbox" name="consent" value="1" id="club_consent" required="required"
+                                           t-attf-class="form-check-input #{'is-invalid' if errors.get('consent') else ''}"
+                                           t-att-aria-describedby="'club_consent_error' if errors.get('consent') else None"/>
+                                    <label class="form-check-label" for="club_consent">I have read this information and I accept the rules of the club.</label>
+                                    <div class="invalid-feedback" id="club_consent_error" t-if="errors.get('consent')" t-out="errors['consent']"/>
+                                </div>
+                                <button type="submit" class="btn btn-primary btn-lg">Send application</button>
+                            </form>
+                            <t t-call="myndaris_club_members.join_credit"/>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </t>
+    </template>
+
+    <template id="join_privacy" name="Club Members: Rules and Privacy">
+        <div class="card mb-3">
+            <div class="card-body small">
+                <p t-if="website.myndaris_club_terms" class="o_myndaris_club_text mb-0" t-out="website.myndaris_club_terms"/>
+                <t t-else="">
+                    <p class="mb-1"><strong>Who is responsible for your data:</strong> <t t-out="club.name"/><t t-if="club.email">, <t t-out="club.email"/></t>.</p>
+                    <p class="mb-1"><strong>What it is for:</strong> to answer your application and to manage your membership and its fees. It is not used for anything else.</p>
+                    <p class="mb-1"><strong>Why we can use it:</strong> because you ask us for a membership and we need the data to manage it (article 6.1.b of the GDPR) and, for the invoices, because the law requires it (article 6.1.c).</p>
+                    <p class="mb-1"><strong>How long the application is kept:</strong> up to <t t-out="club.myndaris_club_application_days"/> days after our answer, and one year if there is no answer.</p>
+                    <p class="mb-1"><strong>How long the data of the members is kept:</strong> <t t-if="club.myndaris_club_retention_months">while they belong to the club and <t t-out="club.myndaris_club_retention_months"/> months more.</t><t t-else="">while they belong to the club and, after they leave, until the club deletes it or they ask us to delete it.</t> The invoices, as long as the law requires it.</p>
+                    <p class="mb-0"><strong>Your rights:</strong> you can ask us to see, correct or delete your data, and complain to the data protection authority.</p>
+                </t>
+            </div>
+        </div>
+    </template>
+
+    <template id="join_credit" name="Club Members: Credit">
+        <p t-if="website.myndaris_club_credit" class="o_not_editable small text-muted text-center mt-5 mb-0" t-translation="off"><a class="text-reset" href="https://myndaris.com/" target="_blank" rel="nofollow noopener">Powered by Myndaris</a></p>
+    </template>
+
+    <template id="join_received" name="Club Members: Application Received">
+        <t t-call="website.layout" additional_title.translate="Application received">
+            <div id="wrap" class="o_myndaris_club_join">
+                <section class="container py-5">
+                    <div class="row justify-content-center">
+                        <div class="col-lg-7 text-center">
+                            <svg viewBox="0 0 64 64" width="80" height="80" fill="none" stroke="#1B7A43" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="32" cy="32" r="29"/><path d="M19 33l9 9 18-20"/></svg>
+                            <h1 class="mt-3">We have received your application</h1>
+                            <p t-if="application" class="lead"><strong t-out="application.name"/>, <t t-out="application.type_id.name"/></p>
+                            <p>The club will check it and write to you. You do not have to pay anything yet.</p>
+                            <div t-if="application" class="card my-4">
+                                <div class="card-body">
+                                    <h2 class="h5">Is anybody else in your family joining?</h2>
+                                    <p>You do not have to write the contact details again.</p>
+                                    <a class="btn btn-primary" href="/club-membership?family=1">Add another member of the family</a>
+                                </div>
+                            </div>
+                            <a class="btn btn-link" href="/">Back to the website</a>
+                            <t t-call="myndaris_club_members.join_credit"/>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </t>
+    </template>
+
+</odoo>

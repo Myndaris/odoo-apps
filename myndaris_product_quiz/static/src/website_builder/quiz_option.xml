@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+<t t-name="myndaris_product_quiz.QuizOption">
+    <BuilderRow label.translate="Quiz" tooltip.translate="Choose a product quiz, or write a title to create a new one">
+        <BuilderMany2One
+            action="'myndarisQuizSelect'"
+            model="'myndaris.quiz'"
+            domain="this.domain"
+            allowUnselect="false"
+            createAction="'myndarisQuizCreate'"
+        />
+    </BuilderRow>
+    <BuilderRow label.translate="Questions">
+        <BuilderButton action="'myndarisQuizEdit'" preview="false">Edit the quiz</BuilderButton>
+    </BuilderRow>
+</t>
+
+<t t-inherit="website.BuilderOptions" t-inherit-mode="extension">
+    <xpath expr="//t[@id='snippet_specific_options']" position="after">
+        <myndaris_product_quiz_option selector=".s_myndaris_quiz"/>
+    </xpath>
+</t>
+
+</templates>

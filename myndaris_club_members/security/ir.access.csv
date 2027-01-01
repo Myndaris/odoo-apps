@@ -1,0 +1,24 @@
+id,name,model_id,group_id/id,operation,domain
+rule_club_type_company,Club type: multi-company,myndaris.club.type,,crud,"[('company_id', 'in', company_ids)]"
+rule_club_family_company,Club family: multi-company,myndaris.club.family,,crud,"[('company_id', 'in', company_ids)]"
+rule_club_member_company,Club member: multi-company,myndaris.club.member,,crud,"[('company_id', 'in', company_ids)]"
+rule_club_fee_company,Club fee: multi-company,myndaris.club.fee,,crud,"[('company_id', 'in', company_ids)]"
+rule_club_application_company,Club application: multi-company,myndaris.club.application,,crud,"[('company_id', 'in', company_ids)]"
+rule_club_evolution_company,Club evolution: multi-company,myndaris.club.evolution,,crud,"[('company_id', 'in', company_ids)]"
+rule_club_leave_own,Club leave: only their own,myndaris.club.leave,,crud,"[('create_uid', '=', user.id)]"
+rule_club_renewal_own,Club renewal: only their own,myndaris.club.renewal,,crud,"[('create_uid', '=', user.id)]"
+rule_club_renewal_line_own,Club renewal.line: only their own,myndaris.club.renewal.line,,crud,"[('create_uid', '=', user.id)]"
+access_club_type_user,myndaris.club.type user,myndaris.club.type,myndaris_club_members.group_club_user,r,
+access_club_type_manager,myndaris.club.type manager,myndaris.club.type,myndaris_club_members.group_club_manager,crud,
+access_club_family_user,myndaris.club.family user,myndaris.club.family,myndaris_club_members.group_club_user,cru,
+access_club_family_manager,myndaris.club.family manager,myndaris.club.family,myndaris_club_members.group_club_manager,crud,
+access_club_member_user,myndaris.club.member user,myndaris.club.member,myndaris_club_members.group_club_user,cru,
+access_club_member_manager,myndaris.club.member manager,myndaris.club.member,myndaris_club_members.group_club_manager,crud,
+access_club_fee_user,myndaris.club.fee user,myndaris.club.fee,myndaris_club_members.group_club_user,cr,
+access_club_fee_manager,myndaris.club.fee manager,myndaris.club.fee,myndaris_club_members.group_club_manager,crud,
+access_club_application_user,myndaris.club.application user,myndaris.club.application,myndaris_club_members.group_club_user,cru,
+access_club_application_manager,myndaris.club.application manager,myndaris.club.application,myndaris_club_members.group_club_manager,crud,
+access_club_evolution_user,myndaris.club.evolution user,myndaris.club.evolution,myndaris_club_members.group_club_user,r,
+access_club_leave_user,myndaris.club.leave user,myndaris.club.leave,myndaris_club_members.group_club_user,cru,
+access_club_renewal_user,myndaris.club.renewal user,myndaris.club.renewal,myndaris_club_members.group_club_user,cru,
+access_club_renewal_line_user,myndaris.club.renewal.line user,myndaris.club.renewal.line,myndaris_club_members.group_club_user,crud,

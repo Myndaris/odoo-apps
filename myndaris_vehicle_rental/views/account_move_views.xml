@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="account_move_view_form" model="ir.ui.view">
+        <field name="name">account.move.form.inherit.myndaris.rental</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_move_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_view_myndaris_rental" type="object" string="Vehicle Rental" class="oe_stat_button" icon="directions_car"
+                        groups="myndaris_vehicle_rental.group_user" invisible="not myndaris_rental_booking_id"/>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

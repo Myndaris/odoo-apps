@@ -1,0 +1,35 @@
+id,name,model_id,group_id/id,operation,domain
+access_rental_location_user,Vehicle Rental: users read the locations,myndaris.rental.location,group_user,r,
+access_rental_location_manager,Vehicle Rental: managers edit the locations,myndaris.rental.location,group_manager,crud,
+access_rental_season_user,Vehicle Rental: users read the seasons,myndaris.rental.season,group_user,r,
+access_rental_season_manager,Vehicle Rental: managers edit the seasons,myndaris.rental.season,group_manager,crud,
+access_rental_rate_user,Vehicle Rental: users read the rates,myndaris.rental.rate,group_user,r,
+access_rental_rate_manager,Vehicle Rental: managers edit the rates,myndaris.rental.rate,group_manager,crud,
+access_rental_extra_user,Vehicle Rental: users read the extras,myndaris.rental.extra,group_user,r,
+access_rental_extra_manager,Vehicle Rental: managers edit the extras,myndaris.rental.extra,group_manager,crud,
+access_rental_booking_user,Vehicle Rental: users manage the rentals,myndaris.rental.booking,group_user,cru,
+access_rental_booking_manager,Vehicle Rental: managers can also delete enquiries,myndaris.rental.booking,group_manager,crud,
+access_rental_charge_user,Vehicle Rental: users manage the charges,myndaris.rental.charge,group_user,crud,
+access_rental_damage_user,Vehicle Rental: users manage the damages,myndaris.rental.damage,group_user,crud,
+access_rental_block_user,Vehicle Rental: users take vehicles out of service,myndaris.rental.block,group_user,crud,
+access_rental_person_identity,Vehicle Rental: drivers only for the identity group,myndaris.rental.person,group_identity,crud,
+access_rental_communication_identity,Vehicle Rental: register only for the identity group,myndaris.rental.communication,group_identity,ru,
+access_rental_register_export_identity,Vehicle Rental: export only for the identity group,myndaris.rental.register.export,group_identity,crud,
+access_rental_fleet_vehicle_user,Vehicle Rental: users read vehicle,fleet.vehicle,group_user,r,
+access_rental_fleet_vehicle_model_user,Vehicle Rental: users read vehicle model,fleet.vehicle.model,group_user,r,
+access_rental_fleet_vehicle_model_brand_user,Vehicle Rental: users read vehicle model brand,fleet.vehicle.model.brand,group_user,r,
+access_rental_fleet_vehicle_model_category_user,Vehicle Rental: users read vehicle model category,fleet.vehicle.model.category,group_user,r,
+access_rental_fleet_vehicle_state_user,Vehicle Rental: users read vehicle state,fleet.vehicle.state,group_user,r,
+access_rental_fleet_vehicle_tag_user,Vehicle Rental: users read vehicle tag,fleet.vehicle.tag,group_user,r,
+access_rental_fleet_vehicle_odometer_user,Vehicle Rental: users read vehicle odometer,fleet.vehicle.odometer,group_user,r,
+rental_booking_rule_company,Vehicle Rental: booking of the companies,myndaris.rental.booking,,crud,"[('company_id', 'in', company_ids)]"
+rental_charge_rule_company,Vehicle Rental: charge of the companies,myndaris.rental.charge,,crud,"[('company_id', 'in', company_ids)]"
+rental_damage_rule_company,Vehicle Rental: damage of the companies,myndaris.rental.damage,,crud,"[('company_id', 'in', company_ids)]"
+rental_block_rule_company,Vehicle Rental: block of the companies,myndaris.rental.block,,crud,"[('company_id', 'in', company_ids)]"
+rental_person_rule_company,Vehicle Rental: person of the companies,myndaris.rental.person,,crud,"[('company_id', 'in', company_ids)]"
+rental_communication_rule_company,Vehicle Rental: communication of the companies,myndaris.rental.communication,,crud,"[('company_id', 'in', company_ids)]"
+rental_location_rule_company,Vehicle Rental: location of the companies,myndaris.rental.location,,crud,"[('company_id', 'in', company_ids + [False])]"
+rental_season_rule_company,Vehicle Rental: season of the companies,myndaris.rental.season,,crud,"[('company_id', 'in', company_ids + [False])]"
+rental_rate_rule_company,Vehicle Rental: rate of the companies,myndaris.rental.rate,,crud,"[('company_id', 'in', company_ids + [False])]"
+rental_extra_rule_company,Vehicle Rental: extra of the companies,myndaris.rental.extra,,crud,"[('company_id', 'in', company_ids + [False])]"
+rental_register_export_rule_own,Vehicle Rental: each user sees their own exports,myndaris.rental.register.export,,crud,"[('create_uid', '=', user.id)]"

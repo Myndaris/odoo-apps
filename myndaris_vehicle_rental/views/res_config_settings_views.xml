@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.form.inherit.myndaris.rental</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="base.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="inside">
+                <app data-string="Vehicle Rental" string="Vehicle Rental" name="myndaris_vehicle_rental" logo="/myndaris_vehicle_rental/static/img/menu_icon.png"
+                     groups="myndaris_vehicle_rental.group_manager">
+                    <block title="Rentals" id="myndaris_rental_rules">
+                        <setting string="Time between two rentals" help="To clean and check the vehicle before the next customer." company_dependent="1">
+                            <div class="content-group">
+                                <label for="myndaris_rental_turnaround" string="Minutes" class="me-2"/>
+                                <field name="myndaris_rental_turnaround" class="oe_inline"/>
+                            </div>
+                        </setting>
+                        <setting string="Grace period" help="Delay that is not charged. It also decides when another day starts to count." company_dependent="1">
+                            <div class="content-group">
+                                <label for="myndaris_rental_grace" string="Minutes" class="me-2"/>
+                                <field name="myndaris_rental_grace" class="oe_inline"/>
+                            </div>
+                        </setting>
+                        <setting string="Conditions of the contract" help="Printed on the contract. If it is empty, the standard conditions are printed. Ask a lawyer to check them for your business." company_dependent="1">
+                            <field name="myndaris_rental_terms" class="w-100" placeholder="The standard conditions are printed..."/>
+                            <button name="action_load_myndaris_rental_terms" type="object" string="Start from the standard conditions" icon="east" class="btn-link"
+                                    invisible="myndaris_rental_terms"/>
+                        </setting>
+                    </block>
+                    <block title="Personal Data" id="myndaris_rental_privacy">
+                        <setting string="Keep the data of the drivers" help="After these years from the end of each rental, the data of the drivers, the signature and the photos are deleted automatically. Enquiries that are not confirmed: 90 days." company_dependent="1">
+                            <div class="content-group">
+                                <label for="myndaris_rental_retention_years" string="Years" class="me-2"/>
+                                <field name="myndaris_rental_retention_years" class="oe_inline"/>
+                            </div>
+                        </setting>
+                        <setting string="Register for Spain (Royal Decree 933/2021)" help="Lists what has to be communicated to the authority within 24 hours and exports the data. This app does not send anything: you make the communication." company_dependent="1">
+                            <field name="myndaris_rental_spain"/>
+                            <div class="content-group" invisible="not myndaris_rental_spain">
+                                <label for="myndaris_rental_warning_hours" string="Warn this many hours before the deadline" class="me-2"/>
+                                <field name="myndaris_rental_warning_hours" class="oe_inline"/>
+                            </div>
+                        </setting>
+                    </block>
+                </app>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="rental_settings_action" model="ir.actions.act_window">
+        <field name="name">Settings</field>
+        <field name="res_model">res.config.settings</field>
+        <field name="view_mode">form</field>
+        <field name="context">{'module': 'myndaris_vehicle_rental'}</field>
+    </record>
+
+</odoo>

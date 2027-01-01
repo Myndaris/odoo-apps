@@ -1,0 +1,173 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- The vehicle, the same in both documents. Needs: rental -->
+    <template id="rental_vehicle_block">
+        <div class="row mx-0 mb-3 py-2 px-1 rounded" style="page-break-inside: avoid; border: 1px solid #ced4da;">
+            <div class="col-2"><span class="small text-muted">License plate</span><br/><strong class="text-nowrap" t-out="rental.vehicle_id.license_plate or '-'"/></div>
+            <div class="col-3"><span class="small text-muted">Vehicle</span><br/><strong><t t-out="rental.vehicle_id.brand_id.name"/> <t t-out="rental.vehicle_id.model_id.name"/></strong></div>
+            <div class="col-2"><span class="small text-muted">Colour</span><br/><t t-out="rental.vehicle_id.color or '-'"/></div>
+            <div class="col-2"><span class="small text-muted">Type</span><br/><span t-field="rental.vehicle_id.myndaris_rental_type"/></div>
+            <div class="col-3"><span class="small text-muted">VIN</span><br/><t t-out="rental.vehicle_id.vin_sn or '-'"/></div>
+        </div>
+    </template>
+
+    <!-- Needs: rental, rental_lines -->
+    <template id="rental_price_block">
+        <table class="table table-sm table-borderless mb-3 o_main_table">
+            <thead><tr style="border-bottom: 1px solid #adb5bd;"><th>Description</th><th></th><th class="text-end">Amount</th></tr></thead>
+            <tbody>
+                <tr t-foreach="rental_lines" t-as="line" style="border-bottom: 1px solid #dee2e6;">
+                    <td t-out="line[0]"/>
+                    <td class="text-muted small" t-out="line[1] or ''"/>
+                    <td class="text-end text-nowrap" t-out="line[2]" t-options="{'widget': 'monetary', 'display_currency': rental.currency_id}"/>
+                </tr>
+                <tr t-if="rental.amount_tax" style="border-bottom: 1px solid #dee2e6;"><td colspan="2" class="text-end">Taxes</td><td class="text-end text-nowrap"><span t-field="rental.amount_tax"/></td></tr>
+                <tr><td colspan="2" class="text-end"><strong>Total</strong></td><td class="text-end text-nowrap"><strong t-field="rental.amount_total"/></td></tr>
+            </tbody>
+        </table>
+    </template>
+
+    <template id="report_rental_contract_document">
+        <t t-set="rental" t-value="rental.with_context(lang=rental.partner_id.lang or lang)"/>
+        <t t-set="lessor" t-value="rental.company_id.sudo()"/>
+        <t t-set="drivers" t-value="rental._get_drivers()"/>
+        <t t-set="renter" t-value="rental._get_renter()"/>
+        <t t-set="company" t-value="rental.company_id"/>
+        <t t-set="rental_lines" t-value="rental._get_contract_lines()"/>
+        <t t-set="layout_document_title">Rental Contract <t t-out="rental.name"/></t>
+        <t t-call="web.external_layout">
+            <div class="page o_myndaris_rental_contract">
+                <div class="row mb-3">
+                    <div class="col-6 pe-4">
+                        <h6 class="fw-bold mb-1">Rental company</h6>
+                        <div t-out="lessor.name"/>
+                        <div t-if="lessor.vat">Tax ID: <t t-out="lessor.vat"/></div>
+                        <div t-out="', '.join(filter(None, [lessor.street, ' '.join(filter(None, [lessor.zip, lessor.city])), lessor.state_id.name, lessor.country_id.name]))"/>
+                        <div t-out="' · '.join(filter(None, [lessor.phone, lessor.email]))"/>
+                    </div>
+                    <div class="col-6">
+                        <h6 class="fw-bold mb-1">Customer</h6>
+                        <t t-if="renter">
+                            <div t-out="renter.name"/>
+                            <div t-out="renter._get_document_text()"/>
+                            <div t-out="renter._get_address_text()"/>
+                            <div t-out="renter._get_contact_text()"/>
+                        </t>
+                        <t t-else="">
+                            <div t-out="rental.partner_id.name"/>
+                            <div t-if="rental.partner_id.vat">Tax ID: <t t-out="rental.partner_id.vat"/></div>
+                            <div t-out="', '.join(filter(None, [rental.partner_id.street, ' '.join(filter(None, [rental.partner_id.zip, rental.partner_id.city])), rental.partner_id.country_id.name]))"/>
+                            <div t-out="' · '.join(filter(None, [rental.partner_id.phone, rental.partner_id.email]))"/>
+                        </t>
+                    </div>
+                </div>
+
+                <h6 class="fw-bold mb-1">Drivers</h6>
+                <table class="table table-sm table-borderless mb-3">
+                    <thead><tr style="border-bottom: 1px solid #adb5bd;"><th>Name</th><th>Identity document</th><th>Date of birth</th><th>Driving licence</th><th>Valid until</th></tr></thead>
+                    <tbody>
+                        <tr t-foreach="drivers" t-as="driver" style="border-bottom: 1px solid #dee2e6;">
+                            <td><t t-out="driver.name"/><br/><span class="small text-muted" t-field="driver.role"/></td>
+                            <td t-out="driver._get_document_text() or '-'"/>
+                            <td t-out="rental._get_date_text(driver.birth_date) or '-'"/>
+                            <td><t t-out="driver.licence_number or '-'"/> <t t-if="driver.licence_class">(<t t-out="driver.licence_class"/>)</t></td>
+                            <td t-out="rental._get_date_text(driver.licence_expiry) or '-'"/>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <t t-call="myndaris_vehicle_rental.rental_vehicle_block"/>
+
+                <div class="row mb-3" style="page-break-inside: avoid;">
+                    <div class="col-4 pe-4"><span class="small text-muted">Pick-up</span><br/><strong t-out="rental._format_moment(rental.date_out or rental.date_start)"/><br/><span class="small" t-out="rental.pickup_location_id._get_address_text(rental.company_id)"/></div>
+                    <div class="col-4 pe-4"><span class="small text-muted">Return</span><br/><strong t-out="rental._format_moment(rental.date_end)"/><br/><span class="small" t-out="rental.return_location_id._get_address_text(rental.company_id)"/></div>
+                    <div class="col-2"><span class="small text-muted">Odometer</span><br/><strong t-out="rental._format_distance(rental.odometer_out) if rental.odometer_out else '-'"/></div>
+                    <div class="col-2"><span class="small text-muted">Fuel or battery</span><br/><strong t-if="rental.fuel_out" t-field="rental.fuel_out"/><strong t-else="">-</strong></div>
+                </div>
+
+                <t t-call="myndaris_vehicle_rental.rental_price_block"/>
+
+                <div class="mb-3">
+                    <div><strong>Distance included:</strong> <t t-if="rental.km_included"><t t-out="rental._format_distance(rental.km_included)"/>. Extra distance: <span t-field="rental.price_km"/> per <t t-out="'mi' if rental.odometer_unit == 'miles' else 'km'"/></t><t t-else="">unlimited</t>.</div>
+                    <div t-if="rental.price_fuel or rental.price_late_hour"><strong>On return:</strong> <t t-if="rental.price_fuel"><span t-field="rental.price_fuel"/> for each missing 1/8 of fuel or battery. </t><t t-if="rental.price_late_hour"><span t-field="rental.price_late_hour"/> for each hour late, after <t t-out="rental.company_id.myndaris_rental_grace"/> minutes.</t></div>
+                    <div t-if="rental.deposit_amount"><strong>Deposit:</strong> <span t-field="rental.deposit_amount"/> (<span t-field="rental.deposit_method"/>)<t t-if="rental.deposit_state == 'held'">, held on <t t-out="rental._format_moment(rental.deposit_held_on)"/></t>.</div>
+                    <div t-if="rental.payment_type"><strong>Payment:</strong> <span t-field="rental.payment_type"/><t t-if="rental.payment_reference">, <t t-out="rental.payment_reference"/></t><t t-if="rental.payment_holder">, <t t-out="rental.payment_holder"/></t><t t-if="rental.payment_date">, <t t-out="rental._get_date_text(rental.payment_date)"/></t>.</div>
+                </div>
+
+                <div class="mb-3" style="page-break-inside: avoid;">
+                    <h6 class="fw-bold mb-1">Condition of the vehicle on check-out</h6>
+                    <ul t-if="rental.known_damage_ids" class="mb-1">
+                        <li t-foreach="rental.known_damage_ids" t-as="damage" t-out="damage._get_text()"/>
+                    </ul>
+                    <p t-else="" class="mb-1">No known damages.</p>
+                    <p t-if="rental.notes_out" class="mb-1" style="white-space: pre-line;" t-out="rental.notes_out"/>
+                    <p t-if="rental.photo_out_ids" class="mb-1 small text-muted">Photos taken on check-out and kept with this rental: <t t-out="len(rental.photo_out_ids)"/>.</p>
+                </div>
+
+                <h6 class="fw-bold mb-1">Conditions</h6>
+                <div class="small" t-out="rental.terms"/>
+
+                <div class="row mt-4" style="page-break-inside: avoid;">
+                    <div class="col-6">
+                        <div style="height: 80px;"/>
+                        <div class="border-top pt-1 me-4 small">For the rental company: <t t-out="lessor.name"/></div>
+                    </div>
+                    <div class="col-6">
+                        <div style="height: 80px;"><img t-if="rental.signature" t-att-src="image_data_uri(rental.signature)" style="max-height: 80px; max-width: 280px;" alt="Signature of the customer"/></div>
+                        <div class="border-top pt-1 small">Customer: <t t-out="rental.signed_by or renter.name or rental.partner_id.name"/><t t-if="rental.signature and rental.signed_on">. Signed on the screen on <t t-out="rental._format_moment(rental.signed_on)"/></t></div>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <template id="report_rental_contract">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="rental">
+                <t t-call="myndaris_vehicle_rental.report_rental_contract_document" t-lang="rental.partner_id.lang"/>
+            </t>
+        </t>
+    </template>
+
+    <!-- It has no data of the drivers: any user of the front desk can print it -->
+    <template id="report_rental_return_document">
+        <t t-set="rental" t-value="rental.with_context(lang=rental.partner_id.lang or lang)"/>
+        <t t-set="company" t-value="rental.company_id"/>
+        <t t-set="rental_lines" t-value="rental._get_contract_lines()"/>
+        <t t-set="address"><div t-field="rental.partner_id" t-options="{'widget': 'contact', 'fields': ['address', 'name'], 'no_marker': True}"/></t>
+        <t t-set="layout_document_title">Return Receipt <t t-out="rental.name"/></t>
+        <t t-call="web.external_layout">
+            <div class="page o_myndaris_rental_return">
+                <t t-call="myndaris_vehicle_rental.rental_vehicle_block"/>
+                <table class="table table-sm table-borderless mb-3">
+                    <thead><tr style="border-bottom: 1px solid #adb5bd;"><th></th><th>Check-out</th><th>Return</th></tr></thead>
+                    <tbody>
+                        <tr style="border-bottom: 1px solid #dee2e6;"><td>Date</td><td t-out="rental._format_moment(rental.date_out) if rental.date_out else '-'"/><td><strong t-out="rental._format_moment(rental.date_in) if rental.date_in else '-'"/><br/><span class="small text-muted">Agreed: <t t-out="rental._format_moment(rental.date_end)"/></span></td></tr>
+                        <tr style="border-bottom: 1px solid #dee2e6;"><td>Odometer</td><td t-out="rental._format_distance(rental.odometer_out)"/><td><strong t-out="rental._format_distance(rental.odometer_in)"/><br/><span class="small text-muted">Driven: <t t-out="rental._format_distance(rental.km_driven)"/><t t-if="rental.km_included">, included: <t t-out="rental._format_distance(rental.km_included)"/></t></span></td></tr>
+                        <tr style="border-bottom: 1px solid #dee2e6;"><td>Fuel or battery</td><td><span t-if="rental.fuel_out" t-field="rental.fuel_out"/></td><td><strong t-if="rental.fuel_in" t-field="rental.fuel_in"/></td></tr>
+                    </tbody>
+                </table>
+                <h6 class="fw-bold mb-1">New damages</h6>
+                <ul t-if="rental.damage_in_ids"><li t-foreach="rental.damage_in_ids" t-as="damage" t-out="damage._get_text()"/></ul>
+                <p t-else="">None.</p>
+                <p t-if="rental.notes_in" style="white-space: pre-line;" t-out="rental.notes_in"/>
+                <t t-call="myndaris_vehicle_rental.rental_price_block"/>
+                <p t-if="rental.deposit_amount"><strong>Deposit:</strong> <span t-field="rental.deposit_amount"/>, <span t-field="rental.deposit_state"/><t t-if="rental.deposit_returned_on">. Returned: <span t-field="rental.deposit_returned"/>, <t t-out="rental._format_moment(rental.deposit_returned_on)"/></t><t t-if="rental.deposit_note">. <t t-out="rental.deposit_note"/></t></p>
+                <div class="row mt-5" style="page-break-inside: avoid;">
+                    <div class="col-6"><div style="height: 50px;"/><div class="border-top pt-1 me-4 small">For the rental company: <t t-out="rental.company_id.name"/></div></div>
+                    <div class="col-6"><div style="height: 50px;"/><div class="border-top pt-1 small">Customer: <t t-out="rental.partner_id.name"/></div></div>
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <template id="report_rental_return">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="rental">
+                <t t-call="myndaris_vehicle_rental.report_rental_return_document" t-lang="rental.partner_id.lang"/>
+            </t>
+        </t>
+    </template>
+
+</odoo>

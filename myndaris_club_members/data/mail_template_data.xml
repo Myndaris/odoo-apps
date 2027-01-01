@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+
+    <record id="mail_template_card" model="mail.template">
+        <field name="name">Club Members: Membership Card</field>
+        <field name="model_id" ref="model_myndaris_club_member"/>
+        <field name="subject">{{ object.company_id.name }}: your membership card</field>
+        <field name="email_from">{{ (object.company_id.email_formatted or user.email_formatted) }}</field>
+        <field name="use_default_to" eval="False"/>
+        <field name="partner_to">{{ object._get_mail_partner().id or '' }}</field>
+        <field name="description">Sent when an application is approved and with the button "Send Card"</field>
+        <field name="body_html" type="html">
+<div style="margin: 0px; padding: 0px;">
+    <p style="margin: 0px 0px 16px 0px; padding: 0px; font-size: 13px;">
+        Hello,
+    </p>
+    <p style="margin: 0px 0px 16px 0px; padding: 0px; font-size: 13px;">
+        This is the membership card of <strong t-out="object.name or ''">Olivia Bennett</strong>, member number <strong t-out="object.number or ''">0012</strong>.
+    </p>
+    <p style="margin: 24px 0px; padding: 0px; font-size: 13px; text-align: center;">
+        <a t-att-href="object.card_url" style="display: inline-block; padding: 12px 24px; background-color: #0E7C6F; color: #FFFFFF; border-radius: 6px; text-decoration: none; font-size: 15px;">Open the card</a>
+    </p>
+    <p style="margin: 0px 0px 16px 0px; padding: 0px; font-size: 13px;">
+        Open it on your phone and show its QR code when somebody asks you for it. You can also download it as a PDF to print it.
+    </p>
+    <p style="margin: 0px 0px 16px 0px; padding: 0px; font-size: 13px;">
+        This link is personal: anybody who has it can see the card. If you lose it or share it by mistake, tell us and we will send you a new one.
+    </p>
+    <p style="margin: 0px; padding: 0px; font-size: 13px;">
+        <t t-out="object.company_id.name or ''">Harbour Sports Club</t><t t-if="object.company_id.phone"><br/><t t-out="object.company_id.phone">+34 600 000 000</t></t>
+    </p>
+</div>
+        </field>
+        <field name="lang">{{ object._get_mail_partner().lang }}</field>
+        <field name="auto_delete" eval="True"/>
+    </record>
+
+    <record id="mail_template_fee" model="mail.template">
+        <field name="name">Club Members: Membership Fee</field>
+        <field name="model_id" ref="model_myndaris_club_fee"/>
+        <field name="subject">{{ object.company_id.name }}: membership fee</field>
+        <field name="email_from">{{ (object.company_id.email_formatted or user.email_formatted) }}</field>
+        <field name="use_default_to" eval="False"/>
+        <field name="partner_to">{{ object.payer_id.id or '' }}</field>
+        <field name="description">Sent when an application is approved, from the renewals and with the button "Email the Fee"</field>
+        <field name="body_html" type="html">
+<div style="margin: 0px; padding: 0px;">
+    <p style="margin: 0px 0px 16px 0px; padding: 0px; font-size: 13px;">
+        Hello <t t-out="object.payer_id.name or ''">Olivia Bennett</t>,
+    </p>
+    <p style="margin: 0px 0px 16px 0px; padding: 0px; font-size: 13px;">
+        This is the membership fee:
+    </p>
+    <table style="width: 100%; margin: 0px 0px 16px 0px; font-size: 13px; border-collapse: collapse;">
+        <tr t-foreach="object._get_mail_fees()" t-as="fee">
+            <td style="padding: 8px 8px 8px 0px; border-bottom: 1px solid #dddddd;"><strong t-out="fee.name or ''">Olivia Bennett</strong><br/><t t-out="fee.type_id.name or ''">Adult</t>, <t t-out="fee._get_period_text()">01/01/2027 - 12/31/2027</t></td>
+            <td style="padding: 8px 0px; border-bottom: 1px solid #dddddd; text-align: right; white-space: nowrap;" t-out="format_amount(fee.total_included, fee.currency_id)">€ 40.00</td>
+        </tr>
+        <tr>
+            <td style="padding: 8px 8px 8px 0px;"><strong>To pay before <t t-out="format_date(object.date_due)">01/31/2027</t></strong></td>
+            <td style="padding: 8px 0px; text-align: right; white-space: nowrap;"><strong t-out="object._get_mail_total()">€ 40.00</strong></td>
+        </tr>
+    </table>
+    <t t-set="payment_url" t-value="object._get_mail_payment_url()"/>
+    <p t-if="payment_url" style="margin: 24px 0px; padding: 0px; font-size: 13px; text-align: center;">
+        <a t-att-href="payment_url" style="display: inline-block; padding: 12px 24px; background-color: #0E7C6F; color: #FFFFFF; border-radius: 6px; text-decoration: none; font-size: 15px;">See the invoice</a>
+    </p>
+    <p style="margin: 0px 0px 16px 0px; padding: 0px; font-size: 13px;">
+        If you have already paid it, you do not have to do anything else. Thank you for being part of the club.
+    </p>
+    <p style="margin: 0px; padding: 0px; font-size: 13px;">
+        <t t-out="object.company_id.name or ''">Harbour Sports Club</t><t t-if="object.company_id.phone"><br/><t t-out="object.company_id.phone">+34 600 000 000</t></t>
+    </p>
+</div>
+        </field>
+        <field name="lang">{{ object.payer_id.lang }}</field>
+        <field name="auto_delete" eval="True"/>
+    </record>
+
+    <record id="mail_template_fee_reminder" model="mail.template">
+        <field name="name">Club Members: Unpaid Fee Reminder</field>
+        <field name="model_id" ref="model_myndaris_club_fee"/>
+        <field name="subject">{{ object.company_id.name }}: your membership fee is unpaid</field>
+        <field name="email_from">{{ (object.company_id.email_formatted or user.email_formatted) }}</field>
+        <field name="use_default_to" eval="False"/>
+        <field name="partner_to">{{ object.payer_id.id or '' }}</field>
+        <field name="description">Sent by hand or, if the club turns it on, some days after the last day to pay</field>
+        <field name="body_html" type="html">
+<div style="margin: 0px; padding: 0px;">
+    <p style="margin: 0px 0px 16px 0px; padding: 0px; font-size: 13px;">
+        Hello <t t-out="object.payer_id.name or ''">Olivia Bennett</t>,
+    </p>
+    <p style="margin: 0px 0px 16px 0px; padding: 0px; font-size: 13px;">
+        We have not received the payment of this membership fee yet:
+    </p>
+    <table style="width: 100%; margin: 0px 0px 16px 0px; font-size: 13px; border-collapse: collapse;">
+        <tr t-foreach="object._get_mail_fees()" t-as="fee">
+            <td style="padding: 8px 8px 8px 0px; border-bottom: 1px solid #dddddd;"><strong t-out="fee.name or ''">Olivia Bennett</strong><br/><t t-out="fee.type_id.name or ''">Adult</t>, <t t-out="fee._get_period_text()">01/01/2027 - 12/31/2027</t></td>
+            <td style="padding: 8px 0px; border-bottom: 1px solid #dddddd; text-align: right; white-space: nowrap;" t-out="format_amount(fee.total_included, fee.currency_id)">€ 40.00</td>
+        </tr>
+        <tr>
+            <td style="padding: 8px 8px 8px 0px;"><strong>To pay before <t t-out="format_date(object.date_due)">01/31/2027</t></strong></td>
+            <td style="padding: 8px 0px; text-align: right; white-space: nowrap;"><strong t-out="object._get_mail_total()">€ 40.00</strong></td>
+        </tr>
+    </table>
+    <t t-set="payment_url" t-value="object._get_mail_payment_url()"/>
+    <p t-if="payment_url" style="margin: 24px 0px; padding: 0px; font-size: 13px; text-align: center;">
+        <a t-att-href="payment_url" style="display: inline-block; padding: 12px 24px; background-color: #0E7C6F; color: #FFFFFF; border-radius: 6px; text-decoration: none; font-size: 15px;">See the invoice</a>
+    </p>
+    <p style="margin: 0px 0px 16px 0px; padding: 0px; font-size: 13px;">
+        If you have paid it in the last few days, please ignore this email. If there is any problem, reply to it and we will help you.
+    </p>
+    <p style="margin: 0px; padding: 0px; font-size: 13px;">
+        <t t-out="object.company_id.name or ''">Harbour Sports Club</t><t t-if="object.company_id.phone"><br/><t t-out="object.company_id.phone">+34 600 000 000</t></t>
+    </p>
+</div>
+        </field>
+        <field name="lang">{{ object.payer_id.lang }}</field>
+        <field name="auto_delete" eval="True"/>
+    </record>
+
+</odoo>

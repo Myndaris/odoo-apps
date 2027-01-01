@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+
+    <record id="ir_cron_club_states" model="ir.cron">
+        <field name="name">Club Members: update the status of the members</field>
+        <field name="model_id" ref="model_myndaris_club_member"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_update_states()</field>
+        <field name="user_id" ref="base.user_root"/>
+        <field name="interval_number">4</field>
+        <field name="interval_type">hours</field>
+    </record>
+
+    <record id="ir_cron_club_reminders" model="ir.cron">
+        <field name="name">Club Members: remind the unpaid fees</field>
+        <field name="model_id" ref="model_myndaris_club_fee"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_send_reminders()</field>
+        <field name="user_id" ref="base.user_root"/>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+    </record>
+
+    <record id="ir_cron_club_delete_old" model="ir.cron">
+        <field name="name">Club Members: delete old personal data</field>
+        <field name="model_id" ref="model_myndaris_club_member"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_delete_old_data()</field>
+        <field name="user_id" ref="base.user_root"/>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+    </record>
+
+</odoo>

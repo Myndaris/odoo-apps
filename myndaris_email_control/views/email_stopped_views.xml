@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="email_stopped_view_search" model="ir.ui.view">
+        <field name="name">myndaris.email.stopped.search</field>
+        <field name="model">myndaris.email.stopped</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="rule_id"/>
+                <field name="app_id"/>
+                <filter name="external" string="To customers" domain="[('audience', '=', 'external')]"/>
+                <filter name="internal" string="To colleagues" domain="[('audience', '=', 'internal')]"/>
+                <separator/>
+                <filter name="switch" string="Switched off" domain="[('reason', '=', 'switch')]"/>
+                <filter name="pause" string="Paused" domain="[('reason', '=', 'pause')]"/>
+                <separator/>
+                <filter name="date" string="Date" date="create_date"/>
+                <group>
+                    <filter name="group_rule" string="Email" context="{'group_by': 'rule_id'}"/>
+                    <filter name="group_app" string="App" context="{'group_by': 'app_id'}"/>
+                    <filter name="group_reason" string="Reason" context="{'group_by': 'reason'}"/>
+                    <filter name="group_date" string="Day" context="{'group_by': 'create_date:day'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="email_stopped_view_list" model="ir.ui.view">
+        <field name="name">myndaris.email.stopped.list</field>
+        <field name="model">myndaris.email.stopped</field>
+        <field name="arch" type="xml">
+            <list create="0" edit="0" action="action_open_document" type="object">
+                <field name="create_date" string="Date" options="{'show_seconds': false}"/>
+                <field name="title" class="fw-bold"/>
+                <field name="document_name"/>
+                <field name="audience" widget="badge" decoration-info="audience == 'external'" decoration-muted="audience == 'internal'"/>
+                <field name="recipient_count" string="Recipients" width="125px"/>
+                <field name="reason" widget="badge" decoration-warning="reason == 'pause'" decoration-danger="reason == 'switch'"/>
+                <field name="company_id" groups="base.group_multi_company" optional="show"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="email_stopped_view_graph" model="ir.ui.view">
+        <field name="name">myndaris.email.stopped.graph</field>
+        <field name="model">myndaris.email.stopped</field>
+        <field name="arch" type="xml">
+            <graph type="bar" stacked="1">
+                <field name="create_date" interval="day"/>
+                <field name="reason"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="action_email_stopped" model="ir.actions.act_window">
+        <field name="name">Stopped Emails</field>
+        <field name="res_model">myndaris.email.stopped</field>
+        <field name="view_mode">list,graph</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Nothing has been stopped</p>
+            <p>When an automatic email is switched off or paused, you will see here the date, the document and the kind of email. Its content is never kept.</p>
+        </field>
+    </record>
+</odoo>

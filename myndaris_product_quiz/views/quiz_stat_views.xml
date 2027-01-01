@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="quiz_stat_view_graph_products" model="ir.ui.view">
+        <field name="name">myndaris.quiz.stat.view.graph.products</field>
+        <field name="model">myndaris.quiz.stat</field>
+        <field name="arch" type="xml">
+            <graph type="bar" stacked="0" order="DESC">
+                <field name="product_id"/>
+                <field name="total" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="quiz_stat_view_graph_visits" model="ir.ui.view">
+        <field name="name">myndaris.quiz.stat.view.graph.visits</field>
+        <field name="model">myndaris.quiz.stat</field>
+        <field name="priority">20</field>
+        <field name="arch" type="xml">
+            <graph type="bar" stacked="0">
+                <field name="date" interval="day"/>
+                <field name="event"/>
+                <field name="total" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="quiz_stat_view_pivot" model="ir.ui.view">
+        <field name="name">myndaris.quiz.stat.view.pivot</field>
+        <field name="model">myndaris.quiz.stat</field>
+        <field name="arch" type="xml">
+            <pivot>
+                <field name="question_id" type="row"/>
+                <field name="answer_id" type="row"/>
+                <field name="total" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="quiz_stat_view_list" model="ir.ui.view">
+        <field name="name">myndaris.quiz.stat.view.list</field>
+        <field name="model">myndaris.quiz.stat</field>
+        <field name="arch" type="xml">
+            <list create="0" edit="0">
+                <field name="date"/>
+                <field name="event"/>
+                <field name="question_id" optional="hide"/>
+                <field name="answer_id" optional="show"/>
+                <field name="product_id" optional="show"/>
+                <field name="total" sum="Total"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="quiz_stat_view_search" model="ir.ui.view">
+        <field name="name">myndaris.quiz.stat.view.search</field>
+        <field name="model">myndaris.quiz.stat</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="product_id"/>
+                <field name="answer_id"/>
+                <field name="question_id"/>
+                <filter name="visits" string="Started and finished" domain="[('event', 'in', ('start', 'finish'))]"/>
+                <filter name="answers" string="Answers" domain="[('event', '=', 'answer')]"/>
+                <filter name="products" string="Recommended products" domain="[('event', '=', 'product')]"/>
+                <separator/>
+                <filter name="date" string="Date" date="date"/>
+                <group>
+                    <filter name="group_day" string="Day" context="{'group_by': 'date:day'}"/>
+                    <filter name="group_month" string="Month" context="{'group_by': 'date:month'}"/>
+                    <filter name="group_question" string="Question" context="{'group_by': 'question_id'}"/>
+                    <filter name="group_answer" string="Answer" context="{'group_by': 'answer_id'}"/>
+                    <filter name="group_product" string="Product" context="{'group_by': 'product_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="quiz_stat_action_products" model="ir.actions.act_window">
+        <field name="name">Most Recommended Products</field>
+        <field name="res_model">myndaris.quiz.stat</field>
+        <field name="view_mode">graph,list</field>
+        <field name="view_id" ref="quiz_stat_view_graph_products"/>
+        <field name="context">{'search_default_products': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No recommendations yet</p>
+            <p>The products that the quiz recommends to your visitors will be counted here.</p>
+        </field>
+    </record>
+
+    <record id="quiz_stat_action_answers" model="ir.actions.act_window">
+        <field name="name">Answers</field>
+        <field name="res_model">myndaris.quiz.stat</field>
+        <field name="view_mode">pivot,list</field>
+        <field name="context">{'search_default_answers': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No answers yet</p>
+            <p>The answers of the visitors who finish the quiz will be counted here.</p>
+        </field>
+    </record>
+
+    <record id="quiz_stat_action_visits" model="ir.actions.act_window">
+        <field name="name">Visits by Day</field>
+        <field name="res_model">myndaris.quiz.stat</field>
+        <field name="view_mode">graph,list</field>
+        <field name="view_id" ref="quiz_stat_view_graph_visits"/>
+        <field name="context">{'search_default_visits': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Nobody has started this quiz yet</p>
+            <p>Publish it and share its page, or add the "Product Quiz" block to any page of your website.</p>
+        </field>
+    </record>
+
+</odoo>

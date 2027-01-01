@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="privilege_petition" model="res.groups.privilege">
+        <field name="name">Petitions</field>
+        <field name="category_id" ref="base.module_category_website"/>
+    </record>
+
+    <!-- To support a cause can reveal the opinions of a person: website designers do not see who has signed. -->
+    <record id="group_petition_manager" model="res.groups">
+        <field name="name">Petitions Manager</field>
+        <field name="privilege_id" ref="privilege_petition"/>
+        <field name="implied_ids" eval="[(4, ref('website.group_website_restricted_editor'))]"/>
+        <field name="user_ids" eval="[(4, ref('base.user_root')), (4, ref('base.user_admin'))]"/>
+        <field name="comment">Creates petitions, sees and exports who has signed, sends the news by email and deletes the personal data.</field>
+    </record>
+
+</odoo>

@@ -1,0 +1,701 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* myndaris_product_embed
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0-20261223\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-31 21:55+0000\n"
+"PO-Revision-Date: 2026-12-31 21:55+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: myndaris_product_embed
+#: model:ir.module.module,description:base.module_myndaris_product_embed
+msgid ""
+"\n"
+"Product cards for other websites. Choose a product, a group of products or a category of the shop, pick a layout\n"
+"and colors, and copy the code: an iframe that always shows the current photo, name, price and availability, with\n"
+"a button to the product page. It counts the visits of each partner per day, only as totals and without cookies.\n"
+msgstr ""
+
+#. module: myndaris_product_embed
+#. odoo-python
+#: code:addons/myndaris_product_embed/models/product_embed.py:0
+msgid "\"%s\" is not the address of a website. Write it like example.com."
+msgstr ""
+
+#. module: myndaris_product_embed
+#. odoo-python
+#: code:addons/myndaris_product_embed/models/product_embed.py:0
+msgid "%(product)s and %(number)s more"
+msgstr ""
+
+#. module: myndaris_product_embed
+#. odoo-python
+#: code:addons/myndaris_product_embed/models/product_embed.py:0
+msgid "%s (copy)"
+msgstr ""
+
+#. module: myndaris_product_embed
+#: model_terms:ir.ui.view,arch_db:myndaris_product_embed.embed_content
+msgid "(opens in a new tab)"
+msgstr ""
+
+#. module: myndaris_product_embed
+#: model_terms:ir.ui.view,arch_db:myndaris_product_embed.embed_content
+msgid "<span class=\"o_mpe_hidden\">Current price:</span>"
+msgstr ""
+
+#. module: myndaris_product_embed
+#: model_terms:ir.ui.view,arch_db:myndaris_product_embed.embed_content
+msgid "<span class=\"o_mpe_hidden\">Price before the reduction:</span>"
+msgstr ""
+
+#. module: myndaris_product_embed
+#: model_terms:ir.ui.view,arch_db:myndaris_product_embed.product_public_category_view_form
+#: model_terms:ir.ui.view,arch_db:myndaris_product_embed.product_template_view_form
+msgid "<span class=\"o_stat_text\">Embed on Other Websites</span>"
+msgstr ""
+
+#. module: myndaris_product_embed
+#: model:ir.model.fields.selection,name:myndaris_product_embed.selection__myndaris_product_embed__source__category
+msgid "A category of the shop"
+msgstr ""
+
+#. module: myndaris_product_embed
+#: model:ir.model.fields,field_description:myndaris_product_embed.field_myndaris_product_embed__active
+msgid "Active"
+msgstr ""
+
+#. module: myndaris_product_embed
+#: model:ir.model.fields,help:myndaris_product_embed.field_myndaris_product_embed__adjust_height
+msgid ""
+"Adds a small script to the code, that gives the frame the exact height of "
+"the cards. Turn it off if the other website does not admit scripts."
+msgstr ""
+
+#. module: myndaris_product_embed
+#: model:ir.model.fields,field_description:myndaris_product_embed.field_myndaris_product_embed__adjust_height
+msgid "Adjust the height by itself"
+msgstr ""
+
+#. module: myndaris_product_embed
+#: model:ir.model.fields,field_description:myndaris_product_embed.field_myndaris_product_embed__allowed_domains
+msgid "Allowed Websites"
+msgstr ""
+
+#. module: myndaris_product_embed
+#: model:ir.model.fields,help:myndaris_product_embed.field_myndaris_product_embed__is_sales_source
+msgid ""
+"Also adds the reference to the link as utm_source, so that the orders of "
+"these visitors have it as their source. For this, Odoo saves its own "
+"marketing cookie when they arrive at your shop."
+msgstr ""
+
+#. module: myndaris_product_embed
+#: model_terms:ir.ui.view,arch_db:myndaris_product_embed.product_embed_view_form
+msgid ""
+"Any website, or for example:\n"
+"garden-blog.com\n"
+"press.example.com"
+msgstr ""
+
+#. module: myndaris_product_embed
+#: model_terms:ir.ui.view,arch_db:myndaris_product_embed.product_embed_view_form
+#: model_terms:ir.ui.view,arch_db:myndaris_product_embed.product_embed_view_search
+msgid "Archived"
+msgstr ""
+
+#. module: myndaris_product_embed
+#: model:ir.model.fields,field_description:myndaris_product_embed.field_myndaris_product_embed__is_sales_source
+msgid "Assign the orders to this partner"
+msgstr ""
+
+#. module: myndaris_product_embed
+#: model:ir.model.fields,field_description:myndaris_product_embed.field_myndaris_product_embed__color_background
+msgid "Background Color"
+msgstr ""
+
+#. module: myndaris_product_embed
+#: model:ir.model.fields,field_description:myndaris_product_embed.field_myndaris_product_embed__color_button
+msgid "Button Color"
+msgstr ""
+
+#. module: myndaris_product_embed
+#: model:ir.model.fields,field_description:myndaris_product_embed.field_myndaris_product_embed__button_text
+msgid "Button Text"
+msgstr ""
+
+#. module: myndaris_product_embed
+#: model:ir.model.fields.selection,name:myndaris_product_embed.selection__myndaris_product_embed__layout__card
+msgid "Card"
+msgstr ""
+
+#. module: myndaris_product_embed
+#: model_terms:ir.ui.view,arch_db:myndaris_product_embed.product_embed_view_search
+msgid "Categories"
+msgstr ""
+
+#. module: myndaris_product_embed
+#: model:ir.model.fields,field_description:myndaris_product_embed.field_myndaris_product_embed__category_id
+msgid "Category"
+msgstr ""
+
+#. module: myndaris_product_embed
+#. odoo-python
+#: code:addons/myndaris_product_embed/models/product_embed.py:0
+msgid "Choose %s products at most."
+msgstr ""
+
+#. module: myndaris_product_embed
+#: model_terms:ir.ui.view,arch_db:myndaris_product_embed.embed_content
+msgid "Choose a published product to see here how it looks."
+msgstr ""
+
+#. module: myndaris_product_embed
+#. odoo-python
+#: code:addons/myndaris_product_embed/models/product_embed.py:0
+msgid "Choose at least one product."
+msgstr ""
+
+#. module: myndaris_product_embed
+#: model_terms:ir.ui.view,arch_db:myndaris_product_embed.product_embed_view_form
+msgid "Choose one or several products"
+msgstr ""
+
+#. module: myndaris_product_embed
+#: model_terms:ir.ui.view,arch_db:myndaris_product_embed.product_embed_view_search
+msgid "Chosen Products"
+msgstr ""
+
+#. module: myndaris_product_embed
+#: model:ir.model.fields,field_description:myndaris_product_embed.field_myndaris_product_embed__key
+msgid "Code of the Address"
+msgstr ""
+
+#. module: myndaris_product_embed
+#: model:ir.model.fields,field_description:myndaris_product_embed.field_myndaris_product_embed__code
+#: model_terms:ir.ui.view,arch_db:myndaris_product_embed.product_embed_view_form
+msgid "Code to Copy"
+msgstr ""
+
+#. module: myndaris_product_embed
+#. odoo-python
+#: code:addons/myndaris_product_embed/models/product_embed.py:0
+msgid "Colors must have the format #RRGGBB, for example #0E7C6F."
+msgstr ""
+
+#. module: myndaris_product_embed
+#: model_terms:ir.ui.view,arch_db:myndaris_product_embed.product_embed_view_form
+msgid "Copy the Code"
+msgstr ""
+
+#. module: myndaris_product_embed
+#: model_terms:ir.actions.act_window,help:myndaris_product_embed.product_embed_action
+msgid "Create your first product embed"
+msgstr ""
+
+#. module: myndaris_product_embed
+#: model:ir.model.fields,field_description:myndaris_product_embed.field_myndaris_product_embed__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: myndaris_product_embed
+#: model:ir.model.fields,field_description:myndaris_product_embed.field_myndaris_product_embed__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: myndaris_product_embed
+#: model:ir.model.fields,field_description:myndaris_product_embed.field_myndaris_product_embed_stat__date
+#: model_terms:ir.ui.view,arch_db:myndaris_product_embed.product_embed_stat_view_search
+msgid "Date"
+msgstr ""
+
+#. module: myndaris_product_embed
+#: model_terms:ir.ui.view,arch_db:myndaris_product_embed.product_embed_view_form
+msgid "Default language of the website"
+msgstr ""
+
+#. module: myndaris_product_embed
+#: model_terms:ir.ui.view,arch_db:myndaris_product_embed.product_embed_view_form
+msgid "Design"
+msgstr ""
+
+#. module: myndaris_product_embed
+#: model:ir.model.fields,field_description:myndaris_product_embed.field_myndaris_product_embed__display_name
+#: model:ir.model.fields,field_description:myndaris_product_embed.field_myndaris_product_embed_stat__display_name
+#: model:ir.model.fields,field_description:myndaris_product_embed.field_product_public_category__display_name
+#: model:ir.model.fields,field_description:myndaris_product_embed.field_product_template__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: myndaris_product_embed
+#: model:ir.module.module,shortdesc:base.module_myndaris_product_embed
+msgid "Embed Product Cards"
+msgstr ""
+
+#. module: myndaris_product_embed
+#: model:ir.actions.server,name:myndaris_product_embed.product_template_embed_server_action
+msgid "Embed on Other Websites"
+msgstr ""
+
+#. module: myndaris_product_embed
+#: model_terms:ir.ui.view,arch_db:myndaris_product_embed.product_public_category_view_form
+#: model_terms:ir.ui.view,arch_db:myndaris_product_embed.product_template_view_form
+msgid "Embeds"
+msgstr ""
+
+#. module: myndaris_product_embed
+#: model_terms:ir.ui.view,arch_db:myndaris_product_embed.product_embed_view_form
+msgid ""
+"For several partners, duplicate this embed (Actions menu) and give each copy its own reference: you will\n"
+"                                see the visits that each website sends."
+msgstr ""
+
+#. module: myndaris_product_embed
+#: model:ir.model.fields.selection,name:myndaris_product_embed.selection__myndaris_product_embed__layout__horizontal
+msgid "Horizontal"
+msgstr ""
+
+#. module: myndaris_product_embed
+#: model:ir.model.fields,field_description:myndaris_product_embed.field_myndaris_product_embed__id
+#: model:ir.model.fields,field_description:myndaris_product_embed.field_myndaris_product_embed_stat__id
+#: model:ir.model.fields,field_description:myndaris_product_embed.field_product_public_category__id
+#: model:ir.model.fields,field_description:myndaris_product_embed.field_product_template__id
+msgid "ID"
+msgstr ""
+
+#. module: myndaris_product_embed
+#: model:ir.model.fields,help:myndaris_product_embed.field_myndaris_product_embed__button_text
+msgid "If it is empty, \"View product\" is used, in the language of the cards."
+msgstr ""
+
+#. module: myndaris_product_embed
+#. odoo-python
+#: code:addons/myndaris_product_embed/models/product_embed.py:0
+msgid "In stock"
+msgstr ""
+
+#. module: myndaris_product_embed
+#: model:ir.model.fields,help:myndaris_product_embed.field_myndaris_product_embed__show_availability
+msgid ""
+"In stock, only a few left or out of stock, for the products whose inventory "
+"is tracked."
+msgstr ""
+
+#. module: myndaris_product_embed
+#: model:ir.model.fields,field_description:myndaris_product_embed.field_myndaris_product_embed__lang_id
+msgid "Language"
+msgstr ""
+
+#. module: myndaris_product_embed
+#: model:ir.model.fields,help:myndaris_product_embed.field_myndaris_product_embed__lang_id
+msgid ""
+"Language of the cards and of the page that they open. If it is empty, the "
+"default language of the website is used."
+msgstr ""
+
+#. module: myndaris_product_embed
+#: model:ir.model.fields,field_description:myndaris_product_embed.field_myndaris_product_embed__website_lang_ids
+msgid "Languages"
+msgstr ""
+
+#. module: myndaris_product_embed
+#: model_terms:ir.ui.view,arch_db:myndaris_product_embed.product_embed_stat_view_search
+msgid "Last 30 Days"
+msgstr ""
+
+#. module: myndaris_product_embed
+#: model:ir.model.fields,field_description:myndaris_product_embed.field_myndaris_product_embed__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: myndaris_product_embed
+#: model:ir.model.fields,field_description:myndaris_product_embed.field_myndaris_product_embed__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: myndaris_product_embed
+#: model:ir.model.fields,field_description:myndaris_product_embed.field_myndaris_product_embed__layout
+#: model_terms:ir.ui.view,arch_db:myndaris_product_embed.product_embed_view_search
+msgid "Layout"
+msgstr ""
+
+#. module: myndaris_product_embed
+#: model:ir.model.fields,field_description:myndaris_product_embed.field_myndaris_product_embed__name
+msgid "Name"
+msgstr ""
+
+#. module: myndaris_product_embed
+#: model_terms:ir.actions.act_window,help:myndaris_product_embed.product_embed_stat_action
+msgid "No visits yet"
+msgstr ""
+
+#. module: myndaris_product_embed
+#. odoo-python
+#: code:addons/myndaris_product_embed/models/product_embed.py:0
+msgid "Not shown because they are not published in this shop: %s."
+msgstr ""
+
+#. module: myndaris_product_embed
+#: model:ir.model.fields,field_description:myndaris_product_embed.field_myndaris_product_embed__notice
+msgid "Notice"
+msgstr ""
+
+#. module: myndaris_product_embed
+#: model:ir.model.fields,field_description:myndaris_product_embed.field_myndaris_product_embed__max_products
+msgid "Number of Products"
+msgstr ""
+
+#. module: myndaris_product_embed
+#: model:ir.model.fields,field_description:myndaris_product_embed.field_myndaris_product_embed__website_lang_count
+msgid "Number of languages"
+msgstr ""
+
+#. module: myndaris_product_embed
+#. odoo-python
+#: code:addons/myndaris_product_embed/models/product_embed.py:0
+msgid "Only %s left"
+msgstr ""
+
+#. module: myndaris_product_embed
+#: model:ir.model.fields,help:myndaris_product_embed.field_myndaris_product_embed__name
+msgid "Only for you: it is not shown on the cards."
+msgstr ""
+
+#. module: myndaris_product_embed
+#: model:ir.model.fields,help:myndaris_product_embed.field_myndaris_product_embed__allowed_domains
+msgid ""
+"Only these websites and their subdomains can show the cards, 30 at most. If "
+"it is empty, any website can."
+msgstr ""
+
+#. module: myndaris_product_embed
+#: model_terms:ir.ui.view,arch_db:myndaris_product_embed.product_embed_view_form
+msgid "Open Cards"
+msgstr ""
+
+#. module: myndaris_product_embed
+#: model:ir.model.fields,help:myndaris_product_embed.field_myndaris_product_embed__show_credit
+msgid "Optional credit below the cards. It is off by default."
+msgstr ""
+
+#. module: myndaris_product_embed
+#: model_terms:ir.ui.view,arch_db:myndaris_product_embed.product_embed_view_form
+msgid "Other Website"
+msgstr ""
+
+#. module: myndaris_product_embed
+#. odoo-python
+#: code:addons/myndaris_product_embed/models/product_embed.py:0
+msgid "Out of stock"
+msgstr ""
+
+#. module: myndaris_product_embed
+#: model:ir.model.fields,field_description:myndaris_product_embed.field_myndaris_product_embed__reference
+#: model:ir.model.fields,field_description:myndaris_product_embed.field_myndaris_product_embed_stat__reference
+#: model_terms:ir.ui.view,arch_db:myndaris_product_embed.product_embed_stat_view_search
+#: model_terms:ir.ui.view,arch_db:myndaris_product_embed.product_embed_view_search
+msgid "Partner Reference"
+msgstr ""
+
+#. module: myndaris_product_embed
+#: model_terms:ir.ui.view,arch_db:myndaris_product_embed.product_embed_view_form
+msgid ""
+"Paste it where the cards have to appear, in an HTML block of the other website. If you\n"
+"                                    change this form later, the cards change by themselves: you do not need to paste it again."
+msgstr ""
+
+#. module: myndaris_product_embed
+#: model_terms:ir.actions.act_window,help:myndaris_product_embed.product_embed_stat_action
+msgid ""
+"Paste the code of an embed in another website. The visits that its cards send to your shop are added up\n"
+"                here day by day, only as totals: nothing about the visitors is stored."
+msgstr ""
+
+#. module: myndaris_product_embed
+#: model_terms:ir.ui.view,arch_db:myndaris_product_embed.product_embed_view_form
+msgid "Preview"
+msgstr ""
+
+#. module: myndaris_product_embed
+#. odoo-javascript
+#: code:addons/myndaris_product_embed/static/src/preview/product_embed_preview.xml:0
+msgid "Preview of the cards"
+msgstr ""
+
+#. module: myndaris_product_embed
+#: model:ir.model,name:myndaris_product_embed.model_product_template
+#: model:ir.model.fields,field_description:myndaris_product_embed.field_myndaris_product_embed_stat__product_tmpl_id
+#: model_terms:ir.ui.view,arch_db:myndaris_product_embed.product_embed_stat_view_search
+msgid "Product"
+msgstr ""
+
+#. module: myndaris_product_embed
+#: model:ir.model,name:myndaris_product_embed.model_myndaris_product_embed
+#: model:ir.model.fields,field_description:myndaris_product_embed.field_myndaris_product_embed_stat__embed_id
+#: model_terms:ir.ui.view,arch_db:myndaris_product_embed.product_embed_stat_view_search
+#: model_terms:ir.ui.view,arch_db:myndaris_product_embed.product_embed_view_form
+msgid "Product Embed"
+msgstr ""
+
+#. module: myndaris_product_embed
+#: model:ir.model,name:myndaris_product_embed.model_myndaris_product_embed_stat
+msgid "Product Embed Statistics"
+msgstr ""
+
+#. module: myndaris_product_embed
+#: model:ir.actions.act_window,name:myndaris_product_embed.product_embed_action
+#: model:ir.model.fields,field_description:myndaris_product_embed.field_product_product__myndaris_embed_count
+#: model:ir.model.fields,field_description:myndaris_product_embed.field_product_public_category__myndaris_embed_count
+#: model:ir.model.fields,field_description:myndaris_product_embed.field_product_template__myndaris_embed_count
+#: model:ir.ui.menu,name:myndaris_product_embed.product_embed_content_menu
+#: model:ir.ui.menu,name:myndaris_product_embed.product_embed_menu
+#: model:ir.ui.menu,name:myndaris_product_embed.product_embed_statistics_menu
+#: model_terms:ir.ui.view,arch_db:myndaris_product_embed.product_embed_view_search
+msgid "Product Embeds"
+msgstr ""
+
+#. module: myndaris_product_embed
+#: model:ir.model.fields,field_description:myndaris_product_embed.field_myndaris_product_embed__product_ids
+#: model_terms:ir.ui.view,arch_db:myndaris_product_embed.product_embed_view_form
+msgid "Products"
+msgstr ""
+
+#. module: myndaris_product_embed
+#: model_terms:ir.ui.view,arch_db:myndaris_product_embed.product_embed_view_form
+msgid "Save to get the code."
+msgstr ""
+
+#. module: myndaris_product_embed
+#: model:ir.model.fields,help:myndaris_product_embed.field_myndaris_product_embed__reference
+msgid ""
+"Short name of the website where you will paste the code, for example garden-"
+"blog. It is added to the link of the product (?ref=garden-blog) and to the "
+"statistics."
+msgstr ""
+
+#. module: myndaris_product_embed
+#: model:ir.model.fields,field_description:myndaris_product_embed.field_myndaris_product_embed__source
+msgid "Show"
+msgstr ""
+
+#. module: myndaris_product_embed
+#: model:ir.model.fields,field_description:myndaris_product_embed.field_myndaris_product_embed__show_credit
+msgid "Show a small 'Powered by Myndaris' link"
+msgstr ""
+
+#. module: myndaris_product_embed
+#: model_terms:ir.ui.view,arch_db:myndaris_product_embed.product_public_category_view_form
+msgid "Show products of this category on other websites"
+msgstr ""
+
+#. module: myndaris_product_embed
+#: model_terms:ir.actions.act_window,help:myndaris_product_embed.product_embed_action
+msgid ""
+"Show products of your shop on blogs, partner websites and online media. Choose the products and the\n"
+"                design, copy the code and paste it in the other website: the price and the stock are always up to date."
+msgstr ""
+
+#. module: myndaris_product_embed
+#: model:ir.model.fields,field_description:myndaris_product_embed.field_myndaris_product_embed__show_availability
+msgid "Show the availability"
+msgstr ""
+
+#. module: myndaris_product_embed
+#: model:ir.model.fields,field_description:myndaris_product_embed.field_myndaris_product_embed__show_old_price
+msgid "Show the crossed-out price"
+msgstr ""
+
+#. module: myndaris_product_embed
+#: model:ir.model.fields,field_description:myndaris_product_embed.field_myndaris_product_embed__show_shop_name
+msgid "Show the name of the shop"
+msgstr ""
+
+#. module: myndaris_product_embed
+#: model:ir.model.fields,field_description:myndaris_product_embed.field_myndaris_product_embed__show_price
+msgid "Show the price"
+msgstr ""
+
+#. module: myndaris_product_embed
+#: model_terms:ir.ui.view,arch_db:myndaris_product_embed.product_template_view_form
+msgid "Show this product on other websites"
+msgstr ""
+
+#. module: myndaris_product_embed
+#: model:ir.module.module,summary:base.module_myndaris_product_embed
+msgid ""
+"Show your shop products on blogs, partner and press websites with an embed "
+"code: live price, stock and link"
+msgstr ""
+
+#. module: myndaris_product_embed
+#: model:ir.model.fields.selection,name:myndaris_product_embed.selection__myndaris_product_embed__layout__grid
+msgid "Small grid"
+msgstr ""
+
+#. module: myndaris_product_embed
+#: model_terms:ir.ui.view,arch_db:myndaris_product_embed.embed_content
+msgid "Sold by"
+msgstr ""
+
+#. module: myndaris_product_embed
+#: model:ir.model.fields,help:myndaris_product_embed.field_myndaris_product_embed__max_products
+msgid "The first ones in the order of your shop, up to 12."
+msgstr ""
+
+#. module: myndaris_product_embed
+#. odoo-python
+#: code:addons/myndaris_product_embed/models/product_embed.py:0
+msgid "The number of products must be between 1 and %s."
+msgstr ""
+
+#. module: myndaris_product_embed
+#. odoo-python
+#: code:addons/myndaris_product_embed/models/product_embed.py:0
+msgid ""
+"The partner reference can only have letters without accents, numbers, dots "
+"and hyphens, for example garden-blog."
+msgstr ""
+
+#. module: myndaris_product_embed
+#: model:ir.model.fields.selection,name:myndaris_product_embed.selection__myndaris_product_embed__source__products
+msgid "The products I choose"
+msgstr ""
+
+#. module: myndaris_product_embed
+#: model:ir.model.fields,help:myndaris_product_embed.field_myndaris_product_embed__category_id
+msgid "The products of its subcategories are included."
+msgstr ""
+
+#. module: myndaris_product_embed
+#: model:ir.model.fields,help:myndaris_product_embed.field_myndaris_product_embed_stat__reference
+msgid "The reference that the embed had on that day."
+msgstr ""
+
+#. module: myndaris_product_embed
+#: model:ir.model.fields,help:myndaris_product_embed.field_myndaris_product_embed__website_id
+msgid ""
+"The shop that the products, their prices and their links are taken from."
+msgstr ""
+
+#. module: myndaris_product_embed
+#. odoo-python
+#: code:addons/myndaris_product_embed/models/product_embed.py:0
+msgid "This category does not have published products yet."
+msgstr ""
+
+#. module: myndaris_product_embed
+#: model_terms:ir.ui.view,arch_db:myndaris_product_embed.embed_content
+msgid "This product is not available right now."
+msgstr ""
+
+#. module: myndaris_product_embed
+#: model_terms:ir.ui.view,arch_db:myndaris_product_embed.product_embed_stat_view_list
+msgid "Total"
+msgstr ""
+
+#. module: myndaris_product_embed
+#: model:ir.model.constraint,message:myndaris_product_embed.constraint_myndaris_product_embed_key_uniq
+msgid "Two embeds cannot have the same address."
+msgstr ""
+
+#. module: myndaris_product_embed
+#: model_terms:ir.ui.view,arch_db:myndaris_product_embed.embed_content
+#: model_terms:ir.ui.view,arch_db:myndaris_product_embed.product_embed_view_form
+msgid "View product"
+msgstr ""
+
+#. module: myndaris_product_embed
+#: model_terms:ir.ui.view,arch_db:myndaris_product_embed.embed_content
+msgid "Visit the shop"
+msgstr ""
+
+#. module: myndaris_product_embed
+#: model:ir.model.fields,field_description:myndaris_product_embed.field_myndaris_product_embed__visit_count
+#: model:ir.model.fields,field_description:myndaris_product_embed.field_myndaris_product_embed_stat__total
+#: model_terms:ir.ui.view,arch_db:myndaris_product_embed.product_embed_stat_view_graph
+#: model_terms:ir.ui.view,arch_db:myndaris_product_embed.product_embed_stat_view_pivot
+#: model_terms:ir.ui.view,arch_db:myndaris_product_embed.product_embed_stat_view_search
+#: model_terms:ir.ui.view,arch_db:myndaris_product_embed.product_embed_view_form
+msgid "Visits"
+msgstr ""
+
+#. module: myndaris_product_embed
+#: model_terms:ir.ui.view,arch_db:myndaris_product_embed.product_embed_view_list
+msgid "Visits (30 Days)"
+msgstr ""
+
+#. module: myndaris_product_embed
+#: model:ir.actions.act_window,name:myndaris_product_embed.product_embed_stat_action
+msgid "Visits from Product Embeds"
+msgstr ""
+
+#. module: myndaris_product_embed
+#: model_terms:ir.ui.view,arch_db:myndaris_product_embed.product_embed_view_form
+msgid "Visits sent to your shop in the last 30 days"
+msgstr ""
+
+#. module: myndaris_product_embed
+#. odoo-python
+#: code:addons/myndaris_product_embed/models/product_embed.py:0
+msgid "Visits: %s"
+msgstr ""
+
+#. module: myndaris_product_embed
+#: model:ir.model.fields,field_description:myndaris_product_embed.field_myndaris_product_embed__website_id
+#: model_terms:ir.ui.view,arch_db:myndaris_product_embed.product_embed_view_search
+msgid "Website"
+msgstr ""
+
+#. module: myndaris_product_embed
+#: model:ir.model,name:myndaris_product_embed.model_product_public_category
+msgid "Website Product Category"
+msgstr ""
+
+#. module: myndaris_product_embed
+#: model_terms:ir.ui.view,arch_db:myndaris_product_embed.product_embed_view_form
+msgid "What to Show"
+msgstr ""
+
+#. module: myndaris_product_embed
+#: model:ir.model.fields,help:myndaris_product_embed.field_myndaris_product_embed__show_old_price
+msgid ""
+"When your shop shows a price before the reduction, the card shows it too."
+msgstr ""
+
+#. module: myndaris_product_embed
+#: model_terms:ir.ui.view,arch_db:myndaris_product_embed.product_embed_stat_view_search
+#: model_terms:ir.ui.view,arch_db:myndaris_product_embed.product_embed_view_search
+msgid "With Partner Reference"
+msgstr ""
+
+#. module: myndaris_product_embed
+#. odoo-python
+#: code:addons/myndaris_product_embed/models/product_embed.py:0
+msgid "Write %s allowed websites at most."
+msgstr ""
+
+#. module: myndaris_product_embed
+#. odoo-python
+#: code:addons/myndaris_product_embed/models/product_embed.py:0
+msgid ""
+"Your shop can only be seen by customers who sign in, so the cards do not "
+"show any product."
+msgstr ""
+
+#. module: myndaris_product_embed
+#: model_terms:ir.ui.view,arch_db:myndaris_product_embed.product_embed_view_form
+msgid "e.g. Spring plants for the garden blog"
+msgstr ""
+
+#. module: myndaris_product_embed
+#: model_terms:ir.ui.view,arch_db:myndaris_product_embed.product_embed_view_form
+msgid "e.g. garden-blog"
+msgstr ""

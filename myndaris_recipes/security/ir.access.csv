@@ -1,0 +1,20 @@
+id,name,model_id,group_id/id,operation,domain
+access_myndaris_recipe_public,Recipes: visitors only see the published ones,myndaris.recipe,base.group_public,r,"[('website_published', '=', True)]"
+access_myndaris_recipe_portal,Recipes: customers only see the published ones,myndaris.recipe,base.group_portal,r,"[('website_published', '=', True)]"
+access_myndaris_recipe_user,"Recipes: employees, in the websites of their companies",myndaris.recipe,base.group_user,r,"['|', ('website_id', '=', False), ('website_id.company_id', 'in', company_ids)]"
+access_myndaris_recipe_designer,"Recipes: website designers, in the websites of their companies",myndaris.recipe,website.group_website_designer,crud,"['|', ('website_id', '=', False), ('website_id.company_id', 'in', company_ids)]"
+access_myndaris_recipe_ingredient_public,Recipe ingredients: visitors only see the published ones,myndaris.recipe.ingredient,base.group_public,r,"[('recipe_id.website_published', '=', True)]"
+access_myndaris_recipe_ingredient_portal,Recipe ingredients: customers only see the published ones,myndaris.recipe.ingredient,base.group_portal,r,"[('recipe_id.website_published', '=', True)]"
+access_myndaris_recipe_ingredient_user,"Recipe ingredients: employees, in the websites of their companies",myndaris.recipe.ingredient,base.group_user,r,"['|', ('recipe_id.website_id', '=', False), ('recipe_id.website_id.company_id', 'in', company_ids)]"
+access_myndaris_recipe_ingredient_designer,"Recipe ingredients: website designers, in the websites of their companies",myndaris.recipe.ingredient,website.group_website_designer,crud,"['|', ('recipe_id.website_id', '=', False), ('recipe_id.website_id.company_id', 'in', company_ids)]"
+access_myndaris_recipe_step_public,Recipe steps: visitors only see the published ones,myndaris.recipe.step,base.group_public,r,"[('recipe_id.website_published', '=', True)]"
+access_myndaris_recipe_step_portal,Recipe steps: customers only see the published ones,myndaris.recipe.step,base.group_portal,r,"[('recipe_id.website_published', '=', True)]"
+access_myndaris_recipe_step_user,"Recipe steps: employees, in the websites of their companies",myndaris.recipe.step,base.group_user,r,"['|', ('recipe_id.website_id', '=', False), ('recipe_id.website_id.company_id', 'in', company_ids)]"
+access_myndaris_recipe_step_designer,"Recipe steps: website designers, in the websites of their companies",myndaris.recipe.step,website.group_website_designer,crud,"['|', ('recipe_id.website_id', '=', False), ('recipe_id.website_id.company_id', 'in', company_ids)]"
+access_myndaris_recipe_category_public,Recipe categories: everybody,myndaris.recipe.category,base.group_everyone,r,
+access_myndaris_recipe_category_designer,Recipe categories: website designers,myndaris.recipe.category,website.group_website_designer,crud,
+access_myndaris_recipe_diet_public,Recipe diets: everybody,myndaris.recipe.diet,base.group_everyone,r,
+access_myndaris_recipe_diet_designer,Recipe diets: website designers,myndaris.recipe.diet,website.group_website_designer,crud,
+access_myndaris_recipe_unit_public,Recipe units: everybody,myndaris.recipe.unit,base.group_everyone,r,
+access_myndaris_recipe_unit_designer,Recipe units: website designers,myndaris.recipe.unit,website.group_website_designer,crud,
+access_myndaris_recipe_paste_designer,Paste a recipe: website designers,myndaris.recipe.paste,website.group_website_designer,cru,

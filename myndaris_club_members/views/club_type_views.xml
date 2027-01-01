@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_club_type_form" model="ir.ui.view">
+        <field name="name">myndaris.club.type.form</field>
+        <field name="model">myndaris.club.type</field>
+        <field name="arch" type="xml">
+            <form string="Membership Type">
+                <sheet>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <field name="active" invisible="1"/>
+                    <field name="currency_id" invisible="1"/>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" placeholder="e.g. Adult"/></h1>
+                    </div>
+                    <group>
+                        <group string="Fee">
+                            <field name="fee"/>
+                            <field name="joining_fee"/>
+                            <field name="is_family"/>
+                            <field name="product_id"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                        <group string="Period">
+                            <field name="period_type" widget="radio"/>
+                            <field name="period_months" invisible="period_type == 'unlimited'"/>
+                            <field name="start_month" invisible="period_type != 'calendar'"/>
+                            <field name="prorate" invisible="period_type != 'calendar'"/>
+                            <field name="payment_days"/>
+                            <field name="trial_days"/>
+                        </group>
+                        <group string="Join Page and Card">
+                            <field name="is_public"/>
+                            <label for="age_from" string="Ages"/>
+                            <div class="o_row">
+                                from <field name="age_from" class="oe_inline o_input_4ch"/> to <field name="age_to" class="oe_inline o_input_4ch"/>
+                                <span class="text-muted">(0: no limit)</span>
+                            </div>
+                            <field name="color" widget="color"/>
+                        </group>
+                        <group string="Description">
+                            <field name="description" nolabel="1" colspan="2" placeholder="Who it is for and what the member gets. It is shown on the join page."/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_club_type_list" model="ir.ui.view">
+        <field name="name">myndaris.club.type.list</field>
+        <field name="model">myndaris.club.type</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="sequence" widget="handle"/>
+                <field name="currency_id" column_invisible="1"/>
+                <field name="name"/>
+                <field name="fee"/>
+                <field name="period_text"/>
+                <field name="is_family" string="Per Family"/>
+                <field name="is_public" string="Join Page"/>
+                <field name="member_count"/>
+                <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Overview: the members of each type by status, to go straight to those who need something -->
+    <record id="view_club_type_overview" model="ir.ui.view">
+        <field name="name">myndaris.club.type.overview</field>
+        <field name="model">myndaris.club.type</field>
+        <field name="priority">99</field>
+        <field name="arch" type="xml">
+            <kanban create="0" can_open="0" records_draggable="0">
+                <field name="color"/>
+                <field name="currency_id"/>
+                <templates>
+                    <t t-name="card" class="p-0">
+                        <div class="p-3" t-attf-style="border-top: 6px solid {{record.color.raw_value || '#0E7C6F'}};">
+                            <div class="d-flex justify-content-between align-items-start">
+                                <a name="action_open_members" type="object" class="fs-4 fw-bold"><field name="name"/></a>
+                                <span class="fs-2 fw-bold lh-1"><field name="member_count"/></span>
+                            </div>
+                            <div class="text-muted mb-3">
+                                <t t-if="record.fee.raw_value"><field name="fee"/> <field name="period_text"/></t>
+                                <t t-else="">Free</t>
+                            </div>
+                            <a name="action_open_applications" type="object" t-attf-class="d-flex justify-content-between py-1 {{record.application_count.raw_value ? 'text-primary' : 'text-reset'}}"><span>New applications</span><field name="application_count" class="fw-bold"/></a>
+                            <a name="action_open_members" type="object" context="{'club_state': 'active'}" class="d-flex justify-content-between py-1 text-success"><span>Up to date</span><field name="active_count" class="fw-bold"/></a>
+                            <a name="action_open_members" type="object" context="{'club_state': 'pending'}" class="d-flex justify-content-between py-1 text-reset"><span>Payment pending</span><field name="pending_count" class="fw-bold"/></a>
+                            <a name="action_open_members" type="object" context="{'club_state': 'unpaid'}" t-attf-class="d-flex justify-content-between py-1 {{record.unpaid_count.raw_value ? 'text-danger' : 'text-reset'}}"><span>Unpaid</span><field name="unpaid_count" class="fw-bold"/></a>
+                            <a name="action_open_members" type="object" context="{'club_state': 'renew'}" t-attf-class="d-flex justify-content-between py-1 {{record.renew_count.raw_value ? 'text-danger' : 'text-reset'}}"><span>No current fee</span><field name="renew_count" class="fw-bold"/></a>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="view_club_type_search" model="ir.ui.view">
+        <field name="name">myndaris.club.type.search</field>
+        <field name="model">myndaris.club.type</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <filter name="public" string="On the Join Page" domain="[('is_public', '=', True)]"/>
+                <filter name="archived" string="Archived" domain="[('active', '=', False)]"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_club_overview" model="ir.actions.act_window">
+        <field name="name">Overview</field>
+        <field name="res_model">myndaris.club.type</field>
+        <field name="path">club-overview</field>
+        <field name="view_mode">kanban</field>
+        <field name="view_id" ref="view_club_type_overview"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">There are no membership types</p>
+            <p>Create them in Configuration &gt; Membership Types.</p>
+        </field>
+    </record>
+
+    <record id="action_club_type" model="ir.actions.act_window">
+        <field name="name">Membership Types</field>
+        <field name="res_model">myndaris.club.type</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Create your first membership type</p>
+            <p>For example Adult, Youth or Family, each one with its fee and its period.</p>
+        </field>
+    </record>
+
+</odoo>

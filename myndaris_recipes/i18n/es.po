@@ -1,0 +1,1823 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* myndaris_recipes
+#
+msgid ""
+msgstr ""
+"Language: es\n"
+"Project-Id-Version: Odoo Server 20.0-20261223\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-31 21:52+0000\n"
+"PO-Revision-Date: 2026-12-31 21:52+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: myndaris_recipes
+#: model:ir.module.module,description:base.module_myndaris_recipes
+msgid ""
+"\n"
+"Recipes for the Odoo website: a page with search and filters, and one page per recipe with photos, times,\n"
+"ingredients that are recalculated for the number of servings, numbered steps, cooking mode, print version\n"
+"and structured data for the recipe results of Google. If the online shop is installed, the products of the\n"
+"recipe can be shown at the end.\n"
+msgstr "\nRecetas para la web de Odoo: una página con buscador y filtros, y una página por receta con fotos, tiempos,\ningredientes que se recalculan según las raciones, pasos numerados, modo cocina, versión para imprimir\ny datos estructurados para los resultados de recetas de Google. Si la tienda online está instalada, los productos\nde la receta se pueden mostrar al final.\n"
+
+#. module: myndaris_recipes
+#. odoo-python
+#: code:addons/myndaris_recipes/models/recipe_unit.py:0
+msgid "%(unit)s %(name)s"
+msgstr "%(unit)s de %(name)s"
+
+#. module: myndaris_recipes
+#. odoo-python
+#: code:addons/myndaris_recipes/models/recipe.py:0
+msgid "%s (copy)"
+msgstr "%s (copia)"
+
+#. module: myndaris_recipes
+#: model_terms:ir.ui.view,arch_db:myndaris_recipes.recipes_filters
+msgid "1 recipe"
+msgstr "1 receta"
+
+#. module: myndaris_recipes
+#: model_terms:ir.ui.view,arch_db:myndaris_recipes.recipe_paste_view_form
+msgid ""
+"1. Mix the flour and the yeast.\n"
+"2. Add the eggs and knead for 5 minutes.\n"
+"…"
+msgstr "1. Mezcla la harina y la levadura.\n2. Añade los huevos y amasa 5 minutos.\n…"
+
+#. module: myndaris_recipes
+#: model_terms:ir.ui.view,arch_db:myndaris_recipes.recipe_card
+msgid ""
+"<i class=\"oi me-1\" data-icon=\"bar_chart\" aria-hidden=\"true\"/><span "
+"class=\"visually-hidden\">Difficulty: </span>"
+msgstr "<i class=\"oi me-1\" data-icon=\"bar_chart\" aria-hidden=\"true\"/><span class=\"visually-hidden\">Dificultad: </span>"
+
+#. module: myndaris_recipes
+#: model_terms:ir.ui.view,arch_db:myndaris_recipes.recipes
+msgid ""
+"<i class=\"oi me-1\" data-icon=\"chevron_backward\" aria-"
+"hidden=\"true\"/>All the recipes"
+msgstr "<i class=\"oi me-1\" data-icon=\"chevron_backward\" aria-hidden=\"true\"/>Todas las recetas"
+
+#. module: myndaris_recipes
+#: model_terms:ir.ui.view,arch_db:myndaris_recipes.recipe_card
+msgid ""
+"<i class=\"oi me-1\" data-icon=\"label\" aria-hidden=\"true\"/><span "
+"class=\"visually-hidden\">Diet: </span>"
+msgstr "<i class=\"oi me-1\" data-icon=\"label\" aria-hidden=\"true\"/><span class=\"visually-hidden\">Dieta: </span>"
+
+#. module: myndaris_recipes
+#: model_terms:ir.ui.view,arch_db:myndaris_recipes.recipe_card
+msgid ""
+"<i class=\"oi me-1\" data-icon=\"schedule\" aria-hidden=\"true\"/><span "
+"class=\"visually-hidden\">Total time: </span>"
+msgstr "<i class=\"oi me-1\" data-icon=\"schedule\" aria-hidden=\"true\"/><span class=\"visually-hidden\">Tiempo total: </span>"
+
+#. module: myndaris_recipes
+#: model_terms:ir.ui.view,arch_db:myndaris_recipes.recipe
+msgid "<i class=\"oi me-2\" data-icon=\"lightbulb\" aria-hidden=\"true\"/>Tips"
+msgstr "<i class=\"oi me-2\" data-icon=\"lightbulb\" aria-hidden=\"true\"/>Consejos"
+
+#. module: myndaris_recipes
+#: model_terms:ir.ui.view,arch_db:myndaris_recipes.recipe
+msgid "<i class=\"oi me-2\" data-icon=\"print\" aria-hidden=\"true\"/>Print"
+msgstr "<i class=\"oi me-2\" data-icon=\"print\" aria-hidden=\"true\"/>Imprimir"
+
+#. module: myndaris_recipes
+#: model_terms:ir.ui.view,arch_db:myndaris_recipes.recipe
+msgid "<i class=\"oi me-2\" data-icon=\"restaurant\" aria-hidden=\"true\"/>Cooking mode"
+msgstr "<i class=\"oi me-2\" data-icon=\"restaurant\" aria-hidden=\"true\"/>Modo cocina"
+
+#. module: myndaris_recipes
+#: model_terms:ir.ui.view,arch_db:myndaris_recipes.cooking_mode
+msgid ""
+"<i class=\"oi me-2\" data-icon=\"schedule\" aria-hidden=\"true\"/>Start the "
+"timer: <span/>"
+msgstr "<i class=\"oi me-2\" data-icon=\"schedule\" aria-hidden=\"true\"/>Iniciar temporizador: <span/>"
+
+#. module: myndaris_recipes
+#: model_terms:ir.ui.view,arch_db:myndaris_recipes.cooking_mode
+msgid "<i class=\"oi me-2\" data-icon=\"west\" aria-hidden=\"true\"/>Previous"
+msgstr "<i class=\"oi me-2\" data-icon=\"west\" aria-hidden=\"true\"/>Anterior"
+
+#. module: myndaris_recipes
+#: model_terms:ir.ui.view,arch_db:myndaris_recipes.recipe_view_kanban
+msgid ""
+"<span class=\"badge text-bg-success\" invisible=\"not is_published\">Published</span>\n"
+"                                <span class=\"badge text-bg-light\" invisible=\"is_published\">Not published</span>"
+msgstr "<span class=\"badge text-bg-success\" invisible=\"not is_published\">Publicada</span>\n                                <span class=\"badge text-bg-light\" invisible=\"is_published\">Sin publicar</span>"
+
+#. module: myndaris_recipes
+#: model_terms:ir.ui.view,arch_db:myndaris_recipes.cooking_mode
+msgid "<span class=\"d-none\" data-text=\"time-up\">Time is up!</span>"
+msgstr "<span class=\"d-none\" data-text=\"time-up\">¡Tiempo!</span>"
+
+#. module: myndaris_recipes
+#: model_terms:ir.ui.view,arch_db:myndaris_recipes.cooking_mode
+msgid ""
+"<span class=\"small\" role=\"status\">\n"
+"                        <span class=\"d-none\" data-screen=\"on\">The screen stays on</span>\n"
+"                        <span class=\"d-none\" data-screen=\"off\">Your browser cannot keep the screen on: check the settings of your device</span>\n"
+"                    </span>"
+msgstr "<span class=\"small\" role=\"status\">\n                        <span class=\"d-none\" data-screen=\"on\">Pantalla encendida</span>\n                        <span class=\"d-none\" data-screen=\"off\">Tu navegador no puede mantener la pantalla encendida: revisa los ajustes de tu dispositivo</span>\n                    </span>"
+
+#. module: myndaris_recipes
+#: model_terms:ir.ui.view,arch_db:myndaris_recipes.recipe_share
+msgid ""
+"<span class=\"small\" role=\"status\">\n"
+"                <span class=\"d-none\" data-copy=\"done\">Link copied</span>\n"
+"                <span class=\"d-none\" data-copy=\"failed\">Copy it from the address bar of the browser</span>\n"
+"            </span>"
+msgstr "<span class=\"small\" role=\"status\">\n                <span class=\"d-none\" data-copy=\"done\">Enlace copiado</span>\n                <span class=\"d-none\" data-copy=\"failed\">Cópialo de la barra de direcciones del navegador</span>\n            </span>"
+
+#. module: myndaris_recipes
+#: model_terms:ir.ui.view,arch_db:myndaris_recipes.cooking_mode
+msgid ""
+"<span data-next=\"step\">Next<i class=\"oi ms-2\" data-icon=\"east\" aria-hidden=\"true\"/></span>\n"
+"                    <span class=\"d-none\" data-next=\"end\">Finish<i class=\"oi ms-2\" data-icon=\"check\" aria-hidden=\"true\"/></span>"
+msgstr "<span data-next=\"step\">Siguiente<i class=\"oi ms-2\" data-icon=\"east\" aria-hidden=\"true\"/></span>\n                    <span class=\"d-none\" data-next=\"end\">Terminar<i class=\"oi ms-2\" data-icon=\"check\" aria-hidden=\"true\"/></span>"
+
+#. module: myndaris_recipes
+#: model_terms:ir.ui.view,arch_db:myndaris_recipes.recipe_view_kanban
+msgid "<span invisible=\"servings_unit\">servings</span>"
+msgstr "<span invisible=\"servings_unit\">raciones</span>"
+
+#. module: myndaris_recipes
+#: model_terms:ir.ui.view,arch_db:myndaris_recipes.recipe_ingredients
+msgid ""
+"<span role=\"status\">Quantities recalculated. The times and the size of the"
+" pan may change too.</span>"
+msgstr "<span role=\"status\">Cantidades recalculadas. Los tiempos y el tamaño del recipiente también pueden cambiar.</span>"
+
+#. module: myndaris_recipes
+#: model_terms:ir.ui.view,arch_db:myndaris_recipes.cooking_mode
+msgid ""
+"<span>Step <span data-timer=\"step\"/></span>\n"
+"                    <strong data-timer=\"left\"/>\n"
+"                    <strong class=\"d-none\" data-timer=\"end\" role=\"alert\"/>"
+msgstr "<span>Paso <span data-timer=\"step\"/></span>\n                    <strong data-timer=\"left\"/>\n                    <strong class=\"d-none\" data-timer=\"end\" role=\"alert\"/>"
+
+#. module: myndaris_recipes
+#: model_terms:ir.ui.view,arch_db:myndaris_recipes.recipe_ingredients
+msgid "<strong>Allergens:</strong>"
+msgstr "<strong>Alérgenos:</strong>"
+
+#. module: myndaris_recipes
+#: model_terms:ir.ui.view,arch_db:myndaris_recipes.recipe_paste_view_form
+msgid "A line that ends with a colon is the title of a group."
+msgstr "Una línea que acaba en dos puntos es el título de un grupo."
+
+#. module: myndaris_recipes
+#: model:ir.model.fields,field_description:myndaris_recipes.field_myndaris_recipe__active
+msgid "Active"
+msgstr "Activo"
+
+#. module: myndaris_recipes
+#: model_terms:ir.ui.view,arch_db:myndaris_recipes.recipe_view_form
+msgid "Add a group title"
+msgstr "Añadir un título de grupo"
+
+#. module: myndaris_recipes
+#: model_terms:ir.actions.act_window,help:myndaris_recipes.recipe_action
+msgid ""
+"Add a photo, the ingredients and the steps, and publish it. If you already "
+"have it in a document, save the recipe with its name and use \"Paste a "
+"recipe\"."
+msgstr "Añade una foto, los ingredientes y los pasos, y publícala. Si ya la tienes en un documento, guarda la receta con su nombre y usa «Pegar una receta»."
+
+#. module: myndaris_recipes
+#: model_terms:ir.ui.view,arch_db:myndaris_recipes.recipes
+msgid ""
+"Add a photo, the ingredients and the steps, and publish it. Visitors will "
+"see it here."
+msgstr "Añade una foto, los ingredientes y los pasos, y publícala. Los visitantes la verán aquí."
+
+#. module: myndaris_recipes
+#: model_terms:ir.ui.view,arch_db:myndaris_recipes.recipe_view_form
+msgid "Add an ingredient"
+msgstr "Añadir un ingrediente"
+
+#. module: myndaris_recipes
+#: model_terms:ir.ui.view,arch_db:myndaris_recipes.recipes
+msgid "Add recipes"
+msgstr "Añadir recetas"
+
+#. module: myndaris_recipes
+#: model_terms:ir.ui.view,arch_db:myndaris_recipes.recipe_paste_view_form
+msgid "Add to the recipe"
+msgstr "Añadir a la receta"
+
+#. module: myndaris_recipes
+#: model_terms:ir.ui.view,arch_db:myndaris_recipes.recipes_filters
+msgid "All"
+msgstr "Todas"
+
+#. module: myndaris_recipes
+#: model_terms:ir.ui.view,arch_db:myndaris_recipes.recipe_view_form
+msgid "All websites"
+msgstr "Todos los sitios web"
+
+#. module: myndaris_recipes
+#: model:ir.model.fields,field_description:myndaris_recipes.field_myndaris_recipe__allergens
+msgid "Allergens"
+msgstr "Alérgenos"
+
+#. module: myndaris_recipes
+#: model_terms:ir.ui.view,arch_db:myndaris_recipes.recipes_filters
+msgid "Any diet"
+msgstr "Dieta"
+
+#. module: myndaris_recipes
+#: model_terms:ir.ui.view,arch_db:myndaris_recipes.recipes_filters
+msgid "Any difficulty"
+msgstr "Dificultad"
+
+#. module: myndaris_recipes
+#: model_terms:ir.ui.view,arch_db:myndaris_recipes.recipes_filters
+msgid "Any time"
+msgstr "Tiempo"
+
+#. module: myndaris_recipes
+#: model_terms:ir.ui.view,arch_db:myndaris_recipes.recipe_nutrition
+msgid "Approximate values per serving"
+msgstr "Valores aproximados por ración"
+
+#. module: myndaris_recipes
+#: model_terms:ir.ui.view,arch_db:myndaris_recipes.recipe_view_form
+#: model_terms:ir.ui.view,arch_db:myndaris_recipes.recipe_view_kanban
+#: model_terms:ir.ui.view,arch_db:myndaris_recipes.recipe_view_search
+msgid "Archived"
+msgstr "Archivada"
+
+#. module: myndaris_recipes
+#: model:ir.model.fields,field_description:myndaris_recipes.field_myndaris_recipe__description
+#: model_terms:ir.ui.view,arch_db:myndaris_recipes.recipe_view_form
+msgid "Article"
+msgstr "Artículo"
+
+#. module: myndaris_recipes
+#: model:ir.model.fields,help:myndaris_recipes.field_myndaris_recipe_unit__name
+msgid "As it is written after 1, for example: slice."
+msgstr "Como se escribe después de 1, por ejemplo: rebanada."
+
+#. module: myndaris_recipes
+#: model:ir.model.fields,help:myndaris_recipes.field_myndaris_recipe_unit__name_plural
+msgid ""
+"As it is written after 2, for example: slices. Leave it empty if it does not"
+" change."
+msgstr "Como se escribe después de 2, por ejemplo: rebanadas. Déjalo vacío si no cambia."
+
+#. module: myndaris_recipes
+#: model:ir.model.fields,field_description:myndaris_recipes.field_myndaris_recipe__author
+msgid "Author"
+msgstr "Autor"
+
+#. module: myndaris_recipes
+#: model:ir.model.fields,field_description:myndaris_recipes.field_myndaris_recipe__publish_on
+msgid "Auto publish on"
+msgstr "Publicar automáticamente el"
+
+#. module: myndaris_recipes
+#: model:ir.model.fields,help:myndaris_recipes.field_myndaris_recipe__publish_on
+msgid "Automatically publish the page on the chosen date and time."
+msgstr "Publica la página automáticamente en la fecha y hora elegidas."
+
+#. module: myndaris_recipes
+#: model_terms:ir.ui.view,arch_db:myndaris_recipes.recipe_ingredients
+msgid "Back to the original"
+msgstr "Volver a las originales"
+
+#. module: myndaris_recipes
+#: model:myndaris.recipe.category,name:myndaris_recipes.recipe_category_bread_and_baking
+msgid "Bread and Baking"
+msgstr "Panes y masas"
+
+#. module: myndaris_recipes
+#: model_terms:ir.ui.view,arch_db:myndaris_recipes.recipe
+#: model_terms:ir.ui.view,arch_db:myndaris_recipes.recipes
+msgid "Breadcrumb"
+msgstr "Ruta de navegación"
+
+#. module: myndaris_recipes
+#: model:myndaris.recipe.category,name:myndaris_recipes.recipe_category_breakfast_and_brunch
+msgid "Breakfast and Brunch"
+msgstr "Desayunos y meriendas"
+
+#. module: myndaris_recipes
+#: model_terms:ir.ui.view,arch_db:myndaris_recipes.recipe_products
+msgid "Buy the ingredients in our shop"
+msgstr "Compra los ingredientes en nuestra tienda"
+
+#. module: myndaris_recipes
+#: model_terms:ir.ui.view,arch_db:myndaris_recipes.recipe
+msgid "By"
+msgstr "Por"
+
+#. module: myndaris_recipes
+#: model:ir.model.fields,field_description:myndaris_recipes.field_myndaris_recipe__can_publish
+msgid "Can Publish"
+msgstr "Puede publicar"
+
+#. module: myndaris_recipes
+#: model_terms:ir.ui.view,arch_db:myndaris_recipes.recipe_paste_view_form
+msgid "Cancel"
+msgstr "Cancelar"
+
+#. module: myndaris_recipes
+#. odoo-python
+#: code:addons/myndaris_recipes/models/recipe.py:0
+msgid "Carbohydrates"
+msgstr "Hidratos de carbono"
+
+#. module: myndaris_recipes
+#: model:ir.model.fields,field_description:myndaris_recipes.field_myndaris_recipe__carbohydrates
+msgid "Carbohydrates (g)"
+msgstr "Hidratos de carbono (g)"
+
+#. module: myndaris_recipes
+#: model:ir.model.fields,field_description:myndaris_recipes.field_myndaris_recipe__category_ids
+#: model:ir.ui.menu,name:myndaris_recipes.recipe_category_menu
+#: model_terms:ir.ui.view,arch_db:myndaris_recipes.recipes_filters
+msgid "Categories"
+msgstr "Categorías"
+
+#. module: myndaris_recipes
+#: model_terms:ir.ui.view,arch_db:myndaris_recipes.recipe_view_search
+msgid "Category"
+msgstr "Categoría"
+
+#. module: myndaris_recipes
+#: model_terms:ir.ui.view,arch_db:myndaris_recipes.cooking_mode
+msgid "Close the cooking mode"
+msgstr "Cerrar el modo cocina"
+
+#. module: myndaris_recipes
+#: model:ir.model,name:myndaris_recipes.model_res_config_settings
+msgid "Config Settings"
+msgstr "Ajustes de configuración"
+
+#. module: myndaris_recipes
+#: model_terms:ir.ui.view,arch_db:myndaris_recipes.recipe
+msgid "Cooking"
+msgstr "Cocción"
+
+#. module: myndaris_recipes
+#: model:ir.model.fields,field_description:myndaris_recipes.field_myndaris_recipe__cook_time
+msgid "Cooking (min)"
+msgstr "Cocción (min)"
+
+#. module: myndaris_recipes
+#: model_terms:ir.ui.view,arch_db:myndaris_recipes.recipe_share
+msgid "Copy the link"
+msgstr "Copiar el enlace"
+
+#. module: myndaris_recipes
+#: model_terms:ir.ui.view,arch_db:myndaris_recipes.recipe_paste_view_form
+msgid ""
+"Copy the recipe from a document or an email and paste it here. Each line is "
+"one ingredient, and each line or paragraph is one step. Check the result "
+"after adding them."
+msgstr "Copia la receta de un documento o de un correo y pégala aquí. Cada línea es un ingrediente, y cada línea o párrafo es un paso. Revisa el resultado después de añadirlos."
+
+#. module: myndaris_recipes
+#: model_terms:ir.ui.view,arch_db:myndaris_recipes.res_config_settings_view_form
+msgid "Create and edit the recipes"
+msgstr "Crear y editar las recetas"
+
+#. module: myndaris_recipes
+#: model_terms:ir.actions.act_window,help:myndaris_recipes.recipe_category_action
+msgid "Create your first category"
+msgstr "Crea tu primera categoría"
+
+#. module: myndaris_recipes
+#: model_terms:ir.actions.act_window,help:myndaris_recipes.recipe_diet_action
+msgid "Create your first diet"
+msgstr "Crea tu primera dieta"
+
+#. module: myndaris_recipes
+#: model_terms:ir.actions.act_window,help:myndaris_recipes.recipe_action
+#: model_terms:ir.ui.view,arch_db:myndaris_recipes.recipes
+msgid "Create your first recipe"
+msgstr "Crea tu primera receta"
+
+#. module: myndaris_recipes
+#: model_terms:ir.actions.act_window,help:myndaris_recipes.recipe_unit_action
+msgid "Create your first unit"
+msgstr "Crea tu primera unidad"
+
+#. module: myndaris_recipes
+#: model:ir.model.fields,field_description:myndaris_recipes.field_myndaris_recipe__create_uid
+#: model:ir.model.fields,field_description:myndaris_recipes.field_myndaris_recipe_category__create_uid
+#: model:ir.model.fields,field_description:myndaris_recipes.field_myndaris_recipe_diet__create_uid
+#: model:ir.model.fields,field_description:myndaris_recipes.field_myndaris_recipe_ingredient__create_uid
+#: model:ir.model.fields,field_description:myndaris_recipes.field_myndaris_recipe_paste__create_uid
+#: model:ir.model.fields,field_description:myndaris_recipes.field_myndaris_recipe_step__create_uid
+#: model:ir.model.fields,field_description:myndaris_recipes.field_myndaris_recipe_unit__create_uid
+msgid "Created by"
+msgstr "Creado por"
+
+#. module: myndaris_recipes
+#: model:ir.model.fields,field_description:myndaris_recipes.field_myndaris_recipe__create_date
+#: model:ir.model.fields,field_description:myndaris_recipes.field_myndaris_recipe_category__create_date
+#: model:ir.model.fields,field_description:myndaris_recipes.field_myndaris_recipe_diet__create_date
+#: model:ir.model.fields,field_description:myndaris_recipes.field_myndaris_recipe_ingredient__create_date
+#: model:ir.model.fields,field_description:myndaris_recipes.field_myndaris_recipe_paste__create_date
+#: model:ir.model.fields,field_description:myndaris_recipes.field_myndaris_recipe_step__create_date
+#: model:ir.model.fields,field_description:myndaris_recipes.field_myndaris_recipe_unit__create_date
+msgid "Created on"
+msgstr "Creado el"
+
+#. module: myndaris_recipes
+#: model:ir.model.fields,field_description:myndaris_recipes.field_myndaris_recipe__cuisine
+msgid "Cuisine"
+msgstr "Cocina"
+
+#. module: myndaris_recipes
+#: model_terms:ir.ui.view,arch_db:myndaris_recipes.recipe
+msgid "Cuisine:"
+msgstr "Cocina:"
+
+#. module: myndaris_recipes
+#: model:ir.model.fields,field_description:myndaris_recipes.field_myndaris_recipe_category__description
+msgid "Description"
+msgstr "Descripción"
+
+#. module: myndaris_recipes
+#: model:myndaris.recipe.category,name:myndaris_recipes.recipe_category_desserts
+msgid "Desserts"
+msgstr "Postres"
+
+#. module: myndaris_recipes
+#: model:ir.model.fields.selection,name:myndaris_recipes.selection__myndaris_recipe_diet__schema_type__diabeticdiet
+msgid "Diabetic"
+msgstr "Para diabéticos"
+
+#. module: myndaris_recipes
+#: model_terms:ir.ui.view,arch_db:myndaris_recipes.recipe_view_search
+#: model_terms:ir.ui.view,arch_db:myndaris_recipes.recipes_filters
+msgid "Diet"
+msgstr "Dieta"
+
+#. module: myndaris_recipes
+#: model:ir.model.fields,field_description:myndaris_recipes.field_myndaris_recipe__diet_ids
+#: model:ir.ui.menu,name:myndaris_recipes.recipe_diet_menu
+#: model_terms:ir.ui.view,arch_db:myndaris_recipes.recipe
+msgid "Diets"
+msgstr "Dietas"
+
+#. module: myndaris_recipes
+#: model:ir.model.fields,field_description:myndaris_recipes.field_myndaris_recipe__difficulty
+#: model_terms:ir.ui.view,arch_db:myndaris_recipes.recipe
+#: model_terms:ir.ui.view,arch_db:myndaris_recipes.recipe_view_search
+#: model_terms:ir.ui.view,arch_db:myndaris_recipes.recipes_filters
+msgid "Difficulty"
+msgstr "Dificultad"
+
+#. module: myndaris_recipes
+#: model:ir.model.fields,field_description:myndaris_recipes.field_myndaris_recipe__display_name
+#: model:ir.model.fields,field_description:myndaris_recipes.field_myndaris_recipe_category__display_name
+#: model:ir.model.fields,field_description:myndaris_recipes.field_myndaris_recipe_diet__display_name
+#: model:ir.model.fields,field_description:myndaris_recipes.field_myndaris_recipe_ingredient__display_name
+#: model:ir.model.fields,field_description:myndaris_recipes.field_myndaris_recipe_paste__display_name
+#: model:ir.model.fields,field_description:myndaris_recipes.field_myndaris_recipe_step__display_name
+#: model:ir.model.fields,field_description:myndaris_recipes.field_myndaris_recipe_unit__display_name
+#: model:ir.model.fields,field_description:myndaris_recipes.field_res_config_settings__display_name
+#: model:ir.model.fields,field_description:myndaris_recipes.field_website__display_name
+msgid "Display Name"
+msgstr "Nombre mostrado"
+
+#. module: myndaris_recipes
+#: model:ir.model.fields,field_description:myndaris_recipes.field_myndaris_recipe_ingredient__display_type
+msgid "Display Type"
+msgstr "Tipo de línea"
+
+#. module: myndaris_recipes
+#: model:myndaris.recipe.category,name:myndaris_recipes.recipe_category_drinks
+msgid "Drinks"
+msgstr "Bebidas"
+
+#. module: myndaris_recipes
+#: model_terms:ir.actions.act_window,help:myndaris_recipes.recipe_category_action
+msgid ""
+"Each category has its own page with its recipes, for example: Desserts."
+msgstr "Cada categoría tiene su propia página con sus recetas, por ejemplo: Postres."
+
+#. module: myndaris_recipes
+#: model:ir.model.fields.selection,name:myndaris_recipes.selection__myndaris_recipe__difficulty__easy
+msgid "Easy"
+msgstr "Fácil"
+
+#. module: myndaris_recipes
+#. odoo-python
+#: code:addons/myndaris_recipes/controllers/main.py:0
+msgid "Email"
+msgstr "Correo electrónico"
+
+#. module: myndaris_recipes
+#. odoo-python
+#: code:addons/myndaris_recipes/models/recipe.py:0
+msgid "Energy"
+msgstr "Energía"
+
+#. module: myndaris_recipes
+#: model:ir.model.fields,field_description:myndaris_recipes.field_myndaris_recipe__calories
+msgid "Energy (kcal)"
+msgstr "Energía (kcal)"
+
+#. module: myndaris_recipes
+#. odoo-python
+#: code:addons/myndaris_recipes/models/recipe.py:0
+msgid "Fat"
+msgstr "Grasas"
+
+#. module: myndaris_recipes
+#: model:ir.model.fields,field_description:myndaris_recipes.field_myndaris_recipe__fat
+msgid "Fat (g)"
+msgstr "Grasas (g)"
+
+#. module: myndaris_recipes
+#. odoo-python
+#: code:addons/myndaris_recipes/models/recipe.py:0
+msgid "Fibre"
+msgstr "Fibra"
+
+#. module: myndaris_recipes
+#: model:ir.model.fields,field_description:myndaris_recipes.field_myndaris_recipe__fibre
+msgid "Fibre (g)"
+msgstr "Fibra (g)"
+
+#. module: myndaris_recipes
+#: model_terms:ir.ui.view,arch_db:myndaris_recipes.recipes
+msgid ""
+"Find what to cook today: search by name or by the ingredients that you have "
+"at home."
+msgstr "Descubre qué cocinar hoy: busca por nombre o por los ingredientes que tienes en casa."
+
+#. module: myndaris_recipes
+#: model:ir.model.fields,help:myndaris_recipes.field_myndaris_recipe_ingredient__quantity
+msgid ""
+"For half, write 0.5. Leave it at 0 if there is no quantity, for example: "
+"salt."
+msgstr "Para la mitad, escribe 0,5. Déjalo en 0 si no hay cantidad, por ejemplo: sal."
+
+#. module: myndaris_recipes
+#: model_terms:ir.ui.view,arch_db:myndaris_recipes.recipe_paste_view_form
+msgid ""
+"For the dough:\n"
+"200 g flour, sifted\n"
+"1 1/2 tsp yeast\n"
+"2 eggs\n"
+"\n"
+"For the filling:\n"
+"…"
+msgstr "Para la masa:\n200 g de harina, tamizada\n1 1/2 cdta. de levadura\n2 huevos\n\nPara el relleno:\n…"
+
+#. module: myndaris_recipes
+#: model:ir.model.fields,field_description:myndaris_recipes.field_myndaris_recipe_unit__use_fractions
+msgid "Fractions"
+msgstr "Fracciones"
+
+#. module: myndaris_recipes
+#: model:ir.model.fields.selection,name:myndaris_recipes.selection__myndaris_recipe_diet__schema_type__glutenfreediet
+#: model:myndaris.recipe.diet,name:myndaris_recipes.recipe_diet_gluten_free
+msgid "Gluten-free"
+msgstr "Sin gluten"
+
+#. module: myndaris_recipes
+#: model:ir.model.fields.selection,name:myndaris_recipes.selection__myndaris_recipe_ingredient__display_type__section
+msgid "Group title"
+msgstr "Título de grupo"
+
+#. module: myndaris_recipes
+#: model:ir.model.fields.selection,name:myndaris_recipes.selection__myndaris_recipe_diet__schema_type__halaldiet
+msgid "Halal"
+msgstr "Halal"
+
+#. module: myndaris_recipes
+#: model:ir.model.fields.selection,name:myndaris_recipes.selection__myndaris_recipe__difficulty__hard
+msgid "Hard"
+msgstr "Difícil"
+
+#. module: myndaris_recipes
+#: model:ir.model.fields,field_description:myndaris_recipes.field_myndaris_recipe__has_shop
+msgid "Has Shop"
+msgstr "Tiene tienda"
+
+#. module: myndaris_recipes
+#: model:ir.model.fields.selection,name:myndaris_recipes.selection__myndaris_recipe_diet__schema_type__hindudiet
+msgid "Hindu"
+msgstr "Hindú"
+
+#. module: myndaris_recipes
+#: model:ir.model.fields,field_description:myndaris_recipes.field_myndaris_recipe__id
+#: model:ir.model.fields,field_description:myndaris_recipes.field_myndaris_recipe_category__id
+#: model:ir.model.fields,field_description:myndaris_recipes.field_myndaris_recipe_diet__id
+#: model:ir.model.fields,field_description:myndaris_recipes.field_myndaris_recipe_ingredient__id
+#: model:ir.model.fields,field_description:myndaris_recipes.field_myndaris_recipe_paste__id
+#: model:ir.model.fields,field_description:myndaris_recipes.field_myndaris_recipe_step__id
+#: model:ir.model.fields,field_description:myndaris_recipes.field_myndaris_recipe_unit__id
+#: model:ir.model.fields,field_description:myndaris_recipes.field_res_config_settings__id
+#: model:ir.model.fields,field_description:myndaris_recipes.field_website__id
+msgid "ID"
+msgstr "ID"
+
+#. module: myndaris_recipes
+#: model:ir.model.fields,help:myndaris_recipes.field_myndaris_recipe_step__timer
+msgid ""
+"If the step needs a wait, the cooking mode offers a timer with these "
+"minutes."
+msgstr "Si el paso necesita una espera, el modo cocina ofrece un temporizador con estos minutos."
+
+#. module: myndaris_recipes
+#: model:ir.model.fields,field_description:myndaris_recipes.field_myndaris_recipe__image_1920
+#: model:ir.model.fields,field_description:myndaris_recipes.field_myndaris_recipe_step__image_1920
+msgid "Image"
+msgstr "Imagen"
+
+#. module: myndaris_recipes
+#: model:ir.model.fields,field_description:myndaris_recipes.field_myndaris_recipe__image_1024
+#: model:ir.model.fields,field_description:myndaris_recipes.field_myndaris_recipe_step__image_1024
+msgid "Image 1024"
+msgstr "Imagen 1024"
+
+#. module: myndaris_recipes
+#: model:ir.model.fields,field_description:myndaris_recipes.field_myndaris_recipe__image_128
+#: model:ir.model.fields,field_description:myndaris_recipes.field_myndaris_recipe_step__image_128
+msgid "Image 128"
+msgstr "Imagen 128"
+
+#. module: myndaris_recipes
+#: model:ir.model.fields,field_description:myndaris_recipes.field_myndaris_recipe__image_256
+#: model:ir.model.fields,field_description:myndaris_recipes.field_myndaris_recipe_step__image_256
+msgid "Image 256"
+msgstr "Imagen 256"
+
+#. module: myndaris_recipes
+#: model:ir.model.fields,field_description:myndaris_recipes.field_myndaris_recipe__image_512
+#: model:ir.model.fields,field_description:myndaris_recipes.field_myndaris_recipe_step__image_512
+msgid "Image 512"
+msgstr "Imagen 512"
+
+#. module: myndaris_recipes
+#: model:ir.model.fields,field_description:myndaris_recipes.field_myndaris_recipe_ingredient__name
+#: model_terms:ir.ui.view,arch_db:myndaris_recipes.recipe_view_search
+msgid "Ingredient"
+msgstr "Ingrediente"
+
+#. module: myndaris_recipes
+#: model:ir.model.fields,field_description:myndaris_recipes.field_myndaris_recipe__ingredient_ids
+#: model:ir.model.fields,field_description:myndaris_recipes.field_myndaris_recipe_paste__ingredients
+#: model_terms:ir.ui.view,arch_db:myndaris_recipes.cooking_mode
+#: model_terms:ir.ui.view,arch_db:myndaris_recipes.recipe_ingredients
+#: model_terms:ir.ui.view,arch_db:myndaris_recipes.recipe_paste_view_form
+#: model_terms:ir.ui.view,arch_db:myndaris_recipes.recipe_view_form
+msgid "Ingredients"
+msgstr "Ingredientes"
+
+#. module: myndaris_recipes
+#: model:ir.model.fields,field_description:myndaris_recipes.field_myndaris_recipe_step__description
+msgid "Instructions"
+msgstr "Instrucciones"
+
+#. module: myndaris_recipes
+#: model:ir.model.fields,field_description:myndaris_recipes.field_myndaris_recipe__is_published
+msgid "Is Published"
+msgstr "Está publicada"
+
+#. module: myndaris_recipes
+#: model_terms:ir.ui.view,arch_db:myndaris_recipes.recipe_view_form
+msgid ""
+"It is shown under the recipe. You can also write it on the page itself, with"
+" the blocks of the website editor."
+msgstr "Se muestra bajo la receta. También puedes escribirlo en la propia página, con los bloques del editor de la web."
+
+#. module: myndaris_recipes
+#: model_terms:ir.ui.view,arch_db:myndaris_recipes.recipe_view_form
+msgid "Keywords"
+msgstr "Palabras clave"
+
+#. module: myndaris_recipes
+#: model:ir.model.fields.selection,name:myndaris_recipes.selection__myndaris_recipe_diet__schema_type__kosherdiet
+msgid "Kosher"
+msgstr "Kosher"
+
+#. module: myndaris_recipes
+#: model:ir.model.fields,field_description:myndaris_recipes.field_myndaris_recipe__write_uid
+#: model:ir.model.fields,field_description:myndaris_recipes.field_myndaris_recipe_category__write_uid
+#: model:ir.model.fields,field_description:myndaris_recipes.field_myndaris_recipe_diet__write_uid
+#: model:ir.model.fields,field_description:myndaris_recipes.field_myndaris_recipe_ingredient__write_uid
+#: model:ir.model.fields,field_description:myndaris_recipes.field_myndaris_recipe_paste__write_uid
+#: model:ir.model.fields,field_description:myndaris_recipes.field_myndaris_recipe_step__write_uid
+#: model:ir.model.fields,field_description:myndaris_recipes.field_myndaris_recipe_unit__write_uid
+msgid "Last Updated by"
+msgstr "Última actualización por"
+
+#. module: myndaris_recipes
+#: model:ir.model.fields,field_description:myndaris_recipes.field_myndaris_recipe__write_date
+#: model:ir.model.fields,field_description:myndaris_recipes.field_myndaris_recipe_category__write_date
+#: model:ir.model.fields,field_description:myndaris_recipes.field_myndaris_recipe_diet__write_date
+#: model:ir.model.fields,field_description:myndaris_recipes.field_myndaris_recipe_ingredient__write_date
+#: model:ir.model.fields,field_description:myndaris_recipes.field_myndaris_recipe_paste__write_date
+#: model:ir.model.fields,field_description:myndaris_recipes.field_myndaris_recipe_step__write_date
+#: model:ir.model.fields,field_description:myndaris_recipes.field_myndaris_recipe_unit__write_date
+msgid "Last Updated on"
+msgstr "Última actualización el"
+
+#. module: myndaris_recipes
+#: model:ir.model.fields,help:myndaris_recipes.field_myndaris_recipe_ingredient__unit_id
+msgid "Leave it empty for what is counted, for example: 2 eggs."
+msgstr "Déjala vacía para lo que se cuenta, por ejemplo: 2 huevos."
+
+#. module: myndaris_recipes
+#: model:ir.model.fields,help:myndaris_recipes.field_myndaris_recipe_diet__schema_type
+msgid "Leave it empty if none of them is exactly this diet."
+msgstr "Déjalo vacío si ninguno es exactamente esta dieta."
+
+#. module: myndaris_recipes
+#: model_terms:ir.ui.view,arch_db:myndaris_recipes.recipe_ingredients
+msgid "Less"
+msgstr "Menos"
+
+#. module: myndaris_recipes
+#: model:ir.model.fields.selection,name:myndaris_recipes.selection__myndaris_recipe_diet__schema_type__lowcaloriediet
+msgid "Low in calories"
+msgstr "Baja en calorías"
+
+#. module: myndaris_recipes
+#: model:ir.model.fields.selection,name:myndaris_recipes.selection__myndaris_recipe_diet__schema_type__lowfatdiet
+msgid "Low in fat"
+msgstr "Baja en grasas"
+
+#. module: myndaris_recipes
+#: model:ir.model.fields.selection,name:myndaris_recipes.selection__myndaris_recipe_diet__schema_type__lowlactosediet
+#: model:myndaris.recipe.diet,name:myndaris_recipes.recipe_diet_low_in_lactose
+msgid "Low in lactose"
+msgstr "Baja en lactosa"
+
+#. module: myndaris_recipes
+#: model:ir.model.fields.selection,name:myndaris_recipes.selection__myndaris_recipe_diet__schema_type__lowsaltdiet
+msgid "Low in salt"
+msgstr "Baja en sal"
+
+#. module: myndaris_recipes
+#: model:myndaris.recipe.category,name:myndaris_recipes.recipe_category_main_courses
+msgid "Main Courses"
+msgstr "Platos principales"
+
+#. module: myndaris_recipes
+#: model_terms:ir.ui.view,arch_db:myndaris_recipes.recipes_filters
+msgid "Maximum time"
+msgstr "Tiempo máximo"
+
+#. module: myndaris_recipes
+#: model:ir.model.fields.selection,name:myndaris_recipes.selection__myndaris_recipe__difficulty__medium
+msgid "Medium"
+msgstr "Media"
+
+#. module: myndaris_recipes
+#: model_terms:ir.ui.view,arch_db:myndaris_recipes.recipe_view_form
+msgid "Meta Description"
+msgstr "Metadescripción"
+
+#. module: myndaris_recipes
+#: model:ir.model.fields,field_description:myndaris_recipes.field_myndaris_recipe__google_missing
+msgid "Missing for Google"
+msgstr "Falta para Google"
+
+#. module: myndaris_recipes
+#: model_terms:ir.ui.view,arch_db:myndaris_recipes.recipe_ingredients
+msgid "More"
+msgstr "Más"
+
+#. module: myndaris_recipes
+#: model_terms:ir.ui.view,arch_db:myndaris_recipes.recipe
+msgid "More recipes"
+msgstr "Más recetas"
+
+#. module: myndaris_recipes
+#: model:ir.model.fields,field_description:myndaris_recipes.field_myndaris_recipe__name
+#: model:ir.model.fields,field_description:myndaris_recipes.field_myndaris_recipe_category__name
+#: model:ir.model.fields,field_description:myndaris_recipes.field_myndaris_recipe_diet__name
+#: model:ir.model.fields,field_description:myndaris_recipes.field_myndaris_recipe_unit__name
+msgid "Name"
+msgstr "Nombre"
+
+#. module: myndaris_recipes
+#: model:ir.model.fields,help:myndaris_recipes.field_myndaris_recipe__author
+msgid ""
+"Name that visitors see. If it is empty, the recipe is signed by your "
+"website."
+msgstr "Nombre que ven los visitantes. Si está vacío, firma la receta tu sitio web."
+
+#. module: myndaris_recipes
+#: model_terms:ir.ui.view,arch_db:myndaris_recipes.recipes
+msgid "No recipe matches your search"
+msgstr "Ninguna receta coincide con tu búsqueda"
+
+#. module: myndaris_recipes
+#: model_terms:ir.ui.view,arch_db:myndaris_recipes.recipe_view_search
+msgid "Not Published"
+msgstr "Sin publicar"
+
+#. module: myndaris_recipes
+#: model:ir.model.fields,field_description:myndaris_recipes.field_myndaris_recipe_ingredient__note
+msgid "Note"
+msgstr "Nota"
+
+#. module: myndaris_recipes
+#: model_terms:ir.ui.view,arch_db:myndaris_recipes.recipe_nutrition
+#: model_terms:ir.ui.view,arch_db:myndaris_recipes.recipe_view_form
+msgid "Nutrition"
+msgstr "Nutrición"
+
+#. module: myndaris_recipes
+#: model_terms:ir.ui.view,arch_db:myndaris_recipes.recipe_view_form
+msgid "One or two sentences that make people want to cook it"
+msgstr "Una o dos frases que den ganas de cocinarla"
+
+#. module: myndaris_recipes
+#: model:ir.model.fields,help:myndaris_recipes.field_myndaris_recipe__summary
+msgid ""
+"One or two sentences that make people want to cook it. Search engines show "
+"them too."
+msgstr "Una o dos frases que den ganas de cocinarla. Los buscadores también las muestran."
+
+#. module: myndaris_recipes
+#: model:ir.model.fields,help:myndaris_recipes.field_myndaris_recipe__servings_unit
+msgid "Only if the recipe is not measured in servings, for example: cookies."
+msgstr "Solo si la receta no se mide en raciones, por ejemplo: galletas."
+
+#. module: myndaris_recipes
+#: model_terms:ir.ui.view,arch_db:myndaris_recipes.recipe_view_form
+msgid "Optional"
+msgstr "Opcional"
+
+#. module: myndaris_recipes
+#: model_terms:ir.ui.view,arch_db:myndaris_recipes.res_config_settings_view_form
+msgid "Optional and off by default."
+msgstr "Opcional y desactivado por defecto."
+
+#. module: myndaris_recipes
+#: model_terms:ir.ui.view,arch_db:myndaris_recipes.recipe_view_form
+msgid "Optional, e.g. Prepare the dough"
+msgstr "Opcional, p. ej. Preparar la masa"
+
+#. module: myndaris_recipes
+#: model_terms:ir.ui.view,arch_db:myndaris_recipes.recipe_view_form
+msgid ""
+"Optional. Values per serving. Only the ones that you fill in are shown."
+msgstr "Opcional. Valores por ración. Solo se muestran los que rellenes."
+
+#. module: myndaris_recipes
+#: model:ir.model.fields,field_description:myndaris_recipes.field_myndaris_recipe_unit__other_names
+msgid "Other Names"
+msgstr "Otros nombres"
+
+#. module: myndaris_recipes
+#: model:ir.model.fields,help:myndaris_recipes.field_myndaris_recipe_unit__other_names
+msgid ""
+"Other ways to write it, separated by commas, for example: gr, grams. \"Paste"
+" a recipe\" recognises them."
+msgstr "Otras formas de escribirla, separadas por comas, por ejemplo: gr, gramos. «Pegar una receta» las reconoce."
+
+#. module: myndaris_recipes
+#: model:ir.actions.act_window,name:myndaris_recipes.recipe_paste_action
+#: model:ir.model,name:myndaris_recipes.model_myndaris_recipe_paste
+#: model_terms:ir.ui.view,arch_db:myndaris_recipes.recipe_paste_view_form
+msgid "Paste a Recipe"
+msgstr "Pegar una receta"
+
+#. module: myndaris_recipes
+#: model_terms:ir.ui.view,arch_db:myndaris_recipes.recipe_view_form
+msgid "Paste a recipe"
+msgstr "Pegar una receta"
+
+#. module: myndaris_recipes
+#. odoo-python
+#: code:addons/myndaris_recipes/wizard/recipe_paste.py:0
+msgid "Paste the ingredients, the steps or both."
+msgstr "Pega los ingredientes, los pasos o ambas cosas."
+
+#. module: myndaris_recipes
+#: model_terms:ir.ui.view,arch_db:myndaris_recipes.recipe_view_form
+msgid "Photo"
+msgstr "Foto"
+
+#. module: myndaris_recipes
+#: model_terms:ir.ui.view,arch_db:myndaris_recipes.recipe_steps
+msgid "Photo of step {{0}}"
+msgstr "Foto del paso {{0}}"
+
+#. module: myndaris_recipes
+#: model_terms:ir.ui.view,arch_db:myndaris_recipes.recipe_view_kanban
+msgid "Photo of the recipe"
+msgstr "Foto de la receta"
+
+#. module: myndaris_recipes
+#: model_terms:ir.ui.view,arch_db:myndaris_recipes.recipes
+msgid "Please come back soon."
+msgstr "Vuelve pronto."
+
+#. module: myndaris_recipes
+#: model:ir.model.fields,field_description:myndaris_recipes.field_myndaris_recipe_unit__name_plural
+msgid "Plural"
+msgstr "Plural"
+
+#. module: myndaris_recipes
+#: model_terms:ir.ui.view,arch_db:myndaris_recipes.recipe
+msgid "Preparation"
+msgstr "Preparación"
+
+#. module: myndaris_recipes
+#: model:ir.model.fields,field_description:myndaris_recipes.field_myndaris_recipe__prep_time
+msgid "Preparation (min)"
+msgstr "Preparación (min)"
+
+#. module: myndaris_recipes
+#: model:ir.model.fields,help:myndaris_recipes.field_myndaris_recipe_ingredient__product_ref
+msgid ""
+"Product of your online shop. Visitors see it at the end of the recipe if it "
+"is published."
+msgstr "Producto de tu tienda online. Los visitantes lo ven al final de la receta si está publicado."
+
+#. module: myndaris_recipes
+#. odoo-python
+#: code:addons/myndaris_recipes/models/recipe.py:0
+msgid "Protein"
+msgstr "Proteínas"
+
+#. module: myndaris_recipes
+#: model:ir.model.fields,field_description:myndaris_recipes.field_myndaris_recipe__protein
+msgid "Protein (g)"
+msgstr "Proteínas (g)"
+
+#. module: myndaris_recipes
+#: model:ir.model.fields,field_description:myndaris_recipes.field_myndaris_recipe__date
+msgid "Publication Date"
+msgstr "Fecha de publicación"
+
+#. module: myndaris_recipes
+#: model_terms:ir.ui.view,arch_db:myndaris_recipes.recipe_view_form
+msgid "Publish"
+msgstr "Publicar"
+
+#. module: myndaris_recipes
+#: model_terms:ir.ui.view,arch_db:myndaris_recipes.recipe_view_list
+#: model_terms:ir.ui.view,arch_db:myndaris_recipes.recipe_view_search
+msgid "Published"
+msgstr "Publicada"
+
+#. module: myndaris_recipes
+#: model:ir.model.fields,field_description:myndaris_recipes.field_myndaris_recipe__published_date
+msgid "Published date"
+msgstr "Fecha de publicación en la web"
+
+#. module: myndaris_recipes
+#: model:ir.model.fields,field_description:myndaris_recipes.field_myndaris_recipe_ingredient__quantity
+msgid "Quantity"
+msgstr "Cantidad"
+
+#. module: myndaris_recipes
+#: model:ir.model,name:myndaris_recipes.model_myndaris_recipe
+#: model:ir.model.fields,field_description:myndaris_recipes.field_myndaris_recipe_ingredient__recipe_id
+#: model:ir.model.fields,field_description:myndaris_recipes.field_myndaris_recipe_paste__recipe_id
+#: model:ir.model.fields,field_description:myndaris_recipes.field_myndaris_recipe_step__recipe_id
+#: model_terms:ir.ui.view,arch_db:myndaris_recipes.recipe_view_form
+#: model_terms:ir.ui.view,arch_db:myndaris_recipes.recipe_view_search
+msgid "Recipe"
+msgstr "Receta"
+
+#. module: myndaris_recipes
+#: model:ir.actions.act_window,name:myndaris_recipes.recipe_category_action
+msgid "Recipe Categories"
+msgstr "Categorías de recetas"
+
+#. module: myndaris_recipes
+#: model:ir.model,name:myndaris_recipes.model_myndaris_recipe_category
+msgid "Recipe Category"
+msgstr "Categoría de recetas"
+
+#. module: myndaris_recipes
+#: model:ir.model,name:myndaris_recipes.model_myndaris_recipe_diet
+msgid "Recipe Diet"
+msgstr "Dieta de recetas"
+
+#. module: myndaris_recipes
+#: model:ir.actions.act_window,name:myndaris_recipes.recipe_diet_action
+msgid "Recipe Diets"
+msgstr "Dietas de recetas"
+
+#. module: myndaris_recipes
+#: model:ir.model,name:myndaris_recipes.model_myndaris_recipe_ingredient
+msgid "Recipe Ingredient"
+msgstr "Ingrediente de receta"
+
+#. module: myndaris_recipes
+#: model:ir.module.module,shortdesc:base.module_myndaris_recipes
+msgid "Recipe Pages"
+msgstr "Páginas de recetas"
+
+#. module: myndaris_recipes
+#: model:ir.model,name:myndaris_recipes.model_myndaris_recipe_step
+msgid "Recipe Step"
+msgstr "Paso de receta"
+
+#. module: myndaris_recipes
+#: model:ir.model,name:myndaris_recipes.model_myndaris_recipe_unit
+msgid "Recipe Unit"
+msgstr "Unidad de recetas"
+
+#. module: myndaris_recipes
+#: model:ir.actions.act_window,name:myndaris_recipes.recipe_unit_action
+msgid "Recipe Units"
+msgstr "Unidades de recetas"
+
+#. module: myndaris_recipes
+#: model_terms:ir.ui.view,arch_db:myndaris_recipes.recipes_filters
+msgid "Recipe or ingredient"
+msgstr "Receta o ingrediente"
+
+#. module: myndaris_recipes
+#: model_terms:ir.ui.view,arch_db:myndaris_recipes.recipes_filters
+msgid "Recipe or ingredient, e.g. lemon"
+msgstr "Receta o ingrediente, p. ej. limón"
+
+#. module: myndaris_recipes
+#. odoo-python
+#: code:addons/myndaris_recipes/controllers/main.py:0
+#: model:ir.actions.act_window,name:myndaris_recipes.recipe_action
+#: model:ir.model.fields,field_description:myndaris_recipes.field_myndaris_recipe_category__recipe_ids
+#: model:ir.model.fields,field_description:myndaris_recipes.field_myndaris_recipe_diet__recipe_ids
+#: model:ir.ui.menu,name:myndaris_recipes.recipe_configuration_menu
+#: model:ir.ui.menu,name:myndaris_recipes.recipe_menu
+#: model:website.menu,name:myndaris_recipes.website_menu_recipes
+#: model_terms:ir.ui.view,arch_db:myndaris_recipes.recipe
+#: model_terms:ir.ui.view,arch_db:myndaris_recipes.recipe_view_search
+#: model_terms:ir.ui.view,arch_db:myndaris_recipes.recipes
+#: model_terms:ir.ui.view,arch_db:myndaris_recipes.res_config_settings_view_form
+msgid "Recipes"
+msgstr "Recetas"
+
+#. module: myndaris_recipes
+#: model:ir.module.module,summary:base.module_myndaris_recipes
+msgid ""
+"Recipes on your website: servings calculator, cooking mode, print and Google"
+" recipe data"
+msgstr "Recetas en tu web: calculadora de raciones, modo cocina, impresión y datos de receta para Google"
+
+#. module: myndaris_recipes
+#: model_terms:ir.ui.view,arch_db:myndaris_recipes.recipes_filters
+msgid "Remove the filters"
+msgstr "Quitar los filtros"
+
+#. module: myndaris_recipes
+#: model_terms:ir.ui.view,arch_db:myndaris_recipes.cooking_mode
+msgid "Remove the timer"
+msgstr "Quitar el temporizador"
+
+#. module: myndaris_recipes
+#: model:ir.model.fields,field_description:myndaris_recipes.field_myndaris_recipe_paste__replace
+msgid "Replace what the recipe has now"
+msgstr "Sustituir lo que tiene ahora la receta"
+
+#. module: myndaris_recipes
+#: model_terms:ir.ui.view,arch_db:myndaris_recipes.recipe
+msgid "Resting"
+msgstr "Reposo"
+
+#. module: myndaris_recipes
+#: model:ir.model.fields,field_description:myndaris_recipes.field_myndaris_recipe__rest_time
+msgid "Resting (min)"
+msgstr "Reposo (min)"
+
+#. module: myndaris_recipes
+#: model:ir.model.fields,help:myndaris_recipes.field_myndaris_recipe__website_id
+msgid "Restrict to a specific website."
+msgstr "Limitar a un sitio web concreto."
+
+#. module: myndaris_recipes
+#: model:ir.model.fields,field_description:myndaris_recipes.field_myndaris_recipe__is_seo_optimized
+#: model:ir.model.fields,field_description:myndaris_recipes.field_myndaris_recipe_category__is_seo_optimized
+msgid "SEO optimized"
+msgstr "SEO optimizado"
+
+#. module: myndaris_recipes
+#. odoo-python
+#: code:addons/myndaris_recipes/models/recipe.py:0
+msgid "Salt"
+msgstr "Sal"
+
+#. module: myndaris_recipes
+#: model:ir.model.fields,field_description:myndaris_recipes.field_myndaris_recipe__salt
+msgid "Salt (g)"
+msgstr "Sal (g)"
+
+#. module: myndaris_recipes
+#: model:ir.model.fields,field_description:myndaris_recipes.field_myndaris_recipe__saturated_fat
+msgid "Saturated Fat (g)"
+msgstr "Grasas saturadas (g)"
+
+#. module: myndaris_recipes
+#: model_terms:ir.ui.view,arch_db:myndaris_recipes.recipes_filters
+msgid "Search"
+msgstr "Buscar"
+
+#. module: myndaris_recipes
+#: model_terms:ir.ui.view,arch_db:myndaris_recipes.recipe_view_form
+msgid "Search Engines"
+msgstr "Buscadores"
+
+#. module: myndaris_recipes
+#: model_terms:ir.ui.view,arch_db:myndaris_recipes.recipes_filters
+msgid "Search recipes"
+msgstr "Buscar recetas"
+
+#. module: myndaris_recipes
+#: model:ir.model.fields,field_description:myndaris_recipes.field_myndaris_recipe__seo_name
+#: model:ir.model.fields,field_description:myndaris_recipes.field_myndaris_recipe_category__seo_name
+msgid "Seo name"
+msgstr "Nombre SEO"
+
+#. module: myndaris_recipes
+#: model:ir.model.fields,field_description:myndaris_recipes.field_myndaris_recipe__sequence
+#: model:ir.model.fields,field_description:myndaris_recipes.field_myndaris_recipe_category__sequence
+#: model:ir.model.fields,field_description:myndaris_recipes.field_myndaris_recipe_diet__sequence
+#: model:ir.model.fields,field_description:myndaris_recipes.field_myndaris_recipe_ingredient__sequence
+#: model:ir.model.fields,field_description:myndaris_recipes.field_myndaris_recipe_step__sequence
+#: model:ir.model.fields,field_description:myndaris_recipes.field_myndaris_recipe_unit__sequence
+msgid "Sequence"
+msgstr "Secuencia"
+
+#. module: myndaris_recipes
+#: model:ir.model.fields,field_description:myndaris_recipes.field_myndaris_recipe__servings
+#: model_terms:ir.ui.view,arch_db:myndaris_recipes.recipe_ingredients
+msgid "Servings"
+msgstr "Raciones"
+
+#. module: myndaris_recipes
+#: model_terms:ir.ui.view,arch_db:myndaris_recipes.recipe_share
+msgid "Share this recipe"
+msgstr "Comparte esta receta"
+
+#. module: myndaris_recipes
+#: model:ir.model.fields,field_description:myndaris_recipes.field_myndaris_recipe_ingredient__product_ref
+msgid "Shop Product"
+msgstr "Producto de la tienda"
+
+#. module: myndaris_recipes
+#: model:ir.model.fields,field_description:myndaris_recipes.field_res_config_settings__myndaris_recipes_credit
+#: model:ir.model.fields,field_description:myndaris_recipes.field_website__myndaris_recipes_credit
+msgid "Show a small 'Powered by Myndaris' link under the recipes"
+msgstr "Mostrar un pequeño enlace «Powered by Myndaris» bajo las recetas"
+
+#. module: myndaris_recipes
+#: model_terms:ir.ui.view,arch_db:myndaris_recipes.recipes
+msgid "Show all the recipes"
+msgstr "Mostrar todas las recetas"
+
+#. module: myndaris_recipes
+#: model:ir.model.fields,help:myndaris_recipes.field_myndaris_recipe_category__description
+msgid ""
+"Shown under the title in the page of the category. Search engines use it "
+"too."
+msgstr "Se muestra bajo el título en la página de la categoría. Los buscadores también la usan."
+
+#. module: myndaris_recipes
+#: model:myndaris.recipe.category,name:myndaris_recipes.recipe_category_soups_and_salads
+msgid "Soups and Salads"
+msgstr "Sopas y ensaladas"
+
+#. module: myndaris_recipes
+#: model:myndaris.recipe.category,name:myndaris_recipes.recipe_category_starters
+msgid "Starters"
+msgstr "Entrantes"
+
+#. module: myndaris_recipes
+#: model_terms:ir.ui.view,arch_db:myndaris_recipes.recipe_view_form
+msgid "Step"
+msgstr "Paso"
+
+#. module: myndaris_recipes
+#: model_terms:ir.ui.view,arch_db:myndaris_recipes.cooking_mode
+msgid "Step <span data-step=\"current\">1</span> of"
+msgstr "Paso <span data-step=\"current\">1</span> de"
+
+#. module: myndaris_recipes
+#: model:ir.model.fields,field_description:myndaris_recipes.field_myndaris_recipe__step_ids
+#: model:ir.model.fields,field_description:myndaris_recipes.field_myndaris_recipe_paste__steps
+#: model_terms:ir.ui.view,arch_db:myndaris_recipes.recipe_paste_view_form
+#: model_terms:ir.ui.view,arch_db:myndaris_recipes.recipe_steps
+#: model_terms:ir.ui.view,arch_db:myndaris_recipes.recipe_view_form
+msgid "Steps"
+msgstr "Pasos"
+
+#. module: myndaris_recipes
+#: model:ir.model.fields,help:myndaris_recipes.field_myndaris_recipe__description
+msgid "Story, video or photos. It is shown under the recipe."
+msgstr "Historia, vídeo o fotos. Se muestra bajo la receta."
+
+#. module: myndaris_recipes
+#: model_terms:ir.ui.view,arch_db:myndaris_recipes.recipe_view_form
+msgid "Substitutions, how to keep it, what to serve it with…"
+msgstr "Sustituciones, cómo conservarla, con qué servirla…"
+
+#. module: myndaris_recipes
+#: model:ir.model.fields,field_description:myndaris_recipes.field_myndaris_recipe__sugars
+msgid "Sugars (g)"
+msgstr "Azúcares (g)"
+
+#. module: myndaris_recipes
+#: model:ir.model.fields,field_description:myndaris_recipes.field_myndaris_recipe__summary
+msgid "Summary"
+msgstr "Resumen"
+
+#. module: myndaris_recipes
+#: model:ir.model.fields,help:myndaris_recipes.field_myndaris_recipe__website_absolute_url
+msgid "The full absolute URL to access the document through the website."
+msgstr "La dirección absoluta completa para abrir el documento en el sitio web."
+
+#. module: myndaris_recipes
+#: model:ir.model.fields,help:myndaris_recipes.field_myndaris_recipe__website_url
+msgid "The full relative URL to access the document through the website."
+msgstr "La dirección relativa completa para abrir el documento en el sitio web."
+
+#. module: myndaris_recipes
+#: model:ir.model.constraint,message:myndaris_recipes.constraint_myndaris_recipe_step_timer_not_negative
+msgid "The minutes of the timer cannot be negative."
+msgstr "Los minutos del temporizador no pueden ser negativos."
+
+#. module: myndaris_recipes
+#: model_terms:ir.ui.view,arch_db:myndaris_recipes.recipe_view_form
+msgid "The name of the recipe"
+msgstr "El nombre de la receta"
+
+#. module: myndaris_recipes
+#: model:ir.model.constraint,message:myndaris_recipes.constraint_myndaris_recipe_nutrition_not_negative
+msgid "The nutrition values cannot be negative."
+msgstr "Los valores nutricionales no pueden ser negativos."
+
+#. module: myndaris_recipes
+#: model:ir.model.constraint,message:myndaris_recipes.constraint_myndaris_recipe_ingredient_quantity_not_negative
+msgid "The quantities cannot be negative."
+msgstr "Las cantidades no pueden ser negativas."
+
+#. module: myndaris_recipes
+#: model:ir.model.constraint,message:myndaris_recipes.constraint_myndaris_recipe_servings_positive
+msgid "The recipe must be for one serving or more."
+msgstr "La receta debe ser para una ración o más."
+
+#. module: myndaris_recipes
+#: model_terms:ir.ui.view,arch_db:myndaris_recipes.recipe_view_form
+msgid "The story of the recipe"
+msgstr "La historia de la receta"
+
+#. module: myndaris_recipes
+#: model_terms:ir.ui.view,arch_db:myndaris_recipes.recipe_view_form
+msgid "The summary of the recipe"
+msgstr "El resumen de la receta"
+
+#. module: myndaris_recipes
+#: model:ir.model.constraint,message:myndaris_recipes.constraint_myndaris_recipe_times_not_negative
+msgid "The times cannot be negative."
+msgstr "Los tiempos no pueden ser negativos."
+
+#. module: myndaris_recipes
+#: model_terms:ir.actions.act_window,help:myndaris_recipes.recipe_unit_action
+msgid "The units of the ingredients, for example: g, cup or slice."
+msgstr "Las unidades de los ingredientes, por ejemplo: g, taza o rebanada."
+
+#. module: myndaris_recipes
+#: model_terms:ir.ui.view,arch_db:myndaris_recipes.recipes
+msgid "There are no recipes to show yet"
+msgstr "Todavía no hay recetas que mostrar"
+
+#. module: myndaris_recipes
+#: model_terms:ir.ui.view,arch_db:myndaris_recipes.res_config_settings_view_form
+msgid "They are in the page /recipes of your website."
+msgstr "Están en la página /recipes de tu sitio web."
+
+#. module: myndaris_recipes
+#: model_terms:ir.ui.view,arch_db:myndaris_recipes.recipe_view_form
+msgid ""
+"This recipe has all the basic data for the recipe results of Google. Google "
+"decides when to show them."
+msgstr "Esta receta tiene todos los datos básicos para los resultados de recetas de Google. Google decide cuándo mostrarlos."
+
+#. module: myndaris_recipes
+#: model:ir.model.fields,help:myndaris_recipes.field_myndaris_recipe__rest_time
+msgid "Time in the fridge, rising, cooling…"
+msgstr "Tiempo en la nevera, de levado, de enfriado…"
+
+#. module: myndaris_recipes
+#: model:ir.model.fields,field_description:myndaris_recipes.field_myndaris_recipe_step__timer
+msgid "Timer (min)"
+msgstr "Temporizador (min)"
+
+#. module: myndaris_recipes
+#: model:ir.model.fields,field_description:myndaris_recipes.field_myndaris_recipe__tips
+#: model_terms:ir.ui.view,arch_db:myndaris_recipes.recipe_view_form
+msgid "Tips"
+msgstr "Consejos"
+
+#. module: myndaris_recipes
+#: model_terms:ir.ui.view,arch_db:myndaris_recipes.recipe_view_form
+msgid "Tips and Article"
+msgstr "Consejos y artículo"
+
+#. module: myndaris_recipes
+#: model:ir.model.fields,field_description:myndaris_recipes.field_myndaris_recipe_step__name
+msgid "Title"
+msgstr "Título"
+
+#. module: myndaris_recipes
+#: model_terms:ir.ui.view,arch_db:myndaris_recipes.recipe_view_form
+msgid ""
+"Titles such as \"For the dough\" divide the ingredients in groups. Write 0.5"
+" for half: visitors will see ½ if the unit uses fractions."
+msgstr "Los títulos como «Para la masa» dividen los ingredientes en grupos. Escribe 0,5 para la mitad: los visitantes verán ½ si la unidad usa fracciones."
+
+#. module: myndaris_recipes
+#: model_terms:ir.ui.view,arch_db:myndaris_recipes.recipe_view_form
+msgid "To have a better result in Google, add:"
+msgstr "Para tener un resultado mejor en Google, añade:"
+
+#. module: myndaris_recipes
+#: model_terms:ir.ui.view,arch_db:myndaris_recipes.recipe
+msgid "Total"
+msgstr "Total"
+
+#. module: myndaris_recipes
+#: model:ir.model.fields,field_description:myndaris_recipes.field_myndaris_recipe__total_time
+msgid "Total (min)"
+msgstr "Total (min)"
+
+#. module: myndaris_recipes
+#: model_terms:ir.ui.view,arch_db:myndaris_recipes.recipes
+msgid "Try with fewer words or remove a filter."
+msgstr "Prueba con menos palabras o quita algún filtro."
+
+#. module: myndaris_recipes
+#: model:ir.model.fields,field_description:myndaris_recipes.field_myndaris_recipe_diet__schema_type
+msgid "Type for Search Engines"
+msgstr "Tipo para los buscadores"
+
+#. module: myndaris_recipes
+#: model:ir.model.fields,field_description:myndaris_recipes.field_myndaris_recipe_ingredient__unit_id
+msgid "Unit"
+msgstr "Unidad"
+
+#. module: myndaris_recipes
+#: model:ir.model.fields,field_description:myndaris_recipes.field_myndaris_recipe__servings_unit
+msgid "Unit of the Servings"
+msgstr "Unidad de las raciones"
+
+#. module: myndaris_recipes
+#: model:ir.ui.menu,name:myndaris_recipes.recipe_unit_menu
+msgid "Units"
+msgstr "Unidades"
+
+#. module: myndaris_recipes
+#: model_terms:ir.ui.view,arch_db:myndaris_recipes.recipe_view_form
+msgid "Unpublish"
+msgstr "Dejar de publicar"
+
+#. module: myndaris_recipes
+#: model_terms:ir.ui.view,arch_db:myndaris_recipes.recipe
+#: model_terms:ir.ui.view,arch_db:myndaris_recipes.recipe_card
+msgid "Unpublished"
+msgstr "Sin publicar"
+
+#. module: myndaris_recipes
+#: model_terms:ir.ui.view,arch_db:myndaris_recipes.recipes_filters
+msgid "Up to"
+msgstr "Hasta"
+
+#. module: myndaris_recipes
+#: model:ir.model.fields.selection,name:myndaris_recipes.selection__myndaris_recipe_diet__schema_type__vegandiet
+#: model:myndaris.recipe.diet,name:myndaris_recipes.recipe_diet_vegan
+msgid "Vegan"
+msgstr "Vegana"
+
+#. module: myndaris_recipes
+#: model:ir.model.fields.selection,name:myndaris_recipes.selection__myndaris_recipe_diet__schema_type__vegetariandiet
+#: model:myndaris.recipe.diet,name:myndaris_recipes.recipe_diet_vegetarian
+msgid "Vegetarian"
+msgstr "Vegetariana"
+
+#. module: myndaris_recipes
+#: model:ir.model.fields,field_description:myndaris_recipes.field_myndaris_recipe__website_published
+msgid "Visible on current website"
+msgstr "Visible en el sitio web actual"
+
+#. module: myndaris_recipes
+#: model_terms:ir.actions.act_window,help:myndaris_recipes.recipe_diet_action
+msgid "Visitors can filter the recipes by diet, for example: Vegetarian."
+msgstr "Los visitantes pueden filtrar las recetas por dieta, por ejemplo: Vegetariana."
+
+#. module: myndaris_recipes
+#: model:ir.model,name:myndaris_recipes.model_website
+#: model:ir.model.fields,field_description:myndaris_recipes.field_myndaris_recipe__website_id
+#: model_terms:ir.ui.view,arch_db:myndaris_recipes.recipe_view_search
+msgid "Website"
+msgstr "Sitio web"
+
+#. module: myndaris_recipes
+#: model:ir.model.fields,field_description:myndaris_recipes.field_myndaris_recipe__website_absolute_url
+msgid "Website Absolute URL"
+msgstr "Dirección absoluta en la web"
+
+#. module: myndaris_recipes
+#: model:ir.model.fields,field_description:myndaris_recipes.field_myndaris_recipe__website_url
+msgid "Website URL"
+msgstr "Dirección en la web"
+
+#. module: myndaris_recipes
+#: model:ir.model.fields,field_description:myndaris_recipes.field_myndaris_recipe__website_meta_description
+#: model:ir.model.fields,field_description:myndaris_recipes.field_myndaris_recipe_category__website_meta_description
+msgid "Website meta description"
+msgstr "Metadescripción"
+
+#. module: myndaris_recipes
+#: model:ir.model.fields,field_description:myndaris_recipes.field_myndaris_recipe__website_meta_keywords
+#: model:ir.model.fields,field_description:myndaris_recipes.field_myndaris_recipe_category__website_meta_keywords
+msgid "Website meta keywords"
+msgstr "Metapalabras clave"
+
+#. module: myndaris_recipes
+#: model:ir.model.fields,field_description:myndaris_recipes.field_myndaris_recipe__website_meta_title
+#: model:ir.model.fields,field_description:myndaris_recipes.field_myndaris_recipe_category__website_meta_title
+msgid "Website meta title"
+msgstr "Metatítulo"
+
+#. module: myndaris_recipes
+#: model:ir.model.fields,field_description:myndaris_recipes.field_myndaris_recipe__website_meta_og_img
+#: model:ir.model.fields,field_description:myndaris_recipes.field_myndaris_recipe_category__website_meta_og_img
+msgid "Website opengraph image"
+msgstr "Imagen para redes sociales"
+
+#. module: myndaris_recipes
+#: model:ir.model.fields,help:myndaris_recipes.field_myndaris_recipe__cuisine
+msgid "Where the dish comes from, for example: Italian."
+msgstr "De dónde viene el plato, por ejemplo: italiana."
+
+#. module: myndaris_recipes
+#: model_terms:ir.ui.view,arch_db:myndaris_recipes.recipe_view_search
+msgid "Without Photo"
+msgstr "Sin foto"
+
+#. module: myndaris_recipes
+#: model:ir.model.fields,help:myndaris_recipes.field_myndaris_recipe_unit__use_fractions
+msgid ""
+"Write ½ instead of 0.5. It is natural for spoons or cups, but not for grams."
+msgstr "Escribir ½ en lugar de 0,5. Es natural con cucharadas o tazas, pero no con gramos."
+
+#. module: myndaris_recipes
+#: model:ir.model.fields,help:myndaris_recipes.field_myndaris_recipe__allergens
+msgid "Written by you. It is shown under the ingredients."
+msgstr "Los escribes tú. Se muestran bajo los ingredientes."
+
+#. module: myndaris_recipes
+#: model_terms:ir.ui.view,arch_db:myndaris_recipes.res_config_settings_view_form
+msgid "Your Recipes"
+msgstr "Tus recetas"
+
+#. module: myndaris_recipes
+#: model_terms:ir.ui.view,arch_db:myndaris_recipes.recipe_view_form
+msgid "Your website"
+msgstr "Tu sitio web"
+
+#. module: myndaris_recipes
+#: model:myndaris.recipe.unit,name:myndaris_recipes.recipe_unit_bunch
+msgid "bunch"
+msgstr "manojo"
+
+#. module: myndaris_recipes
+#: model:myndaris.recipe.unit,name_plural:myndaris_recipes.recipe_unit_bunch
+msgid "bunches"
+msgstr "manojos"
+
+#. module: myndaris_recipes
+#: model:myndaris.recipe.unit,name:myndaris_recipes.recipe_unit_can
+msgid "can"
+msgstr "lata"
+
+#. module: myndaris_recipes
+#: model:myndaris.recipe.unit,name_plural:myndaris_recipes.recipe_unit_can
+msgid "cans"
+msgstr "latas"
+
+#. module: myndaris_recipes
+#. odoo-python
+#: code:addons/myndaris_recipes/models/recipe.py:0
+msgid "category"
+msgstr "categoría"
+
+#. module: myndaris_recipes
+#: model:myndaris.recipe.unit,other_names:myndaris_recipes.recipe_unit_cl
+msgid "centilitre, centilitres, centiliter, centiliters"
+msgstr "centilitro, centilitros"
+
+#. module: myndaris_recipes
+#: model:myndaris.recipe.unit,name:myndaris_recipes.recipe_unit_cl
+msgid "cl"
+msgstr "cl"
+
+#. module: myndaris_recipes
+#: model:myndaris.recipe.unit,name:myndaris_recipes.recipe_unit_clove
+msgid "clove"
+msgstr "diente"
+
+#. module: myndaris_recipes
+#: model:myndaris.recipe.unit,name_plural:myndaris_recipes.recipe_unit_clove
+msgid "cloves"
+msgstr "dientes"
+
+#. module: myndaris_recipes
+#: model:myndaris.recipe.unit,name:myndaris_recipes.recipe_unit_cup
+msgid "cup"
+msgstr "taza"
+
+#. module: myndaris_recipes
+#: model:myndaris.recipe.unit,name_plural:myndaris_recipes.recipe_unit_cup
+msgid "cups"
+msgstr "tazas"
+
+#. module: myndaris_recipes
+#: model_terms:ir.ui.view,arch_db:myndaris_recipes.recipe_view_form
+msgid "e.g. Beat the eggs with the sugar until they are pale."
+msgstr "p. ej. Bate los huevos con el azúcar hasta que blanqueen."
+
+#. module: myndaris_recipes
+#: model_terms:ir.ui.view,arch_db:myndaris_recipes.recipe_category_view_list
+#: model_terms:ir.ui.view,arch_db:myndaris_recipes.recipe_view_form
+msgid "e.g. Desserts"
+msgstr "p. ej. Postres"
+
+#. module: myndaris_recipes
+#: model_terms:ir.ui.view,arch_db:myndaris_recipes.recipe_view_form
+msgid "e.g. Flour"
+msgstr "p. ej. Harina"
+
+#. module: myndaris_recipes
+#: model_terms:ir.ui.view,arch_db:myndaris_recipes.recipe_view_form
+msgid "e.g. Gluten, eggs, milk"
+msgstr "p. ej. Gluten, huevos, leche"
+
+#. module: myndaris_recipes
+#: model_terms:ir.ui.view,arch_db:myndaris_recipes.recipe_view_form
+msgid "e.g. Italian"
+msgstr "p. ej. Italiana"
+
+#. module: myndaris_recipes
+#: model_terms:ir.ui.view,arch_db:myndaris_recipes.recipe_view_form
+msgid "e.g. Lemon and Almond Cake"
+msgstr "p. ej. Bizcocho de limón y almendra"
+
+#. module: myndaris_recipes
+#: model_terms:ir.ui.view,arch_db:myndaris_recipes.recipe_category_view_list
+msgid "e.g. Sweet endings for every season"
+msgstr "p. ej. Finales dulces para cada temporada"
+
+#. module: myndaris_recipes
+#: model_terms:ir.ui.view,arch_db:myndaris_recipes.recipe_diet_view_list
+#: model_terms:ir.ui.view,arch_db:myndaris_recipes.recipe_view_form
+msgid "e.g. Vegetarian"
+msgstr "p. ej. Vegetariana"
+
+#. module: myndaris_recipes
+#: model_terms:ir.ui.view,arch_db:myndaris_recipes.recipe_unit_view_list
+msgid "e.g. gr, grams"
+msgstr "p. ej. gr, gramos"
+
+#. module: myndaris_recipes
+#: model_terms:ir.ui.view,arch_db:myndaris_recipes.recipe_view_form
+msgid "e.g. quick, Christmas, for children"
+msgstr "p. ej. rápida, Navidad, para niños"
+
+#. module: myndaris_recipes
+#: model_terms:ir.ui.view,arch_db:myndaris_recipes.recipe_view_form
+msgid "e.g. sifted"
+msgstr "p. ej. tamizada"
+
+#. module: myndaris_recipes
+#: model_terms:ir.ui.view,arch_db:myndaris_recipes.recipe_unit_view_list
+msgid "e.g. slice"
+msgstr "p. ej. rebanada"
+
+#. module: myndaris_recipes
+#: model_terms:ir.ui.view,arch_db:myndaris_recipes.recipe_unit_view_list
+msgid "e.g. slices"
+msgstr "p. ej. rebanadas"
+
+#. module: myndaris_recipes
+#: model:myndaris.recipe.unit,name:myndaris_recipes.recipe_unit_g
+msgid "g"
+msgstr "g"
+
+#. module: myndaris_recipes
+#: model:myndaris.recipe.unit,other_names:myndaris_recipes.recipe_unit_g
+msgid "gr, grs, gram, grams"
+msgstr "gr, grs, gramo, gramos"
+
+#. module: myndaris_recipes
+#. odoo-python
+#: code:addons/myndaris_recipes/models/recipe.py:0
+msgid "ingredients"
+msgstr "ingredientes"
+
+#. module: myndaris_recipes
+#: model:myndaris.recipe.unit,name:myndaris_recipes.recipe_unit_kg
+msgid "kg"
+msgstr "kg"
+
+#. module: myndaris_recipes
+#: model:myndaris.recipe.unit,other_names:myndaris_recipes.recipe_unit_kg
+msgid "kgs, kilo, kilos, kilogram, kilograms"
+msgstr "kgs, kilo, kilos, kilogramo, kilogramos"
+
+#. module: myndaris_recipes
+#: model:myndaris.recipe.unit,name:myndaris_recipes.recipe_unit_l
+msgid "l"
+msgstr "l"
+
+#. module: myndaris_recipes
+#: model:myndaris.recipe.unit,name:myndaris_recipes.recipe_unit_lb
+msgid "lb"
+msgstr "lb"
+
+#. module: myndaris_recipes
+#: model:myndaris.recipe.unit,other_names:myndaris_recipes.recipe_unit_lb
+msgid "lbs, pound, pounds"
+msgstr "libra, libras"
+
+#. module: myndaris_recipes
+#: model:myndaris.recipe.unit,name:myndaris_recipes.recipe_unit_leaf
+msgid "leaf"
+msgstr "hoja"
+
+#. module: myndaris_recipes
+#: model:myndaris.recipe.unit,name_plural:myndaris_recipes.recipe_unit_leaf
+msgid "leaves"
+msgstr "hojas"
+
+#. module: myndaris_recipes
+#: model:myndaris.recipe.unit,other_names:myndaris_recipes.recipe_unit_l
+msgid "lt, litre, litres, liter, liters"
+msgstr "lt, lts, litro, litros"
+
+#. module: myndaris_recipes
+#: model_terms:ir.ui.view,arch_db:myndaris_recipes.recipe_view_kanban
+msgid "min ·"
+msgstr "min ·"
+
+#. module: myndaris_recipes
+#: model:myndaris.recipe.unit,name:myndaris_recipes.recipe_unit_ml
+msgid "ml"
+msgstr "ml"
+
+#. module: myndaris_recipes
+#: model:myndaris.recipe.unit,other_names:myndaris_recipes.recipe_unit_ml
+msgid "mls, millilitre, millilitres, milliliter, milliliters"
+msgstr "mls, mililitro, mililitros"
+
+#. module: myndaris_recipes
+#. odoo-python
+#: code:addons/myndaris_recipes/models/recipe.py:0
+msgid "of which saturates"
+msgstr "de las cuales saturadas"
+
+#. module: myndaris_recipes
+#. odoo-python
+#: code:addons/myndaris_recipes/models/recipe.py:0
+msgid "of which sugars"
+msgstr "de los cuales azúcares"
+
+#. module: myndaris_recipes
+#: model:myndaris.recipe.unit,other_names:myndaris_recipes.recipe_unit_oz
+msgid "ounce, ounces"
+msgstr "onza, onzas"
+
+#. module: myndaris_recipes
+#: model:myndaris.recipe.unit,name:myndaris_recipes.recipe_unit_oz
+msgid "oz"
+msgstr "oz"
+
+#. module: myndaris_recipes
+#: model:myndaris.recipe.unit,other_names:myndaris_recipes.recipe_unit_packet
+msgid "pack, packs, package, packages, sachet, sachets"
+msgstr "sobrecito, sobrecitos"
+
+#. module: myndaris_recipes
+#: model:myndaris.recipe.unit,name:myndaris_recipes.recipe_unit_packet
+msgid "packet"
+msgstr "sobre"
+
+#. module: myndaris_recipes
+#: model:myndaris.recipe.unit,name_plural:myndaris_recipes.recipe_unit_packet
+msgid "packets"
+msgstr "sobres"
+
+#. module: myndaris_recipes
+#. odoo-python
+#: code:addons/myndaris_recipes/models/recipe.py:0
+msgid "photo"
+msgstr "foto"
+
+#. module: myndaris_recipes
+#: model:myndaris.recipe.unit,name:myndaris_recipes.recipe_unit_pinch
+msgid "pinch"
+msgstr "pizca"
+
+#. module: myndaris_recipes
+#: model:myndaris.recipe.unit,name_plural:myndaris_recipes.recipe_unit_pinch
+msgid "pinches"
+msgstr "pizcas"
+
+#. module: myndaris_recipes
+#: model_terms:ir.ui.view,arch_db:myndaris_recipes.recipes_filters
+msgid "recipes"
+msgstr "recetas"
+
+#. module: myndaris_recipes
+#: model_terms:ir.ui.view,arch_db:myndaris_recipes.recipe_view_form
+msgid "servings"
+msgstr "raciones"
+
+#. module: myndaris_recipes
+#: model:myndaris.recipe.unit,name:myndaris_recipes.recipe_unit_slice
+msgid "slice"
+msgstr "rebanada"
+
+#. module: myndaris_recipes
+#: model:myndaris.recipe.unit,name_plural:myndaris_recipes.recipe_unit_slice
+msgid "slices"
+msgstr "rebanadas"
+
+#. module: myndaris_recipes
+#: model:myndaris.recipe.unit,name:myndaris_recipes.recipe_unit_sprig
+msgid "sprig"
+msgstr "ramita"
+
+#. module: myndaris_recipes
+#: model:myndaris.recipe.unit,name_plural:myndaris_recipes.recipe_unit_sprig
+msgid "sprigs"
+msgstr "ramitas"
+
+#. module: myndaris_recipes
+#. odoo-python
+#: code:addons/myndaris_recipes/models/recipe.py:0
+msgid "steps"
+msgstr "pasos"
+
+#. module: myndaris_recipes
+#. odoo-python
+#: code:addons/myndaris_recipes/models/recipe.py:0
+msgid "summary"
+msgstr "resumen"
+
+#. module: myndaris_recipes
+#: model:myndaris.recipe.unit,name:myndaris_recipes.recipe_unit_tbsp
+msgid "tablespoon"
+msgstr "cucharada"
+
+#. module: myndaris_recipes
+#: model:myndaris.recipe.unit,name_plural:myndaris_recipes.recipe_unit_tbsp
+msgid "tablespoons"
+msgstr "cucharadas"
+
+#. module: myndaris_recipes
+#: model:myndaris.recipe.unit,other_names:myndaris_recipes.recipe_unit_tbsp
+msgid "tbsp, tbsps, tbs"
+msgstr "cda., cdas., cucharada sopera, cucharadas soperas"
+
+#. module: myndaris_recipes
+#: model:myndaris.recipe.unit,name:myndaris_recipes.recipe_unit_tsp
+msgid "teaspoon"
+msgstr "cucharadita"
+
+#. module: myndaris_recipes
+#: model:myndaris.recipe.unit,name_plural:myndaris_recipes.recipe_unit_tsp
+msgid "teaspoons"
+msgstr "cucharaditas"
+
+#. module: myndaris_recipes
+#. odoo-python
+#: code:addons/myndaris_recipes/models/recipe.py:0
+msgid "times"
+msgstr "tiempos"
+
+#. module: myndaris_recipes
+#: model:myndaris.recipe.unit,other_names:myndaris_recipes.recipe_unit_can
+msgid "tin, tins"
+msgstr "latita, latitas"
+
+#. module: myndaris_recipes
+#: model:myndaris.recipe.unit,other_names:myndaris_recipes.recipe_unit_tsp
+msgid "tsp, tsps"
+msgstr "cdta., cdtas., cdita., cditas., cucharilla, cucharillas"

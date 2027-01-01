@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_club_application_form" model="ir.ui.view">
+        <field name="name">myndaris.club.application.form</field>
+        <field name="model">myndaris.club.application</field>
+        <field name="arch" type="xml">
+            <form string="Membership Application" duplicate="0">
+                <header>
+                    <button name="action_approve" type="object" string="Approve" class="btn-primary" invisible="not id or state != 'new'"/>
+                    <button name="action_reject" type="object" string="Reject" class="btn-secondary" invisible="not id or state != 'new'"
+                            confirm="Nobody is told automatically: write to this person if you want to explain the reason. The application will be deleted after the days written in the settings."/>
+                    <button name="action_reopen" type="object" string="Reopen" class="btn-secondary" invisible="state != 'rejected'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="new,approved"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_open_member" type="object" class="oe_stat_button" icon="badge" invisible="not member_id">
+                            <div class="o_stat_info"><span class="o_stat_text">Member</span></div>
+                        </button>
+                    </div>
+                    <field name="is_minor" invisible="1"/>
+                    <field name="company_id" invisible="1"/>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" placeholder="e.g. Olivia Bennett" readonly="state != 'new'"/></h1>
+                    </div>
+                    <div class="alert alert-warning" role="alert" invisible="not similar_partner_ids">
+                        <strong>Are they already in your contacts?</strong> These contacts have the same email address:
+                        <field name="similar_partner_ids" widget="many2many_tags" readonly="1"/>
+                        If one of them is this person, choose it in "Existing Contact". If not, just approve.
+                    </div>
+                    <div class="alert alert-warning" role="alert" invisible="not similar_guardian_ids">
+                        <strong>Is the parent or guardian already in your contacts?</strong> These contacts have the same email address:
+                        <field name="similar_guardian_ids" widget="many2many_tags" readonly="1"/>
+                        If one of them is the guardian, choose it below, in "Parent or Guardian". If not, just approve.
+                    </div>
+                    <group>
+                        <group string="Application">
+                            <field name="type_id" readonly="state != 'new'" options="{'no_create': True}"/>
+                            <field name="previous_id" invisible="not previous_id"/>
+                            <field name="partner_id" readonly="state != 'new'" invisible="state != 'new' and not partner_id" options="{'no_create': True}" placeholder="A new contact is created"/>
+                            <field name="create_date" string="Received on" invisible="not id"/>
+                            <field name="consent_date" invisible="not consent_date"/>
+                            <field name="website_id" groups="website.group_multi_website" invisible="not website_id"/>
+                            <field name="company_id" groups="base.group_multi_company" readonly="id"/>
+                        </group>
+                        <group string="Contact Details">
+                            <field name="birthdate" readonly="state != 'new'"/>
+                            <field name="email" widget="email" readonly="state != 'new'"/>
+                            <field name="phone" widget="phone" readonly="state != 'new'"/>
+                            <field name="street" readonly="state != 'new'"/>
+                            <field name="zip" readonly="state != 'new'"/>
+                            <field name="city" readonly="state != 'new'"/>
+                        </group>
+                        <group string="Parent or Guardian" invisible="not is_minor and not guardian_name">
+                            <field name="guardian_name" string="Name" readonly="state != 'new'"/>
+                            <field name="guardian_email" string="Email" widget="email" readonly="state != 'new'"/>
+                            <field name="guardian_phone" string="Phone" widget="phone" readonly="state != 'new'"/>
+                            <field name="guardian_partner_id" string="Existing Contact" readonly="state != 'new'" invisible="state != 'new' and not guardian_partner_id" options="{'no_create': True}" placeholder="A new contact is created"/>
+                        </group>
+                        <group string="Message" invisible="not message">
+                            <field name="message" nolabel="1" colspan="2" readonly="1"/>
+                        </group>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_club_application_list" model="ir.ui.view">
+        <field name="name">myndaris.club.application.list</field>
+        <field name="model">myndaris.club.application</field>
+        <field name="arch" type="xml">
+            <list sample="1" decoration-muted="state != 'new'">
+                <header>
+                    <button name="action_approve" type="object" string="Approve" confirm="The selected people will become members and receive the emails that are turned on in the settings: their card and their first fee."/>
+                    <button name="action_reject" type="object" string="Reject" confirm="The selected applications will be rejected. Nobody is told automatically."/>
+                </header>
+                <field name="create_date" string="Received on"/>
+                <field name="name"/>
+                <field name="type_id"/>
+                <field name="birthdate" optional="show" width="135px"/>
+                <field name="email" optional="show"/>
+                <field name="phone" optional="show"/>
+                <field name="guardian_name" optional="show"/>
+                <field name="state" widget="badge" decoration-info="state == 'new'" decoration-success="state == 'approved'" decoration-danger="state == 'rejected'"/>
+                <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_club_application_search" model="ir.ui.view">
+        <field name="name">myndaris.club.application.search</field>
+        <field name="model">myndaris.club.application</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="email"/>
+                <field name="type_id"/>
+                <filter name="new" string="New" domain="[('state', '=', 'new')]"/>
+                <filter name="approved" string="Approved" domain="[('state', '=', 'approved')]"/>
+                <filter name="rejected" string="Rejected" domain="[('state', '=', 'rejected')]"/>
+                <group>
+                    <filter name="group_state" string="Status" context="{'group_by': 'state'}"/>
+                    <filter name="group_type" string="Membership Type" context="{'group_by': 'type_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_club_application" model="ir.actions.act_window">
+        <field name="name">Applications</field>
+        <field name="res_model">myndaris.club.application</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{'search_default_new': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">There are no new applications</p>
+            <p>When somebody fills in the join form of your website, you approve or reject them here. Turn the form on in Configuration &gt; Settings.</p>
+        </field>
+    </record>
+
+</odoo>

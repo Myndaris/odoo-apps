@@ -1,0 +1,107 @@
+@media print {
+    // Only the recipe is printed: no menu, footer, buttons, cookies bar or chat.
+    body:has(.o_myndaris_recipe_page) > *:not(#wrapwrap),
+    .o_myndaris_recipe_page > *:not(main),
+    .o_myndaris_no_print {
+        display: none !important;
+    }
+
+    .o_myndaris_only_print {
+        display: block;
+    }
+
+    .o_myndaris_recipe {
+        max-width: none;
+        padding: 0 !important;
+        font-size: 11pt;
+
+        h1 {
+            font-size: 22pt;
+        }
+    }
+
+    .o_myndaris_recipe_top,
+    .o_myndaris_recipe_body {
+        margin-right: 0;
+        margin-left: 0;
+
+        > * {
+            padding-right: 0;
+            padding-left: 0;
+        }
+    }
+
+    .o_myndaris_recipe_top {
+        display: block;
+
+        > * {
+            width: auto;
+        }
+
+        .o_myndaris_recipe_photo {
+            float: right;
+            width: 36%;
+            margin-left: 2%;
+        }
+    }
+
+    .o_myndaris_recipe_body {
+        display: block;
+        clear: both;
+
+        > * {
+            width: 100%;
+        }
+    }
+
+    .o_myndaris_recipe_ingredients {
+        position: static;
+        margin-bottom: 1rem;
+        padding: 0 !important;
+        border: 0 !important;
+
+        ul {
+            columns: 2;
+        }
+    }
+
+    .o_myndaris_recipe_servings {
+        justify-content: flex-start;
+        gap: 0.5rem;
+    }
+
+    .o_myndaris_recipe_ingredient,
+    .o_myndaris_recipe_step,
+    .o_myndaris_recipe_tips,
+    .o_myndaris_recipe_nutrition {
+        break-inside: avoid;
+    }
+
+    .o_myndaris_recipe_ingredient {
+        border-top: 0 !important;
+
+        input:checked + label {
+            text-decoration: none;
+            opacity: 1;
+        }
+    }
+
+    .o_myndaris_recipe_step {
+        margin-bottom: 0.75rem;
+
+        &::before {
+            border: 1px solid;
+            color: inherit;
+            background: none;
+        }
+    }
+
+    .o_myndaris_recipe_step_photo {
+        display: none;
+    }
+
+    .o_myndaris_recipe_tips,
+    .o_myndaris_recipe_nutrition {
+        margin-top: 1rem !important;
+    }
+}

@@ -1,0 +1,63 @@
+<section style="max-width: 880px; margin: 0 auto; padding: 32px 16px; font-family: Arial, Helvetica, sans-serif; color: #2b2b2b; line-height: 1.6;">
+    <img src="banner.png" alt="Club Members Hub for Odoo: membership management for clubs and associations" style="display: block; width: 100%; height: auto; margin: 0 0 24px 0;"/>
+    <h1 style="font-size: 30px; margin: 0 0 8px 0;">Club Members Hub: membership management for Odoo Community</h1>
+    <p style="font-size: 17px; margin: 0 0 24px 0;">Everything a club, an association, a parents' association or a fan club needs to manage its members: annual fees, renewals with invoices, unpaid fees, an online join form and membership cards with a QR code.</p>
+
+    <h2 style="font-size: 22px; margin: 24px 0 8px 0;">What it does</h2>
+    <ul style="padding-left: 20px;">
+        <li><strong>Members in one place.</strong> Number, photo, membership type, family, dates and status, linked to your Odoo contacts. You can import the list that you already have from a spreadsheet.</li>
+        <li><strong>Membership types with their fee.</strong> Monthly, quarterly, half-yearly or annual fees, with fixed dates for everybody or from the day each member joins, joining fee, free trial, one fee per family and proportional price for those who join late. If your fees have taxes, the join page and the emails show the price with taxes. Four types are ready to use and to change.</li>
+        <li><strong>Renewals in one go.</strong> Choose a day, check the list and create the invoices of all the members with Odoo's own Invoicing. One invoice for each person who pays, even if it includes several children.</li>
+        <li><strong>Status always up to date.</strong> When you register the payment of the invoice, the member is up to date. You can also write down fees paid without an invoice.</li>
+        <li><strong>Unpaid fees under control.</strong> List of who owes money, reminders by email with a link to the invoice, by hand or automatically up to three times. They stop for the members who have died and for whoever you choose.</li>
+        <li><strong>Join form on your website.</strong> Visitors choose a type and send their details, also for the rest of the family. Nobody is a member until you approve them: then they receive their card and their first fee, with or without an invoice, as you prefer. The same person is not created twice when a parent and a child join.</li>
+        <li><strong>Membership cards with QR code.</strong> In PDF with the size of a bank card, ten on each page, and on the phone of the member. Anybody at the door scans the QR code with the camera and sees if the card is valid today: strangers only see the number and the initials, your staff see the name and the photo.</li>
+        <li><strong>Under 18.</strong> The form and the member record ask for the parent or guardian, who receives the emails and the invoices.</li>
+        <li><strong>Members who leave.</strong> Date and reason, undo it if it was a mistake, bring them back later without losing the year they first joined, or delete their personal data, their messages and their files by hand or automatically after the months you choose. The numbers of your reports do not change.</li>
+        <li><strong>Reports.</strong> Overview with the new applications, members by type, monthly evolution, and income from fees.</li>
+        <li>Works with several companies, websites and languages. English and Spanish are included.</li>
+    </ul>
+
+    <!-- screenshots -->
+    <h2 style="font-size: 22px; margin: 24px 0 8px 0;">Screenshots</h2>
+    <p style="margin: 16px 0 6px 0;">Your members at a glance: photo, number, type and whether the fee is paid.</p>
+    <img src="main_screenshot.jpg" alt="Your members at a glance: photo, number, type and whether the fee is paid" style="display: block; width: 100%; height: auto; border: 1px solid #dddddd;"/>
+    <p style="margin: 16px 0 6px 0;">The card on the phone and what its QR code shows: the minimum for strangers, the member for your staff.</p>
+    <img src="screenshot_2.jpg" alt="The card on the phone and what its QR code shows: the minimum for strangers, the member for your staff" style="display: block; width: 100%; height: auto; border: 1px solid #dddddd;"/>
+    <p style="margin: 16px 0 6px 0;">Renewals: check the list and create the invoices of the whole club in one go.</p>
+    <img src="screenshot_3.jpg" alt="Renewals: check the list and create the invoices of the whole club in one go" style="display: block; width: 100%; height: auto; border: 1px solid #dddddd;"/>
+    <p style="margin: 16px 0 6px 0;">The join form on your website. Nobody is a member until you approve it.</p>
+    <img src="screenshot_4.jpg" alt="The join form on your website. Nobody is a member until you approve it" style="display: block; width: 100%; height: auto; border: 1px solid #dddddd;"/>
+    <!-- /screenshots -->
+
+    <h2 style="font-size: 22px; margin: 24px 0 8px 0;">How to configure it</h2>
+    <ol style="padding-left: 20px;">
+        <li>Install the module and open <strong>Club Members &gt; Configuration &gt; Membership Types</strong>. The prices are only an example: write yours.</li>
+        <li>Create your members in <strong>Members</strong>, or import them. Then use <strong>Fees &gt; Renewals</strong>. If they have already paid this year, choose "They have already paid, without invoices".</li>
+        <li>If your fees have taxes or need their own income account, set them on the product "Membership Fee".</li>
+        <li>In <strong>Configuration &gt; Settings</strong>, turn on the join form, write the rules of the club, add the page to your website menu, choose who is told about the new applications, and decide what happens with the first fee and if you want automatic reminders.</li>
+        <li>Give each person of your team the role User (members, applications and cards) or Manager (also types, invoices and deletion of data). A treasurer who has the role User and access to Invoicing can also create the invoices.</li>
+    </ol>
+
+    <h2 style="font-size: 22px; margin: 24px 0 8px 0;">Personal data</h2>
+    <ul style="padding-left: 20px;">
+        <li>It stores the name, email, phone, date of birth, the guardian of those under 18 and, only if you turn it on, the address asked in the join form.</li>
+        <li>Applications are deleted 30 days after you approve or reject them. You can change the days. Those that nobody answers are deleted after one year.</li>
+        <li>The data of former members stays until you delete it by hand or write in the settings after how many months it has to be deleted. The basic notice of the join page says which of the two it is.</li>
+        <li>It sends emails with the card and about the fees through your own Odoo. When you approve an application, it sends the card and the first fee: you can turn both off. Automatic reminders are off by default.</li>
+        <li>The addresses of the cards are secret, are not shown to search engines and can be replaced if a card is lost. The pages of the cards load nothing from other websites, no external service is used and visitors are not tracked.</li>
+    </ul>
+
+    <h2 style="font-size: 22px; margin: 24px 0 8px 0;">What it does not do</h2>
+    <ul style="padding-left: 20px;">
+        <li>It does not collect the money by itself: online payment works if you have a payment provider in Odoo, on the page of the invoice. It does not create direct debit files.</li>
+        <li>It does not create the renewals without you: somebody has to check and confirm them.</li>
+        <li>It does not book courts, classes or events, and it does not count the entries.</li>
+        <li>The join form accepts 40 applications per hour from the same internet connection, to stop abuse.</li>
+        <li>It is not the old "Members" application of Odoo and does not import its data. Both can be installed at the same time in Odoo 18.</li>
+        <li>It helps with data protection, but each club has to decide its own rules, how long it keeps the data and what it tells its members.</li>
+    </ul>
+
+    <p style="margin-top: 32px; font-size: 14px; color: #555555;">The join page can show a small "Powered by Myndaris" credit. It is optional and off by default.</p>
+    <p style="font-size: 14px; color: #555555;">Free module under the LGPL-3 license, made by Myndaris.</p>
+</section>

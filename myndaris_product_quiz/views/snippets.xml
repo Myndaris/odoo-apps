@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- The content is only an example for the list of blocks: the page loads the quiz that is chosen. -->
+    <template id="s_myndaris_quiz" name="Product Quiz">
+        <section class="s_myndaris_quiz o_myndaris_quiz oe_website_sale pt48 pb48">
+            <div class="container">
+                <div class="o_myndaris_quiz_content o_not_editable" contenteditable="false">
+                    <div class="o_myndaris_quiz_bar">
+                        <div/>
+                        <div class="o_myndaris_quiz_count">Question 2 of 4</div>
+                        <div class="o_myndaris_quiz_track"><div class="o_myndaris_quiz_progress" style="width: 40%"/></div>
+                    </div>
+                    <div class="o_myndaris_quiz_question">
+                        <h2 class="o_myndaris_quiz_heading h3">Which product suits you?</h2>
+                        <div class="o_myndaris_quiz_answers">
+                            <div class="o_myndaris_quiz_answer" aria-pressed="true">
+                                <div class="o_myndaris_quiz_label"><div class="o_myndaris_quiz_mark"/><div>First answer</div></div>
+                            </div>
+                            <div class="o_myndaris_quiz_answer">
+                                <div class="o_myndaris_quiz_label"><div class="o_myndaris_quiz_mark"/><div>Second answer</div></div>
+                            </div>
+                            <div class="o_myndaris_quiz_answer">
+                                <div class="o_myndaris_quiz_label"><div class="o_myndaris_quiz_mark"/><div>Third answer</div></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </template>
+
+    <template id="snippets" name="Product Quiz Snippet" inherit_id="website.snippets">
+        <xpath expr="//snippets[@id='snippet_structure']/t[@t-snippet='website.s_countdown']" position="after">
+            <t t-snippet="myndaris_product_quiz.s_myndaris_quiz" string="Product Quiz" group="ecommerce"
+               t-thumbnail="/myndaris_product_quiz/static/src/img/s_myndaris_quiz.svg">
+                <keywords>quiz, product finder, recommendation, recommender, advisor, guide, questions, shop, ecommerce, gift</keywords>
+            </t>
+        </xpath>
+    </template>
+
+</odoo>

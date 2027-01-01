@@ -1,21 +1,29 @@
 # Free Odoo apps for websites, online shops and small businesses
 
-Fourteen free modules for the Odoo website, the online shop, car workshops and holiday rentals, made by [Myndaris](https://myndaris.com). This branch is for **Odoo 20.0**; there is one branch for each version: `18.0`, `19.0` and `20.0`.
+22 free modules for the Odoo website, the online shop and small businesses such as clubs, car workshops, holiday homes and vehicle rentals, made by [Myndaris](https://myndaris.com). This branch is for **Odoo 20.0**; there is one branch for each version: `18.0`, `19.0` and `20.0`.
 
 | Module | What it does |
 | --- | --- |
 | [Bio Links Page](myndaris_bio_links) | Link in bio page for Instagram, TikTok and other profiles, on your own website, with QR code and statistics |
 | [Opening Hours & Holidays](myndaris_business_hours) | Show if you are open now, your weekly hours and your closing dates on your website |
 | [Website Calculator Block](myndaris_calculator) | Price, savings and quantity calculators for your website: your own fields and formulas, live results and quote requests |
+| [Club Members Hub](myndaris_club_members) | Membership management for clubs and associations: members, annual fees, renewals, online join form and membership cards with QR code |
 | [Contact Buttons WhatsApp](myndaris_contact_buttons) | Floating WhatsApp, phone and email buttons for your website, with opening hours |
 | [Cookie Consent Banner](myndaris_cookie_consent) | Cookie banner by category that blocks trackers and embedded content until the visitor accepts |
+| [Automatic Email Control](myndaris_email_control) | See and stop the automatic emails Odoo sends to customers and colleagues, pause them all and log what was stopped |
 | [Free Shipping Bar](myndaris_free_shipping_bar) | Show in the cart how much is left to get free shipping, using the amounts of your delivery methods |
 | [Guest Register Spain](myndaris_guest_register) | Online guest registration for holiday homes and small hotels in Spain: private link, signature, deadlines and register book |
 | [EU Legal Guarantee Notice](myndaris_legal_guarantee_notice) | Show the official EU notice on the legal guarantee and the GARAN label in your online shop |
 | [Lowest Price in 30 Days](myndaris_lowest_price) | Record the online prices and show the lowest price of the last 30 days next to the price reductions |
+| [PDF Logo Size](myndaris_pdf_logo) | Make the company logo bigger or smaller on invoices, quotations, delivery slips and other PDF reports |
+| [Online Petition Page](myndaris_petition) | Collect signatures on your website: goal, counter, sign form, email confirmation and share links |
 | [Website Poll Block](myndaris_poll) | One-question polls for your website: vote, live results with bars, own page and embed code |
+| [Embed Product Cards](myndaris_product_embed) | Show your shop products on blogs, partner and press websites with an embed code: live price, stock and link |
+| [Product Finder Quiz](myndaris_product_quiz) | Guided selling quiz for your eCommerce: a few questions and each visitor gets the products that suit them |
+| [Recipe Pages](myndaris_recipes) | Recipes on your website: servings calculator, cooking mode, print and Google recipe data |
 | [Shop Holiday Mode](myndaris_shop_vacation) | Close your online shop between two dates, or keep selling and tell customers that orders ship when you are back |
 | [Privacy Store Locator](myndaris_store_locator) | Store finder with map, search, near me and opening hours. OpenStreetMap: no Google, no API key |
+| [Vehicle Rental Desk](myndaris_vehicle_rental) | Car rental, van and motorbike rental: planning, rates, contract signed on screen, check-out and return with photos, deposit and invoice |
 | [Withdrawal Button](myndaris_withdrawal_button) | Let online customers withdraw from a contract in two steps, with an email acknowledgement |
 | [Auto Workshop Desk](myndaris_workshop) | Car and motorbike repair shop: vehicle reception with photos, job orders, estimates accepted online, deposit receipt, warranty and reminders |
 

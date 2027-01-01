@@ -1,0 +1,6 @@
+id,name,model_id,group_id/id,operation,domain
+email_app_admin,Automatic Email Control: apps,myndaris.email.app,base.group_system,r,
+email_rule_admin,Automatic Email Control: emails,myndaris.email.rule,base.group_system,ru,
+email_stopped_admin,Automatic Email Control: stopped emails,myndaris.email.stopped,base.group_system,rd,
+email_pause_admin,Automatic Email Control: pause,myndaris.email.pause,base.group_system,crud,
+email_stopped_company,Automatic Email Control: stopped emails of the allowed companies,myndaris.email.stopped,,crud,"[('company_id', 'in', company_ids + [False])]"

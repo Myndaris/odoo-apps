@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.myndaris.pdf.logo</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="base_setup.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//setting[@id='document_layout_setting']/div[hasclass('content-group')]" position="inside">
+                <div class="row mt16" id="myndaris_pdf_logo_settings">
+                    <label for="myndaris_logo_size" class="col-lg-5 o_light_label"/>
+                    <field name="myndaris_logo_size" class="col-lg-7"/>
+                </div>
+                <div class="row" invisible="myndaris_logo_size != 'custom'">
+                    <label for="myndaris_logo_height" string="Max. height (mm)" class="col-lg-5 o_light_label"/>
+                    <field name="myndaris_logo_height" class="col-lg-7"/>
+                </div>
+                <div class="row" invisible="myndaris_logo_size != 'custom'">
+                    <label for="myndaris_logo_width" string="Max. width (mm)" class="col-lg-5 o_light_label"/>
+                    <field name="myndaris_logo_width" class="col-lg-7"/>
+                </div>
+                <field name="myndaris_logo_has_sides" invisible="1"/>
+                <div class="row" invisible="not myndaris_logo_has_sides">
+                    <label for="myndaris_logo_side" class="col-lg-5 o_light_label"/>
+                    <field name="myndaris_logo_side" class="col-lg-7"/>
+                </div>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

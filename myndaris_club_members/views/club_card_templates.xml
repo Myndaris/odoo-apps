@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Light page of its own: the addresses of these pages are private, so the scripts and the analytics
+         of the website must not load, nor its styles, which may import fonts from other websites.
+         Needs: page_title, club -->
+    <template id="card_layout" name="Club Members: Card Page">
+        <t t-set="html_data" t-value="{'lang': lang.replace('_', '-')}"/>
+        <t t-set="title" t-value="'%s | %s' % (page_title, club.name)"/>
+        <t t-set="x_icon" t-value="website.image_url(website, 'favicon')"/>
+        <t t-set="body_classname" t-value="'o_myndaris_club_page'"/>
+        <t t-set="head">
+            <meta name="viewport" content="width=device-width, initial-scale=1"/>
+            <meta name="robots" content="noindex, nofollow"/>
+            <meta name="referrer" content="no-referrer"/>
+            <t t-call-assets="myndaris_club_members.assets_card" t-js="false"/>
+        </t>
+        <t t-call="web.layout">
+            <main class="o_myndaris_club_main">
+                <t t-out="0"/>
+            </main>
+        </t>
+    </template>
+
+    <template id="club_logo" name="Club Members: Logo">
+        <img t-if="club.partner_id.image_512" class="o_myndaris_club_logo" t-att-src="image_data_uri(club.partner_id.image_512)" t-att-alt="club.name"/>
+        <strong t-else="" class="fs-4" t-out="club.name"/>
+    </template>
+
+    <!-- The card on the phone of the member -->
+    <template id="card_page" name="Club Members: Card">
+        <t t-set="page_title">Membership card</t>
+        <t t-call="myndaris_club_members.card_layout">
+            <article class="o_myndaris_club_card" t-attf-style="--club-color: {{card['background']}}; --club-text: {{card['color']}};">
+                <header>
+                    <t t-call="myndaris_club_members.club_logo"/>
+                    <span class="o_myndaris_club_type" t-out="member.type_id.name"/>
+                </header>
+                <div class="o_myndaris_club_person">
+                    <img t-if="member.partner_id.image_256" t-att-src="image_data_uri(member.partner_id.image_256)" alt=""/>
+                    <div>
+                        <h1 t-out="member.name"/>
+                        <p>Member No. <strong t-out="member.number"/><br/>Member since <t t-out="member._get_first_year()"/></p>
+                    </div>
+                </div>
+                <img class="o_myndaris_club_qr" t-att-src="member._get_qr_image()" alt="QR code to check this card"/>
+                <footer>
+                    <t t-if="card['valid_until']">Valid until <strong t-out="card['valid_until']" t-options="{'widget': 'date'}"/></t>
+                    <strong t-elif="card['is_valid']">Life membership</strong>
+                    <strong t-else="">Not valid today</strong>
+                </footer>
+            </article>
+            <p t-if="not card['is_valid']" class="alert alert-warning mt-3 mb-0" role="status">There is no paid fee for today. Contact the club to bring your membership up to date.</p>
+            <p t-elif="card['state'] == 'pending'" class="alert alert-info mt-3 mb-0" role="status">Your fee has not been paid yet. The card is valid until the last day to pay it.</p>
+            <p class="text-center mt-3 mb-0">
+                <a class="btn btn-secondary" t-attf-href="/club-membership/card/{{token}}/pdf">Download to print</a>
+            </p>
+        </t>
+    </template>
+
+    <!-- What the QR code opens. Only the minimum, except for the staff of the club -->
+    <template id="check_page" name="Club Members: Check a Card">
+        <t t-set="page_title">Check a card</t>
+        <t t-call="myndaris_club_members.card_layout">
+            <div class="text-center mb-3">
+                <t t-call="myndaris_club_members.club_logo"/>
+            </div>
+            <article t-attf-class="o_myndaris_club_check {{'o_valid' if card['is_valid'] else 'o_not_valid'}}" role="status">
+                <svg viewBox="0 0 64 64" width="96" height="96" aria-hidden="true">
+                    <circle cx="32" cy="32" r="30"/>
+                    <path t-if="card['is_valid']" d="M18 33l10 10 19-21"/>
+                    <path t-else="" d="M21 21l22 22M43 21L21 43"/>
+                </svg>
+                <h1><t t-if="card['is_valid']">Valid today</t><t t-else="">Not valid today</t></h1>
+                <p class="mb-0" t-out="checked_at"/>
+            </article>
+            <dl class="o_myndaris_club_data">
+                <t t-if="is_staff">
+                    <div t-if="member.partner_id.image_256" class="text-center mb-3">
+                        <img t-att-src="image_data_uri(member.partner_id.image_256)" class="o_myndaris_club_photo" alt="Photo of the member"/>
+                    </div>
+                    <div><dt>Name</dt><dd t-out="member.name"/></div>
+                    <div><dt>Member No.</dt><dd t-out="member.number"/></div>
+                    <div><dt>Membership type</dt><dd t-out="member.type_id.name"/></div>
+                    <div><dt>Status</dt><dd t-out="state_name"/></div>
+                    <div t-if="card['valid_until']"><dt>Valid until</dt><dd t-out="card['valid_until']" t-options="{'widget': 'date'}"/></div>
+                </t>
+                <t t-else="">
+                    <div><dt>Member No.</dt><dd t-out="member.number"/></div>
+                    <div><dt>Initials</dt><dd t-out="member._get_initials()"/></div>
+                </t>
+            </dl>
+            <p t-if="is_staff" class="text-center mb-0"><a class="btn btn-primary" t-attf-href="/odoo/myndaris.club.member/{{member.id}}">Open the member</a></p>
+            <p t-else="" class="text-center text-muted small mb-0">Compare the number and the initials with the card. <a t-attf-href="/web/login?redirect=/club-membership/check/{{token}}">Staff of the club: sign in to see the member</a></p>
+        </t>
+    </template>
+
+    <!-- The same answer for a wrong address, a replaced card and a former member -->
+    <template id="card_invalid" name="Club Members: Unknown Card">
+        <t t-set="page_title">Unknown card</t>
+        <t t-call="myndaris_club_members.card_layout">
+            <article class="o_myndaris_club_check o_not_valid" role="status">
+                <svg viewBox="0 0 64 64" width="96" height="96" aria-hidden="true"><circle cx="32" cy="32" r="30"/><path d="M21 21l22 22M43 21L21 43"/></svg>
+                <h1>Not valid</h1>
+                <p class="mb-0">This card does not exist or has been replaced by a new one. Ask the club.</p>
+            </article>
+        </t>
+    </template>
+
+</odoo>

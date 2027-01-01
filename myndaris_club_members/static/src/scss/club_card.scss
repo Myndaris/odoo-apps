@@ -1,0 +1,181 @@
+// The borders of Bootstrap use this color, which is set by the styles of the website.
+:root {
+    --o-border-color: #DFE4E8;
+}
+
+.o_myndaris_club_page {
+    min-height: 100vh;
+    // The fonts of the phone: those of the theme would have to be downloaded from another website.
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: #EEF1F3;
+    color: #1F2A2E;
+
+    h1,
+    .btn {
+        font-family: inherit;
+    }
+
+    // The colors of the theme may not have enough contrast on this background.
+    a:not(.btn) {
+        color: #0B4F8A;
+        text-decoration: underline;
+    }
+
+    :focus-visible {
+        outline: 3px solid #0B4F8A;
+        outline-offset: 2px;
+    }
+}
+
+.o_myndaris_club_main {
+    max-width: 420px;
+    margin: 0 auto;
+    padding: 24px 16px;
+}
+
+.o_myndaris_club_logo {
+    max-width: 100%;
+    max-height: 56px;
+    object-fit: contain;
+}
+
+.o_myndaris_club_card,
+.o_myndaris_club_check,
+.o_myndaris_club_data {
+    background: #FFFFFF;
+    border-radius: 20px;
+    box-shadow: 0 8px 28px rgba(31, 42, 46, 0.14);
+    overflow: hidden;
+}
+
+.o_myndaris_club_card {
+    header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 20px 20px 0;
+
+        .o_myndaris_club_logo {
+            max-width: 62%;
+            max-height: 48px;
+        }
+    }
+
+    footer {
+        padding: 16px 20px;
+        background: var(--club-color);
+        color: var(--club-text);
+        text-align: center;
+        font-size: 1.125rem;
+    }
+
+    h1 {
+        margin: 0 0 6px;
+        color: inherit;
+        font-size: 1.5rem;
+        line-height: 1.2;
+        overflow-wrap: anywhere;
+    }
+
+    p {
+        margin: 0;
+    }
+}
+
+.o_myndaris_club_type {
+    flex: none;
+    max-width: 45%;
+    padding: 4px 14px;
+    border-radius: 999px;
+    background: var(--club-color);
+    color: var(--club-text);
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+.o_myndaris_club_person {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 20px 20px 0;
+
+    img {
+        flex: none;
+        width: 84px;
+        height: 100px;
+        border-radius: 12px;
+        object-fit: cover;
+    }
+}
+
+.o_myndaris_club_qr {
+    display: block;
+    width: 80%;
+    max-width: 260px;
+    margin: 12px auto;
+    image-rendering: pixelated;
+}
+
+.o_myndaris_club_check {
+    padding: 28px 20px;
+    text-align: center;
+    color: #FFFFFF;
+
+    &.o_valid {
+        background: #1B7A43;
+    }
+
+    &.o_not_valid {
+        background: #B3261E;
+    }
+
+    h1 {
+        margin: 12px 0 4px;
+        color: inherit;
+        font-size: 2rem;
+    }
+
+    svg {
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 4;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+    }
+}
+
+.o_myndaris_club_data {
+    margin: 16px 0;
+    padding: 16px 20px;
+
+    > div {
+        display: flex;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 6px 0;
+
+        &.text-center {
+            justify-content: center;
+        }
+    }
+
+    dt {
+        font-weight: 400;
+        color: #5A676D;
+    }
+
+    dd {
+        margin: 0;
+        font-weight: 700;
+        text-align: right;
+        overflow-wrap: anywhere;
+    }
+}
+
+.o_myndaris_club_photo {
+    width: 120px;
+    height: 144px;
+    border-radius: 12px;
+    object-fit: cover;
+}
