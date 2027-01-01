@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+
+    <!-- The 14 groups of Annex II of Regulation (EU) No 1169/2011, in the same order
+         (https://eur-lex.europa.eu/eli/reg/2011/1169/oj) -->
+    <record id="allergen_gluten" model="myndaris.food.allergen">
+        <field name="name">Cereals containing gluten</field>
+        <field name="code">gluten</field>
+        <field name="description">Wheat, rye, barley, oats, spelt, khorasan wheat and products made from them</field>
+        <field name="sequence">1</field>
+    </record>
+    <record id="allergen_crustaceans" model="myndaris.food.allergen">
+        <field name="name">Crustaceans</field>
+        <field name="code">crustaceans</field>
+        <field name="description">Prawns, crab, lobster, langoustine and products made from them</field>
+        <field name="sequence">2</field>
+    </record>
+    <record id="allergen_eggs" model="myndaris.food.allergen">
+        <field name="name">Eggs</field>
+        <field name="code">eggs</field>
+        <field name="description">Eggs and products made from them, such as mayonnaise or fresh pasta</field>
+        <field name="sequence">3</field>
+    </record>
+    <record id="allergen_fish" model="myndaris.food.allergen">
+        <field name="name">Fish</field>
+        <field name="code">fish</field>
+        <field name="description">Fish and products made from it, such as stock or anchovy sauce</field>
+        <field name="sequence">4</field>
+    </record>
+    <record id="allergen_peanuts" model="myndaris.food.allergen">
+        <field name="name">Peanuts</field>
+        <field name="code">peanuts</field>
+        <field name="description">Peanuts and products made from them, such as peanut oil or butter</field>
+        <field name="sequence">5</field>
+    </record>
+    <record id="allergen_soybeans" model="myndaris.food.allergen">
+        <field name="name">Soybeans</field>
+        <field name="code">soybeans</field>
+        <field name="description">Soya and products made from it, such as tofu or soy sauce</field>
+        <field name="sequence">6</field>
+    </record>
+    <record id="allergen_milk" model="myndaris.food.allergen">
+        <field name="name">Milk</field>
+        <field name="code">milk</field>
+        <field name="description">Milk and products made from it, including lactose, butter, cheese and cream</field>
+        <field name="sequence">7</field>
+    </record>
+    <record id="allergen_nuts" model="myndaris.food.allergen">
+        <field name="name">Nuts</field>
+        <field name="code">nuts</field>
+        <field name="description">Almonds, hazelnuts, walnuts, cashews, pecans, Brazil nuts, pistachios and macadamia nuts</field>
+        <field name="sequence">8</field>
+    </record>
+    <record id="allergen_celery" model="myndaris.food.allergen">
+        <field name="name">Celery</field>
+        <field name="code">celery</field>
+        <field name="description">Celery, celeriac and products made from them, such as some stock cubes</field>
+        <field name="sequence">9</field>
+    </record>
+    <record id="allergen_mustard" model="myndaris.food.allergen">
+        <field name="name">Mustard</field>
+        <field name="code">mustard</field>
+        <field name="description">Mustard and products made from it, such as sauces and dressings</field>
+        <field name="sequence">10</field>
+    </record>
+    <record id="allergen_sesame" model="myndaris.food.allergen">
+        <field name="name">Sesame seeds</field>
+        <field name="code">sesame</field>
+        <field name="description">Sesame seeds and products made from them, such as tahini or hummus</field>
+        <field name="sequence">11</field>
+    </record>
+    <record id="allergen_sulphites" model="myndaris.food.allergen">
+        <field name="name">Sulphur dioxide and sulphites</field>
+        <field name="code">sulphites</field>
+        <field name="description">More than 10 mg per kilo or litre, for example in wine or dried fruit</field>
+        <field name="sequence">12</field>
+    </record>
+    <record id="allergen_lupin" model="myndaris.food.allergen">
+        <field name="name">Lupin</field>
+        <field name="code">lupin</field>
+        <field name="description">Lupin beans and flour, found in some breads and pasta</field>
+        <field name="sequence">13</field>
+    </record>
+    <record id="allergen_molluscs" model="myndaris.food.allergen">
+        <field name="name">Molluscs</field>
+        <field name="code">molluscs</field>
+        <field name="description">Mussels, clams, squid, octopus, snails and products made from them</field>
+        <field name="sequence">14</field>
+    </record>
+
+    <record id="dish_category_starters" model="myndaris.food.dish.category" forcecreate="False">
+        <field name="name">Starters</field>
+        <field name="sequence">10</field>
+    </record>
+    <record id="dish_category_mains" model="myndaris.food.dish.category" forcecreate="False">
+        <field name="name">Main courses</field>
+        <field name="sequence">20</field>
+    </record>
+    <record id="dish_category_desserts" model="myndaris.food.dish.category" forcecreate="False">
+        <field name="name">Desserts</field>
+        <field name="sequence">30</field>
+    </record>
+    <record id="dish_category_bakery" model="myndaris.food.dish.category" forcecreate="False">
+        <field name="name">Bread and pastries</field>
+        <field name="sequence">40</field>
+    </record>
+    <record id="dish_category_drinks" model="myndaris.food.dish.category" forcecreate="False">
+        <field name="name">Drinks</field>
+        <field name="sequence">50</field>
+    </record>
+
+</odoo>

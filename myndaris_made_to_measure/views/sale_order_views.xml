@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="mtm_sale_order_view_form" model="ir.ui.view">
+        <field name="name">sale.order.form.made.to.measure</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='order_line']" position="before">
+                <field name="mtm_show_measures" invisible="1"/>
+            </xpath>
+            <xpath expr="//field[@name='order_line']/list//field[@name='technical_price_unit']" position="after">
+                <field name="mtm_enabled" column_invisible="True"/>
+                <field name="mtm_width" column_invisible="True"/>
+                <field name="mtm_height" column_invisible="True"/>
+                <field name="mtm_uom" column_invisible="True"/>
+                <field name="mtm_extra_ids" column_invisible="True"/>
+                <field name="mtm_reference" column_invisible="True"/>
+            </xpath>
+            <xpath expr="//field[@name='order_line']/list//field[@name='name']" position="after">
+                <field name="mtm_measures" widget="mtm_line_measures" column_invisible="not parent.mtm_show_measures"/>
+            </xpath>
+            <xpath expr="//field[@name='order_line']/kanban/templates" position="before">
+                <field name="mtm_enabled"/>
+                <field name="mtm_width"/>
+            </xpath>
+            <xpath expr="//field[@name='order_line']/kanban//main" position="inside">
+                <t t-if="record.mtm_enabled.raw_value">
+                    <div t-if="record.mtm_width.raw_value" class="text-muted">
+                        <field name="mtm_measures"/>
+                    </div>
+                    <span t-else="" class="badge text-bg-warning align-self-start mt-1">Measures not entered yet</span>
+                </t>
+            </xpath>
+            <xpath expr="//field[@name='order_line']/form//field[@name='technical_price_unit']" position="after">
+                <field name="mtm_enabled" invisible="1"/>
+                <field name="mtm_width" invisible="1"/>
+                <field name="mtm_height" invisible="1"/>
+                <field name="mtm_uom" invisible="1"/>
+                <field name="mtm_extra_ids" invisible="1"/>
+                <field name="mtm_reference" invisible="1"/>
+                <field name="currency_id" invisible="1"/>
+                <field name="product_no_variant_attribute_value_ids" invisible="1"/>
+            </xpath>
+            <xpath expr="//field[@name='order_line']/form//label[@for='product_uom_qty']" position="before">
+                <field name="mtm_measures" widget="mtm_line_measures" invisible="not mtm_enabled"/>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

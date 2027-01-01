@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <menuitem id="menu_testimonials" name="Testimonials" parent="website.menu_website_configuration" sequence="25" groups="group_testimonial_user"/>
+    <menuitem id="menu_testimonials_inbox" name="Testimonials" parent="menu_testimonials" action="testimonial_action" sequence="10"/>
+    <menuitem id="menu_testimonials_requests" name="Requests" parent="menu_testimonials" action="testimonial_request_action" sequence="20"/>
+    <menuitem id="menu_testimonials_ask" name="Ask for a Testimonial" parent="menu_testimonials" action="testimonial_ask_new_action" sequence="30"/>
+    <menuitem id="menu_testimonials_tags" name="Tags" parent="menu_testimonials" action="testimonial_tag_action" sequence="40" groups="group_testimonial_manager"/>
+
+</odoo>

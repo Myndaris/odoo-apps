@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+
+    <record id="pdf_checkup_rule_company" model="ir.rule">
+        <field name="name">PDF checkup: own companies</field>
+        <field name="model_id" ref="model_myndaris_pdf_checkup"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+
+    <record id="pdf_checkup_line_rule_company" model="ir.rule">
+        <field name="name">PDF checkup results: own companies</field>
+        <field name="model_id" ref="model_myndaris_pdf_checkup_line"/>
+        <field name="domain_force">[('checkup_id.company_id', 'in', company_ids)]</field>
+    </record>
+
+    <record id="pdf_change_rule_company" model="ir.rule">
+        <field name="name">PDF checkup changes: own companies</field>
+        <field name="model_id" ref="model_myndaris_pdf_change"/>
+        <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+    </record>
+
+    <record id="pdf_incident_rule_company" model="ir.rule">
+        <field name="name">Documents without design: own companies</field>
+        <field name="model_id" ref="model_myndaris_pdf_incident"/>
+        <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+    </record>
+
+</odoo>

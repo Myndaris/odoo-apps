@@ -1,6 +1,6 @@
 # Free Odoo apps for websites, online shops and small businesses
 
-22 free modules for the Odoo website, the online shop and small businesses such as clubs, car workshops, holiday homes and vehicle rentals, made by [Myndaris](https://myndaris.com). This branch is for **Odoo 18.0**; there is one branch for each version: `18.0`, `19.0` and `20.0`.
+28 free modules for the Odoo website, the online shop and small businesses such as clubs, car workshops, holiday homes and vehicle rentals, made by [Myndaris](https://myndaris.com). This branch is for **Odoo 18.0**; there is one branch for each version: `18.0`, `19.0` and `20.0`.
 
 | Module | What it does |
 | --- | --- |
@@ -11,10 +11,15 @@
 | [Contact Buttons WhatsApp](myndaris_contact_buttons) | Floating WhatsApp, phone and email buttons for your website, with opening hours |
 | [Cookie Consent Banner](myndaris_cookie_consent) | Cookie banner by category that blocks trackers and embedded content until the visitor accepts |
 | [Automatic Email Control](myndaris_email_control) | See and stop the automatic emails Odoo sends to customers and colleagues, pause them all and log what was stopped |
+| [Food Safety Log](myndaris_food_safety) | HACCP records for restaurants and food shops: temperature log, cleaning schedule, goods reception, allergens and monthly PDF |
+| [Form Inbox & Auto Reply](myndaris_form_inbox) | Inbox for website contact form messages, with automatic reply to the visitor, team alerts and Excel export |
 | [Free Shipping Bar](myndaris_free_shipping_bar) | Show in the cart how much is left to get free shipping, using the amounts of your delivery methods |
 | [Guest Register Spain](myndaris_guest_register) | Online guest registration for holiday homes and small hotels in Spain: private link, signature, deadlines and register book |
 | [EU Legal Guarantee Notice](myndaris_legal_guarantee_notice) | Show the official EU notice on the legal guarantee and the GARAN label in your online shop |
 | [Lowest Price in 30 Days](myndaris_lowest_price) | Record the online prices and show the lowest price of the last 30 days next to the price reductions |
+| [Made-to-Measure Quotes](myndaris_made_to_measure) | Price by width and height: price table, square metre or linear metre, with extras, in quotations and online shop. For curtains, blinds, awnings, windows and glass |
+| [Mailing Rest Period](myndaris_mailing_rest) | Email frequency cap: no more than N mass mailings every X days per person, with exceptions and a later sending |
+| [PDF Print Checkup](myndaris_pdf_checkup) | Find out why invoices and quotations print without design, blank or slowly: wkhtmltopdf, report.url, styles and paper checked in one click |
 | [PDF Logo Size](myndaris_pdf_logo) | Make the company logo bigger or smaller on invoices, quotations, delivery slips and other PDF reports |
 | [Online Petition Page](myndaris_petition) | Collect signatures on your website: goal, counter, sign form, email confirmation and share links |
 | [Website Poll Block](myndaris_poll) | One-question polls for your website: vote, live results with bars, own page and embed code |
@@ -23,6 +28,7 @@
 | [Recipe Pages](myndaris_recipes) | Recipes on your website: servings calculator, cooking mode, print and Google recipe data |
 | [Shop Holiday Mode](myndaris_shop_vacation) | Close your online shop between two dates, or keep selling and tell customers that orders ship when you are back |
 | [Privacy Store Locator](myndaris_store_locator) | Store finder with map, search, near me and opening hours. OpenStreetMap: no Google, no API key |
+| [Testimonial Collector](myndaris_testimonials) | Ask your customers for testimonials with a private link, review them and show them on your website |
 | [Vehicle Rental Desk](myndaris_vehicle_rental) | Car rental, van and motorbike rental: planning, rates, contract signed on screen, check-out and return with photos, deposit and invoice |
 | [Withdrawal Button](myndaris_withdrawal_button) | Let online customers withdraw from a contract in two steps, with an email acknowledgement |
 | [Auto Workshop Desk](myndaris_workshop) | Car and motorbike repair shop: vehicle reception with photos, job orders, estimates accepted online, deposit receipt, warranty and reminders |

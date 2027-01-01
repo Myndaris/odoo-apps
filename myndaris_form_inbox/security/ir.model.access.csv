@@ -1,0 +1,9 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_message_user,Form Inbox: users answer the messages,model_myndaris_form_inbox_message,myndaris_form_inbox.group_user,1,1,0,0
+access_message_manager,Form Inbox: managers can also delete the messages,model_myndaris_form_inbox_message,myndaris_form_inbox.group_manager,1,1,0,1
+access_form_user,Form Inbox: users see the forms,model_myndaris_form_inbox_form,myndaris_form_inbox.group_user,1,0,0,0
+access_form_manager,Form Inbox: managers configure the forms,model_myndaris_form_inbox_form,myndaris_form_inbox.group_manager,1,1,0,1
+access_reply_user,Form Inbox: users see the automatic replies,model_myndaris_form_inbox_reply,myndaris_form_inbox.group_user,1,0,0,0
+access_reply_manager,Form Inbox: managers write the automatic replies,model_myndaris_form_inbox_reply,myndaris_form_inbox.group_manager,1,1,1,1
+access_answer_user,Form Inbox: users reply to the visitors,model_myndaris_form_inbox_answer,myndaris_form_inbox.group_user,1,1,1,1
+access_export_user,Form Inbox: users export the messages,model_myndaris_form_inbox_export,myndaris_form_inbox.group_user,1,1,1,1

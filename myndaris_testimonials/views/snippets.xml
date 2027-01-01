@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- The content is only an example for the list of blocks: the page loads the published testimonials. -->
+    <template id="s_myndaris_testimonials" name="Testimonials">
+        <section class="s_myndaris_testimonials pt48 pb48" data-design="cards" data-tag-ids="[]" data-limit="6" data-order="chosen">
+            <div class="container">
+                <h2 class="text-center mb-4">What our customers say</h2>
+                <div class="o_myndaris_testimonials_slot o_not_editable" contenteditable="false">
+                    <div class="o_myndaris_testimonials_block">
+                        <div class="o_myndaris_testimonials_cards">
+                            <article class="o_myndaris_testimonial rounded">
+                                <p class="mb-2"><span class="o_myndaris_testimonials_stars" style="--o-myndaris-stars: 100%"/></p>
+                                <p>Here you will see what one of your customers has written about you.</p>
+                                <div class="o_myndaris_testimonial_foot"><div class="o_myndaris_testimonial_author"><span class="o_myndaris_testimonial_photo">A</span><div><p class="fw-bold mb-0">A customer</p><p class="small mb-0">Position and company</p></div></div></div>
+                            </article>
+                            <article class="o_myndaris_testimonial rounded">
+                                <p class="mb-2"><span class="o_myndaris_testimonials_stars" style="--o-myndaris-stars: 80%"/></p>
+                                <p>The block takes the published testimonials with the tags that you choose.</p>
+                                <div class="o_myndaris_testimonial_foot"><div class="o_myndaris_testimonial_author"><span class="o_myndaris_testimonial_photo">B</span><div><p class="fw-bold mb-0">Another customer</p><p class="small mb-0">Position and company</p></div></div></div>
+                            </article>
+                            <article class="o_myndaris_testimonial rounded">
+                                <p class="mb-2"><span class="o_myndaris_testimonials_stars" style="--o-myndaris-stars: 100%"/></p>
+                                <p>Choose between cards, wall, slider, large quote and average badge.</p>
+                                <div class="o_myndaris_testimonial_foot"><div class="o_myndaris_testimonial_author"><span class="o_myndaris_testimonial_photo">C</span><div><p class="fw-bold mb-0">One more customer</p><p class="small mb-0">Position and company</p></div></div></div>
+                            </article>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </template>
+
+    <template id="snippets" name="Testimonials Snippet" inherit_id="website.snippets">
+        <xpath expr="//snippets[@id='snippet_structure']/t[@t-snippet='website.s_quotes_carousel']" position="before">
+            <t t-snippet="myndaris_testimonials.s_myndaris_testimonials" string="Collected Testimonials" group="people">
+                <keywords>testimonials, reviews, opinions, customers, quotes, rating, stars, feedback, recommendations</keywords>
+            </t>
+        </xpath>
+        <xpath expr="//snippets[@id='snippet_content']" position="inside">
+            <t t-snippet="myndaris_testimonials.s_myndaris_testimonials" string="Collected Testimonials"
+               t-thumbnail="/myndaris_testimonials/static/src/img/s_myndaris_testimonials.svg"/>
+        </xpath>
+    </template>
+
+    <template id="snippet_options" name="Testimonials Options" inherit_id="website.snippet_options">
+        <!-- Allow dropping the block in a column or in the footer, next to a text. -->
+        <xpath expr="//t[@t-set='so_content_addition_selector']" position="after">
+            <t t-set="so_content_addition_selector" t-valuef="#{so_content_addition_selector}, .s_myndaris_testimonials"/>
+        </xpath>
+        <xpath expr="." position="inside">
+            <div data-selector=".s_myndaris_testimonials">
+                <we-select string="Design" data-attribute-name="design" data-no-preview="true">
+                    <we-button data-select-data-attribute="cards">Cards</we-button>
+                    <we-button data-select-data-attribute="wall">Wall</we-button>
+                    <we-button data-select-data-attribute="slider">Slider</we-button>
+                    <we-button data-select-data-attribute="quote">Large quote</we-button>
+                    <we-button data-select-data-attribute="badge">Average badge</we-button>
+                </we-select>
+                <we-many2many string="Tags" title="Without tags, it shows all the published ones"
+                              data-attribute-name="tagIds" data-select-data-attribute="" data-no-preview="true"
+                              data-model="myndaris.testimonial.tag" data-allow-delete="true" data-fakem2m="true"/>
+                <we-select string="How many" data-attribute-name="limit" data-no-preview="true">
+                    <we-button data-select-data-attribute="3">3</we-button>
+                    <we-button data-select-data-attribute="4">4</we-button>
+                    <we-button data-select-data-attribute="6">6</we-button>
+                    <we-button data-select-data-attribute="9">9</we-button>
+                    <we-button data-select-data-attribute="12">12</we-button>
+                    <we-button data-select-data-attribute="24">24</we-button>
+                </we-select>
+                <we-select string="Order" data-attribute-name="order" data-no-preview="true">
+                    <we-button data-select-data-attribute="chosen">As in Odoo</we-button>
+                    <we-button data-select-data-attribute="newest">Newest first</we-button>
+                </we-select>
+            </div>
+        </xpath>
+    </template>
+
+</odoo>

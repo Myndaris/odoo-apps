@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+
+    <record id="reply_general" model="myndaris.form.inbox.reply">
+        <field name="name">General reply</field>
+        <field name="subject">We have received your message ({reference})</field>
+        <field name="body" type="html">
+            <p>Hello,</p>
+            <p>Thank you for writing to {company}. We have received your message and a person from our team will answer you as soon as possible.</p>
+            <p>If you need to add something, just reply to this e-mail.</p>
+            <p>Best regards,<br/>The {company} team</p>
+        </field>
+    </record>
+
+</odoo>

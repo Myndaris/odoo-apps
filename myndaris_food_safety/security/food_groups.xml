@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="module_category_food_safety" model="ir.module.category">
+        <field name="name">Food Safety</field>
+        <field name="parent_id" ref="base.module_category_services"/>
+    </record>
+
+    <record id="group_food_user" model="res.groups">
+        <field name="name">User</field>
+        <field name="category_id" ref="module_category_food_safety"/>
+        <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+        <field name="comment">Registers temperatures, cleaning, goods and incidents, and corrects their own records.</field>
+    </record>
+
+    <record id="group_food_manager" model="res.groups">
+        <field name="name">Manager</field>
+        <field name="category_id" ref="module_category_food_safety"/>
+        <field name="implied_ids" eval="[(4, ref('group_food_user'))]"/>
+        <field name="users" eval="[(4, ref('base.user_root')), (4, ref('base.user_admin'))]"/>
+        <field name="comment">Also sets up the plan, corrects all the records, closes incidents and publishes the allergen page.</field>
+    </record>
+
+</odoo>

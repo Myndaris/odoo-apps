@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+
+    <record id="sequence_message" model="ir.sequence">
+        <field name="name">Form Message</field>
+        <field name="code">myndaris.form.inbox.message</field>
+        <field name="prefix">MSG-</field>
+        <field name="padding">5</field>
+        <field name="company_id" eval="False"/>
+    </record>
+
+</odoo>

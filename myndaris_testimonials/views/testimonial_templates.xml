@@ -1,0 +1,232 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Page with all the testimonials -->
+    <template id="testimonials" name="Testimonials">
+        <t t-call="website.layout">
+            <div id="wrap" class="o_myndaris_testimonials_page">
+                <div class="oe_structure oe_empty" id="oe_structure_myndaris_testimonials_top"/>
+                <section class="container py-4 py-lg-5">
+                    <div class="d-flex flex-wrap align-items-end justify-content-between gap-3 mb-4">
+                        <div>
+                            <h1>What our customers say</h1>
+                            <p class="lead mb-0">The opinions about our company and our services, just as people wrote them.</p>
+                        </div>
+                        <a t-if="website.myndaris_testimonial_open_form" href="/testimonials/write" class="o_not_editable btn btn-primary">Write your testimonial</a>
+                    </div>
+                    <div class="o_not_editable">
+                        <t t-if="stats['published']">
+                            <t t-if="stats['rated']" t-call="myndaris_testimonials.testimonials_summary"/>
+                            <t t-call="myndaris_testimonials.testimonials_filters"/>
+                            <div t-if="items" class="o_myndaris_testimonials_wall">
+                                <t t-foreach="items" t-as="item">
+                                    <t t-call="myndaris_testimonials.testimonial_card"/>
+                                </t>
+                            </div>
+                            <p t-else="" class="text-center border rounded p-5">There are no testimonials with this filter. <a href="/testimonials">See all of them</a></p>
+                            <div class="d-flex justify-content-center mt-4">
+                                <t t-call="website.pager"/>
+                            </div>
+                        </t>
+                        <div t-else="" class="o_myndaris_testimonials_empty text-center rounded border p-5 my-4">
+                            <i class="o_myndaris_testimonials_icon o_myndaris_testimonials_icon_quote display-4 text-primary" aria-hidden="true"/>
+                            <t t-if="is_testimonial_manager">
+                                <h2 class="h4 mt-3">Ask for your first testimonial</h2>
+                                <p class="text-muted">Choose a contact and send the request by email. What they write appears here when you publish it.</p>
+                                <a class="btn btn-primary" href="/odoo/action-myndaris_testimonials.testimonial_ask_new_action">Ask for a testimonial</a>
+                            </t>
+                            <t t-else="">
+                                <h2 class="h4 mt-3">There are no testimonials yet</h2>
+                                <p class="text-muted mb-0">Our customers' opinions will appear here soon.</p>
+                            </t>
+                        </div>
+                        <t t-call="myndaris_testimonials.testimonials_policy"/>
+                        <t t-call="myndaris_testimonials.credit"/>
+                    </div>
+                </section>
+                <div class="oe_structure oe_empty" id="oe_structure_myndaris_testimonials_bottom"/>
+            </div>
+        </t>
+    </template>
+
+    <template id="stars" name="Testimonials: Stars">
+        <span class="o_myndaris_testimonials_stars" t-attf-style="--o-myndaris-stars: #{stars_value * 20}%"><span class="visually-hidden"><t t-out="stars_value"/> out of 5 stars</span></span>
+    </template>
+
+    <template id="testimonials_summary" name="Testimonials: Average">
+        <div class="o_myndaris_testimonials_summary rounded mb-4 p-4">
+            <div class="text-center">
+                <p class="o_myndaris_testimonials_average mb-1" t-out="stats['average']" t-options="{'widget': 'float', 'precision': 1}"/>
+                <t t-set="stars_value" t-value="stats['average']"/>
+                <p class="h4 mb-1"><t t-call="myndaris_testimonials.stars"/></p>
+                <p class="small mb-0">Testimonials with stars: <t t-out="stats['rated']" t-options="{'widget': 'integer'}"/></p>
+            </div>
+            <ul class="list-unstyled mb-0">
+                <li t-foreach="stats['bars']" t-as="bar">
+                    <a class="o_myndaris_testimonials_bar" rel="nofollow" t-att-href="get_url(stars=bar[0] if str(bar[0]) != rating else False)" t-att-aria-current="'true' if str(bar[0]) == rating else None">
+                        <span class="o_myndaris_testimonials_bar_name"><t t-out="bar[0]"/><i class="o_myndaris_testimonials_icon o_myndaris_testimonials_icon_star ms-1" aria-hidden="true"/><span class="visually-hidden">stars</span></span>
+                        <span class="o_myndaris_testimonials_bar_track"><span t-attf-style="width: #{bar[2]}%"/></span>
+                        <span class="o_myndaris_testimonials_bar_count" t-out="bar[1]" t-options="{'widget': 'integer'}"/>
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </template>
+
+    <template id="testimonials_filters" name="Testimonials: Filters">
+        <div class="d-flex flex-wrap align-items-start justify-content-between gap-3 mb-4">
+            <nav class="d-flex flex-wrap gap-2" aria-label="Filter the testimonials">
+                <t t-if="tags or rating">
+                    <a t-att-href="get_url(tag=False, stars=False)" t-attf-class="btn btn-sm rounded-pill o_myndaris_testimonials_filter #{'' if tag_id or rating else 'active'}" t-att-aria-current="None if tag_id or rating else 'true'">All</a>
+                    <a t-foreach="tags" t-as="tag" t-att-href="get_url(tag=tag[0])" rel="nofollow" t-attf-class="btn btn-sm rounded-pill o_myndaris_testimonials_filter #{'active' if tag[0] == tag_id else ''}" t-att-aria-current="'true' if tag[0] == tag_id else None"><t t-out="tag[1]"/> (<t t-out="tag[2]"/>)</a>
+                    <a t-if="rating" t-att-href="get_url(stars=False)" class="btn btn-sm rounded-pill o_myndaris_testimonials_filter active" aria-current="true" title="Remove the filter"><t t-out="rating"/><i class="o_myndaris_testimonials_icon o_myndaris_testimonials_icon_star mx-1" aria-hidden="true"/><span aria-hidden="true">&#215;</span><span class="visually-hidden">stars. Remove the filter</span></a>
+                </t>
+            </nav>
+            <div t-if="stats['published'] &gt; 1" class="dropdown">
+                <button type="button" class="btn btn-sm dropdown-toggle o_myndaris_testimonials_filter" data-bs-toggle="dropdown" aria-expanded="false">
+                    <t t-if="order == 'newest'">Newest first</t>
+                    <t t-elif="order == 'highest'">More stars first</t>
+                    <t t-elif="order == 'lowest'">Fewer stars first</t>
+                    <t t-else="">In the order we chose</t>
+                </button>
+                <div class="dropdown-menu dropdown-menu-end">
+                    <a t-attf-class="dropdown-item #{'active' if order == 'chosen' else ''}" rel="nofollow" t-att-href="get_url(order=False)">In the order we chose</a>
+                    <a t-attf-class="dropdown-item #{'active' if order == 'newest' else ''}" rel="nofollow" t-att-href="get_url(order='newest')">Newest first</a>
+                    <a t-attf-class="dropdown-item #{'active' if order == 'highest' else ''}" rel="nofollow" t-att-href="get_url(order='highest')">More stars first</a>
+                    <a t-attf-class="dropdown-item #{'active' if order == 'lowest' else ''}" rel="nofollow" t-att-href="get_url(order='lowest')">Fewer stars first</a>
+                </div>
+            </div>
+        </div>
+    </template>
+
+    <!-- One testimonial. "item" comes from _get_public_values() -->
+    <template id="testimonial_card" name="Testimonial Card">
+        <article class="o_myndaris_testimonial rounded">
+            <p t-if="item['rating']" class="mb-2">
+                <t t-set="stars_value" t-value="item['rating']"/>
+                <t t-call="myndaris_testimonials.stars"/>
+            </p>
+            <t t-call="myndaris_testimonials.testimonial_text"/>
+            <div class="o_myndaris_testimonial_foot">
+                <t t-call="myndaris_testimonials.testimonial_author"/>
+                <div t-if="item['answer']" class="o_myndaris_testimonial_answer rounded small">
+                    <p class="fw-bold mb-1">Answer from <t t-out="item['answer_by']"/></p>
+                    <p class="o_myndaris_testimonial_lines mb-0" t-out="item['answer']"/>
+                </div>
+            </div>
+        </article>
+    </template>
+
+    <template id="testimonial_text" name="Testimonial: Text">
+        <blockquote class="fst-normal border-0 p-0 mb-3">
+            <p class="o_myndaris_testimonial_text o_myndaris_testimonial_lines mb-0" t-att-lang="item['text_lang']" t-out="item['text']"/>
+            <button type="button" class="o_myndaris_testimonial_more btn btn-link btn-sm p-0" aria-expanded="false" hidden="hidden">Read more</button>
+            <details t-if="item['original']" class="small mt-2">
+                <summary>
+                    <t t-if="item['translated_from']">Translated by us. See the original (<t t-out="item['translated_from']"/>)</t>
+                    <t t-else="">Shortened by us. Read all the text</t>
+                </summary>
+                <p class="o_myndaris_testimonial_lines mt-2 mb-0" t-att-lang="item['original_lang']" t-out="item['original']"/>
+            </details>
+        </blockquote>
+    </template>
+
+    <template id="testimonial_author" name="Testimonial: Author">
+        <div class="o_myndaris_testimonial_author">
+            <img t-if="item['photo_url']" class="o_myndaris_testimonial_photo" t-att-src="item['photo_url']" alt="" loading="lazy" width="48" height="48"/>
+            <span t-else="" class="o_myndaris_testimonial_photo" aria-hidden="true" t-out="item['initials']"/>
+            <div>
+                <p class="fw-bold mb-0" t-out="item['name']"/>
+                <p t-if="item['detail']" class="small mb-0" t-out="item['detail']"/>
+                <p class="o_myndaris_testimonial_origin small mb-0">
+                    <span t-if="item['is_verified']" class="o_myndaris_testimonial_verified"><i class="o_myndaris_testimonials_icon o_myndaris_testimonials_icon_verified me-1" aria-hidden="true"/>Verified customer</span>
+                    <span t-elif="item['origin'] == 'form'">From our website form</span>
+                    <span t-elif="item['origin'] == 'request'">By invitation</span>
+                    <span t-elif="item['source']">Source: <a t-if="item['source_url']" t-att-href="item['source_url']" target="_blank" rel="nofollow noopener" t-out="item['source']"/><t t-else="" t-out="item['source']"/></span>
+                    <span t-if="item['date']" t-out="item['date']" t-options="{'widget': 'date', 'format': 'medium'}"/>
+                </p>
+            </div>
+        </div>
+    </template>
+
+    <!-- Directive 2005/29/EC, article 7(6): who shows opinions of consumers has to say whether and how it checks that
+         they come from people who have used or bought the product or the service (EUR-Lex, CELEX 32005L0029, in its
+         consolidated text).
+         The company adds its own text in the settings, but this one always says what the module does. -->
+    <template id="testimonials_policy" name="Testimonials: How They Are Checked">
+        <section id="how-we-check" class="o_myndaris_testimonials_policy border-top mt-5 pt-4 small">
+            <h2 class="h5">How we check the testimonials</h2>
+            <ul class="mb-3">
+                <li><strong>Verified customer:</strong> we sent a private link to somebody who had bought from us or had hired us, and the testimonial was written with that link.</li>
+                <li t-if="'request' in stats['origins']"><strong>By invitation:</strong> we sent a private link to this person, but we have not checked that they are a customer.</li>
+                <li t-if="'form' in stats['origins'] or website.myndaris_testimonial_open_form"><strong>From our website form:</strong> anybody can write one. We read it before publishing it, but we have not checked that the author is a customer.</li>
+                <li t-if="'manual' in stats['origins']"><strong>Source:</strong> we received it in another way and we have copied it here. We say where it comes from and its date.</li>
+                <li>We read all of them before publishing them, and we publish the good and the bad ones. We only leave out the ones with insults or discriminatory language, personal data of other people, advertising or illegal content, and the ones that are not about us or are not a real experience.</li>
+                <li>We do not change what people write. If we shorten or translate a text, we say so and the original can be read next to it. The authors can change or withdraw their testimonial whenever they want.</li>
+            </ul>
+            <p t-if="stats['published'] or stats['hidden'] or stats['withdrawn'] or stats['waiting']" class="mb-2">
+                At this moment: <strong>published: <t t-out="stats['published']"/></strong>,
+                <strong>hidden for breaking these rules: <t t-out="stats['hidden']"/></strong>,
+                <t t-if="stats['withdrawn']"><strong>withdrawn by us because their authors asked us to: <t t-out="stats['withdrawn']"/></strong>,</t>
+                <strong>waiting for our review: <t t-out="stats['waiting']"/></strong>.
+                <t t-if="stats['rated']">The average counts all the published ones that have stars.</t>
+            </p>
+            <p t-if="website.myndaris_testimonial_policy_note" class="o_myndaris_testimonial_lines mb-2" t-out="website.myndaris_testimonial_policy_note"/>
+            <p class="mb-0">These are opinions about our company and its services.</p>
+        </section>
+    </template>
+
+    <template id="credit" name="Testimonials: Credit Line">
+        <p t-if="website.myndaris_testimonial_credit" class="o_not_editable small text-muted text-center mt-5 mb-0" t-translation="off"><a class="text-reset" href="https://myndaris.com/" target="_blank" rel="nofollow noopener">Powered by Myndaris</a></p>
+    </template>
+
+    <!-- Content of the block of the website editor -->
+    <template id="testimonials_block" name="Testimonials: Block">
+        <div t-if="show_help" class="o_myndaris_testimonials_empty text-center rounded border p-4">
+            <p class="fw-bold mb-1">Your testimonials will appear here</p>
+            <p class="mb-2">There is nothing published for this block yet. Visitors do not see it until then.</p>
+            <a class="btn btn-sm btn-primary" href="/odoo/action-myndaris_testimonials.testimonial_action" target="_blank">Open the testimonials</a>
+        </div>
+        <div t-elif="not is_empty" t-attf-class="o_myndaris_testimonials_block o_myndaris_testimonials_#{design}_design">
+            <div t-if="design == 'cards'" class="o_myndaris_testimonials_cards">
+                <t t-foreach="items" t-as="item"><t t-call="myndaris_testimonials.testimonial_card"/></t>
+            </div>
+            <div t-elif="design == 'wall'" class="o_myndaris_testimonials_wall">
+                <t t-foreach="items" t-as="item"><t t-call="myndaris_testimonials.testimonial_card"/></t>
+            </div>
+            <div t-elif="design == 'slider'" class="o_myndaris_testimonials_slider">
+                <div class="o_myndaris_testimonials_track" tabindex="0" role="group" aria-label="Testimonials">
+                    <t t-foreach="items" t-as="item"><t t-call="myndaris_testimonials.testimonial_card"/></t>
+                </div>
+                <div class="o_myndaris_testimonials_arrows" hidden="hidden">
+                    <button type="button" class="btn btn-outline-primary rounded-circle" data-step="-1" aria-label="Previous"><i class="o_myndaris_testimonials_icon o_myndaris_testimonials_icon_arrow o_myndaris_testimonials_icon_back" aria-hidden="true"/></button>
+                    <button type="button" class="btn btn-outline-primary rounded-circle" data-step="1" aria-label="Next"><i class="o_myndaris_testimonials_icon o_myndaris_testimonials_icon_arrow" aria-hidden="true"/></button>
+                </div>
+            </div>
+            <t t-elif="design == 'quote'">
+                <div t-foreach="items" t-as="item" class="o_myndaris_testimonials_quote text-center">
+                    <i class="o_myndaris_testimonials_icon o_myndaris_testimonials_icon_quote" aria-hidden="true"/>
+                    <t t-call="myndaris_testimonials.testimonial_text"/>
+                    <p t-if="item['rating']" class="mb-3">
+                        <t t-set="stars_value" t-value="item['rating']"/>
+                        <t t-call="myndaris_testimonials.stars"/>
+                    </p>
+                    <t t-call="myndaris_testimonials.testimonial_author"/>
+                </div>
+            </t>
+            <p t-if="design == 'badge'" class="o_myndaris_testimonials_badge rounded-pill mb-0">
+                <t t-if="stats['rated']">
+                    <strong class="o_myndaris_testimonials_badge_number" t-out="stats['average']" t-options="{'widget': 'float', 'precision': 1}"/>
+                    <t t-set="stars_value" t-value="stats['average']"/>
+                    <t t-call="myndaris_testimonials.stars"/>
+                </t>
+                <a href="/testimonials">Testimonials: <t t-out="stats['published']" t-options="{'widget': 'integer'}"/></a>
+            </p>
+            <p t-else="" class="o_myndaris_testimonials_more small text-center mt-4 mb-0">
+                <t t-if="stats['rated']">Average: <strong><t t-out="stats['average']" t-options="{'widget': 'float', 'precision': 1}"/> out of 5</strong> (testimonials with stars: <t t-out="stats['rated']" t-options="{'widget': 'integer'}"/>). </t>
+                <a href="/testimonials">See all and how we check them</a>
+            </p>
+        </div>
+    </template>
+
+</odoo>

@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.myndaris.testimonials</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="website.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//block[@id='website_email_marketing']" position="after">
+                <block title="Testimonials" id="myndaris_testimonial_settings" invisible="not website_id">
+                    <setting id="myndaris_testimonial_message_setting" help="The first text of the email to ask for a testimonial. You can change it each time.">
+                        <field name="myndaris_testimonial_message" class="w-100" placeholder="Empty: a short text that thanks the customer and asks how it went"/>
+                        <div class="mt-3">
+                            <label for="myndaris_testimonial_reminder_days" class="o_light_label me-2"/>
+                            <field name="myndaris_testimonial_reminder_days" class="oe_inline o_field_integer" style="max-width: 4rem"/>
+                            <div class="text-muted">Only one reminder is sent. 0 for none.</div>
+                        </div>
+                    </setting>
+                    <setting id="myndaris_testimonial_question_setting" help="Shown next to the text box. A concrete question gets more useful answers.">
+                        <field name="myndaris_testimonial_question" class="w-100" placeholder="What did you need, and how did we help you?"/>
+                        <div class="mt-3">
+                            <label for="myndaris_testimonial_privacy_url" class="o_light_label me-2"/>
+                            <field name="myndaris_testimonial_privacy_url" placeholder="e.g. /privacy"/>
+                        </div>
+                    </setting>
+                    <setting id="myndaris_testimonial_open_form_setting" help="Any visitor can write one in /testimonials/write. You always review them before publishing them.">
+                        <field name="myndaris_testimonial_open_form"/>
+                        <div class="mt-3" invisible="not myndaris_testimonial_open_form">
+                            <label for="myndaris_testimonial_hour_limit" class="o_light_label me-2"/>
+                            <field name="myndaris_testimonial_hour_limit" class="oe_inline" style="max-width: 4rem"/>
+                            <div class="text-muted">Protects you from abuse. The captcha of Odoo is also used if it is active.</div>
+                        </div>
+                    </setting>
+                    <setting id="myndaris_testimonial_user_setting" help="Receives an activity for each new testimonial. Empty: the person who asked for it or, if they cannot review it, somebody who can.">
+                        <field name="myndaris_testimonial_user_id"/>
+                    </setting>
+                    <setting id="myndaris_testimonial_policy_setting" help="The page /testimonials already explains how they are checked. Add here what you want to say. If you give something in exchange, such as a discount, you have to say it.">
+                        <field name="myndaris_testimonial_policy_note" class="w-100" placeholder="e.g. Every month we raffle a gift voucher among those who write one, good or bad"/>
+                    </setting>
+                    <setting id="myndaris_testimonial_retention_setting" help="After these months, the requests without answer and the testimonials that are not published are deleted. Of the hidden ones, only an anonymous record is kept to count them. 0 to keep everything.">
+                        <field name="myndaris_testimonial_retention_months"/>
+                    </setting>
+                    <setting id="myndaris_testimonial_credit_setting" help="Optional. It is a small text at the end of the page /testimonials and of the form.">
+                        <field name="myndaris_testimonial_credit"/>
+                    </setting>
+                </block>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

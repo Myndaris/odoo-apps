@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+
+    <record id="rule_food_site_company" model="ir.rule">
+        <field name="name">Food Safety Premises: multi-company</field>
+        <field name="model_id" ref="model_myndaris_food_site"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_food_staff_company" model="ir.rule">
+        <field name="name">Food Safety Staff: multi-company</field>
+        <field name="model_id" ref="model_myndaris_food_staff"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_food_equipment_company" model="ir.rule">
+        <field name="name">Food Safety Equipment: multi-company</field>
+        <field name="model_id" ref="model_myndaris_food_equipment"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_food_area_company" model="ir.rule">
+        <field name="name">Food Safety Areas: multi-company</field>
+        <field name="model_id" ref="model_myndaris_food_area"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_food_task_company" model="ir.rule">
+        <field name="name">Food Safety Cleaning tasks: multi-company</field>
+        <field name="model_id" ref="model_myndaris_food_task"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_food_goods_type_company" model="ir.rule">
+        <field name="name">Food Safety Goods types: multi-company</field>
+        <field name="model_id" ref="model_myndaris_food_goods_type"/>
+        <field name="domain_force">[('company_id', 'in', company_ids + [False])]</field>
+    </record>
+    <record id="rule_food_closure_company" model="ir.rule">
+        <field name="name">Food Safety Closed dates: multi-company</field>
+        <field name="model_id" ref="model_myndaris_food_closure"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_food_correction_company" model="ir.rule">
+        <field name="name">Food Safety Corrections: multi-company</field>
+        <field name="model_id" ref="model_myndaris_food_correction"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_food_reading_company" model="ir.rule">
+        <field name="name">Food Safety Temperatures: multi-company</field>
+        <field name="model_id" ref="model_myndaris_food_reading"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_food_cleaning_company" model="ir.rule">
+        <field name="name">Food Safety Cleaning: multi-company</field>
+        <field name="model_id" ref="model_myndaris_food_cleaning"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_food_reception_company" model="ir.rule">
+        <field name="name">Food Safety Goods reception: multi-company</field>
+        <field name="model_id" ref="model_myndaris_food_reception"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_food_incident_company" model="ir.rule">
+        <field name="name">Food Safety Incidents: multi-company</field>
+        <field name="model_id" ref="model_myndaris_food_incident"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_food_dish_category_company" model="ir.rule">
+        <field name="name">Food Safety Dish categories: multi-company</field>
+        <field name="model_id" ref="model_myndaris_food_dish_category"/>
+        <field name="domain_force">[('company_id', 'in', company_ids + [False])]</field>
+    </record>
+    <record id="rule_food_dish_company" model="ir.rule">
+        <field name="name">Food Safety Dishes: multi-company</field>
+        <field name="model_id" ref="model_myndaris_food_dish"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+
+    <!-- The users correct their own records; the managers, all of them -->
+    <record id="rule_food_reading_own" model="ir.rule">
+        <field name="name">Food Safety Temperatures: users correct their own records</field>
+        <field name="model_id" ref="model_myndaris_food_reading"/>
+        <field name="domain_force">[('user_id', '=', user.id)]</field>
+        <field name="groups" eval="[(4, ref('group_food_user'))]"/>
+        <field name="perm_read" eval="False"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+    <record id="rule_food_reading_all" model="ir.rule">
+        <field name="name">Food Safety Temperatures: managers correct all the records</field>
+        <field name="model_id" ref="model_myndaris_food_reading"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('group_food_manager'))]"/>
+    </record>
+    <record id="rule_food_cleaning_own" model="ir.rule">
+        <field name="name">Food Safety Cleaning: users correct their own records</field>
+        <field name="model_id" ref="model_myndaris_food_cleaning"/>
+        <field name="domain_force">[('user_id', '=', user.id)]</field>
+        <field name="groups" eval="[(4, ref('group_food_user'))]"/>
+        <field name="perm_read" eval="False"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+    <record id="rule_food_cleaning_all" model="ir.rule">
+        <field name="name">Food Safety Cleaning: managers correct all the records</field>
+        <field name="model_id" ref="model_myndaris_food_cleaning"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('group_food_manager'))]"/>
+    </record>
+    <record id="rule_food_reception_own" model="ir.rule">
+        <field name="name">Food Safety Goods reception: users correct their own records</field>
+        <field name="model_id" ref="model_myndaris_food_reception"/>
+        <field name="domain_force">[('user_id', '=', user.id)]</field>
+        <field name="groups" eval="[(4, ref('group_food_user'))]"/>
+        <field name="perm_read" eval="False"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+    <record id="rule_food_reception_all" model="ir.rule">
+        <field name="name">Food Safety Goods reception: managers correct all the records</field>
+        <field name="model_id" ref="model_myndaris_food_reception"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('group_food_manager'))]"/>
+    </record>
+
+</odoo>

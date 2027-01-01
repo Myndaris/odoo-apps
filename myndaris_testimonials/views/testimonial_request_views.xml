@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="testimonial_request_view_list" model="ir.ui.view">
+        <field name="name">myndaris.testimonial.request.list</field>
+        <field name="model">myndaris.testimonial.request</field>
+        <field name="arch" type="xml">
+            <list create="0" decoration-danger="mail_error">
+                <field name="create_date" string="Asked On" widget="datetime" options="{'show_time': false}"/>
+                <field name="display_name" string="Contact"/>
+                <field name="email" optional="show"/>
+                <field name="create_uid" string="Asked By" widget="many2one_avatar_user" optional="show"/>
+                <field name="tag_ids" widget="many2many_tags" options="{'color_field': 'color'}" optional="show"/>
+                <field name="customer_proof" optional="hide"/>
+                <field name="reminder_date" optional="show"/>
+                <field name="reminded_on" widget="datetime" options="{'show_time': false}" optional="hide"/>
+                <field name="website_id" groups="website.group_multi_website" optional="hide"/>
+                <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+                <field name="mail_error" optional="hide"/>
+                <field name="state" widget="badge" decoration-success="state == 'answered'" decoration-info="state == 'sent'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="testimonial_request_view_form" model="ir.ui.view">
+        <field name="name">myndaris.testimonial.request.form</field>
+        <field name="model">myndaris.testimonial.request</field>
+        <field name="arch" type="xml">
+            <form string="Testimonial Request" create="0" edit="0">
+                <header>
+                    <button name="action_send_again" type="object" string="Try to send it again" class="btn-primary" invisible="not mail_error"/>
+                    <button name="action_stop_reminder" type="object" string="Do not send the reminder" invisible="state != 'sent' or not reminder_date or reminded_on"/>
+                    <field name="state" widget="statusbar" statusbar_visible="sent,answered"/>
+                </header>
+                <div class="alert alert-danger mb-0" role="alert" invisible="not mail_error">
+                    The email could not be sent: <field name="mail_error"/>
+                </div>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_open_testimonial" type="object" class="oe_stat_button" icon="fa-star" invisible="not testimonial_ids">
+                            <div class="o_stat_info"><span class="o_stat_text">Testimonial</span></div>
+                        </button>
+                        <button name="action_open_source" type="object" class="oe_stat_button" icon="fa-file-text-o" invisible="not source_id">
+                            <div class="o_stat_info"><span class="o_stat_text">Document</span></div>
+                        </button>
+                    </div>
+                    <div class="oe_title"><h1><field name="display_name"/></h1></div>
+                    <group>
+                        <group>
+                            <field name="partner_id"/>
+                            <field name="email"/>
+                            <field name="create_date" string="Asked On"/>
+                            <field name="create_uid" string="Asked By" widget="many2one_avatar_user"/>
+                            <field name="tag_ids" widget="many2many_tags" options="{'color_field': 'color'}"/>
+                            <field name="website_id" groups="website.group_multi_website"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                        <group>
+                            <field name="customer_proof"/>
+                            <field name="customer_document" invisible="not customer_document"/>
+                            <field name="reminder_date" invisible="reminded_on or not reminder_date"/>
+                            <field name="reminded_on" invisible="not reminded_on"/>
+                        </group>
+                    </group>
+                    <separator string="Email"/>
+                    <group>
+                        <field name="subject"/>
+                        <field name="message"/>
+                    </group>
+                    <p class="text-muted">The link of this email is private: only the person who receives it can write, change or withdraw the testimonial. That is why it is not shown here.</p>
+                    <field name="testimonial_ids" invisible="1"/>
+                    <field name="source_model" invisible="1"/>
+                    <field name="source_id" invisible="1"/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="testimonial_request_view_search" model="ir.ui.view">
+        <field name="name">myndaris.testimonial.request.search</field>
+        <field name="model">myndaris.testimonial.request</field>
+        <field name="arch" type="xml">
+            <search string="Testimonial Requests">
+                <field name="partner_id"/>
+                <field name="email"/>
+                <field name="tag_ids"/>
+                <filter name="sent" string="Waiting for an Answer" domain="[('state', '=', 'sent')]"/>
+                <filter name="answered" string="Answered" domain="[('state', '=', 'answered')]"/>
+                <filter name="declined" string="Do Not Want to Answer" domain="[('state', '=', 'declined')]"/>
+                <separator/>
+                <filter name="mine" string="Asked by Me" domain="[('create_uid', '=', uid)]"/>
+                <separator/>
+                <filter name="filter_date" string="Asked On" date="create_date"/>
+                <group expand="0" string="Group By">
+                    <filter name="group_by_state" string="Status" context="{'group_by': 'state'}"/>
+                    <filter name="group_by_user" string="Asked By" context="{'group_by': 'create_uid'}"/>
+                    <filter name="group_by_month" string="Month" context="{'group_by': 'create_date:month'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="testimonial_request_action" model="ir.actions.act_window">
+        <field name="name">Testimonial Requests</field>
+        <field name="res_model">myndaris.testimonial.request</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Ask for your first testimonial</p>
+            <p>Open a contact, an order, a customer invoice or a project and choose Actions &gt; Ask for a testimonial. Here you will see who has answered.</p>
+        </field>
+    </record>
+
+</odoo>

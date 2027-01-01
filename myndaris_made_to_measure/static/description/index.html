@@ -1,0 +1,61 @@
+<section style="max-width: 880px; margin: 0 auto; padding: 32px 16px; font-family: Arial, Helvetica, sans-serif; color: #2b2b2b; line-height: 1.6;">
+    <img src="banner.png" alt="Made-to-Measure Quotes for Odoo: price by width and height in quotations and online shop" style="display: block; width: 100%; height: auto; margin: 0 0 24px 0;"/>
+    <h1 style="font-size: 30px; margin: 0 0 8px 0;">Made-to-Measure Quotes for Odoo Sales and eCommerce</h1>
+    <p style="font-size: 17px; margin: 0 0 24px 0;">Price by width and height for curtains, blinds, awnings, windows, glass, tables and signs: write the measures and the price appears at once, in your quotations and in your online shop.</p>
+
+    <h2 style="font-size: 22px; margin: 24px 0 8px 0;">What it does</h2>
+    <ul style="padding-left: 20px;">
+        <li><strong>Price table by width and height.</strong> Copy the price list of your supplier in a spreadsheet, paste it in the product and it is ready. Each size takes the price of the next step of the table, and you can add your markup.</li>
+        <li><strong>Price per square metre or per linear metre</strong>, with a minimum billed area or length and measures rounded up to multiples, as glass is sold.</li>
+        <li><strong>Minimum and maximum sizes</strong> in millimetres, centimetres or metres, and sizes that you do not make left empty in the table.</li>
+        <li><strong>Extras</strong> with a fixed amount, per metre of width, height or perimeter, per square metre or as a percentage: motor, guides, lining, polished edges. Some can be a choice, for example control on the left or on the right.</li>
+        <li><strong>Quotations without a calculator.</strong> When you add the product, a window asks for the measures and shows the price broken down. With one button you save it and enter the next window of the same customer. The measures stay in the line, in the PDF and in the invoice. From a phone, open the line and press <strong>Enter the measures</strong>.</li>
+        <li><strong>Online shop with live prices.</strong> The customer writes the measures on the page of the product, sees the price with taxes as in the rest of your shop and adds it to the cart. Two different sizes are two lines of the cart. The server calculates every price again and refuses the sizes that you do not make.</li>
+        <li><strong>Workshop sheet in PDF</strong> with the measures, a drawing with the proportions, the extras, the quantity and the total area of each piece, without prices.</li>
+        <li>Respects the pricelists, discounts, taxes and currencies of Odoo. English and Spanish are included.</li>
+    </ul>
+
+    <!-- screenshots -->
+    <h2 style="font-size: 22px; margin: 24px 0 8px 0;">Screenshots</h2>
+    <p style="margin: 16px 0 6px 0;">Online shop: the customer enters the measures and sees the price at once.</p>
+    <img src="main_screenshot.jpg" alt="Online shop: the customer enters the measures and sees the price at once" style="display: block; width: 100%; height: auto; border: 1px solid #dddddd;"/>
+    <p style="margin: 16px 0 6px 0;">Quotations: measures, extras and the price broken down in one window.</p>
+    <img src="screenshot_2.jpg" alt="Quotations: measures, extras and the price broken down in one window" style="display: block; width: 100%; height: auto; border: 1px solid #dddddd;"/>
+    <p style="margin: 16px 0 6px 0;">The price table of a product, written by hand or pasted from a spreadsheet.</p>
+    <img src="screenshot_3.jpg" alt="The price table of a product, written by hand or pasted from a spreadsheet" style="display: block; width: 100%; height: auto; border: 1px solid #dddddd;"/>
+    <p style="margin: 16px 0 6px 0;">Each size is its own line of the cart, with its measures and extras.</p>
+    <img src="screenshot_4.jpg" alt="Each size is its own line of the cart, with its measures and extras" style="display: block; width: 100%; height: auto; border: 1px solid #dddddd;"/>
+    <p style="margin: 16px 0 6px 0;">The workshop sheet in PDF, with the measures and extras and without prices.</p>
+    <img src="screenshot_5.jpg" alt="The workshop sheet in PDF, with the measures and extras and without prices" style="display: block; width: 100%; height: auto; border: 1px solid #dddddd;"/>
+    <!-- /screenshots -->
+
+    <h2 style="font-size: 22px; margin: 24px 0 8px 0;">How to configure it</h2>
+    <ol style="padding-left: 20px;">
+        <li>Open a product and tick <strong>Made to Measure</strong>, below its name. The tab with the same name appears.</li>
+        <li>Choose the unit of the measures and how the price is calculated: price table, square metre or linear metre.</li>
+        <li>Paste your table from a spreadsheet, with the widths in the first row and the heights in the first column, or write the price per metre and the minimum and maximum sizes.</li>
+        <li>Add the extras. Extras with the same choice are alternatives, and one of them has to be picked.</li>
+        <li>Press <strong>Try a size</strong> to check the prices before you sell.</li>
+        <li>Print the workshop sheet from the order, in <strong>Print &gt; Workshop Sheet</strong>.</li>
+    </ol>
+
+    <h2 style="font-size: 22px; margin: 24px 0 8px 0;">Good to know</h2>
+    <ul style="padding-left: 20px;">
+        <li>The sales price of these products is filled in by itself with their lowest price, and the shop shows it as "From".</li>
+        <li>In a pricelist, a percentage or a formula applies to the price of the size. A fixed price is taken as the price per square metre or linear metre, and it is ignored in the products with a price table. Rules based on the cost are ignored too, because the cost does not depend on the measures.</li>
+        <li>The extra price of an attribute, for example a color, is added once per piece.</li>
+        <li>A quotation cannot be sent, signed, paid online or confirmed while the measures of one of its products are missing.</li>
+        <li>You can correct the measures until the line is invoiced. When the measures or the extras change, the price is calculated again, even if it was written by hand. The description of the line is also written again, and so it is when only the reference changes.</li>
+        <li>The customer can write a room or a reference for each piece, up to 60 characters. It is saved in the line of the order together with the measures and the extras.</li>
+    </ul>
+
+    <h2 style="font-size: 22px; margin: 24px 0 8px 0;">What it does not do</h2>
+    <ul style="padding-left: 20px;">
+        <li>It does not calculate materials, cuts, stock or the cost of each size, and it does not create manufacturing orders.</li>
+        <li>It does not ask for the measures in the Point of Sale or in the products of a combo.</li>
+        <li>In the shop, a made-to-measure product cannot be added from the lists, offered as an optional product or ordered again with one click: its measures are entered on its page.</li>
+        <li>It draws a simple rectangle, not a plan of the piece.</li>
+    </ul>
+
+    <p style="margin-top: 32px; font-size: 14px; color: #555555;">Free module under the LGPL-3 license, made by Myndaris.</p>
+</section>

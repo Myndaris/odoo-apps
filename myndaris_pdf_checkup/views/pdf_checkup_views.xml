@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="pdf_checkup_view_form" model="ir.ui.view">
+        <field name="name">myndaris.pdf.checkup.form</field>
+        <field name="model">myndaris.pdf.checkup</field>
+        <field name="arch" type="xml">
+            <form string="Check my PDFs" create="0" delete="0" duplicate="0" class="o_myndaris_pdf_checkup">
+                <header>
+                    <button name="action_run" type="object" string="Check Again" class="btn-primary" invisible="state == 'new'" data-hotkey="q"/>
+                    <button name="action_open_changes" type="object" string="Changes Made" invisible="not change_count"/>
+                    <button name="action_open_incidents" type="object" string="Documents without Design" invisible="not incident_count and protection == 'off'"/>
+                </header>
+                <sheet>
+                    <field name="state" invisible="1"/>
+                    <field name="protection" invisible="1"/>
+                    <field name="change_count" invisible="1"/>
+
+                    <div class="o_myndaris_pdf_welcome text-center mx-auto py-4" invisible="state != 'new'">
+                        <span class="o_myndaris_pdf_page mx-auto mb-3" aria-hidden="true"/>
+                        <h1>Check why your PDFs come out wrong</h1>
+                        <p class="fs-5 text-muted">Without design, without logo, blank, slow or with an error: this page prints a real
+                            test PDF, looks for the cause and tells you how to solve it.</p>
+                        <button name="action_run" type="object" string="Check my PDFs" class="btn btn-primary btn-lg mt-2"/>
+                        <p class="text-muted mt-2 mb-0">It takes less than a minute. Nothing is changed or sent.</p>
+                    </div>
+
+                    <div class="o_myndaris_pdf_banner" invisible="state == 'new'">
+                        <span class="o_myndaris_pdf_icon o_myndaris_pdf_error" aria-hidden="true" invisible="state != 'error'"/>
+                        <span class="o_myndaris_pdf_icon o_myndaris_pdf_warning" aria-hidden="true" invisible="state != 'warning'"/>
+                        <span class="o_myndaris_pdf_icon o_myndaris_pdf_ok" aria-hidden="true" invisible="state != 'ok'"/>
+                        <div class="o_myndaris_pdf_title">
+                            <h1 class="mb-0"><field name="headline"/></h1>
+                            <div class="text-muted">Checked on <field name="check_date" class="oe_inline"/> <span groups="base.group_multi_company">for <field name="company_id" class="oe_inline" options="{'no_open': True}"/></span></div>
+                        </div>
+                        <div class="o_myndaris_pdf_figures">
+                            <div invisible="not figure_time"><span class="fw-bold"><field name="figure_time"/></span><small class="text-muted">Time to print</small></div>
+                            <div invisible="not figure_size"><span class="fw-bold"><field name="figure_size"/></span><small class="text-muted">Test PDF</small></div>
+                            <div invisible="not figure_engine"><span class="fw-bold"><field name="figure_engine"/></span><small class="text-muted">PDF engine</small></div>
+                        </div>
+                    </div>
+
+                    <div class="row mt-4" invisible="state == 'new'">
+                        <div class="col-lg-7">
+                            <div class="mb-4" invisible="not problem_ids">
+                                <h2 class="h3">What to do</h2>
+                                <field name="problem_ids" mode="kanban" class="o_myndaris_pdf_cards">
+                                    <kanban can_open="0" create="0" delete="0" edit="0">
+                                        <field name="state"/>
+                                        <field name="fix_code"/>
+                                        <field name="detail"/>
+                                        <templates>
+                                            <t t-name="card">
+                                                <div t-attf-class="o_myndaris_pdf_card o_myndaris_pdf_#{record.state.raw_value}">
+                                                    <div class="d-flex align-items-start gap-2">
+                                                        <span t-attf-class="o_myndaris_pdf_icon o_myndaris_pdf_#{record.state.raw_value}" role="img" t-att-aria-label="record.state.value"/>
+                                                        <field name="name" class="fw-bold fs-4"/>
+                                                    </div>
+                                                    <field name="message" class="d-block mt-2"/>
+                                                    <field name="steps" widget="html" class="o_myndaris_pdf_steps d-block mt-2"/>
+                                                    <button t-if="record.fix_code.raw_value" name="action_fix" type="object" class="btn btn-primary mt-1"><t t-out="record.fix_code.value"/></button>
+                                                    <details t-if="record.detail.raw_value" class="mt-2 text-muted">
+                                                        <summary>Technical detail</summary>
+                                                        <field name="detail" class="d-block font-monospace small text-break"/>
+                                                    </details>
+                                                </div>
+                                            </t>
+                                        </templates>
+                                    </kanban>
+                                </field>
+                            </div>
+                            <div class="mb-4" invisible="not right_ids">
+                                <h2 class="h3">Checked and right</h2>
+                                <field name="right_ids" mode="kanban" class="o_myndaris_pdf_cards">
+                                    <kanban can_open="0" create="0" delete="0" edit="0">
+                                        <templates>
+                                            <t t-name="card">
+                                                <div class="d-flex align-items-start gap-2">
+                                                    <span class="o_myndaris_pdf_icon o_myndaris_pdf_ok" aria-hidden="true"/>
+                                                    <div>
+                                                        <field name="name" class="fw-bold d-block"/>
+                                                        <field name="message" class="text-muted d-block"/>
+                                                    </div>
+                                                </div>
+                                            </t>
+                                        </templates>
+                                    </kanban>
+                                </field>
+                            </div>
+                        </div>
+                        <div class="col-lg-5">
+                            <div invisible="not sample_pdf">
+                                <h2 class="h3">Your test PDF now</h2>
+                                <field name="sample_pdf" widget="pdf_viewer" class="o_myndaris_pdf_preview"/>
+                            </div>
+                            <div invisible="not fixed_pdf" class="mt-3">
+                                <h2 class="h3">The same PDF with the solution</h2>
+                                <field name="fixed_pdf" widget="pdf_viewer" class="o_myndaris_pdf_preview"/>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row mt-4" invisible="state == 'new'">
+                        <div class="col-lg-7">
+                            <h2 class="h3">Protect your customers</h2>
+                            <p class="mb-2">When a PDF comes out without its design, Odoo sends it anyway and says nothing. Choose what you prefer:</p>
+                            <div class="o_myndaris_pdf_options">
+                                <button name="action_protection_off" type="object" class="btn btn-secondary" invisible="protection == 'off'">Do nothing</button>
+                                <button name="action_protection_off" type="object" class="btn btn-primary" invisible="protection != 'off'">Do nothing</button>
+                                <button name="action_protection_warn" type="object" class="btn btn-secondary" invisible="protection == 'warn'">Warn</button>
+                                <button name="action_protection_warn" type="object" class="btn btn-primary" invisible="protection != 'warn'">Warn</button>
+                                <button name="action_protection_stop" type="object" class="btn btn-secondary" invisible="protection == 'stop'">Warn and stop the email</button>
+                                <button name="action_protection_stop" type="object" class="btn btn-primary" invisible="protection != 'stop'">Warn and stop the email</button>
+                            </div>
+                            <p class="text-muted mt-2" invisible="protection != 'off'">Off: nothing changes in the way Odoo works.</p>
+                            <p class="text-muted mt-2" invisible="protection != 'warn'">The person who prints sees a warning, and the document is written down in "Documents without Design". When the cause is solved, delete the faulty files there and send the documents again.</p>
+                            <p class="text-muted mt-2" invisible="protection != 'stop'">The person who prints sees a warning, the emails of Odoo with that PDF are not sent (they stay as failed in the conversation) and the document is written down in "Documents without Design". When the cause is solved, delete the faulty files there and send the documents again.</p>
+                        </div>
+                        <div class="col-lg-5">
+                            <h2 class="h3">Also test one of your documents</h2>
+                            <field name="report_id" placeholder="Choose a document: invoice, quotation..." options="{'no_create': True, 'no_open': True}"/>
+                            <p class="text-muted mt-2">The last one of that type is printed as a test. Nothing is saved or sent.</p>
+                        </div>
+                    </div>
+
+                    <div class="mt-3" invisible="not summary">
+                        <h2 class="h3">Technical summary</h2>
+                        <p class="text-muted mb-2">To send it to your technician or to ask for help. It has no names, addresses or documents.</p>
+                        <field name="summary" class="o_myndaris_pdf_summary font-monospace small" nolabel="1"/>
+                        <field name="summary" widget="CopyClipboardButton" string="Copy the Summary" options="{'btn_class': 'secondary'}"/>
+                    </div>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_run_checkup" model="ir.actions.server">
+        <field name="name">Run the PDF Checkup</field>
+        <field name="model_id" ref="model_myndaris_pdf_checkup"/>
+        <field name="state">code</field>
+        <field name="groups_id" eval="[(4, ref('base.group_system'))]"/>
+        <field name="code">records.action_run()
+action = records._get_action()</field>
+    </record>
+
+    <record id="action_open_checkup" model="ir.actions.server">
+        <field name="name">Check my PDFs</field>
+        <field name="model_id" ref="model_myndaris_pdf_checkup"/>
+        <field name="state">code</field>
+        <field name="groups_id" eval="[(4, ref('base.group_system'))]"/>
+        <field name="code">action = model.action_open()</field>
+    </record>
+
+    <menuitem id="menu_pdf_checkup" name="Check my PDFs" parent="base.menu_administration" action="action_open_checkup" sequence="4" groups="base.group_system"/>
+
+</odoo>

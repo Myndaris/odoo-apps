@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="pdf_incident_view_list" model="ir.ui.view">
+        <field name="name">myndaris.pdf.incident.list</field>
+        <field name="model">myndaris.pdf.incident</field>
+        <field name="arch" type="xml">
+            <list create="0" edit="0">
+                <header>
+                    <button name="action_delete_files" type="object" string="Delete the Files without Design"
+                        confirm="Odoo will delete from these documents only the PDF files that came out without design. The next time you print or send them, a new PDF will be created. It cannot be undone. Continue?"/>
+                </header>
+                <field name="last_date"/>
+                <field name="name"/>
+                <field name="model_name"/>
+                <field name="user_id" widget="many2one_avatar_user" optional="show"/>
+                <field name="times" optional="hide"/>
+                <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+                <field name="email_state" widget="badge" decoration-danger="email_state == 'sent'" decoration-warning="email_state == 'stopped'" decoration-muted="email_state == 'none'"/>
+                <button name="action_open_document" type="object" string="Open" class="btn btn-secondary"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="pdf_incident_view_search" model="ir.ui.view">
+        <field name="name">myndaris.pdf.incident.search</field>
+        <field name="model">myndaris.pdf.incident</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="user_id"/>
+                <filter name="sent" string="Sent without Design" domain="[('email_state', '=', 'sent')]"/>
+                <filter name="stopped" string="Email Stopped" domain="[('email_state', '=', 'stopped')]"/>
+                <separator/>
+                <filter name="last_date" string="Date" date="last_date"/>
+                <group>
+                    <filter name="group_email_state" string="Email" context="{'group_by': 'email_state'}"/>
+                    <filter name="group_report" string="Report" context="{'group_by': 'report_id'}"/>
+                    <filter name="group_user" string="Printed by" context="{'group_by': 'user_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_pdf_incident" model="ir.actions.act_window">
+        <field name="name">Documents without Design</field>
+        <field name="res_model">myndaris.pdf.incident</field>
+        <field name="view_mode">list</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No document has come out without design</p>
+            <p>With the protection on, the documents printed without their design appear here. Odoo keeps the PDF of each invoice and
+                sends the same one every time: when the cause is solved, select the documents, delete their faulty files and send them
+                again. The list is cleaned after 90 days.</p>
+        </field>
+    </record>
+
+</odoo>

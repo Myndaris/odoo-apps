@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="form_view_list" model="ir.ui.view">
+        <field name="name">myndaris.form.inbox.form.list</field>
+        <field name="model">myndaris.form.inbox.form</field>
+        <field name="arch" type="xml">
+            <list create="0">
+                <header>
+                    <button name="action_find_forms" type="object" string="Look for new forms" display="always"
+                            groups="myndaris_form_inbox.group_manager"/>
+                </header>
+                <field name="name"/>
+                <field name="page_path" placeholder="Other places"/>
+                <field name="action_label"/>
+                <field name="website_id" groups="website.group_multi_website" optional="show"/>
+                <field name="keep_messages" string="Keep messages" widget="boolean_toggle"/>
+                <field name="reply_mode" decoration-muted="reply_mode == 'none'"/>
+                <field name="user_id" widget="many2one_avatar_user" optional="show"/>
+                <field name="new_count"/>
+                <field name="message_count"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="form_view_form" model="ir.ui.view">
+        <field name="name">myndaris.form.inbox.form.form</field>
+        <field name="model">myndaris.form.inbox.form</field>
+        <field name="arch" type="xml">
+            <form create="0" duplicate="0">
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_open_messages" type="object" class="oe_stat_button" icon="fa-envelope-o">
+                            <field name="message_count" string="Messages" widget="statinfo"/>
+                        </button>
+                        <button name="action_open_page" type="object" class="oe_stat_button" icon="fa-globe" invisible="not page_path">
+                            <div class="o_stat_info"><span class="o_stat_text">See the page</span></div>
+                        </button>
+                    </div>
+                    <div class="oe_title mb-3">
+                        <label for="name"/>
+                        <h1><field name="name"/></h1>
+                    </div>
+                    <group>
+                        <group string="Form">
+                            <field name="page_path" invisible="not page_path"/>
+                            <field name="action_label"/>
+                            <field name="website_id" groups="website.group_multi_website"/>
+                            <field name="keep_messages" widget="boolean_toggle"/>
+                            <field name="consent_name" invisible="not keep_messages" placeholder="e.g. I accept the privacy policy"/>
+                        </group>
+                        <group string="Team" invisible="not keep_messages">
+                            <field name="user_id" widget="many2one_avatar_user" placeholder="Nobody"/>
+                            <field name="notify_user_ids" widget="many2many_avatar_user" placeholder="Only the users of the settings"/>
+                        </group>
+                        <group string="Reply to the visitor" invisible="not keep_messages">
+                            <field name="reply_mode" widget="radio"/>
+                            <field name="reply_id" invisible="reply_mode != 'own'" required="reply_mode == 'own'"/>
+                        </group>
+                    </group>
+                    <div class="alert alert-info mb-0" role="status" invisible="page_path">
+                        This entry groups the forms with this action that are not in a normal page: for example, the ones in the
+                        footer, in a pop-up or in a job offer.
+                    </div>
+                    <div class="alert alert-warning mt-3 mb-0" role="status" invisible="keep_messages">
+                        The messages of this form are not copied to the inbox and it has no automatic reply. Odoo still does its
+                        normal work with them.
+                    </div>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="form_view_search" model="ir.ui.view">
+        <field name="name">myndaris.form.inbox.form.search</field>
+        <field name="model">myndaris.form.inbox.form</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name" filter_domain="['|', ('name', 'ilike', self), ('page_path', 'ilike', self)]"/>
+                <field name="user_id"/>
+                <filter name="kept" string="In the inbox" domain="[('keep_messages', '=', True)]"/>
+                <filter name="not_kept" string="Not kept" domain="[('keep_messages', '=', False)]"/>
+                <group>
+                    <filter name="group_website" string="Website" context="{'group_by': 'website_id'}" groups="website.group_multi_website"/>
+                    <filter name="group_reply" string="Automatic Reply" context="{'group_by': 'reply_mode'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_forms" model="ir.actions.act_window">
+        <field name="name">Forms</field>
+        <field name="res_model">myndaris.form.inbox.form</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Add your first form to the website</p>
+            <p>Drag the form block to any page. Then press "Look for new forms", or just wait for its first message.</p>
+        </field>
+    </record>
+
+</odoo>

@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="myndaris_made_to_measure.MtmDialog">
+        <Dialog title="this.title" size="'md'" contentClass="'o_mtm_dialog'">
+            <div t-ref="root" t-on-keydown="(ev) => this.onKeydown(ev)">
+                <div t-if="this.state.added" class="alert alert-success py-2" role="status" t-out="this.addedMessage"/>
+                <div class="row g-3">
+                    <div t-foreach="this.form.measures" t-as="measure" t-key="measure.name" class="col-6">
+                        <label class="form-label mb-1" t-attf-for="mtm_dialog_{{measure.name}}" t-out="measure.label"/>
+                        <div class="input-group">
+                            <input
+                                type="text"
+                                inputmode="decimal"
+                                autocomplete="off"
+                                class="form-control form-control-lg"
+                                t-att-class="{ 'is-invalid': this.getError(measure.name) }"
+                                t-attf-id="mtm_dialog_{{measure.name}}"
+                                t-attf-name="mtm_{{measure.name}}"
+                                t-att-value="this.state[measure.name]"
+                                t-att-aria-invalid="this.getError(measure.name) ? 'true' : 'false'"
+                                t-attf-aria-describedby="mtm_dialog_{{measure.name}}_help"
+                                t-on-input="(ev) => this.onInput(measure.name, ev)"
+                            />
+                            <span class="input-group-text" t-out="this.form.unit"/>
+                        </div>
+                        <div
+                            t-attf-id="mtm_dialog_{{measure.name}}_help"
+                            class="small mt-1"
+                            t-att-class="this.getError(measure.name) ? 'text-danger' : 'text-muted'"
+                            t-out="this.getError(measure.name) || measure.range"
+                        />
+                    </div>
+                </div>
+                <fieldset t-foreach="this.form.choices" t-as="choice" t-key="choice.id" class="mt-3">
+                    <legend class="form-label fs-6 mb-1" t-out="choice.name"/>
+                    <div class="d-flex flex-wrap gap-2">
+                        <div t-foreach="choice.options" t-as="option" t-key="option.id">
+                            <input
+                                type="radio"
+                                class="btn-check"
+                                t-attf-id="mtm_dialog_extra_{{option.id}}"
+                                t-attf-name="mtm_dialog_choice_{{choice.id}}"
+                                t-att-checked="this.state.choices[choice.id] === option.id"
+                                t-on-change="() => this.onChoiceChange(choice.id, option.id)"
+                            />
+                            <label class="btn btn-sm btn-secondary" t-attf-for="mtm_dialog_extra_{{option.id}}" t-out="option.name"/>
+                        </div>
+                    </div>
+                </fieldset>
+                <fieldset t-if="this.form.extras.length" class="mt-3">
+                    <legend class="form-label fs-6 mb-1">Extras</legend>
+                    <div t-foreach="this.form.extras" t-as="extra" t-key="extra.id" class="form-check mb-1">
+                        <input
+                            type="checkbox"
+                            class="form-check-input"
+                            t-attf-id="mtm_dialog_extra_{{extra.id}}"
+                            t-att-checked="this.state.extras[extra.id]"
+                            t-on-change="(ev) => this.onExtraChange(extra.id, ev)"
+                        />
+                        <label class="form-check-label" t-attf-for="mtm_dialog_extra_{{extra.id}}" t-out="extra.name"/>
+                    </div>
+                </fieldset>
+                <div t-if="this.props.save" class="row g-3 mt-0">
+                    <div class="col-8">
+                        <label class="form-label mb-1" for="mtm_dialog_reference">Room or reference</label>
+                        <input
+                            type="text"
+                            id="mtm_dialog_reference"
+                            name="mtm_reference"
+                            class="form-control"
+                            maxlength="60"
+                            autocomplete="off"
+                            placeholder="e.g. Kitchen window"
+                            t-att-value="this.state.reference"
+                            t-on-input="(ev) => this.onReferenceInput(ev)"
+                        />
+                    </div>
+                    <div class="col-4">
+                        <label class="form-label mb-1" for="mtm_dialog_quantity">Quantity</label>
+                        <input
+                            type="text"
+                            inputmode="decimal"
+                            id="mtm_dialog_quantity"
+                            name="mtm_quantity"
+                            class="form-control"
+                            autocomplete="off"
+                            t-att-value="this.state.quantity"
+                            t-on-input="(ev) => this.onInput('quantity', ev)"
+                        />
+                    </div>
+                </div>
+                <div class="o_mtm_quote border rounded mt-4 p-3" aria-live="polite">
+                    <t t-if="this.state.quote and this.state.quote.price">
+                        <div t-foreach="this.state.quote.lines" t-as="line" t-key="line_index" class="d-flex justify-content-between text-muted small">
+                            <span t-out="line.label"/>
+                            <span class="text-nowrap ms-3" t-out="line.amount"/>
+                        </div>
+                        <div class="o_mtm_price d-flex justify-content-between align-items-baseline mt-1 fs-4 fw-bold">
+                            <span>Price</span>
+                            <span class="text-nowrap ms-3" t-out="this.state.quote.price"/>
+                        </div>
+                        <div t-if="this.state.quote.customer_price" class="o_mtm_customer_price d-flex justify-content-between align-items-baseline">
+                            <span>Price in this quotation, with its pricelist</span>
+                            <span class="text-nowrap ms-3 fw-bold" t-out="this.state.quote.customer_price"/>
+                        </div>
+                    </t>
+                    <span t-elif="this.errors.size or this.errors.extras" class="text-danger" t-out="this.errors.size || this.errors.extras"/>
+                    <span t-else="" class="text-muted">Enter the measures to see the price.</span>
+                </div>
+                <p t-if="this.replacesManualPrice" class="o_mtm_manual_price alert alert-warning py-2 mt-3 mb-0" role="status">
+                    The price of this line was written by hand. If you save, it will be replaced by the price of these measures.
+                </p>
+                <button t-if="this.props.editOptions" type="button" class="btn btn-link px-0 mt-2" t-on-click="() => this.editOptions()">
+                    Change the product options
+                </button>
+            </div>
+            <t t-set-slot="footer">
+                <t t-if="this.props.save">
+                    <button type="button" class="o_mtm_save btn btn-primary" t-on-click="() => this.save(false)">Save</button>
+                    <button t-if="this.props.canAddAnother" type="button" class="o_mtm_save_another btn btn-secondary" t-on-click="() => this.save(true)">
+                        Save &amp; add another size
+                    </button>
+                    <button type="button" class="btn btn-secondary" t-on-click="() => this.props.close()">
+                        <t t-if="this.state.added">Close</t>
+                        <t t-else="">Cancel</t>
+                    </button>
+                </t>
+                <button t-else="" type="button" class="btn btn-primary" t-on-click="() => this.props.close()">Close</button>
+            </t>
+        </Dialog>
+    </t>
+
+</templates>

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="testimonial_hide_view_form" model="ir.ui.view">
+        <field name="name">myndaris.testimonial.hide.form</field>
+        <field name="model">myndaris.testimonial.hide</field>
+        <field name="arch" type="xml">
+            <form string="Hide the testimonial">
+                <p>A bad opinion is not a reason to hide it: the European rules forbid showing only the good ones. If you do not agree with it, publish it with your answer.</p>
+                <group>
+                    <field name="reason" widget="radio"/>
+                    <field name="testimonial_ids" invisible="1"/>
+                </group>
+                <p class="text-muted mb-0">The website says how many are hidden, and the person sees the reason in the private link.</p>
+                <footer>
+                    <button name="action_hide" type="object" string="Hide" class="btn-primary"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+</odoo>

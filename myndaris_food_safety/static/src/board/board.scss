@@ -1,0 +1,70 @@
+.o_mfs_board {
+    background-color: var(--body-bg, #f4f6f6);
+
+    .o_mfs_day::first-letter {
+        text-transform: uppercase;
+    }
+
+    .badge {
+        flex-shrink: 0;
+        max-width: none;
+    }
+
+    .o_mfs_select {
+        min-width: 11rem;
+    }
+
+    .progress {
+        height: .75rem;
+    }
+
+    .o_mfs_card {
+        border-left: 4px solid var(--border-color, #dee2e6);
+
+        &.o_mfs_todo {
+            border-left-color: #e0a100;
+        }
+
+        &.o_mfs_bad {
+            border-left-color: #c02b1d;
+        }
+    }
+
+    .o_mfs_entry {
+        .btn {
+            min-width: 2.75rem;
+            padding-left: .5rem;
+            padding-right: .5rem;
+        }
+
+        .o_mfs_sign {
+            font-weight: 700;
+        }
+
+        input {
+            min-width: 4rem;
+        }
+    }
+
+    .o_mfs_task {
+        cursor: pointer;
+        min-height: 2.75rem;
+
+        .form-check-input {
+            width: 1.6rem;
+            height: 1.6rem;
+        }
+    }
+
+    .o_mfs_pre {
+        white-space: pre-line;
+    }
+
+    .o_mfs_incident {
+        white-space: normal;
+    }
+
+    summary {
+        cursor: pointer;
+    }
+}

@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.myndaris.form.inbox</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="website.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//block[@id='website_settings']" position="after">
+                <block title="Form Inbox" id="myndaris_form_inbox_settings" invisible="not website_id"
+                       groups="myndaris_form_inbox.group_manager">
+                    <setting id="form_inbox_auto_reply_setting" string="Automatic reply"
+                             help="Answer the visitors at once when they send a form, in their language. Each form can have its own reply.">
+                        <field name="form_inbox_auto_reply"/>
+                        <div class="content-group" invisible="not form_inbox_auto_reply">
+                            <div class="row mt16">
+                                <label class="o_light_label col-lg-4" for="form_inbox_reply_id" string="General reply"/>
+                                <field name="form_inbox_reply_id" class="col-lg-8" required="form_inbox_auto_reply"/>
+                            </div>
+                            <div class="row mt8">
+                                <label class="o_light_label col-lg-4" for="form_inbox_hour_limit" string="At most, per hour"/>
+                                <field name="form_inbox_hour_limit" class="col-lg-3"/>
+                            </div>
+                            <div class="text-muted mt8">
+                                The limit protects you if somebody attacks your forms. The messages always arrive at the inbox.
+                            </div>
+                        </div>
+                    </setting>
+                    <setting id="form_inbox_notify_setting" string="Notify of new messages"
+                             help="These users are told about every new message, by e-mail or inside Odoo according to their preferences. The list only has the users with access to the inbox.">
+                        <field name="form_inbox_notify_user_ids" widget="many2many_avatar_user" placeholder="Nobody"/>
+                        <div class="mt8">
+                            <button name="%(myndaris_form_inbox.action_forms)d" type="action" string="Set up each form"
+                                    class="btn-link" icon="oi-arrow-right"/>
+                        </div>
+                    </setting>
+                    <setting id="form_inbox_keep_setting" string="Delete the old messages"
+                             help="The messages have personal data. The inbox deletes them after these days, except the ones marked to be kept. Write 0 to never delete them.">
+                        <div class="content-group">
+                            <field name="form_inbox_keep_days" class="oe_inline"/> days
+                        </div>
+                    </setting>
+                </block>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

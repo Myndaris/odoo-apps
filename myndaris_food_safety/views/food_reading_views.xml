@@ -1,0 +1,183 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_food_reading_form" model="ir.ui.view">
+        <field name="name">myndaris.food.reading.form</field>
+        <field name="model">myndaris.food.reading</field>
+        <field name="arch" type="xml">
+            <form string="Temperature" duplicate="0">
+                <field name="id" invisible="1"/>
+                <field name="can_correct" invisible="1"/>
+                <field name="limit_type" invisible="1"/>
+                <sheet>
+                    <widget name="web_ribbon" title="By mistake" bg_color="text-bg-secondary" invisible="not is_void"/>
+                    <widget name="web_ribbon" title="Out of range" bg_color="text-bg-danger" invisible="is_void or not is_out_of_range or (not id and not value_text)"/>
+                    <div class="oe_title">
+                        <label for="equipment_id"/>
+                        <h1><field name="equipment_id" readonly="id" options="{'no_create': True}" placeholder="Choose the equipment"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <label for="value_text" string="Value"/>
+                            <div class="d-flex align-items-baseline gap-2">
+                                <field name="value" class="oe_inline fs-3 fw-bold" readonly="1" invisible="not id or (correcting and value_text)"/>
+                                <field name="value_text" class="oe_inline fs-3 fw-bold" invisible="id and not correcting" required="not id" placeholder="Write it here"/>
+                                <field name="unit" class="oe_inline" readonly="1"/>
+                            </div>
+                            <field name="limit_text" invisible="not equipment_id"/>
+                            <field name="is_out_of_range" invisible="1"/>
+                            <field name="corrective_action" invisible="not corrective_action and (not is_out_of_range or (not id and not value_text))" required="is_out_of_range and not is_void and (id or value_text)" readonly="id and not correcting" placeholder="e.g. I moved the food to another fridge and called the technician."/>
+                        </group>
+                        <group>
+                            <field name="date" options="{'show_seconds': False}" readonly="id and not correcting"/>
+                            <field name="staff_id" options="{'no_create': True, 'no_open': True}" readonly="id and not correcting"/>
+                            <field name="done_by" invisible="not id"/>
+                            <field name="user_id" invisible="not id"/>
+                            <field name="create_date" options="{'show_seconds': False}" string="Registered on" invisible="not id"/>
+                            <field name="site_id" readonly="1" groups="base.group_no_one"/>
+                            <field name="note" readonly="id and not correcting"/>
+                        </group>
+                    </group>
+                    <group string="Correction" invisible="not id or not can_correct">
+                        <field name="correcting" widget="boolean_toggle" options="{'autosave': False}"/>
+                        <field name="is_void" invisible="not correcting and not is_void" readonly="not correcting"/>
+                        <field name="correction_reason" invisible="not correcting" required="correcting" placeholder="e.g. I typed 40 instead of 4.0"/>
+                    </group>
+                    <field name="correction_ids" invisible="not correction_ids" readonly="1" context="{'list_view_ref': 'myndaris_food_safety.view_food_correction_sublist'}"/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_food_reading_list" model="ir.ui.view">
+        <field name="name">myndaris.food.reading.list</field>
+        <field name="model">myndaris.food.reading</field>
+        <field name="arch" type="xml">
+            <list decoration-danger="is_out_of_range and not is_void" decoration-muted="is_void" delete="0" duplicate="0">
+                <field name="date" options="{'show_seconds': False}"/>
+                <field name="equipment_id" width="190px"/>
+                <field name="value" class="fw-bold" width="70px"/>
+                <field name="unit" string=" " nolabel="1" width="60px"/>
+                <field name="limit_text" width="150px"/>
+                <field name="corrective_action" optional="show"/>
+                <field name="done_by" width="140px"/>
+                <field name="is_out_of_range" optional="hide"/>
+                <field name="is_corrected" optional="show" width="95px"/>
+                <field name="is_late" optional="hide"/>
+                <field name="is_void" optional="hide"/>
+                <field name="site_id" optional="hide"/>
+                <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_food_reading_kanban" model="ir.ui.view">
+        <field name="name">myndaris.food.reading.kanban</field>
+        <field name="model">myndaris.food.reading</field>
+        <field name="arch" type="xml">
+            <kanban>
+                <field name="is_out_of_range"/>
+                <field name="is_void"/>
+                <field name="unit"/>
+                <templates>
+                    <t t-name="card">
+                        <div class="d-flex justify-content-between">
+                            <field name="equipment_id" class="fw-bold"/>
+                            <span t-attf-class="fs-4 fw-bold #{record.is_void.raw_value ? 'text-muted text-decoration-line-through' : (record.is_out_of_range.raw_value ? 'text-danger' : 'text-success')}"><field name="value"/> <field name="unit"/></span>
+                        </div>
+                        <div class="d-flex justify-content-between text-muted"><field name="date" options="{'show_seconds': False}"/><field name="done_by"/></div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="view_food_reading_graph" model="ir.ui.view">
+        <field name="name">myndaris.food.reading.graph</field>
+        <field name="model">myndaris.food.reading</field>
+        <field name="arch" type="xml">
+            <graph type="line" stacked="0" sample="1" js_class="myndaris_food_graph">
+                <field name="date" interval="day"/>
+                <field name="equipment_id"/>
+                <field name="value" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="view_food_reading_pivot" model="ir.ui.view">
+        <field name="name">myndaris.food.reading.pivot</field>
+        <field name="model">myndaris.food.reading</field>
+        <field name="arch" type="xml">
+            <pivot sample="1">
+                <field name="date" interval="day" type="row"/>
+                <field name="equipment_id" type="col"/>
+                <field name="value" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="view_food_reading_search" model="ir.ui.view">
+        <field name="name">myndaris.food.reading.search</field>
+        <field name="model">myndaris.food.reading</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="equipment_id"/>
+                <field name="done_by"/>
+                <field name="site_id"/>
+                <filter name="wrong" string="Out of range" domain="[('is_out_of_range', '=', True)]"/>
+                <filter name="corrected" string="Corrected" domain="[('correction_ids', '!=', False)]"/>
+                <separator/>
+                <filter name="valid" string="Valid records" domain="[('is_void', '=', False)]"/>
+                <filter name="void" string="Registered by mistake" domain="[('is_void', '=', True)]"/>
+                <separator/>
+                <filter name="celsius" string="In degrees" domain="[('unit', '!=', 'polar')]"/>
+                <separator/>
+                <filter name="date" string="Date" date="date"/>
+                <group>
+                    <filter name="group_equipment" string="Equipment" context="{'group_by': 'equipment_id'}"/>
+                    <filter name="group_site" string="Premises" context="{'group_by': 'site_id'}"/>
+                    <filter name="group_done_by" string="Done by" context="{'group_by': 'done_by'}"/>
+                    <filter name="group_day" string="Day" context="{'group_by': 'date:day'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_food_correction_sublist" model="ir.ui.view">
+        <field name="name">myndaris.food.correction.sublist</field>
+        <field name="model">myndaris.food.correction</field>
+        <field name="priority">50</field>
+        <field name="arch" type="xml">
+            <list create="0" edit="0" delete="0">
+                <field name="create_date" options="{'show_seconds': False}"/>
+                <field name="user_id"/>
+                <field name="field_label"/>
+                <field name="old_value" decoration-danger="1"/>
+                <field name="new_value" decoration-success="1"/>
+                <field name="reason"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_food_reading" model="ir.actions.act_window">
+        <field name="name">Temperatures</field>
+        <field name="res_model">myndaris.food.reading</field>
+        <field name="view_mode">list,kanban,form,graph,pivot</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Register your first temperature</p>
+            <p>The fastest way is the Today screen, from the phone or the tablet of the kitchen. Here you find all the history.</p>
+        </field>
+    </record>
+
+    <record id="action_food_reading_graph" model="ir.actions.act_window">
+        <field name="name">Temperature Graph</field>
+        <field name="res_model">myndaris.food.reading</field>
+        <field name="view_mode">graph,pivot,list,form</field>
+        <field name="context">{'search_default_valid': 1, 'search_default_celsius': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No temperatures yet</p>
+            <p>As soon as you register temperatures, you will see here how each fridge or freezer behaves over time.</p>
+        </field>
+    </record>
+
+</odoo>

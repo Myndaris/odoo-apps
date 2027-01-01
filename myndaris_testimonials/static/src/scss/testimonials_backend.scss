@@ -1,0 +1,16 @@
+.o_myndaris_testimonial_excerpt {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 4;
+}
+
+.o_myndaris_testimonial_avatar img {
+    width: 40px;
+    height: 40px;
+}
+
+// One line for each testimonial, even if the text is long. The rule of Odoo for the texts is very specific.
+.o_myndaris_testimonial_list .o_data_cell.o_list_text {
+    white-space: nowrap !important;
+}

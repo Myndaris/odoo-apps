@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="mailing_frequency_view_list" model="ir.ui.view">
+        <field name="name">myndaris.mailing.frequency.list</field>
+        <field name="model">myndaris.mailing.frequency</field>
+        <field name="arch" type="xml">
+            <list string="Mailing Frequency" create="0" edit="0" delete="0" action="action_open_recipient" type="object">
+                <field name="name"/>
+                <field name="email"/>
+                <field name="received_7" width="103px"/>
+                <field name="received_30" decoration-bf="1" width="103px"/>
+                <field name="received_90" width="103px"/>
+                <field name="received_365" optional="hide" width="103px"/>
+                <field name="opened_90" string="Opened" optional="show" width="80px"/>
+                <field name="left_out_90" string="Left out" optional="show" width="80px"/>
+                <field name="last_date" widget="datetime" options="{'show_time': false}" width="122px"/>
+                <field name="last_mailing_id" optional="show"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="mailing_frequency_view_graph" model="ir.ui.view">
+        <field name="name">myndaris.mailing.frequency.graph</field>
+        <field name="model">myndaris.mailing.frequency</field>
+        <field name="arch" type="xml">
+            <graph string="Mailing Frequency" type="bar" stacked="0">
+                <field name="frequency"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="mailing_frequency_view_search" model="ir.ui.view">
+        <field name="name">myndaris.mailing.frequency.search</field>
+        <field name="model">myndaris.mailing.frequency</field>
+        <field name="arch" type="xml">
+            <search string="Mailing Frequency">
+                <field name="email"/>
+                <field name="last_mailing_id"/>
+                <filter string="5 or More in the Last 30 Days" name="filter_many" domain="[('received_30', '>=', 5)]"/>
+                <filter string="None in the Last 30 Days" name="filter_none" domain="[('received_30', '=', 0)]"/>
+                <separator/>
+                <filter string="Never Opened in 90 Days" name="filter_not_opened"
+                        domain="[('received_90', '>', 0), ('opened_90', '=', 0)]"/>
+                <filter string="Left Out at Least Once" name="filter_left_out" domain="[('left_out_90', '>', 0)]"/>
+                <group expand="0" string="Group By">
+                    <filter string="Emails in the Last 30 Days" name="group_frequency" context="{'group_by': 'frequency'}"/>
+                    <filter string="Last Mailing" name="group_last_mailing" context="{'group_by': 'last_mailing_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="mailing_frequency_action" model="ir.actions.act_window">
+        <field name="name">Mailing Frequency</field>
+        <field name="res_model">myndaris.mailing.frequency</field>
+        <field name="view_mode">list,graph</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Nobody has received a mailing yet
+            </p>
+            <p>
+                When your mailings have been sent, you will see here how many emails each person receives.
+            </p>
+        </field>
+    </record>
+
+    <menuitem id="mailing_frequency_menu"
+              name="Mailing Frequency"
+              parent="mass_mailing.menu_mass_mailing_report"
+              action="mailing_frequency_action"
+              sequence="3"/>
+
+</odoo>

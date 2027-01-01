@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+
+    <record id="mail_template_testimonial_ask" model="mail.template">
+        <field name="name">Testimonials: Ask for a Testimonial</field>
+        <field name="model_id" ref="model_myndaris_testimonial_request"/>
+        <field name="subject">{{ object.subject }}</field>
+        <field name="email_from">{{ (object.company_id.email_formatted or user.email_formatted) }}</field>
+        <field name="reply_to">{{ (object.create_uid.email_formatted or object.company_id.email_formatted) }}</field>
+        <field name="use_default_to" eval="False"/>
+        <field name="email_to">{{ object.email }}</field>
+        <field name="description">Sent to ask a customer for a testimonial. The subject and the message are written each time in the window to send it.</field>
+        <field name="body_html" type="html">
+<div style="margin: 0px; padding: 24px 12px; background-color: #F3F5F4; font-family: Arial, Helvetica, sans-serif;">
+    <table role="presentation" align="center" cellpadding="0" cellspacing="0" style="width: 100%; max-width: 560px; margin: 0px auto; background-color: #FFFFFF; border-radius: 8px;">
+        <tr>
+            <td style="padding: 28px 32px; font-size: 15px; line-height: 1.6; color: #2B2B2B;">
+                <p style="margin: 0px 0px 20px 0px; padding: 0px 0px 14px 0px; border-bottom: 1px solid #E1E6E4; font-size: 14px; font-weight: bold;" t-out="object.company_id.name or ''">Green Garden Studio</p>
+                <p style="margin: 0px 0px 14px 0px;">Hello<t t-if="object.partner_id.name">, <t t-out="object.partner_id.name">Jane Doe</t></t>:</p>
+                <div t-out="object._get_message_html()">Thank you for trusting us. Would you tell us in a few words how it went?</div>
+                <p style="margin: 22px 0px 24px 0px;">
+                    <a t-att-href="object._get_private_link()" t-attf-style="display: inline-block; padding: 13px 26px; border-radius: 6px; font-size: 16px; font-weight: bold; text-decoration: none; background-color: {{ object.company_id.email_secondary_color or '#1F6F50' }}; color: #FFFFFF;">Write my testimonial</a>
+                </p>
+                <p style="margin: 0px 0px 10px 0px; font-size: 13px; color: #5B6663;">You decide if we can publish it. Keep this email: with its button you can also change or withdraw your testimonial at any time. The link is only for you.</p>
+                <p style="margin: 0px 0px 10px 0px; font-size: 13px; color: #5B6663;">Do you prefer not to answer? You do not have to do anything. <a t-att-href="object._get_private_link(decline=1)" style="color: #1F6F50;">Do not ask me again</a>.</p>
+            </td>
+        </tr>
+    </table>
+</div>
+        </field>
+        <field name="lang">{{ object.lang }}</field>
+        <field name="auto_delete" eval="True"/>
+    </record>
+
+    <record id="mail_template_testimonial_reminder" model="mail.template">
+        <field name="name">Testimonials: Reminder</field>
+        <field name="model_id" ref="model_myndaris_testimonial_request"/>
+        <field name="subject">A short reminder: {{ object.subject }}</field>
+        <field name="email_from">{{ (object.company_id.email_formatted or user.email_formatted) }}</field>
+        <field name="reply_to">{{ (object.create_uid.email_formatted or object.company_id.email_formatted) }}</field>
+        <field name="use_default_to" eval="False"/>
+        <field name="email_to">{{ object.email }}</field>
+        <field name="description">Sent once, some days later, if the customer has not answered.</field>
+        <field name="body_html" type="html">
+<div style="margin: 0px; padding: 24px 12px; background-color: #F3F5F4; font-family: Arial, Helvetica, sans-serif;">
+    <table role="presentation" align="center" cellpadding="0" cellspacing="0" style="width: 100%; max-width: 560px; margin: 0px auto; background-color: #FFFFFF; border-radius: 8px;">
+        <tr>
+            <td style="padding: 28px 32px; font-size: 15px; line-height: 1.6; color: #2B2B2B;">
+                <p style="margin: 0px 0px 20px 0px; padding: 0px 0px 14px 0px; border-bottom: 1px solid #E1E6E4; font-size: 14px; font-weight: bold;" t-out="object.company_id.name or ''">Green Garden Studio</p>
+                <p style="margin: 0px 0px 14px 0px;">Hello<t t-if="object.partner_id.name">, <t t-out="object.partner_id.name">Jane Doe</t></t>:</p>
+                <p style="margin: 0px 0px 14px 0px;">A few days ago we asked for your opinion. If you have two minutes, we would love to read it. If not, do not worry: this is the only reminder.</p>
+                <p style="margin: 22px 0px 24px 0px;">
+                    <a t-att-href="object._get_private_link()" t-attf-style="display: inline-block; padding: 13px 26px; border-radius: 6px; font-size: 16px; font-weight: bold; text-decoration: none; background-color: {{ object.company_id.email_secondary_color or '#1F6F50' }}; color: #FFFFFF;">Write my testimonial</a>
+                </p>
+                <p style="margin: 0px 0px 10px 0px; font-size: 13px; color: #5B6663;">You decide if we can publish it. Keep this email: with its button you can also change or withdraw your testimonial at any time. The link is only for you.</p>
+                <p style="margin: 0px 0px 10px 0px; font-size: 13px; color: #5B6663;"><a t-att-href="object._get_private_link(decline=1)" style="color: #1F6F50;">Do not ask me again</a></p>
+            </td>
+        </tr>
+    </table>
+</div>
+        </field>
+        <field name="lang">{{ object.lang }}</field>
+        <field name="auto_delete" eval="True"/>
+    </record>
+
+    <record id="mail_template_testimonial_withdrawn" model="mail.template">
+        <field name="name">Testimonials: Withdrawn by the Company</field>
+        <field name="model_id" ref="model_myndaris_testimonial_request"/>
+        <field name="subject">We have withdrawn your testimonial</field>
+        <field name="email_from">{{ (object.company_id.email_formatted or user.email_formatted) }}</field>
+        <field name="reply_to">{{ (object.create_uid.email_formatted or object.company_id.email_formatted) }}</field>
+        <field name="use_default_to" eval="False"/>
+        <field name="email_to">{{ object.email }}</field>
+        <field name="description">Sent when an employee withdraws a testimonial, so that its author knows it and can write it again.</field>
+        <field name="body_html" type="html">
+<div style="margin: 0px; padding: 24px 12px; background-color: #F3F5F4; font-family: Arial, Helvetica, sans-serif;">
+    <table role="presentation" align="center" cellpadding="0" cellspacing="0" style="width: 100%; max-width: 560px; margin: 0px auto; background-color: #FFFFFF; border-radius: 8px;">
+        <tr>
+            <td style="padding: 28px 32px; font-size: 15px; line-height: 1.6; color: #2B2B2B;">
+                <p style="margin: 0px 0px 20px 0px; padding: 0px 0px 14px 0px; border-bottom: 1px solid #E1E6E4; font-size: 14px; font-weight: bold;" t-out="object.company_id.name or ''">Green Garden Studio</p>
+                <p style="margin: 0px 0px 14px 0px;">Hello<t t-if="object.partner_id.name">, <t t-out="object.partner_id.name">Jane Doe</t></t>:</p>
+                <p style="margin: 0px 0px 14px 0px;">We have withdrawn your testimonial, because we understand that you asked us to. We have deleted your text, your name and your photo.</p>
+                <p style="margin: 0px 0px 14px 0px;">If you did not ask for it, or if you change your mind, you can write it again.</p>
+                <p style="margin: 22px 0px 24px 0px;">
+                    <a t-att-href="object._get_private_link()" t-attf-style="display: inline-block; padding: 13px 26px; border-radius: 6px; font-size: 16px; font-weight: bold; text-decoration: none; background-color: {{ object.company_id.email_secondary_color or '#1F6F50' }}; color: #FFFFFF;">Write it again</a>
+                </p>
+                <p style="margin: 0px 0px 10px 0px; font-size: 13px; color: #5B6663;">The link is only for you.</p>
+            </td>
+        </tr>
+    </table>
+</div>
+        </field>
+        <field name="lang">{{ object.lang }}</field>
+        <field name="auto_delete" eval="True"/>
+    </record>
+
+</odoo>

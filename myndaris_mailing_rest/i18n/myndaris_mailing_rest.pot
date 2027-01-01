@@ -1,0 +1,745 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* myndaris_mailing_rest
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0-20261223\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2027-01-01 06:45+0000\n"
+"PO-Revision-Date: 2027-01-01 06:45+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: myndaris_mailing_rest
+#. odoo-python
+#: code:addons/myndaris_mailing_rest/models/mailing_mailing.py:0
+msgid ""
+"%(count)s of the %(total)s recipients are resting (limit: %(rule)s) and will"
+" be left out of this mailing."
+msgstr ""
+
+#. module: myndaris_mailing_rest
+#. odoo-python
+#: code:addons/myndaris_mailing_rest/models/mailing_mailing.py:0
+msgid ""
+"%(count)s of the %(total)s recipients are resting (limit: %(rule)s) and will"
+" receive this mailing later, on %(date)s."
+msgstr ""
+
+#. module: myndaris_mailing_rest
+#. odoo-python
+#: code:addons/myndaris_mailing_rest/models/mailing_mailing.py:0
+msgid ""
+"%(count)s of the %(total)s recipients are resting (limit: %(rule)s). This "
+"test version will only be sent to some of the others."
+msgstr ""
+
+#. module: myndaris_mailing_rest
+#. odoo-python
+#: code:addons/myndaris_mailing_rest/models/mailing_mailing.py:0
+msgid ""
+"%(count)s people were left out of this mailing because of the rest period."
+msgstr ""
+
+#. module: myndaris_mailing_rest
+#. odoo-python
+#: code:addons/myndaris_mailing_rest/models/mailing_mailing.py:0
+msgid "%(max)s emails a day"
+msgstr ""
+
+#. module: myndaris_mailing_rest
+#. odoo-python
+#: code:addons/myndaris_mailing_rest/models/mailing_mailing.py:0
+msgid "%(max)s emails every %(days)s days"
+msgstr ""
+
+#. module: myndaris_mailing_rest
+#. odoo-python
+#: code:addons/myndaris_mailing_rest/models/mailing_mailing.py:0
+msgid "%s (after their rest)"
+msgstr ""
+
+#. module: myndaris_mailing_rest
+#: model:ir.model.fields.selection,name:myndaris_mailing_rest.selection__myndaris_mailing_frequency__frequency__1
+msgid "1 email"
+msgstr ""
+
+#. module: myndaris_mailing_rest
+#. odoo-python
+#: code:addons/myndaris_mailing_rest/models/mailing_mailing.py:0
+msgid "1 email a day"
+msgstr ""
+
+#. module: myndaris_mailing_rest
+#. odoo-python
+#: code:addons/myndaris_mailing_rest/models/mailing_mailing.py:0
+msgid "1 email every %(days)s days"
+msgstr ""
+
+#. module: myndaris_mailing_rest
+#. odoo-python
+#: code:addons/myndaris_mailing_rest/models/mailing_mailing.py:0
+msgid ""
+"1 of the %(total)s recipients is resting (limit: %(rule)s) and will be left "
+"out of this mailing."
+msgstr ""
+
+#. module: myndaris_mailing_rest
+#. odoo-python
+#: code:addons/myndaris_mailing_rest/models/mailing_mailing.py:0
+msgid ""
+"1 of the %(total)s recipients is resting (limit: %(rule)s) and will receive "
+"this mailing later, on %(date)s."
+msgstr ""
+
+#. module: myndaris_mailing_rest
+#. odoo-python
+#: code:addons/myndaris_mailing_rest/models/mailing_mailing.py:0
+msgid ""
+"1 of the %(total)s recipients is resting (limit: %(rule)s). This test "
+"version will only be sent to some of the others."
+msgstr ""
+
+#. module: myndaris_mailing_rest
+#. odoo-python
+#: code:addons/myndaris_mailing_rest/models/mailing_mailing.py:0
+msgid "1 person was left out of this mailing because of the rest period."
+msgstr ""
+
+#. module: myndaris_mailing_rest
+#: model:ir.model.fields.selection,name:myndaris_mailing_rest.selection__myndaris_mailing_frequency__frequency__2
+msgid "2 emails"
+msgstr ""
+
+#. module: myndaris_mailing_rest
+#: model:ir.model.fields.selection,name:myndaris_mailing_rest.selection__myndaris_mailing_frequency__frequency__3
+msgid "3 or 4 emails"
+msgstr ""
+
+#. module: myndaris_mailing_rest
+#: model_terms:ir.ui.view,arch_db:myndaris_mailing_rest.mailing_frequency_view_search
+msgid "5 or More in the Last 30 Days"
+msgstr ""
+
+#. module: myndaris_mailing_rest
+#: model:ir.model.fields.selection,name:myndaris_mailing_rest.selection__myndaris_mailing_frequency__frequency__5
+msgid "5 to 8 emails"
+msgstr ""
+
+#. module: myndaris_mailing_rest
+#: model:ir.model.fields.selection,name:myndaris_mailing_rest.selection__myndaris_mailing_frequency__frequency__9
+msgid "9 or more emails"
+msgstr ""
+
+#. module: myndaris_mailing_rest
+#: model_terms:ir.ui.view,arch_db:myndaris_mailing_rest.mailing_mailing_view_form
+msgid "<i class=\"fa fa-hourglass-half me-2\" title=\"Resting\"/>"
+msgstr ""
+
+#. module: myndaris_mailing_rest
+#: model_terms:ir.ui.view,arch_db:myndaris_mailing_rest.mailing_mailing_view_form
+msgid ""
+"<i class=\"fa fa-info-circle me-2\" title=\"Information\"/>\n"
+"                    <span>Only the people who were resting will receive this mailing. They were left out of:</span>"
+msgstr ""
+
+#. module: myndaris_mailing_rest
+#: model_terms:ir.ui.view,arch_db:myndaris_mailing_rest.mailing_rest_person_view_kanban
+msgid "<span class=\"me-1\">Can receive again:</span>"
+msgstr ""
+
+#. module: myndaris_mailing_rest
+#: model_terms:ir.ui.view,arch_db:myndaris_mailing_rest.mailing_rest_person_view_kanban
+msgid "<span class=\"me-1\">Last email:</span>"
+msgstr ""
+
+#. module: myndaris_mailing_rest
+#: model_terms:ir.ui.view,arch_db:myndaris_mailing_rest.mailing_mailing_view_form
+msgid ""
+"<span>It is prepared for the day when all of them have rested. Press "
+"Schedule to send it on:</span>"
+msgstr ""
+
+#. module: myndaris_mailing_rest
+#: model_terms:ir.ui.view,arch_db:myndaris_mailing_rest.mailing_mailing_view_form
+#: model_terms:ir.ui.view,arch_db:myndaris_mailing_rest.res_config_settings_view_form
+msgid "<span>day(s)</span>"
+msgstr ""
+
+#. module: myndaris_mailing_rest
+#: model_terms:ir.ui.view,arch_db:myndaris_mailing_rest.mailing_mailing_view_form
+msgid "<span>email(s) every</span>"
+msgstr ""
+
+#. module: myndaris_mailing_rest
+#. odoo-python
+#: code:addons/myndaris_mailing_rest/models/mailing_mailing.py:0
+msgid "A mailing for the people who were resting cannot be an A/B test."
+msgstr ""
+
+#. module: myndaris_mailing_rest
+#. odoo-python
+#: code:addons/myndaris_mailing_rest/models/mail_compose_message.py:0
+msgid ""
+"Already received %(received)s emails in the last %(days)s days, the last one"
+" on %(date)s."
+msgstr ""
+
+#. module: myndaris_mailing_rest
+#. odoo-python
+#: code:addons/myndaris_mailing_rest/models/mail_compose_message.py:0
+msgid "Already received %(received)s emails today."
+msgstr ""
+
+#. module: myndaris_mailing_rest
+#. odoo-python
+#: code:addons/myndaris_mailing_rest/models/mail_compose_message.py:0
+msgid "Already received 1 email in the last %(days)s days, on %(date)s."
+msgstr ""
+
+#. module: myndaris_mailing_rest
+#. odoo-python
+#: code:addons/myndaris_mailing_rest/models/mail_compose_message.py:0
+msgid "Already received 1 email today."
+msgstr ""
+
+#. module: myndaris_mailing_rest
+#: model:ir.model.fields.selection,name:myndaris_mailing_rest.selection__mailing_mailing__myndaris_rest_mode__custom
+msgid "Another limit for this mailing"
+msgstr ""
+
+#. module: myndaris_mailing_rest
+#: model:ir.model.fields,field_description:myndaris_mailing_rest.field_myndaris_mailing_rest_person__free_date
+msgid "Can receive again"
+msgstr ""
+
+#. module: myndaris_mailing_rest
+#: model:ir.model,name:myndaris_mailing_rest.model_res_company
+msgid "Companies"
+msgstr ""
+
+#. module: myndaris_mailing_rest
+#: model:ir.model.fields,field_description:myndaris_mailing_rest.field_mailing_mailing__myndaris_rest_company_id
+msgid "Company of the mailing"
+msgstr ""
+
+#. module: myndaris_mailing_rest
+#: model:ir.model,name:myndaris_mailing_rest.model_res_config_settings
+msgid "Config Settings"
+msgstr ""
+
+#. module: myndaris_mailing_rest
+#: model:ir.model.fields,field_description:myndaris_mailing_rest.field_mailing_mailing__myndaris_rest_counts
+msgid "Count it for later mailings"
+msgstr ""
+
+#. module: myndaris_mailing_rest
+#: model:ir.model.fields,field_description:myndaris_mailing_rest.field_res_company__myndaris_rest_all_companies
+#: model:ir.model.fields,field_description:myndaris_mailing_rest.field_res_config_settings__myndaris_rest_all_companies
+msgid "Count the mailings of all companies"
+msgstr ""
+
+#. module: myndaris_mailing_rest
+#: model:ir.model.fields,field_description:myndaris_mailing_rest.field_mailing_mailing__myndaris_rest_rule
+msgid "Current limit"
+msgstr ""
+
+#. module: myndaris_mailing_rest
+#: model_terms:ir.ui.view,arch_db:myndaris_mailing_rest.mailing_rest_person_view_search
+msgid "Day to Receive Again"
+msgstr ""
+
+#. module: myndaris_mailing_rest
+#: model:ir.model.fields,field_description:myndaris_mailing_rest.field_mailing_mailing__myndaris_rest_days
+msgid "Days of the limit"
+msgstr ""
+
+#. module: myndaris_mailing_rest
+#: model:ir.model.fields,field_description:myndaris_mailing_rest.field_res_company__myndaris_rest_days
+#: model:ir.model.fields,field_description:myndaris_mailing_rest.field_res_config_settings__myndaris_rest_days
+msgid "Days of the mailing limit"
+msgstr ""
+
+#. module: myndaris_mailing_rest
+#: model_terms:ir.ui.view,arch_db:myndaris_mailing_rest.mailing_trace_view_list
+msgid "Details"
+msgstr ""
+
+#. module: myndaris_mailing_rest
+#: model:ir.model.fields,field_description:myndaris_mailing_rest.field_myndaris_mailing_frequency__display_name
+#: model:ir.model.fields,field_description:myndaris_mailing_rest.field_myndaris_mailing_rest_person__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: myndaris_mailing_rest
+#: model:ir.model.fields,field_description:myndaris_mailing_rest.field_myndaris_mailing_frequency__email
+#: model:ir.model.fields,field_description:myndaris_mailing_rest.field_myndaris_mailing_rest_person__email
+msgid "Email"
+msgstr ""
+
+#. module: myndaris_mailing_rest
+#: model:ir.model,name:myndaris_mailing_rest.model_mail_compose_message
+msgid "Email composition wizard"
+msgstr ""
+
+#. module: myndaris_mailing_rest
+#: model_terms:ir.ui.view,arch_db:myndaris_mailing_rest.mailing_frequency_view_search
+msgid "Emails in the Last 30 Days"
+msgstr ""
+
+#. module: myndaris_mailing_rest
+#: model:ir.model.fields,field_description:myndaris_mailing_rest.field_myndaris_mailing_frequency__frequency
+msgid "Emails in the last 30 days"
+msgstr ""
+
+#. module: myndaris_mailing_rest
+#: model:ir.model.fields,field_description:myndaris_mailing_rest.field_mailing_mailing__myndaris_rest_max
+msgid "Emails per person"
+msgstr ""
+
+#. module: myndaris_mailing_rest
+#: model:ir.model.fields,field_description:myndaris_mailing_rest.field_mail_mail__failure_type
+#: model:ir.model.fields,field_description:myndaris_mailing_rest.field_mailing_trace__failure_type
+msgid "Failure type"
+msgstr ""
+
+#. module: myndaris_mailing_rest
+#: model_terms:ir.ui.view,arch_db:myndaris_mailing_rest.mailing_mailing_view_search
+msgid "For People Who Were Resting"
+msgstr ""
+
+#. module: myndaris_mailing_rest
+#: model:ir.model.fields,help:myndaris_mailing_rest.field_myndaris_mailing_rest_person__free_date
+msgid "From that day the person can receive mailings again."
+msgstr ""
+
+#. module: myndaris_mailing_rest
+#: model_terms:ir.ui.view,arch_db:myndaris_mailing_rest.mailing_frequency_view_search
+#: model_terms:ir.ui.view,arch_db:myndaris_mailing_rest.mailing_rest_person_view_search
+msgid "Group By"
+msgstr ""
+
+#. module: myndaris_mailing_rest
+#: model:ir.model.fields,field_description:myndaris_mailing_rest.field_myndaris_mailing_frequency__id
+#: model:ir.model.fields,field_description:myndaris_mailing_rest.field_myndaris_mailing_rest_person__id
+msgid "ID"
+msgstr ""
+
+#. module: myndaris_mailing_rest
+#: model_terms:ir.ui.view,arch_db:myndaris_mailing_rest.res_config_settings_view_form
+msgid "If it is off, only the mailings of the same company count."
+msgstr ""
+
+#. module: myndaris_mailing_rest
+#: model:ir.model.fields,field_description:myndaris_mailing_rest.field_mailing_list__myndaris_rest_exempt
+msgid "Ignore the rest period"
+msgstr ""
+
+#. module: myndaris_mailing_rest
+#: model:ir.model.fields.selection,name:myndaris_mailing_rest.selection__mailing_mailing__myndaris_rest_mode__off
+msgid "Important: send it to everyone"
+msgstr ""
+
+#. module: myndaris_mailing_rest
+#: model:ir.model.fields,help:myndaris_mailing_rest.field_mailing_mailing__myndaris_rest_company_id
+msgid ""
+"Its limit applies to this mailing. Each company can count only its own "
+"mailings or those of all of them."
+msgstr ""
+
+#. module: myndaris_mailing_rest
+#: model:ir.model.fields,field_description:myndaris_mailing_rest.field_myndaris_mailing_frequency__received_30
+msgid "Last 30 days"
+msgstr ""
+
+#. module: myndaris_mailing_rest
+#: model:ir.model.fields,field_description:myndaris_mailing_rest.field_myndaris_mailing_frequency__received_7
+msgid "Last 7 days"
+msgstr ""
+
+#. module: myndaris_mailing_rest
+#: model:ir.model.fields,field_description:myndaris_mailing_rest.field_myndaris_mailing_frequency__received_90
+msgid "Last 90 days"
+msgstr ""
+
+#. module: myndaris_mailing_rest
+#: model_terms:ir.ui.view,arch_db:myndaris_mailing_rest.mailing_frequency_view_search
+#: model_terms:ir.ui.view,arch_db:myndaris_mailing_rest.mailing_rest_person_view_search
+msgid "Last Mailing"
+msgstr ""
+
+#. module: myndaris_mailing_rest
+#: model:ir.model.fields,field_description:myndaris_mailing_rest.field_myndaris_mailing_frequency__last_date
+#: model:ir.model.fields,field_description:myndaris_mailing_rest.field_myndaris_mailing_rest_person__last_date
+msgid "Last email"
+msgstr ""
+
+#. module: myndaris_mailing_rest
+#: model:ir.model.fields,field_description:myndaris_mailing_rest.field_myndaris_mailing_frequency__last_mailing_id
+#: model:ir.model.fields,field_description:myndaris_mailing_rest.field_myndaris_mailing_rest_person__last_mailing_id
+msgid "Last mailing"
+msgstr ""
+
+#. module: myndaris_mailing_rest
+#: model:ir.model.fields,field_description:myndaris_mailing_rest.field_myndaris_mailing_frequency__received_365
+msgid "Last year"
+msgstr ""
+
+#. module: myndaris_mailing_rest
+#: model_terms:ir.ui.view,arch_db:myndaris_mailing_rest.mailing_frequency_view_search
+msgid "Left Out at Least Once"
+msgstr ""
+
+#. module: myndaris_mailing_rest
+#: model_terms:ir.ui.view,arch_db:myndaris_mailing_rest.mailing_trace_view_list
+msgid "Left Out of the Mailing"
+msgstr ""
+
+#. module: myndaris_mailing_rest
+#: model_terms:ir.ui.view,arch_db:myndaris_mailing_rest.mailing_trace_view_search
+msgid "Left Out: Resting"
+msgstr ""
+
+#. module: myndaris_mailing_rest
+#: model_terms:ir.ui.view,arch_db:myndaris_mailing_rest.mailing_frequency_view_list
+msgid "Left out"
+msgstr ""
+
+#. module: myndaris_mailing_rest
+#: model:ir.model.fields,field_description:myndaris_mailing_rest.field_myndaris_mailing_frequency__left_out_90
+msgid "Left out (90 days)"
+msgstr ""
+
+#. module: myndaris_mailing_rest
+#: model:ir.model.fields,field_description:myndaris_mailing_rest.field_mailing_mailing__myndaris_rest_source_id
+msgid "Left out of"
+msgstr ""
+
+#. module: myndaris_mailing_rest
+#: model_terms:ir.ui.view,arch_db:myndaris_mailing_rest.mailing_trace_view_list
+msgid "Left out on"
+msgstr ""
+
+#. module: myndaris_mailing_rest
+#. odoo-python
+#: code:addons/myndaris_mailing_rest/models/mailing_mailing.py:0
+msgid "Left out: %s"
+msgstr ""
+
+#. module: myndaris_mailing_rest
+#: model_terms:ir.ui.view,arch_db:myndaris_mailing_rest.mailing_mailing_view_form
+msgid "Limit"
+msgstr ""
+
+#. module: myndaris_mailing_rest
+#: model:ir.model.fields,field_description:myndaris_mailing_rest.field_res_company__myndaris_rest_active
+#: model:ir.model.fields,field_description:myndaris_mailing_rest.field_res_config_settings__myndaris_rest_active
+msgid "Limit the mailings each person receives"
+msgstr ""
+
+#. module: myndaris_mailing_rest
+#: model:ir.actions.act_window,name:myndaris_mailing_rest.mailing_frequency_action
+#: model:ir.model,name:myndaris_mailing_rest.model_myndaris_mailing_frequency
+#: model:ir.ui.menu,name:myndaris_mailing_rest.mailing_frequency_menu
+#: model_terms:ir.ui.view,arch_db:myndaris_mailing_rest.mailing_frequency_view_graph
+#: model_terms:ir.ui.view,arch_db:myndaris_mailing_rest.mailing_frequency_view_list
+#: model_terms:ir.ui.view,arch_db:myndaris_mailing_rest.mailing_frequency_view_search
+msgid "Mailing Frequency"
+msgstr ""
+
+#. module: myndaris_mailing_rest
+#: model:ir.model,name:myndaris_mailing_rest.model_mailing_list
+msgid "Mailing List"
+msgstr ""
+
+#. module: myndaris_mailing_rest
+#: model:ir.model,name:myndaris_mailing_rest.model_mailing_trace
+msgid "Mailing Statistics"
+msgstr ""
+
+#. module: myndaris_mailing_rest
+#: model:ir.model.fields,field_description:myndaris_mailing_rest.field_mailing_mailing__myndaris_rest_followup_ids
+msgid "Mailings for those who rested"
+msgstr ""
+
+#. module: myndaris_mailing_rest
+#: model:ir.model.fields,help:myndaris_mailing_rest.field_myndaris_mailing_frequency__left_out_90
+msgid ""
+"Mailings of the last 90 days that the person did not receive because of the "
+"rest period."
+msgstr ""
+
+#. module: myndaris_mailing_rest
+#: model:ir.model.fields,help:myndaris_mailing_rest.field_myndaris_mailing_frequency__opened_90
+msgid "Mailings of the last 90 days that were opened."
+msgstr ""
+
+#. module: myndaris_mailing_rest
+#: model:ir.model.fields,help:myndaris_mailing_rest.field_myndaris_mailing_rest_person__received
+msgid "Mailings received during the days of the limit."
+msgstr ""
+
+#. module: myndaris_mailing_rest
+#: model:ir.model.fields,help:myndaris_mailing_rest.field_myndaris_mailing_frequency__received_30
+msgid "Mailings received in the last 30 days."
+msgstr ""
+
+#. module: myndaris_mailing_rest
+#: model:ir.model.fields,help:myndaris_mailing_rest.field_myndaris_mailing_frequency__received_365
+msgid "Mailings received in the last 365 days."
+msgstr ""
+
+#. module: myndaris_mailing_rest
+#: model:ir.model.fields,help:myndaris_mailing_rest.field_myndaris_mailing_frequency__received_7
+msgid "Mailings received in the last 7 days."
+msgstr ""
+
+#. module: myndaris_mailing_rest
+#: model:ir.model.fields,help:myndaris_mailing_rest.field_myndaris_mailing_frequency__received_90
+msgid "Mailings received in the last 90 days."
+msgstr ""
+
+#. module: myndaris_mailing_rest
+#: model:ir.model,name:myndaris_mailing_rest.model_mailing_mailing
+msgid "Mass Mailing"
+msgstr ""
+
+#. module: myndaris_mailing_rest
+#: model:ir.model.fields,field_description:myndaris_mailing_rest.field_res_company__myndaris_rest_max
+#: model:ir.model.fields,field_description:myndaris_mailing_rest.field_res_config_settings__myndaris_rest_max
+msgid "Most mailings per person"
+msgstr ""
+
+#. module: myndaris_mailing_rest
+#: model:ir.model.fields,field_description:myndaris_mailing_rest.field_myndaris_mailing_frequency__name
+#: model:ir.model.fields,field_description:myndaris_mailing_rest.field_myndaris_mailing_rest_person__name
+msgid "Name"
+msgstr ""
+
+#. module: myndaris_mailing_rest
+#: model_terms:ir.ui.view,arch_db:myndaris_mailing_rest.mailing_frequency_view_search
+msgid "Never Opened in 90 Days"
+msgstr ""
+
+#. module: myndaris_mailing_rest
+#: model_terms:ir.ui.view,arch_db:myndaris_mailing_rest.res_config_settings_view_form
+msgid ""
+"New mailings are sent again, only to the people who were left out, when they"
+" have rested. You can change it in each mailing."
+msgstr ""
+
+#. module: myndaris_mailing_rest
+#: model:ir.model.fields.selection,name:myndaris_mailing_rest.selection__myndaris_mailing_frequency__frequency__0
+msgid "No emails"
+msgstr ""
+
+#. module: myndaris_mailing_rest
+#. odoo-python
+#: code:addons/myndaris_mailing_rest/models/mailing_mailing.py:0
+msgid "No limit"
+msgstr ""
+
+#. module: myndaris_mailing_rest
+#: model_terms:ir.ui.view,arch_db:myndaris_mailing_rest.res_config_settings_view_form
+msgid "No more than"
+msgstr ""
+
+#. module: myndaris_mailing_rest
+#: model_terms:ir.actions.act_window,help:myndaris_mailing_rest.mailing_frequency_action
+msgid "Nobody has received a mailing yet"
+msgstr ""
+
+#. module: myndaris_mailing_rest
+#: model_terms:ir.ui.view,arch_db:myndaris_mailing_rest.mailing_frequency_view_search
+msgid "None in the Last 30 Days"
+msgstr ""
+
+#. module: myndaris_mailing_rest
+#. odoo-python
+#: code:addons/myndaris_mailing_rest/models/mailing_mailing.py:0
+msgid "None of the recipients is resting."
+msgstr ""
+
+#. module: myndaris_mailing_rest
+#: model:ir.model.fields.selection,name:myndaris_mailing_rest.selection__mailing_mailing__myndaris_rest_mode__general
+msgid "Normal: leave out the people who are resting"
+msgstr ""
+
+#. module: myndaris_mailing_rest
+#: model:ir.model.fields,field_description:myndaris_mailing_rest.field_mailing_mailing__myndaris_rest_followup
+msgid "Only for people who were resting"
+msgstr ""
+
+#. module: myndaris_mailing_rest
+#: model_terms:ir.ui.view,arch_db:myndaris_mailing_rest.mailing_trace_view_list
+msgid "Open Recipient"
+msgstr ""
+
+#. module: myndaris_mailing_rest
+#: model_terms:ir.ui.view,arch_db:myndaris_mailing_rest.mailing_mailing_view_form
+msgid "Open the later mailing"
+msgstr ""
+
+#. module: myndaris_mailing_rest
+#: model_terms:ir.ui.view,arch_db:myndaris_mailing_rest.mailing_frequency_view_list
+msgid "Opened"
+msgstr ""
+
+#. module: myndaris_mailing_rest
+#: model:ir.model.fields,field_description:myndaris_mailing_rest.field_myndaris_mailing_frequency__opened_90
+msgid "Opened (90 days)"
+msgstr ""
+
+#. module: myndaris_mailing_rest
+#: model:ir.model,name:myndaris_mailing_rest.model_mail_mail
+msgid "Outgoing Mails"
+msgstr ""
+
+#. module: myndaris_mailing_rest
+#: model_terms:ir.ui.view,arch_db:myndaris_mailing_rest.mailing_rest_person_view_kanban
+#: model_terms:ir.ui.view,arch_db:myndaris_mailing_rest.mailing_rest_person_view_list
+#: model_terms:ir.ui.view,arch_db:myndaris_mailing_rest.mailing_rest_person_view_search
+msgid "People Resting"
+msgstr ""
+
+#. module: myndaris_mailing_rest
+#: model:ir.model.fields,help:myndaris_mailing_rest.field_mailing_list__myndaris_rest_exempt
+msgid ""
+"People in this list receive every mailing sent to the list, even if they "
+"have already reached the limit."
+msgstr ""
+
+#. module: myndaris_mailing_rest
+#: model:ir.model.fields,field_description:myndaris_mailing_rest.field_mailing_mailing__myndaris_rest_count
+msgid "People resting"
+msgstr ""
+
+#. module: myndaris_mailing_rest
+#: model:ir.model,name:myndaris_mailing_rest.model_myndaris_mailing_rest_person
+msgid "Person Resting from Mailings"
+msgstr ""
+
+#. module: myndaris_mailing_rest
+#: model_terms:ir.ui.view,arch_db:myndaris_mailing_rest.mailing_mailing_view_form
+msgid "Prepare a later mailing for them"
+msgstr ""
+
+#. module: myndaris_mailing_rest
+#: model:ir.model.fields,field_description:myndaris_mailing_rest.field_myndaris_mailing_rest_person__received
+msgid "Received"
+msgstr ""
+
+#. module: myndaris_mailing_rest
+#. odoo-python
+#: code:addons/myndaris_mailing_rest/report/mailing_rest_person.py:0
+msgid "Recipient"
+msgstr ""
+
+#. module: myndaris_mailing_rest
+#: model_terms:ir.ui.view,arch_db:myndaris_mailing_rest.mailing_mailing_view_form
+#: model_terms:ir.ui.view,arch_db:myndaris_mailing_rest.res_config_settings_view_form
+msgid "Rest Period"
+msgstr ""
+
+#. module: myndaris_mailing_rest
+#: model:ir.model.fields,field_description:myndaris_mailing_rest.field_mailing_mailing__myndaris_rest_mode
+#: model:ir.model.fields.selection,name:myndaris_mailing_rest.selection__mail_mail__failure_type__myndaris_rest
+#: model:ir.model.fields.selection,name:myndaris_mailing_rest.selection__mailing_trace__failure_type__myndaris_rest
+msgid "Rest period"
+msgstr ""
+
+#. module: myndaris_mailing_rest
+#: model:ir.model.fields,field_description:myndaris_mailing_rest.field_mailing_mailing__myndaris_rest_message
+msgid "Rest period notice"
+msgstr ""
+
+#. module: myndaris_mailing_rest
+#. odoo-python
+#: code:addons/myndaris_mailing_rest/models/res_company.py:0
+msgid "Rest period: the number of days must be between 1 and 365."
+msgstr ""
+
+#. module: myndaris_mailing_rest
+#. odoo-python
+#: code:addons/myndaris_mailing_rest/models/res_company.py:0
+msgid "Rest period: the number of emails must be between 1 and 100."
+msgstr ""
+
+#. module: myndaris_mailing_rest
+#. odoo-python
+#: code:addons/myndaris_mailing_rest/models/mailing_mailing.py:0
+msgid "Resting: %s"
+msgstr ""
+
+#. module: myndaris_mailing_rest
+#. odoo-python
+#: code:addons/myndaris_mailing_rest/models/mailing_mailing.py:0
+msgid "Scheduled for the people who were resting: %s"
+msgstr ""
+
+#. module: myndaris_mailing_rest
+#: model_terms:ir.ui.view,arch_db:myndaris_mailing_rest.mailing_mailing_view_form
+msgid "See who they are"
+msgstr ""
+
+#. module: myndaris_mailing_rest
+#: model:ir.model.fields,field_description:myndaris_mailing_rest.field_mailing_mailing__myndaris_rest_later
+msgid "Send it later to those who rest"
+msgstr ""
+
+#. module: myndaris_mailing_rest
+#: model:ir.model.fields,field_description:myndaris_mailing_rest.field_res_company__myndaris_rest_later
+#: model:ir.model.fields,field_description:myndaris_mailing_rest.field_res_config_settings__myndaris_rest_later
+msgid "Send mailings later to those who rest"
+msgstr ""
+
+#. module: myndaris_mailing_rest
+#. odoo-python
+#: code:addons/myndaris_mailing_rest/report/mailing_frequency.py:0
+msgid ""
+"The record of this recipient no longer exists. Only the history of its "
+"address is left."
+msgstr ""
+
+#. module: myndaris_mailing_rest
+#: model:ir.model,name:myndaris_mailing_rest.model_utm_campaign
+msgid "UTM Campaign"
+msgstr ""
+
+#. module: myndaris_mailing_rest
+#: model:ir.model.fields,help:myndaris_mailing_rest.field_mailing_mailing__myndaris_rest_counts
+msgid ""
+"Uncheck it if receiving this mailing must not stop a person from receiving "
+"the next ones."
+msgstr ""
+
+#. module: myndaris_mailing_rest
+#: model:ir.model.fields,help:myndaris_mailing_rest.field_mailing_mailing__myndaris_rest_later
+msgid ""
+"When the mailing has been sent, a copy is scheduled only for the people who "
+"were left out. It goes out when the last one of them has rested."
+msgstr ""
+
+#. module: myndaris_mailing_rest
+#: model_terms:ir.actions.act_window,help:myndaris_mailing_rest.mailing_frequency_action
+msgid ""
+"When your mailings have been sent, you will see here how many emails each "
+"person receives."
+msgstr ""
+
+#. module: myndaris_mailing_rest
+#: model_terms:ir.ui.view,arch_db:myndaris_mailing_rest.res_config_settings_view_form
+msgid ""
+"Whoever has already received this number of mailings is left out of the next"
+" one. Every mailing can have another limit, or none."
+msgstr ""
+
+#. module: myndaris_mailing_rest
+#: model_terms:ir.ui.view,arch_db:myndaris_mailing_rest.res_config_settings_view_form
+msgid "email(s) every"
+msgstr ""

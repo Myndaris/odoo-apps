@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <menuitem id="menu_form_inbox"
+              name="Form Inbox"
+              parent="website.menu_website_configuration"
+              sequence="25"
+              groups="myndaris_form_inbox.group_user"/>
+
+    <menuitem id="menu_messages"
+              name="Messages"
+              parent="menu_form_inbox"
+              action="action_messages"
+              sequence="10"/>
+
+    <menuitem id="menu_forms"
+              name="Forms"
+              parent="menu_form_inbox"
+              action="action_forms"
+              sequence="20"
+              groups="myndaris_form_inbox.group_manager"/>
+
+    <menuitem id="menu_replies"
+              name="Automatic Replies"
+              parent="menu_form_inbox"
+              action="action_replies"
+              sequence="30"
+              groups="myndaris_form_inbox.group_manager"/>
+
+</odoo>

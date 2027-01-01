@@ -1,0 +1,170 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_food_dish_form" model="ir.ui.view">
+        <field name="name">myndaris.food.dish.form</field>
+        <field name="model">myndaris.food.dish</field>
+        <field name="arch" type="xml">
+            <form string="Dish">
+                <sheet>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <widget name="web_ribbon" title="To check" bg_color="text-bg-warning" invisible="not active or is_checked"/>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" placeholder="e.g. Seafood paella"/></h1>
+                    </div>
+                    <field name="active" invisible="1"/>
+                    <field name="description" class="w-100" placeholder="Short description for the customers"/>
+                    <group>
+                        <group string="Allergens">
+                            <field name="allergen_ids" widget="many2many_checkboxes"/>
+                        </group>
+                        <group>
+                            <group colspan="2" string="Traces">
+                                <field name="trace_ids" widget="many2many_tags" options="{'no_create': True}"/>
+                            </group>
+                            <group colspan="2" string="Check">
+                                <field name="is_checked" widget="boolean_toggle" options="{'autosave': False}"/>
+                                <field name="checked_date" invisible="not checked_date"/>
+                                <field name="checked_by_id" invisible="not checked_by_id"/>
+                            </group>
+                            <group colspan="2" string="Menu">
+                                <field name="is_public"/>
+                                <field name="category_id"/>
+                                <field name="site_ids" widget="many2many_tags" options="{'no_create': True}" placeholder="All the premises"/>
+                                <field name="product_tmpl_id" options="{'no_create': True}"/>
+                                <field name="company_id" groups="base.group_multi_company" options="{'no_create': True}"/>
+                            </group>
+                        </group>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_food_dish_list" model="ir.ui.view">
+        <field name="name">myndaris.food.dish.list</field>
+        <field name="model">myndaris.food.dish</field>
+        <field name="arch" type="xml">
+            <list multi_edit="1">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="category_id"/>
+                <field name="allergen_ids" widget="many2many_tags"/>
+                <field name="trace_ids" widget="many2many_tags" optional="show"/>
+                <field name="is_checked" width="135px"/>
+                <field name="checked_date" optional="hide"/>
+                <field name="is_public" string="On the page" width="100px"/>
+                <field name="site_ids" widget="many2many_tags" optional="hide"/>
+                <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_food_dish_kanban" model="ir.ui.view">
+        <field name="name">myndaris.food.dish.kanban</field>
+        <field name="model">myndaris.food.dish</field>
+        <field name="arch" type="xml">
+            <kanban>
+                <field name="is_checked"/>
+                <templates>
+                    <t t-name="card">
+                        <div class="d-flex justify-content-between">
+                            <field name="name" class="fw-bold"/>
+                            <span t-if="!record.is_checked.raw_value" class="badge text-bg-warning">To check</span>
+                        </div>
+                        <field name="category_id" class="text-muted"/>
+                        <field name="allergen_ids" widget="many2many_tags"/>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="view_food_dish_search" model="ir.ui.view">
+        <field name="name">myndaris.food.dish.search</field>
+        <field name="model">myndaris.food.dish</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="allergen_ids"/>
+                <field name="category_id"/>
+                <filter name="to_check" string="To check" domain="[('is_checked', '=', False)]"/>
+                <filter name="public" string="On the allergen page" domain="[('is_checked', '=', True), ('is_public', '=', True)]"/>
+                <separator/>
+                <filter name="archived" string="Archived" domain="[('active', '=', False)]"/>
+                <group>
+                    <filter name="group_category" string="Category" context="{'group_by': 'category_id'}"/>
+                    <filter name="group_allergen" string="Allergen" context="{'group_by': 'allergen_ids'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_food_dish" model="ir.actions.act_window">
+        <field name="name">Dishes and Allergens</field>
+        <field name="res_model">myndaris.food.dish</field>
+        <field name="view_mode">list,kanban,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Create your first dish</p>
+            <p>Tick its allergens and mark it as checked. You can print a chart for the kitchen and publish a page with a QR code for your customers.</p>
+            <p>Do you already have your dishes as products in Odoo? Select them in the list of products and choose Actions, Add to the allergen list.</p>
+        </field>
+    </record>
+
+    <record id="view_food_dish_category_list" model="ir.ui.view">
+        <field name="name">myndaris.food.dish.category.list</field>
+        <field name="model">myndaris.food.dish.category</field>
+        <field name="arch" type="xml">
+            <list editable="bottom">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="company_id" groups="base.group_multi_company" placeholder="All"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_food_dish_category" model="ir.actions.act_window">
+        <field name="name">Dish Categories</field>
+        <field name="res_model">myndaris.food.dish.category</field>
+        <field name="view_mode">list</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Create your first category</p>
+            <p>Starters, desserts, drinks... They organise the public allergen page.</p>
+        </field>
+    </record>
+
+    <record id="view_food_allergen_list" model="ir.ui.view">
+        <field name="name">myndaris.food.allergen.list</field>
+        <field name="model">myndaris.food.allergen</field>
+        <field name="arch" type="xml">
+            <list editable="bottom">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="description"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_food_allergen" model="ir.actions.act_window">
+        <field name="name">Allergens</field>
+        <field name="res_model">myndaris.food.allergen</field>
+        <field name="view_mode">list</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Create an allergen</p>
+            <p>The 14 allergens of the European rules are already here. Add others only if your country asks for them.</p>
+        </field>
+    </record>
+
+    <record id="action_server_product_to_dishes" model="ir.actions.server">
+        <field name="name">Add to the allergen list</field>
+        <field name="model_id" ref="product.model_product_template"/>
+        <field name="binding_model_id" ref="product.model_product_template"/>
+        <field name="binding_view_types">list,form,kanban</field>
+        <field name="groups_id" eval="[(4, ref('myndaris_food_safety.group_food_manager'))]"/>
+        <field name="state">code</field>
+        <field name="code">action = records.action_myndaris_food_create_dishes()</field>
+    </record>
+
+</odoo>

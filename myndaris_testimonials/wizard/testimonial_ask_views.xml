@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="testimonial_ask_view_form" model="ir.ui.view">
+        <field name="name">myndaris.testimonial.ask.form</field>
+        <field name="model">myndaris.testimonial.ask</field>
+        <field name="arch" type="xml">
+            <form string="Ask for a testimonial">
+                <div class="alert alert-danger" role="alert" invisible="not is_website_missing">
+                    This company has no website in Odoo, so its testimonials could not be shown anywhere. Ask for them from the company of your website.
+                </div>
+                <div class="alert alert-warning" role="status" invisible="not skipped">
+                    <p class="fw-bold mb-1">It will not be sent to:</p>
+                    <field name="skipped" nolabel="1"/>
+                </div>
+                <group>
+                    <field name="partner_ids" widget="many2many_tags_email" placeholder="Choose one or several contacts"/>
+                    <field name="tag_ids" widget="many2many_tags" options="{'color_field': 'color', 'no_create_edit': True}" placeholder="Service or product (optional)"/>
+                    <field name="company_id" groups="base.group_multi_company" readonly="source_ids"/>
+                    <field name="website_id" groups="website.group_multi_website"/>
+                    <field name="subject"/>
+                    <field name="message" nolabel="1" colspan="2" widget="text"/>
+                </group>
+                <p class="text-muted">The email greets each person by name, and has a button with the private link and another link to stop being asked. People with another language receive the usual texts in their language, if you do not change them here.</p>
+                <group>
+                    <label for="reminder_days"/>
+                    <div><field name="reminder_days" class="oe_inline" style="max-width: 3rem"/> days, only once and only without an answer (0 for none)</div>
+                </group>
+                <div class="alert alert-info mb-0" role="status" invisible="not unproved">
+                    <p class="mb-2">We have not found any order, customer invoice or project of: <field name="unproved" class="fw-bold"/>. Without your confirmation, their testimonials will not have the label "Verified customer". The law forbids using it without checking.</p>
+                    <field name="is_customer_confirmed" class="oe_inline"/><label for="is_customer_confirmed" class="ms-1"/>
+                </div>
+                <!-- The subject and the message depend on them -->
+                <field name="company_id" invisible="1" groups="!base.group_multi_company"/>
+                <field name="website_id" invisible="1" groups="!website.group_multi_website"/>
+                <field name="source_model" invisible="1"/>
+                <field name="source_ids" invisible="1"/>
+                <field name="text_lang" invisible="1"/>
+                <footer>
+                    <button name="action_send" type="object" string="Send" class="btn-primary" invisible="is_website_missing"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <!-- Opened from the menu "Actions" of contacts, orders, invoices and projects -->
+    <record id="testimonial_ask_action" model="ir.actions.act_window">
+        <field name="name">Ask for a testimonial</field>
+        <field name="res_model">myndaris.testimonial.ask</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="binding_view_types">list,form,kanban</field>
+    </record>
+
+    <!-- Opened from the menus: the active record is not a contact -->
+    <record id="testimonial_ask_new_action" model="ir.actions.act_window">
+        <field name="name">Ask for a testimonial</field>
+        <field name="res_model">myndaris.testimonial.ask</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+</odoo>

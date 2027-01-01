@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <template id="mtm_product" name="Made to Measure" inherit_id="website_sale.product">
+        <xpath expr="//div[@id='o_wsale_cta_wrapper']" position="before">
+            <t t-if="product.mtm_enabled" t-call="myndaris_made_to_measure.mtm_form"/>
+        </xpath>
+    </template>
+
+    <template id="mtm_form" name="Measures and Extras">
+        <t t-set="mtm" t-value="product._mtm_get_form_values()"/>
+        <div
+            class="o_mtm_form mb-4"
+            role="group"
+            aria-labelledby="mtm_title"
+            t-att-data-template-id="mtm['template_id']"
+            t-att-data-start-text="mtm['start_text']"
+            t-att-data-missing-error="mtm['missing_error']"
+        >
+            <h2 id="mtm_title" class="h6 mb-3">Your measures</h2>
+            <div class="row g-3">
+                <div t-foreach="mtm['measures']" t-as="measure" class="col-sm-6">
+                    <label class="form-label mb-1" t-attf-for="mtm_#{measure['name']}" t-out="measure['label']"/>
+                    <div class="input-group">
+                        <input
+                            type="text"
+                            inputmode="decimal"
+                            autocomplete="off"
+                            maxlength="12"
+                            class="o_mtm_measure form-control"
+                            required="required"
+                            t-attf-id="mtm_#{measure['name']}"
+                            t-att-name="'mtm_' + measure['name']"
+                            t-att-data-name="measure['name']"
+                            t-att-data-min="measure['min']"
+                            t-att-data-max="measure['max']"
+                            t-att-data-range-error="measure['range_error']"
+                            t-attf-aria-describedby="mtm_#{measure['name']}_help mtm_#{measure['name']}_error"
+                        />
+                        <span class="input-group-text" t-out="mtm['unit']"/>
+                    </div>
+                    <div class="small text-muted mt-1" t-attf-id="mtm_#{measure['name']}_help" t-out="measure['range']"/>
+                    <div class="o_mtm_error small text-danger" t-attf-id="mtm_#{measure['name']}_error" role="alert"/>
+                </div>
+            </div>
+            <fieldset t-foreach="mtm['choices']" t-as="choice" class="mt-3">
+                <legend class="form-label fs-6 mb-1" t-out="choice['name']"/>
+                <div class="d-flex flex-wrap gap-2">
+                    <div t-foreach="choice['options']" t-as="option">
+                        <input
+                            type="radio"
+                            class="o_mtm_extra btn-check"
+                            autocomplete="off"
+                            t-attf-id="mtm_extra_#{option['id']}"
+                            t-attf-name="mtm_choice_#{choice['id']}"
+                            t-att-value="option['id']"
+                            t-att-checked="option['id'] == choice['default']"
+                        />
+                        <label class="o_mtm_option btn btn-sm" t-attf-for="mtm_extra_#{option['id']}">
+                            <t t-out="option['name']"/>
+                            <span class="o_mtm_extra_price" t-att-data-extra-id="option['id']"/>
+                        </label>
+                    </div>
+                </div>
+            </fieldset>
+            <fieldset t-if="mtm['extras']" class="mt-3">
+                <legend class="form-label fs-6 mb-1">Extras</legend>
+                <div t-foreach="mtm['extras']" t-as="extra" class="form-check mb-1">
+                    <input
+                        type="checkbox"
+                        class="o_mtm_extra form-check-input"
+                        autocomplete="off"
+                        t-attf-id="mtm_extra_#{extra['id']}"
+                        t-attf-name="mtm_extra_#{extra['id']}"
+                        t-att-value="extra['id']"
+                        t-att-checked="extra['default']"
+                    />
+                    <label class="form-check-label" t-attf-for="mtm_extra_#{extra['id']}">
+                        <t t-out="extra['name']"/>
+                        <span class="o_mtm_extra_price text-muted" t-att-data-extra-id="extra['id']"/>
+                    </label>
+                </div>
+            </fieldset>
+            <div class="mt-3">
+                <label class="form-label mb-1" for="mtm_reference">Room or reference <span class="text-muted">(optional)</span></label>
+                <input type="text" id="mtm_reference" name="mtm_reference" class="o_mtm_reference form-control" maxlength="60" autocomplete="off" placeholder="e.g. Kitchen window"/>
+            </div>
+            <p class="o_mtm_status small mt-3 mb-0" role="status" tabindex="-1" t-out="mtm['start_text']"/>
+        </div>
+    </template>
+
+    <template id="mtm_product_price" name="Made to Measure: Lowest Price" inherit_id="website_sale.product_price">
+        <xpath expr="//span[hasclass('oe_price')]" position="before">
+            <span t-if="product.mtm_enabled" class="o_mtm_from fs-6 fw-normal text-muted">From</span>
+        </xpath>
+    </template>
+
+    <template id="mtm_products_item" name="Made to Measure: Lowest Price in the Lists" inherit_id="website_sale.products_item">
+        <xpath expr="//div[hasclass('product_price')]//span[1]" position="before">
+            <span t-if="product.mtm_enabled" class="o_mtm_from small fw-normal text-muted">From</span>
+        </xpath>
+    </template>
+
+</odoo>

@@ -1,0 +1,6 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_pdf_checkup_system,myndaris.pdf.checkup settings,model_myndaris_pdf_checkup,base.group_system,1,1,1,1
+access_pdf_checkup_line_system,myndaris.pdf.checkup.line settings,model_myndaris_pdf_checkup_line,base.group_system,1,1,1,1
+access_pdf_change_system,myndaris.pdf.change settings,model_myndaris_pdf_change,base.group_system,1,1,1,0
+access_pdf_incident_system,myndaris.pdf.incident settings,model_myndaris_pdf_incident,base.group_system,1,0,0,1
+access_pdf_fix_system,myndaris.pdf.fix settings,model_myndaris_pdf_fix,base.group_system,1,1,1,1
