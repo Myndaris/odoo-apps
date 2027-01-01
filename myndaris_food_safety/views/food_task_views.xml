@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_food_task_form" model="ir.ui.view">
+        <field name="name">myndaris.food.task.form</field>
+        <field name="model">myndaris.food.task</field>
+        <field name="arch" type="xml">
+            <form string="Cleaning task">
+                <sheet>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" placeholder="e.g. Clean the slicing machine"/></h1>
+                    </div>
+                    <field name="active" invisible="1"/>
+                    <group>
+                        <group>
+                            <field name="area_id"/>
+                            <field name="product_used" placeholder="e.g. Disinfectant, 20 ml per litre"/>
+                        </group>
+                        <group>
+                            <field name="frequency"/>
+                            <field name="times_per_day" invisible="frequency != 'daily'"/>
+                            <field name="weekday" invisible="frequency != 'weekly'" required="frequency == 'weekly'"/>
+                            <field name="start_date" invisible="frequency == 'manual'"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="instructions" placeholder="How to do it, step by step. The staff can read it on the Today screen."/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_food_task_list" model="ir.ui.view">
+        <field name="name">myndaris.food.task.list</field>
+        <field name="model">myndaris.food.task</field>
+        <field name="arch" type="xml">
+            <list expand="1">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="area_id"/>
+                <field name="frequency_text"/>
+                <field name="product_used" optional="show"/>
+                <field name="site_id" optional="show"/>
+                <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_food_task_search" model="ir.ui.view">
+        <field name="name">myndaris.food.task.search</field>
+        <field name="model">myndaris.food.task</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="area_id"/>
+                <field name="site_id"/>
+                <filter name="archived" string="Archived" domain="[('active', '=', False)]"/>
+                <group>
+                    <filter name="group_site" string="Premises" context="{'group_by': 'site_id'}"/>
+                    <filter name="group_area" string="Area" context="{'group_by': 'area_id'}"/>
+                    <filter name="group_frequency" string="Frequency" context="{'group_by': 'frequency'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_food_task" model="ir.actions.act_window">
+        <field name="name">Cleaning Plan</field>
+        <field name="res_model">myndaris.food.task</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{'search_default_group_area': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Create your first cleaning task</p>
+            <p>Write what is cleaned, in which area, with which product and how often. It will appear on the Today screen on its day.</p>
+        </field>
+    </record>
+
+    <record id="view_food_area_list" model="ir.ui.view">
+        <field name="name">myndaris.food.area.list</field>
+        <field name="model">myndaris.food.area</field>
+        <field name="arch" type="xml">
+            <list editable="bottom">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="site_id" options="{'no_create': True}"/>
+                <field name="active" widget="boolean_toggle"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_food_area" model="ir.actions.act_window">
+        <field name="name">Cleaning Areas</field>
+        <field name="res_model">myndaris.food.area</field>
+        <field name="view_mode">list</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Create your first area</p>
+            <p>Kitchen, cold rooms, dining room, toilets... The cleaning tasks are grouped by area.</p>
+        </field>
+    </record>
+
+</odoo>

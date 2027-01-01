@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <template id="report_workshop_sheet">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="myndaris_made_to_measure.report_workshop_sheet_document"/>
+            </t>
+        </t>
+    </template>
+
+    <template id="report_workshop_sheet_document">
+        <t t-call="web.external_layout">
+            <t t-set="workshop_lines" t-value="doc._mtm_get_workshop_lines()"/>
+            <div class="page">
+                <h2>Workshop sheet <span t-field="doc.name"/></h2>
+                <table class="table table-sm table-borderless mb-3">
+                    <tr>
+                        <td style="width: 50%;">
+                            <strong>Customer:</strong> <span t-field="doc.partner_id.display_name"/>
+                            <div t-if="doc.client_order_ref"><strong>Customer reference:</strong> <span t-field="doc.client_order_ref"/></div>
+                        </td>
+                        <td style="width: 50%;">
+                            <strong>Date:</strong> <span t-field="doc.date_order" t-options="{'widget': 'date'}"/>
+                            <div t-if="doc.commitment_date"><strong>Delivery date:</strong> <span t-field="doc.commitment_date" t-options="{'widget': 'date'}"/></div>
+                        </td>
+                    </tr>
+                </table>
+
+                <p t-if="not workshop_lines[0]" class="text-muted">There are no made-to-measure products in this order.</p>
+
+                <table
+                    t-foreach="workshop_lines[0]" t-as="line"
+                    class="table table-borderless mb-3"
+                    style="border: 1px solid #c4ccd2; page-break-inside: avoid;"
+                >
+                    <tr>
+                        <td style="width: 160px; padding: 14px; text-align: center; vertical-align: middle;">
+                            <t t-if="line.mtm_width and line.mtm_height">
+                                <t t-set="drawing" t-value="line._mtm_get_drawing()"/>
+                                <div t-attf-style="width: #{drawing[0]}px; height: #{drawing[1]}px; margin: 0 auto; border: 2px solid #33434f; background-color: #eef2f5;"/>
+                            </t>
+                            <div t-elif="line.mtm_width" style="width: 120px; margin: 0 auto; border-top: 4px solid #33434f;"/>
+                        </td>
+                        <td style="padding: 14px;">
+                            <div>
+                                <strong><t t-out="line_index + 1"/>. <t t-out="line.product_id.with_context(display_default_code=False).display_name"/></strong>
+                                <span t-if="line.product_id.default_code" class="text-muted">[<t t-out="line.product_id.default_code"/>]</span>
+                            </div>
+                            <div t-if="line.mtm_measures" style="font-size: 20px; font-weight: bold; margin: 6px 0;" t-out="line.mtm_measures"/>
+                            <div t-else="" style="font-size: 16px; font-weight: bold; margin: 6px 0;">Measures not entered yet</div>
+                            <t t-foreach="line.product_no_variant_attribute_value_ids" t-as="ptav">
+                                <div><t t-out="ptav.display_name"/></div>
+                            </t>
+                            <t t-foreach="line.product_custom_attribute_value_ids" t-as="custom">
+                                <div><t t-out="custom.display_name"/></div>
+                            </t>
+                            <div t-foreach="line.mtm_width and line.mtm_extra_ids.sorted() or []" t-as="extra">
+                                <t t-if="extra.choice_id"><t t-out="extra.choice_id.name"/>: </t><t t-out="extra.name"/>
+                            </div>
+                            <div t-if="line.mtm_reference"><strong>Reference:</strong> <t t-out="line.mtm_reference"/></div>
+                        </td>
+                        <td style="width: 150px; padding: 14px; text-align: right;">
+                            <div class="text-muted">Quantity</div>
+                            <div style="font-size: 26px; font-weight: bold;"><span t-field="line.product_uom_qty"/></div>
+                            <div t-if="line.mtm_measures and line.mtm_height" class="text-muted"><t t-out="line._mtm_get_area_text()"/> in total</div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td colspan="2" style="padding: 8px 14px; border-top: 1px solid #c4ccd2;" class="text-muted">Notes:</td>
+                        <td style="padding: 8px 14px; border-top: 1px solid #c4ccd2; text-align: right; white-space: nowrap;" class="text-muted">
+                            <t t-set="checkbox" t-value="'display: inline-block; width: 12px; height: 12px; border: 1px solid #33434f;'"/>
+                            <span t-att-style="checkbox"/> Made
+                            <span t-att-style="checkbox + ' margin-left: 12px;'"/> Checked
+                        </td>
+                    </tr>
+                </table>
+
+                <t t-if="workshop_lines[1]">
+                    <h4 class="mt-4">Other products of this order</h4>
+                    <table class="table table-sm">
+                        <tr t-foreach="workshop_lines[1]" t-as="line">
+                            <td><span t-out="line.product_id.display_name"/></td>
+                            <td class="text-end"><span t-field="line.product_uom_qty"/> <span t-field="line.product_uom_id.name" groups="uom.group_uom"/></td>
+                        </tr>
+                    </table>
+                </t>
+            </div>
+        </t>
+    </template>
+
+</odoo>

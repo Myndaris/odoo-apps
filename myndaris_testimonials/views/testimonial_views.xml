@@ -1,0 +1,216 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="testimonial_view_kanban" model="ir.ui.view">
+        <field name="name">myndaris.testimonial.kanban</field>
+        <field name="model">myndaris.testimonial</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="state" records_draggable="0" group_create="0" group_edit="0" group_delete="0" quick_create="0" duplicate="0">
+                <field name="origin"/>
+                <field name="can_publish"/>
+                <templates>
+                    <t t-name="card">
+                        <div class="d-flex align-items-center gap-2 mb-1">
+                            <field name="photo" widget="image" class="o_myndaris_testimonial_avatar flex-shrink-0" options="{'img_class': 'rounded-circle object-fit-cover', 'size': [40, 40]}" invisible="not photo" alt="Photo or logo"/>
+                            <div class="flex-grow-1 text-truncate">
+                                <field name="display_name" class="fw-bold d-block text-truncate"/>
+                                <field name="organization" class="text-muted small text-truncate"/>
+                            </div>
+                        </div>
+                        <field name="rating" widget="priority" readonly="1" invisible="rating == '0'"/>
+                        <div class="o_myndaris_testimonial_excerpt my-1" invisible="not text">
+                            <field name="text"/>
+                        </div>
+                        <field name="hidden_reason" class="text-danger small" invisible="state != 'hidden'"/>
+                        <field name="tag_ids" widget="many2many_tags" options="{'color_field': 'color'}"/>
+                        <footer class="pt-1 align-items-center">
+                            <span class="badge text-bg-success" invisible="not is_verified or state == 'withdrawn'">Verified customer</span>
+                            <span class="badge text-bg-warning" invisible="can_publish or state == 'withdrawn'">Private</span>
+                            <field name="date" class="small text-muted ms-auto"/>
+                            <field name="activity_ids" widget="kanban_activity"/>
+                        </footer>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="testimonial_view_list" model="ir.ui.view">
+        <field name="name">myndaris.testimonial.list</field>
+        <field name="model">myndaris.testimonial</field>
+        <field name="arch" type="xml">
+            <list class="o_myndaris_testimonial_list" duplicate="0" decoration-muted="state == 'withdrawn'">
+                <header>
+                    <button name="action_publish" type="object" string="Publish"/>
+                    <button name="action_hide" type="object" string="Hide"/>
+                </header>
+                <field name="sequence" widget="handle"/>
+                <field name="display_name" string="Name" width="170px"/>
+                <field name="organization" optional="show" width="140px"/>
+                <field name="rating" widget="priority" readonly="1" width="110px"/>
+                <field name="text" optional="show"/>
+                <field name="tag_ids" widget="many2many_tags" options="{'color_field': 'color'}" optional="show"/>
+                <field name="date" optional="show"/>
+                <field name="is_verified" string="Verified" optional="show" width="80px"/>
+                <field name="origin" optional="hide"/>
+                <field name="lang" optional="hide"/>
+                <field name="website_id" groups="website.group_multi_website" optional="hide"/>
+                <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+                <field name="state" widget="badge" width="110px" decoration-info="state == 'new'" decoration-success="state == 'published'" decoration-danger="state == 'hidden'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="testimonial_view_form" model="ir.ui.view">
+        <field name="name">myndaris.testimonial.form</field>
+        <field name="model">myndaris.testimonial</field>
+        <field name="arch" type="xml">
+            <form string="Testimonial" duplicate="0">
+                <header>
+                    <button name="action_publish" type="object" string="Publish" class="btn-primary" invisible="not id or state not in ('new', 'hidden') or not can_publish or is_erased"/>
+                    <button name="action_keep_private" type="object" string="Read, keep it private" class="btn-primary" invisible="not id or state != 'new' or can_publish"/>
+                    <button name="action_hide" type="object" string="Hide" invisible="not id or state not in ('new', 'published') or not can_publish"/>
+                    <button name="action_review_again" type="object" string="Review it again" invisible="state != 'hidden' or is_erased"/>
+                    <button name="action_withdraw" type="object" string="Withdraw" invisible="not id or state == 'withdrawn' or is_erased"
+                            confirm="Use it only if the person has asked you to withdraw the testimonial. Its text, its name and its photo will be deleted for ever. If you asked for it by email, we will tell the person, and the website says how many you have withdrawn."
+                            confirm-label="Withdraw"/>
+                    <field name="state" widget="statusbar" statusbar_visible="new,published"/>
+                </header>
+                <div class="alert alert-info mb-0" role="status" invisible="not id or can_publish or state != 'new' or origin == 'manual'">
+                    The person does not allow publishing this testimonial: it is only for your company.
+                </div>
+                <div class="alert alert-info mb-0" role="status" invisible="not is_erased">
+                    <p class="mb-0">The data that the person wrote has been deleted.</p>
+                    <p class="mb-0" invisible="not request_id">The request is kept some months more, so that their private link works.</p>
+                    <p class="mb-0" invisible="not withdrawn_by">Withdrawn by: <field name="withdrawn_by" class="fw-bold"/></p>
+                </div>
+                <div class="alert alert-danger mb-0" role="status" invisible="state != 'hidden'">
+                    It is not shown on the website. <field name="hidden_reason" class="fw-bold"/>
+                </div>
+                <sheet>
+                    <field name="photo" widget="image" class="oe_avatar" options="{'size': [0, 90]}" readonly="is_text_locked" invisible="is_text_locked and not photo"/>
+                    <div class="oe_title">
+                        <label for="name" invisible="is_erased"/>
+                        <h1>
+                            <field name="name" placeholder="e.g. Jane Doe" readonly="is_text_locked" invisible="is_erased"/>
+                            <field name="display_name" invisible="not is_erased"/>
+                        </h1>
+                        <div class="d-flex flex-wrap align-items-center gap-3 mb-3">
+                            <field name="rating" widget="priority" readonly="is_text_locked" invisible="is_erased"/>
+                            <span class="badge text-bg-success" invisible="not is_verified or is_erased">Verified customer</span>
+                        </div>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="role" readonly="is_text_locked" invisible="is_erased" placeholder="e.g. Owner"/>
+                            <field name="organization" readonly="is_text_locked" invisible="is_erased" placeholder="e.g. Blue Door Cafe"/>
+                            <field name="date" readonly="is_text_locked"/>
+                            <field name="tag_ids" widget="many2many_tags" options="{'color_field': 'color', 'no_create_edit': True}" placeholder="Service or product"/>
+                        </group>
+                        <group>
+                            <field name="origin" invisible="origin == 'manual'"/>
+                            <field name="request_id" invisible="not request_id"/>
+                            <field name="email" widget="email" invisible="not email"/>
+                            <field name="source" invisible="origin != 'manual'" placeholder="e.g. Google, a letter, a survey"/>
+                            <field name="source_url" widget="url" invisible="origin != 'manual'" placeholder="https://"/>
+                            <field name="lang"/>
+                            <field name="website_id" groups="website.group_multi_website" readonly="is_text_locked and not website_id" placeholder="All the websites of the company"/>
+                            <field name="company_id" groups="base.group_multi_company" readonly="is_text_locked"/>
+                        </group>
+                    </group>
+                    <notebook invisible="is_erased">
+                        <page name="text" string="Testimonial">
+                            <separator string="Original text"/>
+                            <field name="text" nolabel="1" readonly="is_text_locked" placeholder="Copy the exact words of the person"/>
+                            <p class="text-muted" invisible="not is_text_locked">Only the person who wrote it can change it, with the private link.</p>
+                            <separator string="Shortened text (optional)"/>
+                            <field name="short_text" nolabel="1" placeholder="e.g. They listened to us […] and the garden was ready on time."/>
+                            <p class="text-muted">Only words of the original, with […] where something is left out. The website says that it is shortened and lets everybody read all of it.</p>
+                        </page>
+                        <page name="answer" string="Public Answer">
+                            <field name="answer" nolabel="1" placeholder="Thank the person, or explain your side with respect. It is shown under the testimonial."/>
+                        </page>
+                        <page name="translations" string="Translations">
+                            <p class="text-muted">The website shows each visitor the translation into their language, with a note and the original text.</p>
+                            <field name="translation_ids">
+                                <list editable="bottom">
+                                    <field name="lang" width="200px"/>
+                                    <field name="text"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page name="permission" string="Permission">
+                            <group>
+                                <group>
+                                    <field name="can_publish" readonly="is_text_locked"/>
+                                    <field name="can_use_photo" readonly="is_text_locked"/>
+                                    <field name="permission_on" invisible="not permission_on"/>
+                                </group>
+                            </group>
+                            <p class="text-muted" invisible="origin != 'manual'">Tick them only if the person has allowed it, and keep the proof, such as the email or the letter.</p>
+                            <label for="permission_text" string="What the person accepted" invisible="not permission_text"/>
+                            <field name="permission_text" nolabel="1" invisible="not permission_text"/>
+                        </page>
+                    </notebook>
+                    <field name="is_text_locked" invisible="1"/>
+                    <field name="is_erased" invisible="1"/>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="testimonial_view_search" model="ir.ui.view">
+        <field name="name">myndaris.testimonial.search</field>
+        <field name="model">myndaris.testimonial</field>
+        <field name="arch" type="xml">
+            <search string="Testimonials">
+                <field name="name" string="Testimonial" filter_domain="['|', '|', ('name', 'ilike', self), ('organization', 'ilike', self), ('text', 'ilike', self)]"/>
+                <field name="tag_ids"/>
+                <field name="partner_id"/>
+                <filter name="to_review" string="To Review" domain="[('state', '=', 'new')]"/>
+                <filter name="published" string="Published" domain="[('state', '=', 'published')]"/>
+                <filter name="hidden" string="Hidden" domain="[('state', '=', 'hidden')]"/>
+                <filter name="withdrawn" string="Withdrawn" domain="[('state', '=', 'withdrawn')]"/>
+                <separator/>
+                <filter name="verified" string="Verified Customers" domain="[('is_verified', '=', True)]"/>
+                <filter name="private" string="Not to Be Published" domain="[('can_publish', '=', False), ('state', '!=', 'withdrawn')]"/>
+                <filter name="without_answer" string="Without Answer" domain="[('answer', '=', False), ('state', '=', 'published')]"/>
+                <separator/>
+                <filter name="filter_date" string="Written On" date="date"/>
+                <group>
+                    <filter name="group_by_state" string="Status" context="{'group_by': 'state'}"/>
+                    <filter name="group_by_rating" string="Stars" context="{'group_by': 'rating'}"/>
+                    <filter name="group_by_tag" string="Tag" context="{'group_by': 'tag_ids'}"/>
+                    <filter name="group_by_origin" string="Origin" context="{'group_by': 'origin'}"/>
+                    <filter name="group_by_month" string="Month" context="{'group_by': 'date:month'}"/>
+                    <filter name="group_by_website" string="Website" context="{'group_by': 'website_id'}" groups="website.group_multi_website"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="testimonial_view_graph" model="ir.ui.view">
+        <field name="name">myndaris.testimonial.graph</field>
+        <field name="model">myndaris.testimonial</field>
+        <field name="arch" type="xml">
+            <graph string="Testimonials" type="bar" stacked="1">
+                <field name="date" interval="month"/>
+                <field name="rating"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="testimonial_action" model="ir.actions.act_window">
+        <field name="name">Testimonials</field>
+        <field name="res_model">myndaris.testimonial</field>
+        <field name="view_mode">kanban,list,form,graph</field>
+        <field name="context">{}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Ask for your first testimonial</p>
+            <p>Use Testimonials &gt; Ask for a Testimonial, or the menu Actions of a contact, an order, an invoice or a project. What people write arrives here for you to review it.</p>
+            <p>Do you already have some? Create them here with their source and their date.</p>
+        </field>
+    </record>
+
+</odoo>

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="myndaris_made_to_measure.MtmLineMeasures">
+        <div t-if="this.props.record.data.mtm_enabled" class="o_mtm_line_measures d-flex flex-wrap align-items-start gap-2 text-wrap">
+            <span t-if="this.measures" t-out="this.measures"/>
+            <button
+                t-if="this.canEdit"
+                type="button"
+                class="btn btn-sm"
+                t-att-class="this.measures ? 'btn-secondary' : 'btn-warning'"
+                t-on-click.stop="() => this.onClick()"
+            >
+                <t t-if="this.measures">Change</t>
+                <t t-else="">Enter the measures</t>
+            </button>
+            <span t-elif="!this.measures" class="text-muted">Measures not entered yet</span>
+        </div>
+    </t>
+
+</templates>

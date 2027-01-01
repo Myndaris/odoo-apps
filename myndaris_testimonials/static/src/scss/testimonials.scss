@@ -1,0 +1,400 @@
+$-myndaris-testimonials-line: rgba($body-color, 0.15);
+$-myndaris-testimonials-soft: rgba($primary, 0.08);
+$-myndaris-testimonials-star: #c98000;
+$-myndaris-testimonials-no-star: #d3d8db;
+
+@mixin -myndaris-testimonials-mask($name, $repeat: no-repeat) {
+    $image: url("/myndaris_testimonials/static/src/img/#{$name}.svg");
+    -webkit-mask: $image 0 50% / 1em 1em $repeat;
+    mask: $image 0 50% / 1em 1em $repeat;
+}
+
+//------------------------------------------------------------------------------
+// Stars and icons
+//------------------------------------------------------------------------------
+
+.o_myndaris_testimonials_stars {
+    position: relative;
+    display: inline-block;
+    width: 5em;
+    height: 1em;
+    vertical-align: -0.125em;
+    background: linear-gradient(
+        to right,
+        $-myndaris-testimonials-star var(--o-myndaris-stars),
+        $-myndaris-testimonials-no-star var(--o-myndaris-stars)
+    );
+    @include -myndaris-testimonials-mask("star", repeat-x);
+}
+
+.o_myndaris_testimonials_icon {
+    display: inline-block;
+    width: 1em;
+    height: 1em;
+    vertical-align: -0.125em;
+    background-color: currentColor;
+}
+
+@each $name in (star, verified, arrow, quote) {
+    .o_myndaris_testimonials_icon_#{$name} {
+        @include -myndaris-testimonials-mask($name);
+    }
+}
+
+.o_myndaris_testimonials_icon_back {
+    transform: scaleX(-1);
+}
+
+//------------------------------------------------------------------------------
+// One testimonial
+//------------------------------------------------------------------------------
+
+.o_myndaris_testimonial {
+    display: flex;
+    flex-direction: column;
+    padding: 1.5rem;
+    border: 1px solid $-myndaris-testimonials-line;
+    color: $body-color;
+    background-color: $body-bg;
+    overflow-wrap: anywhere;
+}
+
+.o_myndaris_testimonial_lines {
+    white-space: pre-line;
+}
+
+.o_myndaris_testimonial_cut {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 9;
+}
+
+.o_myndaris_testimonial_foot {
+    margin-top: auto;
+}
+
+.o_myndaris_testimonial_author {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    line-height: 1.35;
+}
+
+.o_myndaris_testimonial_photo {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 3rem;
+    height: 3rem;
+    border-radius: 50%;
+    font-weight: 700;
+    object-fit: cover;
+    color: inherit;
+    background-color: rgba($primary, 0.16);
+}
+
+.o_myndaris_testimonial_origin {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 0.75rem;
+    opacity: 0.85;
+}
+
+.o_myndaris_testimonial_verified {
+    font-weight: 600;
+}
+
+.o_myndaris_testimonial_answer {
+    margin-top: 1rem;
+    padding: 0.75rem 1rem;
+    border-left: 3px solid $primary;
+    background-color: $-myndaris-testimonials-soft;
+}
+
+//------------------------------------------------------------------------------
+// Designs
+//------------------------------------------------------------------------------
+
+.o_myndaris_testimonials_cards {
+    display: grid;
+    gap: 1.5rem;
+    grid-template-columns: minmax(0, 1fr);
+
+    @include media-breakpoint-up(md) {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    @include media-breakpoint-up(lg) {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+
+        // Two or four are well aligned in two columns.
+        &:has(> :nth-child(2):last-child),
+        &:has(> :nth-child(4):last-child) {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+    }
+}
+
+.o_myndaris_testimonials_wall {
+    columns: 3 17rem;
+    column-gap: 1.5rem;
+
+    > .o_myndaris_testimonial {
+        margin-bottom: 1.5rem;
+        break-inside: avoid;
+    }
+}
+
+.o_myndaris_testimonials_wall_design .o_myndaris_testimonial:nth-child(3n + 2) {
+    border-color: transparent;
+    background-image: linear-gradient($-myndaris-testimonials-soft, $-myndaris-testimonials-soft);
+}
+
+.o_myndaris_testimonials_track {
+    position: relative;
+    display: flex;
+    gap: 1.5rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+        display: none;
+    }
+
+    &:focus-visible {
+        outline: 3px solid $primary;
+        outline-offset: 3px;
+    }
+
+    > .o_myndaris_testimonial {
+        flex: 0 0 100%;
+        scroll-snap-align: start;
+
+        @include media-breakpoint-up(md) {
+            flex-basis: calc((100% - 1.5rem) / 2);
+        }
+
+        @include media-breakpoint-up(lg) {
+            flex-basis: calc((100% - 3rem) / 3);
+        }
+    }
+}
+
+.o_myndaris_testimonials_arrows {
+    display: flex;
+    justify-content: center;
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+
+    &[hidden] {
+        display: none;
+    }
+
+    .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 2.75rem;
+        height: 2.75rem;
+        padding: 0;
+    }
+}
+
+.o_myndaris_testimonials_quote {
+    max-width: 48rem;
+    margin: 0 auto;
+
+    > .o_myndaris_testimonials_icon {
+        font-size: 3rem;
+        color: $primary;
+    }
+
+    .o_myndaris_testimonial_text {
+        font-size: 1.35rem;
+        line-height: 1.55;
+    }
+
+    .o_myndaris_testimonial_author {
+        justify-content: center;
+        text-align: left;
+    }
+
+    .o_myndaris_testimonial_photo {
+        width: 4rem;
+        height: 4rem;
+    }
+}
+
+.o_myndaris_testimonials_badge {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.25rem 0.75rem;
+    width: fit-content;
+    max-width: 100%;
+    margin: 0 auto;
+    padding: 0.625rem 1.5rem;
+    border: 1px solid $-myndaris-testimonials-line;
+    color: $body-color;
+    background-color: $body-bg;
+}
+
+.o_myndaris_testimonials_badge_number {
+    font-size: 1.5rem;
+    line-height: 1.2;
+}
+
+//------------------------------------------------------------------------------
+// Page with all of them
+//------------------------------------------------------------------------------
+
+.o_myndaris_testimonials_summary {
+    display: grid;
+    gap: 1.5rem;
+    align-items: center;
+    background-color: $-myndaris-testimonials-soft;
+
+    @include media-breakpoint-up(md) {
+        gap: 3rem;
+        grid-template-columns: 13rem minmax(0, 1fr);
+        padding-right: 2.5rem !important;
+        padding-left: 2.5rem !important;
+    }
+}
+
+.o_myndaris_testimonials_average {
+    font-size: 3.5rem;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.o_myndaris_testimonials_bar {
+    display: grid;
+    align-items: center;
+    gap: 0.75rem;
+    grid-template-columns: 2.25rem minmax(0, 1fr) 2.5rem;
+    padding: 0.25rem 0;
+    color: inherit;
+    text-decoration: none;
+
+    &:hover,
+    &[aria-current] {
+        color: inherit;
+        font-weight: 700;
+    }
+}
+
+.o_myndaris_testimonials_bar_track {
+    overflow: hidden;
+    height: 0.625rem;
+    border-radius: 50rem;
+    background-color: rgba($body-color, 0.12);
+
+    > span {
+        display: block;
+        height: 100%;
+        border-radius: inherit;
+        background-color: $-myndaris-testimonials-star;
+    }
+}
+
+.o_myndaris_testimonials_bar_count {
+    text-align: right;
+}
+
+.o_myndaris_testimonials_filter {
+    border: 1px solid rgba($body-color, 0.35);
+    color: $body-color;
+
+    &:hover {
+        border-color: $primary;
+    }
+
+    &.active {
+        border-color: $primary;
+        color: color-contrast($primary);
+        background-color: $primary;
+    }
+}
+
+//------------------------------------------------------------------------------
+// Form
+//------------------------------------------------------------------------------
+
+.o_myndaris_testimonial_narrow {
+    max-width: 46rem;
+}
+
+.o_myndaris_testimonial_extra {
+    position: absolute;
+    left: -200vw;
+}
+
+.o_myndaris_testimonial_permissions {
+    background-color: $-myndaris-testimonials-soft;
+}
+
+.o_myndaris_testimonial_preview {
+    flex: none;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.o_myndaris_testimonial_rating_inputs {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+
+    input {
+        position: absolute;
+        opacity: 0;
+        pointer-events: none;
+    }
+
+    label {
+        width: 2.5rem;
+        height: 2.5rem;
+        cursor: pointer;
+
+        &::before {
+            display: block;
+            height: 100%;
+            content: "";
+            background-color: $-myndaris-testimonials-star;
+            -webkit-mask: url("/myndaris_testimonials/static/src/img/star.svg") center / 2rem no-repeat;
+            mask: url("/myndaris_testimonials/static/src/img/star.svg") center / 2rem no-repeat;
+        }
+    }
+
+    // The stars after the chosen one are empty.
+    input:checked + label ~ label::before {
+        background-color: $-myndaris-testimonials-no-star;
+    }
+
+    input:focus-visible + label {
+        border-radius: 0.25rem;
+        outline: 3px solid $primary;
+    }
+
+    .o_myndaris_testimonial_rating_none {
+        order: 1;
+        width: auto;
+        height: auto;
+        margin-left: 0.75rem;
+        font-size: 0.875rem;
+        text-decoration: underline;
+
+        &::before {
+            content: none;
+        }
+    }
+
+    input:checked + .o_myndaris_testimonial_rating_none {
+        font-weight: 600;
+        text-decoration: none;
+    }
+}

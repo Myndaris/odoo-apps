@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="mailing_list_view_form" model="ir.ui.view">
+        <field name="name">mailing.list.form.myndaris.mailing.rest</field>
+        <field name="model">mailing.list</field>
+        <field name="inherit_id" ref="mass_mailing.mailing_list_view_form"/>
+        <field name="arch" type="xml">
+            <field name="is_public" position="after">
+                <field name="myndaris_rest_exempt"/>
+            </field>
+        </field>
+    </record>
+
+</odoo>

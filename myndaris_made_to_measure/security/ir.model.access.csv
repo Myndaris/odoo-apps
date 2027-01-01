@@ -1,0 +1,7 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_mtm_choice_user,Made to measure: users read the choices,model_myndaris_mtm_choice,base.group_user,1,0,0,0
+access_mtm_choice_manager,Made to measure: sales managers edit the choices,model_myndaris_mtm_choice,sales_team.group_sale_manager,1,1,1,1
+access_mtm_choice_product_manager,Made to measure: product managers edit the choices,model_myndaris_mtm_choice,product.group_product_manager,1,1,1,1
+access_mtm_extra_user,Made to measure: users read the extras,model_myndaris_mtm_extra,base.group_user,1,0,0,0
+access_mtm_extra_manager,Made to measure: sales managers edit the extras,model_myndaris_mtm_extra,sales_team.group_sale_manager,1,1,1,1
+access_mtm_extra_product_manager,Made to measure: product managers edit the extras,model_myndaris_mtm_extra,product.group_product_manager,1,1,1,1

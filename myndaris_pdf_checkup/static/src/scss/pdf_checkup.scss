@@ -1,0 +1,149 @@
+.o_myndaris_pdf_checkup {
+    --myndaris-pdf-error: #b3261e;
+    --myndaris-pdf-warning: #8a5300;
+    --myndaris-pdf-info: #1a5fb4;
+    --myndaris-pdf-ok: #0e6f4f;
+
+    .o_myndaris_pdf_welcome {
+        max-width: 620px;
+    }
+
+    // Page with a check mark, for the first visit
+    .o_myndaris_pdf_page {
+        display: block;
+        position: relative;
+        width: 64px;
+        height: 80px;
+        border: 3px solid var(--myndaris-pdf-ok);
+        border-radius: 8px;
+
+        &::after {
+            content: "";
+            position: absolute;
+            top: 20px;
+            left: 21px;
+            width: 16px;
+            height: 28px;
+            border: solid var(--myndaris-pdf-ok);
+            border-width: 0 4px 4px 0;
+            transform: rotate(45deg);
+        }
+    }
+
+    // Round mark of each result
+    .o_myndaris_pdf_icon {
+        flex: 0 0 auto;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 1.6em;
+        height: 1.6em;
+        border-radius: 50%;
+        color: #ffffff;
+        font-weight: 700;
+        line-height: 1;
+
+        &.o_myndaris_pdf_error { background-color: var(--myndaris-pdf-error); }
+        &.o_myndaris_pdf_warning { background-color: var(--myndaris-pdf-warning); }
+        &.o_myndaris_pdf_info { background-color: var(--myndaris-pdf-info); }
+        &.o_myndaris_pdf_ok { background-color: var(--myndaris-pdf-ok); }
+        &.o_myndaris_pdf_error::before { content: "\00d7"; font-size: 1.3em; }
+        &.o_myndaris_pdf_warning::before { content: "!"; }
+        &.o_myndaris_pdf_info::before { content: "i"; }
+        &.o_myndaris_pdf_ok::before { content: "\2713"; }
+    }
+
+    .o_myndaris_pdf_banner {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 1rem;
+
+        > .o_myndaris_pdf_icon {
+            font-size: 1.75rem;
+        }
+        > .o_myndaris_pdf_title {
+            flex: 1 1 14rem;
+        }
+    }
+
+    .o_myndaris_pdf_figures {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1.5rem;
+
+        > div {
+            display: flex;
+            flex-direction: column;
+        }
+    }
+
+    // The results are read as a page: one below the other and as wide as the column
+    .o_myndaris_pdf_cards {
+        width: 100%;
+        margin-bottom: 0;
+
+        .o_kanban_renderer {
+            display: block;
+            padding: 0;
+            margin: 0;
+            background: none;
+        }
+        .o_kanban_record {
+            width: 100%;
+            margin: 0 0 .5rem;
+            cursor: default;
+        }
+        .o_kanban_ghost {
+            display: none;
+        }
+    }
+
+    .o_myndaris_pdf_card {
+        padding-left: .75rem;
+        border-left: 4px solid var(--myndaris-pdf-info);
+
+        &.o_myndaris_pdf_error { border-left-color: var(--myndaris-pdf-error); }
+        &.o_myndaris_pdf_warning { border-left-color: var(--myndaris-pdf-warning); }
+    }
+
+    .o_myndaris_pdf_steps {
+        ol, ul {
+            margin-bottom: .5rem;
+            padding-left: 1.25rem;
+        }
+    }
+
+    .o_myndaris_pdf_preview {
+        display: block;
+        width: 100%;
+
+        .o_pdfview_iframe {
+            display: block;
+            width: 100%;
+            height: 480px;
+            border: 1px solid var(--border-color, #d8dadd);
+        }
+    }
+
+    .o_myndaris_pdf_options {
+        display: flex;
+        flex-wrap: wrap;
+        gap: .5rem;
+
+        // The option that is chosen now
+        > .btn-primary::before {
+            content: "\2713\00a0";
+        }
+    }
+
+    .o_myndaris_pdf_summary {
+        display: block;
+        width: 100%;
+        margin-bottom: .75rem;
+        padding: .75rem;
+        border: 1px solid var(--border-color, #d8dadd);
+        overflow-wrap: anywhere;
+        white-space: pre-wrap;
+    }
+}

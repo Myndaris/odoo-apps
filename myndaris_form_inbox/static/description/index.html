@@ -1,0 +1,67 @@
+<section style="max-width: 880px; margin: 0 auto; padding: 32px 16px; font-family: Arial, Helvetica, sans-serif; color: #2b2b2b; line-height: 1.6;">
+    <img src="banner.png" alt="Form Inbox and Auto Reply for Odoo Website: the messages of the contact form in one inbox, with an automatic reply" style="display: block; width: 100%; height: auto; margin: 0 0 24px 0;"/>
+    <h1 style="font-size: 30px; margin: 0 0 8px 0;">Form Inbox &amp; Auto Reply for Odoo Website</h1>
+    <p style="font-size: 17px; margin: 0 0 24px 0;">See every message of your website contact form inside Odoo, answer it from there and send an automatic reply to the visitor. If the e-mail fails, the message is still in the inbox. You do not need the CRM app.</p>
+
+    <h2 style="font-size: 22px; margin: 24px 0 8px 0;">What it does</h2>
+    <ul style="padding-left: 20px;">
+        <li><strong>One inbox for the forms of your website.</strong> It keeps a copy of what visitors send with the normal Odoo form block, whatever the form does: send an e-mail, create an opportunity, create a task...</li>
+        <li><strong>Easy to read.</strong> Each message shows the questions and answers of your form, the files, the page, the date and whether the visitor ticked the consent checkbox.</li>
+        <li><strong>Reply by e-mail from the message.</strong> The conversation stays together, and the message changes to "Answered". You can also put a person in charge, mark it as "No reply needed" or as spam.</li>
+        <li><strong>Automatic reply to the visitor.</strong> One general text or a different one for each form, with a translation for each language of your website, the logo of your company and a message number. You can send yourself a test first.</li>
+        <li><strong>Nothing gets lost.</strong> A number in the top bar tells how many messages are new, and you choose which users are notified. If the notice by e-mail could not be sent, the message says so and why.</li>
+        <li><strong>Search and export.</strong> Search inside the answers, filter by form, person, status or date, and download the form submissions to Excel with one column for each question. The export follows Odoo's own permission to export data.</li>
+        <li><strong>Ready when you install it.</strong> It finds the forms of your pages by itself. Several websites, companies and languages. English and Spanish are included.</li>
+    </ul>
+
+    <!-- screenshots -->
+    <h2 style="font-size: 22px; margin: 24px 0 8px 0;">Screenshots</h2>
+    <p style="margin: 16px 0 6px 0;">All the messages of your website forms in one inbox.</p>
+    <img src="main_screenshot.jpg" alt="All the messages of your website forms in one inbox" style="display: block; width: 100%; height: auto; border: 1px solid #dddddd;"/>
+    <p style="margin: 16px 0 6px 0;">Each message with its answers, its files, the page and the consent.</p>
+    <img src="screenshot_2.jpg" alt="Each message with its answers, its files, the page and the consent" style="display: block; width: 100%; height: auto; border: 1px solid #dddddd;"/>
+    <p style="margin: 16px 0 6px 0;">The automatic reply that the visitor receives, with your logo and your text.</p>
+    <img src="screenshot_3.jpg" alt="The automatic reply that the visitor receives, with your logo and your text" style="display: block; width: 100%; height: auto; border: 1px solid #dddddd;"/>
+    <p style="margin: 16px 0 6px 0;">Reply by e-mail without leaving the message.</p>
+    <img src="screenshot_4.jpg" alt="Reply by e-mail without leaving the message" style="display: block; width: 100%; height: auto; border: 1px solid #dddddd;"/>
+    <p style="margin: 16px 0 6px 0;">Each form can have its own reply and its own person in charge.</p>
+    <img src="screenshot_5.jpg" alt="Each form can have its own reply and its own person in charge" style="display: block; width: 100%; height: auto; border: 1px solid #dddddd;"/>
+    <!-- /screenshots -->
+
+    <h2 style="font-size: 22px; margin: 24px 0 8px 0;">How to configure it</h2>
+    <ol style="padding-left: 20px;">
+        <li>Install the module. The new messages arrive at <strong>Website &gt; Form Inbox &gt; Messages</strong> with no configuration.</li>
+        <li>In <strong>Website &gt; Configuration &gt; Settings &gt; Form Inbox</strong>, turn on the automatic reply, choose who is notified and how many days the messages are kept.</li>
+        <li>Write your text in <strong>Website &gt; Form Inbox &gt; Automatic Replies</strong> and translate it with the language button of each field.</li>
+        <li>In <strong>Website &gt; Form Inbox &gt; Forms</strong>, give a form its own reply or its own person in charge, or leave it out of the inbox.</li>
+        <li>Only administrators have access at first. In <strong>Settings &gt; Users</strong>, give the "Form Inbox" permission to the people who answer.</li>
+    </ol>
+
+    <h2 style="font-size: 22px; margin: 24px 0 8px 0;">Protected against abuse</h2>
+    <ul style="padding-left: 20px;">
+        <li>Anybody can write the address of another person in a form. For this reason, the automatic reply only has your own text. The optional copy of what was sent includes the options chosen from your lists, the dates and the short numbers, but not the typed texts.</li>
+        <li>The copy is complete for your own users and for customers signed in with an account that you invited them to create.</li>
+        <li>Each address receives one automatic reply per form and day, and three per day in total. There are also limits for each connection and for the whole website. Over the limit, the message arrives at the inbox but the reply is not sent.</li>
+        <li>It works after the captcha that Odoo already has (reCAPTCHA or Turnstile), if you use it.</li>
+    </ul>
+
+    <h2 style="font-size: 22px; margin: 24px 0 8px 0;">The data it stores</h2>
+    <ul style="padding-left: 20px;">
+        <li>The inbox stores the answers and files of each message, which are personal data. They are deleted after 365 days, or the number of days you choose. Spam is deleted after 30 days. You can mark a message to be kept.</li>
+        <li>The IP address is not stored. A coded mark is used to count the messages of one connection, and it is deleted after two days.</li>
+        <li>Fields that ask for passwords or card numbers are hidden. Newsletter subscriptions, new customer forms, payments and sign-ups are never copied. Job applications are only copied if you ask for it.</li>
+        <li>A contact is created only when you reply to somebody who is not in your contacts. No external service is used.</li>
+    </ul>
+
+    <h2 style="font-size: 22px; margin: 24px 0 8px 0;">What it does not do</h2>
+    <ul style="padding-left: 20px;">
+        <li>It does not recover the messages sent before you installed it.</li>
+        <li>It works with the form block of Odoo, not with forms embedded from other services.</li>
+        <li>It does not replace what the form already does: the e-mail, the opportunity or the task are created as always, and deleting a message from the inbox does not delete them.</li>
+        <li>Two forms with the same action on the same page share the same settings.</li>
+        <li>The notices to your team cannot be used to answer the visitor by e-mail: to reply, open the message in Odoo and press "Reply".</li>
+        <li>E-mails need a working outgoing mail server in Odoo. For the visitors' answers to come back to the message, Odoo also needs its incoming mail alias (catchall). Without it, they go to the e-mail address of your company or of the person who replied.</li>
+    </ul>
+
+    <p style="margin-top: 32px; font-size: 14px; color: #555555;">Free module under the LGPL-3 license, made by Myndaris.</p>
+</section>

@@ -1,0 +1,1359 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* myndaris_form_inbox
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0-20261203\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2027-01-01 02:03+0000\n"
+"PO-Revision-Date: 2027-01-01 02:03+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: myndaris_form_inbox
+#. odoo-python
+#: code:addons/myndaris_form_inbox/models/form_inbox_message.py:0
+msgid "%(name)s has written again (%(form)s)"
+msgstr ""
+
+#. module: myndaris_form_inbox
+#. odoo-python
+#: code:addons/myndaris_form_inbox/models/form_inbox_message.py:0
+msgid "(hidden for security)"
+msgstr ""
+
+#. module: myndaris_form_inbox
+#: model_terms:ir.ui.view,arch_db:myndaris_form_inbox.email_new_message
+msgid ""
+", open the message in Odoo and press \"Reply\". If you reply to this notice,"
+" the visitor will not receive it."
+msgstr ""
+
+#. module: myndaris_form_inbox
+#: model_terms:ir.ui.view,arch_db:myndaris_form_inbox.email_automatic_reply
+msgid ""
+". If you did not send it, somebody wrote your address by mistake and you can"
+" ignore this e-mail."
+msgstr ""
+
+#. module: myndaris_form_inbox
+#: model_terms:ir.ui.view,arch_db:myndaris_form_inbox.email_automatic_reply
+msgid ""
+"<br/>\n"
+"                                        This is an automatic reply to a form of"
+msgstr ""
+
+#. module: myndaris_form_inbox
+#: model_terms:ir.ui.view,arch_db:myndaris_form_inbox.message_view_form
+msgid "<span class=\"o_stat_text\">Created record</span>"
+msgstr ""
+
+#. module: myndaris_form_inbox
+#: model_terms:ir.ui.view,arch_db:myndaris_form_inbox.form_view_form
+msgid "<span class=\"o_stat_text\">See the page</span>"
+msgstr ""
+
+#. module: myndaris_form_inbox
+#: model_terms:ir.ui.view,arch_db:myndaris_form_inbox.message_view_form
+msgid ""
+"<strong>Odoo could not send the notice of this message to your e-mail "
+"address, but the message is safe here.</strong>"
+msgstr ""
+
+#. module: myndaris_form_inbox
+#: model_terms:ir.ui.view,arch_db:myndaris_form_inbox.message_view_form
+msgid "<strong>The automatic reply did not reach the visitor.</strong>"
+msgstr ""
+
+#. module: myndaris_form_inbox
+#: model_terms:ir.ui.view,arch_db:myndaris_form_inbox.email_copy
+msgid "<strong>What you sent us</strong>"
+msgstr ""
+
+#. module: myndaris_form_inbox
+#: model:ir.model.fields,field_description:myndaris_form_inbox.field_myndaris_form_inbox_message__message_needaction
+msgid "Action Needed"
+msgstr ""
+
+#. module: myndaris_form_inbox
+#: model:ir.model.fields,field_description:myndaris_form_inbox.field_myndaris_form_inbox_message__activity_ids
+msgid "Activities"
+msgstr ""
+
+#. module: myndaris_form_inbox
+#: model:ir.model.fields,field_description:myndaris_form_inbox.field_myndaris_form_inbox_message__activity_exception_decoration
+msgid "Activity Exception Decoration"
+msgstr ""
+
+#. module: myndaris_form_inbox
+#: model:ir.model.fields,field_description:myndaris_form_inbox.field_myndaris_form_inbox_message__activity_state
+msgid "Activity State"
+msgstr ""
+
+#. module: myndaris_form_inbox
+#: model:ir.model.fields,field_description:myndaris_form_inbox.field_myndaris_form_inbox_message__activity_type_icon
+msgid "Activity Type Icon"
+msgstr ""
+
+#. module: myndaris_form_inbox
+#: model:ir.model.fields,field_description:myndaris_form_inbox.field_myndaris_form_inbox_answer__quote_message
+msgid "Add the message of the visitor below"
+msgstr ""
+
+#. module: myndaris_form_inbox
+#: model_terms:ir.actions.act_window,help:myndaris_form_inbox.action_forms
+msgid "Add your first form to the website"
+msgstr ""
+
+#. module: myndaris_form_inbox
+#: model:ir.model.fields,field_description:myndaris_form_inbox.field_myndaris_form_inbox_message__page_url
+msgid "Address of the Page"
+msgstr ""
+
+#. module: myndaris_form_inbox
+#: model:ir.model.fields,field_description:myndaris_form_inbox.field_myndaris_form_inbox_message__content
+msgid "All the Answers"
+msgstr ""
+
+#. module: myndaris_form_inbox
+#: model_terms:ir.ui.view,arch_db:myndaris_form_inbox.reply_view_form
+#: model_terms:ir.ui.view,arch_db:myndaris_form_inbox.reply_view_list
+msgid "All the companies"
+msgstr ""
+
+#. module: myndaris_form_inbox
+#: model:ir.model.fields,field_description:myndaris_form_inbox.field_myndaris_form_inbox_form__notify_user_ids
+msgid "Also Notify"
+msgstr ""
+
+#. module: myndaris_form_inbox
+#: model_terms:ir.ui.view,arch_db:myndaris_form_inbox.res_config_settings_view_form
+msgid ""
+"Answer the visitors at once when they send a form, in their language. Each "
+"form can have its own reply."
+msgstr ""
+
+#. module: myndaris_form_inbox
+#: model:ir.model.fields.selection,name:myndaris_form_inbox.selection__myndaris_form_inbox_message__state__answered
+#: model_terms:ir.ui.view,arch_db:myndaris_form_inbox.message_view_search
+msgid "Answered"
+msgstr ""
+
+#. module: myndaris_form_inbox
+#: model:ir.model.fields,field_description:myndaris_form_inbox.field_myndaris_form_inbox_message__answers_html
+msgid "Answers"
+msgstr ""
+
+#. module: myndaris_form_inbox
+#: model_terms:ir.ui.view,arch_db:myndaris_form_inbox.reply_view_form
+msgid ""
+"Anybody can write the address of another person in a form. So that nobody uses your website to send texts to\n"
+"                        strangers, the copy only has the options chosen from your lists, the dates and the short numbers. It is\n"
+"                        complete, with the typed texts, for your own users and for the customers signed in with an account that you\n"
+"                        invited them to create."
+msgstr ""
+
+#. module: myndaris_form_inbox
+#: model_terms:ir.ui.view,arch_db:myndaris_form_inbox.res_config_settings_view_form
+msgid "At most, per hour"
+msgstr ""
+
+#. module: myndaris_form_inbox
+#: model:ir.model.fields,field_description:myndaris_form_inbox.field_myndaris_form_inbox_answer__attachment_ids
+msgid "Attach files"
+msgstr ""
+
+#. module: myndaris_form_inbox
+#: model:ir.model.fields,field_description:myndaris_form_inbox.field_myndaris_form_inbox_message__message_attachment_count
+msgid "Attachment Count"
+msgstr ""
+
+#. module: myndaris_form_inbox
+#: model:ir.model.fields,field_description:myndaris_form_inbox.field_myndaris_form_inbox_message__auto_reply_key
+msgid "Auto Reply Key"
+msgstr ""
+
+#. module: myndaris_form_inbox
+#: model:ir.actions.act_window,name:myndaris_form_inbox.action_replies
+#: model:ir.ui.menu,name:myndaris_form_inbox.menu_replies
+msgid "Automatic Replies"
+msgstr ""
+
+#. module: myndaris_form_inbox
+#: model:ir.model.fields,field_description:myndaris_form_inbox.field_res_config_settings__form_inbox_hour_limit
+#: model:ir.model.fields,field_description:myndaris_form_inbox.field_website__form_inbox_hour_limit
+msgid "Automatic Replies per Hour"
+msgstr ""
+
+#. module: myndaris_form_inbox
+#: model:ir.model,name:myndaris_form_inbox.model_myndaris_form_inbox_reply
+#: model:ir.model.fields,field_description:myndaris_form_inbox.field_myndaris_form_inbox_form__reply_mode
+#: model:ir.model.fields,field_description:myndaris_form_inbox.field_myndaris_form_inbox_message__auto_reply
+#: model_terms:ir.ui.view,arch_db:myndaris_form_inbox.form_view_search
+msgid "Automatic Reply"
+msgstr ""
+
+#. module: myndaris_form_inbox
+#: model:ir.model.fields,field_description:myndaris_form_inbox.field_res_config_settings__form_inbox_auto_reply
+#: model:ir.model.fields,field_description:myndaris_form_inbox.field_website__form_inbox_auto_reply
+msgid "Automatic Reply to Form Messages"
+msgstr ""
+
+#. module: myndaris_form_inbox
+#: model_terms:ir.ui.view,arch_db:myndaris_form_inbox.res_config_settings_view_form
+msgid "Automatic reply"
+msgstr ""
+
+#. module: myndaris_form_inbox
+#: model_terms:ir.ui.view,arch_db:myndaris_form_inbox.message_view_form
+msgid "Back to new"
+msgstr ""
+
+#. module: myndaris_form_inbox
+#: model_terms:myndaris.form.inbox.reply,body:myndaris_form_inbox.reply_general
+msgid "Best regards,<br>The {company} team"
+msgstr ""
+
+#. module: myndaris_form_inbox
+#: model_terms:ir.ui.view,arch_db:myndaris_form_inbox.message_view_form
+msgid "Check the outgoing mail server of Odoo."
+msgstr ""
+
+#. module: myndaris_form_inbox
+#. odoo-python
+#: code:addons/myndaris_form_inbox/models/form_inbox_reply.py:0
+msgid "Chosen option"
+msgstr ""
+
+#. module: myndaris_form_inbox
+#: model:ir.model.fields,field_description:myndaris_form_inbox.field_myndaris_form_inbox_form__company_id
+#: model:ir.model.fields,field_description:myndaris_form_inbox.field_myndaris_form_inbox_message__company_id
+#: model:ir.model.fields,field_description:myndaris_form_inbox.field_myndaris_form_inbox_reply__company_id
+msgid "Company"
+msgstr ""
+
+#. module: myndaris_form_inbox
+#: model:ir.model,name:myndaris_form_inbox.model_res_config_settings
+msgid "Config Settings"
+msgstr ""
+
+#. module: myndaris_form_inbox
+#: model:ir.model.fields,field_description:myndaris_form_inbox.field_myndaris_form_inbox_message__consent
+#: model_terms:ir.ui.view,arch_db:myndaris_form_inbox.message_view_form
+msgid "Consent"
+msgstr ""
+
+#. module: myndaris_form_inbox
+#: model:ir.model.fields,field_description:myndaris_form_inbox.field_myndaris_form_inbox_form__consent_name
+msgid "Consent Checkbox"
+msgstr ""
+
+#. module: myndaris_form_inbox
+#: model:ir.model.fields,field_description:myndaris_form_inbox.field_myndaris_form_inbox_message__partner_id
+msgid "Contact"
+msgstr ""
+
+#. module: myndaris_form_inbox
+#. odoo-python
+#: code:addons/myndaris_form_inbox/models/form_inbox_reply.py:0
+msgid "Contact us"
+msgstr ""
+
+#. module: myndaris_form_inbox
+#: model_terms:ir.ui.view,arch_db:myndaris_form_inbox.reply_view_form
+msgid "Copy for the visitor"
+msgstr ""
+
+#. module: myndaris_form_inbox
+#: model_terms:ir.actions.act_window,help:myndaris_form_inbox.action_replies
+msgid "Create your first automatic reply"
+msgstr ""
+
+#. module: myndaris_form_inbox
+#: model:ir.model.fields,field_description:myndaris_form_inbox.field_myndaris_form_inbox_message__res_id
+msgid "Created Record"
+msgstr ""
+
+#. module: myndaris_form_inbox
+#: model:ir.model.fields,field_description:myndaris_form_inbox.field_myndaris_form_inbox_answer__create_uid
+#: model:ir.model.fields,field_description:myndaris_form_inbox.field_myndaris_form_inbox_export__create_uid
+#: model:ir.model.fields,field_description:myndaris_form_inbox.field_myndaris_form_inbox_form__create_uid
+#: model:ir.model.fields,field_description:myndaris_form_inbox.field_myndaris_form_inbox_message__create_uid
+#: model:ir.model.fields,field_description:myndaris_form_inbox.field_myndaris_form_inbox_reply__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: myndaris_form_inbox
+#: model:ir.model.fields,field_description:myndaris_form_inbox.field_myndaris_form_inbox_message__record_label
+msgid "Created by the Form"
+msgstr ""
+
+#. module: myndaris_form_inbox
+#: model:ir.model.fields,field_description:myndaris_form_inbox.field_myndaris_form_inbox_answer__create_date
+#: model:ir.model.fields,field_description:myndaris_form_inbox.field_myndaris_form_inbox_export__create_date
+#: model:ir.model.fields,field_description:myndaris_form_inbox.field_myndaris_form_inbox_form__create_date
+#: model:ir.model.fields,field_description:myndaris_form_inbox.field_myndaris_form_inbox_reply__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: myndaris_form_inbox
+#. odoo-python
+#: code:addons/myndaris_form_inbox/models/form_inbox_reply.py:0
+msgid "Date"
+msgstr ""
+
+#. module: myndaris_form_inbox
+#: model:ir.model.fields,field_description:myndaris_form_inbox.field_res_config_settings__form_inbox_keep_days
+#: model:ir.model.fields,field_description:myndaris_form_inbox.field_website__form_inbox_keep_days
+msgid "Days to Keep Form Messages"
+msgstr ""
+
+#. module: myndaris_form_inbox
+#: model_terms:ir.ui.view,arch_db:myndaris_form_inbox.res_config_settings_view_form
+msgid "Delete the old messages"
+msgstr ""
+
+#. module: myndaris_form_inbox
+#: model_terms:ir.ui.view,arch_db:myndaris_form_inbox.answer_view_form
+msgid "Discard"
+msgstr ""
+
+#. module: myndaris_form_inbox
+#: model:ir.model.fields,field_description:myndaris_form_inbox.field_myndaris_form_inbox_answer__display_name
+#: model:ir.model.fields,field_description:myndaris_form_inbox.field_myndaris_form_inbox_export__display_name
+#: model:ir.model.fields,field_description:myndaris_form_inbox.field_myndaris_form_inbox_form__display_name
+#: model:ir.model.fields,field_description:myndaris_form_inbox.field_myndaris_form_inbox_message__display_name
+#: model:ir.model.fields,field_description:myndaris_form_inbox.field_myndaris_form_inbox_reply__display_name
+#: model:ir.model.fields,field_description:myndaris_form_inbox.field_res_config_settings__display_name
+#: model:ir.model.fields,field_description:myndaris_form_inbox.field_website__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: myndaris_form_inbox
+#: model_terms:ir.actions.act_window,help:myndaris_form_inbox.action_forms
+msgid ""
+"Drag the form block to any page. Then press \"Look for new forms\", or just "
+"wait for its first message."
+msgstr ""
+
+#. module: myndaris_form_inbox
+#. odoo-python
+#: code:addons/myndaris_form_inbox/wizard/form_inbox_export.py:0
+#: model:ir.model.fields,field_description:myndaris_form_inbox.field_myndaris_form_inbox_message__email
+msgid "E-mail"
+msgstr ""
+
+#. module: myndaris_form_inbox
+#: model:ir.model.fields,field_description:myndaris_form_inbox.field_myndaris_form_inbox_message__auto_reply_mail_id
+msgid "E-mail of the Automatic Reply"
+msgstr ""
+
+#. module: myndaris_form_inbox
+#: model:ir.model.fields,help:myndaris_form_inbox.field_myndaris_form_inbox_form__page_path
+msgid ""
+"Empty when the form is not in a normal page: for example, in the footer of "
+"all the pages."
+msgstr ""
+
+#. module: myndaris_form_inbox
+#: model:ir.model.fields,field_description:myndaris_form_inbox.field_myndaris_form_inbox_message__auto_reply_error
+msgid "Error of the Automatic Reply"
+msgstr ""
+
+#. module: myndaris_form_inbox
+#: model:ir.model,name:myndaris_form_inbox.model_myndaris_form_inbox_export
+msgid "Export of Form Messages"
+msgstr ""
+
+#. module: myndaris_form_inbox
+#: model_terms:ir.ui.view,arch_db:myndaris_form_inbox.message_view_list
+msgid "Export to Excel"
+msgstr ""
+
+#. module: myndaris_form_inbox
+#: model:ir.model.fields,field_description:myndaris_form_inbox.field_myndaris_form_inbox_export__file
+msgid "File"
+msgstr ""
+
+#. module: myndaris_form_inbox
+#: model:ir.model.fields,field_description:myndaris_form_inbox.field_myndaris_form_inbox_export__file_name
+msgid "File Name"
+msgstr ""
+
+#. module: myndaris_form_inbox
+#: model:ir.model.fields,field_description:myndaris_form_inbox.field_myndaris_form_inbox_message__attachment_ids
+#: model_terms:ir.ui.view,arch_db:myndaris_form_inbox.message_view_list
+msgid "Files"
+msgstr ""
+
+#. module: myndaris_form_inbox
+#: model:ir.model.fields,field_description:myndaris_form_inbox.field_myndaris_form_inbox_message__message_follower_ids
+msgid "Followers"
+msgstr ""
+
+#. module: myndaris_form_inbox
+#: model:ir.model.fields,field_description:myndaris_form_inbox.field_myndaris_form_inbox_message__message_partner_ids
+msgid "Followers (Partners)"
+msgstr ""
+
+#. module: myndaris_form_inbox
+#: model:ir.model.fields,help:myndaris_form_inbox.field_myndaris_form_inbox_message__activity_type_icon
+msgid "Font awesome icon e.g. fa-tasks"
+msgstr ""
+
+#. module: myndaris_form_inbox
+#. odoo-python
+#: code:addons/myndaris_form_inbox/wizard/form_inbox_export.py:0
+#: model:ir.model.fields,field_description:myndaris_form_inbox.field_myndaris_form_inbox_message__form_id
+#: model_terms:ir.ui.view,arch_db:myndaris_form_inbox.form_view_form
+#: model_terms:ir.ui.view,arch_db:myndaris_form_inbox.message_view_search
+msgid "Form"
+msgstr ""
+
+#. module: myndaris_form_inbox
+#. odoo-javascript
+#: code:addons/myndaris_form_inbox/static/src/badge/form_inbox_badge.xml:0
+#: model:ir.actions.act_window,name:myndaris_form_inbox.action_messages
+#: model:ir.ui.menu,name:myndaris_form_inbox.menu_form_inbox
+#: model:res.groups.privilege,name:myndaris_form_inbox.privilege_form_inbox
+#: model_terms:ir.ui.view,arch_db:myndaris_form_inbox.res_config_settings_view_form
+msgid "Form Inbox"
+msgstr ""
+
+#. module: myndaris_form_inbox
+#: model:ir.model,name:myndaris_form_inbox.model_myndaris_form_inbox_message
+#: model:ir.model.fields,field_description:myndaris_form_inbox.field_myndaris_form_inbox_answer__message_id
+msgid "Form Message"
+msgstr ""
+
+#. module: myndaris_form_inbox
+#. odoo-python
+#: code:addons/myndaris_form_inbox/wizard/form_inbox_export.py:0
+msgid "Form messages %s"
+msgstr ""
+
+#. module: myndaris_form_inbox
+#: model:ir.actions.act_window,name:myndaris_form_inbox.action_forms
+#: model:ir.ui.menu,name:myndaris_form_inbox.menu_forms
+msgid "Forms"
+msgstr ""
+
+#. module: myndaris_form_inbox
+#. odoo-python
+#: code:addons/myndaris_form_inbox/wizard/form_inbox_export.py:0
+#: model:ir.model.fields,field_description:myndaris_form_inbox.field_myndaris_form_inbox_message__name
+msgid "From"
+msgstr ""
+
+#. module: myndaris_form_inbox
+#: model:ir.model.fields,field_description:myndaris_form_inbox.field_res_config_settings__form_inbox_reply_id
+#: model:ir.model.fields,field_description:myndaris_form_inbox.field_website__form_inbox_reply_id
+msgid "General Automatic Reply"
+msgstr ""
+
+#. module: myndaris_form_inbox
+#: model:myndaris.form.inbox.reply,name:myndaris_form_inbox.reply_general
+#: model_terms:ir.ui.view,arch_db:myndaris_form_inbox.res_config_settings_view_form
+msgid "General reply"
+msgstr ""
+
+#. module: myndaris_form_inbox
+#: model:ir.model.fields.selection,name:myndaris_form_inbox.selection__myndaris_form_inbox_message__consent__given
+msgid "Given"
+msgstr ""
+
+#. module: myndaris_form_inbox
+#: model:ir.model.fields,field_description:myndaris_form_inbox.field_myndaris_form_inbox_message__has_message
+msgid "Has Message"
+msgstr ""
+
+#. module: myndaris_form_inbox
+#: model_terms:myndaris.form.inbox.reply,body:myndaris_form_inbox.reply_general
+msgid "Hello,"
+msgstr ""
+
+#. module: myndaris_form_inbox
+#: model:ir.model.fields,field_description:myndaris_form_inbox.field_myndaris_form_inbox_answer__id
+#: model:ir.model.fields,field_description:myndaris_form_inbox.field_myndaris_form_inbox_export__id
+#: model:ir.model.fields,field_description:myndaris_form_inbox.field_myndaris_form_inbox_form__id
+#: model:ir.model.fields,field_description:myndaris_form_inbox.field_myndaris_form_inbox_message__id
+#: model:ir.model.fields,field_description:myndaris_form_inbox.field_myndaris_form_inbox_reply__id
+#: model:ir.model.fields,field_description:myndaris_form_inbox.field_res_config_settings__id
+#: model:ir.model.fields,field_description:myndaris_form_inbox.field_website__id
+msgid "ID"
+msgstr ""
+
+#. module: myndaris_form_inbox
+#: model:ir.model.fields,field_description:myndaris_form_inbox.field_myndaris_form_inbox_message__activity_exception_icon
+msgid "Icon"
+msgstr ""
+
+#. module: myndaris_form_inbox
+#: model:ir.model.fields,help:myndaris_form_inbox.field_myndaris_form_inbox_message__activity_exception_icon
+msgid "Icon to indicate an exception activity."
+msgstr ""
+
+#. module: myndaris_form_inbox
+#: model:ir.model.fields,help:myndaris_form_inbox.field_myndaris_form_inbox_message__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr ""
+
+#. module: myndaris_form_inbox
+#: model:ir.model.fields,help:myndaris_form_inbox.field_myndaris_form_inbox_message__message_has_error
+#: model:ir.model.fields,help:myndaris_form_inbox.field_myndaris_form_inbox_message__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr ""
+
+#. module: myndaris_form_inbox
+#: model_terms:myndaris.form.inbox.reply,body:myndaris_form_inbox.reply_general
+msgid "If you need to add something, just reply to this e-mail."
+msgstr ""
+
+#. module: myndaris_form_inbox
+#: model_terms:ir.ui.view,arch_db:myndaris_form_inbox.message_view_list
+msgid "In Charge"
+msgstr ""
+
+#. module: myndaris_form_inbox
+#: model_terms:ir.ui.view,arch_db:myndaris_form_inbox.form_view_search
+msgid "In the inbox"
+msgstr ""
+
+#. module: myndaris_form_inbox
+#: model:ir.model.fields,field_description:myndaris_form_inbox.field_myndaris_form_inbox_reply__include_copy
+msgid "Include a copy of what was sent"
+msgstr ""
+
+#. module: myndaris_form_inbox
+#: model:ir.model.fields,field_description:myndaris_form_inbox.field_myndaris_form_inbox_message__message_is_follower
+msgid "Is Follower"
+msgstr ""
+
+#. module: myndaris_form_inbox
+#: model_terms:ir.ui.view,arch_db:myndaris_form_inbox.message_view_form
+msgid "It is not spam"
+msgstr ""
+
+#. module: myndaris_form_inbox
+#: model_terms:ir.actions.act_window,help:myndaris_form_inbox.action_replies
+msgid ""
+"It is the e-mail that visitors receive when they send a form, in their own "
+"language."
+msgstr ""
+
+#. module: myndaris_form_inbox
+#: model:ir.model.fields.selection,name:myndaris_form_inbox.selection__myndaris_form_inbox_form__reply_mode__own
+msgid "Its own reply"
+msgstr ""
+
+#. module: myndaris_form_inbox
+#: model_terms:ir.ui.view,arch_db:myndaris_form_inbox.form_view_list
+msgid "Keep messages"
+msgstr ""
+
+#. module: myndaris_form_inbox
+#: model:ir.model.fields,field_description:myndaris_form_inbox.field_myndaris_form_inbox_form__keep_messages
+msgid "Keep the messages in the inbox"
+msgstr ""
+
+#. module: myndaris_form_inbox
+#: model:ir.model.fields,field_description:myndaris_form_inbox.field_myndaris_form_inbox_message__lang
+msgid "Language"
+msgstr ""
+
+#. module: myndaris_form_inbox
+#: model:ir.model.fields,field_description:myndaris_form_inbox.field_myndaris_form_inbox_answer__write_uid
+#: model:ir.model.fields,field_description:myndaris_form_inbox.field_myndaris_form_inbox_export__write_uid
+#: model:ir.model.fields,field_description:myndaris_form_inbox.field_myndaris_form_inbox_form__write_uid
+#: model:ir.model.fields,field_description:myndaris_form_inbox.field_myndaris_form_inbox_message__write_uid
+#: model:ir.model.fields,field_description:myndaris_form_inbox.field_myndaris_form_inbox_reply__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: myndaris_form_inbox
+#: model:ir.model.fields,field_description:myndaris_form_inbox.field_myndaris_form_inbox_answer__write_date
+#: model:ir.model.fields,field_description:myndaris_form_inbox.field_myndaris_form_inbox_export__write_date
+#: model:ir.model.fields,field_description:myndaris_form_inbox.field_myndaris_form_inbox_form__write_date
+#: model:ir.model.fields,field_description:myndaris_form_inbox.field_myndaris_form_inbox_message__write_date
+#: model:ir.model.fields,field_description:myndaris_form_inbox.field_myndaris_form_inbox_reply__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: myndaris_form_inbox
+#: model:ir.model.fields,help:myndaris_form_inbox.field_myndaris_form_inbox_reply__company_id
+msgid "Leave it empty to use this reply in all your companies."
+msgstr ""
+
+#. module: myndaris_form_inbox
+#: model_terms:ir.ui.view,arch_db:myndaris_form_inbox.form_view_list
+msgid "Look for new forms"
+msgstr ""
+
+#. module: myndaris_form_inbox
+#: model:res.groups,name:myndaris_form_inbox.group_manager
+msgid "Manager: forms, automatic replies and deletion"
+msgstr ""
+
+#. module: myndaris_form_inbox
+#: model_terms:ir.ui.view,arch_db:myndaris_form_inbox.message_view_form
+#: model_terms:ir.ui.view,arch_db:myndaris_form_inbox.message_view_list
+msgid "Mark as answered"
+msgstr ""
+
+#. module: myndaris_form_inbox
+#: model:ir.model.fields,field_description:myndaris_form_inbox.field_myndaris_form_inbox_answer__body
+#: model:ir.model.fields,field_description:myndaris_form_inbox.field_myndaris_form_inbox_form__message_ids
+#: model:ir.model.fields,field_description:myndaris_form_inbox.field_myndaris_form_inbox_message__excerpt
+#: model_terms:ir.ui.view,arch_db:myndaris_form_inbox.message_view_form
+#: model_terms:ir.ui.view,arch_db:myndaris_form_inbox.message_view_search
+msgid "Message"
+msgstr ""
+
+#. module: myndaris_form_inbox
+#: model:ir.model.fields,field_description:myndaris_form_inbox.field_myndaris_form_inbox_message__message_has_error
+msgid "Message Delivery error"
+msgstr ""
+
+#. module: myndaris_form_inbox
+#. odoo-python
+#: code:addons/myndaris_form_inbox/wizard/form_inbox_export.py:0
+#: model:ir.model.fields,field_description:myndaris_form_inbox.field_myndaris_form_inbox_form__message_count
+#: model:ir.model.fields,field_description:myndaris_form_inbox.field_myndaris_form_inbox_message__message_ids
+#: model:ir.ui.menu,name:myndaris_form_inbox.menu_messages
+#: model_terms:ir.ui.view,arch_db:myndaris_form_inbox.form_view_form
+msgid "Messages"
+msgstr ""
+
+#. module: myndaris_form_inbox
+#: model:ir.model.fields,field_description:myndaris_form_inbox.field_myndaris_form_inbox_message__res_model
+msgid "Model of the Record"
+msgstr ""
+
+#. module: myndaris_form_inbox
+#: model:ir.model.fields,field_description:myndaris_form_inbox.field_myndaris_form_inbox_message__my_activity_date_deadline
+msgid "My Activity Deadline"
+msgstr ""
+
+#. module: myndaris_form_inbox
+#: model_terms:ir.ui.view,arch_db:myndaris_form_inbox.message_view_search
+msgid "My messages"
+msgstr ""
+
+#. module: myndaris_form_inbox
+#: model:ir.model.fields,field_description:myndaris_form_inbox.field_myndaris_form_inbox_form__name
+#: model:ir.model.fields,field_description:myndaris_form_inbox.field_myndaris_form_inbox_reply__name
+msgid "Name"
+msgstr ""
+
+#. module: myndaris_form_inbox
+#: model:ir.model.fields,field_description:myndaris_form_inbox.field_myndaris_form_inbox_message__keep
+msgid "Never delete automatically"
+msgstr ""
+
+#. module: myndaris_form_inbox
+#: model:ir.model.fields,field_description:myndaris_form_inbox.field_myndaris_form_inbox_form__new_count
+#: model:ir.model.fields.selection,name:myndaris_form_inbox.selection__myndaris_form_inbox_message__state__new
+#: model_terms:ir.ui.view,arch_db:myndaris_form_inbox.message_view_search
+msgid "New"
+msgstr ""
+
+#. module: myndaris_form_inbox
+#. odoo-python
+#: code:addons/myndaris_form_inbox/models/form_inbox_form.py:0
+msgid "New forms found: %s"
+msgstr ""
+
+#. module: myndaris_form_inbox
+#. odoo-python
+#: code:addons/myndaris_form_inbox/models/form_inbox_message.py:0
+msgid "New message from %(name)s (%(form)s)"
+msgstr ""
+
+#. module: myndaris_form_inbox
+#: model:ir.model.fields,field_description:myndaris_form_inbox.field_myndaris_form_inbox_message__activity_date_deadline
+msgid "Next Activity Deadline"
+msgstr ""
+
+#. module: myndaris_form_inbox
+#: model:ir.model.fields,field_description:myndaris_form_inbox.field_myndaris_form_inbox_message__activity_summary
+msgid "Next Activity Summary"
+msgstr ""
+
+#. module: myndaris_form_inbox
+#: model:ir.model.fields,field_description:myndaris_form_inbox.field_myndaris_form_inbox_message__activity_type_id
+msgid "Next Activity Type"
+msgstr ""
+
+#. module: myndaris_form_inbox
+#: model:ir.model.fields.selection,name:myndaris_form_inbox.selection__myndaris_form_inbox_message__auto_reply__none
+msgid "No automatic reply"
+msgstr ""
+
+#. module: myndaris_form_inbox
+#: model:ir.model.fields.selection,name:myndaris_form_inbox.selection__myndaris_form_inbox_form__reply_mode__none
+msgid "No reply"
+msgstr ""
+
+#. module: myndaris_form_inbox
+#: model:ir.model.fields.selection,name:myndaris_form_inbox.selection__myndaris_form_inbox_message__state__closed
+#: model_terms:ir.ui.view,arch_db:myndaris_form_inbox.message_view_form
+#: model_terms:ir.ui.view,arch_db:myndaris_form_inbox.message_view_list
+msgid "No reply needed"
+msgstr ""
+
+#. module: myndaris_form_inbox
+#: model_terms:ir.ui.view,arch_db:myndaris_form_inbox.form_view_form
+#: model_terms:ir.ui.view,arch_db:myndaris_form_inbox.message_view_form
+#: model_terms:ir.ui.view,arch_db:myndaris_form_inbox.res_config_settings_view_form
+msgid "Nobody"
+msgstr ""
+
+#. module: myndaris_form_inbox
+#: model:ir.model.fields.selection,name:myndaris_form_inbox.selection__myndaris_form_inbox_message__consent__none
+msgid "Not asked in the form"
+msgstr ""
+
+#. module: myndaris_form_inbox
+#: model_terms:ir.ui.view,arch_db:myndaris_form_inbox.form_view_search
+msgid "Not kept"
+msgstr ""
+
+#. module: myndaris_form_inbox
+#: model:ir.model.fields.selection,name:myndaris_form_inbox.selection__myndaris_form_inbox_message__auto_reply__spam
+msgid "Not sent: spam"
+msgstr ""
+
+#. module: myndaris_form_inbox
+#: model:ir.model.fields.selection,name:myndaris_form_inbox.selection__myndaris_form_inbox_message__auto_reply__no_email
+msgid "Not sent: there is no valid address"
+msgstr ""
+
+#. module: myndaris_form_inbox
+#: model:ir.model.fields.selection,name:myndaris_form_inbox.selection__myndaris_form_inbox_message__auto_reply__limit
+msgid "Not sent: too many replies in a short time"
+msgstr ""
+
+#. module: myndaris_form_inbox
+#: model:ir.model.fields.selection,name:myndaris_form_inbox.selection__myndaris_form_inbox_message__consent__missing
+msgid "Not ticked"
+msgstr ""
+
+#. module: myndaris_form_inbox
+#: model:ir.model.fields,field_description:myndaris_form_inbox.field_myndaris_form_inbox_message__delivery_failed
+msgid "Notice by E-mail Failed"
+msgstr ""
+
+#. module: myndaris_form_inbox
+#: model_terms:ir.ui.view,arch_db:myndaris_form_inbox.message_view_search
+msgid "Notice by e-mail failed"
+msgstr ""
+
+#. module: myndaris_form_inbox
+#: model:ir.model.fields,field_description:myndaris_form_inbox.field_res_config_settings__form_inbox_notify_user_ids
+#: model:ir.model.fields,field_description:myndaris_form_inbox.field_website__form_inbox_notify_user_ids
+msgid "Notify of New Form Messages"
+msgstr ""
+
+#. module: myndaris_form_inbox
+#: model_terms:ir.ui.view,arch_db:myndaris_form_inbox.res_config_settings_view_form
+msgid "Notify of new messages"
+msgstr ""
+
+#. module: myndaris_form_inbox
+#. odoo-python
+#: code:addons/myndaris_form_inbox/wizard/form_inbox_export.py:0
+msgid "Number"
+msgstr ""
+
+#. module: myndaris_form_inbox
+#: model:ir.model.fields,field_description:myndaris_form_inbox.field_myndaris_form_inbox_message__message_needaction_counter
+msgid "Number of Actions"
+msgstr ""
+
+#. module: myndaris_form_inbox
+#: model:ir.model.fields,field_description:myndaris_form_inbox.field_myndaris_form_inbox_message__file_count
+msgid "Number of Files"
+msgstr ""
+
+#. module: myndaris_form_inbox
+#: model:ir.model.fields,field_description:myndaris_form_inbox.field_myndaris_form_inbox_message__message_has_error_counter
+msgid "Number of errors"
+msgstr ""
+
+#. module: myndaris_form_inbox
+#: model:ir.model.fields,help:myndaris_form_inbox.field_myndaris_form_inbox_message__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr ""
+
+#. module: myndaris_form_inbox
+#: model:ir.model.fields,help:myndaris_form_inbox.field_myndaris_form_inbox_message__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr ""
+
+#. module: myndaris_form_inbox
+#: model_terms:ir.ui.view,arch_db:myndaris_form_inbox.form_view_form
+msgid "Only the users of the settings"
+msgstr ""
+
+#. module: myndaris_form_inbox
+#: model:ir.model.fields,help:myndaris_form_inbox.field_myndaris_form_inbox_reply__name
+msgid "Only your team sees it."
+msgstr ""
+
+#. module: myndaris_form_inbox
+#. odoo-python
+#: code:addons/myndaris_form_inbox/models/form_inbox_form.py:0
+msgid "Other forms: %s"
+msgstr ""
+
+#. module: myndaris_form_inbox
+#: model_terms:ir.ui.view,arch_db:myndaris_form_inbox.form_view_list
+msgid "Other places"
+msgstr ""
+
+#. module: myndaris_form_inbox
+#. odoo-python
+#: code:addons/myndaris_form_inbox/wizard/form_inbox_export.py:0
+#: model:ir.model.fields,field_description:myndaris_form_inbox.field_myndaris_form_inbox_form__page_path
+#: model:ir.model.fields,field_description:myndaris_form_inbox.field_myndaris_form_inbox_message__page_path
+#: model_terms:ir.ui.view,arch_db:myndaris_form_inbox.message_view_form
+msgid "Page"
+msgstr ""
+
+#. module: myndaris_form_inbox
+#. odoo-python
+#: code:addons/myndaris_form_inbox/wizard/form_inbox_export.py:0
+#: model:ir.model.fields,field_description:myndaris_form_inbox.field_myndaris_form_inbox_form__user_id
+#: model:ir.model.fields,field_description:myndaris_form_inbox.field_myndaris_form_inbox_message__user_id
+#: model_terms:ir.ui.view,arch_db:myndaris_form_inbox.message_view_search
+msgid "Person in Charge"
+msgstr ""
+
+#. module: myndaris_form_inbox
+#: model:ir.model.fields,field_description:myndaris_form_inbox.field_myndaris_form_inbox_message__phone
+msgid "Phone"
+msgstr ""
+
+#. module: myndaris_form_inbox
+#: model_terms:ir.ui.view,arch_db:myndaris_form_inbox.message_view_form
+msgid "Privacy"
+msgstr ""
+
+#. module: myndaris_form_inbox
+#: model:ir.model.fields,field_description:myndaris_form_inbox.field_myndaris_form_inbox_message__answers
+msgid "Questions and Answers"
+msgstr ""
+
+#. module: myndaris_form_inbox
+#. odoo-python
+#: code:addons/myndaris_form_inbox/wizard/form_inbox_answer.py:0
+msgid "Re: %s"
+msgstr ""
+
+#. module: myndaris_form_inbox
+#: model:ir.model.fields,field_description:myndaris_form_inbox.field_myndaris_form_inbox_message__delivery_error
+msgid "Reason of the Failure"
+msgstr ""
+
+#. module: myndaris_form_inbox
+#: model_terms:ir.ui.view,arch_db:myndaris_form_inbox.message_view_form
+msgid "Reason:"
+msgstr ""
+
+#. module: myndaris_form_inbox
+#. odoo-python
+#: code:addons/myndaris_form_inbox/wizard/form_inbox_export.py:0
+#: model:ir.model.fields,field_description:myndaris_form_inbox.field_myndaris_form_inbox_message__create_date
+#: model_terms:ir.ui.view,arch_db:myndaris_form_inbox.message_view_search
+msgid "Received"
+msgstr ""
+
+#. module: myndaris_form_inbox
+#: model:ir.model.fields,field_description:myndaris_form_inbox.field_myndaris_form_inbox_message__reference
+msgid "Reference"
+msgstr ""
+
+#. module: myndaris_form_inbox
+#: model_terms:ir.ui.view,arch_db:myndaris_form_inbox.answer_view_form
+#: model_terms:ir.ui.view,arch_db:myndaris_form_inbox.message_view_form
+msgid "Reply"
+msgstr ""
+
+#. module: myndaris_form_inbox
+#: model:ir.model.fields,field_description:myndaris_form_inbox.field_myndaris_form_inbox_form__reply_id
+msgid "Reply of This Form"
+msgstr ""
+
+#. module: myndaris_form_inbox
+#. odoo-python
+#: code:addons/myndaris_form_inbox/models/form_inbox_message.py:0
+msgid "Reply to %s"
+msgstr ""
+
+#. module: myndaris_form_inbox
+#: model:ir.model,name:myndaris_form_inbox.model_myndaris_form_inbox_answer
+msgid "Reply to a Form Message"
+msgstr ""
+
+#. module: myndaris_form_inbox
+#: model_terms:ir.ui.view,arch_db:myndaris_form_inbox.form_view_form
+msgid "Reply to the visitor"
+msgstr ""
+
+#. module: myndaris_form_inbox
+#: model:ir.model.fields,field_description:myndaris_form_inbox.field_myndaris_form_inbox_message__activity_user_id
+msgid "Responsible User"
+msgstr ""
+
+#. module: myndaris_form_inbox
+#: model:ir.model.fields,field_description:myndaris_form_inbox.field_myndaris_form_inbox_message__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr ""
+
+#. module: myndaris_form_inbox
+#: model_terms:ir.ui.view,arch_db:myndaris_form_inbox.answer_view_form
+msgid "Send"
+msgstr ""
+
+#. module: myndaris_form_inbox
+#: model_terms:ir.actions.act_window,help:myndaris_form_inbox.action_messages
+msgid ""
+"Send a test with the form of your contact page: you will see it here at "
+"once."
+msgstr ""
+
+#. module: myndaris_form_inbox
+#: model_terms:ir.ui.view,arch_db:myndaris_form_inbox.reply_view_form
+msgid "Send me a test"
+msgstr ""
+
+#. module: myndaris_form_inbox
+#: model:ir.model.fields,field_description:myndaris_form_inbox.field_myndaris_form_inbox_message__sender_key
+msgid "Sender Key"
+msgstr ""
+
+#. module: myndaris_form_inbox
+#: model:ir.model.fields.selection,name:myndaris_form_inbox.selection__myndaris_form_inbox_message__auto_reply__sent
+msgid "Sent"
+msgstr ""
+
+#. module: myndaris_form_inbox
+#. odoo-python
+#: code:addons/myndaris_form_inbox/models/form_inbox_reply.py:0
+msgid "Service"
+msgstr ""
+
+#. module: myndaris_form_inbox
+#: model_terms:ir.ui.view,arch_db:myndaris_form_inbox.res_config_settings_view_form
+msgid "Set up each form"
+msgstr ""
+
+#. module: myndaris_form_inbox
+#: model:ir.model.fields.selection,name:myndaris_form_inbox.selection__myndaris_form_inbox_message__state__spam
+#: model_terms:ir.ui.view,arch_db:myndaris_form_inbox.message_view_form
+#: model_terms:ir.ui.view,arch_db:myndaris_form_inbox.message_view_list
+#: model_terms:ir.ui.view,arch_db:myndaris_form_inbox.message_view_search
+msgid "Spam"
+msgstr ""
+
+#. module: myndaris_form_inbox
+#: model_terms:ir.ui.view,arch_db:myndaris_form_inbox.message_view_form
+msgid ""
+"Spam is deleted after 30 days. Until then, the new messages from this "
+"address also come here, without notices or automatic replies."
+msgstr ""
+
+#. module: myndaris_form_inbox
+#. odoo-python
+#: code:addons/myndaris_form_inbox/wizard/form_inbox_export.py:0
+#: model:ir.model.fields,field_description:myndaris_form_inbox.field_myndaris_form_inbox_message__state
+#: model_terms:ir.ui.view,arch_db:myndaris_form_inbox.message_view_search
+msgid "Status"
+msgstr ""
+
+#. module: myndaris_form_inbox
+#: model:ir.model.fields,help:myndaris_form_inbox.field_myndaris_form_inbox_message__activity_state
+msgid ""
+"Status based on activities\n"
+"Overdue: Due date is already passed\n"
+"Today: Activity date is today\n"
+"Planned: Future activities."
+msgstr ""
+
+#. module: myndaris_form_inbox
+#: model_terms:ir.ui.view,arch_db:myndaris_form_inbox.message_view_form
+msgid "Storage"
+msgstr ""
+
+#. module: myndaris_form_inbox
+#: model:ir.model.fields,field_description:myndaris_form_inbox.field_myndaris_form_inbox_answer__subject
+#: model:ir.model.fields,field_description:myndaris_form_inbox.field_myndaris_form_inbox_message__subject
+#: model:ir.model.fields,field_description:myndaris_form_inbox.field_myndaris_form_inbox_reply__subject
+msgid "Subject"
+msgstr ""
+
+#. module: myndaris_form_inbox
+#: model_terms:ir.ui.view,arch_db:myndaris_form_inbox.form_view_form
+msgid "Team"
+msgstr ""
+
+#. module: myndaris_form_inbox
+#: model:ir.model.fields,field_description:myndaris_form_inbox.field_myndaris_form_inbox_form__model_name
+msgid "Technical Action"
+msgstr ""
+
+#. module: myndaris_form_inbox
+#. odoo-python
+#: code:addons/myndaris_form_inbox/models/form_inbox_reply.py:0
+msgid "Test sent to %s"
+msgstr ""
+
+#. module: myndaris_form_inbox
+#: model:ir.model.fields,field_description:myndaris_form_inbox.field_myndaris_form_inbox_reply__body
+#: model_terms:ir.ui.view,arch_db:myndaris_form_inbox.message_view_form
+#: model_terms:ir.ui.view,arch_db:myndaris_form_inbox.reply_view_form
+msgid "Text"
+msgstr ""
+
+#. module: myndaris_form_inbox
+#: model:ir.model.fields,field_description:myndaris_form_inbox.field_myndaris_form_inbox_message__consent_text
+msgid "Text of the Consent"
+msgstr ""
+
+#. module: myndaris_form_inbox
+#: model:ir.model.fields,help:myndaris_form_inbox.field_myndaris_form_inbox_form__consent_name
+msgid ""
+"Text of the checkbox that visitors tick to accept the privacy policy. Each "
+"message shows whether it was ticked. It is found automatically when the text"
+" mentions the privacy, the terms or the consent."
+msgstr ""
+
+#. module: myndaris_form_inbox
+#: model_terms:ir.ui.view,arch_db:myndaris_form_inbox.reply_view_form
+msgid "Thank the visitor and say when you will answer..."
+msgstr ""
+
+#. module: myndaris_form_inbox
+#: model_terms:myndaris.form.inbox.reply,body:myndaris_form_inbox.reply_general
+msgid ""
+"Thank you for writing to {company}. We have received your message and a "
+"person from our team will answer you as soon as possible."
+msgstr ""
+
+#. module: myndaris_form_inbox
+#. odoo-python
+#: code:addons/myndaris_form_inbox/models/website.py:0
+msgid "The days to keep the form messages cannot be negative."
+msgstr ""
+
+#. module: myndaris_form_inbox
+#: model:ir.model.fields.selection,name:myndaris_form_inbox.selection__myndaris_form_inbox_form__reply_mode__general
+msgid "The general one"
+msgstr ""
+
+#. module: myndaris_form_inbox
+#. odoo-python
+#: code:addons/myndaris_form_inbox/models/website.py:0
+msgid "The limit of automatic replies per hour must be at least 1."
+msgstr ""
+
+#. module: myndaris_form_inbox
+#: model_terms:ir.ui.view,arch_db:myndaris_form_inbox.res_config_settings_view_form
+msgid ""
+"The limit protects you if somebody attacks your forms. The messages always "
+"arrive at the inbox."
+msgstr ""
+
+#. module: myndaris_form_inbox
+#: model_terms:ir.ui.view,arch_db:myndaris_form_inbox.res_config_settings_view_form
+msgid ""
+"The messages have personal data. The inbox deletes them after these days, "
+"except the ones marked to be kept. Write 0 to never delete them."
+msgstr ""
+
+#. module: myndaris_form_inbox
+#: model_terms:ir.ui.view,arch_db:myndaris_form_inbox.form_view_form
+msgid ""
+"The messages of this form are not copied to the inbox and it has no automatic reply. Odoo still does its\n"
+"                        normal work with them."
+msgstr ""
+
+#. module: myndaris_form_inbox
+#: model_terms:ir.actions.act_window,help:myndaris_form_inbox.action_messages
+msgid "The messages of your website forms will arrive here"
+msgstr ""
+
+#. module: myndaris_form_inbox
+#: model:ir.model.fields,help:myndaris_form_inbox.field_myndaris_form_inbox_form__user_id
+msgid ""
+"The new messages of this form are assigned to this person, who is also "
+"notified."
+msgstr ""
+
+#. module: myndaris_form_inbox
+#. odoo-python
+#: code:addons/myndaris_form_inbox/models/form_inbox_message.py:0
+msgid "The record created by the form does not exist any more."
+msgstr ""
+
+#. module: myndaris_form_inbox
+#. odoo-python
+#: code:addons/myndaris_form_inbox/models/form_inbox_message.py:0
+msgid "The visitor did not write a valid e-mail address."
+msgstr ""
+
+#. module: myndaris_form_inbox
+#: model_terms:ir.ui.view,arch_db:myndaris_form_inbox.message_answers
+msgid "The visitor sent the form without filling in any field."
+msgstr ""
+
+#. module: myndaris_form_inbox
+#. odoo-python
+#: code:addons/myndaris_form_inbox/wizard/form_inbox_export.py:0
+msgid "There are no messages to export."
+msgstr ""
+
+#. module: myndaris_form_inbox
+#. odoo-python
+#: code:addons/myndaris_form_inbox/models/form_inbox_form.py:0
+msgid ""
+"There are no new forms in your pages. All of them are already in the list."
+msgstr ""
+
+#. module: myndaris_form_inbox
+#. odoo-python
+#: code:addons/myndaris_form_inbox/models/form_inbox_message.py:0
+msgid ""
+"These files were not copied to the inbox, which keeps up to %(count)s files "
+"of %(size)s for each message: %(names)s"
+msgstr ""
+
+#. module: myndaris_form_inbox
+#: model:ir.model.fields,help:myndaris_form_inbox.field_myndaris_form_inbox_form__notify_user_ids
+msgid ""
+"These users are notified of each message, in addition to the ones of the "
+"general settings."
+msgstr ""
+
+#. module: myndaris_form_inbox
+#: model_terms:ir.ui.view,arch_db:myndaris_form_inbox.res_config_settings_view_form
+msgid ""
+"These users are told about every new message, by e-mail or inside Odoo "
+"according to their preferences. The list only has the users with access to "
+"the inbox."
+msgstr ""
+
+#. module: myndaris_form_inbox
+#: model:ir.model.constraint,message:myndaris_form_inbox.constraint_myndaris_form_inbox_message_auto_reply_key_unique
+msgid "This automatic reply has already been sent."
+msgstr ""
+
+#. module: myndaris_form_inbox
+#: model_terms:ir.ui.view,arch_db:myndaris_form_inbox.form_view_form
+msgid ""
+"This entry groups the forms with this action that are not in a normal page: for example, the ones in the\n"
+"                        footer, in a pop-up or in a job offer."
+msgstr ""
+
+#. module: myndaris_form_inbox
+#: model:ir.model.constraint,message:myndaris_form_inbox.constraint_myndaris_form_inbox_form_page_unique
+msgid "This form is already in the list."
+msgstr ""
+
+#. module: myndaris_form_inbox
+#: model:ir.model.fields,field_description:myndaris_form_inbox.field_myndaris_form_inbox_answer__email
+msgid "To"
+msgstr ""
+
+#. module: myndaris_form_inbox
+#: model_terms:ir.ui.view,arch_db:myndaris_form_inbox.email_new_message
+msgid "To answer"
+msgstr ""
+
+#. module: myndaris_form_inbox
+#: model:ir.model.fields,help:myndaris_form_inbox.field_myndaris_form_inbox_message__activity_exception_decoration
+msgid "Type of the exception activity on record."
+msgstr ""
+
+#. module: myndaris_form_inbox
+#. odoo-python
+#: code:addons/myndaris_form_inbox/models/form_inbox_message.py:0
+msgid "Unknown error"
+msgstr ""
+
+#. module: myndaris_form_inbox
+#. odoo-python
+#: code:addons/myndaris_form_inbox/models/form_inbox_message.py:0
+msgid "Unknown visitor"
+msgstr ""
+
+#. module: myndaris_form_inbox
+#: model:res.groups,name:myndaris_form_inbox.group_user
+msgid "User: read and answer the messages"
+msgstr ""
+
+#. module: myndaris_form_inbox
+#: model:myndaris.form.inbox.reply,subject:myndaris_form_inbox.reply_general
+msgid "We have received your message ({reference})"
+msgstr ""
+
+#. module: myndaris_form_inbox
+#: model:ir.model,name:myndaris_form_inbox.model_website
+#: model:ir.model.fields,field_description:myndaris_form_inbox.field_myndaris_form_inbox_form__website_id
+#: model:ir.model.fields,field_description:myndaris_form_inbox.field_myndaris_form_inbox_message__website_id
+#: model_terms:ir.ui.view,arch_db:myndaris_form_inbox.form_view_search
+#: model_terms:ir.ui.view,arch_db:myndaris_form_inbox.message_view_search
+msgid "Website"
+msgstr ""
+
+#. module: myndaris_form_inbox
+#: model:ir.model,name:myndaris_form_inbox.model_myndaris_form_inbox_form
+msgid "Website Form"
+msgstr ""
+
+#. module: myndaris_form_inbox
+#: model:ir.model.fields,field_description:myndaris_form_inbox.field_myndaris_form_inbox_message__website_message_ids
+msgid "Website Messages"
+msgstr ""
+
+#. module: myndaris_form_inbox
+#: model:ir.model.fields,help:myndaris_form_inbox.field_myndaris_form_inbox_message__website_message_ids
+msgid "Website communication history"
+msgstr ""
+
+#. module: myndaris_form_inbox
+#: model:ir.model.fields,field_description:myndaris_form_inbox.field_myndaris_form_inbox_form__action_label
+msgid "What the Form Does"
+msgstr ""
+
+#. module: myndaris_form_inbox
+#: model_terms:ir.ui.view,arch_db:myndaris_form_inbox.message_view_form
+msgid "What the visitor sent"
+msgstr ""
+
+#. module: myndaris_form_inbox
+#: model:ir.model.fields,field_description:myndaris_form_inbox.field_myndaris_form_inbox_message__delete_date
+msgid "Will Be Deleted On"
+msgstr ""
+
+#. module: myndaris_form_inbox
+#: model_terms:ir.ui.view,arch_db:myndaris_form_inbox.message_view_form
+msgid "Will be deleted on"
+msgstr ""
+
+#. module: myndaris_form_inbox
+#: model_terms:ir.ui.view,arch_db:myndaris_form_inbox.message_view_search
+msgid "With files"
+msgstr ""
+
+#. module: myndaris_form_inbox
+#: model_terms:ir.ui.view,arch_db:myndaris_form_inbox.message_view_search
+msgid "Without a person in charge"
+msgstr ""
+
+#. module: myndaris_form_inbox
+#: model_terms:ir.ui.view,arch_db:myndaris_form_inbox.message_view_search
+msgid "Without spam"
+msgstr ""
+
+#. module: myndaris_form_inbox
+#. odoo-python
+#: code:addons/myndaris_form_inbox/models/form_inbox_reply.py:0
+msgid "Write the text of the automatic reply."
+msgstr ""
+
+#. module: myndaris_form_inbox
+#. odoo-python
+#: code:addons/myndaris_form_inbox/models/form_inbox_reply.py:0
+msgid "Write your e-mail address in your user preferences first."
+msgstr ""
+
+#. module: myndaris_form_inbox
+#. odoo-python
+#: code:addons/myndaris_form_inbox/wizard/form_inbox_answer.py:0
+msgid "Write your reply first."
+msgstr ""
+
+#. module: myndaris_form_inbox
+#: model_terms:ir.ui.view,arch_db:myndaris_form_inbox.answer_view_form
+msgid "Write your reply..."
+msgstr ""
+
+#. module: myndaris_form_inbox
+#. odoo-python
+#: code:addons/myndaris_form_inbox/models/form_inbox_message.py:0
+msgid "Yes"
+msgstr ""
+
+#. module: myndaris_form_inbox
+#: model_terms:ir.ui.view,arch_db:myndaris_form_inbox.reply_view_form
+msgid ""
+"You can write these words in the subject and in the text, and each e-mail will show the right data:\n"
+"                        <code>{reference}</code> (number of the message), <code>{date}</code>, <code>{form}</code> (name of the form)\n"
+"                        and <code>{company}</code>. The logo and the contact details of your company are added around your text."
+msgstr ""
+
+#. module: myndaris_form_inbox
+#. odoo-python
+#: code:addons/myndaris_form_inbox/models/form_inbox_reply.py:0
+msgid "You cannot delete this reply because it is in use: %s"
+msgstr ""
+
+#. module: myndaris_form_inbox
+#. odoo-python
+#: code:addons/myndaris_form_inbox/models/form_inbox_message.py:0
+msgid ""
+"You do not have permission to export data. Ask your administrator for it."
+msgstr ""
+
+#. module: myndaris_form_inbox
+#. odoo-python
+#: code:addons/myndaris_form_inbox/wizard/form_inbox_answer.py:0
+msgid "Your message %s"
+msgstr ""
+
+#. module: myndaris_form_inbox
+#: model_terms:ir.ui.view,arch_db:myndaris_form_inbox.message_quote
+msgid "Your message of"
+msgstr ""
+
+#. module: myndaris_form_inbox
+#. odoo-python
+#: code:addons/myndaris_form_inbox/models/form_inbox_reply.py:0
+msgid "[Test] %s"
+msgstr ""
+
+#. module: myndaris_form_inbox
+#: model_terms:ir.ui.view,arch_db:myndaris_form_inbox.res_config_settings_view_form
+msgid "days"
+msgstr ""
+
+#. module: myndaris_form_inbox
+#: model_terms:ir.ui.view,arch_db:myndaris_form_inbox.form_view_form
+msgid "e.g. I accept the privacy policy"
+msgstr ""
+
+#. module: myndaris_form_inbox
+#: model_terms:ir.ui.view,arch_db:myndaris_form_inbox.reply_view_form
+msgid "e.g. Quote requests"
+msgstr ""
+
+#. module: myndaris_form_inbox
+#: model_terms:ir.ui.view,arch_db:myndaris_form_inbox.reply_view_form
+msgid "e.g. We have received your message"
+msgstr ""
+
+#. module: myndaris_form_inbox
+#: model_terms:ir.ui.view,arch_db:myndaris_form_inbox.email_new_message
+msgid "has written again about the message"
+msgstr ""
+
+#. module: myndaris_form_inbox
+#: model_terms:ir.ui.view,arch_db:myndaris_form_inbox.email_new_message
+msgid "has written from the form"
+msgstr ""

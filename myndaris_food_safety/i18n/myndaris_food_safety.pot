@@ -1,0 +1,3644 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* myndaris_food_safety
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0-20261203\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2027-01-01 02:43+0000\n"
+"PO-Revision-Date: 2027-01-01 02:43+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: myndaris_food_safety
+#. odoo-python
+#: code:addons/myndaris_food_safety/models/food_record_mixin.py:0
+msgid "\"%s\" is not a number. Write it like this: 3.5"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.model.fields.selection,name:myndaris_food_safety.selection__myndaris_food_equipment__unit__polar
+#: model:ir.model.fields.selection,name:myndaris_food_safety.selection__myndaris_food_reading__unit__polar
+msgid "% polar compounds"
+msgstr ""
+
+#. module: myndaris_food_safety
+#. odoo-python
+#: code:addons/myndaris_food_safety/models/food_site.py:0
+msgid ""
+"%(count)s records dated before %(date)s have been deleted, as chosen in "
+"\"Keep the records\"."
+msgstr ""
+
+#. module: myndaris_food_safety
+#. odoo-python
+#: code:addons/myndaris_food_safety/models/food_dish.py:0
+msgid ""
+"%(dish)s: choose either \"Contains\" or \"May contain traces of\" for "
+"%(allergens)s, not both."
+msgstr ""
+
+#. module: myndaris_food_safety
+#. odoo-python
+#: code:addons/myndaris_food_safety/models/food_equipment.py:0
+msgid "%(low)s to %(high)s %(unit)s"
+msgstr ""
+
+#. module: myndaris_food_safety
+#. odoo-javascript
+#: code:addons/myndaris_food_safety/static/src/board/board.js:0
+msgid "%(name)s: saved"
+msgstr ""
+
+#. module: myndaris_food_safety
+#. odoo-python
+#: code:addons/myndaris_food_safety/models/food_reading.py:0
+msgid "%(record)s (%(limits)s)"
+msgstr ""
+
+#. module: myndaris_food_safety
+#. odoo-python
+#: code:addons/myndaris_food_safety/models/food_reading.py:0
+msgid ""
+"%(record)s is out of range (%(limits)s). Write the corrective action: what "
+"you did about it."
+msgstr ""
+
+#. module: myndaris_food_safety
+#. odoo-python
+#: code:addons/myndaris_food_safety/models/food_site.py:0
+msgid "%(time)s, %(person)s"
+msgstr ""
+
+#. module: myndaris_food_safety
+#. odoo-python
+#: code:addons/myndaris_food_safety/models/food_reception.py:0
+msgid "%(value)s, out of range (%(limits)s)"
+msgstr ""
+
+#. module: myndaris_food_safety
+#. odoo-python
+#: code:addons/myndaris_food_safety/models/food_site.py:0
+msgid "%s (copy)"
+msgstr ""
+
+#. module: myndaris_food_safety
+#. odoo-python
+#: code:addons/myndaris_food_safety/models/food_site.py:0
+msgid ""
+"%s has no access to Food Safety. Give them access first in Settings, Users."
+msgstr ""
+
+#. module: myndaris_food_safety
+#. odoo-python
+#: code:addons/myndaris_food_safety/models/food_schedule_mixin.py:0
+msgid "%s times a day"
+msgstr ""
+
+#. module: myndaris_food_safety
+#. odoo-python
+#: code:addons/myndaris_food_safety/models/food_reception.py:0
+msgid ""
+"%s: write the temperature that you have measured on arrival. If it is zero, "
+"write 0."
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model_terms:ir.ui.view,arch_db:myndaris_food_safety.report_food_month_body
+msgid ", checked by"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model_terms:ir.ui.view,arch_db:myndaris_food_safety.allergen_page
+msgid ". Even so, tell our staff about your allergy before you order."
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model_terms:ir.ui.view,arch_db:myndaris_food_safety.report_food_month_body
+msgid ". Printed on"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.model.fields.selection,name:myndaris_food_safety.selection__myndaris_food_site__keep_months__12
+msgid "1 year"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.model.fields.selection,name:myndaris_food_safety.selection__myndaris_food_site__keep_months__24
+msgid "2 years"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.model.fields.selection,name:myndaris_food_safety.selection__myndaris_food_site__keep_months__36
+msgid "3 years"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.model.fields.selection,name:myndaris_food_safety.selection__myndaris_food_site__keep_months__60
+msgid "5 years"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model_terms:ir.ui.view,arch_db:myndaris_food_safety.report_food_month_body
+msgid "<br/>Initials:"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model_terms:ir.ui.view,arch_db:myndaris_food_safety.report_food_month_body
+msgid "<br/>Period:"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model_terms:ir.ui.view,arch_db:myndaris_food_safety.allergen_page
+msgid "<strong>May contain traces of:</strong>"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model_terms:ir.ui.view,arch_db:myndaris_food_safety.view_food_reception_form
+msgid ""
+"<strong>There is a problem with these goods:</strong>\n"
+"                        <span invisible=\"not is_temperature_wrong or (not id and not temperature_text)\"> temperature out of range.</span>\n"
+"                        <span invisible=\"not is_expired\"> The date has already passed.</span>\n"
+"                        <span invisible=\"packaging != 'bad'\"> Wrong packaging.</span>\n"
+"                        <span invisible=\"labelling != 'bad'\"> Wrong labelling.</span>\n"
+"                        <span invisible=\"decision != 'rejected'\"> You have rejected them.</span>\n"
+"                        Write below what you did about it."
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model_terms:ir.ui.view,arch_db:myndaris_food_safety.report_allergen_chart
+msgid ""
+"<strong>●</strong> contains, <strong>○</strong> may contain traces of. "
+"Dishes marked \"To check\" have not been reviewed yet."
+msgstr ""
+
+#. module: myndaris_food_safety
+#. odoo-python
+#: code:addons/myndaris_food_safety/models/food_incident.py:0
+msgid "A closed incident cannot be changed. Reopen it first."
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model_terms:ir.ui.view,arch_db:myndaris_food_safety.view_food_site_form
+msgid ""
+"A public page of your website with the allergens of your dishes. Print its "
+"QR code for the tables or the counter. Only the dishes with the allergens "
+"checked are shown."
+msgstr ""
+
+#. module: myndaris_food_safety
+#. odoo-python
+#: code:addons/myndaris_food_safety/models/food_record_mixin.py:0
+msgid ""
+"A saved record keeps this data as it was: %s. If it is wrong, mark the "
+"record as registered by mistake and create a new one."
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.model.fields.selection,name:myndaris_food_safety.selection__myndaris_food_reception__decision__accepted
+#: model_terms:ir.ui.view,arch_db:myndaris_food_safety.view_food_reception_form
+msgid "Accepted"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_dish__message_needaction
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_incident__message_needaction
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_site__message_needaction
+msgid "Action Needed"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_area__active
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_dish__active
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_equipment__active
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_goods_type__active
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_site__active
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_staff__active
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_task__active
+msgid "Active"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_incident__activity_ids
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_site__activity_ids
+msgid "Activities"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_incident__activity_exception_decoration
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_site__activity_exception_decoration
+msgid "Activity Exception Decoration"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_incident__activity_state
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_site__activity_state
+msgid "Activity State"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_incident__activity_type_icon
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_site__activity_type_icon
+msgid "Activity Type Icon"
+msgstr ""
+
+#. module: myndaris_food_safety
+#. odoo-javascript
+#: code:addons/myndaris_food_safety/static/src/board/board.xml:0
+msgid "Add a reading"
+msgstr ""
+
+#. module: myndaris_food_safety
+#. odoo-javascript
+#: code:addons/myndaris_food_safety/static/src/board/board.xml:0
+msgid ""
+"Add the fridges, freezers and cleaning tasks of these premises. They will "
+"appear here on their day."
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model_terms:ir.actions.act_window,help:myndaris_food_safety.action_food_staff
+msgid "Add the people who fill in the records"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.actions.server,name:myndaris_food_safety.action_server_product_to_dishes
+msgid "Add to the allergen list"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_site__address
+msgid "Address"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_site__allergen_page_url
+msgid "Address of the page"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_correction__new_value
+#: model_terms:ir.ui.view,arch_db:myndaris_food_safety.report_food_month_body
+msgid "After"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model_terms:ir.ui.view,arch_db:myndaris_food_safety.view_food_dish_category_list
+#: model_terms:ir.ui.view,arch_db:myndaris_food_safety.view_food_goods_type_list
+msgid "All"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model_terms:ir.ui.view,arch_db:myndaris_food_safety.view_food_dish_form
+msgid "All the premises"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.model,name:myndaris_food_safety.model_myndaris_food_allergen
+#: model_terms:ir.ui.view,arch_db:myndaris_food_safety.view_food_dish_search
+msgid "Allergen"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.actions.report,name:myndaris_food_safety.action_report_allergen_chart
+msgid "Allergen Chart"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.actions.report,name:myndaris_food_safety.action_report_allergen_poster
+msgid "Allergen Page QR Code"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model_terms:ir.ui.view,arch_db:myndaris_food_safety.report_allergen_chart
+msgid "Allergen chart"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model_terms:ir.ui.view,arch_db:myndaris_food_safety.view_food_site_form
+msgid "Allergen page"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.actions.act_window,name:myndaris_food_safety.action_food_allergen
+#: model:ir.ui.menu,name:myndaris_food_safety.menu_food_allergen
+#: model:ir.ui.menu,name:myndaris_food_safety.menu_food_dish
+#: model_terms:ir.ui.view,arch_db:myndaris_food_safety.allergen_page
+#: model_terms:ir.ui.view,arch_db:myndaris_food_safety.allergen_sites
+#: model_terms:ir.ui.view,arch_db:myndaris_food_safety.report_allergen_poster
+#: model_terms:ir.ui.view,arch_db:myndaris_food_safety.view_food_dish_form
+msgid "Allergens"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_dish__is_checked
+msgid "Allergens checked"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:myndaris.food.allergen,description:myndaris_food_safety.allergen_nuts
+msgid ""
+"Almonds, hazelnuts, walnuts, cashews, pecans, Brazil nuts, pistachios and "
+"macadamia nuts"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:res.groups,comment:myndaris_food_safety.group_food_manager
+msgid ""
+"Also sets up the plan, corrects all the records, closes incidents and "
+"publishes the allergen page."
+msgstr ""
+
+#. module: myndaris_food_safety
+#. odoo-javascript
+#: code:addons/myndaris_food_safety/static/src/board/board.xml:0
+msgid "Another task that is not pending"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model_terms:ir.ui.view,arch_db:myndaris_food_safety.report_allergen_poster
+msgid "Any questions? Ask our staff before you order."
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model_terms:ir.ui.view,arch_db:myndaris_food_safety.allergen_page
+msgid "Apply"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model_terms:ir.ui.view,arch_db:myndaris_food_safety.view_food_dish_form
+#: model_terms:ir.ui.view,arch_db:myndaris_food_safety.view_food_dish_search
+#: model_terms:ir.ui.view,arch_db:myndaris_food_safety.view_food_equipment_form
+#: model_terms:ir.ui.view,arch_db:myndaris_food_safety.view_food_equipment_search
+#: model_terms:ir.ui.view,arch_db:myndaris_food_safety.view_food_site_form
+#: model_terms:ir.ui.view,arch_db:myndaris_food_safety.view_food_site_search
+#: model_terms:ir.ui.view,arch_db:myndaris_food_safety.view_food_staff_search
+#: model_terms:ir.ui.view,arch_db:myndaris_food_safety.view_food_task_form
+#: model_terms:ir.ui.view,arch_db:myndaris_food_safety.view_food_task_search
+msgid "Archived"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_cleaning__area_id
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_task__area_id
+#: model_terms:ir.ui.view,arch_db:myndaris_food_safety.view_food_cleaning_search
+#: model_terms:ir.ui.view,arch_db:myndaris_food_safety.view_food_site_form
+#: model_terms:ir.ui.view,arch_db:myndaris_food_safety.view_food_task_search
+msgid "Area"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model_terms:ir.actions.act_window,help:myndaris_food_safety.action_food_reading_graph
+msgid ""
+"As soon as you register temperatures, you will see here how each fridge or "
+"freezer behaves over time."
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.model.fields.selection,name:myndaris_food_safety.selection__myndaris_food_equipment__limit_type__min
+#: model:ir.model.fields.selection,name:myndaris_food_safety.selection__myndaris_food_goods_type__limit_type__min
+#: model:ir.model.fields.selection,name:myndaris_food_safety.selection__myndaris_food_reading__limit_type__min
+#: model:ir.model.fields.selection,name:myndaris_food_safety.selection__myndaris_food_reception__limit_type__min
+msgid "At least"
+msgstr ""
+
+#. module: myndaris_food_safety
+#. odoo-python
+#: code:addons/myndaris_food_safety/models/food_equipment.py:0
+msgid "At least %(value)s %(unit)s"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.model.fields.selection,name:myndaris_food_safety.selection__myndaris_food_equipment__limit_type__max
+#: model:ir.model.fields.selection,name:myndaris_food_safety.selection__myndaris_food_goods_type__limit_type__max
+#: model:ir.model.fields.selection,name:myndaris_food_safety.selection__myndaris_food_reading__limit_type__max
+#: model:ir.model.fields.selection,name:myndaris_food_safety.selection__myndaris_food_reception__limit_type__max
+msgid "At most"
+msgstr ""
+
+#. module: myndaris_food_safety
+#. odoo-python
+#: code:addons/myndaris_food_safety/models/food_equipment.py:0
+msgid "At most %(value)s %(unit)s"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.model.fields,help:myndaris_food_safety.field_myndaris_food_site__allergen_credit
+msgid "At the bottom of the public allergen page. Optional."
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_dish__message_attachment_count
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_incident__message_attachment_count
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_site__message_attachment_count
+msgid "Attachment Count"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_reception__lot
+#: model_terms:ir.ui.view,arch_db:myndaris_food_safety.report_food_month_body
+msgid "Batch"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_correction__old_value
+#: model_terms:ir.ui.view,arch_db:myndaris_food_safety.report_food_month_body
+msgid "Before"
+msgstr ""
+
+#. module: myndaris_food_safety
+#. odoo-javascript
+#: code:addons/myndaris_food_safety/static/src/board/board.xml:0
+msgid "Below zero"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.model.fields.selection,name:myndaris_food_safety.selection__myndaris_food_equipment__limit_type__between
+#: model:ir.model.fields.selection,name:myndaris_food_safety.selection__myndaris_food_goods_type__limit_type__between
+#: model:ir.model.fields.selection,name:myndaris_food_safety.selection__myndaris_food_reading__limit_type__between
+#: model:ir.model.fields.selection,name:myndaris_food_safety.selection__myndaris_food_reception__limit_type__between
+msgid "Between"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:myndaris.food.dish.category,name:myndaris_food_safety.dish_category_bakery
+msgid "Bread and pastries"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model_terms:ir.ui.view,arch_db:myndaris_food_safety.view_food_cleaning_form
+#: model_terms:ir.ui.view,arch_db:myndaris_food_safety.view_food_incident_form
+#: model_terms:ir.ui.view,arch_db:myndaris_food_safety.view_food_reading_form
+#: model_terms:ir.ui.view,arch_db:myndaris_food_safety.view_food_reception_form
+msgid "By mistake"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_cleaning__can_correct
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_incident__can_correct
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_reading__can_correct
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_reception__can_correct
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_record_mixin__can_correct
+msgid "Can Correct"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model_terms:ir.ui.view,arch_db:myndaris_food_safety.view_food_report_form
+msgid "Cancel"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_dish__category_id
+#: model_terms:ir.ui.view,arch_db:myndaris_food_safety.view_food_dish_search
+msgid "Category"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.model.fields.selection,name:myndaris_food_safety.selection__myndaris_food_allergen__code__celery
+#: model:myndaris.food.allergen,name:myndaris_food_safety.allergen_celery
+msgid "Celery"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:myndaris.food.allergen,description:myndaris_food_safety.allergen_celery
+msgid "Celery, celeriac and products made from them, such as some stock cubes"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:myndaris.food.allergen,name:myndaris_food_safety.allergen_gluten
+msgid "Cereals containing gluten"
+msgstr ""
+
+#. module: myndaris_food_safety
+#. odoo-javascript
+#: code:addons/myndaris_food_safety/static/src/board/board.xml:0
+msgid "Change the value"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model_terms:ir.ui.view,arch_db:myndaris_food_safety.view_food_incident_form
+msgid "Change this mark"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model_terms:ir.ui.view,arch_db:myndaris_food_safety.view_food_dish_form
+msgid "Check"
+msgstr ""
+
+#. module: myndaris_food_safety
+#. odoo-python
+#: code:addons/myndaris_food_safety/models/food_incident.py:0
+#: model:mail.activity.type,summary:myndaris_food_safety.mail_activity_type_incident
+msgid "Check the incident and close it"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_goods_type__has_temperature
+msgid "Check the temperature"
+msgstr ""
+
+#. module: myndaris_food_safety
+#. odoo-python
+#: code:addons/myndaris_food_safety/models/food_reading.py:0
+#: code:addons/myndaris_food_safety/models/food_reception.py:0
+msgid "Check the value"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_dish__checked_by_id
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_incident__closed_by_id
+msgid "Checked by"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_dish__checked_date
+#: model_terms:ir.ui.view,arch_db:myndaris_food_safety.report_allergen_chart
+msgid "Checked on"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model_terms:ir.ui.view,arch_db:myndaris_food_safety.view_food_incident_form
+msgid "Checked: close it"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model_terms:ir.ui.view,arch_db:myndaris_food_safety.view_food_reception_form
+msgid "Checks on arrival"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:myndaris.food.goods.type,name:myndaris_food_safety.goods_type_chilled
+msgid "Chilled food (dairy, ready meals)"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model_terms:ir.ui.view,arch_db:myndaris_food_safety.view_food_reception_form
+msgid "Choose it from your contacts"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.model.fields,help:myndaris_food_safety.field_myndaris_food_reception__supplier_id
+msgid "Choose it if it is one of your contacts. If not, write its name below."
+msgstr ""
+
+#. module: myndaris_food_safety
+#. odoo-python
+#: code:addons/myndaris_food_safety/models/food_schedule_mixin.py:0
+msgid "Choose the day of the week."
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model_terms:ir.ui.view,arch_db:myndaris_food_safety.view_food_reading_form
+msgid "Choose the equipment"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model_terms:ir.ui.view,arch_db:myndaris_food_safety.view_food_cleaning_form
+msgid "Choose the task that you have done"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model_terms:ir.ui.view,arch_db:myndaris_food_safety.view_food_site_form
+msgid ""
+"Choose the website that shows the page: the company of these premises does "
+"not have its own."
+msgstr ""
+
+#. module: myndaris_food_safety
+#. odoo-javascript
+#: code:addons/myndaris_food_safety/static/src/board/board.xml:0
+#: model:ir.actions.act_window,name:myndaris_food_safety.action_food_cleaning
+#: model:ir.model.fields.selection,name:myndaris_food_safety.selection__myndaris_food_correction__res_model__myndaris_food_cleaning
+#: model:ir.ui.menu,name:myndaris_food_safety.menu_food_cleaning
+#: model_terms:ir.ui.view,arch_db:myndaris_food_safety.report_food_month_body
+#: model_terms:ir.ui.view,arch_db:myndaris_food_safety.view_food_cleaning_form
+msgid "Cleaning"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.actions.act_window,name:myndaris_food_safety.action_food_area
+#: model:ir.ui.menu,name:myndaris_food_safety.menu_food_area
+msgid "Cleaning Areas"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.actions.act_window,name:myndaris_food_safety.action_food_task
+#: model:ir.ui.menu,name:myndaris_food_safety.menu_food_task
+msgid "Cleaning Plan"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_site__area_ids
+msgid "Cleaning areas"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model_terms:ir.ui.view,arch_db:myndaris_food_safety.view_food_site_form
+msgid "Cleaning plan"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_task__cleaning_ids
+msgid "Cleaning records"
+msgstr ""
+
+#. module: myndaris_food_safety
+#. odoo-javascript
+#: code:addons/myndaris_food_safety/static/src/board/board.js:0
+msgid "Cleaning saved"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_cleaning__task_id
+#: model_terms:ir.ui.view,arch_db:myndaris_food_safety.view_food_cleaning_search
+#: model_terms:ir.ui.view,arch_db:myndaris_food_safety.view_food_task_form
+msgid "Cleaning task"
+msgstr ""
+
+#. module: myndaris_food_safety
+#. odoo-python
+#: code:addons/myndaris_food_safety/wizard/food_report.py:0
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_area__task_ids
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_site__task_ids
+msgid "Cleaning tasks"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.model.fields.selection,name:myndaris_food_safety.selection__myndaris_food_incident__state__closed
+#: model_terms:ir.ui.view,arch_db:myndaris_food_safety.report_food_month_body
+#: model_terms:ir.ui.view,arch_db:myndaris_food_safety.view_food_incident_search
+msgid "Closed"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_site__closure_ids
+#: model_terms:ir.ui.view,arch_db:myndaris_food_safety.view_food_site_form
+msgid "Closed dates"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_incident__closed_date
+#: model_terms:ir.ui.view,arch_db:myndaris_food_safety.report_food_month_body
+msgid "Closed on"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:myndaris.food.area,name:myndaris_food_safety.area_storage
+msgid "Cold rooms and storage"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_area__company_id
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_cleaning__company_id
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_closure__company_id
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_correction__company_id
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_dish__company_id
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_dish_category__company_id
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_equipment__company_id
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_goods_type__company_id
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_incident__company_id
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_reading__company_id
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_reception__company_id
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_record_mixin__company_id
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_report__company_id
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_site__company_id
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_staff__company_id
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_task__company_id
+msgid "Company"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.ui.menu,name:myndaris_food_safety.menu_food_config
+msgid "Configuration"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_dish__allergen_ids
+#: model_terms:ir.ui.view,arch_db:myndaris_food_safety.allergen_page
+msgid "Contains"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:myndaris.food.task,name:myndaris_food_safety.task_cookers
+msgid "Cookers, grill and fryer (outside)"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_cleaning__correcting
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_incident__correcting
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_reading__correcting
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_reception__correcting
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_record_mixin__correcting
+msgid "Correct this record"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_cleaning__is_corrected
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_incident__is_corrected
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_reading__is_corrected
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_reception__is_corrected
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_record_mixin__is_corrected
+#: model_terms:ir.ui.view,arch_db:myndaris_food_safety.view_food_cleaning_search
+#: model_terms:ir.ui.view,arch_db:myndaris_food_safety.view_food_reading_search
+msgid "Corrected"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_correction__user_id
+#: model_terms:ir.ui.view,arch_db:myndaris_food_safety.report_food_month_body
+#: model_terms:ir.ui.view,arch_db:myndaris_food_safety.view_food_correction_search
+msgid "Corrected by"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_correction__create_date
+#: model_terms:ir.ui.view,arch_db:myndaris_food_safety.report_food_month_body
+#: model_terms:ir.ui.view,arch_db:myndaris_food_safety.view_food_correction_search
+msgid "Corrected on"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model_terms:ir.ui.view,arch_db:myndaris_food_safety.view_food_cleaning_form
+#: model_terms:ir.ui.view,arch_db:myndaris_food_safety.view_food_correction_form
+#: model_terms:ir.ui.view,arch_db:myndaris_food_safety.view_food_reading_form
+#: model_terms:ir.ui.view,arch_db:myndaris_food_safety.view_food_reception_form
+msgid "Correction"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.actions.act_window,name:myndaris_food_safety.action_food_correction
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_cleaning__correction_ids
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_incident__correction_ids
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_reading__correction_ids
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_reception__correction_ids
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_record_mixin__correction_ids
+#: model:ir.ui.menu,name:myndaris_food_safety.menu_food_correction
+#: model_terms:ir.ui.view,arch_db:myndaris_food_safety.report_food_month_body
+msgid "Corrections"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_incident__corrective_action
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_reading__corrective_action
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_reception__corrective_action
+#: model_terms:ir.ui.view,arch_db:myndaris_food_safety.report_food_month_body
+#: model_terms:ir.ui.view,arch_db:myndaris_food_safety.view_food_incident_form
+msgid "Corrective action"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:myndaris.food.task,name:myndaris_food_safety.task_counter
+msgid "Counter, tables and coffee machine"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model_terms:ir.actions.act_window,help:myndaris_food_safety.action_food_allergen
+msgid "Create an allergen"
+msgstr ""
+
+#. module: myndaris_food_safety
+#. odoo-javascript
+#: code:addons/myndaris_food_safety/static/src/board/board.xml:0
+msgid "Create the premises"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model_terms:ir.actions.act_window,help:myndaris_food_safety.action_food_area
+msgid "Create your first area"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model_terms:ir.actions.act_window,help:myndaris_food_safety.action_food_dish_category
+msgid "Create your first category"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model_terms:ir.actions.act_window,help:myndaris_food_safety.action_food_task
+msgid "Create your first cleaning task"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model_terms:ir.actions.act_window,help:myndaris_food_safety.action_food_dish
+msgid "Create your first dish"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model_terms:ir.actions.act_window,help:myndaris_food_safety.action_food_equipment
+msgid "Create your first fridge or freezer"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model_terms:ir.actions.act_window,help:myndaris_food_safety.action_food_site
+msgid "Create your first premises"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model_terms:ir.actions.act_window,help:myndaris_food_safety.action_food_goods_type
+msgid "Create your first type of goods"
+msgstr ""
+
+#. module: myndaris_food_safety
+#. odoo-javascript
+#: code:addons/myndaris_food_safety/static/src/board/board.xml:0
+msgid ""
+"Create your restaurant, shop or kitchen, with its fridges and its cleaning "
+"plan."
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_allergen__create_uid
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_area__create_uid
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_cleaning__create_uid
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_closure__create_uid
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_correction__create_uid
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_dish__create_uid
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_dish_category__create_uid
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_equipment__create_uid
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_goods_type__create_uid
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_incident__create_uid
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_reading__create_uid
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_reception__create_uid
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_report__create_uid
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_site__create_uid
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_staff__create_uid
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_task__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_allergen__create_date
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_area__create_date
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_cleaning__create_date
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_closure__create_date
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_dish__create_date
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_dish_category__create_date
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_equipment__create_date
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_goods_type__create_date
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_incident__create_date
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_reading__create_date
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_reception__create_date
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_report__create_date
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_site__create_date
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_staff__create_date
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_task__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.model.fields.selection,name:myndaris_food_safety.selection__myndaris_food_allergen__code__crustaceans
+#: model:myndaris.food.allergen,name:myndaris_food_safety.allergen_crustaceans
+msgid "Crustaceans"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_site__reminder
+msgid "Daily reminder"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_correction__field_label
+#: model_terms:ir.ui.view,arch_db:myndaris_food_safety.report_food_month_body
+msgid "Data"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_cleaning__date
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_incident__date
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_reading__date
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_reception__date
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_record_mixin__date
+#: model_terms:ir.ui.view,arch_db:myndaris_food_safety.report_food_month_body
+#: model_terms:ir.ui.view,arch_db:myndaris_food_safety.view_food_cleaning_search
+#: model_terms:ir.ui.view,arch_db:myndaris_food_safety.view_food_incident_search
+#: model_terms:ir.ui.view,arch_db:myndaris_food_safety.view_food_reading_search
+#: model_terms:ir.ui.view,arch_db:myndaris_food_safety.view_food_reception_search
+msgid "Date"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_reception__is_expired
+msgid "Date already passed"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_correction__record_date
+msgid "Date of the record"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model_terms:ir.ui.view,arch_db:myndaris_food_safety.report_food_month_body
+msgid "Date: ____________________"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_cleaning__day
+#: model_terms:ir.ui.view,arch_db:myndaris_food_safety.report_food_month_body
+#: model_terms:ir.ui.view,arch_db:myndaris_food_safety.view_food_cleaning_search
+#: model_terms:ir.ui.view,arch_db:myndaris_food_safety.view_food_reading_search
+#: model_terms:ir.ui.view,arch_db:myndaris_food_safety.view_food_reception_search
+msgid "Day"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_equipment__weekday
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_schedule_mixin__weekday
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_task__weekday
+msgid "Day of the week"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_reception__decision
+#: model_terms:ir.ui.view,arch_db:myndaris_food_safety.report_food_month_body
+msgid "Decision"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:myndaris.food.task,name:myndaris_food_safety.task_defrost
+msgid "Defrost and clean the freezer"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:myndaris.food.task,product_used:myndaris_food_safety.task_worktops
+msgid "Degreaser, rinse, food-safe disinfectant"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_reception__delivery_note
+#: model_terms:ir.ui.view,arch_db:myndaris_food_safety.report_food_month_body
+msgid "Delivery note"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_dish__description
+msgid "Description"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:myndaris.food.dish.category,name:myndaris_food_safety.dish_category_desserts
+msgid "Desserts"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_allergen__description
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_incident__description
+#: model_terms:ir.ui.view,arch_db:myndaris_food_safety.view_food_incident_form
+msgid "Details"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:myndaris.food.area,name:myndaris_food_safety.area_dining
+msgid "Dining room and counter"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:myndaris.food.task,name:myndaris_food_safety.task_dining_floor
+msgid "Dining room floor"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.model,name:myndaris_food_safety.model_myndaris_food_dish
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_dish__name
+#: model_terms:ir.ui.view,arch_db:myndaris_food_safety.report_allergen_chart
+#: model_terms:ir.ui.view,arch_db:myndaris_food_safety.view_food_dish_form
+msgid "Dish"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.actions.act_window,name:myndaris_food_safety.action_food_dish_category
+#: model:ir.ui.menu,name:myndaris_food_safety.menu_food_dish_category
+msgid "Dish Categories"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.model,name:myndaris_food_safety.model_myndaris_food_dish_category
+msgid "Dish Category"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.actions.act_window,name:myndaris_food_safety.action_food_dish
+msgid "Dishes and Allergens"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_allergen__display_name
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_area__display_name
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_cleaning__display_name
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_closure__display_name
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_correction__display_name
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_dish__display_name
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_dish_category__display_name
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_equipment__display_name
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_goods_type__display_name
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_incident__display_name
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_reading__display_name
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_reception__display_name
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_record_mixin__display_name
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_report__display_name
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_schedule_mixin__display_name
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_site__display_name
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_staff__display_name
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_task__display_name
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_product_template__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model_terms:ir.actions.act_window,help:myndaris_food_safety.action_food_dish
+msgid ""
+"Do you already have your dishes as products in Odoo? Select them in the list"
+" of products and choose Actions, Add to the allergen list."
+msgstr ""
+
+#. module: myndaris_food_safety
+#. odoo-javascript
+#: code:addons/myndaris_food_safety/static/src/board/board.xml:0
+msgid "Done"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_cleaning__done_by
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_incident__done_by
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_reading__done_by
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_reception__done_by
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_record_mixin__done_by
+#: model_terms:ir.ui.view,arch_db:myndaris_food_safety.report_food_month_body
+#: model_terms:ir.ui.view,arch_db:myndaris_food_safety.view_food_cleaning_search
+#: model_terms:ir.ui.view,arch_db:myndaris_food_safety.view_food_reading_search
+msgid "Done by"
+msgstr ""
+
+#. module: myndaris_food_safety
+#. odoo-javascript
+#: code:addons/myndaris_food_safety/static/src/board/board.xml:0
+msgid "Done today"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:myndaris.food.dish.category,name:myndaris_food_safety.dish_category_drinks
+msgid "Drinks"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:myndaris.food.task,name:myndaris_food_safety.task_stock
+msgid "Dry store: shelves and floor"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model_terms:ir.actions.act_window,help:myndaris_food_safety.action_food_equipment
+msgid ""
+"Each piece of equipment has its limits and how often you check it. It will "
+"appear on the Today screen."
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model_terms:ir.actions.act_window,help:myndaris_food_safety.action_food_site
+msgid ""
+"Each restaurant, shop or kitchen has its own equipment, cleaning plan and "
+"records. To open another one, duplicate the first: it copies the whole plan."
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model_terms:ir.actions.act_window,help:myndaris_food_safety.action_food_goods_type
+msgid ""
+"Each type has the temperature that you accept on arrival. You decide the "
+"limits of your plan."
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.model.fields.selection,name:myndaris_food_safety.selection__myndaris_food_allergen__code__eggs
+#: model:myndaris.food.allergen,name:myndaris_food_safety.allergen_eggs
+msgid "Eggs"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:myndaris.food.allergen,description:myndaris_food_safety.allergen_eggs
+msgid "Eggs and products made from them, such as mayonnaise or fresh pasta"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:myndaris.food.task,name:myndaris_food_safety.task_fryer
+msgid "Empty and clean the fryer"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:myndaris.food.task,name:myndaris_food_safety.task_bins
+msgid "Empty and wash the bins"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model_terms:ir.ui.view,arch_db:myndaris_food_safety.view_food_site_form
+msgid "End of the day"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_reading__equipment_id
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_site__equipment_ids
+#: model_terms:ir.ui.view,arch_db:myndaris_food_safety.view_food_equipment_form
+#: model_terms:ir.ui.view,arch_db:myndaris_food_safety.view_food_reading_search
+msgid "Equipment"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.actions.act_window,name:myndaris_food_safety.action_food_equipment
+#: model:ir.ui.menu,name:myndaris_food_safety.menu_food_equipment
+msgid "Equipment and Limits"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model_terms:ir.ui.view,arch_db:myndaris_food_safety.view_food_site_form
+msgid "Equipment and limits"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.model.fields.selection,name:myndaris_food_safety.selection__myndaris_food_equipment__frequency__quarterly
+#: model:ir.model.fields.selection,name:myndaris_food_safety.selection__myndaris_food_schedule_mixin__frequency__quarterly
+#: model:ir.model.fields.selection,name:myndaris_food_safety.selection__myndaris_food_task__frequency__quarterly
+msgid "Every 3 months"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.model.fields.selection,name:myndaris_food_safety.selection__myndaris_food_equipment__frequency__daily
+#: model:ir.model.fields.selection,name:myndaris_food_safety.selection__myndaris_food_schedule_mixin__frequency__daily
+#: model:ir.model.fields.selection,name:myndaris_food_safety.selection__myndaris_food_task__frequency__daily
+msgid "Every day"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.model.fields.selection,name:myndaris_food_safety.selection__myndaris_food_equipment__frequency__monthly
+#: model:ir.model.fields.selection,name:myndaris_food_safety.selection__myndaris_food_schedule_mixin__frequency__monthly
+#: model:ir.model.fields.selection,name:myndaris_food_safety.selection__myndaris_food_task__frequency__monthly
+msgid "Every month"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.model.fields.selection,name:myndaris_food_safety.selection__myndaris_food_equipment__frequency__weekly
+#: model:ir.model.fields.selection,name:myndaris_food_safety.selection__myndaris_food_schedule_mixin__frequency__weekly
+#: model:ir.model.fields.selection,name:myndaris_food_safety.selection__myndaris_food_task__frequency__weekly
+msgid "Every week"
+msgstr ""
+
+#. module: myndaris_food_safety
+#. odoo-python
+#: code:addons/myndaris_food_safety/models/food_schedule_mixin.py:0
+msgid "Every week, on %s"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.model.fields.selection,name:myndaris_food_safety.selection__myndaris_food_equipment__frequency__yearly
+#: model:ir.model.fields.selection,name:myndaris_food_safety.selection__myndaris_food_schedule_mixin__frequency__yearly
+#: model:ir.model.fields.selection,name:myndaris_food_safety.selection__myndaris_food_task__frequency__yearly
+msgid "Every year"
+msgstr ""
+
+#. module: myndaris_food_safety
+#. odoo-javascript
+#: code:addons/myndaris_food_safety/static/src/board/board.xml:0
+msgid "Everything is done for today."
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:myndaris.food.task,name:myndaris_food_safety.task_hood
+msgid "Extraction hood filters"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_closure__date_from
+msgid "First day"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.model.fields.selection,name:myndaris_food_safety.selection__myndaris_food_allergen__code__fish
+#: model:myndaris.food.allergen,name:myndaris_food_safety.allergen_fish
+msgid "Fish"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:myndaris.food.allergen,description:myndaris_food_safety.allergen_fish
+msgid "Fish and products made from it, such as stock or anchovy sauce"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:myndaris.food.task,name:myndaris_food_safety.task_floor
+msgid "Floor, sinks and drains"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_dish__message_follower_ids
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_incident__message_follower_ids
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_site__message_follower_ids
+msgid "Followers"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_dish__message_partner_ids
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_incident__message_partner_ids
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_site__message_partner_ids
+msgid "Followers (Partners)"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.model.fields,help:myndaris_food_safety.field_myndaris_food_incident__activity_type_icon
+#: model:ir.model.fields,help:myndaris_food_safety.field_myndaris_food_site__activity_type_icon
+msgid "Font awesome icon e.g. fa-tasks"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.ui.menu,name:myndaris_food_safety.menu_food_root
+#: model:res.groups.privilege,name:myndaris_food_safety.privilege_food_safety
+msgid "Food Safety"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.model,name:myndaris_food_safety.model_myndaris_food_cleaning
+msgid "Food Safety Cleaning"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.model,name:myndaris_food_safety.model_myndaris_food_area
+msgid "Food Safety Cleaning Area"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.model,name:myndaris_food_safety.model_myndaris_food_task
+msgid "Food Safety Cleaning Task"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.model,name:myndaris_food_safety.model_myndaris_food_closure
+msgid "Food Safety Closed Dates"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.model,name:myndaris_food_safety.model_myndaris_food_correction
+msgid "Food Safety Correction"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.model,name:myndaris_food_safety.model_myndaris_food_equipment
+msgid "Food Safety Equipment"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.model,name:myndaris_food_safety.model_myndaris_food_reception
+msgid "Food Safety Goods Reception"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.model,name:myndaris_food_safety.model_myndaris_food_goods_type
+msgid "Food Safety Goods Type"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.model,name:myndaris_food_safety.model_myndaris_food_incident
+msgid "Food Safety Incident"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.actions.report,name:myndaris_food_safety.action_report_food_month
+#: model:ir.model,name:myndaris_food_safety.model_myndaris_food_report
+msgid "Food Safety Monthly Report"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.model,name:myndaris_food_safety.model_myndaris_food_site
+msgid "Food Safety Premises"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.model,name:myndaris_food_safety.model_myndaris_food_record_mixin
+msgid "Food Safety Record"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.model,name:myndaris_food_safety.model_myndaris_food_schedule_mixin
+msgid "Food Safety Schedule"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.model,name:myndaris_food_safety.model_myndaris_food_staff
+msgid "Food Safety Staff Member"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.model,name:myndaris_food_safety.model_myndaris_food_reading
+msgid "Food Safety Temperature"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.actions.server,name:myndaris_food_safety.ir_cron_reminders_ir_actions_server
+msgid "Food Safety: daily reminder of pending checks"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.actions.server,name:myndaris_food_safety.ir_cron_delete_old_ir_actions_server
+msgid "Food Safety: delete old records"
+msgstr ""
+
+#. module: myndaris_food_safety
+#. odoo-python
+#: code:addons/myndaris_food_safety/wizard/food_report.py:0
+msgid "Food safety - %(site)s - %(month)s"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:mail.activity.type,name:myndaris_food_safety.mail_activity_type_incident
+msgid "Food safety incident"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model_terms:ir.ui.view,arch_db:myndaris_food_safety.report_food_month_body
+msgid "Food safety records:"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:mail.activity.type,name:myndaris_food_safety.mail_activity_type_reminder
+msgid "Food safety reminder"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.model.fields,help:myndaris_food_safety.field_myndaris_food_reception__photo
+msgid "For example, the label or the delivery note."
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.model.fields.selection,name:myndaris_food_safety.selection__myndaris_food_site__keep_months__0
+msgid "Forever"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.model.fields.selection,name:myndaris_food_safety.selection__myndaris_food_equipment__equipment_type__freezer
+#: model:myndaris.food.equipment,name:myndaris_food_safety.equipment_freezer
+msgid "Freezer"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_equipment__frequency
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_schedule_mixin__frequency
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_task__frequency
+#: model_terms:ir.ui.view,arch_db:myndaris_food_safety.view_food_task_search
+msgid "Frequency"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:myndaris.food.goods.type,name:myndaris_food_safety.goods_type_fish
+msgid "Fresh fish and seafood"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:myndaris.food.goods.type,name:myndaris_food_safety.goods_type_meat
+msgid "Fresh meat"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_site__fri
+msgid "Fri"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.model.fields.selection,name:myndaris_food_safety.selection__myndaris_food_equipment__weekday__4
+#: model:ir.model.fields.selection,name:myndaris_food_safety.selection__myndaris_food_schedule_mixin__weekday__4
+#: model:ir.model.fields.selection,name:myndaris_food_safety.selection__myndaris_food_task__weekday__4
+msgid "Friday"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.model.fields.selection,name:myndaris_food_safety.selection__myndaris_food_equipment__equipment_type__fridge
+msgid "Fridge or cold room"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:myndaris.food.task,name:myndaris_food_safety.task_fridges
+msgid "Fridges: shelves, seals and handles"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:myndaris.food.goods.type,name:myndaris_food_safety.goods_type_frozen
+msgid "Frozen food"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:myndaris.food.goods.type,name:myndaris_food_safety.goods_type_dry
+msgid "Fruit, vegetables and dry goods"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.model.fields.selection,name:myndaris_food_safety.selection__myndaris_food_equipment__equipment_type__oil
+#: model:myndaris.food.equipment,name:myndaris_food_safety.equipment_oil
+msgid "Frying oil"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.model.fields.selection,name:myndaris_food_safety.selection__myndaris_food_allergen__code__gluten
+msgid "Gluten"
+msgstr ""
+
+#. module: myndaris_food_safety
+#. odoo-javascript
+#: code:addons/myndaris_food_safety/static/src/board/board.xml:0
+msgid "Good work!"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_reception__product_name
+#: model_terms:ir.ui.view,arch_db:myndaris_food_safety.report_food_month_body
+#: model_terms:ir.ui.view,arch_db:myndaris_food_safety.view_food_reception_form
+msgid "Goods"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.actions.act_window,name:myndaris_food_safety.action_food_reception
+#: model:ir.ui.menu,name:myndaris_food_safety.menu_food_reception
+msgid "Goods Reception"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.actions.act_window,name:myndaris_food_safety.action_food_goods_type
+#: model:ir.ui.menu,name:myndaris_food_safety.menu_food_goods_type
+msgid "Goods and Limits on Arrival"
+msgstr ""
+
+#. module: myndaris_food_safety
+#. odoo-javascript
+#: code:addons/myndaris_food_safety/static/src/board/board.xml:0
+msgid "Goods and incidents"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model_terms:ir.ui.view,arch_db:myndaris_food_safety.view_food_reception_search
+msgid "Goods or batch"
+msgstr ""
+
+#. module: myndaris_food_safety
+#. odoo-python
+#: code:addons/myndaris_food_safety/wizard/food_report.py:0
+#: model_terms:ir.ui.view,arch_db:myndaris_food_safety.report_food_month_body
+msgid "Goods received"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_incident__reception_id
+#: model:ir.model.fields.selection,name:myndaris_food_safety.selection__myndaris_food_correction__res_model__myndaris_food_reception
+#: model_terms:ir.ui.view,arch_db:myndaris_food_safety.view_food_reception_form
+msgid "Goods reception"
+msgstr ""
+
+#. module: myndaris_food_safety
+#. odoo-python
+#: code:addons/myndaris_food_safety/models/food_reception.py:0
+msgid "Goods reception, %(goods)s: %(problem)s"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model_terms:ir.ui.view,arch_db:myndaris_food_safety.view_food_equipment_form
+msgid "Graph"
+msgstr ""
+
+#. module: myndaris_food_safety
+#. odoo-javascript
+#: code:addons/myndaris_food_safety/static/src/board/board.xml:0
+msgid "Half a degree less"
+msgstr ""
+
+#. module: myndaris_food_safety
+#. odoo-javascript
+#: code:addons/myndaris_food_safety/static/src/board/board.xml:0
+msgid "Half a degree more"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_dish__has_message
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_incident__has_message
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_site__has_message
+msgid "Has Message"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_reception__has_temperature
+msgid "Has Temperature"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model_terms:ir.ui.view,arch_db:myndaris_food_safety.allergen_page
+msgid "Hidden dishes:"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_equipment__limit_max
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_goods_type__limit_max
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_reading__limit_max
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_reception__limit_max
+msgid "Highest value"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model_terms:ir.ui.view,arch_db:myndaris_food_safety.view_food_site_form
+msgid ""
+"Holidays and other dates on which you do not open. Nothing is pending on "
+"them, and the monthly report shows them as closed."
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:myndaris.food.equipment,name:myndaris_food_safety.equipment_hot
+msgid "Hot food"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.model.fields.selection,name:myndaris_food_safety.selection__myndaris_food_equipment__equipment_type__hot
+msgid "Hot holding"
+msgstr ""
+
+#. module: myndaris_food_safety
+#. odoo-javascript
+#: code:addons/myndaris_food_safety/static/src/board/board.xml:0
+msgid "How to do it"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model_terms:ir.ui.view,arch_db:myndaris_food_safety.view_food_task_form
+msgid "How to do it, step by step. The staff can read it on the Today screen."
+msgstr ""
+
+#. module: myndaris_food_safety
+#. odoo-javascript
+#: code:addons/myndaris_food_safety/static/src/board/board.xml:0
+msgid "How to measure it"
+msgstr ""
+
+#. module: myndaris_food_safety
+#. odoo-javascript
+#: code:addons/myndaris_food_safety/static/src/board/board.js:0
+msgid "I called the technician."
+msgstr ""
+
+#. module: myndaris_food_safety
+#. odoo-javascript
+#: code:addons/myndaris_food_safety/static/src/board/board.js:0
+msgid "I moved the food to other equipment."
+msgstr ""
+
+#. module: myndaris_food_safety
+#. odoo-javascript
+#: code:addons/myndaris_food_safety/static/src/board/board.js:0
+msgid "I threw the food away."
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_allergen__id
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_area__id
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_cleaning__id
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_closure__id
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_correction__id
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_dish__id
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_dish_category__id
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_equipment__id
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_goods_type__id
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_incident__id
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_reading__id
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_reception__id
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_record_mixin__id
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_report__id
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_schedule_mixin__id
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_site__id
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_staff__id
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_task__id
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_product_template__id
+msgid "ID"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_allergen__code
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_incident__activity_exception_icon
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_site__activity_exception_icon
+msgid "Icon"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.model.fields,help:myndaris_food_safety.field_myndaris_food_incident__activity_exception_icon
+#: model:ir.model.fields,help:myndaris_food_safety.field_myndaris_food_site__activity_exception_icon
+msgid "Icon to indicate an exception activity."
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.model.fields,help:myndaris_food_safety.field_myndaris_food_dish__message_needaction
+#: model:ir.model.fields,help:myndaris_food_safety.field_myndaris_food_incident__message_needaction
+#: model:ir.model.fields,help:myndaris_food_safety.field_myndaris_food_site__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.model.fields,help:myndaris_food_safety.field_myndaris_food_dish__message_has_error
+#: model:ir.model.fields,help:myndaris_food_safety.field_myndaris_food_dish__message_has_sms_error
+#: model:ir.model.fields,help:myndaris_food_safety.field_myndaris_food_incident__message_has_error
+#: model:ir.model.fields,help:myndaris_food_safety.field_myndaris_food_incident__message_has_sms_error
+#: model:ir.model.fields,help:myndaris_food_safety.field_myndaris_food_site__message_has_error
+#: model:ir.model.fields,help:myndaris_food_safety.field_myndaris_food_site__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.model.fields,help:myndaris_food_safety.field_myndaris_food_site__reminder
+msgid ""
+"If something is still pending at this time, the person in charge gets an "
+"activity in Odoo. No email is sent."
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.model.fields,help:myndaris_food_safety.field_myndaris_food_staff__user_id
+msgid ""
+"If this person has their own user, they are chosen automatically on the "
+"Today screen."
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model_terms:ir.ui.view,arch_db:myndaris_food_safety.view_food_site_form
+msgid ""
+"If you close after midnight, write for example 05:00: until then, what you "
+"register still counts for the day before."
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model_terms:ir.ui.view,arch_db:myndaris_food_safety.allergen_page
+#: model_terms:ir.ui.view,arch_db:myndaris_food_safety.view_food_site_form
+msgid ""
+"If you have an allergy or an intolerance, tell our staff before you order. "
+"Traces of other allergens are always possible, because the dishes are "
+"prepared in the same kitchen."
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model_terms:ir.ui.view,arch_db:myndaris_food_safety.view_food_reading_search
+msgid "In degrees"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.model.fields.selection,name:myndaris_food_safety.selection__myndaris_food_correction__res_model__myndaris_food_incident
+#: model_terms:ir.ui.view,arch_db:myndaris_food_safety.view_food_incident_form
+#: model_terms:ir.ui.view,arch_db:myndaris_food_safety.view_food_incident_search
+msgid "Incident"
+msgstr ""
+
+#. module: myndaris_food_safety
+#. odoo-python
+#: code:addons/myndaris_food_safety/wizard/food_report.py:0
+#: model:ir.actions.act_window,name:myndaris_food_safety.action_food_incident
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_reading__incident_ids
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_reception__incident_ids
+#: model:ir.ui.menu,name:myndaris_food_safety.menu_food_incident
+msgid "Incidents"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model_terms:ir.ui.view,arch_db:myndaris_food_safety.report_food_month_body
+msgid "Incidents and corrective actions"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_equipment__instructions
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_task__instructions
+msgid "Instructions"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_dish__message_is_follower
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_incident__message_is_follower
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_site__message_is_follower
+msgid "Is Follower"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.model.fields,help:myndaris_food_safety.field_myndaris_food_reception__goods_type_id
+msgid "It decides the temperature limit."
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.model.fields,help:myndaris_food_safety.field_myndaris_food_cleaning__is_late
+#: model:ir.model.fields,help:myndaris_food_safety.field_myndaris_food_incident__is_late
+#: model:ir.model.fields,help:myndaris_food_safety.field_myndaris_food_reading__is_late
+#: model:ir.model.fields,help:myndaris_food_safety.field_myndaris_food_reception__is_late
+#: model:ir.model.fields,help:myndaris_food_safety.field_myndaris_food_record_mixin__is_late
+msgid "It was typed in more than one hour after the date it shows."
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_site__keep_months
+msgid "Keep the records"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:myndaris.food.area,name:myndaris_food_safety.area_kitchen
+msgid "Kitchen"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:myndaris.food.equipment,name:myndaris_food_safety.equipment_fridge
+msgid "Kitchen fridge"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model_terms:ir.actions.act_window,help:myndaris_food_safety.action_food_area
+msgid ""
+"Kitchen, cold rooms, dining room, toilets... The cleaning tasks are grouped "
+"by area."
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:myndaris.food.task,name:myndaris_food_safety.task_utensils
+msgid "Knives, utensils and small machines"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_reception__labelling
+#: model_terms:ir.ui.view,arch_db:myndaris_food_safety.report_food_month_body
+msgid "Labelling"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_site__last_reminder_date
+msgid "Last Reminder Date"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_allergen__write_uid
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_area__write_uid
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_cleaning__write_uid
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_closure__write_uid
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_correction__write_uid
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_dish__write_uid
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_dish_category__write_uid
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_equipment__write_uid
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_goods_type__write_uid
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_incident__write_uid
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_reading__write_uid
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_reception__write_uid
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_report__write_uid
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_site__write_uid
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_staff__write_uid
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_task__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_allergen__write_date
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_area__write_date
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_cleaning__write_date
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_closure__write_date
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_correction__write_date
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_dish__write_date
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_dish_category__write_date
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_equipment__write_date
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_goods_type__write_date
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_incident__write_date
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_reading__write_date
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_reception__write_date
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_report__write_date
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_site__write_date
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_staff__write_date
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_task__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model_terms:ir.ui.view,arch_db:myndaris_food_safety.allergen_page
+msgid "Last check of this information:"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_closure__date_to
+msgid "Last day"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.model.fields,help:myndaris_food_safety.field_myndaris_food_cleaning__staff_id
+#: model:ir.model.fields,help:myndaris_food_safety.field_myndaris_food_incident__staff_id
+#: model:ir.model.fields,help:myndaris_food_safety.field_myndaris_food_reading__staff_id
+#: model:ir.model.fields,help:myndaris_food_safety.field_myndaris_food_reception__staff_id
+#: model:ir.model.fields,help:myndaris_food_safety.field_myndaris_food_record_mixin__staff_id
+msgid "Leave it empty if you do it yourself with your own user."
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.model.fields,help:myndaris_food_safety.field_myndaris_food_dish__site_ids
+msgid "Leave it empty if you serve it in all your premises."
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.model.fields,help:myndaris_food_safety.field_myndaris_food_site__website_id
+msgid "Leave it empty to show the page on all the websites of the company."
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.model.fields,help:myndaris_food_safety.field_myndaris_food_site__allergen_note
+msgid ""
+"Leave it empty to show the standard text, translated into the languages of "
+"your website."
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.model.fields,help:myndaris_food_safety.field_myndaris_food_site__tz
+msgid "Leave it empty to use the time zone of the person in charge."
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:myndaris.food.equipment,instructions:myndaris_food_safety.equipment_fridge
+msgid "Leave the thermometer inside, away from the door and from the fan."
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_equipment__limit_type
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_goods_type__limit_type
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_reading__limit_type
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_reception__limit_type
+msgid "Limit"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_equipment__limit_text
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_goods_type__limit_text
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_reading__limit_text
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_reception__limit_text
+#: model_terms:ir.ui.view,arch_db:myndaris_food_safety.view_food_equipment_form
+msgid "Limits"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:myndaris.food.task,name:myndaris_food_safety.task_lockers
+msgid "Lockers and changing room"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_equipment__limit_min
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_goods_type__limit_min
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_reading__limit_min
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_reception__limit_min
+msgid "Lowest value"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.model.fields.selection,name:myndaris_food_safety.selection__myndaris_food_allergen__code__lupin
+#: model:myndaris.food.allergen,name:myndaris_food_safety.allergen_lupin
+msgid "Lupin"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:myndaris.food.allergen,description:myndaris_food_safety.allergen_lupin
+msgid "Lupin beans and flour, found in some breads and pasta"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:myndaris.food.dish.category,name:myndaris_food_safety.dish_category_mains
+msgid "Main courses"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:res.groups,name:myndaris_food_safety.group_food_manager
+msgid "Manager"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_dish__trace_ids
+msgid "May contain traces of"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:myndaris.food.equipment,instructions:myndaris_food_safety.equipment_hot
+msgid "Measure the centre of the food, not the water or the air."
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_reception__temperature_text
+msgid "Measured temperature"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_reading__value_text
+msgid "Measured value"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model_terms:ir.ui.view,arch_db:myndaris_food_safety.view_food_dish_form
+msgid "Menu"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_dish__message_has_error
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_incident__message_has_error
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_site__message_has_error
+msgid "Message Delivery error"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_dish__message_ids
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_incident__message_ids
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_site__message_ids
+msgid "Messages"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.model.fields.selection,name:myndaris_food_safety.selection__myndaris_food_allergen__code__milk
+#: model:myndaris.food.allergen,name:myndaris_food_safety.allergen_milk
+msgid "Milk"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:myndaris.food.allergen,description:myndaris_food_safety.allergen_milk
+msgid ""
+"Milk and products made from it, including lactose, butter, cheese and cream"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:myndaris.food.goods.type,name:myndaris_food_safety.goods_type_minced
+msgid "Minced meat"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.model.fields.selection,name:myndaris_food_safety.selection__myndaris_food_allergen__code__molluscs
+#: model:myndaris.food.allergen,name:myndaris_food_safety.allergen_molluscs
+msgid "Molluscs"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_site__mon
+msgid "Mon"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.model.fields.selection,name:myndaris_food_safety.selection__myndaris_food_equipment__weekday__0
+#: model:ir.model.fields.selection,name:myndaris_food_safety.selection__myndaris_food_schedule_mixin__weekday__0
+#: model:ir.model.fields.selection,name:myndaris_food_safety.selection__myndaris_food_task__weekday__0
+msgid "Monday"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_report__month
+#: model_terms:ir.ui.view,arch_db:myndaris_food_safety.view_food_incident_search
+msgid "Month"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.actions.act_window,name:myndaris_food_safety.action_food_report
+#: model:ir.ui.menu,name:myndaris_food_safety.menu_food_report
+msgid "Monthly Report"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model_terms:ir.ui.view,arch_db:myndaris_food_safety.view_food_report_form
+msgid "Monthly report"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:myndaris.food.allergen,description:myndaris_food_safety.allergen_sulphites
+msgid "More than 10 mg per kilo or litre, for example in wine or dried fruit"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:myndaris.food.allergen,description:myndaris_food_safety.allergen_molluscs
+msgid "Mussels, clams, squid, octopus, snails and products made from them"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.model.fields.selection,name:myndaris_food_safety.selection__myndaris_food_allergen__code__mustard
+#: model:myndaris.food.allergen,name:myndaris_food_safety.allergen_mustard
+msgid "Mustard"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:myndaris.food.allergen,description:myndaris_food_safety.allergen_mustard
+msgid "Mustard and products made from it, such as sauces and dressings"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_incident__my_activity_date_deadline
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_site__my_activity_date_deadline
+msgid "My Activity Deadline"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_allergen__name
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_area__name
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_dish_category__name
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_equipment__name
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_goods_type__name
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_site__name
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_staff__name
+msgid "Name"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_reception__supplier_name
+msgid "Name of the supplier"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_incident__activity_date_deadline
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_site__activity_date_deadline
+msgid "Next Activity Deadline"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_incident__activity_summary
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_site__activity_summary
+msgid "Next Activity Summary"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_incident__activity_type_id
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_site__activity_type_id
+msgid "Next Activity Type"
+msgstr ""
+
+#. module: myndaris_food_safety
+#. odoo-python
+#: code:addons/myndaris_food_safety/models/food_reception.py:0
+#: code:addons/myndaris_food_safety/models/food_record_mixin.py:0
+msgid "No"
+msgstr ""
+
+#. module: myndaris_food_safety
+#. odoo-javascript
+#: code:addons/myndaris_food_safety/static/src/board/board.xml:0
+msgid "No cleaning tasks pending."
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model_terms:ir.ui.view,arch_db:myndaris_food_safety.allergen_page
+msgid ""
+"No dish fits your choice. Ask our staff: they may be able to prepare "
+"something for you."
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model_terms:ir.ui.view,arch_db:myndaris_food_safety.report_food_month_body
+msgid "No incidents in this month."
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model_terms:ir.actions.act_window,help:myndaris_food_safety.action_food_incident
+msgid "No incidents, good work!"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model_terms:ir.ui.view,arch_db:myndaris_food_safety.report_food_month_body
+msgid "No record"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model_terms:ir.actions.act_window,help:myndaris_food_safety.action_food_correction
+msgid "No record has been corrected"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model_terms:ir.ui.view,arch_db:myndaris_food_safety.report_food_month_body
+msgid "No record has been corrected."
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model_terms:ir.actions.act_window,help:myndaris_food_safety.action_food_reading_graph
+msgid "No temperatures yet"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_cleaning__note
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_incident__note
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_reading__note
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_reception__note
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_record_mixin__note
+msgid "Notes"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.model.fields,help:myndaris_food_safety.field_myndaris_food_equipment__start_date
+#: model:ir.model.fields,help:myndaris_food_safety.field_myndaris_food_schedule_mixin__start_date
+#: model:ir.model.fields,help:myndaris_food_safety.field_myndaris_food_task__start_date
+msgid ""
+"Nothing is pending before this date. The monthly, quarterly and yearly "
+"checks are counted from here the first time, and from the last time they "
+"were done afterwards."
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model_terms:ir.ui.view,arch_db:myndaris_food_safety.report_food_month_body
+msgid "Nothing registered in this month."
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model_terms:ir.ui.view,arch_db:myndaris_food_safety.view_food_reception_form
+msgid "Number"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_dish__message_needaction_counter
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_incident__message_needaction_counter
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_site__message_needaction_counter
+msgid "Number of Actions"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_dish__message_has_error_counter
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_incident__message_has_error_counter
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_site__message_has_error_counter
+msgid "Number of errors"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.model.fields,help:myndaris_food_safety.field_myndaris_food_dish__message_needaction_counter
+#: model:ir.model.fields,help:myndaris_food_safety.field_myndaris_food_incident__message_needaction_counter
+#: model:ir.model.fields,help:myndaris_food_safety.field_myndaris_food_site__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.model.fields,help:myndaris_food_safety.field_myndaris_food_dish__message_has_error_counter
+#: model:ir.model.fields,help:myndaris_food_safety.field_myndaris_food_incident__message_has_error_counter
+#: model:ir.model.fields,help:myndaris_food_safety.field_myndaris_food_site__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.model.fields.selection,name:myndaris_food_safety.selection__myndaris_food_allergen__code__nuts
+#: model:myndaris.food.allergen,name:myndaris_food_safety.allergen_nuts
+msgid "Nuts"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_dish__product_tmpl_id
+msgid "Odoo product"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_staff__user_id
+msgid "Odoo user"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.model.fields,help:myndaris_food_safety.field_myndaris_food_site__keep_months
+msgid ""
+"Older records are deleted for good, with their corrections. The records show"
+" the names of the staff: do not keep them longer than your rules ask for."
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model_terms:ir.ui.view,arch_db:myndaris_food_safety.view_food_dish_search
+msgid "On the allergen page"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model_terms:ir.ui.view,arch_db:myndaris_food_safety.view_food_site_form
+msgid ""
+"On the days that you are closed, nothing is pending. A change also applies "
+"to the reports of past months: for holidays, use the closed dates."
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model_terms:ir.ui.view,arch_db:myndaris_food_safety.view_food_dish_list
+msgid "On the page"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model_terms:ir.ui.view,arch_db:myndaris_food_safety.view_food_report_form
+msgid ""
+"One document with everything registered in the month: temperatures, "
+"cleaning, goods received, incidents and corrections, with the person and the"
+" time."
+msgstr ""
+
+#. module: myndaris_food_safety
+#. odoo-python
+#: code:addons/myndaris_food_safety/models/food_incident.py:0
+msgid ""
+"Only a manager of Food Safety can close or reopen incidents, or mark them as"
+" registered by mistake."
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.model.fields.selection,name:myndaris_food_safety.selection__myndaris_food_equipment__frequency__manual
+#: model:ir.model.fields.selection,name:myndaris_food_safety.selection__myndaris_food_schedule_mixin__frequency__manual
+#: model:ir.model.fields.selection,name:myndaris_food_safety.selection__myndaris_food_task__frequency__manual
+msgid "Only when needed"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.model.fields.selection,name:myndaris_food_safety.selection__myndaris_food_incident__state__open
+#: model_terms:ir.ui.view,arch_db:myndaris_food_safety.report_food_month_body
+#: model_terms:ir.ui.view,arch_db:myndaris_food_safety.view_food_incident_search
+msgid "Open"
+msgstr ""
+
+#. module: myndaris_food_safety
+#. odoo-javascript
+#: code:addons/myndaris_food_safety/static/src/board/board.xml:0
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_site__open_incident_count
+#: model_terms:ir.ui.view,arch_db:myndaris_food_safety.view_food_site_form
+msgid "Open incidents"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model_terms:ir.ui.view,arch_db:myndaris_food_safety.view_food_correction_list
+msgid "Open record"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model_terms:ir.ui.view,arch_db:myndaris_food_safety.view_food_site_form
+msgid "Open the page"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model_terms:ir.ui.view,arch_db:myndaris_food_safety.view_food_site_form
+msgid "Opening days"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.model.fields,help:myndaris_food_safety.field_myndaris_food_dish__product_tmpl_id
+msgid ""
+"Optional. Only to remember which product of the shop or the point of sale it"
+" is."
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model_terms:ir.ui.view,arch_db:myndaris_food_safety.view_food_reception_form
+msgid "Or write its name here"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.model.fields.selection,name:myndaris_food_safety.selection__myndaris_food_equipment__equipment_type__other
+msgid "Other"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model_terms:ir.ui.view,arch_db:myndaris_food_safety.allergen_page
+msgid "Other dishes"
+msgstr ""
+
+#. module: myndaris_food_safety
+#. odoo-python
+#: code:addons/myndaris_food_safety/wizard/food_report.py:0
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_reading__is_out_of_range
+#: model_terms:ir.ui.view,arch_db:myndaris_food_safety.view_food_reading_form
+#: model_terms:ir.ui.view,arch_db:myndaris_food_safety.view_food_reading_search
+msgid "Out of range"
+msgstr ""
+
+#. module: myndaris_food_safety
+#. odoo-javascript
+#: code:addons/myndaris_food_safety/static/src/board/board.xml:0
+msgid "Out of range."
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_reception__packaging
+#: model_terms:ir.ui.view,arch_db:myndaris_food_safety.report_food_month_body
+msgid "Packaging"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.model.fields.selection,name:myndaris_food_safety.selection__myndaris_food_allergen__code__peanuts
+#: model:myndaris.food.allergen,name:myndaris_food_safety.allergen_peanuts
+msgid "Peanuts"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:myndaris.food.allergen,description:myndaris_food_safety.allergen_peanuts
+msgid "Peanuts and products made from them, such as peanut oil or butter"
+msgstr ""
+
+#. module: myndaris_food_safety
+#. odoo-javascript
+#: code:addons/myndaris_food_safety/static/src/board/board.xml:0
+msgid "Pending"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:mail.activity.type,summary:myndaris_food_safety.mail_activity_type_reminder
+msgid "Pending food safety checks"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_site__pending_count
+#: model_terms:ir.ui.view,arch_db:myndaris_food_safety.view_food_site_form
+msgid "Pending today"
+msgstr ""
+
+#. module: myndaris_food_safety
+#. odoo-python
+#: code:addons/myndaris_food_safety/models/food_site.py:0
+msgid ""
+"Pending today: %(temperatures)s temperatures and %(tasks)s cleaning tasks"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_incident__responsible_id
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_site__responsible_id
+#: model_terms:ir.ui.view,arch_db:myndaris_food_safety.view_food_incident_search
+msgid "Person in charge"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_reception__photo
+msgid "Photo"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:myndaris.food.goods.type,name:myndaris_food_safety.goods_type_poultry
+msgid "Poultry and rabbit"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:myndaris.food.allergen,description:myndaris_food_safety.allergen_crustaceans
+msgid "Prawns, crab, lobster, langoustine and products made from them"
+msgstr ""
+
+#. module: myndaris_food_safety
+#. odoo-javascript
+#: code:addons/myndaris_food_safety/static/src/board/board.xml:0
+#: model:ir.actions.act_window,name:myndaris_food_safety.action_food_site
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_area__site_id
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_cleaning__site_id
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_closure__site_id
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_correction__site_id
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_dish__site_ids
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_equipment__site_id
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_incident__site_id
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_reading__site_id
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_reception__site_id
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_record_mixin__site_id
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_report__site_id
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_staff__site_ids
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_task__site_id
+#: model:ir.ui.menu,name:myndaris_food_safety.menu_food_site
+#: model_terms:ir.ui.view,arch_db:myndaris_food_safety.view_food_cleaning_search
+#: model_terms:ir.ui.view,arch_db:myndaris_food_safety.view_food_correction_search
+#: model_terms:ir.ui.view,arch_db:myndaris_food_safety.view_food_equipment_search
+#: model_terms:ir.ui.view,arch_db:myndaris_food_safety.view_food_incident_search
+#: model_terms:ir.ui.view,arch_db:myndaris_food_safety.view_food_reading_search
+#: model_terms:ir.ui.view,arch_db:myndaris_food_safety.view_food_reception_search
+#: model_terms:ir.ui.view,arch_db:myndaris_food_safety.view_food_site_form
+#: model_terms:ir.ui.view,arch_db:myndaris_food_safety.view_food_task_search
+msgid "Premises"
+msgstr ""
+
+#. module: myndaris_food_safety
+#. odoo-python
+#: code:addons/myndaris_food_safety/models/food_site.py:0
+msgid "Premises with records cannot be moved to another company."
+msgstr ""
+
+#. module: myndaris_food_safety
+#. odoo-javascript
+#: code:addons/myndaris_food_safety/static/src/board/board.xml:0
+msgid "Prepare the plan"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model_terms:ir.ui.view,arch_db:myndaris_food_safety.view_food_incident_form
+msgid "Previous values"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model_terms:ir.ui.view,arch_db:myndaris_food_safety.view_food_report_form
+msgid "Print PDF"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model_terms:ir.ui.view,arch_db:myndaris_food_safety.view_food_site_form
+msgid "Print the QR code"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.model.fields,help:myndaris_food_safety.field_myndaris_food_site__address
+msgid ""
+"Printed on the reports for inspections. Your customers also see it on the "
+"public allergen page, if several premises have one."
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.model,name:myndaris_food_safety.model_product_template
+msgid "Product"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_task__product_used
+msgid "Product and dose"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_site__allergen_page
+msgid "Public allergen page"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model_terms:ir.ui.view,arch_db:myndaris_food_safety.report_allergen_poster
+msgid "QR code"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_reception__quantity
+msgid "Quantity"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_equipment__reading_ids
+msgid "Readings"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_closure__reason
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_correction__reason
+#: model_terms:ir.ui.view,arch_db:myndaris_food_safety.report_food_month_body
+#: model_terms:ir.ui.view,arch_db:myndaris_food_safety.view_food_incident_form
+msgid "Reason"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_cleaning__correction_reason
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_incident__correction_reason
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_reading__correction_reason
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_reception__correction_reason
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_record_mixin__correction_reason
+msgid "Reason for the correction"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.model.fields,help:myndaris_food_safety.field_myndaris_food_site__responsible_id
+msgid "Receives the daily reminder and the incidents to check."
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_correction__record_name
+#: model_terms:ir.ui.view,arch_db:myndaris_food_safety.report_food_month_body
+msgid "Record"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_correction__res_id
+msgid "Record ID"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.ui.menu,name:myndaris_food_safety.menu_food_records
+msgid "Records"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.model.fields.selection,name:myndaris_food_safety.selection__myndaris_food_equipment__equipment_type__display
+#: model:myndaris.food.equipment,name:myndaris_food_safety.equipment_display
+msgid "Refrigerated display"
+msgstr ""
+
+#. module: myndaris_food_safety
+#. odoo-javascript
+#: code:addons/myndaris_food_safety/static/src/board/board.js:0
+msgid "Register %s tasks as done"
+msgstr ""
+
+#. module: myndaris_food_safety
+#. odoo-javascript
+#: code:addons/myndaris_food_safety/static/src/board/board.js:0
+msgid "Register 1 task as done"
+msgstr ""
+
+#. module: myndaris_food_safety
+#. odoo-javascript
+#: code:addons/myndaris_food_safety/static/src/board/board.xml:0
+msgid "Register goods received"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model_terms:ir.actions.act_window,help:myndaris_food_safety.action_food_cleaning
+msgid "Register your first cleaning task"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model_terms:ir.actions.act_window,help:myndaris_food_safety.action_food_reception
+msgid "Register your first goods reception"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model_terms:ir.actions.act_window,help:myndaris_food_safety.action_food_reading
+msgid "Register your first temperature"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model_terms:ir.ui.view,arch_db:myndaris_food_safety.report_food_month_body
+#: model_terms:ir.ui.view,arch_db:myndaris_food_safety.view_food_incident_form
+#: model_terms:ir.ui.view,arch_db:myndaris_food_safety.view_food_incident_list
+msgid "Registered by"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_cleaning__is_void
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_incident__is_void
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_reading__is_void
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_reception__is_void
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_record_mixin__is_void
+#: model_terms:ir.ui.view,arch_db:myndaris_food_safety.report_food_month_body
+#: model_terms:ir.ui.view,arch_db:myndaris_food_safety.view_food_cleaning_search
+#: model_terms:ir.ui.view,arch_db:myndaris_food_safety.view_food_incident_form
+#: model_terms:ir.ui.view,arch_db:myndaris_food_safety.view_food_incident_search
+#: model_terms:ir.ui.view,arch_db:myndaris_food_safety.view_food_reading_search
+#: model_terms:ir.ui.view,arch_db:myndaris_food_safety.view_food_reception_search
+msgid "Registered by mistake"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_cleaning__is_late
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_incident__is_late
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_reading__is_late
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_reception__is_late
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_record_mixin__is_late
+msgid "Registered later"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model_terms:ir.ui.view,arch_db:myndaris_food_safety.view_food_cleaning_form
+#: model_terms:ir.ui.view,arch_db:myndaris_food_safety.view_food_reading_form
+#: model_terms:ir.ui.view,arch_db:myndaris_food_safety.view_food_reception_form
+msgid "Registered on"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_cleaning__user_id
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_incident__user_id
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_reading__user_id
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_reception__user_id
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_record_mixin__user_id
+msgid "Registered with the user"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:res.groups,comment:myndaris_food_safety.group_food_user
+msgid ""
+"Registers temperatures, cleaning, goods and incidents, and corrects their "
+"own records."
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.model.fields.selection,name:myndaris_food_safety.selection__myndaris_food_reception__decision__rejected
+#: model_terms:ir.ui.view,arch_db:myndaris_food_safety.view_food_reception_form
+#: model_terms:ir.ui.view,arch_db:myndaris_food_safety.view_food_reception_search
+msgid "Rejected"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model_terms:ir.ui.view,arch_db:myndaris_food_safety.view_food_site_form
+msgid "Reminder and records"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_site__reminder_time
+msgid "Reminder time"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model_terms:ir.ui.view,arch_db:myndaris_food_safety.view_food_incident_form
+msgid "Reopen"
+msgstr ""
+
+#. module: myndaris_food_safety
+#. odoo-javascript
+#: code:addons/myndaris_food_safety/static/src/board/board.xml:0
+msgid "Report an incident"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.ui.menu,name:myndaris_food_safety.menu_food_reports
+msgid "Reports"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_incident__activity_user_id
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_site__activity_user_id
+msgid "Responsible User"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model_terms:ir.ui.view,arch_db:myndaris_food_safety.report_food_month_body
+msgid "Reviewed by: ______________________________"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.model.fields.selection,name:myndaris_food_safety.selection__myndaris_food_reception__labelling__ok
+#: model:ir.model.fields.selection,name:myndaris_food_safety.selection__myndaris_food_reception__packaging__ok
+msgid "Right"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_dish__message_has_sms_error
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_incident__message_has_sms_error
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_site__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_site__sat
+msgid "Sat"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.model.fields.selection,name:myndaris_food_safety.selection__myndaris_food_equipment__weekday__5
+#: model:ir.model.fields.selection,name:myndaris_food_safety.selection__myndaris_food_schedule_mixin__weekday__5
+#: model:ir.model.fields.selection,name:myndaris_food_safety.selection__myndaris_food_task__weekday__5
+msgid "Saturday"
+msgstr ""
+
+#. module: myndaris_food_safety
+#. odoo-javascript
+#: code:addons/myndaris_food_safety/static/src/board/board.xml:0
+msgid "Save"
+msgstr ""
+
+#. module: myndaris_food_safety
+#. odoo-javascript
+#: code:addons/myndaris_food_safety/static/src/board/board.xml:0
+msgid "Save and open an incident"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model_terms:ir.ui.view,arch_db:myndaris_food_safety.report_allergen_poster
+msgid "Scan the code to see the allergens of each dish"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_allergen__sequence
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_area__sequence
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_dish__sequence
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_dish_category__sequence
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_equipment__sequence
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_goods_type__sequence
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_site__sequence
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_task__sequence
+msgid "Sequence"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.model.fields.selection,name:myndaris_food_safety.selection__myndaris_food_allergen__code__sesame
+msgid "Sesame"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:myndaris.food.allergen,name:myndaris_food_safety.allergen_sesame
+msgid "Sesame seeds"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:myndaris.food.allergen,description:myndaris_food_safety.allergen_sesame
+msgid "Sesame seeds and products made from them, such as tahini or hummus"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model_terms:ir.ui.view,arch_db:myndaris_food_safety.view_food_dish_form
+msgid "Short description for the customers"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_site__allergen_credit
+msgid "Show a small \"Powered by Myndaris\" link"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model_terms:ir.ui.view,arch_db:myndaris_food_safety.allergen_page
+msgid "Show all the dishes"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_dish__is_public
+msgid "Show on the allergen page"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model_terms:ir.ui.view,arch_db:myndaris_food_safety.allergen_page
+msgid "Show only dishes without"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.model.fields,help:myndaris_food_safety.field_myndaris_food_equipment__instructions
+msgid "Shown on the Today screen, for example where to place the thermometer."
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.model.fields,help:myndaris_food_safety.field_myndaris_food_dish__description
+msgid "Shown to the customers under the name."
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model_terms:ir.ui.view,arch_db:myndaris_food_safety.report_food_month_body
+msgid "Signature: ______________________________"
+msgstr ""
+
+#. module: myndaris_food_safety
+#. odoo-javascript
+#: code:addons/myndaris_food_safety/static/src/board/board.xml:0
+msgid "Since"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:myndaris.food.allergen,description:myndaris_food_safety.allergen_soybeans
+msgid "Soya and products made from it, such as tofu or soy sauce"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.model.fields.selection,name:myndaris_food_safety.selection__myndaris_food_allergen__code__soybeans
+#: model:myndaris.food.allergen,name:myndaris_food_safety.allergen_soybeans
+msgid "Soybeans"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.actions.act_window,name:myndaris_food_safety.action_food_staff
+#: model:ir.ui.menu,name:myndaris_food_safety.menu_food_staff
+msgid "Staff"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_cleaning__staff_id
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_incident__staff_id
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_reading__staff_id
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_reception__staff_id
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_record_mixin__staff_id
+msgid "Staff member"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_equipment__start_date
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_schedule_mixin__start_date
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_task__start_date
+msgid "Start date"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:myndaris.food.dish.category,name:myndaris_food_safety.dish_category_starters
+msgid "Starters"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model_terms:ir.actions.act_window,help:myndaris_food_safety.action_food_dish_category
+msgid "Starters, desserts, drinks... They organise the public allergen page."
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_incident__state
+#: model_terms:ir.ui.view,arch_db:myndaris_food_safety.report_food_month_body
+#: model_terms:ir.ui.view,arch_db:myndaris_food_safety.view_food_incident_search
+msgid "Status"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.model.fields,help:myndaris_food_safety.field_myndaris_food_incident__activity_state
+#: model:ir.model.fields,help:myndaris_food_safety.field_myndaris_food_site__activity_state
+msgid ""
+"Status based on activities\n"
+"Overdue: Due date is already passed\n"
+"Today: Activity date is today\n"
+"Planned: Future activities."
+msgstr ""
+
+#. module: myndaris_food_safety
+#. odoo-python
+#: code:addons/myndaris_food_safety/wizard/food_report.py:0
+msgid "Still open"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.model.fields.selection,name:myndaris_food_safety.selection__myndaris_food_allergen__code__sulphites
+msgid "Sulphites"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:myndaris.food.allergen,name:myndaris_food_safety.allergen_sulphites
+msgid "Sulphur dioxide and sulphites"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_site__sun
+msgid "Sun"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.model.fields.selection,name:myndaris_food_safety.selection__myndaris_food_equipment__weekday__6
+#: model:ir.model.fields.selection,name:myndaris_food_safety.selection__myndaris_food_schedule_mixin__weekday__6
+#: model:ir.model.fields.selection,name:myndaris_food_safety.selection__myndaris_food_task__weekday__6
+msgid "Sunday"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_reception__supplier_id
+#: model_terms:ir.ui.view,arch_db:myndaris_food_safety.report_food_month_body
+#: model_terms:ir.ui.view,arch_db:myndaris_food_safety.view_food_reception_list
+#: model_terms:ir.ui.view,arch_db:myndaris_food_safety.view_food_reception_search
+msgid "Supplier"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model_terms:ir.actions.act_window,help:myndaris_food_safety.action_food_reception
+msgid ""
+"Supplier, batch, use-by date, temperature and packaging. If a supplier "
+"recalls a batch, you will find it here in seconds."
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_task__name
+#: model_terms:ir.ui.view,arch_db:myndaris_food_safety.report_food_month_body
+msgid "Task"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_incident__reading_id
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_reception__temperature
+#: model:ir.model.fields.selection,name:myndaris_food_safety.selection__myndaris_food_correction__res_model__myndaris_food_reading
+#: model_terms:ir.ui.view,arch_db:myndaris_food_safety.report_food_month_body
+#: model_terms:ir.ui.view,arch_db:myndaris_food_safety.view_food_reading_form
+#: model_terms:ir.ui.view,arch_db:myndaris_food_safety.view_food_reception_form
+msgid "Temperature"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.actions.act_window,name:myndaris_food_safety.action_food_reading_graph
+#: model:ir.ui.menu,name:myndaris_food_safety.menu_food_graph
+msgid "Temperature Graph"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_reception__is_temperature_wrong
+msgid "Temperature out of range"
+msgstr ""
+
+#. module: myndaris_food_safety
+#. odoo-javascript
+#. odoo-python
+#: code:addons/myndaris_food_safety/static/src/board/board.xml:0
+#: code:addons/myndaris_food_safety/wizard/food_report.py:0
+#: model:ir.actions.act_window,name:myndaris_food_safety.action_food_reading
+#: model:ir.ui.menu,name:myndaris_food_safety.menu_food_reading
+#: model_terms:ir.ui.view,arch_db:myndaris_food_safety.report_food_month_body
+msgid "Temperatures"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_site__allergen_note
+msgid "Text on the allergen page"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model_terms:ir.actions.act_window,help:myndaris_food_safety.action_food_allergen
+msgid ""
+"The 14 allergens of the European rules are already here. Add others only if "
+"your country asks for them."
+msgstr ""
+
+#. module: myndaris_food_safety
+#. odoo-python
+#: code:addons/myndaris_food_safety/models/food_record_mixin.py:0
+msgid "The date of a record cannot be in the future."
+msgstr ""
+
+#. module: myndaris_food_safety
+#. odoo-python
+#: code:addons/myndaris_food_safety/models/food_site.py:0
+msgid "The day can end between 00:00 and 12:00."
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_site__day_end
+msgid "The day ends at"
+msgstr ""
+
+#. module: myndaris_food_safety
+#. odoo-javascript
+#: code:addons/myndaris_food_safety/static/src/board/board.js:0
+msgid ""
+"The door was open. I closed it and I will check it again in 30 minutes."
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model_terms:ir.actions.act_window,help:myndaris_food_safety.action_food_reading
+msgid ""
+"The fastest way is the Today screen, from the phone or the tablet of the "
+"kitchen. Here you find all the history."
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model_terms:ir.actions.act_window,help:myndaris_food_safety.action_food_cleaning
+msgid ""
+"The fastest way is the Today screen: tick what is done and register it all "
+"at once. Here you find all the history."
+msgstr ""
+
+#. module: myndaris_food_safety
+#. odoo-python
+#: code:addons/myndaris_food_safety/models/food_closure.py:0
+msgid "The last day cannot be before the first one."
+msgstr ""
+
+#. module: myndaris_food_safety
+#. odoo-javascript
+#: code:addons/myndaris_food_safety/static/src/board/board.xml:0
+msgid "The limit is:"
+msgstr ""
+
+#. module: myndaris_food_safety
+#. odoo-python
+#: code:addons/myndaris_food_safety/models/food_equipment.py:0
+#: code:addons/myndaris_food_safety/models/food_goods_type.py:0
+msgid "The lowest value cannot be above the highest one."
+msgstr ""
+
+#. module: myndaris_food_safety
+#. odoo-python
+#: code:addons/myndaris_food_safety/models/food_schedule_mixin.py:0
+msgid "The number of times a day must be between 1 and 12."
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model_terms:ir.ui.view,arch_db:myndaris_food_safety.view_food_site_form
+msgid "The one of the person in charge"
+msgstr ""
+
+#. module: myndaris_food_safety
+#. odoo-python
+#: code:addons/myndaris_food_safety/models/food_reception.py:0
+msgid "The photo of a saved record cannot be replaced or removed."
+msgstr ""
+
+#. module: myndaris_food_safety
+#. odoo-javascript
+#: code:addons/myndaris_food_safety/static/src/board/board.xml:0
+msgid "The plan is still empty"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model_terms:ir.ui.view,arch_db:myndaris_food_safety.report_food_month_body
+msgid ""
+"The plan, the limits and the frequencies are decided by the business. Marks:"
+" <strong>*</strong> corrected record (see the list of corrections), "
+"<strong>+</strong> typed in more than one hour later, <strong>1/2</strong> "
+"done once instead of twice."
+msgstr ""
+
+#. module: myndaris_food_safety
+#. odoo-python
+#: code:addons/myndaris_food_safety/models/food_reading.py:0
+msgid "The reading has been corrected. Before: %(old)s. Now: %(new)s."
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.model.fields,help:myndaris_food_safety.field_myndaris_food_cleaning__is_void
+#: model:ir.model.fields,help:myndaris_food_safety.field_myndaris_food_incident__is_void
+#: model:ir.model.fields,help:myndaris_food_safety.field_myndaris_food_reading__is_void
+#: model:ir.model.fields,help:myndaris_food_safety.field_myndaris_food_reception__is_void
+#: model:ir.model.fields,help:myndaris_food_safety.field_myndaris_food_record_mixin__is_void
+msgid "The record is kept, but it no longer counts as done."
+msgstr ""
+
+#. module: myndaris_food_safety
+#. odoo-python
+#: code:addons/myndaris_food_safety/models/food_site.py:0
+msgid "The reminder must be at least one hour before the day ends."
+msgstr ""
+
+#. module: myndaris_food_safety
+#. odoo-python
+#: code:addons/myndaris_food_safety/models/food_site.py:0
+msgid "The reminder time must be between 00:00 and 23:59."
+msgstr ""
+
+#. module: myndaris_food_safety
+#. odoo-python
+#: code:addons/myndaris_food_safety/models/food_record_mixin.py:0
+msgid "The staff member belongs to another company."
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model_terms:ir.ui.view,arch_db:myndaris_food_safety.view_food_equipment_form
+msgid ""
+"The suggested limits are only a starting point. Write the ones of your own "
+"food safety plan."
+msgstr ""
+
+#. module: myndaris_food_safety
+#. odoo-python
+#: code:addons/myndaris_food_safety/models/food_area.py:0
+msgid ""
+"The tasks of this area already have records. Archive the area and create a "
+"new one in the other premises."
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.model.fields,help:myndaris_food_safety.field_myndaris_food_cleaning__day
+msgid ""
+"The working day of the premises: after midnight it is still the day before, "
+"until the time at which their day ends."
+msgstr ""
+
+#. module: myndaris_food_safety
+#. odoo-javascript
+#: code:addons/myndaris_food_safety/static/src/board/board.xml:0
+msgid "There are no premises yet"
+msgstr ""
+
+#. module: myndaris_food_safety
+#. odoo-python
+#: code:addons/myndaris_food_safety/models/food_reception.py:0
+msgid ""
+"There is a problem with %(goods)s: %(problem)s. Write the corrective action:"
+" what you did about it, or why you rejected the goods."
+msgstr ""
+
+#. module: myndaris_food_safety
+#. odoo-javascript
+#: code:addons/myndaris_food_safety/static/src/board/board.xml:0
+msgid "There is no equipment to check in these premises."
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model_terms:ir.actions.act_window,help:myndaris_food_safety.action_food_incident
+msgid ""
+"They are created automatically when a temperature is out of range or the "
+"goods arrive in bad condition. You can also write them by hand."
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model_terms:ir.ui.view,arch_db:myndaris_food_safety.allergen_page
+msgid "They contain, or may contain traces of:"
+msgstr ""
+
+#. module: myndaris_food_safety
+#. odoo-python
+#: code:addons/myndaris_food_safety/models/food_equipment.py:0
+msgid ""
+"This equipment already has readings. Archive it and create a new one in the "
+"other premises."
+msgstr ""
+
+#. module: myndaris_food_safety
+#. odoo-python
+#: code:addons/myndaris_food_safety/models/food_incident.py:0
+msgid ""
+"This incident comes from a record that still shows a problem. Correct that "
+"record first, or write the corrective action and close the incident."
+msgstr ""
+
+#. module: myndaris_food_safety
+#. odoo-python
+#: code:addons/myndaris_food_safety/wizard/food_report.py:0
+msgid "This month has not started yet."
+msgstr ""
+
+#. module: myndaris_food_safety
+#. odoo-python
+#: code:addons/myndaris_food_safety/models/food_task.py:0
+msgid ""
+"This task already has records. Archive it and create a new one in the other "
+"premises."
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_site__thu
+msgid "Thu"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.model.fields.selection,name:myndaris_food_safety.selection__myndaris_food_equipment__weekday__3
+#: model:ir.model.fields.selection,name:myndaris_food_safety.selection__myndaris_food_schedule_mixin__weekday__3
+#: model:ir.model.fields.selection,name:myndaris_food_safety.selection__myndaris_food_task__weekday__3
+msgid "Thursday"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model_terms:ir.actions.act_window,help:myndaris_food_safety.action_food_dish
+msgid ""
+"Tick its allergens and mark it as checked. You can print a chart for the "
+"kitchen and publish a page with a QR code for your customers."
+msgstr ""
+
+#. module: myndaris_food_safety
+#. odoo-javascript
+#: code:addons/myndaris_food_safety/static/src/board/board.xml:0
+msgid "Tick what is done and register it all at once."
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_site__tz
+msgid "Time zone"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_equipment__times_per_day
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_schedule_mixin__times_per_day
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_task__times_per_day
+msgid "Times a day"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model_terms:ir.ui.view,arch_db:myndaris_food_safety.report_allergen_chart
+#: model_terms:ir.ui.view,arch_db:myndaris_food_safety.view_food_dish_form
+#: model_terms:ir.ui.view,arch_db:myndaris_food_safety.view_food_dish_kanban
+#: model_terms:ir.ui.view,arch_db:myndaris_food_safety.view_food_dish_search
+msgid "To check"
+msgstr ""
+
+#. module: myndaris_food_safety
+#. odoo-python
+#: code:addons/myndaris_food_safety/models/food_record_mixin.py:0
+msgid ""
+"To correct a saved record, write the reason. The previous value is kept in "
+"the list of corrections."
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.actions.client,name:myndaris_food_safety.action_food_board
+#: model:ir.ui.menu,name:myndaris_food_safety.menu_food_today
+msgid "Today"
+msgstr ""
+
+#. module: myndaris_food_safety
+#. odoo-javascript
+#: code:addons/myndaris_food_safety/static/src/board/board.xml:0
+msgid ""
+"Today the premises are closed: nothing is pending. You can still register "
+"what you need."
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:myndaris.food.area,name:myndaris_food_safety.area_toilets
+msgid "Toilets and changing room"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:myndaris.food.task,name:myndaris_food_safety.task_toilets
+msgid "Toilets, basins and floor; refill soap and paper"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model_terms:ir.ui.view,arch_db:myndaris_food_safety.view_food_dish_form
+msgid "Traces"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_site__tue
+msgid "Tue"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.model.fields.selection,name:myndaris_food_safety.selection__myndaris_food_equipment__weekday__1
+#: model:ir.model.fields.selection,name:myndaris_food_safety.selection__myndaris_food_schedule_mixin__weekday__1
+#: model:ir.model.fields.selection,name:myndaris_food_safety.selection__myndaris_food_task__weekday__1
+msgid "Tuesday"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.model.fields,help:myndaris_food_safety.field_myndaris_food_dish__is_checked
+msgid ""
+"Turn it on when somebody has checked the recipe and the labels of the "
+"ingredients. Only the checked dishes are shown to the customers."
+msgstr ""
+
+#. module: myndaris_food_safety
+#. odoo-python
+#: code:addons/myndaris_food_safety/models/food_site.py:0
+msgid "Turn on the public allergen page before printing its QR code."
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_correction__res_model
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_equipment__equipment_type
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_reading__equipment_type
+#: model_terms:ir.ui.view,arch_db:myndaris_food_safety.view_food_correction_search
+#: model_terms:ir.ui.view,arch_db:myndaris_food_safety.view_food_equipment_search
+msgid "Type"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_reception__goods_type_id
+#: model_terms:ir.ui.view,arch_db:myndaris_food_safety.view_food_reception_search
+msgid "Type of goods"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.model.fields,help:myndaris_food_safety.field_myndaris_food_incident__activity_exception_decoration
+#: model:ir.model.fields,help:myndaris_food_safety.field_myndaris_food_site__activity_exception_decoration
+msgid "Type of the exception activity on record."
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_equipment__unit
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_goods_type__unit
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_reading__unit
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_reception__unit
+msgid "Unit"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.model.fields,help:myndaris_food_safety.field_myndaris_food_site__day_end
+msgid ""
+"Until this time, what is registered after midnight still counts for the day "
+"before. If you close late at night, write for example 05:00."
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:myndaris.food.equipment,instructions:myndaris_food_safety.equipment_oil
+msgid ""
+"Use a tester or test strips for polar compounds. Follow the instructions of "
+"the maker."
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model_terms:ir.ui.view,arch_db:myndaris_food_safety.report_food_month_body
+#: model_terms:ir.ui.view,arch_db:myndaris_food_safety.view_food_reception_list
+#: model_terms:ir.ui.view,arch_db:myndaris_food_safety.view_food_reception_search
+msgid "Use-by date"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_reception__expiry_date
+msgid "Use-by or best-before date"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:res.groups,name:myndaris_food_safety.group_food_user
+msgid "User"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model_terms:ir.ui.view,arch_db:myndaris_food_safety.view_food_cleaning_search
+#: model_terms:ir.ui.view,arch_db:myndaris_food_safety.view_food_incident_search
+#: model_terms:ir.ui.view,arch_db:myndaris_food_safety.view_food_reading_search
+#: model_terms:ir.ui.view,arch_db:myndaris_food_safety.view_food_reception_search
+msgid "Valid records"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_reading__value
+#: model_terms:ir.ui.view,arch_db:myndaris_food_safety.view_food_reading_form
+msgid "Value"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:myndaris.food.task,name:myndaris_food_safety.task_walls
+msgid "Walls, doors and tiles"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model_terms:ir.ui.view,arch_db:myndaris_food_safety.allergen_page
+msgid ""
+"We are preparing this information. Please ask our staff about the allergens "
+"of our dishes."
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_site__website_id
+msgid "Website"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_dish__website_message_ids
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_incident__website_message_ids
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_site__website_message_ids
+msgid "Website Messages"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.model.fields,help:myndaris_food_safety.field_myndaris_food_dish__website_message_ids
+#: model:ir.model.fields,help:myndaris_food_safety.field_myndaris_food_incident__website_message_ids
+#: model:ir.model.fields,help:myndaris_food_safety.field_myndaris_food_site__website_message_ids
+msgid "Website communication history"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_site__wed
+msgid "Wed"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.model.fields.selection,name:myndaris_food_safety.selection__myndaris_food_equipment__weekday__2
+#: model:ir.model.fields.selection,name:myndaris_food_safety.selection__myndaris_food_schedule_mixin__weekday__2
+#: model:ir.model.fields.selection,name:myndaris_food_safety.selection__myndaris_food_task__weekday__2
+msgid "Wednesday"
+msgstr ""
+
+#. module: myndaris_food_safety
+#. odoo-javascript
+#: code:addons/myndaris_food_safety/static/src/board/board.xml:0
+msgid "What did you do about it?"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_incident__name
+#: model_terms:ir.ui.view,arch_db:myndaris_food_safety.report_food_month_body
+msgid "What happened"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.model.fields,help:myndaris_food_safety.field_myndaris_food_incident__corrective_action
+#: model_terms:ir.ui.view,arch_db:myndaris_food_safety.view_food_incident_form
+msgid ""
+"What was done with the food, with the equipment, and to prevent it from "
+"happening again."
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.model.fields,help:myndaris_food_safety.field_myndaris_food_reception__corrective_action
+msgid "What you did about the problem, or why you rejected the goods."
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.model.fields,help:myndaris_food_safety.field_myndaris_food_reading__corrective_action
+msgid ""
+"What you did about the value out of range: with the food and with the "
+"equipment."
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model_terms:ir.ui.view,arch_db:myndaris_food_safety.view_food_incident_form
+msgid "What you saw, which food was affected and since when."
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:myndaris.food.allergen,description:myndaris_food_safety.allergen_gluten
+msgid ""
+"Wheat, rye, barley, oats, spelt, khorasan wheat and products made from them"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_equipment__frequency_text
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_schedule_mixin__frequency_text
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_task__frequency_text
+msgid "When"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model_terms:ir.actions.act_window,help:myndaris_food_safety.action_food_correction
+msgid ""
+"When somebody corrects a record, the previous value, the reason, the person "
+"and the time are kept here. Nobody can change or delete this list."
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model_terms:ir.ui.view,arch_db:myndaris_food_safety.view_food_equipment_form
+msgid "When to check it"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model_terms:ir.ui.view,arch_db:myndaris_food_safety.allergen_sites
+msgid "Where are you going to eat?"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.model.fields,help:myndaris_food_safety.field_myndaris_food_staff__site_ids
+msgid "Where this person works. Leave it empty for all the premises."
+msgstr ""
+
+#. module: myndaris_food_safety
+#. odoo-javascript
+#: code:addons/myndaris_food_safety/static/src/board/board.xml:0
+msgid "Who is filling this in?"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_reception__has_problem
+#: model_terms:ir.ui.view,arch_db:myndaris_food_safety.view_food_reception_search
+msgid "With a problem"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model_terms:ir.actions.act_window,help:myndaris_food_safety.action_food_staff
+msgid ""
+"With one shared phone or tablet, each person chooses their name on the Today"
+" screen. They do not need their own Odoo user."
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model_terms:ir.ui.view,arch_db:myndaris_food_safety.allergen_page
+msgid "Without any of the"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:myndaris.food.task,name:myndaris_food_safety.task_worktops
+msgid "Worktops and chopping boards"
+msgstr ""
+
+#. module: myndaris_food_safety
+#. odoo-javascript
+#: code:addons/myndaris_food_safety/static/src/board/board.xml:0
+msgid "Write a number, for example 3.5"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model_terms:ir.ui.view,arch_db:myndaris_food_safety.view_food_reading_form
+#: model_terms:ir.ui.view,arch_db:myndaris_food_safety.view_food_reception_form
+msgid "Write it here"
+msgstr ""
+
+#. module: myndaris_food_safety
+#. odoo-python
+#: code:addons/myndaris_food_safety/models/food_incident.py:0
+msgid "Write the corrective action before closing the incident."
+msgstr ""
+
+#. module: myndaris_food_safety
+#. odoo-javascript
+#: code:addons/myndaris_food_safety/static/src/board/board.xml:0
+msgid "Write the corrective action to save this temperature."
+msgstr ""
+
+#. module: myndaris_food_safety
+#. odoo-python
+#: code:addons/myndaris_food_safety/models/food_reading.py:0
+msgid "Write the value that you have measured. If it is zero, write 0."
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model_terms:ir.actions.act_window,help:myndaris_food_safety.action_food_task
+msgid ""
+"Write what is cleaned, in which area, with which product and how often. It "
+"will appear on the Today screen on its day."
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.model.fields.selection,name:myndaris_food_safety.selection__myndaris_food_reception__labelling__bad
+#: model:ir.model.fields.selection,name:myndaris_food_safety.selection__myndaris_food_reception__packaging__bad
+msgid "Wrong"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.model.fields,field_description:myndaris_food_safety.field_myndaris_food_report__year
+msgid "Year"
+msgstr ""
+
+#. module: myndaris_food_safety
+#. odoo-python
+#: code:addons/myndaris_food_safety/models/food_reception.py:0
+#: code:addons/myndaris_food_safety/models/food_record_mixin.py:0
+msgid "Yes"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model_terms:ir.ui.view,arch_db:myndaris_food_safety.allergen_page
+msgid "allergens as an ingredient."
+msgstr ""
+
+#. module: myndaris_food_safety
+#. odoo-python
+#: code:addons/myndaris_food_safety/models/food_reception.py:0
+msgid "date already passed"
+msgstr ""
+
+#. module: myndaris_food_safety
+#. odoo-javascript
+#: code:addons/myndaris_food_safety/static/src/board/board.xml:0
+msgid "done"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model_terms:ir.ui.view,arch_db:myndaris_food_safety.view_food_reception_form
+msgid "e.g. 12 kg"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model_terms:ir.ui.view,arch_db:myndaris_food_safety.view_food_reception_form
+msgid "e.g. Chicken breasts"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model_terms:ir.ui.view,arch_db:myndaris_food_safety.view_food_task_form
+msgid "e.g. Clean the slicing machine"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model_terms:ir.ui.view,arch_db:myndaris_food_safety.view_food_task_form
+msgid "e.g. Disinfectant, 20 ml per litre"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model_terms:ir.ui.view,arch_db:myndaris_food_safety.view_food_reading_form
+msgid "e.g. I moved the food to another fridge and called the technician."
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model_terms:ir.ui.view,arch_db:myndaris_food_safety.view_food_reception_form
+msgid "e.g. I read the wrong batch"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model_terms:ir.ui.view,arch_db:myndaris_food_safety.view_food_reception_form
+msgid "e.g. I returned the box to the driver and asked for a new one."
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model_terms:ir.ui.view,arch_db:myndaris_food_safety.view_food_cleaning_form
+msgid "e.g. I ticked the wrong task"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model_terms:ir.ui.view,arch_db:myndaris_food_safety.view_food_reading_form
+msgid "e.g. I typed 40 instead of 4.0"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model_terms:ir.ui.view,arch_db:myndaris_food_safety.view_food_incident_form
+msgid "e.g. It was the same incident twice"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model_terms:ir.ui.view,arch_db:myndaris_food_safety.view_food_equipment_form
+msgid "e.g. Leave the thermometer inside, away from the door."
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model_terms:ir.ui.view,arch_db:myndaris_food_safety.view_food_site_form
+msgid "e.g. Restaurant, main street"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model_terms:ir.ui.view,arch_db:myndaris_food_safety.view_food_dish_form
+msgid "e.g. Seafood paella"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model_terms:ir.ui.view,arch_db:myndaris_food_safety.view_food_site_form
+msgid "e.g. Summer holidays"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model_terms:ir.ui.view,arch_db:myndaris_food_safety.view_food_incident_form
+msgid "e.g. The cold room was open all night"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model_terms:ir.ui.view,arch_db:myndaris_food_safety.view_food_equipment_form
+msgid "e.g. Vegetable fridge"
+msgstr ""
+
+#. module: myndaris_food_safety
+#. odoo-python
+#: code:addons/myndaris_food_safety/models/food_reception.py:0
+msgid "goods rejected"
+msgstr ""
+
+#. module: myndaris_food_safety
+#. odoo-javascript
+#: code:addons/myndaris_food_safety/static/src/board/board.xml:0
+msgid "left"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.actions.report,print_report_name:myndaris_food_safety.action_report_food_month
+msgid "object._get_report_file_name()"
+msgstr ""
+
+#. module: myndaris_food_safety
+#. odoo-javascript
+#: code:addons/myndaris_food_safety/static/src/board/board.xml:0
+msgid "of"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model_terms:ir.ui.view,arch_db:myndaris_food_safety.view_food_site_kanban
+msgid "open incidents"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model_terms:ir.ui.view,arch_db:myndaris_food_safety.view_food_site_kanban
+msgid "pending today"
+msgstr ""
+
+#. module: myndaris_food_safety
+#. odoo-python
+#: code:addons/myndaris_food_safety/models/food_reading.py:0
+msgid "registered by mistake"
+msgstr ""
+
+#. module: myndaris_food_safety
+#. odoo-javascript
+#: code:addons/myndaris_food_safety/static/src/board/board.xml:0
+msgid "today"
+msgstr ""
+
+#. module: myndaris_food_safety
+#. odoo-python
+#: code:addons/myndaris_food_safety/models/food_reception.py:0
+msgid "wrong labelling"
+msgstr ""
+
+#. module: myndaris_food_safety
+#. odoo-python
+#: code:addons/myndaris_food_safety/models/food_reception.py:0
+msgid "wrong packaging"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.model.fields.selection,name:myndaris_food_safety.selection__myndaris_food_equipment__unit__c
+#: model:ir.model.fields.selection,name:myndaris_food_safety.selection__myndaris_food_goods_type__unit__c
+#: model:ir.model.fields.selection,name:myndaris_food_safety.selection__myndaris_food_reading__unit__c
+#: model:ir.model.fields.selection,name:myndaris_food_safety.selection__myndaris_food_reception__unit__c
+msgid "°C"
+msgstr ""
+
+#. module: myndaris_food_safety
+#: model:ir.model.fields.selection,name:myndaris_food_safety.selection__myndaris_food_equipment__unit__f
+#: model:ir.model.fields.selection,name:myndaris_food_safety.selection__myndaris_food_goods_type__unit__f
+#: model:ir.model.fields.selection,name:myndaris_food_safety.selection__myndaris_food_reading__unit__f
+#: model:ir.model.fields.selection,name:myndaris_food_safety.selection__myndaris_food_reception__unit__f
+msgid "°F"
+msgstr ""

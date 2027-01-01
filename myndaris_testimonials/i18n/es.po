@@ -1,0 +1,2639 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* myndaris_testimonials
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0-20261203\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2027-01-01 02:16+0000\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"Language: es\n"
+
+#. module: myndaris_testimonials
+#. odoo-python
+#: code:addons/myndaris_testimonials/wizard/testimonial_ask.py:0
+msgid "%(name)s: was already asked on %(date)s. You can ask again after %(days)s days"
+msgstr "%(name)s: ya se le pidió el %(date)s. Puedes volver a pedírselo pasados %(days)s días"
+
+#. module: myndaris_testimonials
+#. odoo-python
+#: code:addons/myndaris_testimonials/wizard/testimonial_ask.py:0
+msgid "%s has no website in Odoo, so its testimonials could not be shown anywhere."
+msgstr "%s no tiene sitio web en Odoo, así que sus testimonios no se podrían mostrar en ninguna parte."
+
+#. module: myndaris_testimonials
+#. odoo-python
+#: code:addons/myndaris_testimonials/models/testimonial.py:0
+msgid "%s has not allowed publishing this testimonial."
+msgstr "%s no ha permitido publicar este testimonio."
+
+#. module: myndaris_testimonials
+#. odoo-python
+#: code:addons/myndaris_testimonials/wizard/testimonial_ask.py:0
+msgid "%s: does not want to be asked for testimonials"
+msgstr "%s: no quiere que le pidan testimonios"
+
+#. module: myndaris_testimonials
+#. odoo-python
+#: code:addons/myndaris_testimonials/wizard/testimonial_ask.py:0
+msgid "%s: has no valid email address"
+msgstr "%s: no tiene un correo válido"
+
+#. module: myndaris_testimonials
+#: model_terms:ir.ui.view,arch_db:myndaris_testimonials.testimonials_block
+msgid "(testimonials with stars:"
+msgstr "(testimonios con estrellas:"
+
+#. module: myndaris_testimonials
+#: model_terms:ir.ui.view,arch_db:myndaris_testimonials.testimonial_ask_view_form
+msgid ". Without your confirmation, their testimonials will not have the label \"Verified customer\". The law forbids using it without checking."
+msgstr ". Sin tu confirmación, sus testimonios no llevarán la etiqueta «Cliente verificado». La ley prohíbe usarla sin comprobarlo."
+
+#. module: myndaris_testimonials
+#: model_terms:ir.ui.view,arch_db:myndaris_testimonials.testimonial_status
+msgid ". You can change it, and we will review it again."
+msgstr ". Puedes cambiarlo y lo revisaremos de nuevo."
+
+#. module: myndaris_testimonials
+#: model:ir.model.fields.selection,name:myndaris_testimonials.selection__myndaris_testimonial__rating__1
+msgid "1 star"
+msgstr "1 estrella"
+
+#. module: myndaris_testimonials
+#: model:ir.model.fields.selection,name:myndaris_testimonials.selection__myndaris_testimonial__rating__2
+msgid "2 stars"
+msgstr "2 estrellas"
+
+#. module: myndaris_testimonials
+#: model:ir.model.fields.selection,name:myndaris_testimonials.selection__myndaris_testimonial__rating__3
+msgid "3 stars"
+msgstr "3 estrellas"
+
+#. module: myndaris_testimonials
+#: model:ir.model.fields.selection,name:myndaris_testimonials.selection__myndaris_testimonial__rating__4
+msgid "4 stars"
+msgstr "4 estrellas"
+
+#. module: myndaris_testimonials
+#: model:ir.model.fields.selection,name:myndaris_testimonials.selection__myndaris_testimonial__rating__5
+msgid "5 stars"
+msgstr "5 estrellas"
+
+#. module: myndaris_testimonials
+#: model:mail.template,body_html:myndaris_testimonials.mail_template_testimonial_ask
+msgid ""
+"<div style=\"margin: 0px; padding: 24px 12px; background-color: #F3F5F4; font-family: Arial, Helvetica, sans-serif;\">\n"
+"    <table role=\"presentation\" align=\"center\" cellpadding=\"0\" cellspacing=\"0\" style=\"width: 100%; max-width: 560px; margin: 0px auto; background-color: #FFFFFF; border-radius: 8px;\">\n"
+"        <tr>\n"
+"            <td style=\"padding: 28px 32px; font-size: 15px; line-height: 1.6; color: #2B2B2B;\">\n"
+"                <p style=\"margin: 0px 0px 20px 0px; padding: 0px 0px 14px 0px; border-bottom: 1px solid #E1E6E4; font-size: 14px; font-weight: bold;\" t-out=\"object.company_id.name or ''\">Green Garden Studio</p>\n"
+"                <p style=\"margin: 0px 0px 14px 0px;\">Hello<t t-if=\"object.partner_id.name\">, <t t-out=\"object.partner_id.name\">Jane Doe</t></t>:</p>\n"
+"                <div t-out=\"object._get_message_html()\">Thank you for trusting us. Would you tell us in a few words how it went?</div>\n"
+"                <p style=\"margin: 22px 0px 24px 0px;\">\n"
+"                    <a t-att-href=\"object._get_private_link()\" t-attf-style=\"display: inline-block; padding: 13px 26px; border-radius: 6px; font-size: 16px; font-weight: bold; text-decoration: none; background-color: {{ object.company_id.email_secondary_color or '#1F6F50' }}; color: {{ object.company_id.email_primary_color or '#FFFFFF' }};\">Write my testimonial</a>\n"
+"                </p>\n"
+"                <p style=\"margin: 0px 0px 10px 0px; font-size: 13px; color: #5B6663;\">You decide if we can publish it. Keep this email: with its button you can also change or withdraw your testimonial at any time. The link is only for you.</p>\n"
+"                <p style=\"margin: 0px 0px 10px 0px; font-size: 13px; color: #5B6663;\">Do you prefer not to answer? You do not have to do anything. <a t-att-href=\"object._get_private_link(decline=1)\" style=\"color: #1F6F50;\">Do not ask me again</a>.</p>\n"
+"            </td>\n"
+"        </tr>\n"
+"    </table>\n"
+"</div>\n"
+"        "
+msgstr ""
+"<div style=\"margin: 0px; padding: 24px 12px; background-color: #F3F5F4; font-family: Arial, Helvetica, sans-serif;\">\n"
+"    <table role=\"presentation\" align=\"center\" cellpadding=\"0\" cellspacing=\"0\" style=\"width: 100%; max-width: 560px; margin: 0px auto; background-color: #FFFFFF; border-radius: 8px;\">\n"
+"        <tr>\n"
+"            <td style=\"padding: 28px 32px; font-size: 15px; line-height: 1.6; color: #2B2B2B;\">\n"
+"                <p style=\"margin: 0px 0px 20px 0px; padding: 0px 0px 14px 0px; border-bottom: 1px solid #E1E6E4; font-size: 14px; font-weight: bold;\" t-out=\"object.company_id.name or ''\">Green Garden Studio</p>\n"
+"                <p style=\"margin: 0px 0px 14px 0px;\">Hola<t t-if=\"object.partner_id.name\">, <t t-out=\"object.partner_id.name\">Jane Doe</t></t>:</p>\n"
+"                <div t-out=\"object._get_message_html()\">Gracias por confiar en nosotros. ¿Nos cuentas en pocas palabras qué tal fue?</div>\n"
+"                <p style=\"margin: 22px 0px 24px 0px;\">\n"
+"                    <a t-att-href=\"object._get_private_link()\" t-attf-style=\"display: inline-block; padding: 13px 26px; border-radius: 6px; font-size: 16px; font-weight: bold; text-decoration: none; background-color: {{ object.company_id.email_secondary_color or '#1F6F50' }}; color: {{ object.company_id.email_primary_color or '#FFFFFF' }};\">Escribir mi testimonio</a>\n"
+"                </p>\n"
+"                <p style=\"margin: 0px 0px 10px 0px; font-size: 13px; color: #5B6663;\">Tú decides si podemos publicarlo. Guarda este correo: con su botón también puedes cambiar o retirar tu testimonio cuando quieras. El enlace es solo para ti.</p>\n"
+"                <p style=\"margin: 0px 0px 10px 0px; font-size: 13px; color: #5B6663;\">¿Prefieres no contestar? No tienes que hacer nada. <a t-att-href=\"object._get_private_link(decline=1)\" style=\"color: #1F6F50;\">No volver a preguntarme</a>.</p>\n"
+"            </td>\n"
+"        </tr>\n"
+"    </table>\n"
+"</div>\n"
+"        "
+
+#. module: myndaris_testimonials
+#: model:mail.template,body_html:myndaris_testimonials.mail_template_testimonial_reminder
+msgid ""
+"<div style=\"margin: 0px; padding: 24px 12px; background-color: #F3F5F4; font-family: Arial, Helvetica, sans-serif;\">\n"
+"    <table role=\"presentation\" align=\"center\" cellpadding=\"0\" cellspacing=\"0\" style=\"width: 100%; max-width: 560px; margin: 0px auto; background-color: #FFFFFF; border-radius: 8px;\">\n"
+"        <tr>\n"
+"            <td style=\"padding: 28px 32px; font-size: 15px; line-height: 1.6; color: #2B2B2B;\">\n"
+"                <p style=\"margin: 0px 0px 20px 0px; padding: 0px 0px 14px 0px; border-bottom: 1px solid #E1E6E4; font-size: 14px; font-weight: bold;\" t-out=\"object.company_id.name or ''\">Green Garden Studio</p>\n"
+"                <p style=\"margin: 0px 0px 14px 0px;\">Hello<t t-if=\"object.partner_id.name\">, <t t-out=\"object.partner_id.name\">Jane Doe</t></t>:</p>\n"
+"                <p style=\"margin: 0px 0px 14px 0px;\">A few days ago we asked for your opinion. If you have two minutes, we would love to read it. If not, do not worry: this is the only reminder.</p>\n"
+"                <p style=\"margin: 22px 0px 24px 0px;\">\n"
+"                    <a t-att-href=\"object._get_private_link()\" t-attf-style=\"display: inline-block; padding: 13px 26px; border-radius: 6px; font-size: 16px; font-weight: bold; text-decoration: none; background-color: {{ object.company_id.email_secondary_color or '#1F6F50' }}; color: {{ object.company_id.email_primary_color or '#FFFFFF' }};\">Write my testimonial</a>\n"
+"                </p>\n"
+"                <p style=\"margin: 0px 0px 10px 0px; font-size: 13px; color: #5B6663;\">You decide if we can publish it. Keep this email: with its button you can also change or withdraw your testimonial at any time. The link is only for you.</p>\n"
+"                <p style=\"margin: 0px 0px 10px 0px; font-size: 13px; color: #5B6663;\"><a t-att-href=\"object._get_private_link(decline=1)\" style=\"color: #1F6F50;\">Do not ask me again</a></p>\n"
+"            </td>\n"
+"        </tr>\n"
+"    </table>\n"
+"</div>\n"
+"        "
+msgstr ""
+"<div style=\"margin: 0px; padding: 24px 12px; background-color: #F3F5F4; font-family: Arial, Helvetica, sans-serif;\">\n"
+"    <table role=\"presentation\" align=\"center\" cellpadding=\"0\" cellspacing=\"0\" style=\"width: 100%; max-width: 560px; margin: 0px auto; background-color: #FFFFFF; border-radius: 8px;\">\n"
+"        <tr>\n"
+"            <td style=\"padding: 28px 32px; font-size: 15px; line-height: 1.6; color: #2B2B2B;\">\n"
+"                <p style=\"margin: 0px 0px 20px 0px; padding: 0px 0px 14px 0px; border-bottom: 1px solid #E1E6E4; font-size: 14px; font-weight: bold;\" t-out=\"object.company_id.name or ''\">Green Garden Studio</p>\n"
+"                <p style=\"margin: 0px 0px 14px 0px;\">Hola<t t-if=\"object.partner_id.name\">, <t t-out=\"object.partner_id.name\">Jane Doe</t></t>:</p>\n"
+"                <p style=\"margin: 0px 0px 14px 0px;\">Hace unos días te pedimos tu opinión. Si tienes dos minutos, nos encantará leerla. Si no, no te preocupes: este es el único recordatorio.</p>\n"
+"                <p style=\"margin: 22px 0px 24px 0px;\">\n"
+"                    <a t-att-href=\"object._get_private_link()\" t-attf-style=\"display: inline-block; padding: 13px 26px; border-radius: 6px; font-size: 16px; font-weight: bold; text-decoration: none; background-color: {{ object.company_id.email_secondary_color or '#1F6F50' }}; color: {{ object.company_id.email_primary_color or '#FFFFFF' }};\">Escribir mi testimonio</a>\n"
+"                </p>\n"
+"                <p style=\"margin: 0px 0px 10px 0px; font-size: 13px; color: #5B6663;\">Tú decides si podemos publicarlo. Guarda este correo: con su botón también puedes cambiar o retirar tu testimonio cuando quieras. El enlace es solo para ti.</p>\n"
+"                <p style=\"margin: 0px 0px 10px 0px; font-size: 13px; color: #5B6663;\"><a t-att-href=\"object._get_private_link(decline=1)\" style=\"color: #1F6F50;\">No volver a preguntarme</a></p>\n"
+"            </td>\n"
+"        </tr>\n"
+"    </table>\n"
+"</div>\n"
+"        "
+
+#. module: myndaris_testimonials
+#: model:mail.template,body_html:myndaris_testimonials.mail_template_testimonial_withdrawn
+msgid ""
+"<div style=\"margin: 0px; padding: 24px 12px; background-color: #F3F5F4; font-family: Arial, Helvetica, sans-serif;\">\n"
+"    <table role=\"presentation\" align=\"center\" cellpadding=\"0\" cellspacing=\"0\" style=\"width: 100%; max-width: 560px; margin: 0px auto; background-color: #FFFFFF; border-radius: 8px;\">\n"
+"        <tr>\n"
+"            <td style=\"padding: 28px 32px; font-size: 15px; line-height: 1.6; color: #2B2B2B;\">\n"
+"                <p style=\"margin: 0px 0px 20px 0px; padding: 0px 0px 14px 0px; border-bottom: 1px solid #E1E6E4; font-size: 14px; font-weight: bold;\" t-out=\"object.company_id.name or ''\">Green Garden Studio</p>\n"
+"                <p style=\"margin: 0px 0px 14px 0px;\">Hello<t t-if=\"object.partner_id.name\">, <t t-out=\"object.partner_id.name\">Jane Doe</t></t>:</p>\n"
+"                <p style=\"margin: 0px 0px 14px 0px;\">We have withdrawn your testimonial, because we understand that you asked us to. We have deleted your text, your name and your photo.</p>\n"
+"                <p style=\"margin: 0px 0px 14px 0px;\">If you did not ask for it, or if you change your mind, you can write it again.</p>\n"
+"                <p style=\"margin: 22px 0px 24px 0px;\">\n"
+"                    <a t-att-href=\"object._get_private_link()\" t-attf-style=\"display: inline-block; padding: 13px 26px; border-radius: 6px; font-size: 16px; font-weight: bold; text-decoration: none; background-color: {{ object.company_id.email_secondary_color or '#1F6F50' }}; color: {{ object.company_id.email_primary_color or '#FFFFFF' }};\">Write it again</a>\n"
+"                </p>\n"
+"                <p style=\"margin: 0px 0px 10px 0px; font-size: 13px; color: #5B6663;\">The link is only for you.</p>\n"
+"            </td>\n"
+"        </tr>\n"
+"    </table>\n"
+"</div>\n"
+"        "
+msgstr ""
+"<div style=\"margin: 0px; padding: 24px 12px; background-color: #F3F5F4; font-family: Arial, Helvetica, sans-serif;\">\n"
+"    <table role=\"presentation\" align=\"center\" cellpadding=\"0\" cellspacing=\"0\" style=\"width: 100%; max-width: 560px; margin: 0px auto; background-color: #FFFFFF; border-radius: 8px;\">\n"
+"        <tr>\n"
+"            <td style=\"padding: 28px 32px; font-size: 15px; line-height: 1.6; color: #2B2B2B;\">\n"
+"                <p style=\"margin: 0px 0px 20px 0px; padding: 0px 0px 14px 0px; border-bottom: 1px solid #E1E6E4; font-size: 14px; font-weight: bold;\" t-out=\"object.company_id.name or ''\">Green Garden Studio</p>\n"
+"                <p style=\"margin: 0px 0px 14px 0px;\">Hola<t t-if=\"object.partner_id.name\">, <t t-out=\"object.partner_id.name\">Jane Doe</t></t>:</p>\n"
+"                <p style=\"margin: 0px 0px 14px 0px;\">Hemos retirado tu testimonio, porque entendemos que nos lo pediste. Hemos borrado tu texto, tu nombre y tu foto.</p>\n"
+"                <p style=\"margin: 0px 0px 14px 0px;\">Si no lo pediste, o si cambias de idea, puedes volver a escribirlo.</p>\n"
+"                <p style=\"margin: 22px 0px 24px 0px;\">\n"
+"                    <a t-att-href=\"object._get_private_link()\" t-attf-style=\"display: inline-block; padding: 13px 26px; border-radius: 6px; font-size: 16px; font-weight: bold; text-decoration: none; background-color: {{ object.company_id.email_secondary_color or '#1F6F50' }}; color: {{ object.company_id.email_primary_color or '#FFFFFF' }};\">Volver a escribirlo</a>\n"
+"                </p>\n"
+"                <p style=\"margin: 0px 0px 10px 0px; font-size: 13px; color: #5B6663;\">El enlace es solo para ti.</p>\n"
+"            </td>\n"
+"        </tr>\n"
+"    </table>\n"
+"</div>\n"
+"        "
+
+#. module: myndaris_testimonials
+#: model_terms:ir.ui.view,arch_db:myndaris_testimonials.testimonials_summary
+msgid "<i class=\"o_myndaris_testimonials_icon o_myndaris_testimonials_icon_star ms-1\" aria-hidden=\"true\"/><span class=\"visually-hidden\">stars</span>"
+msgstr "<i class=\"o_myndaris_testimonials_icon o_myndaris_testimonials_icon_star ms-1\" aria-hidden=\"true\"/><span class=\"visually-hidden\">estrellas</span>"
+
+#. module: myndaris_testimonials
+#: model_terms:ir.ui.view,arch_db:myndaris_testimonials.testimonials_filters
+msgid "<i class=\"o_myndaris_testimonials_icon o_myndaris_testimonials_icon_star mx-1\" aria-hidden=\"true\"/><span aria-hidden=\"true\">×</span><span class=\"visually-hidden\">stars. Remove the filter</span>"
+msgstr "<i class=\"o_myndaris_testimonials_icon o_myndaris_testimonials_icon_star mx-1\" aria-hidden=\"true\"/><span aria-hidden=\"true\">×</span><span class=\"visually-hidden\">estrellas. Quitar el filtro</span>"
+
+#. module: myndaris_testimonials
+#: model_terms:ir.ui.view,arch_db:myndaris_testimonials.testimonial_author
+msgid "<i class=\"o_myndaris_testimonials_icon o_myndaris_testimonials_icon_verified me-1\" aria-hidden=\"true\"/>Verified customer"
+msgstr "<i class=\"o_myndaris_testimonials_icon o_myndaris_testimonials_icon_verified me-1\" aria-hidden=\"true\"/>Cliente verificado"
+
+#. module: myndaris_testimonials
+#: model_terms:ir.ui.view,arch_db:myndaris_testimonials.testimonial_view_form
+msgid "<span class=\"badge text-bg-success\" invisible=\"not is_verified or is_erased\">Verified customer</span>"
+msgstr "<span class=\"badge text-bg-success\" invisible=\"not is_verified or is_erased\">Cliente verificado</span>"
+
+#. module: myndaris_testimonials
+#: model_terms:ir.ui.view,arch_db:myndaris_testimonials.testimonial_view_kanban
+msgid ""
+"<span class=\"badge text-bg-success\" invisible=\"not is_verified or state == 'withdrawn'\">Verified customer</span>\n"
+"                            <span class=\"badge text-bg-warning\" invisible=\"can_publish or state == 'withdrawn'\">Private</span>"
+msgstr ""
+"<span class=\"badge text-bg-success\" invisible=\"not is_verified or state == 'withdrawn'\">Cliente verificado</span>\n"
+"                            <span class=\"badge text-bg-warning\" invisible=\"can_publish or state == 'withdrawn'\">Privado</span>"
+
+#. module: myndaris_testimonials
+#: model_terms:ir.ui.view,arch_db:myndaris_testimonials.s_myndaris_testimonials
+msgid "<span class=\"o_myndaris_testimonial_photo\">A</span>"
+msgstr "<span class=\"o_myndaris_testimonial_photo\">A</span>"
+
+#. module: myndaris_testimonials
+#: model_terms:ir.ui.view,arch_db:myndaris_testimonials.s_myndaris_testimonials
+msgid "<span class=\"o_myndaris_testimonial_photo\">B</span>"
+msgstr "<span class=\"o_myndaris_testimonial_photo\">B</span>"
+
+#. module: myndaris_testimonials
+#: model_terms:ir.ui.view,arch_db:myndaris_testimonials.s_myndaris_testimonials
+msgid "<span class=\"o_myndaris_testimonial_photo\">C</span>"
+msgstr "<span class=\"o_myndaris_testimonial_photo\">C</span>"
+
+#. module: myndaris_testimonials
+#: model_terms:ir.ui.view,arch_db:myndaris_testimonials.testimonial_request_view_form
+msgid "<span class=\"o_stat_text\">Document</span>"
+msgstr "<span class=\"o_stat_text\">Documento</span>"
+
+#. module: myndaris_testimonials
+#: model_terms:ir.ui.view,arch_db:myndaris_testimonials.testimonial_request_view_form
+msgid "<span class=\"o_stat_text\">Testimonial</span>"
+msgstr "<span class=\"o_stat_text\">Testimonio</span>"
+
+#. module: myndaris_testimonials
+#: model_terms:ir.ui.view,arch_db:myndaris_testimonials.testimonial_form
+msgid "<span class=\"visually-hidden\">1 star: very bad</span>"
+msgstr "<span class=\"visually-hidden\">1 estrella: muy mal</span>"
+
+#. module: myndaris_testimonials
+#: model_terms:ir.ui.view,arch_db:myndaris_testimonials.testimonial_form
+msgid "<span class=\"visually-hidden\">2 stars: bad</span>"
+msgstr "<span class=\"visually-hidden\">2 estrellas: mal</span>"
+
+#. module: myndaris_testimonials
+#: model_terms:ir.ui.view,arch_db:myndaris_testimonials.testimonial_form
+msgid "<span class=\"visually-hidden\">3 stars: normal</span>"
+msgstr "<span class=\"visually-hidden\">3 estrellas: normal</span>"
+
+#. module: myndaris_testimonials
+#: model_terms:ir.ui.view,arch_db:myndaris_testimonials.testimonial_form
+msgid "<span class=\"visually-hidden\">4 stars: good</span>"
+msgstr "<span class=\"visually-hidden\">4 estrellas: bien</span>"
+
+#. module: myndaris_testimonials
+#: model_terms:ir.ui.view,arch_db:myndaris_testimonials.testimonial_form
+msgid "<span class=\"visually-hidden\">5 stars: very good</span>"
+msgstr "<span class=\"visually-hidden\">5 estrellas: muy bien</span>"
+
+#. module: myndaris_testimonials
+#: model_terms:ir.ui.view,arch_db:myndaris_testimonials.testimonial_status
+msgid "<span data-copy=\"done\" class=\"d-none\">Copied.</span><span data-copy=\"failed\" class=\"d-none\">It could not be copied. Select the link and copy it by hand.</span>"
+msgstr "<span data-copy=\"done\" class=\"d-none\">Copiado.</span><span data-copy=\"failed\" class=\"d-none\">No se ha podido copiar. Selecciona el enlace y cópialo a mano.</span>"
+
+#. module: myndaris_testimonials
+#: model_terms:ir.ui.view,arch_db:myndaris_testimonials.testimonials_policy
+msgid "<strong>By invitation:</strong> we sent a private link to this person, but we have not checked that they are a customer."
+msgstr "<strong>Por invitación:</strong> enviamos un enlace privado a esta persona, pero no hemos comprobado que sea cliente."
+
+#. module: myndaris_testimonials
+#: model_terms:ir.ui.view,arch_db:myndaris_testimonials.testimonials_policy
+msgid "<strong>From our website form:</strong> anybody can write one. We read it before publishing it, but we have not checked that the author is a customer."
+msgstr "<strong>Del formulario de nuestra web:</strong> cualquiera puede escribir uno. Lo leemos antes de publicarlo, pero no hemos comprobado que el autor sea cliente."
+
+#. module: myndaris_testimonials
+#: model_terms:ir.ui.view,arch_db:myndaris_testimonials.testimonials_policy
+msgid "<strong>Source:</strong> we received it in another way and we have copied it here. We say where it comes from and its date."
+msgstr "<strong>Procedencia:</strong> lo recibimos de otra forma y lo hemos copiado aquí. Decimos de dónde viene y su fecha."
+
+#. module: myndaris_testimonials
+#: model_terms:ir.ui.view,arch_db:myndaris_testimonials.testimonials_policy
+msgid "<strong>Verified customer:</strong> we sent a private link to somebody who had bought from us or had hired us, and the testimonial was written with that link."
+msgstr "<strong>Cliente verificado:</strong> enviamos un enlace privado a alguien que nos había comprado o contratado, y el testimonio se escribió con ese enlace."
+
+#. module: myndaris_testimonials
+#: model_terms:ir.ui.view,arch_db:myndaris_testimonials.testimonial_hide_view_form
+msgid "A bad opinion is not a reason to hide it: the European rules forbid showing only the good ones. If you do not agree with it, publish it with your answer."
+msgstr "Que la opinión sea mala no es un motivo para ocultarla: las normas europeas prohíben enseñar solo las buenas. Si no estás de acuerdo, publícala con tu respuesta."
+
+#. module: myndaris_testimonials
+#: model_terms:ir.ui.view,arch_db:myndaris_testimonials.s_myndaris_testimonials
+msgid "A customer"
+msgstr "Un cliente"
+
+#. module: myndaris_testimonials
+#: model:mail.template,subject:myndaris_testimonials.mail_template_testimonial_reminder
+msgid "A short reminder: {{ object.subject }}"
+msgstr "Un pequeño recordatorio: {{ object.subject }}"
+
+#. module: myndaris_testimonials
+#. odoo-python
+#: code:addons/myndaris_testimonials/models/testimonial.py:0
+msgid "A testimonial cannot be duplicated: each one is the opinion of one person."
+msgstr "Un testimonio no se puede duplicar: cada uno es la opinión de una persona."
+
+#. module: myndaris_testimonials
+#. odoo-python
+#: code:addons/myndaris_testimonials/models/testimonial.py:0
+msgid "A testimonial that you asked for has arrived"
+msgstr "Ha llegado un testimonio que pediste"
+
+#. module: myndaris_testimonials
+#: model:ir.model.fields,field_description:myndaris_testimonials.field_myndaris_testimonial__permission_on
+msgid "Accepted On"
+msgstr "Aceptado el"
+
+#. module: myndaris_testimonials
+#: model:ir.model.fields,field_description:myndaris_testimonials.field_myndaris_testimonial__message_needaction
+msgid "Action Needed"
+msgstr "Acción necesaria"
+
+#. module: myndaris_testimonials
+#: model:ir.model,name:myndaris_testimonials.model_ir_actions_actions
+msgid "Actions"
+msgstr "Acciones"
+
+#. module: myndaris_testimonials
+#: model:ir.model.fields,field_description:myndaris_testimonials.field_myndaris_testimonial__activity_ids
+msgid "Activities"
+msgstr "Actividades"
+
+#. module: myndaris_testimonials
+#: model:ir.model.fields,field_description:myndaris_testimonials.field_myndaris_testimonial__activity_exception_decoration
+msgid "Activity Exception Decoration"
+msgstr "Decoración de la actividad de excepción"
+
+#. module: myndaris_testimonials
+#: model:ir.model.fields,field_description:myndaris_testimonials.field_myndaris_testimonial__activity_state
+msgid "Activity State"
+msgstr "Estado de la actividad"
+
+#. module: myndaris_testimonials
+#: model:ir.model.fields,field_description:myndaris_testimonials.field_myndaris_testimonial__activity_type_icon
+msgid "Activity Type Icon"
+msgstr "Icono del tipo de actividad"
+
+#. module: myndaris_testimonials
+#: model:ir.model.fields.selection,name:myndaris_testimonials.selection__myndaris_testimonial__origin__manual
+msgid "Added by hand"
+msgstr "Añadido a mano"
+
+#. module: myndaris_testimonials
+#: model:ir.model.fields.selection,name:myndaris_testimonials.selection__myndaris_testimonial__hidden_reason__advertising
+msgid "Advertising or spam"
+msgstr "Publicidad o spam"
+
+#. module: myndaris_testimonials
+#: model:ir.model.fields,help:myndaris_testimonials.field_res_config_settings__myndaris_testimonial_retention_months
+#: model:ir.model.fields,help:myndaris_testimonials.field_website__myndaris_testimonial_retention_months
+#: model_terms:ir.ui.view,arch_db:myndaris_testimonials.res_config_settings_view_form
+msgid "After these months, the requests without answer and the testimonials that are not published are deleted. Of the hidden ones, only an anonymous record is kept to count them. 0 to keep everything."
+msgstr "Pasados estos meses se borran las peticiones sin respuesta y los testimonios que no están publicados. De los ocultos solo se conserva un registro anónimo, para contarlos. 0 para conservarlo todo."
+
+#. module: myndaris_testimonials
+#: model_terms:ir.ui.view,arch_db:myndaris_testimonials.testimonials_filters
+msgid "All"
+msgstr "Todos"
+
+#. module: myndaris_testimonials
+#: model_terms:ir.ui.view,arch_db:myndaris_testimonials.testimonial_view_form
+msgid "All the websites of the company"
+msgstr "Todos los sitios web de la empresa"
+
+#. module: myndaris_testimonials
+#: model:res.groups,comment:myndaris_testimonials.group_testimonial_manager
+msgid "Also publishes, hides and answers the testimonials, and manages the tags."
+msgstr "Además publica, oculta y responde los testimonios, y gestiona las etiquetas."
+
+#. module: myndaris_testimonials
+#: model:ir.model.fields.selection,name:myndaris_testimonials.selection__myndaris_testimonial_request__customer_proof__employee
+msgid "An employee confirmed it"
+msgstr "Lo confirmó un empleado"
+
+#. module: myndaris_testimonials
+#: model:ir.model.fields.selection,name:myndaris_testimonials.selection__myndaris_testimonial_request__customer_proof__document
+msgid "An order, an invoice or a project"
+msgstr "Un pedido, una factura o un proyecto"
+
+#. module: myndaris_testimonials
+#. odoo-python
+#: code:addons/myndaris_testimonials/models/testimonial.py:0
+msgid "Anonymous testimonial"
+msgstr "Testimonio anónimo"
+
+#. module: myndaris_testimonials
+#: model_terms:ir.ui.view,arch_db:myndaris_testimonials.s_myndaris_testimonials
+msgid "Another customer"
+msgstr "Otro cliente"
+
+#. module: myndaris_testimonials
+#: model_terms:ir.ui.view,arch_db:myndaris_testimonials.testimonial_card
+msgid "Answer from"
+msgstr "Respuesta de"
+
+#. module: myndaris_testimonials
+#: model:ir.model.fields.selection,name:myndaris_testimonials.selection__myndaris_testimonial_request__state__answered
+#: model_terms:ir.ui.view,arch_db:myndaris_testimonials.testimonial_request_view_search
+msgid "Answered"
+msgstr "Contestada"
+
+#. module: myndaris_testimonials
+#: model:ir.model.fields,help:myndaris_testimonials.field_res_config_settings__myndaris_testimonial_open_form
+#: model:ir.model.fields,help:myndaris_testimonials.field_website__myndaris_testimonial_open_form
+msgid "Any visitor can write a testimonial. They are always reviewed before they are published, and they are not shown as verified customers."
+msgstr "Cualquier visitante puede escribir un testimonio. Siempre se revisan antes de publicarlos y no salen como clientes verificados."
+
+#. module: myndaris_testimonials
+#: model_terms:ir.ui.view,arch_db:myndaris_testimonials.res_config_settings_view_form
+msgid "Any visitor can write one in /testimonials/write. You always review them before publishing them."
+msgstr "Cualquier visitante puede escribir uno en /testimonials/write. Siempre los revisas antes de publicarlos."
+
+#. module: myndaris_testimonials
+#. odoo-javascript
+#: code:addons/myndaris_testimonials/static/src/website_builder/testimonials_option.xml:0
+msgid "As in Odoo"
+msgstr "El de Odoo"
+
+#. module: myndaris_testimonials
+#: model:res.groups,name:myndaris_testimonials.group_testimonial_user
+msgid "Ask for Testimonials"
+msgstr "Pedir testimonios"
+
+#. module: myndaris_testimonials
+#: model:ir.model,name:myndaris_testimonials.model_myndaris_testimonial_ask
+#: model:ir.ui.menu,name:myndaris_testimonials.menu_testimonials_ask
+msgid "Ask for a Testimonial"
+msgstr "Pedir un testimonio"
+
+#. module: myndaris_testimonials
+#: model:ir.actions.act_window,name:myndaris_testimonials.testimonial_ask_action
+#: model:ir.actions.act_window,name:myndaris_testimonials.testimonial_ask_new_action
+#: model_terms:ir.ui.view,arch_db:myndaris_testimonials.testimonial_ask_view_form
+#: model_terms:ir.ui.view,arch_db:myndaris_testimonials.testimonials
+msgid "Ask for a testimonial"
+msgstr "Pedir un testimonio"
+
+#. module: myndaris_testimonials
+#: model_terms:ir.actions.act_window,help:myndaris_testimonials.testimonial_action
+#: model_terms:ir.actions.act_window,help:myndaris_testimonials.testimonial_request_action
+#: model_terms:ir.ui.view,arch_db:myndaris_testimonials.testimonials
+msgid "Ask for your first testimonial"
+msgstr "Pide tu primer testimonio"
+
+#. module: myndaris_testimonials
+#: model_terms:ir.ui.view,arch_db:myndaris_testimonials.testimonial_request_view_form
+#: model_terms:ir.ui.view,arch_db:myndaris_testimonials.testimonial_request_view_list
+#: model_terms:ir.ui.view,arch_db:myndaris_testimonials.testimonial_request_view_search
+msgid "Asked By"
+msgstr "Pedido por"
+
+#. module: myndaris_testimonials
+#: model_terms:ir.ui.view,arch_db:myndaris_testimonials.testimonial_request_view_form
+#: model_terms:ir.ui.view,arch_db:myndaris_testimonials.testimonial_request_view_list
+#: model_terms:ir.ui.view,arch_db:myndaris_testimonials.testimonial_request_view_search
+msgid "Asked On"
+msgstr "Pedido el"
+
+#. module: myndaris_testimonials
+#: model_terms:ir.ui.view,arch_db:myndaris_testimonials.testimonial_request_view_search
+msgid "Asked by Me"
+msgstr "Pedidas por mí"
+
+#. module: myndaris_testimonials
+#: model:res.groups,comment:myndaris_testimonials.group_testimonial_user
+msgid "Asks customers for testimonials and reads the ones that arrive."
+msgstr "Pide testimonios a los clientes y lee los que llegan."
+
+#. module: myndaris_testimonials
+#: model_terms:ir.ui.view,arch_db:myndaris_testimonials.testimonials_policy
+msgid "At this moment:"
+msgstr "En este momento:"
+
+#. module: myndaris_testimonials
+#: model:ir.model.fields,field_description:myndaris_testimonials.field_myndaris_testimonial__message_attachment_count
+msgid "Attachment Count"
+msgstr "Número de archivos adjuntos"
+
+#. module: myndaris_testimonials
+#. odoo-javascript
+#: code:addons/myndaris_testimonials/static/src/website_builder/testimonials_option.xml:0
+msgid "Average badge"
+msgstr "Sello con la media"
+
+#. module: myndaris_testimonials
+#: model_terms:ir.ui.view,arch_db:myndaris_testimonials.testimonials_block
+msgid "Average:"
+msgstr "Media:"
+
+#. module: myndaris_testimonials
+#: model_terms:ir.ui.view,arch_db:myndaris_testimonials.testimonial_form
+msgid "Bad"
+msgstr "Mal"
+
+#. module: myndaris_testimonials
+#: model_terms:ir.ui.view,arch_db:myndaris_testimonials.testimonial_author
+msgid "By invitation"
+msgstr "Por invitación"
+
+#. module: myndaris_testimonials
+#: model:ir.model.fields,field_description:myndaris_testimonials.field_myndaris_testimonial__can_publish
+msgid "Can Be Published"
+msgstr "Se puede publicar"
+
+#. module: myndaris_testimonials
+#: model_terms:ir.ui.view,arch_db:myndaris_testimonials.testimonial_ask_view_form
+#: model_terms:ir.ui.view,arch_db:myndaris_testimonials.testimonial_hide_view_form
+msgid "Cancel"
+msgstr "Cancelar"
+
+#. module: myndaris_testimonials
+#. odoo-javascript
+#: code:addons/myndaris_testimonials/static/src/website_builder/testimonials_option.xml:0
+msgid "Cards"
+msgstr "Tarjetas"
+
+#. module: myndaris_testimonials
+#: model_terms:ir.ui.view,arch_db:myndaris_testimonials.testimonial_form_page
+msgid "Change your testimonial"
+msgstr "Cambia tu testimonio"
+
+#. module: myndaris_testimonials
+#. odoo-python
+#: code:addons/myndaris_testimonials/wizard/testimonial_ask.py:0
+msgid "Choose %s contacts or fewer each time."
+msgstr "Elige %s contactos o menos cada vez."
+
+#. module: myndaris_testimonials
+#: model_terms:ir.ui.view,arch_db:myndaris_testimonials.testimonials
+msgid "Choose a contact and send the request by email. What they write appears here when you publish it."
+msgstr "Elige un contacto y envíale la petición por correo. Lo que escriba saldrá aquí cuando lo publiques."
+
+#. module: myndaris_testimonials
+#: model_terms:ir.ui.view,arch_db:myndaris_testimonials.s_myndaris_testimonials
+msgid "Choose between cards, wall, slider, large quote and average badge."
+msgstr "Elige entre tarjetas, muro, carrusel, cita grande y sello con la media."
+
+#. module: myndaris_testimonials
+#. odoo-python
+#: code:addons/myndaris_testimonials/wizard/testimonial_ask.py:0
+msgid "Choose customer invoices to ask for a testimonial."
+msgstr "Elige facturas de cliente para pedir un testimonio."
+
+#. module: myndaris_testimonials
+#. odoo-python
+#: code:addons/myndaris_testimonials/wizard/testimonial_ask.py:0
+msgid "Choose documents of only one company."
+msgstr "Elige documentos de una sola empresa."
+
+#. module: myndaris_testimonials
+#: model_terms:ir.ui.view,arch_db:myndaris_testimonials.testimonial_ask_view_form
+msgid "Choose one or several contacts"
+msgstr "Elige uno o varios contactos"
+
+#. module: myndaris_testimonials
+#: model_terms:ir.ui.view,arch_db:myndaris_testimonials.snippets
+msgid "Collected Testimonials"
+msgstr "Testimonios recibidos"
+
+#. module: myndaris_testimonials
+#: model:ir.model.fields,field_description:myndaris_testimonials.field_myndaris_testimonial_tag__color
+msgid "Color"
+msgstr "Color"
+
+#. module: myndaris_testimonials
+#: model:ir.model.fields,field_description:myndaris_testimonials.field_myndaris_testimonial__company_id
+#: model:ir.model.fields,field_description:myndaris_testimonials.field_myndaris_testimonial_ask__company_id
+#: model:ir.model.fields,field_description:myndaris_testimonials.field_myndaris_testimonial_request__company_id
+msgid "Company"
+msgstr "Empresa"
+
+#. module: myndaris_testimonials
+#: model_terms:ir.ui.view,arch_db:myndaris_testimonials.testimonial_form
+msgid "Company <span class=\"fw-normal text-muted\">(optional)</span>"
+msgstr "Empresa <span class=\"fw-normal text-muted\">(opcional)</span>"
+
+#. module: myndaris_testimonials
+#: model:ir.model,name:myndaris_testimonials.model_res_config_settings
+msgid "Config Settings"
+msgstr "Ajustes de configuración"
+
+#. module: myndaris_testimonials
+#: model_terms:ir.ui.view,arch_db:myndaris_testimonials.testimonial_decline
+msgid "Confirm it here, and"
+msgstr "Confírmalo aquí, y"
+
+#. module: myndaris_testimonials
+#: model:ir.model,name:myndaris_testimonials.model_res_partner
+#: model:ir.model.fields,field_description:myndaris_testimonials.field_myndaris_testimonial__partner_id
+#: model:ir.model.fields,field_description:myndaris_testimonials.field_myndaris_testimonial_request__partner_id
+#: model_terms:ir.ui.view,arch_db:myndaris_testimonials.testimonial_request_view_list
+msgid "Contact"
+msgstr "Contacto"
+
+#. module: myndaris_testimonials
+#: model:ir.model.fields,field_description:myndaris_testimonials.field_myndaris_testimonial_ask__partner_ids
+msgid "Contacts"
+msgstr "Contactos"
+
+#. module: myndaris_testimonials
+#: model_terms:ir.ui.view,arch_db:myndaris_testimonials.testimonial_status
+msgid "Copy"
+msgstr "Copiar"
+
+#. module: myndaris_testimonials
+#: model:ir.model.fields,help:myndaris_testimonials.field_myndaris_testimonial__short_text
+msgid "Copy here the parts of the original that you want to show, and write […] where something is left out. The website says that it is shortened and lets everybody read all the text."
+msgstr "Copia aquí las partes del original que quieres enseñar y escribe […] donde falte algo. El sitio web dice que está acortado y deja leer el texto completo."
+
+#. module: myndaris_testimonials
+#: model_terms:ir.ui.view,arch_db:myndaris_testimonials.testimonial_view_form
+msgid "Copy the exact words of the person"
+msgstr "Copia las palabras exactas de la persona"
+
+#. module: myndaris_testimonials
+#: model_terms:ir.actions.act_window,help:myndaris_testimonials.testimonial_tag_action
+msgid "Create your first tag"
+msgstr "Crea tu primera etiqueta"
+
+#. module: myndaris_testimonials
+#: model:ir.model.fields,field_description:myndaris_testimonials.field_myndaris_testimonial__create_uid
+#: model:ir.model.fields,field_description:myndaris_testimonials.field_myndaris_testimonial_ask__create_uid
+#: model:ir.model.fields,field_description:myndaris_testimonials.field_myndaris_testimonial_hide__create_uid
+#: model:ir.model.fields,field_description:myndaris_testimonials.field_myndaris_testimonial_request__create_uid
+#: model:ir.model.fields,field_description:myndaris_testimonials.field_myndaris_testimonial_tag__create_uid
+#: model:ir.model.fields,field_description:myndaris_testimonials.field_myndaris_testimonial_translation__create_uid
+msgid "Created by"
+msgstr "Creado por"
+
+#. module: myndaris_testimonials
+#: model:ir.model.fields,field_description:myndaris_testimonials.field_myndaris_testimonial__create_date
+#: model:ir.model.fields,field_description:myndaris_testimonials.field_myndaris_testimonial_ask__create_date
+#: model:ir.model.fields,field_description:myndaris_testimonials.field_myndaris_testimonial_hide__create_date
+#: model:ir.model.fields,field_description:myndaris_testimonials.field_myndaris_testimonial_request__create_date
+#: model:ir.model.fields,field_description:myndaris_testimonials.field_myndaris_testimonial_tag__create_date
+#: model:ir.model.fields,field_description:myndaris_testimonials.field_myndaris_testimonial_translation__create_date
+msgid "Created on"
+msgstr "Creado el"
+
+#. module: myndaris_testimonials
+#: model:ir.model.fields,field_description:myndaris_testimonials.field_myndaris_testimonial_request__customer_document
+msgid "Customer Document"
+msgstr "Documento del cliente"
+
+#. module: myndaris_testimonials
+#. odoo-python
+#: code:addons/myndaris_testimonials/models/testimonial_request.py:0
+msgid "Customer invoice"
+msgstr "Factura de cliente"
+
+#. module: myndaris_testimonials
+#: model:ir.model.fields,field_description:myndaris_testimonials.field_res_config_settings__myndaris_testimonial_reminder_days
+#: model:ir.model.fields,field_description:myndaris_testimonials.field_website__myndaris_testimonial_reminder_days
+msgid "Days Until the Testimonial Reminder"
+msgstr "Días hasta el recordatorio del testimonio"
+
+#. module: myndaris_testimonials
+#. odoo-javascript
+#: code:addons/myndaris_testimonials/static/src/website_builder/testimonials_option.xml:0
+msgid "Design"
+msgstr "Diseño"
+
+#. module: myndaris_testimonials
+#: model:ir.model.fields,field_description:myndaris_testimonials.field_ir_actions_actions__display_name
+#: model:ir.model.fields,field_description:myndaris_testimonials.field_myndaris_testimonial__display_name
+#: model:ir.model.fields,field_description:myndaris_testimonials.field_myndaris_testimonial_ask__display_name
+#: model:ir.model.fields,field_description:myndaris_testimonials.field_myndaris_testimonial_hide__display_name
+#: model:ir.model.fields,field_description:myndaris_testimonials.field_myndaris_testimonial_link_mixin__display_name
+#: model:ir.model.fields,field_description:myndaris_testimonials.field_myndaris_testimonial_request__display_name
+#: model:ir.model.fields,field_description:myndaris_testimonials.field_myndaris_testimonial_tag__display_name
+#: model:ir.model.fields,field_description:myndaris_testimonials.field_myndaris_testimonial_translation__display_name
+#: model:ir.model.fields,field_description:myndaris_testimonials.field_res_config_settings__display_name
+#: model:ir.model.fields,field_description:myndaris_testimonials.field_res_partner__display_name
+#: model:ir.model.fields,field_description:myndaris_testimonials.field_website__display_name
+#: model:ir.model.fields,field_description:myndaris_testimonials.field_website_menu__display_name
+msgid "Display Name"
+msgstr "Nombre para mostrar"
+
+#. module: myndaris_testimonials
+#: model:ir.model.fields,field_description:myndaris_testimonials.field_res_partner__myndaris_testimonial_optout
+#: model:ir.model.fields,field_description:myndaris_testimonials.field_res_users__myndaris_testimonial_optout
+msgid "Do Not Ask for Testimonials"
+msgstr "No pedirle testimonios"
+
+#. module: myndaris_testimonials
+#: model_terms:ir.ui.view,arch_db:myndaris_testimonials.testimonial_request_view_search
+msgid "Do Not Want to Answer"
+msgstr "No quieren contestar"
+
+#. module: myndaris_testimonials
+#. odoo-python
+#: code:addons/myndaris_testimonials/controllers/main.py:0
+#: model_terms:ir.ui.view,arch_db:myndaris_testimonials.testimonial_decline
+#: model_terms:ir.ui.view,arch_db:myndaris_testimonials.testimonial_form_page
+msgid "Do not ask me again"
+msgstr "No volver a preguntarme"
+
+#. module: myndaris_testimonials
+#: model_terms:ir.ui.view,arch_db:myndaris_testimonials.testimonial_request_view_form
+msgid "Do not send the reminder"
+msgstr "No enviar el recordatorio"
+
+#. module: myndaris_testimonials
+#: model_terms:ir.actions.act_window,help:myndaris_testimonials.testimonial_action
+msgid "Do you already have some? Create them here with their source and their date."
+msgstr "¿Ya tienes algunos? Créalos aquí con su procedencia y su fecha."
+
+#. module: myndaris_testimonials
+#: model_terms:ir.ui.view,arch_db:myndaris_testimonials.testimonial_form_page
+msgid "Do you prefer not to answer?"
+msgstr "¿Prefieres no contestar?"
+
+#. module: myndaris_testimonials
+#: model_terms:ir.ui.view,arch_db:myndaris_testimonials.testimonial_decline
+msgid "Do you prefer not to be asked?"
+msgstr "¿Prefieres que no te preguntemos?"
+
+#. module: myndaris_testimonials
+#: model:ir.model.fields.selection,name:myndaris_testimonials.selection__myndaris_testimonial_request__state__declined
+msgid "Does not want to answer"
+msgstr "No quiere contestar"
+
+#. module: myndaris_testimonials
+#: model_terms:ir.ui.view,arch_db:myndaris_testimonials.testimonial_declined
+msgid "Done: we will not ask you again"
+msgstr "Hecho: no volveremos a preguntarte"
+
+#. module: myndaris_testimonials
+#: model:ir.model.fields,field_description:myndaris_testimonials.field_myndaris_testimonial__email
+#: model:ir.model.fields,field_description:myndaris_testimonials.field_myndaris_testimonial_request__email
+#: model_terms:ir.ui.view,arch_db:myndaris_testimonials.testimonial_request_view_form
+msgid "Email"
+msgstr "Correo electrónico"
+
+#. module: myndaris_testimonials
+#: model_terms:ir.ui.view,arch_db:myndaris_testimonials.testimonial_form
+msgid "Email <span class=\"fw-normal text-muted\">(optional)</span>"
+msgstr "Correo electrónico <span class=\"fw-normal text-muted\">(opcional)</span>"
+
+#. module: myndaris_testimonials
+#. odoo-python
+#: code:addons/myndaris_testimonials/wizard/testimonial_ask.py:0
+msgid "Emails on their way: %s"
+msgstr "Correos en camino: %s"
+
+#. module: myndaris_testimonials
+#: model_terms:ir.ui.view,arch_db:myndaris_testimonials.res_config_settings_view_form
+msgid "Empty: a short text that thanks the customer and asks how it went"
+msgstr "Vacío: un texto corto que da las gracias al cliente y le pregunta qué tal fue"
+
+#. module: myndaris_testimonials
+#: model_terms:ir.ui.view,arch_db:myndaris_testimonials.testimonials_filters
+msgid "Fewer stars first"
+msgstr "Primero con menos estrellas"
+
+#. module: myndaris_testimonials
+#: model_terms:ir.ui.view,arch_db:myndaris_testimonials.testimonials_filters
+msgid "Filter the testimonials"
+msgstr "Filtrar los testimonios"
+
+#. module: myndaris_testimonials
+#: model:ir.model.fields,field_description:myndaris_testimonials.field_myndaris_testimonial__published_on
+msgid "First Published On"
+msgstr "Publicado por primera vez el"
+
+#. module: myndaris_testimonials
+#: model:ir.model.fields,field_description:myndaris_testimonials.field_myndaris_testimonial__message_follower_ids
+msgid "Followers"
+msgstr "Seguidores"
+
+#. module: myndaris_testimonials
+#: model:ir.model.fields,field_description:myndaris_testimonials.field_myndaris_testimonial__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "Seguidores (contactos)"
+
+#. module: myndaris_testimonials
+#: model:ir.model.fields,help:myndaris_testimonials.field_myndaris_testimonial__activity_type_icon
+msgid "Font awesome icon e.g. fa-tasks"
+msgstr "Icono de Font Awesome, p. ej. fa-tasks"
+
+#. module: myndaris_testimonials
+#: model_terms:ir.ui.view,arch_db:myndaris_testimonials.testimonial_author
+msgid "From our website form"
+msgstr "Del formulario de nuestra web"
+
+#. module: myndaris_testimonials
+#: model_terms:ir.ui.view,arch_db:myndaris_testimonials.testimonial_form
+msgid "Good"
+msgstr "Bien"
+
+#. module: myndaris_testimonials
+#: model:ir.model.fields,field_description:myndaris_testimonials.field_myndaris_testimonial__has_message
+msgid "Has Message"
+msgstr "Tiene un mensaje"
+
+#. module: myndaris_testimonials
+#: model:ir.model.fields,help:myndaris_testimonials.field_res_config_settings__myndaris_testimonial_question
+#: model:ir.model.fields,help:myndaris_testimonials.field_website__myndaris_testimonial_question
+msgid "Helps people to write something useful. Without it, the form uses a general question."
+msgstr "Ayuda a la gente a escribir algo útil. Sin ella, el formulario usa una pregunta general."
+
+#. module: myndaris_testimonials
+#: model_terms:ir.ui.view,arch_db:myndaris_testimonials.s_myndaris_testimonials
+msgid "Here you will see what one of your customers has written about you."
+msgstr "Aquí verás lo que ha escrito de ti uno de tus clientes."
+
+#. module: myndaris_testimonials
+#: model:ir.model.fields.selection,name:myndaris_testimonials.selection__myndaris_testimonial__state__hidden
+#: model_terms:ir.ui.view,arch_db:myndaris_testimonials.testimonial_view_search
+msgid "Hidden"
+msgstr "Oculto"
+
+#. module: myndaris_testimonials
+#: model_terms:ir.ui.view,arch_db:myndaris_testimonials.testimonial_hide_view_form
+#: model_terms:ir.ui.view,arch_db:myndaris_testimonials.testimonial_view_form
+#: model_terms:ir.ui.view,arch_db:myndaris_testimonials.testimonial_view_list
+msgid "Hide"
+msgstr "Ocultar"
+
+#. module: myndaris_testimonials
+#: model:ir.model,name:myndaris_testimonials.model_myndaris_testimonial_hide
+msgid "Hide a Testimonial"
+msgstr "Ocultar un testimonio"
+
+#. module: myndaris_testimonials
+#. odoo-python
+#: code:addons/myndaris_testimonials/models/testimonial.py:0
+#: model_terms:ir.ui.view,arch_db:myndaris_testimonials.testimonial_hide_view_form
+msgid "Hide the testimonial"
+msgstr "Ocultar el testimonio"
+
+#. module: myndaris_testimonials
+#: model:ir.model.fields,field_description:myndaris_testimonials.field_myndaris_testimonial_request__customer_proof
+msgid "How We Know It Is a Customer"
+msgstr "Cómo sabemos que es cliente"
+
+#. module: myndaris_testimonials
+#. odoo-javascript
+#: code:addons/myndaris_testimonials/static/src/website_builder/testimonials_option.xml:0
+msgid "How many"
+msgstr "Cuántos"
+
+#. module: myndaris_testimonials
+#. odoo-python
+#: code:addons/myndaris_testimonials/wizard/testimonial_ask.py:0
+msgid "How was your experience with %s?"
+msgstr "¿Qué tal tu experiencia con %s?"
+
+#. module: myndaris_testimonials
+#: model_terms:ir.ui.view,arch_db:myndaris_testimonials.testimonials_policy
+msgid "How we check the testimonials"
+msgstr "Cómo comprobamos los testimonios"
+
+#. module: myndaris_testimonials
+#. odoo-python
+#: code:addons/myndaris_testimonials/controllers/main.py:0
+msgid "I agree that %s publishes my testimonial on its website, with the name, position and company that I have written."
+msgstr "Acepto que %s publique mi testimonio en su sitio web, con el nombre, el cargo y la empresa que he escrito."
+
+#. module: myndaris_testimonials
+#. odoo-python
+#: code:addons/myndaris_testimonials/controllers/main.py:0
+msgid "I agree that my photo or logo is shown next to it."
+msgstr "Acepto que mi foto o mi logotipo salga al lado."
+
+#. module: myndaris_testimonials
+#: model:ir.model.fields,field_description:myndaris_testimonials.field_myndaris_testimonial_ask__is_customer_confirmed
+msgid "I confirm that they are customers of our company"
+msgstr "Confirmo que son clientes de nuestra empresa"
+
+#. module: myndaris_testimonials
+#: model_terms:ir.ui.view,arch_db:myndaris_testimonials.testimonial_decline
+msgid "I want to write a testimonial"
+msgstr "Quiero escribir un testimonio"
+
+#. module: myndaris_testimonials
+#: model:ir.model.fields,field_description:myndaris_testimonials.field_ir_actions_actions__id
+#: model:ir.model.fields,field_description:myndaris_testimonials.field_myndaris_testimonial__id
+#: model:ir.model.fields,field_description:myndaris_testimonials.field_myndaris_testimonial_ask__id
+#: model:ir.model.fields,field_description:myndaris_testimonials.field_myndaris_testimonial_hide__id
+#: model:ir.model.fields,field_description:myndaris_testimonials.field_myndaris_testimonial_link_mixin__id
+#: model:ir.model.fields,field_description:myndaris_testimonials.field_myndaris_testimonial_request__id
+#: model:ir.model.fields,field_description:myndaris_testimonials.field_myndaris_testimonial_tag__id
+#: model:ir.model.fields,field_description:myndaris_testimonials.field_myndaris_testimonial_translation__id
+#: model:ir.model.fields,field_description:myndaris_testimonials.field_res_config_settings__id
+#: model:ir.model.fields,field_description:myndaris_testimonials.field_res_partner__id
+#: model:ir.model.fields,field_description:myndaris_testimonials.field_website__id
+#: model:ir.model.fields,field_description:myndaris_testimonials.field_website_menu__id
+msgid "ID"
+msgstr "ID"
+
+#. module: myndaris_testimonials
+#: model:ir.model.fields,field_description:myndaris_testimonials.field_myndaris_testimonial__activity_exception_icon
+msgid "Icon"
+msgstr "Icono"
+
+#. module: myndaris_testimonials
+#: model:ir.model.fields,help:myndaris_testimonials.field_myndaris_testimonial__activity_exception_icon
+msgid "Icon to indicate an exception activity."
+msgstr "Icono que indica una actividad de excepción."
+
+#. module: myndaris_testimonials
+#: model:ir.model.fields,help:myndaris_testimonials.field_myndaris_testimonial__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr "Si está marcado, hay mensajes nuevos que requieren tu atención."
+
+#. module: myndaris_testimonials
+#: model:ir.model.fields,help:myndaris_testimonials.field_myndaris_testimonial__message_has_error
+#: model:ir.model.fields,help:myndaris_testimonials.field_myndaris_testimonial__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr "Si está marcado, algunos mensajes tienen un error de entrega."
+
+#. module: myndaris_testimonials
+#. odoo-python
+#: code:addons/myndaris_testimonials/controllers/main.py:0
+msgid "If it is not published, the data is deleted after %s months."
+msgstr "Si no se publica, los datos se borran a los %s meses."
+
+#. module: myndaris_testimonials
+#. odoo-python
+#: code:addons/myndaris_testimonials/controllers/main.py:0
+msgid "If it is not published, the data is deleted after 1 month."
+msgstr "Si no se publica, los datos se borran al cabo de 1 mes."
+
+#. module: myndaris_testimonials
+#: model_terms:ir.ui.view,arch_db:myndaris_testimonials.testimonial_link_expired
+msgid "If it still does not work, the request is too old and its data has been deleted."
+msgstr "Si sigue sin funcionar, la petición es demasiado antigua y sus datos ya se han borrado."
+
+#. module: myndaris_testimonials
+#: model:ir.model.fields,help:myndaris_testimonials.field_res_config_settings__myndaris_testimonial_reminder_days
+#: model:ir.model.fields,help:myndaris_testimonials.field_website__myndaris_testimonial_reminder_days
+msgid "If there is no answer, one reminder is sent after these days, and never another one. 0 for no reminder."
+msgstr "Si no hay respuesta, pasados estos días se envía un recordatorio y nunca más otro. 0 para no enviarlo."
+
+#. module: myndaris_testimonials
+#: model_terms:ir.ui.view,arch_db:myndaris_testimonials.testimonial_form
+msgid "If you change the text, we will review it again before publishing it."
+msgstr "Si cambias el texto, lo revisaremos de nuevo antes de publicarlo."
+
+#. module: myndaris_testimonials
+#: model_terms:ir.ui.view,arch_db:myndaris_testimonials.testimonial_status
+msgid "If you change your mind, you can write it again here."
+msgstr "Si cambias de idea, puedes volver a escribirlo aquí."
+
+#. module: myndaris_testimonials
+#: model_terms:ir.ui.view,arch_db:myndaris_testimonials.testimonial_status
+msgid "If you did not ask for it, or if you change your mind, you can write it again here."
+msgstr "Si no lo pediste, o si cambias de idea, puedes volver a escribirlo aquí."
+
+#. module: myndaris_testimonials
+#: model:ir.model.fields.selection,name:myndaris_testimonials.selection__myndaris_testimonial__hidden_reason__illegal
+msgid "Illegal content"
+msgstr "Contenido ilegal"
+
+#. module: myndaris_testimonials
+#: model_terms:ir.ui.view,arch_db:myndaris_testimonials.testimonials_filters
+msgid "In the order we chose"
+msgstr "En el orden que hemos elegido"
+
+#. module: myndaris_testimonials
+#: model:ir.model.fields.selection,name:myndaris_testimonials.selection__myndaris_testimonial__hidden_reason__offensive
+msgid "Insults or discriminatory language"
+msgstr "Insultos o lenguaje discriminatorio"
+
+#. module: myndaris_testimonials
+#: model:ir.model.fields,field_description:myndaris_testimonials.field_myndaris_testimonial__message_is_follower
+msgid "Is Follower"
+msgstr "Es seguidor"
+
+#. module: myndaris_testimonials
+#: model:ir.model.fields,field_description:myndaris_testimonials.field_myndaris_testimonial__is_text_locked
+msgid "Is Text Locked"
+msgstr "Texto bloqueado"
+
+#. module: myndaris_testimonials
+#: model:ir.model.fields,field_description:myndaris_testimonials.field_myndaris_testimonial_ask__is_website_missing
+msgid "Is Website Missing"
+msgstr "Falta el sitio web"
+
+#. module: myndaris_testimonials
+#: model_terms:ir.ui.view,arch_db:myndaris_testimonials.testimonial_form
+msgid "It has not been sent yet. Please review the marked fields."
+msgstr "Todavía no se ha enviado. Revisa los campos marcados."
+
+#. module: myndaris_testimonials
+#: model:ir.model.fields.selection,name:myndaris_testimonials.selection__myndaris_testimonial__hidden_reason__false
+msgid "It is not a real experience"
+msgstr "No es una experiencia real"
+
+#. module: myndaris_testimonials
+#: model:ir.model.fields.selection,name:myndaris_testimonials.selection__myndaris_testimonial__hidden_reason__off_topic
+msgid "It is not about us"
+msgstr "No trata de nosotros"
+
+#. module: myndaris_testimonials
+#: model_terms:ir.ui.view,arch_db:myndaris_testimonials.testimonial_status
+msgid "It is not shown on our website. Reason:"
+msgstr "No se ve en nuestra web. Motivo:"
+
+#. module: myndaris_testimonials
+#: model_terms:ir.ui.view,arch_db:myndaris_testimonials.testimonial_view_form
+msgid "It is not shown on the website."
+msgstr "No se ve en el sitio web."
+
+#. module: myndaris_testimonials
+#: model:ir.model.fields,help:myndaris_testimonials.field_res_partner__myndaris_testimonial_optout
+#: model:ir.model.fields,help:myndaris_testimonials.field_res_users__myndaris_testimonial_optout
+msgid "It is ticked by itself when the person says in the email that they do not want to be asked."
+msgstr "Se marca sola cuando la persona dice en el correo que no quiere que le pregunten."
+
+#. module: myndaris_testimonials
+#: model_terms:ir.ui.view,arch_db:myndaris_testimonials.testimonial_form_page
+msgid "It takes two minutes. You decide if we can publish it, and you can change it or withdraw it at any time."
+msgstr "Son dos minutos. Tú decides si podemos publicarlo, y puedes cambiarlo o retirarlo cuando quieras."
+
+#. module: myndaris_testimonials
+#: model:ir.model.fields,help:myndaris_testimonials.field_myndaris_testimonial__is_verified
+msgid "It was written from the private link sent to somebody who is a customer. It cannot be changed by hand."
+msgstr "Se escribió desde el enlace privado enviado a alguien que es cliente. No se puede cambiar a mano."
+
+#. module: myndaris_testimonials
+#: model_terms:ir.ui.view,arch_db:myndaris_testimonials.testimonial_form_page
+msgid "It will disappear from our website now, and we will delete your text, your name and your photo."
+msgstr "Desaparecerá ahora de nuestra web, y borraremos tu texto, tu nombre y tu foto."
+
+#. module: myndaris_testimonials
+#: model_terms:ir.ui.view,arch_db:myndaris_testimonials.testimonial_ask_view_form
+msgid "It will not be sent to:"
+msgstr "No se enviará a:"
+
+#. module: myndaris_testimonials
+#: model_terms:ir.ui.view,arch_db:myndaris_testimonials.testimonial_form
+msgid "JPG or PNG of up to 5 MB. We do not keep the place or the date of the photo."
+msgstr "JPG o PNG de hasta 5 MB. No guardamos el lugar ni la fecha de la foto."
+
+#. module: myndaris_testimonials
+#: model_terms:ir.ui.view,arch_db:myndaris_testimonials.testimonial_status
+msgid "Keep this private link"
+msgstr "Guarda este enlace privado"
+
+#. module: myndaris_testimonials
+#: model:ir.model.fields,field_description:myndaris_testimonials.field_myndaris_testimonial__lang
+#: model:ir.model.fields,field_description:myndaris_testimonials.field_myndaris_testimonial_request__lang
+#: model:ir.model.fields,field_description:myndaris_testimonials.field_myndaris_testimonial_translation__lang
+msgid "Language"
+msgstr "Idioma"
+
+#. module: myndaris_testimonials
+#. odoo-javascript
+#: code:addons/myndaris_testimonials/static/src/website_builder/testimonials_option.xml:0
+msgid "Large quote"
+msgstr "Cita grande"
+
+#. module: myndaris_testimonials
+#: model:ir.model.fields,field_description:myndaris_testimonials.field_myndaris_testimonial__state_date
+msgid "Last Status Change"
+msgstr "Último cambio de estado"
+
+#. module: myndaris_testimonials
+#: model:ir.model.fields,field_description:myndaris_testimonials.field_myndaris_testimonial__write_uid
+#: model:ir.model.fields,field_description:myndaris_testimonials.field_myndaris_testimonial_ask__write_uid
+#: model:ir.model.fields,field_description:myndaris_testimonials.field_myndaris_testimonial_hide__write_uid
+#: model:ir.model.fields,field_description:myndaris_testimonials.field_myndaris_testimonial_request__write_uid
+#: model:ir.model.fields,field_description:myndaris_testimonials.field_myndaris_testimonial_tag__write_uid
+#: model:ir.model.fields,field_description:myndaris_testimonials.field_myndaris_testimonial_translation__write_uid
+msgid "Last Updated by"
+msgstr "Última actualización por"
+
+#. module: myndaris_testimonials
+#: model:ir.model.fields,field_description:myndaris_testimonials.field_myndaris_testimonial__write_date
+#: model:ir.model.fields,field_description:myndaris_testimonials.field_myndaris_testimonial_ask__write_date
+#: model:ir.model.fields,field_description:myndaris_testimonials.field_myndaris_testimonial_hide__write_date
+#: model:ir.model.fields,field_description:myndaris_testimonials.field_myndaris_testimonial_request__write_date
+#: model:ir.model.fields,field_description:myndaris_testimonials.field_myndaris_testimonial_tag__write_date
+#: model:ir.model.fields,field_description:myndaris_testimonials.field_myndaris_testimonial_translation__write_date
+msgid "Last Updated on"
+msgstr "Última actualización el"
+
+#. module: myndaris_testimonials
+#: model_terms:ir.ui.view,arch_db:myndaris_testimonials.testimonial_form
+msgid "Leave this field empty"
+msgstr "Deja este campo vacío"
+
+#. module: myndaris_testimonials
+#: model:ir.model.fields,field_description:myndaris_testimonials.field_myndaris_testimonial__source_url
+msgid "Link to the Source"
+msgstr "Enlace a la procedencia"
+
+#. module: myndaris_testimonials
+#: model:ir.model.fields,field_description:myndaris_testimonials.field_myndaris_testimonial_ask__message
+#: model:ir.model.fields,field_description:myndaris_testimonials.field_myndaris_testimonial_request__message
+msgid "Message"
+msgstr "Mensaje"
+
+#. module: myndaris_testimonials
+#: model:ir.model.fields,field_description:myndaris_testimonials.field_myndaris_testimonial__message_has_error
+msgid "Message Delivery error"
+msgstr "Error de entrega del mensaje"
+
+#. module: myndaris_testimonials
+#: model:ir.model.fields,field_description:myndaris_testimonials.field_res_config_settings__myndaris_testimonial_message
+#: model:ir.model.fields,field_description:myndaris_testimonials.field_website__myndaris_testimonial_message
+msgid "Message to Ask for Testimonials"
+msgstr "Mensaje para pedir testimonios"
+
+#. module: myndaris_testimonials
+#: model:ir.model.fields,field_description:myndaris_testimonials.field_myndaris_testimonial__message_ids
+msgid "Messages"
+msgstr "Mensajes"
+
+#. module: myndaris_testimonials
+#: model_terms:ir.ui.view,arch_db:myndaris_testimonials.testimonial_request_view_search
+#: model_terms:ir.ui.view,arch_db:myndaris_testimonials.testimonial_view_search
+msgid "Month"
+msgstr "Mes"
+
+#. module: myndaris_testimonials
+#: model:ir.model.fields,field_description:myndaris_testimonials.field_res_config_settings__myndaris_testimonial_retention_months
+#: model:ir.model.fields,field_description:myndaris_testimonials.field_website__myndaris_testimonial_retention_months
+msgid "Months to Keep Unpublished Testimonials"
+msgstr "Meses que se guardan los testimonios sin publicar"
+
+#. module: myndaris_testimonials
+#: model:ir.model.fields,field_description:myndaris_testimonials.field_res_config_settings__myndaris_testimonial_policy_note
+#: model:ir.model.fields,field_description:myndaris_testimonials.field_website__myndaris_testimonial_policy_note
+msgid "More About the Testimonials"
+msgstr "Algo más sobre los testimonios"
+
+#. module: myndaris_testimonials
+#: model_terms:ir.ui.view,arch_db:myndaris_testimonials.testimonials_filters
+msgid "More stars first"
+msgstr "Primero con más estrellas"
+
+#. module: myndaris_testimonials
+#: model:ir.model.fields,field_description:myndaris_testimonials.field_myndaris_testimonial__my_activity_date_deadline
+msgid "My Activity Deadline"
+msgstr "Fecha límite de mi actividad"
+
+#. module: myndaris_testimonials
+#: model:ir.model.fields,field_description:myndaris_testimonials.field_myndaris_testimonial__name
+#: model:ir.model.fields,field_description:myndaris_testimonials.field_myndaris_testimonial_tag__name
+#: model_terms:ir.ui.view,arch_db:myndaris_testimonials.testimonial_form
+#: model_terms:ir.ui.view,arch_db:myndaris_testimonials.testimonial_view_list
+msgid "Name"
+msgstr "Nombre"
+
+#. module: myndaris_testimonials
+#: model:ir.model.fields,help:myndaris_testimonials.field_myndaris_testimonial__name
+msgid "Name of the person, as it is shown on the website."
+msgstr "Nombre de la persona, tal como sale en el sitio web."
+
+#. module: myndaris_testimonials
+#. odoo-javascript
+#: code:addons/myndaris_testimonials/static/src/website_builder/testimonials_option.xml:0
+#: model_terms:ir.ui.view,arch_db:myndaris_testimonials.testimonials_filters
+msgid "Newest first"
+msgstr "Primero los más nuevos"
+
+#. module: myndaris_testimonials
+#: model_terms:ir.ui.view,arch_db:myndaris_testimonials.testimonials_block
+msgid "Next"
+msgstr "Siguiente"
+
+#. module: myndaris_testimonials
+#: model:ir.model.fields,field_description:myndaris_testimonials.field_myndaris_testimonial__activity_date_deadline
+msgid "Next Activity Deadline"
+msgstr "Fecha límite de la siguiente actividad"
+
+#. module: myndaris_testimonials
+#: model:ir.model.fields,field_description:myndaris_testimonials.field_myndaris_testimonial__activity_summary
+msgid "Next Activity Summary"
+msgstr "Resumen de la siguiente actividad"
+
+#. module: myndaris_testimonials
+#: model:ir.model.fields,field_description:myndaris_testimonials.field_myndaris_testimonial__activity_type_id
+msgid "Next Activity Type"
+msgstr "Tipo de la siguiente actividad"
+
+#. module: myndaris_testimonials
+#. odoo-python
+#: code:addons/myndaris_testimonials/models/testimonial.py:0
+msgid "No website can show this testimonial, because %s has no website in Odoo."
+msgstr "Ningún sitio web puede mostrar este testimonio, porque %s no tiene sitio web en Odoo."
+
+#. module: myndaris_testimonials
+#: model_terms:ir.ui.view,arch_db:myndaris_testimonials.testimonial_form
+msgid "Normal"
+msgstr "Normal"
+
+#. module: myndaris_testimonials
+#: model_terms:ir.ui.view,arch_db:myndaris_testimonials.testimonial_view_search
+msgid "Not to Be Published"
+msgstr "No se pueden publicar"
+
+#. module: myndaris_testimonials
+#: model:ir.model.fields,field_description:myndaris_testimonials.field_myndaris_testimonial__message_needaction_counter
+msgid "Number of Actions"
+msgstr "Número de acciones"
+
+#. module: myndaris_testimonials
+#: model:ir.model.fields,field_description:myndaris_testimonials.field_myndaris_testimonial__message_has_error_counter
+msgid "Number of errors"
+msgstr "Número de errores"
+
+#. module: myndaris_testimonials
+#: model:ir.model.fields,help:myndaris_testimonials.field_myndaris_testimonial__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr "Número de mensajes que requieren una acción"
+
+#. module: myndaris_testimonials
+#: model:ir.model.fields,help:myndaris_testimonials.field_myndaris_testimonial__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "Número de mensajes con error de entrega"
+
+#. module: myndaris_testimonials
+#: model_terms:ir.ui.view,arch_db:myndaris_testimonials.s_myndaris_testimonials
+msgid "One more customer"
+msgstr "Otro cliente más"
+
+#. module: myndaris_testimonials
+#: model:ir.model.fields,help:myndaris_testimonials.field_myndaris_testimonial_ask__reminder_days
+msgid "One reminder if there is no answer, and never another one. 0 for no reminder."
+msgstr "Un recordatorio si no hay respuesta, y nunca más otro. 0 para no enviarlo."
+
+#. module: myndaris_testimonials
+#: model_terms:ir.ui.view,arch_db:myndaris_testimonials.res_config_settings_view_form
+msgid "Only one reminder is sent. 0 for none."
+msgstr "Solo se envía un recordatorio. 0 para ninguno."
+
+#. module: myndaris_testimonials
+#: model_terms:ir.ui.view,arch_db:myndaris_testimonials.testimonial_status
+msgid "Only our team can read it, because you prefer not to publish it."
+msgstr "Solo lo puede leer nuestro equipo, porque prefieres no publicarlo."
+
+#. module: myndaris_testimonials
+#: model_terms:ir.ui.view,arch_db:myndaris_testimonials.testimonial_view_form
+msgid "Only the person who wrote it can change it, with the private link."
+msgstr "Solo lo puede cambiar quien lo escribió, con el enlace privado."
+
+#. module: myndaris_testimonials
+#. odoo-python
+#: code:addons/myndaris_testimonials/models/testimonial.py:0
+msgid "Only the person who wrote the testimonial can change it, with the private link. You can hide it, shorten it with a visible sign or publish an answer."
+msgstr "Solo puede cambiar el testimonio quien lo escribió, con el enlace privado. Tú puedes ocultarlo, acortarlo con una señal visible o publicar una respuesta."
+
+#. module: myndaris_testimonials
+#: model_terms:ir.ui.view,arch_db:myndaris_testimonials.testimonial_view_form
+msgid "Only words of the original, with […] where something is left out. The website says that it is shortened and lets everybody read all of it."
+msgstr "Solo palabras del original, con […] donde falte algo. El sitio web dice que está acortado y deja leerlo entero."
+
+#. module: myndaris_testimonials
+#: model:ir.model.fields,field_description:myndaris_testimonials.field_res_config_settings__myndaris_testimonial_hour_limit
+#: model:ir.model.fields,field_description:myndaris_testimonials.field_website__myndaris_testimonial_hour_limit
+msgid "Open Form Testimonials per Hour"
+msgstr "Testimonios por hora del formulario abierto"
+
+#. module: myndaris_testimonials
+#: model:ir.model.fields,field_description:myndaris_testimonials.field_res_config_settings__myndaris_testimonial_open_form
+#: model:ir.model.fields,field_description:myndaris_testimonials.field_website__myndaris_testimonial_open_form
+msgid "Open Testimonial Form"
+msgstr "Formulario abierto de testimonios"
+
+#. module: myndaris_testimonials
+#: model_terms:ir.actions.act_window,help:myndaris_testimonials.testimonial_request_action
+msgid "Open a contact, an order, a customer invoice or a project and choose Actions &gt; Ask for a testimonial. Here you will see who has answered."
+msgstr "Abre un contacto, un pedido, una factura de cliente o un proyecto y elige Acciones &gt; Pedir un testimonio. Aquí verás quién ha contestado."
+
+#. module: myndaris_testimonials
+#: model:ir.model.fields.selection,name:myndaris_testimonials.selection__myndaris_testimonial__origin__form
+msgid "Open form"
+msgstr "Formulario abierto"
+
+#. module: myndaris_testimonials
+#: model_terms:ir.ui.view,arch_db:myndaris_testimonials.testimonials_block
+msgid "Open the testimonials"
+msgstr "Abrir los testimonios"
+
+#. module: myndaris_testimonials
+#: model_terms:ir.ui.view,arch_db:myndaris_testimonials.res_config_settings_view_form
+msgid "Optional. It is a small text at the end of the page /testimonials and of the form."
+msgstr "Opcional. Es un texto pequeño al final de la página /testimonials y del formulario."
+
+#. module: myndaris_testimonials
+#. odoo-javascript
+#: code:addons/myndaris_testimonials/static/src/website_builder/testimonials_option.xml:0
+msgid "Order"
+msgstr "Orden"
+
+#. module: myndaris_testimonials
+#: model:ir.model.fields,field_description:myndaris_testimonials.field_myndaris_testimonial__origin
+#: model_terms:ir.ui.view,arch_db:myndaris_testimonials.testimonial_view_search
+msgid "Origin"
+msgstr "Origen"
+
+#. module: myndaris_testimonials
+#: model:ir.model.fields,field_description:myndaris_testimonials.field_myndaris_testimonial__text
+msgid "Original Text"
+msgstr "Texto original"
+
+#. module: myndaris_testimonials
+#: model_terms:ir.ui.view,arch_db:myndaris_testimonials.testimonial_view_form
+msgid "Original text"
+msgstr "Texto original"
+
+#. module: myndaris_testimonials
+#: model_terms:ir.ui.view,arch_db:myndaris_testimonials.testimonials
+msgid "Our customers' opinions will appear here soon."
+msgstr "Aquí saldrán pronto las opiniones de nuestros clientes."
+
+#. module: myndaris_testimonials
+#: model_terms:ir.ui.view,arch_db:myndaris_testimonials.testimonial_view_form
+msgid "Permission"
+msgstr "Permiso"
+
+#. module: myndaris_testimonials
+#: model:ir.model.fields,field_description:myndaris_testimonials.field_myndaris_testimonial__permission_text
+msgid "Permission Text"
+msgstr "Texto del permiso"
+
+#. module: myndaris_testimonials
+#: model:ir.model.fields,field_description:myndaris_testimonials.field_myndaris_testimonial__is_erased
+msgid "Personal Data Deleted"
+msgstr "Datos personales borrados"
+
+#. module: myndaris_testimonials
+#: model:ir.model.fields.selection,name:myndaris_testimonials.selection__myndaris_testimonial__hidden_reason__personal_data
+msgid "Personal data of other people"
+msgstr "Datos personales de otras personas"
+
+#. module: myndaris_testimonials
+#: model:ir.model.fields,field_description:myndaris_testimonials.field_myndaris_testimonial__can_use_photo
+msgid "Photo Can Be Used"
+msgstr "Se puede usar la foto"
+
+#. module: myndaris_testimonials
+#: model:ir.model.fields,field_description:myndaris_testimonials.field_myndaris_testimonial__photo
+msgid "Photo or Logo"
+msgstr "Foto o logotipo"
+
+#. module: myndaris_testimonials
+#: model_terms:ir.ui.view,arch_db:myndaris_testimonials.testimonial_view_kanban
+msgid "Photo or logo"
+msgstr "Foto o logotipo"
+
+#. module: myndaris_testimonials
+#. odoo-python
+#: code:addons/myndaris_testimonials/controllers/main.py:0
+#: model_terms:ir.ui.view,arch_db:myndaris_testimonials.testimonial_form
+msgid "Please allow us to use your photo or logo, or remove it."
+msgstr "Permítenos usar tu foto o tu logotipo, o quítalo."
+
+#. module: myndaris_testimonials
+#. odoo-python
+#: code:addons/myndaris_testimonials/controllers/main.py:0
+#: model_terms:ir.ui.view,arch_db:myndaris_testimonials.testimonial_form
+msgid "Please choose a JPG or PNG image of less than 5 MB and 25 megapixels."
+msgstr "Elige una imagen JPG o PNG de menos de 5 MB y 25 megapíxeles."
+
+#. module: myndaris_testimonials
+#. odoo-python
+#: code:addons/myndaris_testimonials/controllers/main.py:0
+msgid "Please choose the photo or logo again."
+msgstr "Vuelve a elegir la foto o el logotipo."
+
+#. module: myndaris_testimonials
+#: model_terms:ir.ui.view,arch_db:myndaris_testimonials.testimonial_link_expired
+msgid "Please open again the button of the email that you received, or the private link that you kept."
+msgstr "Vuelve a pulsar el botón del correo que recibiste, o abre el enlace privado que guardaste."
+
+#. module: myndaris_testimonials
+#. odoo-python
+#: code:addons/myndaris_testimonials/controllers/main.py:0
+msgid "Please write a little more: one or two sentences are enough."
+msgstr "Escribe un poco más: con una o dos frases basta."
+
+#. module: myndaris_testimonials
+#. odoo-python
+#: code:addons/myndaris_testimonials/controllers/main.py:0
+msgid "Please write a valid email address, or leave it empty."
+msgstr "Escribe un correo válido o déjalo vacío."
+
+#. module: myndaris_testimonials
+#. odoo-python
+#: code:addons/myndaris_testimonials/controllers/main.py:0
+msgid "Please write your name."
+msgstr "Escribe tu nombre."
+
+#. module: myndaris_testimonials
+#: model:ir.model.fields,field_description:myndaris_testimonials.field_myndaris_testimonial__role
+msgid "Position"
+msgstr "Cargo"
+
+#. module: myndaris_testimonials
+#: model_terms:ir.ui.view,arch_db:myndaris_testimonials.testimonial_form
+msgid "Position <span class=\"fw-normal text-muted\">(optional)</span>"
+msgstr "Cargo <span class=\"fw-normal text-muted\">(opcional)</span>"
+
+#. module: myndaris_testimonials
+#: model_terms:ir.ui.view,arch_db:myndaris_testimonials.s_myndaris_testimonials
+msgid "Position and company"
+msgstr "Cargo y empresa"
+
+#. module: myndaris_testimonials
+#: model_terms:ir.ui.view,arch_db:myndaris_testimonials.testimonials_block
+msgid "Previous"
+msgstr "Anterior"
+
+#. module: myndaris_testimonials
+#: model:ir.model.fields,field_description:myndaris_testimonials.field_res_config_settings__myndaris_testimonial_privacy_url
+#: model:ir.model.fields,field_description:myndaris_testimonials.field_website__myndaris_testimonial_privacy_url
+msgid "Privacy Policy for the Testimonials"
+msgstr "Política de privacidad para los testimonios"
+
+#. module: myndaris_testimonials
+#: model_terms:ir.ui.view,arch_db:myndaris_testimonials.testimonial_form
+msgid "Privacy policy"
+msgstr "Política de privacidad"
+
+#. module: myndaris_testimonials
+#: model:ir.model,name:myndaris_testimonials.model_myndaris_testimonial_link_mixin
+msgid "Private Link of a Testimonial"
+msgstr "Enlace privado de un testimonio"
+
+#. module: myndaris_testimonials
+#: model:ir.model.fields.selection,name:myndaris_testimonials.selection__myndaris_testimonial__origin__request
+msgid "Private request"
+msgstr "Petición privada"
+
+#. module: myndaris_testimonials
+#: model:ir.model.fields,field_description:myndaris_testimonials.field_myndaris_testimonial_request__mail_error
+msgid "Problem With the Email"
+msgstr "Problema con el correo"
+
+#. module: myndaris_testimonials
+#: model_terms:ir.ui.view,arch_db:myndaris_testimonials.res_config_settings_view_form
+msgid "Protects you from abuse. The captcha of Odoo is also used if it is active."
+msgstr "Te protege de los abusos. También se usa el captcha de Odoo si está activado."
+
+#. module: myndaris_testimonials
+#: model:ir.model.fields,field_description:myndaris_testimonials.field_myndaris_testimonial__answer
+#: model_terms:ir.ui.view,arch_db:myndaris_testimonials.testimonial_view_form
+msgid "Public Answer"
+msgstr "Respuesta pública"
+
+#. module: myndaris_testimonials
+#: model_terms:ir.ui.view,arch_db:myndaris_testimonials.testimonial_view_form
+#: model_terms:ir.ui.view,arch_db:myndaris_testimonials.testimonial_view_list
+msgid "Publish"
+msgstr "Publicar"
+
+#. module: myndaris_testimonials
+#: model:ir.model.fields.selection,name:myndaris_testimonials.selection__myndaris_testimonial__state__published
+#: model_terms:ir.ui.view,arch_db:myndaris_testimonials.testimonial_view_search
+msgid "Published"
+msgstr "Publicado"
+
+#. module: myndaris_testimonials
+#: model:ir.model.fields,field_description:myndaris_testimonials.field_res_config_settings__myndaris_testimonial_question
+#: model:ir.model.fields,field_description:myndaris_testimonials.field_website__myndaris_testimonial_question
+msgid "Question of the Testimonial Form"
+msgstr "Pregunta del formulario de testimonios"
+
+#. module: myndaris_testimonials
+#: model_terms:ir.ui.view,arch_db:myndaris_testimonials.testimonial_text
+msgid "Read more"
+msgstr "Leer más"
+
+#. module: myndaris_testimonials
+#: model_terms:ir.ui.view,arch_db:myndaris_testimonials.testimonial_view_form
+msgid "Read, keep it private"
+msgstr "Leído, dejarlo en privado"
+
+#. module: myndaris_testimonials
+#: model:ir.model.fields,field_description:myndaris_testimonials.field_myndaris_testimonial__hidden_reason
+#: model:ir.model.fields,field_description:myndaris_testimonials.field_myndaris_testimonial_hide__reason
+msgid "Reason"
+msgstr "Motivo"
+
+#. module: myndaris_testimonials
+#: model_terms:ir.ui.view,arch_db:myndaris_testimonials.res_config_settings_view_form
+msgid "Receives an activity for each new testimonial. Empty: the person who asked for it or, if they cannot review it, somebody who can."
+msgstr "Recibe una actividad por cada testimonio nuevo. Vacío: la persona que lo pidió o, si no puede revisarlo, alguien que sí pueda."
+
+#. module: myndaris_testimonials
+#: model:ir.model.fields,field_description:myndaris_testimonials.field_myndaris_testimonial_ask__recipient_count
+msgid "Recipient Count"
+msgstr "Número de destinatarios"
+
+#. module: myndaris_testimonials
+#: model:ir.model.fields,field_description:myndaris_testimonials.field_myndaris_testimonial_request__reminded_on
+msgid "Reminded On"
+msgstr "Recordado el"
+
+#. module: myndaris_testimonials
+#: model:ir.model.fields,field_description:myndaris_testimonials.field_myndaris_testimonial_ask__reminder_days
+msgid "Reminder After"
+msgstr "Recordatorio a los"
+
+#. module: myndaris_testimonials
+#: model:ir.model.fields,field_description:myndaris_testimonials.field_myndaris_testimonial_request__reminder_date
+msgid "Reminder On"
+msgstr "Recordatorio el"
+
+#. module: myndaris_testimonials
+#: model_terms:ir.ui.view,arch_db:myndaris_testimonials.testimonial_form
+msgid "Remove my photo or logo"
+msgstr "Quitar mi foto o mi logotipo"
+
+#. module: myndaris_testimonials
+#: model_terms:ir.ui.view,arch_db:myndaris_testimonials.testimonials_filters
+msgid "Remove the filter"
+msgstr "Quitar el filtro"
+
+#. module: myndaris_testimonials
+#: model:ir.model.fields,field_description:myndaris_testimonials.field_myndaris_testimonial__request_id
+msgid "Request"
+msgstr "Petición"
+
+#. module: myndaris_testimonials
+#: model:ir.ui.menu,name:myndaris_testimonials.menu_testimonials_requests
+msgid "Requests"
+msgstr "Peticiones"
+
+#. module: myndaris_testimonials
+#: model:ir.model.fields,field_description:myndaris_testimonials.field_myndaris_testimonial__activity_user_id
+msgid "Responsible User"
+msgstr "Usuario responsable"
+
+#. module: myndaris_testimonials
+#: model:res.groups,name:myndaris_testimonials.group_testimonial_manager
+msgid "Review Testimonials"
+msgstr "Revisar testimonios"
+
+#. module: myndaris_testimonials
+#: model_terms:ir.ui.view,arch_db:myndaris_testimonials.testimonial_view_form
+msgid "Review it again"
+msgstr "Revisarlo de nuevo"
+
+#. module: myndaris_testimonials
+#. odoo-python
+#: code:addons/myndaris_testimonials/models/testimonial.py:0
+msgid "Review the testimonial"
+msgstr "Revisar el testimonio"
+
+#. module: myndaris_testimonials
+#: model:ir.model.fields,field_description:myndaris_testimonials.field_myndaris_testimonial__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr "Error de entrega del SMS"
+
+#. module: myndaris_testimonials
+#: model_terms:ir.ui.view,arch_db:myndaris_testimonials.testimonial_form
+msgid "Save the changes"
+msgstr "Guardar los cambios"
+
+#. module: myndaris_testimonials
+#: model_terms:ir.ui.view,arch_db:myndaris_testimonials.testimonials_block
+msgid "See all and how we check them"
+msgstr "Ver todos y cómo los comprobamos"
+
+#. module: myndaris_testimonials
+#: model_terms:ir.ui.view,arch_db:myndaris_testimonials.testimonials
+msgid "See all of them"
+msgstr "Ver todos"
+
+#. module: myndaris_testimonials
+#: model_terms:ir.ui.view,arch_db:myndaris_testimonials.testimonial_link_expired
+#: model_terms:ir.ui.view,arch_db:myndaris_testimonials.testimonial_status
+msgid "See the testimonials"
+msgstr "Ver los testimonios"
+
+#. module: myndaris_testimonials
+#: model_terms:ir.ui.view,arch_db:myndaris_testimonials.testimonial_ask_view_form
+msgid "Send"
+msgstr "Enviar"
+
+#. module: myndaris_testimonials
+#: model_terms:ir.ui.view,arch_db:myndaris_testimonials.testimonial_form
+msgid "Send my testimonial"
+msgstr "Enviar mi testimonio"
+
+#. module: myndaris_testimonials
+#: model:mail.template,description:myndaris_testimonials.mail_template_testimonial_reminder
+msgid "Sent once, some days later, if the customer has not answered."
+msgstr "Se envía una sola vez, unos días después, si el cliente no ha contestado."
+
+#. module: myndaris_testimonials
+#: model:mail.template,description:myndaris_testimonials.mail_template_testimonial_ask
+msgid "Sent to ask a customer for a testimonial. The subject and the message are written each time in the window to send it."
+msgstr "Se envía para pedir un testimonio a un cliente. El asunto y el mensaje se escriben cada vez en la ventana de envío."
+
+#. module: myndaris_testimonials
+#: model:mail.template,description:myndaris_testimonials.mail_template_testimonial_withdrawn
+msgid "Sent when an employee withdraws a testimonial, so that its author knows it and can write it again."
+msgstr "Se envía cuando un empleado retira un testimonio, para que su autor lo sepa y pueda volver a escribirlo."
+
+#. module: myndaris_testimonials
+#: model:ir.model.fields,field_description:myndaris_testimonials.field_myndaris_testimonial__sequence
+#: model:ir.model.fields,field_description:myndaris_testimonials.field_myndaris_testimonial_tag__sequence
+msgid "Sequence"
+msgstr "Secuencia"
+
+#. module: myndaris_testimonials
+#: model_terms:ir.ui.view,arch_db:myndaris_testimonials.testimonial_view_form
+msgid "Service or product"
+msgstr "Servicio o producto"
+
+#. module: myndaris_testimonials
+#: model_terms:ir.ui.view,arch_db:myndaris_testimonials.testimonial_ask_view_form
+msgid "Service or product (optional)"
+msgstr "Servicio o producto (opcional)"
+
+#. module: myndaris_testimonials
+#: model:ir.model.fields,help:myndaris_testimonials.field_myndaris_testimonial__tag_ids
+msgid "Services or products. Visitors can filter by them, and each block of the website can show some of them."
+msgstr "Servicios o productos. Los visitantes pueden filtrar por ellos, y cada bloque del sitio web puede enseñar solo algunos."
+
+#. module: myndaris_testimonials
+#: model:ir.model.fields,field_description:myndaris_testimonials.field_myndaris_testimonial__short_text
+msgid "Shortened Text"
+msgstr "Texto acortado"
+
+#. module: myndaris_testimonials
+#: model_terms:ir.ui.view,arch_db:myndaris_testimonials.testimonial_text
+msgid "Shortened by us. Read all the text"
+msgstr "Acortado por nosotros. Leer el texto completo"
+
+#. module: myndaris_testimonials
+#: model_terms:ir.ui.view,arch_db:myndaris_testimonials.testimonial_view_form
+msgid "Shortened text (optional)"
+msgstr "Texto acortado (opcional)"
+
+#. module: myndaris_testimonials
+#: model:ir.model.fields,field_description:myndaris_testimonials.field_res_config_settings__myndaris_testimonial_credit
+#: model:ir.model.fields,field_description:myndaris_testimonials.field_website__myndaris_testimonial_credit
+msgid "Show a small 'Powered by Myndaris' link under the testimonials"
+msgstr "Mostrar un pequeño enlace «Powered by Myndaris» debajo de los testimonios"
+
+#. module: myndaris_testimonials
+#: model:ir.model.fields,help:myndaris_testimonials.field_res_config_settings__myndaris_testimonial_policy_note
+#: model:ir.model.fields,help:myndaris_testimonials.field_website__myndaris_testimonial_policy_note
+msgid "Shown after the text that explains how the testimonials are checked. If you give something in exchange, such as a discount or a draw, say it here."
+msgstr "Se muestra después del texto que explica cómo se comprueban los testimonios. Si das algo a cambio, como un descuento o un sorteo, dilo aquí."
+
+#. module: myndaris_testimonials
+#: model_terms:ir.ui.view,arch_db:myndaris_testimonials.res_config_settings_view_form
+msgid "Shown next to the text box. A concrete question gets more useful answers."
+msgstr "Se muestra junto al cuadro de texto. Una pregunta concreta consigue respuestas más útiles."
+
+#. module: myndaris_testimonials
+#: model:ir.model.fields,help:myndaris_testimonials.field_myndaris_testimonial__answer
+msgid "Shown under the testimonial as the answer of the company."
+msgstr "Se muestra debajo del testimonio como respuesta de la empresa."
+
+#. module: myndaris_testimonials
+#: model:ir.model.fields,field_description:myndaris_testimonials.field_myndaris_testimonial_ask__skipped
+msgid "Skipped"
+msgstr "No incluidos"
+
+#. module: myndaris_testimonials
+#. odoo-javascript
+#: code:addons/myndaris_testimonials/static/src/website_builder/testimonials_option.xml:0
+msgid "Slider"
+msgstr "Carrusel"
+
+#. module: myndaris_testimonials
+#: model:ir.model.fields,field_description:myndaris_testimonials.field_myndaris_testimonial__source
+#: model:ir.model.fields,field_description:myndaris_testimonials.field_myndaris_testimonial_ask__source_ids
+#: model:ir.model.fields,field_description:myndaris_testimonials.field_myndaris_testimonial_request__source_id
+msgid "Source"
+msgstr "Procedencia"
+
+#. module: myndaris_testimonials
+#: model:ir.model.fields,field_description:myndaris_testimonials.field_myndaris_testimonial_ask__source_model
+#: model:ir.model.fields,field_description:myndaris_testimonials.field_myndaris_testimonial_request__source_model
+msgid "Source Model"
+msgstr "Modelo de origen"
+
+#. module: myndaris_testimonials
+#: model_terms:ir.ui.view,arch_db:myndaris_testimonials.testimonial_author
+msgid "Source:"
+msgstr "Procedencia:"
+
+#. module: myndaris_testimonials
+#: model:ir.model.fields,field_description:myndaris_testimonials.field_myndaris_testimonial__rating
+#: model_terms:ir.ui.view,arch_db:myndaris_testimonials.testimonial_view_search
+msgid "Stars"
+msgstr "Estrellas"
+
+#. module: myndaris_testimonials
+#: model_terms:ir.ui.view,arch_db:myndaris_testimonials.testimonial_form
+msgid "Stars <span class=\"fw-normal text-muted\">(optional)</span>"
+msgstr "Estrellas <span class=\"fw-normal text-muted\">(opcional)</span>"
+
+#. module: myndaris_testimonials
+#: model:ir.model.fields,field_description:myndaris_testimonials.field_myndaris_testimonial__state
+#: model:ir.model.fields,field_description:myndaris_testimonials.field_myndaris_testimonial_request__state
+#: model_terms:ir.ui.view,arch_db:myndaris_testimonials.testimonial_request_view_search
+#: model_terms:ir.ui.view,arch_db:myndaris_testimonials.testimonial_view_search
+msgid "Status"
+msgstr "Estado"
+
+#. module: myndaris_testimonials
+#: model:ir.model.fields,help:myndaris_testimonials.field_myndaris_testimonial__activity_state
+msgid ""
+"Status based on activities\n"
+"Overdue: Due date is already passed\n"
+"Today: Activity date is today\n"
+"Planned: Future activities."
+msgstr ""
+"Estado según las actividades\n"
+"Atrasada: la fecha límite ya ha pasado\n"
+"Hoy: la actividad es para hoy\n"
+"Planificada: actividades futuras."
+
+#. module: myndaris_testimonials
+#: model:ir.model.fields,field_description:myndaris_testimonials.field_myndaris_testimonial_ask__subject
+#: model:ir.model.fields,field_description:myndaris_testimonials.field_myndaris_testimonial_request__subject
+msgid "Subject"
+msgstr "Asunto"
+
+#. module: myndaris_testimonials
+#: model_terms:ir.ui.view,arch_db:myndaris_testimonials.testimonial_view_search
+msgid "Tag"
+msgstr "Etiqueta"
+
+#. module: myndaris_testimonials
+#. odoo-javascript
+#: code:addons/myndaris_testimonials/static/src/website_builder/testimonials_option.xml:0
+#: model:ir.model.fields,field_description:myndaris_testimonials.field_myndaris_testimonial__tag_ids
+#: model:ir.model.fields,field_description:myndaris_testimonials.field_myndaris_testimonial_ask__tag_ids
+#: model:ir.model.fields,field_description:myndaris_testimonials.field_myndaris_testimonial_request__tag_ids
+#: model:ir.ui.menu,name:myndaris_testimonials.menu_testimonials_tags
+msgid "Tags"
+msgstr "Etiquetas"
+
+#. module: myndaris_testimonials
+#: model:ir.model,name:myndaris_testimonials.model_myndaris_testimonial
+#: model:ir.model.fields,field_description:myndaris_testimonials.field_myndaris_testimonial_hide__testimonial_ids
+#: model:ir.model.fields,field_description:myndaris_testimonials.field_myndaris_testimonial_request__testimonial_ids
+#: model:ir.model.fields,field_description:myndaris_testimonials.field_myndaris_testimonial_translation__testimonial_id
+#: model_terms:ir.ui.view,arch_db:myndaris_testimonials.testimonial_view_form
+#: model_terms:ir.ui.view,arch_db:myndaris_testimonials.testimonial_view_search
+msgid "Testimonial"
+msgstr "Testimonio"
+
+#. module: myndaris_testimonials
+#: model:ir.model,name:myndaris_testimonials.model_myndaris_testimonial_request
+#: model_terms:ir.ui.view,arch_db:myndaris_testimonials.testimonial_request_view_form
+msgid "Testimonial Request"
+msgstr "Petición de testimonio"
+
+#. module: myndaris_testimonials
+#: model:ir.actions.act_window,name:myndaris_testimonials.testimonial_request_action
+#: model_terms:ir.ui.view,arch_db:myndaris_testimonials.testimonial_request_view_search
+msgid "Testimonial Requests"
+msgstr "Peticiones de testimonios"
+
+#. module: myndaris_testimonials
+#: model:ir.model,name:myndaris_testimonials.model_myndaris_testimonial_tag
+msgid "Testimonial Tag"
+msgstr "Etiqueta de testimonios"
+
+#. module: myndaris_testimonials
+#: model:ir.actions.act_window,name:myndaris_testimonials.testimonial_tag_action
+msgid "Testimonial Tags"
+msgstr "Etiquetas de testimonios"
+
+#. module: myndaris_testimonials
+#: model:ir.model,name:myndaris_testimonials.model_myndaris_testimonial_translation
+msgid "Testimonial Translation"
+msgstr "Traducción de un testimonio"
+
+#. module: myndaris_testimonials
+#. odoo-python
+#: code:addons/myndaris_testimonials/wizard/testimonial_ask.py:0
+msgid "Testimonial requested from %s."
+msgstr "Testimonio pedido a %s."
+
+#. module: myndaris_testimonials
+#. odoo-python
+#: code:addons/myndaris_testimonials/controllers/main.py:0
+#: model:ir.actions.act_window,name:myndaris_testimonials.testimonial_action
+#: model:ir.model.fields,field_description:myndaris_testimonials.field_res_partner__myndaris_testimonial_count
+#: model:ir.model.fields,field_description:myndaris_testimonials.field_res_users__myndaris_testimonial_count
+#: model:ir.ui.menu,name:myndaris_testimonials.menu_testimonials
+#: model:ir.ui.menu,name:myndaris_testimonials.menu_testimonials_inbox
+#: model:res.groups.privilege,name:myndaris_testimonials.privilege_testimonial
+#: model:website.menu,name:myndaris_testimonials.website_menu_testimonials
+#: model_terms:ir.ui.view,arch_db:myndaris_testimonials.res_config_settings_view_form
+#: model_terms:ir.ui.view,arch_db:myndaris_testimonials.res_partner_view_form
+#: model_terms:ir.ui.view,arch_db:myndaris_testimonials.testimonial_view_graph
+#: model_terms:ir.ui.view,arch_db:myndaris_testimonials.testimonial_view_search
+#: model_terms:ir.ui.view,arch_db:myndaris_testimonials.testimonials_block
+msgid "Testimonials"
+msgstr "Testimonios"
+
+#. module: myndaris_testimonials
+#. odoo-python
+#: code:addons/myndaris_testimonials/wizard/testimonial_ask.py:0
+msgid "Testimonials requested"
+msgstr "Testimonios pedidos"
+
+#. module: myndaris_testimonials
+#: model_terms:ir.ui.view,arch_db:myndaris_testimonials.testimonials_summary
+msgid "Testimonials with stars:"
+msgstr "Testimonios con estrellas:"
+
+#. module: myndaris_testimonials
+#: model_terms:ir.ui.view,arch_db:myndaris_testimonials.testimonials_block
+msgid "Testimonials:"
+msgstr "Testimonios:"
+
+#. module: myndaris_testimonials
+#: model:mail.template,name:myndaris_testimonials.mail_template_testimonial_ask
+msgid "Testimonials: Ask for a Testimonial"
+msgstr "Testimonios: pedir un testimonio"
+
+#. module: myndaris_testimonials
+#: model:mail.template,name:myndaris_testimonials.mail_template_testimonial_reminder
+msgid "Testimonials: Reminder"
+msgstr "Testimonios: recordatorio"
+
+#. module: myndaris_testimonials
+#: model:mail.template,name:myndaris_testimonials.mail_template_testimonial_withdrawn
+msgid "Testimonials: Withdrawn by the Company"
+msgstr "Testimonios: retirado por la empresa"
+
+#. module: myndaris_testimonials
+#: model:ir.actions.server,name:myndaris_testimonials.ir_cron_testimonial_daily_ir_actions_server
+msgid "Testimonials: send the reminders and delete old personal data"
+msgstr "Testimonios: enviar los recordatorios y borrar los datos personales antiguos"
+
+#. module: myndaris_testimonials
+#: model:ir.model.fields,field_description:myndaris_testimonials.field_myndaris_testimonial_ask__text_lang
+msgid "Text Lang"
+msgstr "Idioma del texto"
+
+#. module: myndaris_testimonials
+#: model_terms:ir.ui.view,arch_db:myndaris_testimonials.testimonial_view_form
+msgid "Thank the person, or explain your side with respect. It is shown under the testimonial."
+msgstr "Da las gracias a la persona o explica tu versión con respeto. Se muestra debajo del testimonio."
+
+#. module: myndaris_testimonials
+#: model_terms:ir.ui.view,arch_db:myndaris_testimonials.testimonial_declined
+msgid "Thank you for telling us. You can close this page."
+msgstr "Gracias por decírnoslo. Ya puedes cerrar esta página."
+
+#. module: myndaris_testimonials
+#. odoo-python
+#: code:addons/myndaris_testimonials/models/website.py:0
+msgid ""
+"Thank you for trusting us. Would you tell us in a few words how it went?\n"
+"\n"
+"Your opinion helps us to improve, and it helps other people who are thinking about working with us."
+msgstr ""
+"Gracias por confiar en nosotros. ¿Nos cuentas en pocas palabras qué tal fue?\n"
+"\n"
+"Tu opinión nos ayuda a mejorar, y ayuda a otras personas que están pensando en trabajar con nosotros."
+
+#. module: myndaris_testimonials
+#: model_terms:ir.ui.view,arch_db:myndaris_testimonials.testimonial_status
+msgid "Thank you! We have received your testimonial."
+msgstr "¡Gracias! Hemos recibido tu testimonio."
+
+#. module: myndaris_testimonials
+#: model_terms:ir.ui.view,arch_db:myndaris_testimonials.testimonials_policy
+msgid "The average counts all the published ones that have stars."
+msgstr "La media cuenta todos los publicados que tienen estrellas."
+
+#. module: myndaris_testimonials
+#: model_terms:ir.ui.view,arch_db:myndaris_testimonials.s_myndaris_testimonials
+msgid "The block takes the published testimonials with the tags that you choose."
+msgstr "El bloque coge los testimonios publicados con las etiquetas que elijas."
+
+#. module: myndaris_testimonials
+#: model:ir.model.fields.selection,name:myndaris_testimonials.selection__myndaris_testimonial__withdrawn_by__company
+msgid "The company, because the person asked for it"
+msgstr "La empresa, porque la persona lo pidió"
+
+#. module: myndaris_testimonials
+#. odoo-python
+#: code:addons/myndaris_testimonials/models/testimonial.py:0
+msgid "The data of this testimonial has been deleted, so it cannot be used any more."
+msgstr "Los datos de este testimonio se han borrado, así que ya no se puede usar."
+
+#. module: myndaris_testimonials
+#: model_terms:ir.ui.view,arch_db:myndaris_testimonials.testimonial_view_form
+msgid "The data that the person wrote has been deleted."
+msgstr "Los datos que escribió la persona se han borrado."
+
+#. module: myndaris_testimonials
+#: model_terms:ir.ui.view,arch_db:myndaris_testimonials.testimonial_request_view_form
+msgid "The email could not be sent:"
+msgstr "No se ha podido enviar el correo:"
+
+#. module: myndaris_testimonials
+#: model_terms:ir.ui.view,arch_db:myndaris_testimonials.testimonial_ask_view_form
+msgid "The email greets each person by name, and has a button with the private link and another link to stop being asked. People with another language receive the usual texts in their language, if you do not change them here."
+msgstr "El correo saluda a cada persona por su nombre, y lleva un botón con el enlace privado y otro enlace para que no le vuelvan a preguntar. Quien tiene otro idioma recibe los textos habituales en el suyo, si no los cambias aquí."
+
+#. module: myndaris_testimonials
+#. odoo-python
+#: code:addons/myndaris_testimonials/models/testimonial_request.py:0
+msgid "The email server has not accepted it."
+msgstr "El servidor de correo no lo ha aceptado."
+
+#. module: myndaris_testimonials
+#: model_terms:ir.ui.view,arch_db:myndaris_testimonials.res_config_settings_view_form
+msgid "The first text of the email to ask for a testimonial. You can change it each time."
+msgstr "El primer texto del correo para pedir un testimonio. Puedes cambiarlo cada vez."
+
+#. module: myndaris_testimonials
+#: model:ir.model.fields,help:myndaris_testimonials.field_res_config_settings__myndaris_testimonial_message
+#: model:ir.model.fields,help:myndaris_testimonials.field_website__myndaris_testimonial_message
+msgid "The first text of the email. You can change it each time."
+msgstr "El primer texto del correo. Puedes cambiarlo cada vez."
+
+#. module: myndaris_testimonials
+#: model:ir.model.fields,help:myndaris_testimonials.field_res_config_settings__myndaris_testimonial_privacy_url
+#: model:ir.model.fields,help:myndaris_testimonials.field_website__myndaris_testimonial_privacy_url
+msgid "The forms link to this page."
+msgstr "Los formularios enlazan a esta página."
+
+#. module: myndaris_testimonials
+#: model_terms:ir.ui.view,arch_db:myndaris_testimonials.testimonial_request_view_form
+msgid "The link of this email is private: only the person who receives it can write, change or withdraw the testimonial. That is why it is not shown here."
+msgstr "El enlace de este correo es privado: solo quien lo recibe puede escribir, cambiar o retirar el testimonio. Por eso no se enseña aquí."
+
+#. module: myndaris_testimonials
+#: model_terms:ir.ui.view,arch_db:myndaris_testimonials.testimonials
+msgid "The opinions about our company and our services, just as people wrote them."
+msgstr "Las opiniones sobre nuestra empresa y nuestros servicios, tal como las escribieron."
+
+#. module: myndaris_testimonials
+#. odoo-python
+#: code:addons/myndaris_testimonials/models/testimonial.py:0
+msgid "The opinions of other people are not deleted: then the average and the numbers of the website would not be true. Hide it with its reason or, if the person has asked for it, use the button to withdraw it. The personal data of the hidden and withdrawn ones is deleted by itself."
+msgstr "Las opiniones de otras personas no se borran: la media y los números del sitio web dejarían de ser ciertos. Ocúltala con su motivo o, si la persona lo ha pedido, usa el botón para retirarla. Los datos personales de las ocultas y las retiradas se borran solos."
+
+#. module: myndaris_testimonials
+#: model_terms:ir.ui.view,arch_db:myndaris_testimonials.res_config_settings_view_form
+msgid "The page /testimonials already explains how they are checked. Add here what you want to say. If you give something in exchange, such as a discount, you have to say it."
+msgstr "La página /testimonials ya explica cómo se comprueban. Añade aquí lo que quieras decir. Si das algo a cambio, como un descuento, tienes que decirlo."
+
+#. module: myndaris_testimonials
+#. odoo-python
+#: code:addons/myndaris_testimonials/models/testimonial.py:0
+msgid "The person allows publishing it. Publish it, or hide it with its reason."
+msgstr "La persona permite publicarlo. Publícalo u ocúltalo con su motivo."
+
+#. module: myndaris_testimonials
+#: model:ir.model.fields,help:myndaris_testimonials.field_myndaris_testimonial__can_publish
+msgid "The person allows publishing the testimonial."
+msgstr "La persona permite publicar el testimonio."
+
+#. module: myndaris_testimonials
+#: model:ir.model.fields,help:myndaris_testimonials.field_myndaris_testimonial__can_use_photo
+msgid "The person allows showing the photo or logo."
+msgstr "La persona permite enseñar la foto o el logotipo."
+
+#. module: myndaris_testimonials
+#. odoo-python
+#: code:addons/myndaris_testimonials/models/testimonial_request.py:0
+msgid "The person changes or withdraws the testimonial with the link of this request, so it cannot be deleted."
+msgstr "La persona cambia o retira el testimonio con el enlace de esta petición, así que no se puede borrar."
+
+#. module: myndaris_testimonials
+#: model:ir.model.fields.selection,name:myndaris_testimonials.selection__myndaris_testimonial__hidden_reason__private
+msgid "The person does not allow publishing it"
+msgstr "La persona no permite publicarlo"
+
+#. module: myndaris_testimonials
+#: model_terms:ir.ui.view,arch_db:myndaris_testimonials.testimonial_view_form
+msgid "The person does not allow publishing this testimonial: it is only for your company."
+msgstr "La persona no permite publicar este testimonio: es solo para tu empresa."
+
+#. module: myndaris_testimonials
+#. odoo-python
+#: code:addons/myndaris_testimonials/models/testimonial.py:0
+msgid "The person has changed the testimonial on the website."
+msgstr "La persona ha cambiado el testimonio en el sitio web."
+
+#. module: myndaris_testimonials
+#. odoo-python
+#: code:addons/myndaris_testimonials/controllers/main.py:0
+msgid "The person has withdrawn the testimonial on the website."
+msgstr "La persona ha retirado el testimonio en el sitio web."
+
+#. module: myndaris_testimonials
+#: model:ir.model.fields,help:myndaris_testimonials.field_myndaris_testimonial_hide__reason
+msgid "The person sees it when they open their link, and the website says how many testimonials are hidden."
+msgstr "La persona lo ve al abrir su enlace, y el sitio web dice cuántos testimonios hay ocultos."
+
+#. module: myndaris_testimonials
+#: model:ir.model.fields.selection,name:myndaris_testimonials.selection__myndaris_testimonial__withdrawn_by__person
+msgid "The person, on the website"
+msgstr "La persona, en el sitio web"
+
+#. module: myndaris_testimonials
+#: model_terms:ir.ui.view,arch_db:myndaris_testimonials.testimonial_view_form
+msgid "The request is kept some months more, so that their private link works."
+msgstr "La petición se conserva unos meses más, para que funcione su enlace privado."
+
+#. module: myndaris_testimonials
+#: model:ir.model.fields,help:myndaris_testimonials.field_myndaris_testimonial_ask__tag_ids
+msgid "The service or product that the testimonial is about."
+msgstr "El servicio o producto del que trata el testimonio."
+
+#. module: myndaris_testimonials
+#. odoo-python
+#: code:addons/myndaris_testimonials/models/testimonial.py:0
+msgid ""
+"The shortened text can only have words of the original, in the same order. Write […] in each place where you have left something out.\n"
+"\n"
+"This part is not in the original: %s"
+msgstr ""
+"El texto acortado solo puede tener palabras del original, en el mismo orden. Escribe […] en cada sitio donde hayas quitado algo.\n"
+"\n"
+"Esta parte no está en el original: %s"
+
+#. module: myndaris_testimonials
+#. odoo-python
+#: code:addons/myndaris_testimonials/models/testimonial.py:0
+msgid "The status and the origin of a testimonial cannot be changed by hand."
+msgstr "El estado y el origen de un testimonio no se pueden cambiar a mano."
+
+#. module: myndaris_testimonials
+#. odoo-python
+#: code:addons/myndaris_testimonials/models/website.py:0
+msgid "The testimonials per hour start at 1, and the days and the months cannot be negative."
+msgstr "Los testimonios por hora empiezan en 1, y los días y los meses no pueden ser negativos."
+
+#. module: myndaris_testimonials
+#. odoo-python
+#: code:addons/myndaris_testimonials/models/testimonial.py:0
+msgid "The testimonials that you add are always marked as added by hand and need to be reviewed."
+msgstr "Los testimonios que añades se marcan siempre como añadidos a mano y hay que revisarlos."
+
+#. module: myndaris_testimonials
+#: model_terms:ir.ui.view,arch_db:myndaris_testimonials.testimonial_hide_view_form
+msgid "The website says how many are hidden, and the person sees the reason in the private link."
+msgstr "El sitio web dice cuántos hay ocultos, y la persona ve el motivo en su enlace privado."
+
+#. module: myndaris_testimonials
+#: model_terms:ir.ui.view,arch_db:myndaris_testimonials.testimonial_view_form
+msgid "The website shows each visitor the translation into their language, with a note and the original text."
+msgstr "El sitio web enseña a cada visitante la traducción a su idioma, con un aviso y el texto original."
+
+#. module: myndaris_testimonials
+#: model_terms:ir.ui.view,arch_db:myndaris_testimonials.testimonials
+msgid "There are no testimonials with this filter."
+msgstr "No hay testimonios con este filtro."
+
+#. module: myndaris_testimonials
+#: model_terms:ir.ui.view,arch_db:myndaris_testimonials.testimonials
+msgid "There are no testimonials yet"
+msgstr "Todavía no hay testimonios"
+
+#. module: myndaris_testimonials
+#: model:ir.model.constraint,message:myndaris_testimonials.constraint_myndaris_testimonial_translation_lang_uniq
+msgid "There is already a translation into this language."
+msgstr "Ya hay una traducción a este idioma."
+
+#. module: myndaris_testimonials
+#. odoo-python
+#: code:addons/myndaris_testimonials/wizard/testimonial_ask.py:0
+msgid "There is nobody to send it to."
+msgstr "No hay nadie a quien enviárselo."
+
+#. module: myndaris_testimonials
+#: model_terms:ir.ui.view,arch_db:myndaris_testimonials.testimonials_block
+msgid "There is nothing published for this block yet. Visitors do not see it until then."
+msgstr "Todavía no hay nada publicado para este bloque. Hasta entonces, los visitantes no lo ven."
+
+#. module: myndaris_testimonials
+#: model_terms:ir.ui.view,arch_db:myndaris_testimonials.testimonials_policy
+msgid "These are opinions about our company and its services."
+msgstr "Son opiniones sobre nuestra empresa y sus servicios."
+
+#. module: myndaris_testimonials
+#: model_terms:ir.ui.view,arch_db:myndaris_testimonials.testimonial_ask_view_form
+msgid "This company has no website in Odoo, so its testimonials could not be shown anywhere. Ask for them from the company of your website."
+msgstr "Esta empresa no tiene sitio web en Odoo, así que sus testimonios no se podrían mostrar en ninguna parte. Pídelos desde la empresa de tu sitio web."
+
+#. module: myndaris_testimonials
+#. odoo-python
+#: code:addons/myndaris_testimonials/wizard/testimonial_ask.py:0
+msgid "This document has no customer. Choose one to ask for a testimonial."
+msgstr "Este documento no tiene cliente. Elige uno para pedir un testimonio."
+
+#. module: myndaris_testimonials
+#. odoo-python
+#: code:addons/myndaris_testimonials/controllers/main.py:0
+#: model_terms:ir.ui.view,arch_db:myndaris_testimonials.testimonial_link_expired
+msgid "This link does not work"
+msgstr "Este enlace no funciona"
+
+#. module: myndaris_testimonials
+#: model:ir.model.fields,help:myndaris_testimonials.field_res_config_settings__myndaris_testimonial_user_id
+#: model:ir.model.fields,help:myndaris_testimonials.field_website__myndaris_testimonial_user_id
+msgid "This person receives an activity for each new testimonial. Without it, the one who asked for it does or, if they cannot review it, somebody who can."
+msgstr "Esta persona recibe una actividad por cada testimonio nuevo. Si no hay nadie, la recibe quien lo pidió o, si no puede revisarlo, alguien que sí pueda."
+
+#. module: myndaris_testimonials
+#: model:ir.model.constraint,message:myndaris_testimonials.constraint_myndaris_testimonial_request_uniq
+msgid "This request already has its testimonial."
+msgstr "Esta petición ya tiene su testimonio."
+
+#. module: myndaris_testimonials
+#. odoo-python
+#: code:addons/myndaris_testimonials/models/testimonial.py:0
+msgid "This testimonial cannot be moved to another website, because it would disappear from its own one. Leave the website empty to show it on all the websites of the company."
+msgstr "Este testimonio no se puede pasar a otro sitio web, porque desaparecería del suyo. Deja vacío el sitio web para mostrarlo en todos los de la empresa."
+
+#. module: myndaris_testimonials
+#: model_terms:ir.ui.view,arch_db:myndaris_testimonials.testimonial_view_form
+msgid "Tick them only if the person has allowed it, and keep the proof, such as the email or the letter."
+msgstr "Márcalas solo si la persona lo ha permitido, y guarda la prueba, como el correo o la carta."
+
+#. module: myndaris_testimonials
+#: model_terms:ir.ui.view,arch_db:myndaris_testimonials.testimonial_view_search
+msgid "To Review"
+msgstr "Por revisar"
+
+#. module: myndaris_testimonials
+#: model:ir.model.fields.selection,name:myndaris_testimonials.selection__myndaris_testimonial__state__new
+msgid "To review"
+msgstr "Por revisar"
+
+#. module: myndaris_testimonials
+#: model_terms:ir.ui.view,arch_db:myndaris_testimonials.testimonial_text
+msgid "Translated by us. See the original ("
+msgstr "Traducido por nosotros. Ver el original ("
+
+#. module: myndaris_testimonials
+#: model:ir.model.fields,field_description:myndaris_testimonials.field_myndaris_testimonial_translation__text
+msgid "Translation"
+msgstr "Traducción"
+
+#. module: myndaris_testimonials
+#: model:ir.model.fields,field_description:myndaris_testimonials.field_myndaris_testimonial__translation_ids
+#: model_terms:ir.ui.view,arch_db:myndaris_testimonials.testimonial_view_form
+msgid "Translations"
+msgstr "Traducciones"
+
+#. module: myndaris_testimonials
+#: model_terms:ir.ui.view,arch_db:myndaris_testimonials.testimonial_request_view_form
+msgid "Try to send it again"
+msgstr "Intentar enviarlo de nuevo"
+
+#. module: myndaris_testimonials
+#: model:ir.model.fields,help:myndaris_testimonials.field_myndaris_testimonial__activity_exception_decoration
+msgid "Type of the exception activity on record."
+msgstr "Tipo de la actividad de excepción registrada."
+
+#. module: myndaris_testimonials
+#: model:ir.model.fields,field_description:myndaris_testimonials.field_myndaris_testimonial_ask__unproved
+msgid "Unproved"
+msgstr "Sin comprobar"
+
+#. module: myndaris_testimonials
+#: model_terms:ir.actions.act_window,help:myndaris_testimonials.testimonial_action
+msgid "Use Testimonials &gt; Ask for a Testimonial, or the menu Actions of a contact, an order, an invoice or a project. What people write arrives here for you to review it."
+msgstr "Usa Testimonios &gt; Pedir un testimonio, o el menú Acciones de un contacto, un pedido, una factura o un proyecto. Lo que escriban llega aquí para que lo revises."
+
+#. module: myndaris_testimonials
+#: model_terms:ir.ui.view,arch_db:myndaris_testimonials.testimonial_view_form
+msgid "Use it only if the person has asked you to withdraw the testimonial. Its text, its name and its photo will be deleted for ever. If you asked for it by email, we will tell the person, and the website says how many you have withdrawn."
+msgstr "Úsalo solo si la persona te ha pedido retirar el testimonio. Su texto, su nombre y su foto se borrarán para siempre. Si se lo pediste por correo, avisaremos a la persona, y el sitio web dice cuántos has retirado."
+
+#. module: myndaris_testimonials
+#: model_terms:ir.actions.act_window,help:myndaris_testimonials.testimonial_tag_action
+msgid "Use one for each service or product. Visitors can filter by them, and each block of the website can show only some of them."
+msgstr "Usa una para cada servicio o producto. Los visitantes pueden filtrar por ellas, y cada bloque del sitio web puede enseñar solo algunas."
+
+#. module: myndaris_testimonials
+#: model_terms:ir.ui.view,arch_db:myndaris_testimonials.testimonial_view_list
+msgid "Verified"
+msgstr "Verificado"
+
+#. module: myndaris_testimonials
+#: model:ir.model.fields,field_description:myndaris_testimonials.field_myndaris_testimonial__is_verified
+msgid "Verified Customer"
+msgstr "Cliente verificado"
+
+#. module: myndaris_testimonials
+#: model_terms:ir.ui.view,arch_db:myndaris_testimonials.testimonial_view_search
+msgid "Verified Customers"
+msgstr "Clientes verificados"
+
+#. module: myndaris_testimonials
+#: model_terms:ir.ui.view,arch_db:myndaris_testimonials.testimonial_form
+msgid "Very bad"
+msgstr "Muy mal"
+
+#. module: myndaris_testimonials
+#: model_terms:ir.ui.view,arch_db:myndaris_testimonials.testimonial_form
+msgid "Very good"
+msgstr "Muy bien"
+
+#. module: myndaris_testimonials
+#: model_terms:ir.ui.view,arch_db:myndaris_testimonials.testimonial_request_view_search
+msgid "Waiting for an Answer"
+msgstr "Esperando respuesta"
+
+#. module: myndaris_testimonials
+#: model:ir.model.fields.selection,name:myndaris_testimonials.selection__myndaris_testimonial_request__state__sent
+msgid "Waiting for an answer"
+msgstr "Esperando respuesta"
+
+#. module: myndaris_testimonials
+#. odoo-javascript
+#: code:addons/myndaris_testimonials/static/src/website_builder/testimonials_option.xml:0
+msgid "Wall"
+msgstr "Muro"
+
+#. module: myndaris_testimonials
+#. odoo-python
+#: code:addons/myndaris_testimonials/controllers/main.py:0
+msgid "We are receiving many testimonials at this moment. Please try again in one hour."
+msgstr "Estamos recibiendo muchos testimonios en este momento. Inténtalo de nuevo dentro de una hora."
+
+#. module: myndaris_testimonials
+#: model_terms:ir.ui.view,arch_db:myndaris_testimonials.testimonials_policy
+msgid "We do not change what people write. If we shorten or translate a text, we say so and the original can be read next to it. The authors can change or withdraw their testimonial whenever they want."
+msgstr "No cambiamos lo que escribe la gente. Si acortamos o traducimos un texto, lo decimos y el original se puede leer al lado. Los autores pueden cambiar o retirar su testimonio cuando quieran."
+
+#. module: myndaris_testimonials
+#: model_terms:ir.ui.view,arch_db:myndaris_testimonials.testimonial_status
+msgid "We have deleted your text, your name, your photo and your permissions."
+msgstr "Hemos borrado tu texto, tu nombre, tu foto y tus permisos."
+
+#. module: myndaris_testimonials
+#: model_terms:ir.ui.view,arch_db:myndaris_testimonials.testimonial_ask_view_form
+msgid "We have not found any order, customer invoice or project of:"
+msgstr "No hemos encontrado ningún pedido, factura de cliente ni proyecto de:"
+
+#. module: myndaris_testimonials
+#: model:mail.template,subject:myndaris_testimonials.mail_template_testimonial_withdrawn
+msgid "We have withdrawn your testimonial"
+msgstr "Hemos retirado tu testimonio"
+
+#. module: myndaris_testimonials
+#: model_terms:ir.ui.view,arch_db:myndaris_testimonials.testimonial_status
+msgid "We have withdrawn your testimonial, because we understand that you asked us to."
+msgstr "Hemos retirado tu testimonio, porque entendemos que nos lo pediste."
+
+#. module: myndaris_testimonials
+#: model_terms:ir.ui.view,arch_db:myndaris_testimonials.testimonial_form
+msgid "We never publish it. It only helps us to check who you are."
+msgstr "Nunca lo publicamos. Solo nos ayuda a comprobar quién eres."
+
+#. module: myndaris_testimonials
+#. odoo-python
+#: code:addons/myndaris_testimonials/controllers/main.py:0
+msgid "We only keep the request that we sent you, with your email, for %s months, so that your link works."
+msgstr "Solo conservamos la petición que te enviamos, con tu correo, durante %s meses, para que funcione tu enlace."
+
+#. module: myndaris_testimonials
+#. odoo-python
+#: code:addons/myndaris_testimonials/controllers/main.py:0
+msgid "We only keep the request that we sent you, with your email, for 1 month, so that your link works."
+msgstr "Solo conservamos la petición que te enviamos, con tu correo, durante 1 mes, para que funcione tu enlace."
+
+#. module: myndaris_testimonials
+#. odoo-python
+#: code:addons/myndaris_testimonials/controllers/main.py:0
+msgid "We only keep the request that we sent you, with your email, so that your link works."
+msgstr "Solo conservamos la petición que te enviamos, con tu correo, para que funcione tu enlace."
+
+#. module: myndaris_testimonials
+#: model_terms:ir.ui.view,arch_db:myndaris_testimonials.testimonials_policy
+msgid "We read all of them before publishing them, and we publish the good and the bad ones. We only leave out the ones with insults or discriminatory language, personal data of other people, advertising or illegal content, and the ones that are not about us or are not a real experience."
+msgstr "Los leemos todos antes de publicarlos, y publicamos los buenos y los malos. Solo dejamos fuera los que tienen insultos o lenguaje discriminatorio, datos personales de otras personas, publicidad o contenido ilegal, y los que no tratan de nosotros o no son una experiencia real."
+
+#. module: myndaris_testimonials
+#: model_terms:ir.ui.view,arch_db:myndaris_testimonials.testimonial_status
+msgid "We will read it before publishing it. We do it with all of them, the good and the bad ones."
+msgstr "Lo leeremos antes de publicarlo. Lo hacemos con todos, los buenos y los malos."
+
+#. module: myndaris_testimonials
+#: model:ir.model,name:myndaris_testimonials.model_website
+#: model:ir.model.fields,field_description:myndaris_testimonials.field_myndaris_testimonial__website_id
+#: model:ir.model.fields,field_description:myndaris_testimonials.field_myndaris_testimonial_ask__website_id
+#: model:ir.model.fields,field_description:myndaris_testimonials.field_myndaris_testimonial_request__website_id
+#: model_terms:ir.ui.view,arch_db:myndaris_testimonials.testimonial_view_search
+msgid "Website"
+msgstr "Sitio web"
+
+#. module: myndaris_testimonials
+#: model:ir.model,name:myndaris_testimonials.model_website_menu
+msgid "Website Menu"
+msgstr "Menú del sitio web"
+
+#. module: myndaris_testimonials
+#: model:ir.model.fields,field_description:myndaris_testimonials.field_myndaris_testimonial__website_message_ids
+msgid "Website Messages"
+msgstr "Mensajes del sitio web"
+
+#. module: myndaris_testimonials
+#: model:ir.model.fields,help:myndaris_testimonials.field_myndaris_testimonial__website_message_ids
+msgid "Website communication history"
+msgstr "Historial de comunicación del sitio web"
+
+#. module: myndaris_testimonials
+#. odoo-python
+#: code:addons/myndaris_testimonials/models/website.py:0
+#: model_terms:ir.ui.view,arch_db:myndaris_testimonials.res_config_settings_view_form
+msgid "What did you need, and how did we help you?"
+msgstr "¿Qué necesitabas y cómo te ayudamos?"
+
+#. module: myndaris_testimonials
+#: model_terms:ir.ui.view,arch_db:myndaris_testimonials.s_myndaris_testimonials
+#: model_terms:ir.ui.view,arch_db:myndaris_testimonials.testimonials
+msgid "What our customers say"
+msgstr "Lo que dicen nuestros clientes"
+
+#. module: myndaris_testimonials
+#: model_terms:ir.ui.view,arch_db:myndaris_testimonials.testimonial_view_form
+msgid "What the person accepted"
+msgstr "Lo que aceptó la persona"
+
+#. module: myndaris_testimonials
+#: model:ir.model.fields,help:myndaris_testimonials.field_res_config_settings__myndaris_testimonial_hour_limit
+#: model:ir.model.fields,help:myndaris_testimonials.field_website__myndaris_testimonial_hour_limit
+msgid "When the website has received so many in the last hour, the form asks the visitors to try again later."
+msgstr "Cuando el sitio web ha recibido tantos en la última hora, el formulario pide a los visitantes que lo intenten más tarde."
+
+#. module: myndaris_testimonials
+#: model:ir.model.fields,help:myndaris_testimonials.field_myndaris_testimonial__source
+msgid "Where the testimonial was before, such as Google or a letter. It is shown on the website."
+msgstr "Dónde estaba antes el testimonio, como Google o una carta. Se muestra en el sitio web."
+
+#. module: myndaris_testimonials
+#: model:ir.model.fields,field_description:myndaris_testimonials.field_res_config_settings__myndaris_testimonial_user_id
+#: model:ir.model.fields,field_description:myndaris_testimonials.field_website__myndaris_testimonial_user_id
+msgid "Who Reviews the Testimonials"
+msgstr "Quién revisa los testimonios"
+
+#. module: myndaris_testimonials
+#: model_terms:ir.ui.view,arch_db:myndaris_testimonials.testimonial_status
+msgid "With it you can change or withdraw your testimonial at any time. We do not send it by email, so copy it now."
+msgstr "Con él puedes cambiar o retirar tu testimonio cuando quieras. No lo enviamos por correo, así que cópialo ahora."
+
+#. module: myndaris_testimonials
+#: model_terms:ir.ui.view,arch_db:myndaris_testimonials.testimonial_view_form
+msgid "Withdraw"
+msgstr "Retirar"
+
+#. module: myndaris_testimonials
+#: model_terms:ir.ui.view,arch_db:myndaris_testimonials.testimonial_form_page
+msgid "Withdraw my testimonial"
+msgstr "Retirar mi testimonio"
+
+#. module: myndaris_testimonials
+#: model:ir.model.fields.selection,name:myndaris_testimonials.selection__myndaris_testimonial__state__withdrawn
+#: model_terms:ir.ui.view,arch_db:myndaris_testimonials.testimonial_view_search
+msgid "Withdrawn"
+msgstr "Retirado"
+
+#. module: myndaris_testimonials
+#: model:ir.model.fields,field_description:myndaris_testimonials.field_myndaris_testimonial__withdrawn_by
+msgid "Withdrawn By"
+msgstr "Retirado por"
+
+#. module: myndaris_testimonials
+#: model_terms:ir.ui.view,arch_db:myndaris_testimonials.testimonial_view_form
+msgid "Withdrawn by:"
+msgstr "Retirado por:"
+
+#. module: myndaris_testimonials
+#. odoo-python
+#: code:addons/myndaris_testimonials/models/testimonial.py:0
+msgid "Withdrawn from Odoo, because the person asked for it."
+msgstr "Retirado desde Odoo, porque la persona lo pidió."
+
+#. module: myndaris_testimonials
+#. odoo-python
+#: code:addons/myndaris_testimonials/models/testimonial.py:0
+msgid "Withdrawn testimonial"
+msgstr "Testimonio retirado"
+
+#. module: myndaris_testimonials
+#: model_terms:ir.ui.view,arch_db:myndaris_testimonials.testimonial_view_search
+msgid "Without Answer"
+msgstr "Sin respuesta"
+
+#. module: myndaris_testimonials
+#: model:ir.model.fields,help:myndaris_testimonials.field_myndaris_testimonial_request__customer_proof
+msgid "Without it, the testimonial is not shown as written by a verified customer."
+msgstr "Sin ello, el testimonio no sale como escrito por un cliente verificado."
+
+#. module: myndaris_testimonials
+#: model:ir.model.fields.selection,name:myndaris_testimonials.selection__myndaris_testimonial__rating__0
+#: model_terms:ir.ui.view,arch_db:myndaris_testimonials.testimonial_form
+msgid "Without stars"
+msgstr "Sin estrellas"
+
+#. module: myndaris_testimonials
+#. odoo-javascript
+#: code:addons/myndaris_testimonials/static/src/website_builder/testimonials_option.xml:0
+msgid "Without tags, it shows all the published ones"
+msgstr "Sin etiquetas, enseña todos los publicados"
+
+#. module: myndaris_testimonials
+#: model_terms:ir.ui.view,arch_db:myndaris_testimonials.testimonial_form
+msgid "Without the first permission, only our team will read it."
+msgstr "Sin el primer permiso, solo lo leerá nuestro equipo."
+
+#. module: myndaris_testimonials
+#: model:ir.model.fields,help:myndaris_testimonials.field_myndaris_testimonial__website_id
+msgid "Without website, it can be shown on all the websites of the company. What a person has written for one website cannot be moved to another one."
+msgstr "Sin sitio web, se puede mostrar en todos los de la empresa. Lo que una persona ha escrito para un sitio web no se puede pasar a otro."
+
+#. module: myndaris_testimonials
+#: model:ir.model.fields,field_description:myndaris_testimonials.field_myndaris_testimonial__organization
+msgid "Works At"
+msgstr "Trabaja en"
+
+#. module: myndaris_testimonials
+#. odoo-python
+#: code:addons/myndaris_testimonials/models/website.py:0
+msgid "Write the address of the privacy policy like this: /privacy or https://www.example.com/privacy"
+msgstr "Escribe la dirección de la política de privacidad así: /privacidad o https://www.example.com/privacidad"
+
+#. module: myndaris_testimonials
+#. odoo-python
+#: code:addons/myndaris_testimonials/models/testimonial.py:0
+msgid "Write the complete link to the source, such as https://www.example.com"
+msgstr "Escribe el enlace completo a la procedencia, como https://www.example.com"
+
+#. module: myndaris_testimonials
+#. odoo-python
+#: code:addons/myndaris_testimonials/models/testimonial.py:0
+msgid "Write the name and the text before publishing it."
+msgstr "Escribe el nombre y el texto antes de publicarlo."
+
+#. module: myndaris_testimonials
+#. odoo-python
+#: code:addons/myndaris_testimonials/models/testimonial.py:0
+msgid "Write where the testimonial comes from and its date: the website shows them, because it was not written there."
+msgstr "Escribe de dónde viene el testimonio y su fecha: el sitio web los muestra, porque no se escribió allí."
+
+#. module: myndaris_testimonials
+#: model_terms:ir.ui.view,arch_db:myndaris_testimonials.testimonials
+msgid "Write your testimonial"
+msgstr "Escribe tu testimonio"
+
+#. module: myndaris_testimonials
+#: model:ir.model.fields,field_description:myndaris_testimonials.field_myndaris_testimonial__date
+#: model_terms:ir.ui.view,arch_db:myndaris_testimonials.testimonial_view_search
+msgid "Written On"
+msgstr "Escrito el"
+
+#. module: myndaris_testimonials
+#: model:ir.model.fields,help:myndaris_testimonials.field_myndaris_testimonial__email
+msgid "Written in the open form, only to check who the person is. It is never published."
+msgstr "Escrito en el formulario abierto, solo para comprobar quién es la persona. Nunca se publica."
+
+#. module: myndaris_testimonials
+#. odoo-python
+#: code:addons/myndaris_testimonials/controllers/main.py:0
+msgid "You have sent many changes. Please try again in one hour."
+msgstr "Has enviado muchos cambios. Inténtalo de nuevo dentro de una hora."
+
+#. module: myndaris_testimonials
+#: model_terms:ir.ui.view,arch_db:myndaris_testimonials.testimonial_status
+msgid "You have withdrawn your testimonial."
+msgstr "Has retirado tu testimonio."
+
+#. module: myndaris_testimonials
+#. odoo-python
+#: code:addons/myndaris_testimonials/models/testimonial.py:0
+msgid "Your colleagues will read it before publishing it."
+msgstr "Tus compañeros lo leerán antes de publicarlo."
+
+#. module: myndaris_testimonials
+#: model_terms:ir.ui.view,arch_db:myndaris_testimonials.testimonial_form_page
+msgid "Your opinion about"
+msgstr "Tu opinión sobre"
+
+#. module: myndaris_testimonials
+#: model_terms:ir.ui.view,arch_db:myndaris_testimonials.testimonial_form
+msgid "Your permission"
+msgstr "Tu permiso"
+
+#. module: myndaris_testimonials
+#: model_terms:ir.ui.view,arch_db:myndaris_testimonials.testimonial_form
+msgid "Your photo or logo"
+msgstr "Tu foto o logotipo"
+
+#. module: myndaris_testimonials
+#: model_terms:ir.ui.view,arch_db:myndaris_testimonials.testimonial_form
+msgid "Your photo or logo <span class=\"fw-normal text-muted\">(optional)</span>"
+msgstr "Tu foto o logotipo <span class=\"fw-normal text-muted\">(opcional)</span>"
+
+#. module: myndaris_testimonials
+#. odoo-python
+#: code:addons/myndaris_testimonials/controllers/main.py:0
+#: model_terms:ir.ui.view,arch_db:myndaris_testimonials.testimonial_form
+msgid "Your testimonial"
+msgstr "Tu testimonio"
+
+#. module: myndaris_testimonials
+#: model_terms:ir.ui.view,arch_db:myndaris_testimonials.testimonial_status
+msgid "Your testimonial is published on our website."
+msgstr "Tu testimonio está publicado en nuestra web."
+
+#. module: myndaris_testimonials
+#: model_terms:ir.ui.view,arch_db:myndaris_testimonials.testimonials_block
+msgid "Your testimonials will appear here"
+msgstr "Aquí saldrán tus testimonios"
+
+#. module: myndaris_testimonials
+#: model_terms:ir.ui.view,arch_db:myndaris_testimonials.testimonial_ask_view_form
+msgid "days, only once and only without an answer (0 for none)"
+msgstr "días, una sola vez y solo si no hay respuesta (0 para ninguno)"
+
+#. module: myndaris_testimonials
+#: model_terms:ir.ui.view,arch_db:myndaris_testimonials.res_config_settings_view_form
+msgid "e.g. /privacy"
+msgstr "p. ej. /privacidad"
+
+#. module: myndaris_testimonials
+#: model_terms:ir.ui.view,arch_db:myndaris_testimonials.testimonial_view_form
+msgid "e.g. Blue Door Cafe"
+msgstr "p. ej. Café La Puerta Azul"
+
+#. module: myndaris_testimonials
+#: model_terms:ir.ui.view,arch_db:myndaris_testimonials.res_config_settings_view_form
+msgid "e.g. Every month we raffle a gift voucher among those who write one, good or bad"
+msgstr "p. ej. Cada mes sorteamos un cheque regalo entre quienes escriben uno, bueno o malo"
+
+#. module: myndaris_testimonials
+#: model_terms:ir.ui.view,arch_db:myndaris_testimonials.testimonial_view_form
+msgid "e.g. Google, a letter, a survey"
+msgstr "p. ej. Google, una carta, una encuesta"
+
+#. module: myndaris_testimonials
+#: model_terms:ir.ui.view,arch_db:myndaris_testimonials.testimonial_view_form
+msgid "e.g. Jane Doe"
+msgstr "p. ej. Ana García"
+
+#. module: myndaris_testimonials
+#: model_terms:ir.ui.view,arch_db:myndaris_testimonials.testimonial_view_form
+msgid "e.g. Owner"
+msgstr "p. ej. Propietaria"
+
+#. module: myndaris_testimonials
+#: model_terms:ir.ui.view,arch_db:myndaris_testimonials.testimonial_view_form
+msgid "e.g. They listened to us […] and the garden was ready on time."
+msgstr "p. ej. Nos escucharon […] y el jardín estuvo listo a tiempo."
+
+#. module: myndaris_testimonials
+#: model_terms:ir.ui.view,arch_db:myndaris_testimonials.testimonials_policy
+msgid "hidden for breaking these rules:"
+msgstr "ocultos por incumplir estas normas:"
+
+#. module: myndaris_testimonials
+#: model_terms:ir.ui.view,arch_db:myndaris_testimonials.testimonial_view_form
+msgid "https://"
+msgstr "https://"
+
+#. module: myndaris_testimonials
+#: model_terms:ir.ui.view,arch_db:myndaris_testimonials.testimonials_block
+msgid "out of 5"
+msgstr "de 5"
+
+#. module: myndaris_testimonials
+#: model_terms:ir.ui.view,arch_db:myndaris_testimonials.stars
+msgid "out of 5 stars"
+msgstr "de 5 estrellas"
+
+#. module: myndaris_testimonials
+#: model_terms:ir.ui.view,arch_db:myndaris_testimonials.testimonials_policy
+msgid "published:"
+msgstr "publicados:"
+
+#. module: myndaris_testimonials
+#: model_terms:ir.ui.view,arch_db:myndaris_testimonials.snippets
+msgid "testimonials, reviews, opinions, customers, quotes, rating, stars, feedback, recommendations"
+msgstr "testimonios, reseñas, opiniones, clientes, citas, valoración, estrellas, comentarios, recomendaciones"
+
+#. module: myndaris_testimonials
+#: model_terms:ir.ui.view,arch_db:myndaris_testimonials.testimonial_form
+msgid "uses these data only to review your testimonial and, if you allow it, to publish it."
+msgstr "usa estos datos solo para revisar tu testimonio y, si lo permites, para publicarlo."
+
+#. module: myndaris_testimonials
+#: model_terms:ir.ui.view,arch_db:myndaris_testimonials.testimonials_policy
+msgid "waiting for our review:"
+msgstr "esperando nuestra revisión:"
+
+#. module: myndaris_testimonials
+#: model_terms:ir.ui.view,arch_db:myndaris_testimonials.testimonial_decline
+msgid "will not ask you for testimonials any more."
+msgstr "no volverá a pedirte testimonios."
+
+#. module: myndaris_testimonials
+#: model_terms:ir.ui.view,arch_db:myndaris_testimonials.testimonials_policy
+msgid "withdrawn by us because their authors asked us to:"
+msgstr "retirados por nosotros porque sus autores nos lo pidieron:"
+
+#. module: myndaris_testimonials
+#: model:mail.template,subject:myndaris_testimonials.mail_template_testimonial_ask
+msgid "{{ object.subject }}"
+msgstr "{{ object.subject }}"

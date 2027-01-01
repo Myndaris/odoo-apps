@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_food_cleaning_form" model="ir.ui.view">
+        <field name="name">myndaris.food.cleaning.form</field>
+        <field name="model">myndaris.food.cleaning</field>
+        <field name="arch" type="xml">
+            <form string="Cleaning" duplicate="0">
+                <field name="id" invisible="1"/>
+                <field name="can_correct" invisible="1"/>
+                <sheet>
+                    <widget name="web_ribbon" title="By mistake" bg_color="text-bg-secondary" invisible="not is_void"/>
+                    <div class="oe_title">
+                        <label for="task_id"/>
+                        <h1><field name="task_id" readonly="id" options="{'no_create': True}" context="{'myndaris_food_show_area': True}" placeholder="Choose the task that you have done"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="date" readonly="id and not correcting"/>
+                            <field name="staff_id" options="{'no_create': True, 'no_open': True}" readonly="id and not correcting"/>
+                            <field name="note" readonly="id and not correcting"/>
+                        </group>
+                        <group invisible="not id">
+                            <field name="done_by"/>
+                            <field name="user_id"/>
+                            <field name="create_date" string="Registered on"/>
+                            <field name="site_id" groups="base.group_no_one"/>
+                        </group>
+                    </group>
+                    <group string="Correction" invisible="not id or not can_correct">
+                        <field name="correcting" widget="boolean_toggle" options="{'autosave': False}"/>
+                        <field name="is_void" invisible="not correcting and not is_void" readonly="not correcting"/>
+                        <field name="correction_reason" invisible="not correcting" required="correcting" placeholder="e.g. I ticked the wrong task"/>
+                    </group>
+                    <field name="correction_ids" invisible="not correction_ids" readonly="1" context="{'list_view_ref': 'myndaris_food_safety.view_food_correction_sublist'}"/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_food_cleaning_list" model="ir.ui.view">
+        <field name="name">myndaris.food.cleaning.list</field>
+        <field name="model">myndaris.food.cleaning</field>
+        <field name="arch" type="xml">
+            <list decoration-muted="is_void" delete="0" duplicate="0">
+                <field name="date"/>
+                <field name="area_id"/>
+                <field name="task_id"/>
+                <field name="done_by"/>
+                <field name="note" optional="show"/>
+                <field name="is_corrected" optional="show"/>
+                <field name="is_late" optional="hide"/>
+                <field name="is_void" optional="hide"/>
+                <field name="site_id" optional="hide"/>
+                <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_food_cleaning_calendar" model="ir.ui.view">
+        <field name="name">myndaris.food.cleaning.calendar</field>
+        <field name="model">myndaris.food.cleaning</field>
+        <field name="arch" type="xml">
+            <calendar date_start="day" color="area_id" mode="month" create="0" edit="0" delete="0" event_limit="6">
+                <field name="date"/>
+                <field name="done_by"/>
+                <field name="area_id" filters="1" invisible="1"/>
+            </calendar>
+        </field>
+    </record>
+
+    <record id="view_food_cleaning_search" model="ir.ui.view">
+        <field name="name">myndaris.food.cleaning.search</field>
+        <field name="model">myndaris.food.cleaning</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="task_id"/>
+                <field name="area_id"/>
+                <field name="done_by"/>
+                <field name="site_id"/>
+                <filter name="corrected" string="Corrected" domain="[('correction_ids', '!=', False)]"/>
+                <separator/>
+                <filter name="valid" string="Valid records" domain="[('is_void', '=', False)]"/>
+                <filter name="void" string="Registered by mistake" domain="[('is_void', '=', True)]"/>
+                <separator/>
+                <filter name="date" string="Date" date="date"/>
+                <group>
+                    <filter name="group_area" string="Area" context="{'group_by': 'area_id'}"/>
+                    <filter name="group_task" string="Cleaning task" context="{'group_by': 'task_id'}"/>
+                    <filter name="group_done_by" string="Done by" context="{'group_by': 'done_by'}"/>
+                    <filter name="group_day" string="Day" context="{'group_by': 'day:day'}"/>
+                    <filter name="group_site" string="Premises" context="{'group_by': 'site_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_food_cleaning" model="ir.actions.act_window">
+        <field name="name">Cleaning</field>
+        <field name="res_model">myndaris.food.cleaning</field>
+        <field name="view_mode">list,calendar,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Register your first cleaning task</p>
+            <p>The fastest way is the Today screen: tick what is done and register it all at once. Here you find all the history.</p>
+        </field>
+    </record>
+
+</odoo>

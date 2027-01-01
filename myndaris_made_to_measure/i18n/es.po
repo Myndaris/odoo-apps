@@ -1,0 +1,1015 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* myndaris_made_to_measure
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2027-01-01 04:01+0000\n"
+"PO-Revision-Date: 2027-01-01 04:01+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: myndaris_made_to_measure
+#: model:ir.model.fields.selection,name:myndaris_made_to_measure.selection__myndaris_mtm_extra__kind__percent
+msgid "% of the size price"
+msgstr "% del precio de la medida"
+
+#. module: myndaris_made_to_measure
+#. odoo-python
+#: code:addons/myndaris_made_to_measure/models/product_template.py:0
+msgid "%(min)s to %(max)s %(unit)s"
+msgstr "De %(min)s a %(max)s %(unit)s"
+
+#. module: myndaris_made_to_measure
+#. odoo-python
+#: code:addons/myndaris_made_to_measure/models/product_template.py:0
+msgid "%(quantity)s %(unit)s × %(price)s"
+msgstr "%(quantity)s %(unit)s × %(price)s"
+
+#. module: myndaris_made_to_measure
+#: model:ir.actions.report,print_report_name:myndaris_made_to_measure.action_report_workshop_sheet
+msgid "'Workshop Sheet %s' % object.name.replace('/', '-')"
+msgstr "'Hoja de taller %s' % object.name.replace('/', '-')"
+
+#. module: myndaris_made_to_measure
+#: model:ir.model.fields,help:myndaris_made_to_measure.field_product_product__mtm_price_rounding
+#: model:ir.model.fields,help:myndaris_made_to_measure.field_product_template__mtm_price_rounding
+msgid "1 rounds the price to whole units and 0.5 to halves. Leave it at zero to keep the exact price."
+msgstr "1 redondea el precio a unidades enteras y 0,5 a medias. Déjalo a cero para mantener el precio exacto."
+
+#. module: myndaris_made_to_measure
+#: model_terms:ir.ui.view,arch_db:myndaris_made_to_measure.mtm_product_template_view_form
+msgid "<span>from</span>"
+msgstr "<span>de</span>"
+
+#. module: myndaris_made_to_measure
+#: model_terms:ir.ui.view,arch_db:myndaris_made_to_measure.mtm_product_template_view_form
+msgid "<span>to</span>"
+msgstr "<span>a</span>"
+
+#. module: myndaris_made_to_measure
+#: model_terms:ir.ui.view,arch_db:myndaris_made_to_measure.report_workshop_sheet_document
+msgid "<strong>Customer reference:</strong>"
+msgstr "<strong>Referencia del cliente:</strong>"
+
+#. module: myndaris_made_to_measure
+#: model_terms:ir.ui.view,arch_db:myndaris_made_to_measure.report_workshop_sheet_document
+msgid "<strong>Customer:</strong>"
+msgstr "<strong>Cliente:</strong>"
+
+#. module: myndaris_made_to_measure
+#: model_terms:ir.ui.view,arch_db:myndaris_made_to_measure.report_workshop_sheet_document
+msgid "<strong>Date:</strong>"
+msgstr "<strong>Fecha:</strong>"
+
+#. module: myndaris_made_to_measure
+#: model_terms:ir.ui.view,arch_db:myndaris_made_to_measure.report_workshop_sheet_document
+msgid "<strong>Delivery date:</strong>"
+msgstr "<strong>Fecha de entrega:</strong>"
+
+#. module: myndaris_made_to_measure
+#: model_terms:ir.ui.view,arch_db:myndaris_made_to_measure.report_workshop_sheet_document
+msgid "<strong>Reference:</strong>"
+msgstr "<strong>Referencia:</strong>"
+
+#. module: myndaris_made_to_measure
+#: model:ir.model.fields,field_description:myndaris_made_to_measure.field_myndaris_mtm_extra__active
+msgid "Active"
+msgstr "Activo"
+
+#. module: myndaris_made_to_measure
+#. odoo-javascript
+#: code:addons/myndaris_made_to_measure/static/src/price_table/mtm_price_table.xml:0
+msgid "Add a height"
+msgstr "Añadir un alto"
+
+#. module: myndaris_made_to_measure
+#. odoo-javascript
+#: code:addons/myndaris_made_to_measure/static/src/price_table/mtm_price_table.xml:0
+msgid "Add a width"
+msgstr "Añadir un ancho"
+
+#. module: myndaris_made_to_measure
+#: model:ir.model.fields,field_description:myndaris_made_to_measure.field_myndaris_mtm_extra__amount
+msgid "Amount"
+msgstr "Importe"
+
+#. module: myndaris_made_to_measure
+#. odoo-javascript
+#: code:addons/myndaris_made_to_measure/static/src/dialog/mtm_dialog.xml:0
+#: code:addons/myndaris_made_to_measure/static/src/price_table/mtm_price_table.xml:0
+msgid "Cancel"
+msgstr "Cancelar"
+
+#. module: myndaris_made_to_measure
+#: model:ir.model.fields.selection,name:myndaris_made_to_measure.selection__product_template__mtm_uom__cm
+msgid "Centimetres (cm)"
+msgstr "Centímetros (cm)"
+
+#. module: myndaris_made_to_measure
+#. odoo-javascript
+#: code:addons/myndaris_made_to_measure/static/src/dialog/mtm_line.xml:0
+msgid "Change"
+msgstr "Cambiar"
+
+#. module: myndaris_made_to_measure
+#. odoo-javascript
+#: code:addons/myndaris_made_to_measure/static/src/dialog/mtm_dialog.xml:0
+msgid "Change the product options"
+msgstr "Cambiar las opciones del producto"
+
+#. module: myndaris_made_to_measure
+#: model_terms:ir.ui.view,arch_db:myndaris_made_to_measure.report_workshop_sheet_document
+msgid "Checked"
+msgstr "Revisado"
+
+#. module: myndaris_made_to_measure
+#: model:ir.model.fields,field_description:myndaris_made_to_measure.field_myndaris_mtm_extra__choice_id
+msgid "Choice"
+msgstr "Elección"
+
+#. module: myndaris_made_to_measure
+#. odoo-python
+#: code:addons/myndaris_made_to_measure/models/product_template.py:0
+msgid "Choose one option: %s."
+msgstr "Elige una opción: %s."
+
+#. module: myndaris_made_to_measure
+#. odoo-javascript
+#: code:addons/myndaris_made_to_measure/static/src/dialog/mtm_dialog.xml:0
+msgid "Close"
+msgstr "Cerrar"
+
+#. module: myndaris_made_to_measure
+#. odoo-javascript
+#: code:addons/myndaris_made_to_measure/static/src/price_table/mtm_price_table.xml:0
+msgid "Copy the whole table in your spreadsheet, with the widths in the first row and the heights in the first column, and paste it here."
+msgstr "Copia la tabla entera en tu hoja de cálculo, con los anchos en la primera fila y los altos en la primera columna, y pégala aquí."
+
+#. module: myndaris_made_to_measure
+#. odoo-javascript
+#: code:addons/myndaris_made_to_measure/static/src/price_table/mtm_price_table.js:0
+msgid "Copy the whole table: the widths in the first row and the heights in the first column."
+msgstr "Copia la tabla entera: los anchos en la primera fila y los altos en la primera columna."
+
+#. module: myndaris_made_to_measure
+#: model:ir.model.fields,field_description:myndaris_made_to_measure.field_myndaris_mtm_choice__create_uid
+#: model:ir.model.fields,field_description:myndaris_made_to_measure.field_myndaris_mtm_extra__create_uid
+msgid "Created by"
+msgstr "Creado por"
+
+#. module: myndaris_made_to_measure
+#: model:ir.model.fields,field_description:myndaris_made_to_measure.field_myndaris_mtm_choice__create_date
+#: model:ir.model.fields,field_description:myndaris_made_to_measure.field_myndaris_mtm_extra__create_date
+msgid "Created on"
+msgstr "Creado el"
+
+#. module: myndaris_made_to_measure
+#: model:ir.model.fields,field_description:myndaris_made_to_measure.field_myndaris_mtm_extra__currency_id
+msgid "Currency"
+msgstr "Moneda"
+
+#. module: myndaris_made_to_measure
+#: model:ir.model.fields,field_description:myndaris_made_to_measure.field_myndaris_mtm_choice__display_name
+#: model:ir.model.fields,field_description:myndaris_made_to_measure.field_myndaris_mtm_extra__display_name
+msgid "Display Name"
+msgstr "Nombre a mostrar"
+
+#. module: myndaris_made_to_measure
+#. odoo-javascript
+#: code:addons/myndaris_made_to_measure/static/src/price_table/mtm_price_table.xml:0
+msgid "Each price covers the pieces up to that width and that height. An empty price means that the size is not made."
+msgstr "Cada precio vale para las piezas de hasta ese ancho y ese alto. Un precio vacío indica que esa medida no se fabrica."
+
+#. module: myndaris_made_to_measure
+#. odoo-javascript
+#: code:addons/myndaris_made_to_measure/static/src/price_table/mtm_price_table.js:0
+msgid "Each width and each height must be a different number."
+msgstr "Cada ancho y cada alto debe ser un número distinto."
+
+#. module: myndaris_made_to_measure
+#. odoo-javascript
+#: code:addons/myndaris_made_to_measure/static/src/dialog/mtm_line.xml:0
+msgid "Enter the measures"
+msgstr "Indicar las medidas"
+
+#. module: myndaris_made_to_measure
+#. odoo-python
+#: code:addons/myndaris_made_to_measure/models/sale_order.py:0
+msgid "Enter the measures of these products before sending or confirming the quotation: %s"
+msgstr "Indica las medidas de estos productos antes de enviar o confirmar el presupuesto: %s"
+
+#. module: myndaris_made_to_measure
+#. odoo-python
+#: code:addons/myndaris_made_to_measure/models/sale_order.py:0
+msgid "Enter the measures on the page of the product “%s” to add it to the cart."
+msgstr "Indica las medidas en la página del producto «%s» para añadirlo al carrito."
+
+#. module: myndaris_made_to_measure
+#. odoo-javascript
+#: code:addons/myndaris_made_to_measure/static/src/dialog/mtm_dialog.xml:0
+msgid "Enter the measures to see the price."
+msgstr "Escribe las medidas para ver el precio."
+
+#. module: myndaris_made_to_measure
+#. odoo-python
+#: code:addons/myndaris_made_to_measure/models/product_template.py:0
+msgid "Enter the measures to see your price."
+msgstr "Escribe las medidas para ver tu precio."
+
+#. module: myndaris_made_to_measure
+#. odoo-python
+#: code:addons/myndaris_made_to_measure/models/product_template.py:0
+msgid "Enter this measure."
+msgstr "Indica esta medida."
+
+#. module: myndaris_made_to_measure
+#. odoo-javascript
+#: code:addons/myndaris_made_to_measure/static/src/dialog/mtm_dialog.xml:0
+#: model:ir.model.fields,field_description:myndaris_made_to_measure.field_product_product__mtm_extra_ids
+#: model:ir.model.fields,field_description:myndaris_made_to_measure.field_product_template__mtm_extra_ids
+#: model:ir.model.fields,field_description:myndaris_made_to_measure.field_sale_order_line__mtm_extra_ids
+#: model_terms:ir.ui.view,arch_db:myndaris_made_to_measure.mtm_form
+#: model_terms:ir.ui.view,arch_db:myndaris_made_to_measure.mtm_product_template_view_form
+msgid "Extras"
+msgstr "Extras"
+
+#. module: myndaris_made_to_measure
+#: model:ir.model.fields,help:myndaris_made_to_measure.field_myndaris_mtm_extra__choice_id
+msgid "Extras with the same choice are alternatives: the customer picks exactly one of them, for example Left or Right for the control side. Leave it empty for an optional extra."
+msgstr "Los extras con la misma elección son alternativas: el cliente escoge exactamente uno, por ejemplo izquierda o derecha para el lado del mando. Déjalo vacío si es un extra opcional."
+
+#. module: myndaris_made_to_measure
+#: model_terms:ir.ui.view,arch_db:myndaris_made_to_measure.mtm_product_template_view_form
+msgid ""
+"Extras without a choice are ticked freely. Extras with the same choice, for example Control side, are\n"
+"                        alternatives: one of them has to be picked."
+msgstr "Los extras sin elección se marcan libremente. Los que tienen la misma elección, por ejemplo «Lado del mando», son alternativas: hay que escoger uno."
+
+#. module: myndaris_made_to_measure
+#. odoo-python
+#: code:addons/myndaris_made_to_measure/models/sale_order_line.py:0
+msgid "Extras: %s"
+msgstr "Extras: %s"
+
+#. module: myndaris_made_to_measure
+#: model:ir.model.fields.selection,name:myndaris_made_to_measure.selection__myndaris_mtm_extra__kind__fixed
+msgid "Fixed amount"
+msgstr "Importe fijo"
+
+#. module: myndaris_made_to_measure
+#: model_terms:ir.ui.view,arch_db:myndaris_made_to_measure.mtm_product_price
+#: model_terms:ir.ui.view,arch_db:myndaris_made_to_measure.mtm_products_item
+msgid "From"
+msgstr "Desde"
+
+#. module: myndaris_made_to_measure
+#. odoo-javascript
+#. odoo-python
+#: code:addons/myndaris_made_to_measure/models/product_template.py:0
+#: code:addons/myndaris_made_to_measure/static/src/price_table/mtm_price_table.js:0
+#: model:ir.model.fields,field_description:myndaris_made_to_measure.field_sale_order_line__mtm_height
+#: model_terms:ir.ui.view,arch_db:myndaris_made_to_measure.mtm_product_template_view_form
+msgid "Height"
+msgstr "Alto"
+
+#. module: myndaris_made_to_measure
+#: model:ir.model.fields,field_description:myndaris_made_to_measure.field_myndaris_mtm_choice__id
+#: model:ir.model.fields,field_description:myndaris_made_to_measure.field_myndaris_mtm_extra__id
+msgid "ID"
+msgstr "ID"
+
+#. module: myndaris_made_to_measure
+#: model:ir.model.fields,help:myndaris_made_to_measure.field_myndaris_mtm_extra__amount
+msgid "It can be negative to give a discount."
+msgstr "Puede ser negativo para hacer un descuento."
+
+#. module: myndaris_made_to_measure
+#. odoo-python
+#: code:addons/myndaris_made_to_measure/models/product_template.py:0
+msgid "It cannot be more than %(max)s %(unit)s."
+msgstr "No puede ser más de %(max)s %(unit)s."
+
+#. module: myndaris_made_to_measure
+#. odoo-python
+#: code:addons/myndaris_made_to_measure/models/product_template.py:0
+msgid "It must be between %(min)s and %(max)s %(unit)s."
+msgstr "Tiene que estar entre %(min)s y %(max)s %(unit)s."
+
+#. module: myndaris_made_to_measure
+#: model:ir.model.fields,field_description:myndaris_made_to_measure.field_myndaris_mtm_choice__write_uid
+#: model:ir.model.fields,field_description:myndaris_made_to_measure.field_myndaris_mtm_extra__write_uid
+msgid "Last Updated by"
+msgstr "Última actualización por"
+
+#. module: myndaris_made_to_measure
+#: model:ir.model.fields,field_description:myndaris_made_to_measure.field_myndaris_mtm_choice__write_date
+#: model:ir.model.fields,field_description:myndaris_made_to_measure.field_myndaris_mtm_extra__write_date
+msgid "Last Updated on"
+msgstr "Última actualización el"
+
+#. module: myndaris_made_to_measure
+#: model:ir.model.fields,help:myndaris_made_to_measure.field_product_product__mtm_height_label
+#: model:ir.model.fields,help:myndaris_made_to_measure.field_product_template__mtm_height_label
+msgid "Leave it empty to show Height. For example Drop in a curtain."
+msgstr "Déjalo vacío para mostrar «Alto». Por ejemplo, «Caída» en una cortina."
+
+#. module: myndaris_made_to_measure
+#: model:ir.model.fields,help:myndaris_made_to_measure.field_product_product__mtm_width_label
+#: model:ir.model.fields,help:myndaris_made_to_measure.field_product_template__mtm_width_label
+msgid "Leave it empty to show Width. For example Line in an awning."
+msgstr "Déjalo vacío para mostrar «Ancho». Por ejemplo, «Línea» en un toldo."
+
+#. module: myndaris_made_to_measure
+#. odoo-javascript
+#: code:addons/myndaris_made_to_measure/static/src/dialog/mtm_dialog.js:0
+msgid "Lines added: %s. Enter the measures of the next piece."
+msgstr "Líneas añadidas: %s. Escribe las medidas de la siguiente pieza."
+
+#. module: myndaris_made_to_measure
+#: model_terms:ir.ui.view,arch_db:myndaris_made_to_measure.mtm_product_template_view_form
+msgid "Lowest price of this product. It is calculated from the Made to Measure tab."
+msgstr "El precio más bajo de este producto. Se calcula con la pestaña «A medida»."
+
+#. module: myndaris_made_to_measure
+#: model_terms:ir.ui.view,arch_db:myndaris_made_to_measure.report_workshop_sheet_document
+msgid "Made"
+msgstr "Hecho"
+
+#. module: myndaris_made_to_measure
+#: model:ir.model.fields,field_description:myndaris_made_to_measure.field_product_product__mtm_enabled
+#: model:ir.model.fields,field_description:myndaris_made_to_measure.field_product_template__mtm_enabled
+#: model:ir.model.fields,field_description:myndaris_made_to_measure.field_sale_order_line__mtm_enabled
+#: model_terms:ir.ui.view,arch_db:myndaris_made_to_measure.mtm_product_template_view_form
+#: model_terms:ir.ui.view,arch_db:myndaris_made_to_measure.mtm_product_template_view_search
+msgid "Made to Measure"
+msgstr "A medida"
+
+#. module: myndaris_made_to_measure
+#. odoo-python
+#: code:addons/myndaris_made_to_measure/models/product_template.py:0
+msgid "Made to measure, %(product)s: %(error)s"
+msgstr "A medida, %(product)s: %(error)s"
+
+#. module: myndaris_made_to_measure
+#: model:ir.model,name:myndaris_made_to_measure.model_myndaris_mtm_choice
+msgid "Made-to-Measure Choice"
+msgstr "Elección a medida"
+
+#. module: myndaris_made_to_measure
+#: model:ir.model,name:myndaris_made_to_measure.model_myndaris_mtm_extra
+msgid "Made-to-Measure Extra"
+msgstr "Extra a medida"
+
+#. module: myndaris_made_to_measure
+#: model:ir.model.fields,field_description:myndaris_made_to_measure.field_product_product__mtm_markup
+#: model:ir.model.fields,field_description:myndaris_made_to_measure.field_product_template__mtm_markup
+msgid "Markup (%)"
+msgstr "Incremento (%)"
+
+#. module: myndaris_made_to_measure
+#: model:ir.model.fields,field_description:myndaris_made_to_measure.field_product_product__mtm_max_height
+#: model:ir.model.fields,field_description:myndaris_made_to_measure.field_product_template__mtm_max_height
+msgid "Maximum Height"
+msgstr "Alto máximo"
+
+#. module: myndaris_made_to_measure
+#: model:ir.model.fields,field_description:myndaris_made_to_measure.field_product_product__mtm_max_width
+#: model:ir.model.fields,field_description:myndaris_made_to_measure.field_product_template__mtm_max_width
+msgid "Maximum Width"
+msgstr "Ancho máximo"
+
+#. module: myndaris_made_to_measure
+#: model:ir.model.fields,field_description:myndaris_made_to_measure.field_sale_order_line__mtm_measures
+#: model_terms:ir.ui.view,arch_db:myndaris_made_to_measure.mtm_product_template_view_form
+msgid "Measures"
+msgstr "Medidas"
+
+#. module: myndaris_made_to_measure
+#: model:ir.model.fields,field_description:myndaris_made_to_measure.field_product_product__mtm_uom
+#: model:ir.model.fields,field_description:myndaris_made_to_measure.field_product_template__mtm_uom
+msgid "Measures In"
+msgstr "Medidas en"
+
+#. module: myndaris_made_to_measure
+#. odoo-javascript
+#: code:addons/myndaris_made_to_measure/static/src/dialog/mtm_line.xml:0
+#: model_terms:ir.ui.view,arch_db:myndaris_made_to_measure.mtm_sale_order_view_form
+#: model_terms:ir.ui.view,arch_db:myndaris_made_to_measure.report_workshop_sheet_document
+msgid "Measures not entered yet"
+msgstr "Medidas sin indicar"
+
+#. module: myndaris_made_to_measure
+#. odoo-python
+#: code:addons/myndaris_made_to_measure/models/sale_order_line.py:0
+msgid "Measures pending"
+msgstr "Medidas pendientes"
+
+#. module: myndaris_made_to_measure
+#. odoo-javascript
+#: code:addons/myndaris_made_to_measure/static/src/dialog/mtm_dialog.js:0
+msgid "Measures: %s"
+msgstr "Medidas: %s"
+
+#. module: myndaris_made_to_measure
+#: model:ir.model.fields.selection,name:myndaris_made_to_measure.selection__product_template__mtm_uom__m
+msgid "Metres (m)"
+msgstr "Metros (m)"
+
+#. module: myndaris_made_to_measure
+#: model:ir.model.fields.selection,name:myndaris_made_to_measure.selection__product_template__mtm_uom__mm
+msgid "Millimetres (mm)"
+msgstr "Milímetros (mm)"
+
+#. module: myndaris_made_to_measure
+#: model:ir.model.fields,field_description:myndaris_made_to_measure.field_product_product__mtm_min_billable
+#: model:ir.model.fields,field_description:myndaris_made_to_measure.field_product_template__mtm_min_billable
+msgid "Minimum Billed"
+msgstr "Mínimo facturable"
+
+#. module: myndaris_made_to_measure
+#: model:ir.model.fields,field_description:myndaris_made_to_measure.field_product_product__mtm_min_height
+#: model:ir.model.fields,field_description:myndaris_made_to_measure.field_product_template__mtm_min_height
+msgid "Minimum Height"
+msgstr "Alto mínimo"
+
+#. module: myndaris_made_to_measure
+#: model:ir.model.fields,field_description:myndaris_made_to_measure.field_product_product__mtm_min_width
+#: model:ir.model.fields,field_description:myndaris_made_to_measure.field_product_template__mtm_min_width
+msgid "Minimum Width"
+msgstr "Ancho mínimo"
+
+#. module: myndaris_made_to_measure
+#: model_terms:ir.ui.view,arch_db:myndaris_made_to_measure.mtm_product_template_view_form
+msgid "Minimum billed (m)"
+msgstr "Mínimo facturable (m)"
+
+#. module: myndaris_made_to_measure
+#: model_terms:ir.ui.view,arch_db:myndaris_made_to_measure.mtm_product_template_view_form
+msgid "Minimum billed (m²)"
+msgstr "Mínimo facturable (m²)"
+
+#. module: myndaris_made_to_measure
+#: model:ir.model.fields,field_description:myndaris_made_to_measure.field_myndaris_mtm_choice__name
+#: model:ir.model.fields,field_description:myndaris_made_to_measure.field_myndaris_mtm_extra__name
+msgid "Name"
+msgstr "Nombre"
+
+#. module: myndaris_made_to_measure
+#: model:ir.model.fields,field_description:myndaris_made_to_measure.field_product_product__mtm_height_label
+#: model:ir.model.fields,field_description:myndaris_made_to_measure.field_product_template__mtm_height_label
+msgid "Name of the Height"
+msgstr "Nombre del alto"
+
+#. module: myndaris_made_to_measure
+#: model:ir.model.fields,field_description:myndaris_made_to_measure.field_product_product__mtm_width_label
+#: model:ir.model.fields,field_description:myndaris_made_to_measure.field_product_template__mtm_width_label
+msgid "Name of the Width"
+msgstr "Nombre del ancho"
+
+#. module: myndaris_made_to_measure
+#: model_terms:ir.ui.view,arch_db:myndaris_made_to_measure.report_workshop_sheet_document
+msgid "Notes:"
+msgstr "Notas:"
+
+#. module: myndaris_made_to_measure
+#. odoo-python
+#: code:addons/myndaris_made_to_measure/models/product_product.py:0
+msgid "Only internal users can use the made-to-measure calculator."
+msgstr "Solo los usuarios internos pueden usar la calculadora a medida."
+
+#. module: myndaris_made_to_measure
+#: model:ir.model.fields,help:myndaris_made_to_measure.field_product_product__mtm_billing_step
+#: model:ir.model.fields,help:myndaris_made_to_measure.field_product_template__mtm_billing_step
+msgid "Only to calculate the price: 6 charges a glass of 71 x 50 cm as one of 72 x 54 cm. Leave it at zero to charge the exact measures."
+msgstr "Solo para calcular el precio: con 6, un vidrio de 71 x 50 cm se cobra como uno de 72 x 54 cm. Déjalo a cero para cobrar las medidas exactas."
+
+#. module: myndaris_made_to_measure
+#: model_terms:ir.ui.view,arch_db:myndaris_made_to_measure.mtm_product_template_view_form
+msgid "Optional extra"
+msgstr "Extra opcional"
+
+#. module: myndaris_made_to_measure
+#: model_terms:ir.ui.view,arch_db:myndaris_made_to_measure.report_workshop_sheet_document
+msgid "Other products of this order"
+msgstr "Otros productos del pedido"
+
+#. module: myndaris_made_to_measure
+#. odoo-javascript
+#: code:addons/myndaris_made_to_measure/static/src/price_table/mtm_price_table.xml:0
+msgid "Paste from a spreadsheet"
+msgstr "Pegar desde una hoja de cálculo"
+
+#. module: myndaris_made_to_measure
+#: model:ir.model.fields.selection,name:myndaris_made_to_measure.selection__myndaris_mtm_extra__kind__height
+msgid "Per metre of height"
+msgstr "Por metro de alto"
+
+#. module: myndaris_made_to_measure
+#: model:ir.model.fields.selection,name:myndaris_made_to_measure.selection__myndaris_mtm_extra__kind__perimeter
+msgid "Per metre of perimeter"
+msgstr "Por metro de perímetro"
+
+#. module: myndaris_made_to_measure
+#: model:ir.model.fields.selection,name:myndaris_made_to_measure.selection__myndaris_mtm_extra__kind__width
+msgid "Per metre of width"
+msgstr "Por metro de ancho"
+
+#. module: myndaris_made_to_measure
+#: model:ir.model.fields.selection,name:myndaris_made_to_measure.selection__myndaris_mtm_extra__kind__area
+msgid "Per square metre"
+msgstr "Por metro cuadrado"
+
+#. module: myndaris_made_to_measure
+#. odoo-javascript
+#: code:addons/myndaris_made_to_measure/static/src/dialog/mtm_dialog.xml:0
+#: model_terms:ir.ui.view,arch_db:myndaris_made_to_measure.mtm_product_template_view_form
+msgid "Price"
+msgstr "Precio"
+
+#. module: myndaris_made_to_measure
+#: model:ir.model.fields,field_description:myndaris_made_to_measure.field_product_product__mtm_pricing
+#: model:ir.model.fields,field_description:myndaris_made_to_measure.field_product_template__mtm_pricing
+msgid "Price Calculation"
+msgstr "Cálculo del precio"
+
+#. module: myndaris_made_to_measure
+#: model:ir.model.fields,field_description:myndaris_made_to_measure.field_product_product__mtm_table
+#: model:ir.model.fields,field_description:myndaris_made_to_measure.field_product_template__mtm_table
+#: model_terms:ir.ui.view,arch_db:myndaris_made_to_measure.mtm_product_template_view_form
+msgid "Price Table"
+msgstr "Tabla de precios"
+
+#. module: myndaris_made_to_measure
+#: model:ir.model.fields,field_description:myndaris_made_to_measure.field_myndaris_mtm_extra__kind
+msgid "Price Type"
+msgstr "Tipo de precio"
+
+#. module: myndaris_made_to_measure
+#. odoo-python
+#: code:addons/myndaris_made_to_measure/controllers/variant.py:0
+msgid "Price for %(measures)s: %(price)s"
+msgstr "Precio para %(measures)s: %(price)s"
+
+#. module: myndaris_made_to_measure
+#. odoo-javascript
+#: code:addons/myndaris_made_to_measure/static/src/dialog/mtm_dialog.xml:0
+msgid "Price in this quotation, with its pricelist"
+msgstr "Precio en este presupuesto, con su tarifa"
+
+#. module: myndaris_made_to_measure
+#. odoo-python
+#: code:addons/myndaris_made_to_measure/models/product_template.py:0
+msgid "Price of the size"
+msgstr "Precio de la medida"
+
+#. module: myndaris_made_to_measure
+#: model:ir.model.fields,field_description:myndaris_made_to_measure.field_product_product__mtm_rate
+#: model:ir.model.fields,field_description:myndaris_made_to_measure.field_product_template__mtm_rate
+msgid "Price per Metre"
+msgstr "Precio por metro"
+
+#. module: myndaris_made_to_measure
+#: model:ir.model.fields.selection,name:myndaris_made_to_measure.selection__product_template__mtm_pricing__length
+msgid "Price per linear metre"
+msgstr "Precio por metro lineal"
+
+#. module: myndaris_made_to_measure
+#: model_terms:ir.ui.view,arch_db:myndaris_made_to_measure.mtm_product_template_view_form
+msgid "Price per metre"
+msgstr "Precio por metro"
+
+#. module: myndaris_made_to_measure
+#: model_terms:ir.ui.view,arch_db:myndaris_made_to_measure.mtm_product_template_view_form
+msgid "Price per m²"
+msgstr "Precio por m²"
+
+#. module: myndaris_made_to_measure
+#: model:ir.model.fields.selection,name:myndaris_made_to_measure.selection__product_template__mtm_pricing__area
+msgid "Price per square metre"
+msgstr "Precio por metro cuadrado"
+
+#. module: myndaris_made_to_measure
+#. odoo-javascript
+#: code:addons/myndaris_made_to_measure/static/src/price_table/mtm_price_table.js:0
+#: model:ir.model.fields.selection,name:myndaris_made_to_measure.selection__product_template__mtm_pricing__table
+msgid "Price table by width and height"
+msgstr "Tabla de precios por ancho y alto"
+
+#. module: myndaris_made_to_measure
+#: model:ir.model,name:myndaris_made_to_measure.model_product_pricelist_item
+msgid "Pricelist Rule"
+msgstr "Regla de la lista de precios"
+
+#. module: myndaris_made_to_measure
+#: model:ir.model,name:myndaris_made_to_measure.model_product_template
+#: model:ir.model.fields,field_description:myndaris_made_to_measure.field_myndaris_mtm_extra__product_tmpl_id
+msgid "Product"
+msgstr "Producto"
+
+#. module: myndaris_made_to_measure
+#: model:ir.model,name:myndaris_made_to_measure.model_product_product
+msgid "Product Variant"
+msgstr "Variante de producto"
+
+#. module: myndaris_made_to_measure
+#. odoo-python
+#: code:addons/myndaris_made_to_measure/models/product_product.py:0
+msgid "Product options and rounding"
+msgstr "Opciones del producto y redondeo"
+
+#. module: myndaris_made_to_measure
+#. odoo-javascript
+#: code:addons/myndaris_made_to_measure/static/src/dialog/mtm_dialog.xml:0
+#: model_terms:ir.ui.view,arch_db:myndaris_made_to_measure.report_workshop_sheet_document
+msgid "Quantity"
+msgstr "Cantidad"
+
+#. module: myndaris_made_to_measure
+#: model:ir.model.fields,help:myndaris_made_to_measure.field_product_product__mtm_markup
+#: model:ir.model.fields,help:myndaris_made_to_measure.field_product_template__mtm_markup
+msgid "Raises the table or the price per metre, for example to use the price list of your supplier. It does not change the extras."
+msgstr "Sube la tabla o el precio por metro, por ejemplo para usar la tarifa de tu proveedor. No cambia los extras."
+
+#. module: myndaris_made_to_measure
+#: model:ir.model.fields,field_description:myndaris_made_to_measure.field_sale_order_line__mtm_reference
+msgid "Reference"
+msgstr "Referencia"
+
+#. module: myndaris_made_to_measure
+#. odoo-python
+#: code:addons/myndaris_made_to_measure/models/sale_order_line.py:0
+msgid "Reference: %s"
+msgstr "Referencia: %s"
+
+#. module: myndaris_made_to_measure
+#. odoo-javascript
+#: code:addons/myndaris_made_to_measure/static/src/price_table/mtm_price_table.xml:0
+msgid "Remove this height"
+msgstr "Quitar este alto"
+
+#. module: myndaris_made_to_measure
+#. odoo-javascript
+#: code:addons/myndaris_made_to_measure/static/src/price_table/mtm_price_table.xml:0
+msgid "Remove this width"
+msgstr "Quitar este ancho"
+
+#. module: myndaris_made_to_measure
+#. odoo-javascript
+#: code:addons/myndaris_made_to_measure/static/src/dialog/mtm_dialog.xml:0
+msgid "Room or reference"
+msgstr "Estancia o referencia"
+
+#. module: myndaris_made_to_measure
+#: model_terms:ir.ui.view,arch_db:myndaris_made_to_measure.mtm_form
+msgid "Room or reference <span class=\"text-muted\">(optional)</span>"
+msgstr "Estancia o referencia <span class=\"text-muted\">(opcional)</span>"
+
+#. module: myndaris_made_to_measure
+#: model:ir.model.fields,field_description:myndaris_made_to_measure.field_product_product__mtm_billing_step
+#: model:ir.model.fields,field_description:myndaris_made_to_measure.field_product_template__mtm_billing_step
+msgid "Round Measures Up To"
+msgstr "Redondear medidas hacia arriba a múltiplos de"
+
+#. module: myndaris_made_to_measure
+#: model:ir.model.fields,field_description:myndaris_made_to_measure.field_product_product__mtm_price_rounding
+#: model:ir.model.fields,field_description:myndaris_made_to_measure.field_product_template__mtm_price_rounding
+msgid "Round Price To"
+msgstr "Redondear precio a"
+
+#. module: myndaris_made_to_measure
+#: model_terms:ir.ui.view,arch_db:myndaris_made_to_measure.mtm_product_template_view_form
+msgid "Round measures up to multiples of"
+msgstr "Redondear medidas hacia arriba a múltiplos de"
+
+#. module: myndaris_made_to_measure
+#: model_terms:ir.ui.view,arch_db:myndaris_made_to_measure.mtm_product_template_view_form
+msgid "Round price to"
+msgstr "Redondear precio a"
+
+#. module: myndaris_made_to_measure
+#. odoo-python
+#: code:addons/myndaris_made_to_measure/models/product_product.py:0
+msgid "Rounding"
+msgstr "Redondeo"
+
+#. module: myndaris_made_to_measure
+#: model:ir.model,name:myndaris_made_to_measure.model_sale_order
+msgid "Sales Order"
+msgstr "Pedido de venta"
+
+#. module: myndaris_made_to_measure
+#: model:ir.model,name:myndaris_made_to_measure.model_sale_order_line
+msgid "Sales Order Line"
+msgstr "Línea de pedido de venta"
+
+#. module: myndaris_made_to_measure
+#. odoo-javascript
+#: code:addons/myndaris_made_to_measure/static/src/dialog/mtm_dialog.xml:0
+msgid "Save"
+msgstr "Guardar"
+
+#. module: myndaris_made_to_measure
+#. odoo-javascript
+#: code:addons/myndaris_made_to_measure/static/src/dialog/mtm_dialog.xml:0
+msgid "Save & add another size"
+msgstr "Guardar y añadir otra medida"
+
+#. module: myndaris_made_to_measure
+#: model:ir.model.fields,field_description:myndaris_made_to_measure.field_myndaris_mtm_extra__is_default
+msgid "Selected"
+msgstr "Marcado"
+
+#. module: myndaris_made_to_measure
+#: model:ir.model.fields,help:myndaris_made_to_measure.field_myndaris_mtm_extra__is_default
+msgid "Selected from the start. The customer can change it."
+msgstr "Sale marcado desde el principio. El cliente puede cambiarlo."
+
+#. module: myndaris_made_to_measure
+#: model:ir.model.fields,field_description:myndaris_made_to_measure.field_myndaris_mtm_extra__sequence
+msgid "Sequence"
+msgstr "Secuencia"
+
+#. module: myndaris_made_to_measure
+#: model:ir.model.fields,field_description:myndaris_made_to_measure.field_sale_order__mtm_show_measures
+msgid "Show the Measures"
+msgstr "Mostrar las medidas"
+
+#. module: myndaris_made_to_measure
+#: model_terms:ir.ui.view,arch_db:myndaris_made_to_measure.mtm_product_template_view_form
+msgid "Show the height as"
+msgstr "Llamar al alto"
+
+#. module: myndaris_made_to_measure
+#: model_terms:ir.ui.view,arch_db:myndaris_made_to_measure.mtm_product_template_view_form
+msgid "Show the width as"
+msgstr "Llamar al ancho"
+
+#. module: myndaris_made_to_measure
+#: model:ir.model.fields,help:myndaris_made_to_measure.field_product_product__mtm_min_billable
+#: model:ir.model.fields,help:myndaris_made_to_measure.field_product_template__mtm_min_billable
+msgid "Smaller pieces are charged as if they had this area or this length."
+msgstr "Las piezas más pequeñas se cobran como si tuvieran esta superficie o esta longitud."
+
+#. module: myndaris_made_to_measure
+#. odoo-python
+#: code:addons/myndaris_made_to_measure/models/product_template.py:0
+msgid "Some of the chosen extras are no longer available. Reload the page."
+msgstr "Algunos de los extras elegidos ya no están disponibles. Vuelve a cargar la página."
+
+#. module: myndaris_made_to_measure
+#. odoo-python
+#: code:addons/myndaris_made_to_measure/models/product_template.py:0
+msgid "Some of the chosen extras do not belong to this product."
+msgstr "Algunos de los extras elegidos no son de este producto."
+
+#. module: myndaris_made_to_measure
+#. odoo-javascript
+#: code:addons/myndaris_made_to_measure/static/src/price_table/mtm_price_table.xml:0
+msgid "Swap widths and heights"
+msgstr "Intercambiar anchos y altos"
+
+#. module: myndaris_made_to_measure
+#. odoo-python
+#: code:addons/myndaris_made_to_measure/models/mtm_extra.py:0
+msgid "The extra “%s” needs a width and a height, but this product is sold by the linear metre."
+msgstr "El extra «%s» necesita un ancho y un alto, pero este producto se vende por metro lineal."
+
+#. module: myndaris_made_to_measure
+#. odoo-javascript
+#: code:addons/myndaris_made_to_measure/static/src/price_table/mtm_price_table.js:0
+msgid "The first row must have only widths, and the first column only heights."
+msgstr "La primera fila solo puede tener anchos, y la primera columna solo altos."
+
+#. module: myndaris_made_to_measure
+#: model:ir.model.fields,help:myndaris_made_to_measure.field_product_product__mtm_enabled
+#: model:ir.model.fields,help:myndaris_made_to_measure.field_product_template__mtm_enabled
+msgid "The price depends on the width and the height that the customer asks for."
+msgstr "El precio depende del ancho y el alto que pida el cliente."
+
+#. module: myndaris_made_to_measure
+#. odoo-javascript
+#: code:addons/myndaris_made_to_measure/static/src/dialog/mtm_dialog.xml:0
+msgid "The price of this line was written by hand. If you save, it will be replaced by the price of these measures."
+msgstr "El precio de esta línea se escribió a mano. Si guardas, se cambiará por el precio de estas medidas."
+
+#. module: myndaris_made_to_measure
+#: model:ir.model.fields,help:myndaris_made_to_measure.field_myndaris_mtm_choice__name
+msgid "The question the customer answers, for example Control side or Fabric group."
+msgstr "La pregunta que responde el cliente, por ejemplo «Lado del mando» o «Grupo de tela»."
+
+#. module: myndaris_made_to_measure
+#. odoo-javascript
+#: code:addons/myndaris_made_to_measure/static/src/price_table/mtm_price_table.js:0
+msgid "The table cannot have more than %s widths or heights."
+msgstr "La tabla no puede tener más de %s anchos o altos."
+
+#. module: myndaris_made_to_measure
+#: model_terms:ir.ui.view,arch_db:myndaris_made_to_measure.report_workshop_sheet_document
+msgid "There are no made-to-measure products in this order."
+msgstr "En este pedido no hay productos a medida."
+
+#. module: myndaris_made_to_measure
+#. odoo-javascript
+#: code:addons/myndaris_made_to_measure/static/src/price_table/mtm_price_table.xml:0
+msgid "There are no prices yet. Paste your price list from a spreadsheet or write it here."
+msgstr "Todavía no hay precios. Pega tu tarifa desde una hoja de cálculo o escríbela aquí."
+
+#. module: myndaris_made_to_measure
+#. odoo-javascript
+#: code:addons/myndaris_made_to_measure/static/src/price_table/mtm_price_table.js:0
+msgid "There are repeated widths or heights."
+msgstr "Hay anchos o altos repetidos."
+
+#. module: myndaris_made_to_measure
+#. odoo-python
+#: code:addons/myndaris_made_to_measure/models/product_template.py:0
+msgid "This combination of measures is not available."
+msgstr "Esta combinación de medidas no está disponible."
+
+#. module: myndaris_made_to_measure
+#. odoo-javascript
+#: code:addons/myndaris_made_to_measure/static/src/dialog/mtm_try_price.xml:0
+msgid "Try a size"
+msgstr "Probar una medida"
+
+#. module: myndaris_made_to_measure
+#. odoo-javascript
+#: code:addons/myndaris_made_to_measure/static/src/dialog/mtm_dialog.js:0
+msgid "Try a size: %s"
+msgstr "Probar una medida: %s"
+
+#. module: myndaris_made_to_measure
+#: model:ir.model.fields,field_description:myndaris_made_to_measure.field_sale_order_line__mtm_uom
+msgid "Unit of the Measures"
+msgstr "Unidad de las medidas"
+
+#. module: myndaris_made_to_measure
+#. odoo-python
+#: code:addons/myndaris_made_to_measure/models/product_template.py:0
+msgid "Up to %(max)s %(unit)s"
+msgstr "Hasta %(max)s %(unit)s"
+
+#. module: myndaris_made_to_measure
+#. odoo-javascript
+#: code:addons/myndaris_made_to_measure/static/src/price_table/mtm_price_table.xml:0
+msgid "Use this table"
+msgstr "Usar esta tabla"
+
+#. module: myndaris_made_to_measure
+#: model:ir.model.fields,help:myndaris_made_to_measure.field_sale_order_line__mtm_reference
+msgid "Where the piece goes, for example Kitchen window."
+msgstr "Dónde va la pieza, por ejemplo «Ventana de la cocina»."
+
+#. module: myndaris_made_to_measure
+#. odoo-javascript
+#. odoo-python
+#: code:addons/myndaris_made_to_measure/models/product_template.py:0
+#: code:addons/myndaris_made_to_measure/static/src/price_table/mtm_price_table.js:0
+#: model:ir.model.fields,field_description:myndaris_made_to_measure.field_sale_order_line__mtm_width
+#: model_terms:ir.ui.view,arch_db:myndaris_made_to_measure.mtm_product_template_view_form
+msgid "Width"
+msgstr "Ancho"
+
+#. module: myndaris_made_to_measure
+#: model_terms:ir.ui.view,arch_db:myndaris_made_to_measure.mtm_product_template_view_form
+msgid "With a maximum of zero, the limit is the last step of the table."
+msgstr "Con un máximo de cero, el límite es el último escalón de la tabla."
+
+#. module: myndaris_made_to_measure
+#: model:ir.actions.report,name:myndaris_made_to_measure.action_report_workshop_sheet
+msgid "Workshop Sheet"
+msgstr "Hoja de taller"
+
+#. module: myndaris_made_to_measure
+#: model_terms:ir.ui.view,arch_db:myndaris_made_to_measure.report_workshop_sheet_document
+msgid "Workshop sheet"
+msgstr "Hoja de taller"
+
+#. module: myndaris_made_to_measure
+#. odoo-javascript
+#: code:addons/myndaris_made_to_measure/static/src/price_table/mtm_price_table.xml:0
+msgid "Write it here"
+msgstr "Escribirla aquí"
+
+#. module: myndaris_made_to_measure
+#: model_terms:ir.ui.view,arch_db:myndaris_made_to_measure.mtm_form
+msgid "Your measures"
+msgstr "Tus medidas"
+
+#. module: myndaris_made_to_measure
+#. odoo-python
+#: code:addons/myndaris_made_to_measure/models/product_template.py:0
+msgid "a combo cannot be made to measure."
+msgstr "un combo no puede ser a medida."
+
+#. module: myndaris_made_to_measure
+#: model:ir.model.fields.selection,name:myndaris_made_to_measure.selection__sale_order_line__mtm_uom__cm
+msgid "cm"
+msgstr "cm"
+
+#. module: myndaris_made_to_measure
+#: model_terms:ir.ui.view,arch_db:myndaris_made_to_measure.mtm_choice_view_form
+#: model_terms:ir.ui.view,arch_db:myndaris_made_to_measure.mtm_choice_view_list
+msgid "e.g. Control side"
+msgstr "p. ej. Lado del mando"
+
+#. module: myndaris_made_to_measure
+#. odoo-javascript
+#: code:addons/myndaris_made_to_measure/static/src/dialog/mtm_dialog.xml:0
+#: model_terms:ir.ui.view,arch_db:myndaris_made_to_measure.mtm_form
+msgid "e.g. Kitchen window"
+msgstr "p. ej. Ventana de la cocina"
+
+#. module: myndaris_made_to_measure
+#: model_terms:ir.ui.view,arch_db:myndaris_made_to_measure.mtm_product_template_view_form
+msgid "e.g. Motor with remote control"
+msgstr "p. ej. Motor con mando a distancia"
+
+#. module: myndaris_made_to_measure
+#. odoo-python
+#: code:addons/myndaris_made_to_measure/models/product_template.py:0
+msgid "enter at least one price in the table."
+msgstr "escribe al menos un precio en la tabla."
+
+#. module: myndaris_made_to_measure
+#. odoo-python
+#: code:addons/myndaris_made_to_measure/models/product_template.py:0
+msgid "enter the minimum and the maximum measures."
+msgstr "indica las medidas mínimas y máximas."
+
+#. module: myndaris_made_to_measure
+#. odoo-python
+#: code:addons/myndaris_made_to_measure/models/product_template.py:0
+msgid "enter the price per metre."
+msgstr "indica el precio por metro."
+
+#. module: myndaris_made_to_measure
+#. odoo-python
+#: code:addons/myndaris_made_to_measure/models/product_template.py:0
+msgid "enter the price table."
+msgstr "rellena la tabla de precios."
+
+#. module: myndaris_made_to_measure
+#: model_terms:ir.ui.view,arch_db:myndaris_made_to_measure.report_workshop_sheet_document
+msgid "in total"
+msgstr "en total"
+
+#. module: myndaris_made_to_measure
+#: model:ir.model.fields.selection,name:myndaris_made_to_measure.selection__sale_order_line__mtm_uom__m
+msgid "m"
+msgstr "m"
+
+#. module: myndaris_made_to_measure
+#: model:ir.model.fields.selection,name:myndaris_made_to_measure.selection__sale_order_line__mtm_uom__mm
+msgid "mm"
+msgstr "mm"
+
+#. module: myndaris_made_to_measure
+#. odoo-python
+#: code:addons/myndaris_made_to_measure/models/product_template.py:0
+msgid "the measures and the prices cannot be negative."
+msgstr "las medidas y los precios no pueden ser negativos."
+
+#. module: myndaris_made_to_measure
+#. odoo-python
+#: code:addons/myndaris_made_to_measure/models/product_template.py:0
+msgid "the minimum measure is larger than the maximum."
+msgstr "la medida mínima es mayor que la máxima."
+
+#. module: myndaris_made_to_measure
+#. odoo-python
+#: code:addons/myndaris_made_to_measure/models/product_template.py:0
+msgid "the prices of the table must be numbers, one for each width and height."
+msgstr "los precios de la tabla deben ser números, uno por cada ancho y alto."
+
+#. module: myndaris_made_to_measure
+#. odoo-python
+#: code:addons/myndaris_made_to_measure/models/product_template.py:0
+msgid "the table cannot have more than %s widths or heights."
+msgstr "la tabla no puede tener más de %s anchos o altos."
+
+#. module: myndaris_made_to_measure
+#. odoo-python
+#: code:addons/myndaris_made_to_measure/models/product_template.py:0
+msgid "the widths and the heights of the table must be numbers."
+msgstr "los anchos y los altos de la tabla deben ser números."
+
+#. module: myndaris_made_to_measure
+#. odoo-python
+#: code:addons/myndaris_made_to_measure/models/product_template.py:0
+msgid "the widths and the heights of the table must go from smallest to largest."
+msgstr "los anchos y los altos de la tabla deben ir de menor a mayor."
+
+#. module: myndaris_made_to_measure
+#. odoo-python
+#: code:addons/myndaris_made_to_measure/models/sale_order.py:0
+msgid "“%s” is no longer made in these measures. Remove it from the cart and add it again."
+msgstr "«%s» ya no se fabrica en estas medidas. Quítalo del carrito y vuelve a añadirlo."

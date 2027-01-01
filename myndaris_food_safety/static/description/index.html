@@ -1,0 +1,71 @@
+<section style="max-width: 880px; margin: 0 auto; padding: 32px 16px; font-family: Arial, Helvetica, sans-serif; color: #2b2b2b; line-height: 1.6;">
+    <img src="banner.png" alt="Food Safety Log for Odoo: temperatures, cleaning, goods reception, allergens and monthly PDF" style="display: block; width: 100%; height: auto; margin: 0 0 24px 0;"/>
+    <h1 style="font-size: 30px; margin: 0 0 8px 0;">Food Safety Log for Odoo: HACCP records without paper</h1>
+    <p style="font-size: 17px; margin: 0 0 24px 0;">Temperature log, cleaning schedule, goods reception, incidents and allergens for bars, restaurants, butchers, bakeries and caterers. The kitchen fills it in from the phone, and you print one PDF a month for the food inspector.</p>
+
+    <h2 style="font-size: 22px; margin: 24px 0 8px 0;">What it does</h2>
+    <ul style="padding-left: 20px;">
+        <li><strong>Today screen for the phone or tablet:</strong> each person chooses their name, writes the temperature of the fridge and sees what is still pending. Nobody needs a user of their own.</li>
+        <li><strong>Temperature log with limits:</strong> fridges, freezers, refrigerated displays, hot food and frying oil, in degrees Celsius or Fahrenheit, or in polar compounds. You set the limits and how many times a day.</li>
+        <li><strong>Corrective actions:</strong> a value out of range cannot be saved without writing what was done. It opens an incident for the person in charge, who checks it and closes it. A manager can set aside an incident that was registered by mistake, with a reason.</li>
+        <li><strong>Cleaning plan:</strong> tasks by area, with the product, the instructions and the frequency: several times a day, every week, month, quarter or year. Tick them and register them all at once.</li>
+        <li><strong>Goods reception checks:</strong> supplier, batch, use-by date, temperature, packaging, labelling and a photo. Choose the supplier from your contacts or just write its name. If a supplier recalls a batch, search for it and find it in seconds.</li>
+        <li><strong>Allergens of your dishes:</strong> the 14 allergens of Annex II of Regulation (EU) No 1169/2011, traces, a printed chart for the kitchen and an optional public page on your website with a filter and a QR code for the tables.</li>
+        <li><strong>Monthly report in PDF:</strong> temperatures, cleaning, goods, incidents and corrections, with the person and the time, ready to sign. The daily checks that nobody registered are marked too.</li>
+        <li><strong>Records that are not changed in silence:</strong> to correct one you have to give a reason, and the previous value, the person and the time are kept. Records cannot be deleted from Odoo.</li>
+        <li><strong>Graphs</strong> of each fridge and freezer: a temperature that goes up is seen at once.</li>
+        <li><strong>Several premises,</strong> each one with its opening days, holidays, time zone, plan and report. Duplicate one to open the next.</li>
+        <li><strong>Open after midnight?</strong> Choose the time at which your day ends, for example 05:00, and what you register before then still counts for the day before.</li>
+    </ul>
+    <p>It is ready from the first day: it comes with an example plan, with fridges, freezer, hot food, frying oil, 15 cleaning tasks and 7 types of goods, that you change to match yours. English and Spanish are included.</p>
+
+    <!-- screenshots -->
+    <h2 style="font-size: 22px; margin: 24px 0 8px 0;">Screenshots</h2>
+    <p style="margin: 16px 0 6px 0;">The Today screen: what is pending in the kitchen, and what is already done.</p>
+    <img src="main_screenshot.jpg" alt="The Today screen: what is pending in the kitchen, and what is already done" style="display: block; width: 100%; height: auto; border: 1px solid #dddddd;"/>
+    <p style="margin: 16px 0 6px 0;">The public allergen page of your website, with a filter for your customers.</p>
+    <img src="screenshot_2.jpg" alt="The public allergen page of your website, with a filter for your customers" style="display: block; width: 100%; height: auto; border: 1px solid #dddddd;"/>
+    <p style="margin: 16px 0 6px 0;">The monthly report for inspections: every temperature with the time and the person.</p>
+    <img src="screenshot_3.jpg" alt="The monthly report for inspections: every temperature with the time and the person" style="display: block; width: 100%; height: auto; border: 1px solid #dddddd;"/>
+    <p style="margin: 16px 0 6px 0;">Out of range: it is not saved until somebody writes what was done.</p>
+    <img src="screenshot_4.jpg" alt="Out of range: it is not saved until somebody writes what was done" style="display: block; width: 100%; height: auto; border: 1px solid #dddddd;"/>
+    <p style="margin: 16px 0 6px 0;">Graph of each piece of equipment: a high temperature is seen at once.</p>
+    <img src="screenshot_5.jpg" alt="Graph of each piece of equipment: a high temperature is seen at once" style="display: block; width: 100%; height: auto; border: 1px solid #dddddd;"/>
+    <!-- /screenshots -->
+
+    <h2 style="font-size: 22px; margin: 24px 0 8px 0;">How to configure it</h2>
+    <ol style="padding-left: 20px;">
+        <li>Install the module and open <strong>Food Safety &gt; Configuration &gt; Premises</strong>. Write the name and address of yours, the person in charge, the days you are open and your holidays. If you close after midnight, write also the time at which your day ends.</li>
+        <li>Review the equipment, its limits and the cleaning plan. They are only an example: write the ones of your own food safety plan.</li>
+        <li>In <strong>Configuration &gt; Staff</strong>, add the people who will fill in the records on a shared phone or tablet. To give somebody their own access, choose User or Manager of Food Safety in their Odoo user.</li>
+        <li>Every day, open <strong>Food Safety &gt; Today</strong> in the kitchen. At the time you choose, the person in charge gets an activity in Odoo if something is still pending.</li>
+        <li>In <strong>Allergens</strong>, create your dishes, or select your products and choose Actions &gt; Add to the allergen list. Tick the allergens and mark each dish as checked.</li>
+        <li>To publish them, turn on the public page in the Allergen page tab of the premises and print its QR code.</li>
+        <li>In <strong>Reports &gt; Monthly Report</strong>, choose the month and print the PDF.</li>
+    </ol>
+
+    <h2 style="font-size: 22px; margin: 24px 0 8px 0;">Roles</h2>
+    <p>Users register temperatures, cleaning, goods and incidents, and correct their own records. Managers also set up the plan, correct any record, close incidents or set them aside, and publish the allergens.</p>
+
+    <h2 style="font-size: 22px; margin: 24px 0 8px 0;">Data, emails and privacy</h2>
+    <ul style="padding-left: 20px;">
+        <li>Everything is stored in your own Odoo. No external service is called and visitors of the allergen page are not tracked.</li>
+        <li>The records keep the name of the person who made them. In each premises you can choose to delete the records older than 1, 2, 3 or 5 years automatically. By default nothing is deleted.</li>
+        <li>The daily reminder is an activity in Odoo, without email. When a new incident is assigned to another person, Odoo sends them its usual activity email.</li>
+        <li>The allergen page is off until you turn it on. An optional "Powered by Myndaris" link can be shown at the bottom of that page. It is off by default.</li>
+    </ul>
+
+    <h2 style="font-size: 22px; margin: 24px 0 8px 0;">What it does not do</h2>
+    <ul style="padding-left: 20px;">
+        <li>It does not write your food safety plan and it does not make your business comply with the law by itself. You, or your adviser, decide the plan, the limits and the frequencies, and check what your country asks for.</li>
+        <li>It does not read temperatures from sensors: a person writes them.</li>
+        <li>The temperature graph shows the highest reading of each day. The list and the monthly report show all of them.</li>
+        <li>The opening days are the same for the past: if you change them, the reports of past months change too. For holidays, use the closed dates.</li>
+        <li>It needs an internet connection to save each record. It does not work offline.</li>
+        <li>Corrections and deletions are controlled inside Odoo. A technician with direct access to the database could still change it, as in any program.</li>
+        <li>All the users of the application see all the premises of their companies.</li>
+        <li>It does not work out the allergens from recipes or purchases: somebody has to check each dish.</li>
+    </ul>
+
+    <p style="margin-top: 32px; font-size: 14px; color: #555555;">Free module under the LGPL-3 license, made by Myndaris.</p>
+</section>

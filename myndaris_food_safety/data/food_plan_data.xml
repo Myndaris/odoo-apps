@@ -1,0 +1,235 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+
+    <!-- A first plan, so that the application is useful from the first day. It is only an example:
+         each business has to change it to match its own food safety plan. The limits come from the
+         Spanish rules for retail food, which follow the European ones: Real Decreto 1021/2022, art. 4.1
+         (https://www.boe.es/eli/es/rd/2022/12/13/1021), and Real Decreto 1086/2020, art. 30
+         (https://www.boe.es/eli/es/rd/2020/12/09/1086). -->
+    <record id="site_main" model="myndaris.food.site" forcecreate="False">
+        <field name="name" model="res.company" eval="obj(ref('base.main_company')).name"/>
+        <field name="company_id" ref="base.main_company"/>
+        <field name="responsible_id" ref="base.user_admin"/>
+    </record>
+
+    <record id="equipment_fridge" model="myndaris.food.equipment" forcecreate="False">
+        <field name="name">Kitchen fridge</field>
+        <field name="site_id" ref="site_main"/>
+        <field name="equipment_type">fridge</field>
+        <field name="sequence">10</field>
+        <field name="frequency">daily</field>
+        <field name="times_per_day">2</field>
+        <field name="limit_type">between</field>
+        <field name="limit_min">0</field>
+        <field name="limit_max">4</field>
+        <field name="instructions">Leave the thermometer inside, away from the door and from the fan.</field>
+    </record>
+    <record id="equipment_display" model="myndaris.food.equipment" forcecreate="False">
+        <field name="name">Refrigerated display</field>
+        <field name="site_id" ref="site_main"/>
+        <field name="equipment_type">display</field>
+        <field name="sequence">20</field>
+        <field name="frequency">daily</field>
+        <field name="times_per_day">2</field>
+        <field name="limit_type">between</field>
+        <field name="limit_min">0</field>
+        <field name="limit_max">4</field>
+    </record>
+    <record id="equipment_freezer" model="myndaris.food.equipment" forcecreate="False">
+        <field name="name">Freezer</field>
+        <field name="site_id" ref="site_main"/>
+        <field name="equipment_type">freezer</field>
+        <field name="sequence">30</field>
+        <field name="frequency">daily</field>
+        <field name="times_per_day">1</field>
+        <field name="limit_type">max</field>
+        <field name="limit_max">-18</field>
+    </record>
+    <record id="equipment_hot" model="myndaris.food.equipment" forcecreate="False">
+        <field name="name">Hot food</field>
+        <field name="site_id" ref="site_main"/>
+        <field name="equipment_type">hot</field>
+        <field name="sequence">40</field>
+        <field name="frequency">daily</field>
+        <field name="times_per_day">1</field>
+        <field name="limit_type">min</field>
+        <field name="limit_min">63</field>
+        <field name="instructions">Measure the centre of the food, not the water or the air.</field>
+    </record>
+    <record id="equipment_oil" model="myndaris.food.equipment" forcecreate="False">
+        <field name="name">Frying oil</field>
+        <field name="site_id" ref="site_main"/>
+        <field name="equipment_type">oil</field>
+        <field name="sequence">50</field>
+        <field name="frequency">weekly</field>
+        <field name="weekday">0</field>
+        <field name="unit">polar</field>
+        <field name="limit_type">max</field>
+        <field name="limit_max">25</field>
+        <field name="instructions">Use a tester or test strips for polar compounds. Follow the instructions of the maker.</field>
+    </record>
+
+    <record id="area_kitchen" model="myndaris.food.area" forcecreate="False">
+        <field name="name">Kitchen</field>
+        <field name="site_id" ref="site_main"/>
+        <field name="sequence">10</field>
+    </record>
+    <record id="area_storage" model="myndaris.food.area" forcecreate="False">
+        <field name="name">Cold rooms and storage</field>
+        <field name="site_id" ref="site_main"/>
+        <field name="sequence">20</field>
+    </record>
+    <record id="area_dining" model="myndaris.food.area" forcecreate="False">
+        <field name="name">Dining room and counter</field>
+        <field name="site_id" ref="site_main"/>
+        <field name="sequence">30</field>
+    </record>
+    <record id="area_toilets" model="myndaris.food.area" forcecreate="False">
+        <field name="name">Toilets and changing room</field>
+        <field name="site_id" ref="site_main"/>
+        <field name="sequence">40</field>
+    </record>
+
+    <record id="task_worktops" model="myndaris.food.task" forcecreate="False">
+        <field name="name">Worktops and chopping boards</field>
+        <field name="area_id" ref="area_kitchen"/>
+        <field name="sequence">10</field>
+        <field name="frequency">daily</field>
+        <field name="times_per_day">2</field>
+        <field name="product_used">Degreaser, rinse, food-safe disinfectant</field>
+    </record>
+    <record id="task_cookers" model="myndaris.food.task" forcecreate="False">
+        <field name="name">Cookers, grill and fryer (outside)</field>
+        <field name="area_id" ref="area_kitchen"/>
+        <field name="sequence">20</field>
+        <field name="frequency">daily</field>
+    </record>
+    <record id="task_utensils" model="myndaris.food.task" forcecreate="False">
+        <field name="name">Knives, utensils and small machines</field>
+        <field name="area_id" ref="area_kitchen"/>
+        <field name="sequence">30</field>
+        <field name="frequency">daily</field>
+    </record>
+    <record id="task_floor" model="myndaris.food.task" forcecreate="False">
+        <field name="name">Floor, sinks and drains</field>
+        <field name="area_id" ref="area_kitchen"/>
+        <field name="sequence">40</field>
+        <field name="frequency">daily</field>
+    </record>
+    <record id="task_bins" model="myndaris.food.task" forcecreate="False">
+        <field name="name">Empty and wash the bins</field>
+        <field name="area_id" ref="area_kitchen"/>
+        <field name="sequence">50</field>
+        <field name="frequency">daily</field>
+    </record>
+    <record id="task_hood" model="myndaris.food.task" forcecreate="False">
+        <field name="name">Extraction hood filters</field>
+        <field name="area_id" ref="area_kitchen"/>
+        <field name="sequence">60</field>
+        <field name="frequency">weekly</field>
+        <field name="weekday">0</field>
+    </record>
+    <record id="task_fryer" model="myndaris.food.task" forcecreate="False">
+        <field name="name">Empty and clean the fryer</field>
+        <field name="area_id" ref="area_kitchen"/>
+        <field name="sequence">70</field>
+        <field name="frequency">weekly</field>
+        <field name="weekday">0</field>
+    </record>
+    <record id="task_walls" model="myndaris.food.task" forcecreate="False">
+        <field name="name">Walls, doors and tiles</field>
+        <field name="area_id" ref="area_kitchen"/>
+        <field name="sequence">80</field>
+        <field name="frequency">monthly</field>
+    </record>
+    <record id="task_fridges" model="myndaris.food.task" forcecreate="False">
+        <field name="name">Fridges: shelves, seals and handles</field>
+        <field name="area_id" ref="area_storage"/>
+        <field name="sequence">90</field>
+        <field name="frequency">weekly</field>
+        <field name="weekday">2</field>
+    </record>
+    <record id="task_defrost" model="myndaris.food.task" forcecreate="False">
+        <field name="name">Defrost and clean the freezer</field>
+        <field name="area_id" ref="area_storage"/>
+        <field name="sequence">100</field>
+        <field name="frequency">quarterly</field>
+    </record>
+    <record id="task_stock" model="myndaris.food.task" forcecreate="False">
+        <field name="name">Dry store: shelves and floor</field>
+        <field name="area_id" ref="area_storage"/>
+        <field name="sequence">110</field>
+        <field name="frequency">weekly</field>
+        <field name="weekday">3</field>
+    </record>
+    <record id="task_counter" model="myndaris.food.task" forcecreate="False">
+        <field name="name">Counter, tables and coffee machine</field>
+        <field name="area_id" ref="area_dining"/>
+        <field name="sequence">120</field>
+        <field name="frequency">daily</field>
+    </record>
+    <record id="task_dining_floor" model="myndaris.food.task" forcecreate="False">
+        <field name="name">Dining room floor</field>
+        <field name="area_id" ref="area_dining"/>
+        <field name="sequence">130</field>
+        <field name="frequency">daily</field>
+    </record>
+    <record id="task_toilets" model="myndaris.food.task" forcecreate="False">
+        <field name="name">Toilets, basins and floor; refill soap and paper</field>
+        <field name="area_id" ref="area_toilets"/>
+        <field name="sequence">140</field>
+        <field name="frequency">daily</field>
+        <field name="times_per_day">2</field>
+    </record>
+    <record id="task_lockers" model="myndaris.food.task" forcecreate="False">
+        <field name="name">Lockers and changing room</field>
+        <field name="area_id" ref="area_toilets"/>
+        <field name="sequence">150</field>
+        <field name="frequency">weekly</field>
+        <field name="weekday">4</field>
+    </record>
+
+    <record id="goods_type_chilled" model="myndaris.food.goods.type" forcecreate="False">
+        <field name="name">Chilled food (dairy, ready meals)</field>
+        <field name="sequence">10</field>
+        <field name="limit_type">max</field>
+        <field name="limit_max">4</field>
+    </record>
+    <record id="goods_type_meat" model="myndaris.food.goods.type" forcecreate="False">
+        <field name="name">Fresh meat</field>
+        <field name="sequence">20</field>
+        <field name="limit_type">max</field>
+        <field name="limit_max">7</field>
+    </record>
+    <record id="goods_type_poultry" model="myndaris.food.goods.type" forcecreate="False">
+        <field name="name">Poultry and rabbit</field>
+        <field name="sequence">30</field>
+        <field name="limit_type">max</field>
+        <field name="limit_max">4</field>
+    </record>
+    <record id="goods_type_minced" model="myndaris.food.goods.type" forcecreate="False">
+        <field name="name">Minced meat</field>
+        <field name="sequence">40</field>
+        <field name="limit_type">max</field>
+        <field name="limit_max">2</field>
+    </record>
+    <record id="goods_type_fish" model="myndaris.food.goods.type" forcecreate="False">
+        <field name="name">Fresh fish and seafood</field>
+        <field name="sequence">50</field>
+        <field name="limit_type">between</field>
+        <field name="limit_min">0</field>
+        <field name="limit_max">4</field>
+    </record>
+    <record id="goods_type_frozen" model="myndaris.food.goods.type" forcecreate="False">
+        <field name="name">Frozen food</field>
+        <field name="sequence">60</field>
+        <field name="limit_type">max</field>
+        <field name="limit_max">-18</field>
+    </record>
+    <record id="goods_type_dry" model="myndaris.food.goods.type" forcecreate="False">
+        <field name="name">Fruit, vegetables and dry goods</field>
+        <field name="sequence">70</field>
+        <field name="has_temperature" eval="False"/>
+    </record>
+
+</odoo>

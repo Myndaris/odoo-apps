@@ -1,0 +1,198 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_food_reception_form" model="ir.ui.view">
+        <field name="name">myndaris.food.reception.form</field>
+        <field name="model">myndaris.food.reception</field>
+        <field name="arch" type="xml">
+            <form string="Goods reception" duplicate="0">
+                <field name="id" invisible="1"/>
+                <field name="can_correct" invisible="1"/>
+                <field name="is_temperature_wrong" invisible="1"/>
+                <field name="is_expired" invisible="1"/>
+                <field name="limit_type" invisible="1"/>
+                <field name="limit_min" invisible="1"/>
+                <field name="limit_max" invisible="1"/>
+                <field name="has_temperature" invisible="1"/>
+                <sheet>
+                    <widget name="web_ribbon" title="By mistake" bg_color="text-bg-secondary" invisible="not is_void"/>
+                    <widget name="web_ribbon" title="Rejected" bg_color="text-bg-danger" invisible="is_void or not id or decision != 'rejected'"/>
+                    <widget name="web_ribbon" title="Accepted" bg_color="text-bg-success" invisible="is_void or not id or decision != 'accepted'"/>
+                    <div class="oe_title">
+                        <label for="product_name"/>
+                        <h1><field name="product_name" placeholder="e.g. Chicken breasts" readonly="id and not correcting"/></h1>
+                    </div>
+                    <group>
+                        <group string="Goods">
+                            <field name="goods_type_id" options="{'no_create': True, 'no_open': True}" readonly="id"/>
+                            <field name="supplier_id" context="{'default_is_company': True}" readonly="id and not correcting" invisible="id and not correcting and not supplier_id" placeholder="Choose it from your contacts"/>
+                            <field name="supplier_name" readonly="supplier_id or (id and not correcting)" invisible="supplier_id" placeholder="Or write its name here"/>
+                            <field name="delivery_note" placeholder="Number" readonly="id and not correcting"/>
+                            <field name="quantity" placeholder="e.g. 12 kg" readonly="id and not correcting"/>
+                            <field name="lot" readonly="id and not correcting"/>
+                            <field name="expiry_date" readonly="id and not correcting"/>
+                        </group>
+                        <group string="Checks on arrival">
+                            <label for="temperature_text" string="Temperature" invisible="not has_temperature"/>
+                            <div class="d-flex align-items-baseline gap-2" invisible="not has_temperature">
+                                <field name="temperature" class="oe_inline fw-bold" readonly="1" invisible="not id or (correcting and temperature_text)"/>
+                                <field name="temperature_text" class="oe_inline fw-bold" invisible="id and not correcting" required="not id and has_temperature" placeholder="Write it here"/>
+                                <field name="unit" class="oe_inline" readonly="1"/>
+                                <field name="limit_text" class="oe_inline text-muted"/>
+                            </div>
+                            <field name="packaging" widget="radio" options="{'horizontal': True}" readonly="id and not correcting"/>
+                            <field name="labelling" widget="radio" options="{'horizontal': True}" readonly="id and not correcting"/>
+                            <field name="decision" widget="radio" options="{'horizontal': True}" readonly="id and not correcting"/>
+                        </group>
+                    </group>
+                    <div class="alert alert-danger" role="alert" invisible="is_void or not (is_expired or packaging == 'bad' or labelling == 'bad' or decision == 'rejected' or (is_temperature_wrong and (id or temperature_text)))">
+                        <strong>There is a problem with these goods:</strong>
+                        <span invisible="not is_temperature_wrong or (not id and not temperature_text)"> temperature out of range.</span>
+                        <span invisible="not is_expired"> The date has already passed.</span>
+                        <span invisible="packaging != 'bad'"> Wrong packaging.</span>
+                        <span invisible="labelling != 'bad'"> Wrong labelling.</span>
+                        <span invisible="decision != 'rejected'"> You have rejected them.</span>
+                        Write below what you did about it.
+                    </div>
+                    <group>
+                        <group>
+                            <field name="corrective_action" invisible="not corrective_action and not (is_expired or packaging == 'bad' or labelling == 'bad' or decision == 'rejected' or (is_temperature_wrong and (id or temperature_text)))" required="not is_void and (is_expired or packaging == 'bad' or labelling == 'bad' or decision == 'rejected' or (is_temperature_wrong and (id or temperature_text)))" readonly="id and not correcting" placeholder="e.g. I returned the box to the driver and asked for a new one."/>
+                            <field name="note" readonly="id and not correcting"/>
+                            <field name="photo" widget="image" options="{'size': [0, 160]}" invisible="id and not photo and not correcting" readonly="id and not correcting"/>
+                        </group>
+                        <group>
+                            <field name="site_id" options="{'no_create': True, 'no_open': True}" readonly="id"/>
+                            <field name="date" readonly="id and not correcting"/>
+                            <field name="staff_id" options="{'no_create': True, 'no_open': True}" readonly="id and not correcting"/>
+                            <field name="done_by" invisible="not id"/>
+                            <field name="user_id" invisible="not id"/>
+                            <field name="create_date" string="Registered on" invisible="not id"/>
+                        </group>
+                    </group>
+                    <group string="Correction" invisible="not id or not can_correct">
+                        <field name="correcting" widget="boolean_toggle" options="{'autosave': False}"/>
+                        <field name="is_void" invisible="not correcting and not is_void" readonly="not correcting"/>
+                        <field name="correction_reason" invisible="not correcting" required="correcting" placeholder="e.g. I read the wrong batch"/>
+                    </group>
+                    <field name="correction_ids" invisible="not correction_ids" readonly="1" context="{'list_view_ref': 'myndaris_food_safety.view_food_correction_sublist'}"/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_food_reception_list" model="ir.ui.view">
+        <field name="name">myndaris.food.reception.list</field>
+        <field name="model">myndaris.food.reception</field>
+        <field name="arch" type="xml">
+            <list decoration-muted="is_void" decoration-danger="has_problem and not is_void" delete="0" duplicate="0">
+                <field name="has_temperature" column_invisible="1"/>
+                <field name="date"/>
+                <field name="product_name"/>
+                <field name="supplier_name" string="Supplier"/>
+                <field name="lot"/>
+                <field name="expiry_date" string="Use-by date" width="110px"/>
+                <field name="temperature" invisible="not has_temperature"/>
+                <field name="limit_text" optional="hide"/>
+                <field name="packaging" optional="show"/>
+                <field name="labelling" optional="show"/>
+                <field name="decision" widget="badge" decoration-success="decision == 'accepted'" decoration-danger="decision == 'rejected'"/>
+                <field name="has_problem" optional="hide"/>
+                <field name="done_by"/>
+                <field name="delivery_note" optional="hide"/>
+                <field name="quantity" optional="hide"/>
+                <field name="goods_type_id" optional="hide"/>
+                <field name="is_corrected" optional="hide"/>
+                <field name="is_void" optional="hide"/>
+                <field name="site_id" optional="hide"/>
+                <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_food_reception_kanban" model="ir.ui.view">
+        <field name="name">myndaris.food.reception.kanban</field>
+        <field name="model">myndaris.food.reception</field>
+        <field name="arch" type="xml">
+            <kanban>
+                <field name="has_temperature"/>
+                <templates>
+                    <t t-name="card">
+                        <div class="d-flex justify-content-between">
+                            <field name="product_name" class="fw-bold"/>
+                            <field name="decision" widget="badge" decoration-success="decision == 'accepted'" decoration-danger="decision == 'rejected'"/>
+                        </div>
+                        <field name="supplier_name"/>
+                        <div class="d-flex justify-content-between text-muted"><field name="date"/><field name="done_by"/></div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="view_food_reception_search" model="ir.ui.view">
+        <field name="name">myndaris.food.reception.search</field>
+        <field name="model">myndaris.food.reception</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="product_name" string="Goods or batch" filter_domain="['|', ('product_name', 'ilike', self), ('lot', 'ilike', self)]"/>
+                <field name="supplier_name" string="Supplier"/>
+                <field name="lot"/>
+                <field name="delivery_note"/>
+                <field name="done_by"/>
+                <field name="site_id"/>
+                <filter name="problem" string="With a problem" domain="[('has_problem', '=', True)]"/>
+                <filter name="rejected" string="Rejected" domain="[('decision', '=', 'rejected')]"/>
+                <separator/>
+                <filter name="valid" string="Valid records" domain="[('is_void', '=', False)]"/>
+                <filter name="void" string="Registered by mistake" domain="[('is_void', '=', True)]"/>
+                <separator/>
+                <filter name="date" string="Date" date="date"/>
+                <filter name="expiry_date" string="Use-by date" date="expiry_date"/>
+                <group>
+                    <filter name="group_supplier" string="Supplier" context="{'group_by': 'supplier_name'}"/>
+                    <filter name="group_goods_type" string="Type of goods" context="{'group_by': 'goods_type_id'}"/>
+                    <filter name="group_day" string="Day" context="{'group_by': 'date:day'}"/>
+                    <filter name="group_site" string="Premises" context="{'group_by': 'site_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_food_reception" model="ir.actions.act_window">
+        <field name="name">Goods Reception</field>
+        <field name="res_model">myndaris.food.reception</field>
+        <field name="view_mode">list,kanban,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Register your first goods reception</p>
+            <p>Supplier, batch, use-by date, temperature and packaging. If a supplier recalls a batch, you will find it here in seconds.</p>
+        </field>
+    </record>
+
+    <record id="view_food_goods_type_list" model="ir.ui.view">
+        <field name="name">myndaris.food.goods.type.list</field>
+        <field name="model">myndaris.food.goods.type</field>
+        <field name="arch" type="xml">
+            <list editable="bottom">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="has_temperature" width="150px"/>
+                <field name="limit_type" invisible="not has_temperature"/>
+                <field name="limit_min" invisible="limit_type == 'max' or not has_temperature"/>
+                <field name="limit_max" invisible="limit_type == 'min' or not has_temperature"/>
+                <field name="unit" invisible="not has_temperature"/>
+                <field name="company_id" groups="base.group_multi_company" placeholder="All"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_food_goods_type" model="ir.actions.act_window">
+        <field name="name">Goods and Limits on Arrival</field>
+        <field name="res_model">myndaris.food.goods.type</field>
+        <field name="view_mode">list</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Create your first type of goods</p>
+            <p>Each type has the temperature that you accept on arrival. You decide the limits of your plan.</p>
+        </field>
+    </record>
+
+</odoo>

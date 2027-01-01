@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="action_food_board" model="ir.actions.client">
+        <field name="name">Today</field>
+        <field name="tag">myndaris_food_safety.board</field>
+        <field name="path">food-safety</field>
+    </record>
+
+    <menuitem id="menu_food_root" name="Food Safety" sequence="120" web_icon="myndaris_food_safety,static/img/menu_icon.png" groups="group_food_user">
+        <menuitem id="menu_food_today" name="Today" sequence="10" action="action_food_board"/>
+        <menuitem id="menu_food_records" name="Records" sequence="20">
+            <menuitem id="menu_food_reading" sequence="10" action="action_food_reading"/>
+            <menuitem id="menu_food_cleaning" sequence="20" action="action_food_cleaning"/>
+            <menuitem id="menu_food_reception" sequence="30" action="action_food_reception"/>
+            <menuitem id="menu_food_incident" sequence="40" action="action_food_incident"/>
+            <menuitem id="menu_food_correction" sequence="50" action="action_food_correction"/>
+        </menuitem>
+        <menuitem id="menu_food_dish" name="Allergens" sequence="30" action="action_food_dish"/>
+        <menuitem id="menu_food_reports" name="Reports" sequence="40">
+            <menuitem id="menu_food_report" sequence="10" action="action_food_report"/>
+            <menuitem id="menu_food_graph" sequence="20" action="action_food_reading_graph"/>
+        </menuitem>
+        <menuitem id="menu_food_config" name="Configuration" sequence="90" groups="group_food_manager">
+            <menuitem id="menu_food_site" sequence="10" action="action_food_site"/>
+            <menuitem id="menu_food_staff" sequence="20" action="action_food_staff"/>
+            <menuitem id="menu_food_equipment" sequence="30" action="action_food_equipment"/>
+            <menuitem id="menu_food_task" sequence="40" action="action_food_task"/>
+            <menuitem id="menu_food_area" sequence="50" action="action_food_area"/>
+            <menuitem id="menu_food_goods_type" sequence="60" action="action_food_goods_type"/>
+            <menuitem id="menu_food_dish_category" sequence="70" action="action_food_dish_category"/>
+            <menuitem id="menu_food_allergen" sequence="80" action="action_food_allergen"/>
+        </menuitem>
+    </menuitem>
+
+</odoo>

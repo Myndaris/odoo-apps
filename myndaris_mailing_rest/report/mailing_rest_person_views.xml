@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="mailing_rest_person_view_list" model="ir.ui.view">
+        <field name="name">myndaris.mailing.rest.person.list</field>
+        <field name="model">myndaris.mailing.rest.person</field>
+        <field name="arch" type="xml">
+            <list string="People Resting" create="0" edit="0" delete="0" action="action_open_recipient" type="object">
+                <field name="name"/>
+                <field name="email"/>
+                <field name="received" width="90px"/>
+                <field name="last_date"/>
+                <field name="last_mailing_id"/>
+                <field name="free_date" width="160px"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="mailing_rest_person_view_kanban" model="ir.ui.view">
+        <field name="name">myndaris.mailing.rest.person.kanban</field>
+        <field name="model">myndaris.mailing.rest.person</field>
+        <field name="arch" type="xml">
+            <kanban string="People Resting" create="0" edit="0" delete="0" action="action_open_recipient" type="object">
+                <templates>
+                    <t t-name="card">
+                        <field name="name" class="fw-bold fs-5"/>
+                        <field name="email" class="text-muted text-break"/>
+                        <div class="d-flex mt-2">
+                            <span class="me-1">Last email:</span>
+                            <field name="last_date" widget="datetime" options="{'show_time': false}"/>
+                        </div>
+                        <field name="last_mailing_id" class="text-muted"/>
+                        <div class="d-flex mt-2 fw-bold">
+                            <span class="me-1">Can receive again:</span>
+                            <field name="free_date"/>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="mailing_rest_person_view_search" model="ir.ui.view">
+        <field name="name">myndaris.mailing.rest.person.search</field>
+        <field name="model">myndaris.mailing.rest.person</field>
+        <field name="arch" type="xml">
+            <search string="People Resting">
+                <field name="email"/>
+                <field name="last_mailing_id"/>
+                <group>
+                    <filter string="Last Mailing" name="group_last_mailing" context="{'group_by': 'last_mailing_id'}"/>
+                    <filter string="Day to Receive Again" name="group_free_date" context="{'group_by': 'free_date:day'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+</odoo>

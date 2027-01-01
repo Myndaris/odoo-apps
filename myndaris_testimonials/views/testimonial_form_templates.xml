@@ -1,0 +1,201 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Form to write or change a testimonial: open form and private links -->
+    <template id="testimonial_form_page" name="Testimonial: Form">
+        <t t-call="website.layout">
+            <div id="wrap" class="o_myndaris_testimonials_form_page">
+                <section class="container py-4 py-lg-5 o_not_editable o_myndaris_testimonial_narrow">
+                    <t t-if="testimonial" t-call="myndaris_testimonials.testimonial_status"/>
+                    <h1 t-if="testimonial and state != 'withdrawn'" class="h3">Change your testimonial</h1>
+                    <t t-else="">
+                        <h1 class="h2">Your opinion about <t t-out="company_name"/></h1>
+                        <p class="lead">It takes two minutes. You decide if we can publish it, and you can change it or withdraw it at any time.</p>
+                    </t>
+                    <t t-call="myndaris_testimonials.testimonial_form"/>
+                    <details t-if="testimonial and state != 'withdrawn'" class="small mt-4">
+                        <summary>Withdraw my testimonial</summary>
+                        <p class="mt-2">It will disappear from our website now, and we will delete your text, your name and your photo.</p>
+                        <form t-attf-action="#{action}/withdraw" method="post">
+                            <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                            <button type="submit" class="btn btn-outline-danger btn-sm">Withdraw my testimonial</button>
+                        </form>
+                    </details>
+                    <p t-if="ask and not testimonial and ask.state != 'declined'" class="small text-center mt-4">Do you prefer not to answer? <a t-attf-href="#{action}?decline=1">Do not ask me again</a></p>
+                    <t t-call="myndaris_testimonials.credit"/>
+                </section>
+            </div>
+        </t>
+    </template>
+
+    <template id="testimonial_status" name="Testimonial: Status">
+        <div t-attf-class="alert #{'alert-success' if is_saved or state == 'published' else 'alert-info'} mb-4" role="status">
+            <p t-if="is_saved" class="h5 mb-2">Thank you! We have received your testimonial.</p>
+            <p t-if="state == 'withdrawn'" class="mb-0">
+                <t t-if="testimonial.withdrawn_by == 'company'">We have withdrawn your testimonial, because we understand that you asked us to.</t>
+                <t t-else="">You have withdrawn your testimonial.</t>
+                We have deleted your text, your name, your photo and your permissions.
+                <t t-out="kept_text"/>
+                <t t-if="testimonial.withdrawn_by == 'company'">If you did not ask for it, or if you change your mind, you can write it again here.</t>
+                <t t-else="">If you change your mind, you can write it again here.</t>
+            </p>
+            <p t-elif="state == 'published'" class="mb-0">Your testimonial is published on our website. <a class="alert-link" href="/testimonials">See the testimonials</a></p>
+            <p t-elif="not testimonial.can_publish" class="mb-0">Only our team can read it, because you prefer not to publish it.</p>
+            <p t-elif="state == 'hidden'" class="mb-0">It is not shown on our website. Reason: <strong t-out="hidden_reason"/>. You can change it, and we will review it again.</p>
+            <p t-else="" class="mb-0">We will read it before publishing it. We do it with all of them, the good and the bad ones.</p>
+        </div>
+        <div t-if="private_link and state != 'withdrawn'" class="o_myndaris_testimonial_keep border rounded p-3 mb-4">
+            <label class="fw-bold mb-1" for="testimonial_private_link">Keep this private link</label>
+            <p class="small mb-2">With it you can change or withdraw your testimonial at any time. We do not send it by email, so copy it now.</p>
+            <div class="input-group">
+                <input type="text" id="testimonial_private_link" class="form-control" readonly="readonly" t-att-value="private_link"/>
+                <button type="button" class="btn btn-primary o_myndaris_testimonial_copy">Copy</button>
+            </div>
+            <p class="small mt-2 mb-0" role="status"><span data-copy="done" class="d-none">Copied.</span><span data-copy="failed" class="d-none">It could not be copied. Select the link and copy it by hand.</span></p>
+        </div>
+    </template>
+
+    <template id="testimonial_form" name="Testimonial: Fields">
+        <form class="o_myndaris_testimonial_form border rounded p-3 p-md-4" t-att-action="action + '/save' if action else '/testimonials/write'" method="post" enctype="multipart/form-data" t-att-data-captcha="captcha_action" t-att-data-max-photo-size="max_photo_size">
+            <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+            <div t-if="errors" class="alert alert-danger" role="alert" tabindex="-1">
+                <t t-if="errors.get('common')" t-out="errors['common']"/>
+                <t t-else="">It has not been sent yet. Please review the marked fields.</t>
+            </div>
+
+            <fieldset class="o_myndaris_testimonial_rating mb-4">
+                <legend class="fw-bold fs-6 mb-1">Stars <span class="fw-normal text-muted">(optional)</span></legend>
+                <div class="o_myndaris_testimonial_rating_inputs">
+                    <t t-set="current_rating" t-value="values.get('rating') or '0'"/>
+                    <input type="radio" name="rating" value="0" id="testimonial_rating_0" t-att-checked="current_rating == '0'"/>
+                    <label for="testimonial_rating_0" class="o_myndaris_testimonial_rating_none">Without stars</label>
+                    <input type="radio" name="rating" value="1" id="testimonial_rating_1" t-att-checked="current_rating == '1'"/>
+                    <label for="testimonial_rating_1" title="Very bad"><span class="visually-hidden">1 star: very bad</span></label>
+                    <input type="radio" name="rating" value="2" id="testimonial_rating_2" t-att-checked="current_rating == '2'"/>
+                    <label for="testimonial_rating_2" title="Bad"><span class="visually-hidden">2 stars: bad</span></label>
+                    <input type="radio" name="rating" value="3" id="testimonial_rating_3" t-att-checked="current_rating == '3'"/>
+                    <label for="testimonial_rating_3" title="Normal"><span class="visually-hidden">3 stars: normal</span></label>
+                    <input type="radio" name="rating" value="4" id="testimonial_rating_4" t-att-checked="current_rating == '4'"/>
+                    <label for="testimonial_rating_4" title="Good"><span class="visually-hidden">4 stars: good</span></label>
+                    <input type="radio" name="rating" value="5" id="testimonial_rating_5" t-att-checked="current_rating == '5'"/>
+                    <label for="testimonial_rating_5" title="Very good"><span class="visually-hidden">5 stars: very good</span></label>
+                </div>
+            </fieldset>
+
+            <div class="mb-4">
+                <label class="fw-bold mb-1" for="testimonial_text">Your testimonial</label>
+                <p id="testimonial_question" class="mb-2" t-out="question"/>
+                <textarea id="testimonial_text" name="text" rows="6" required="required" t-att-maxlength="max_length['text']" aria-describedby="testimonial_question testimonial_text_error" t-attf-class="form-control #{'is-invalid' if errors.get('text') else ''}" t-out="values.get('text') or ''"/>
+                <div id="testimonial_text_error" class="invalid-feedback" t-out="errors.get('text')"/>
+            </div>
+
+            <div class="row">
+                <div class="col-12 mb-3">
+                    <label class="fw-bold mb-1" for="testimonial_name">Name</label>
+                    <input type="text" id="testimonial_name" name="name" required="required" autocomplete="name" t-att-maxlength="max_length['name']" t-att-value="values.get('name') or ''" aria-describedby="testimonial_name_error" t-attf-class="form-control #{'is-invalid' if errors.get('name') else ''}"/>
+                    <div id="testimonial_name_error" class="invalid-feedback" t-out="errors.get('name')"/>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label class="fw-bold mb-1" for="testimonial_role">Position <span class="fw-normal text-muted">(optional)</span></label>
+                    <input type="text" id="testimonial_role" name="role" class="form-control" autocomplete="organization-title" t-att-maxlength="max_length['role']" t-att-value="values.get('role') or ''"/>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label class="fw-bold mb-1" for="testimonial_organization">Company <span class="fw-normal text-muted">(optional)</span></label>
+                    <input type="text" id="testimonial_organization" name="organization" class="form-control" autocomplete="organization" t-att-maxlength="max_length['organization']" t-att-value="values.get('organization') or ''"/>
+                </div>
+                <div t-if="captcha_action" class="col-12 mb-3">
+                    <label class="fw-bold mb-1" for="testimonial_email">Email <span class="fw-normal text-muted">(optional)</span></label>
+                    <input type="email" id="testimonial_email" name="email" maxlength="254" autocomplete="email" t-att-value="values.get('email') or ''" aria-describedby="testimonial_email_help testimonial_email_error" t-attf-class="form-control #{'is-invalid' if errors.get('email') else ''}"/>
+                    <div id="testimonial_email_error" class="invalid-feedback" t-out="errors.get('email')"/>
+                    <p id="testimonial_email_help" class="small text-muted mt-1 mb-0">We never publish it. It only helps us to check who you are.</p>
+                </div>
+                <div t-if="captcha_action" class="o_myndaris_testimonial_extra" aria-hidden="true">
+                    <label for="testimonial_extra">Leave this field empty</label>
+                    <input type="text" id="testimonial_extra" name="myndaris_testimonial_extra" tabindex="-1" autocomplete="off"/>
+                </div>
+            </div>
+
+            <div class="mb-4">
+                <label class="fw-bold mb-1" for="testimonial_photo">Your photo or logo <span class="fw-normal text-muted">(optional)</span></label>
+                <div class="d-flex align-items-center gap-3">
+                    <img t-att-src="photo_url or None" t-att-hidden="None if photo_url else 'hidden'" class="o_myndaris_testimonial_preview" alt="Your photo or logo" width="64" height="64"/>
+                    <div class="flex-grow-1">
+                        <input type="file" id="testimonial_photo" name="photo" accept="image/jpeg,image/png" aria-describedby="testimonial_photo_help testimonial_photo_error" t-attf-class="form-control #{'is-invalid' if errors.get('photo') else ''}"/>
+                        <div id="testimonial_photo_error" class="invalid-feedback"><t t-if="errors.get('photo')" t-out="errors['photo']"/><t t-else="">Please choose a JPG or PNG image of less than 5 MB and 25 megapixels.</t></div>
+                        <p id="testimonial_photo_help" class="small text-muted mt-1 mb-0">JPG or PNG of up to 5 MB. We do not keep the place or the date of the photo.</p>
+                    </div>
+                </div>
+                <div t-if="photo_url" class="form-check mt-2">
+                    <input type="checkbox" class="form-check-input" id="testimonial_remove_photo" name="remove_photo" value="1"/>
+                    <label class="form-check-label" for="testimonial_remove_photo">Remove my photo or logo</label>
+                </div>
+            </div>
+
+            <fieldset class="o_myndaris_testimonial_permissions rounded p-3 mb-4">
+                <legend class="fw-bold fs-6">Your permission</legend>
+                <div class="form-check mb-2">
+                    <input type="checkbox" class="form-check-input" id="testimonial_can_publish" name="can_publish" value="1" t-att-checked="bool(values.get('can_publish'))"/>
+                    <label class="form-check-label" for="testimonial_can_publish" t-out="permissions['can_publish']"/>
+                </div>
+                <div class="form-check mb-2">
+                    <input type="checkbox" id="testimonial_can_use_photo" name="can_use_photo" value="1" t-attf-class="form-check-input #{'is-invalid' if errors.get('can_use_photo') else ''}" t-att-checked="bool(values.get('can_use_photo'))" aria-describedby="testimonial_can_use_photo_error"/>
+                    <label class="form-check-label" for="testimonial_can_use_photo" t-out="permissions['can_use_photo']"/>
+                    <div id="testimonial_can_use_photo_error" class="invalid-feedback">Please allow us to use your photo or logo, or remove it.</div>
+                </div>
+                <p class="small mb-0">Without the first permission, only our team will read it.</p>
+            </fieldset>
+
+            <button type="submit" class="btn btn-primary btn-lg w-100"><t t-if="testimonial and state != 'withdrawn'">Save the changes</t><t t-else="">Send my testimonial</t></button>
+            <p class="small text-muted mt-3 mb-0">
+                <t t-out="company_name"/> uses these data only to review your testimonial and, if you allow it, to publish it.
+                <t t-if="testimonial and state == 'published'">If you change the text, we will review it again before publishing it. </t>
+                <t t-out="retention_text"/>
+                <a t-if="website.myndaris_testimonial_privacy_url" t-att-href="website.myndaris_testimonial_privacy_url" target="_blank">Privacy policy</a>
+            </p>
+        </form>
+    </template>
+
+    <template id="testimonial_decline" name="Testimonial: Do Not Ask Again">
+        <t t-call="website.layout">
+            <div id="wrap" class="o_myndaris_testimonials_form_page">
+                <section class="container py-5 o_not_editable o_myndaris_testimonial_narrow text-center">
+                    <h1 class="h2">Do you prefer not to be asked?</h1>
+                    <p class="lead">Confirm it here, and <t t-out="ask.company_id.name"/> will not ask you for testimonials any more.</p>
+                    <form t-attf-action="#{ask._get_private_path()}/decline" method="post">
+                        <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                        <button type="submit" class="btn btn-primary">Do not ask me again</button>
+                    </form>
+                    <p class="mt-3"><a t-att-href="ask._get_private_path()">I want to write a testimonial</a></p>
+                    <t t-call="myndaris_testimonials.credit"/>
+                </section>
+            </div>
+        </t>
+    </template>
+
+    <template id="testimonial_declined" name="Testimonial: Will Not Be Asked">
+        <t t-call="website.layout">
+            <div id="wrap" class="o_myndaris_testimonials_form_page">
+                <section class="container py-5 o_not_editable o_myndaris_testimonial_narrow text-center">
+                    <h1 class="h2">Done: we will not ask you again</h1>
+                    <p class="lead">Thank you for telling us. You can close this page.</p>
+                    <t t-call="myndaris_testimonials.credit"/>
+                </section>
+            </div>
+        </t>
+    </template>
+
+    <template id="testimonial_link_expired" name="Testimonial: Link Expired">
+        <t t-call="website.layout">
+            <div id="wrap" class="o_myndaris_testimonials_form_page">
+                <section class="container py-5 o_not_editable o_myndaris_testimonial_narrow text-center">
+                    <h1 class="h2">This link does not work</h1>
+                    <p class="lead">Please open again the button of the email that you received, or the private link that you kept.</p>
+                    <p>If it still does not work, the request is too old and its data has been deleted.</p>
+                    <a class="btn btn-primary" href="/testimonials">See the testimonials</a>
+                    <t t-call="myndaris_testimonials.credit"/>
+                </section>
+            </div>
+        </t>
+    </template>
+
+</odoo>

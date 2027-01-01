@@ -1,0 +1,2104 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* myndaris_pdf_checkup
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0-20261203\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2027-01-01 05:56+0000\n"
+"PO-Revision-Date: 2027-01-01 05:56+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: myndaris_pdf_checkup
+#. odoo-python
+#: code:addons/myndaris_pdf_checkup/tools/checks.py:0
+msgid "\"%s\" cannot be printed"
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#. odoo-python
+#: code:addons/myndaris_pdf_checkup/tools/checks.py:0
+msgid "\"%s\" comes out blank or without design"
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#. odoo-python
+#: code:addons/myndaris_pdf_checkup/tools/checks.py:0
+msgid "\"%s\" comes out right"
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#. odoo-python
+#: code:addons/myndaris_pdf_checkup/tools/checks.py:0
+msgid "\"%s\" comes out right with the solution"
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#. odoo-python
+#: code:addons/myndaris_pdf_checkup/models/pdf_change.py:0
+msgid ""
+"\"%s\" has been changed again since then, so it is left as it is. Undo the "
+"newer change first."
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#. odoo-python
+#: code:addons/myndaris_pdf_checkup/tools/checks.py:0
+msgid "\"%s\" is a custom format, but its height or its width is empty."
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#. odoo-python
+#: code:addons/myndaris_pdf_checkup/tools/checks.py:0
+msgid "\"%s\" takes long to print"
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#. odoo-python
+#: code:addons/myndaris_pdf_checkup/tools/checks.py:0
+msgid ""
+"%(engine)s %(version)s is installed without the \"patched Qt\" that Odoo "
+"needs. The header with the logo and the footer with the page number are "
+"missing, and several documents cannot be printed together."
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#. odoo-python
+#: code:addons/myndaris_pdf_checkup/tools/checks.py:0
+msgid "%(engine)s %(version)s, a version that Odoo supports."
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#. odoo-python
+#: code:addons/myndaris_pdf_checkup/tools/checks.py:0
+msgid ""
+"%(engine)s is installed now, but Odoo only looks for it when it starts, and "
+"it was not there yet. Until Odoo starts again, no PDF can be printed."
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#. odoo-python
+#: code:addons/myndaris_pdf_checkup/tools/checks.py:0
+msgid "%(name)s took %(seconds)s seconds."
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#. odoo-python
+#: code:addons/myndaris_pdf_checkup/tools/checks.py:0
+msgid ""
+"%(name)s was printed as a test in %(seconds)s seconds. Nothing was saved or "
+"sent."
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#. odoo-python
+#: code:addons/myndaris_pdf_checkup/tools/checks.py:0
+msgid ""
+"%(name)s was printed as a test through the address that works. Until you "
+"apply the solution, your customers do not receive it like this."
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#. odoo-python
+#: code:addons/myndaris_pdf_checkup/models/pdf_checkup.py:0
+msgid "%s KB"
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#. odoo-python
+#: code:addons/myndaris_pdf_checkup/tools/checks.py:0
+msgid ""
+"%s answers, but the PDF engine does not manage to download the styles from "
+"it."
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#. odoo-python
+#: code:addons/myndaris_pdf_checkup/tools/checks.py:0
+msgid ""
+"%s answers, but the PDF engine does not manage to use it: it is an old "
+"program that does not understand some secure addresses (https)."
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#. odoo-python
+#: code:addons/myndaris_pdf_checkup/models/pdf_checkup.py:0
+msgid "%s s"
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#. odoo-python
+#: code:addons/myndaris_pdf_checkup/tools/checks.py:0
+msgid "%s, the font of your document layout."
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#: model_terms:ir.ui.view,arch_db:myndaris_pdf_checkup.pdf_checkup_view_form
+msgid "<small class=\"text-muted\">PDF engine</small>"
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#: model_terms:ir.ui.view,arch_db:myndaris_pdf_checkup.pdf_checkup_view_form
+msgid "<small class=\"text-muted\">Test PDF</small>"
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#: model_terms:ir.ui.view,arch_db:myndaris_pdf_checkup.pdf_checkup_view_form
+msgid "<small class=\"text-muted\">Time to print</small>"
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#: model_terms:ir.ui.view,arch_db:myndaris_pdf_checkup.report_sample
+msgid "<strong>99.50</strong>"
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#: model_terms:ir.ui.view,arch_db:myndaris_pdf_checkup.report_sample
+msgid "<strong>Total</strong>"
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#. odoo-python
+#: code:addons/myndaris_pdf_checkup/tools/checks.py:0
+msgid "A complete address starts with http:// or https://."
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#. odoo-python
+#: code:addons/myndaris_pdf_checkup/tools/checks.py:0
+msgid ""
+"A page as simple as the test one took %s seconds. A normal server needs two "
+"or three."
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#: model:ir.model.fields.selection,name:myndaris_pdf_checkup.selection__myndaris_pdf_checkup_line__state__info
+msgid "Advice"
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#: model:ir.model.fields,field_description:myndaris_pdf_checkup.field_myndaris_pdf_change__new_text
+#: model:ir.model.fields,field_description:myndaris_pdf_checkup.field_myndaris_pdf_fix__new_text
+msgid "After"
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#: model_terms:ir.ui.view,arch_db:myndaris_pdf_checkup.pdf_checkup_view_form
+msgid "Also test one of your documents"
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#: model_terms:ir.ui.view,arch_db:myndaris_pdf_checkup.report_sample
+msgid "Amount"
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#. odoo-python
+#: code:addons/myndaris_pdf_checkup/tools/checks.py:0
+msgid "Another program answers at the address of Odoo"
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#. odoo-python
+#: code:addons/myndaris_pdf_checkup/tools/checks.py:0
+msgid ""
+"As the address does not answer, it would keep Odoo busy for minutes. Solve "
+"the address first."
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#. odoo-python
+#: code:addons/myndaris_pdf_checkup/tools/checks.py:0
+msgid "Ask for permission, or choose another document, and check again."
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#. odoo-python
+#: code:addons/myndaris_pdf_checkup/tools/checks.py:0
+msgid ""
+"Ask the person who manages the server at which address Odoo answers from the"
+" server itself. It is usually http://127.0.0.1:8069 or, in Docker, the name "
+"of the container and its port."
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#. odoo-python
+#: code:addons/myndaris_pdf_checkup/tools/checks.py:0
+msgid ""
+"Ask the person who manages the server to install the PDF engine again and to"
+" look at the free memory."
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#. odoo-python
+#: code:addons/myndaris_pdf_checkup/tools/checks.py:0
+msgid ""
+"Ask the person who manages the server to install the package %s (or another "
+"font for that language) and to restart Odoo."
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#. odoo-python
+#: code:addons/myndaris_pdf_checkup/tools/checks.py:0
+msgid ""
+"Ask the person who manages the server to install the version of %(engine)s "
+"that Odoo recommends."
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#. odoo-python
+#: code:addons/myndaris_pdf_checkup/tools/checks.py:0
+msgid ""
+"Ask the person who manages the server to look at its memory and processor at"
+" the busiest hours."
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#. odoo-python
+#: code:addons/myndaris_pdf_checkup/tools/checks.py:0
+msgid "Ask the person who manages the server to make room."
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#. odoo-python
+#: code:addons/myndaris_pdf_checkup/tools/checks.py:0
+msgid ""
+"Ask the person who manages the server to run \"%(engine)s --version\" with "
+"the same user as Odoo: the answer says what is missing."
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#. odoo-python
+#: code:addons/myndaris_pdf_checkup/tools/checks.py:0
+msgid ""
+"Ask the person who manages the server to update it, restart Odoo and check "
+"again."
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#: model:ir.model.fields,field_description:myndaris_pdf_checkup.field_myndaris_pdf_change__old_text
+msgid "Before"
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#: model_terms:ir.ui.view,arch_db:myndaris_pdf_checkup.pdf_fix_view_form
+msgid "Cancel"
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#: model:ir.model.fields,field_description:myndaris_pdf_checkup.field_myndaris_pdf_change__name
+msgid "Change"
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#: model:ir.model.fields,field_description:myndaris_pdf_checkup.field_myndaris_pdf_checkup__change_count
+msgid "Change Count"
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#: model:ir.model,name:myndaris_pdf_checkup.model_myndaris_pdf_change
+msgid "Change Made by the PDF Checkup"
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#: model:ir.actions.act_window,name:myndaris_pdf_checkup.action_pdf_change
+#: model_terms:ir.ui.view,arch_db:myndaris_pdf_checkup.pdf_checkup_view_form
+msgid "Changes Made"
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#: model_terms:ir.ui.view,arch_db:myndaris_pdf_checkup.report_sample
+msgid "Characters: á é í ó ú ü ñ ç ø ß € £"
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#: model:ir.model.fields,field_description:myndaris_pdf_checkup.field_myndaris_pdf_checkup_line__name
+msgid "Check"
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#: model_terms:ir.ui.view,arch_db:myndaris_pdf_checkup.pdf_checkup_view_form
+msgid "Check Again"
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#. odoo-python
+#: code:addons/myndaris_pdf_checkup/models/pdf_checkup.py:0
+#: model:ir.actions.server,name:myndaris_pdf_checkup.action_open_checkup
+#: model:ir.ui.menu,name:myndaris_pdf_checkup.menu_pdf_checkup
+#: model_terms:ir.ui.view,arch_db:myndaris_pdf_checkup.pdf_checkup_view_form
+msgid "Check my PDFs"
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#: model_terms:ir.ui.view,arch_db:myndaris_pdf_checkup.pdf_checkup_view_form
+msgid "Check why your PDFs come out wrong"
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#: model:ir.model.fields,field_description:myndaris_pdf_checkup.field_myndaris_pdf_checkup__right_ids
+msgid "Checked and Right"
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#: model_terms:ir.ui.view,arch_db:myndaris_pdf_checkup.pdf_checkup_view_form
+msgid "Checked and right"
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#: model_terms:ir.ui.view,arch_db:myndaris_pdf_checkup.pdf_checkup_view_form
+msgid "Checked on"
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#: model:ir.model.fields,field_description:myndaris_pdf_checkup.field_myndaris_pdf_checkup_line__checkup_id
+msgid "Checkup"
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#: model_terms:ir.ui.view,arch_db:myndaris_pdf_checkup.pdf_checkup_view_form
+msgid "Choose a document: invoice, quotation..."
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#. odoo-python
+#: code:addons/myndaris_pdf_checkup/tools/checks.py:0
+msgid "Choose the usual one in your country with the button."
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#: model:ir.model.fields.selection,name:myndaris_pdf_checkup.selection__myndaris_pdf_checkup_line__fix_code__paper
+msgid "Choose the usual paper"
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#: model:ir.model.fields,field_description:myndaris_pdf_checkup.field_myndaris_pdf_checkup_line__code
+msgid "Code"
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#. odoo-python
+#: code:addons/myndaris_pdf_checkup/tools/checks.py:0
+msgid "Come back to this page and check again."
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#: model:ir.model.fields,field_description:myndaris_pdf_checkup.field_myndaris_pdf_change__company_id
+#: model:ir.model.fields,field_description:myndaris_pdf_checkup.field_myndaris_pdf_checkup__company_id
+#: model:ir.model.fields,field_description:myndaris_pdf_checkup.field_myndaris_pdf_incident__company_id
+msgid "Company"
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#: model:ir.model,name:myndaris_pdf_checkup.model_myndaris_pdf_fix
+msgid "Confirm a Solution of the PDF Checkup"
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#: model_terms:ir.ui.view,arch_db:myndaris_pdf_checkup.pdf_checkup_view_form
+msgid "Copy the Summary"
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#. odoo-python
+#: code:addons/myndaris_pdf_checkup/tools/checks.py:0
+msgid ""
+"Correct it in Settings > Technical > Paper Format, or choose a standard "
+"format with the button."
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#: model:ir.model.fields,field_description:myndaris_pdf_checkup.field_myndaris_pdf_change__create_uid
+#: model:ir.model.fields,field_description:myndaris_pdf_checkup.field_myndaris_pdf_checkup__create_uid
+#: model:ir.model.fields,field_description:myndaris_pdf_checkup.field_myndaris_pdf_checkup_line__create_uid
+#: model:ir.model.fields,field_description:myndaris_pdf_checkup.field_myndaris_pdf_fix__create_uid
+#: model:ir.model.fields,field_description:myndaris_pdf_checkup.field_myndaris_pdf_incident__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#: model:ir.model.fields,field_description:myndaris_pdf_checkup.field_myndaris_pdf_change__create_date
+#: model:ir.model.fields,field_description:myndaris_pdf_checkup.field_myndaris_pdf_checkup__create_date
+#: model:ir.model.fields,field_description:myndaris_pdf_checkup.field_myndaris_pdf_checkup_line__create_date
+#: model:ir.model.fields,field_description:myndaris_pdf_checkup.field_myndaris_pdf_fix__create_date
+#: model:ir.model.fields,field_description:myndaris_pdf_checkup.field_myndaris_pdf_incident__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#: model_terms:ir.ui.view,arch_db:myndaris_pdf_checkup.pdf_change_view_list
+#: model_terms:ir.ui.view,arch_db:myndaris_pdf_checkup.pdf_incident_view_search
+msgid "Date"
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#: model_terms:ir.ui.view,arch_db:myndaris_pdf_checkup.pdf_incident_view_list
+msgid "Delete Files"
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#: model_terms:ir.ui.view,arch_db:myndaris_pdf_checkup.pdf_incident_view_list
+msgid "Delete the Files without Design"
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#. odoo-python
+#: code:addons/myndaris_pdf_checkup/models/pdf_change.py:0
+msgid "Deleted"
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#: model_terms:ir.ui.view,arch_db:myndaris_pdf_checkup.report_sample
+msgid "Description"
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#: model:ir.model.fields,field_description:myndaris_pdf_checkup.field_ir_actions_report__display_name
+#: model:ir.model.fields,field_description:myndaris_pdf_checkup.field_mail_mail__display_name
+#: model:ir.model.fields,field_description:myndaris_pdf_checkup.field_myndaris_pdf_change__display_name
+#: model:ir.model.fields,field_description:myndaris_pdf_checkup.field_myndaris_pdf_checkup__display_name
+#: model:ir.model.fields,field_description:myndaris_pdf_checkup.field_myndaris_pdf_checkup_line__display_name
+#: model:ir.model.fields,field_description:myndaris_pdf_checkup.field_myndaris_pdf_fix__display_name
+#: model:ir.model.fields,field_description:myndaris_pdf_checkup.field_myndaris_pdf_incident__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#: model_terms:ir.ui.view,arch_db:myndaris_pdf_checkup.pdf_fix_view_form
+msgid "Do It and Check Again"
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#. odoo-python
+#: code:addons/myndaris_pdf_checkup/models/pdf_incident.py:0
+msgid ""
+"Do not send it by hand: emails from Odoo with this file will be stopped. "
+"Tell your administrator."
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#: model_terms:ir.ui.view,arch_db:myndaris_pdf_checkup.pdf_checkup_view_form
+msgid "Do nothing"
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#: model:ir.model.fields,field_description:myndaris_pdf_checkup.field_myndaris_pdf_incident__name
+msgid "Document"
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#: model:ir.model.fields,field_description:myndaris_pdf_checkup.field_myndaris_pdf_incident__res_id
+msgid "Document ID"
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#: model:ir.model,name:myndaris_pdf_checkup.model_myndaris_pdf_incident
+msgid "Document Printed without Design"
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#: model:ir.model.fields,field_description:myndaris_pdf_checkup.field_myndaris_pdf_checkup__report_id
+msgid "Document to Test"
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#: model:ir.actions.act_window,name:myndaris_pdf_checkup.action_pdf_incident
+#: model_terms:ir.ui.view,arch_db:myndaris_pdf_checkup.pdf_checkup_view_form
+msgid "Documents without Design"
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#: model:ir.model.fields.selection,name:myndaris_pdf_checkup.selection__myndaris_pdf_change__state__done
+msgid "Done"
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#: model_terms:ir.ui.view,arch_db:myndaris_pdf_checkup.pdf_change_view_list
+msgid "Done by"
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#. odoo-python
+#: code:addons/myndaris_pdf_checkup/tools/checks.py:0
+msgid ""
+"Each time an administrator signs in, Odoo saves the address of the browser "
+"as its own. If one day somebody signs in from a different one, the PDF files"
+" can lose their design and the links of the emails can fail."
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#: model:ir.model.fields,field_description:myndaris_pdf_checkup.field_myndaris_pdf_incident__email_state
+#: model_terms:ir.ui.view,arch_db:myndaris_pdf_checkup.pdf_incident_view_search
+msgid "Email"
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#: model_terms:ir.ui.view,arch_db:myndaris_pdf_checkup.pdf_incident_view_search
+msgid "Email Stopped"
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#: model:ir.model.fields.selection,name:myndaris_pdf_checkup.selection__myndaris_pdf_incident__email_state__stopped
+msgid "Email stopped"
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#: model:ir.model.fields,field_description:myndaris_pdf_checkup.field_myndaris_pdf_checkup_line__message
+#: model:ir.model.fields,field_description:myndaris_pdf_checkup.field_myndaris_pdf_fix__explanation
+msgid "Explanation"
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#. odoo-python
+#: code:addons/myndaris_pdf_checkup/models/pdf_incident.py:0
+msgid "Files deleted: %s. Print or send the document again to get a new PDF."
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#: model:ir.model.fields,field_description:myndaris_pdf_checkup.field_myndaris_pdf_checkup_line__fix_value
+msgid "Fix Value"
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#. odoo-python
+#: code:addons/myndaris_pdf_checkup/models/pdf_change.py:0
+msgid "Fixed"
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#: model_terms:ir.ui.view,arch_db:myndaris_pdf_checkup.report_sample
+msgid "Font: the one of your document layout"
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#. odoo-python
+#: code:addons/myndaris_pdf_checkup/tools/checks.py:0
+msgid ""
+"From inside the server nobody answers there, even if your browser opens it."
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#. odoo-python
+#: code:addons/myndaris_pdf_checkup/tools/checks.py:0
+msgid ""
+"From inside the server that address does not answer: many firewalls do not "
+"let a server call its own public address. Each PDF takes minutes, and it "
+"comes out without design."
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#. odoo-python
+#: code:addons/myndaris_pdf_checkup/tools/checks.py:0
+msgid "Go back to the usual wait with the button."
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#: model:ir.model.fields,field_description:myndaris_pdf_checkup.field_myndaris_pdf_checkup__headline
+msgid "Headline"
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#: model:ir.model.fields,field_description:myndaris_pdf_checkup.field_myndaris_pdf_checkup_line__steps
+msgid "How to Fix It"
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#: model:ir.model.fields,field_description:myndaris_pdf_checkup.field_ir_actions_report__id
+#: model:ir.model.fields,field_description:myndaris_pdf_checkup.field_mail_mail__id
+#: model:ir.model.fields,field_description:myndaris_pdf_checkup.field_myndaris_pdf_change__id
+#: model:ir.model.fields,field_description:myndaris_pdf_checkup.field_myndaris_pdf_checkup__id
+#: model:ir.model.fields,field_description:myndaris_pdf_checkup.field_myndaris_pdf_checkup_line__id
+#: model:ir.model.fields,field_description:myndaris_pdf_checkup.field_myndaris_pdf_fix__id
+#: model:ir.model.fields,field_description:myndaris_pdf_checkup.field_myndaris_pdf_incident__id
+msgid "ID"
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#. odoo-python
+#: code:addons/myndaris_pdf_checkup/tools/checks.py:0
+msgid "If %s is the right address, keep it fixed with the button."
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#. odoo-python
+#: code:addons/myndaris_pdf_checkup/tools/checks.py:0
+msgid "If it is not on purpose, change it with the button."
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#. odoo-python
+#: code:addons/myndaris_pdf_checkup/tools/checks.py:0
+msgid ""
+"If it is still the same, something blocks the font files: tell the person "
+"who manages the server."
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#. odoo-python
+#: code:addons/myndaris_pdf_checkup/tools/checks.py:0
+msgid ""
+"If not, send this detail and the technical summary to the person who manages"
+" the server."
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#. odoo-python
+#: code:addons/myndaris_pdf_checkup/tools/checks.py:0
+msgid ""
+"If photos or old attachments are missing too, restore the filestore from the"
+" backup."
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#. odoo-python
+#: code:addons/myndaris_pdf_checkup/tools/checks.py:0
+msgid ""
+"If the address of Odoo goes out to the internet and comes back, print "
+"through an address of the server itself."
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#. odoo-python
+#: code:addons/myndaris_pdf_checkup/tools/checks.py:0
+msgid ""
+"If the design of this document was changed (by an app, by a developer or by "
+"hand), start there."
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#. odoo-python
+#: code:addons/myndaris_pdf_checkup/tools/checks.py:0
+msgid ""
+"If the document layout was changed or an app was installed lately, undo it "
+"and check again."
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#: model_terms:ir.ui.view,arch_db:myndaris_pdf_checkup.report_sample
+msgid ""
+"If you see columns, colors, your font and the drawing below, your invoices "
+"and quotations are printed as they should."
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#. odoo-python
+#: code:addons/myndaris_pdf_checkup/tools/checks.py:0
+msgid "Images do not reach the PDF"
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#. odoo-python
+#: code:addons/myndaris_pdf_checkup/tools/checks.py:0
+msgid "Images reach the PDF"
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#. odoo-python
+#: code:addons/myndaris_pdf_checkup/tools/checks.py:0
+msgid ""
+"In \"%(paper)s\" the header needs %(spacing)s mm and the top margin only "
+"leaves %(margin)s mm."
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#. odoo-python
+#: code:addons/myndaris_pdf_checkup/tools/checks.py:0
+msgid ""
+"In Docker, use the official Odoo image: it already includes the engine."
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#. odoo-python
+#: code:addons/myndaris_pdf_checkup/tools/checks.py:0
+msgid ""
+"In the configuration file of Odoo, raise limit_memory_hard (2.5 GB or more) "
+"and restart Odoo."
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#. odoo-python
+#: code:addons/myndaris_pdf_checkup/tools/checks.py:0
+msgid ""
+"In the configuration file of Odoo, set dbfilter so that this address leads "
+"to a single database."
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#. odoo-python
+#: code:addons/myndaris_pdf_checkup/tools/checks.py:0
+msgid ""
+"In the configuration file of Odoo, set limit_memory_hard to 2684354560 (2.5 "
+"GB) and restart Odoo."
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#. odoo-python
+#: code:addons/myndaris_pdf_checkup/tools/checks.py:0
+msgid ""
+"In the configuration file of Odoo, set limit_time_real to 120 or more, and "
+"restart Odoo."
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#. odoo-python
+#: code:addons/myndaris_pdf_checkup/tools/checks.py:0
+msgid ""
+"In the configuration file of Odoo, set workers to 2 or more (or to 0 in a "
+"small server)."
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#: model:ir.model.fields,field_description:myndaris_pdf_checkup.field_myndaris_pdf_checkup__incident_count
+msgid "Incident Count"
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#. odoo-python
+#: code:addons/myndaris_pdf_checkup/tools/checks.py:0
+msgid ""
+"Install %(engine)s %(version)s \"with patched Qt\", from its official "
+"packages."
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#. odoo-python
+#: code:addons/myndaris_pdf_checkup/tools/checks.py:0
+msgid "Install the build made for the operating system of the server."
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#. odoo-python
+#: code:addons/myndaris_pdf_checkup/tools/checks.py:0
+msgid "Invoices and quotations look more professional with it."
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#. odoo-python
+#: code:addons/myndaris_pdf_checkup/models/pdf_change.py:0
+msgid "It can change"
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#. odoo-python
+#: code:addons/myndaris_pdf_checkup/tools/checks.py:0
+msgid ""
+"It gives error %s instead of the files: it may ask for a password or lead to"
+" the wrong place."
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#. odoo-python
+#: code:addons/myndaris_pdf_checkup/tools/checks.py:0
+msgid ""
+"It is usual in Docker, behind a proxy (Nginx, Apache, Traefik) or after "
+"moving the server."
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#. odoo-python
+#: code:addons/myndaris_pdf_checkup/tools/checks.py:0
+msgid ""
+"It redirects to a different address, and the PDF engine does not find the "
+"files there."
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#. odoo-python
+#: code:addons/myndaris_pdf_checkup/tools/checks.py:0
+msgid ""
+"It takes %s MB and goes in every PDF: printing is slower and the emails are "
+"bigger."
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#: model_terms:ir.ui.view,arch_db:myndaris_pdf_checkup.pdf_checkup_view_form
+msgid "It takes less than a minute. Nothing is changed or sent."
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#. odoo-python
+#: code:addons/myndaris_pdf_checkup/tools/checks.py:0
+msgid ""
+"It usually comes from the package manager of the system. Uninstall that one."
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#: model:ir.model.fields.selection,name:myndaris_pdf_checkup.selection__myndaris_pdf_checkup_line__fix_code__freeze
+msgid "Keep the address fixed"
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#: model:ir.model.fields,field_description:myndaris_pdf_checkup.field_myndaris_pdf_checkup__check_date
+msgid "Last Check"
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#: model:ir.model.fields,field_description:myndaris_pdf_checkup.field_myndaris_pdf_incident__last_date
+msgid "Last Time"
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#: model:ir.model.fields,field_description:myndaris_pdf_checkup.field_myndaris_pdf_change__write_uid
+#: model:ir.model.fields,field_description:myndaris_pdf_checkup.field_myndaris_pdf_checkup__write_uid
+#: model:ir.model.fields,field_description:myndaris_pdf_checkup.field_myndaris_pdf_checkup_line__write_uid
+#: model:ir.model.fields,field_description:myndaris_pdf_checkup.field_myndaris_pdf_fix__write_uid
+#: model:ir.model.fields,field_description:myndaris_pdf_checkup.field_myndaris_pdf_incident__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#: model:ir.model.fields,field_description:myndaris_pdf_checkup.field_myndaris_pdf_change__write_date
+#: model:ir.model.fields,field_description:myndaris_pdf_checkup.field_myndaris_pdf_checkup__write_date
+#: model:ir.model.fields,field_description:myndaris_pdf_checkup.field_myndaris_pdf_checkup_line__write_date
+#: model:ir.model.fields,field_description:myndaris_pdf_checkup.field_myndaris_pdf_fix__write_date
+#: model:ir.model.fields,field_description:myndaris_pdf_checkup.field_myndaris_pdf_incident__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#: model:ir.model.fields,field_description:myndaris_pdf_checkup.field_myndaris_pdf_fix__line_id
+msgid "Line"
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#. odoo-python
+#: code:addons/myndaris_pdf_checkup/models/pdf_incident.py:0
+msgid "Look at it before you send it, and tell your administrator."
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#. odoo-python
+#: code:addons/myndaris_pdf_checkup/tools/checks.py:0
+msgid ""
+"Look for big photos in the products, the logo or the signature: they are the"
+" usual cause."
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#: model:ir.model.fields,field_description:myndaris_pdf_checkup.field_myndaris_pdf_incident__res_model
+msgid "Model"
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#: model:ir.model.fields,field_description:myndaris_pdf_checkup.field_myndaris_pdf_change__new_value
+msgid "New Value"
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#: model_terms:ir.actions.act_window,help:myndaris_pdf_checkup.action_pdf_incident
+msgid "No document has come out without design"
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#. odoo-python
+#: code:addons/myndaris_pdf_checkup/models/pdf_incident.py:0
+msgid ""
+"No file without design is kept in these documents. Print them again to get a"
+" new PDF."
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#. odoo-python
+#: code:addons/myndaris_pdf_checkup/tools/checks.py:0
+msgid "Nobody answers at the address of Odoo"
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#: model:ir.model.fields.selection,name:myndaris_pdf_checkup.selection__myndaris_pdf_checkup__state__new
+msgid "Not checked"
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#: model:ir.model.fields.selection,name:myndaris_pdf_checkup.selection__myndaris_pdf_incident__email_state__none
+msgid "Not emailed"
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#. odoo-python
+#: code:addons/myndaris_pdf_checkup/tools/checks.py:0
+msgid "Not found"
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#: model_terms:ir.actions.act_window,help:myndaris_pdf_checkup.action_pdf_change
+msgid "Nothing has been changed yet"
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#: model:ir.model.fields,field_description:myndaris_pdf_checkup.field_myndaris_pdf_fix__old_text
+msgid "Now"
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#. odoo-python
+#: code:addons/myndaris_pdf_checkup/tools/checks.py:0
+msgid ""
+"Odoo answers, but it cannot give the style sheet of the documents. It "
+"happens when a database is copied or restored without its folder of files "
+"(filestore), or when somebody cleans that folder."
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#. odoo-python
+#: code:addons/myndaris_pdf_checkup/tools/checks.py:0
+msgid "Odoo cannot find its own address"
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#. odoo-python
+#: code:addons/myndaris_pdf_checkup/tools/checks.py:0
+msgid ""
+"Odoo cannot prepare the styles of the documents because one of the installed"
+" apps, or a style added by hand, has a mistake. The PDF files come out with "
+"old styles or without them."
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#. odoo-python
+#: code:addons/myndaris_pdf_checkup/tools/checks.py:0
+msgid "Odoo does not know which database to use"
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#. odoo-python
+#: code:addons/myndaris_pdf_checkup/tools/checks.py:0
+msgid ""
+"Odoo gave an error while it was printing, so your invoices and quotations "
+"probably fail too."
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#. odoo-python
+#: code:addons/myndaris_pdf_checkup/tools/checks.py:0
+msgid "Odoo has a single worker and PDFs need two"
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#. odoo-python
+#: code:addons/myndaris_pdf_checkup/tools/checks.py:0
+msgid ""
+"Odoo needs a program called %(engine)s to create PDF files, and this server "
+"does not have it. Without it, invoices and quotations cannot be printed or "
+"sent."
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#. odoo-python
+#: code:addons/myndaris_pdf_checkup/tools/checks.py:0
+msgid "Odoo reaches its own address"
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#. odoo-python
+#: code:addons/myndaris_pdf_checkup/tools/checks.py:0
+msgid ""
+"Odoo stops anything that takes more than %s seconds, and a long document can"
+" need more."
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#. odoo-python
+#: code:addons/myndaris_pdf_checkup/tools/checks.py:0
+msgid ""
+"Odoo uses a very simple one until you choose the layout, the colors and the "
+"font of your company."
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#. odoo-python
+#: code:addons/myndaris_pdf_checkup/tools/checks.py:0
+msgid "Odoo waits too long in each PDF"
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#: model_terms:ir.ui.view,arch_db:myndaris_pdf_checkup.pdf_incident_view_list
+msgid ""
+"Odoo will delete from these documents only the PDF files that came out "
+"without design. The next time you print or send them, a new PDF will be "
+"created. It cannot be undone. Continue?"
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#. odoo-python
+#: code:addons/myndaris_pdf_checkup/wizard/pdf_fix.py:0
+msgid ""
+"Odoo will download the styles and images of the PDF files from an address of"
+" the server itself. The address of your website, the links in your emails "
+"and the way your team signs in do not change."
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#. odoo-python
+#: code:addons/myndaris_pdf_checkup/wizard/pdf_fix.py:0
+msgid ""
+"Odoo will keep its address as it is now, whoever signs in and wherever they "
+"do it. If one day you change the domain of Odoo, undo this change and sign "
+"in with the new address."
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#. odoo-python
+#: code:addons/myndaris_pdf_checkup/wizard/pdf_fix.py:0
+msgid ""
+"Odoo will wait one second before it creates the pages, as it does by "
+"default."
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#: model:ir.model.fields.selection,name:myndaris_pdf_checkup.selection__myndaris_pdf_checkup__protection__off
+msgid "Off"
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#: model_terms:ir.ui.view,arch_db:myndaris_pdf_checkup.pdf_checkup_view_form
+msgid "Off: nothing changes in the way Odoo works."
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#: model:ir.model.fields,field_description:myndaris_pdf_checkup.field_myndaris_pdf_change__old_value
+msgid "Old Value"
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#. odoo-python
+#: code:addons/myndaris_pdf_checkup/tools/checks.py:0
+msgid ""
+"Only %s MB are left in the temporary folder, where the PDF files are "
+"prepared."
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#: model_terms:ir.ui.view,arch_db:myndaris_pdf_checkup.pdf_incident_view_list
+msgid "Open"
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#: model:ir.model.fields.selection,name:myndaris_pdf_checkup.selection__myndaris_pdf_checkup_line__fix_code__layout
+msgid "Open the document layout"
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#. odoo-python
+#: code:addons/myndaris_pdf_checkup/tools/checks.py:0
+msgid "Open the document layout and upload the logo of your company."
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#. odoo-python
+#: code:addons/myndaris_pdf_checkup/tools/checks.py:0
+msgid "Open the document layout, choose the one you like and save it."
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#: model:ir.model,name:myndaris_pdf_checkup.model_mail_mail
+msgid "Outgoing Mails"
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#: model:ir.model,name:myndaris_pdf_checkup.model_myndaris_pdf_checkup
+msgid "PDF Checkup"
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#: model:ir.model.fields,field_description:myndaris_pdf_checkup.field_myndaris_pdf_checkup__figure_engine
+msgid "PDF Engine"
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#. odoo-python
+#: code:addons/myndaris_pdf_checkup/models/mail_mail.py:0
+msgid ""
+"PDF Print Checkup stopped this email because %(files)s came out without its "
+"design. An administrator has to solve the cause in Settings > Check my PDFs,"
+" open \"Documents without Design\" there, select this document and press "
+"\"Delete the Files without Design\". Then send it again."
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#: model:ir.actions.report,name:myndaris_pdf_checkup.action_report_sample
+msgid "PDF Print Checkup: Test Page"
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#. odoo-python
+#: code:addons/myndaris_pdf_checkup/models/pdf_incident.py:0
+msgid "PDF without design: %s"
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#. odoo-python
+#: code:addons/myndaris_pdf_checkup/tools/checks.py:0
+msgid ""
+"Press the button to print always through it. Your users and customers keep "
+"using the usual address."
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#: model_terms:ir.ui.view,arch_db:myndaris_pdf_checkup.report_sample
+msgid "Price"
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#: model:ir.model.fields.selection,name:myndaris_pdf_checkup.selection__myndaris_pdf_checkup_line__fix_code__report_url
+msgid "Print through the address that works"
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#: model:ir.model.fields,field_description:myndaris_pdf_checkup.field_myndaris_pdf_incident__user_id
+#: model_terms:ir.ui.view,arch_db:myndaris_pdf_checkup.pdf_incident_view_search
+msgid "Printed by"
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#. odoo-python
+#: code:addons/myndaris_pdf_checkup/tools/checks.py:0
+msgid "Printing is fast"
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#. odoo-python
+#: code:addons/myndaris_pdf_checkup/tools/checks.py:0
+msgid "Printing is slow"
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#: model:ir.model.fields.selection,name:myndaris_pdf_checkup.selection__myndaris_pdf_checkup_line__state__error
+msgid "Problem"
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#: model_terms:ir.ui.view,arch_db:myndaris_pdf_checkup.pdf_checkup_view_form
+msgid "Protect your customers"
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#: model:ir.model.fields,field_description:myndaris_pdf_checkup.field_myndaris_pdf_checkup__protection
+msgid "Protection"
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#: model_terms:ir.ui.view,arch_db:myndaris_pdf_checkup.report_sample
+msgid "Quantity"
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#: model:ir.model.fields.selection,name:myndaris_pdf_checkup.selection__myndaris_pdf_checkup_line__fix_code__assets
+msgid "Rebuild the style files"
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#. odoo-python
+#: code:addons/myndaris_pdf_checkup/tools/checks.py:0
+msgid "Rebuild the style files with the button and check again."
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#. odoo-python
+#: code:addons/myndaris_pdf_checkup/tools/checks.py:0
+msgid ""
+"Rebuild the style files with the button: Odoo creates them again and nothing"
+" of yours is lost."
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#: model:ir.model.fields,field_description:myndaris_pdf_checkup.field_myndaris_pdf_incident__report_id
+#: model_terms:ir.ui.view,arch_db:myndaris_pdf_checkup.pdf_incident_view_search
+msgid "Report"
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#: model:ir.model,name:myndaris_pdf_checkup.model_ir_actions_report
+msgid "Report Action"
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#. odoo-python
+#: code:addons/myndaris_pdf_checkup/tools/checks.py:0
+msgid "Restart Odoo and check again."
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#. odoo-python
+#: code:addons/myndaris_pdf_checkup/tools/checks.py:0
+msgid "Restart Odoo to use the PDF engine"
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#. odoo-python
+#: code:addons/myndaris_pdf_checkup/tools/checks.py:0
+msgid "Restart the Odoo service (or its container)."
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#: model:ir.model.fields,field_description:myndaris_pdf_checkup.field_myndaris_pdf_checkup__state
+#: model:ir.model.fields,field_description:myndaris_pdf_checkup.field_myndaris_pdf_checkup_line__state
+msgid "Result"
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#: model:ir.model,name:myndaris_pdf_checkup.model_myndaris_pdf_checkup_line
+msgid "Result of the PDF Checkup"
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#: model:ir.model.fields,field_description:myndaris_pdf_checkup.field_myndaris_pdf_checkup__line_ids
+msgid "Results"
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#: model:ir.model.fields.selection,name:myndaris_pdf_checkup.selection__myndaris_pdf_checkup__state__ok
+#: model:ir.model.fields.selection,name:myndaris_pdf_checkup.selection__myndaris_pdf_checkup_line__state__ok
+msgid "Right"
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#: model:ir.actions.server,name:myndaris_pdf_checkup.action_run_checkup
+msgid "Run the PDF Checkup"
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#. odoo-python
+#: code:addons/myndaris_pdf_checkup/tools/checks.py:0
+msgid ""
+"Save it with a width of 1000 pixels or less, as PNG or JPG, and upload it "
+"again in the document layout."
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#. odoo-python
+#: code:addons/myndaris_pdf_checkup/tools/checks.py:0
+msgid ""
+"Send the technical summary to the person who manages the server: it says "
+"what the PDF engine complains about."
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#. odoo-python
+#: code:addons/myndaris_pdf_checkup/tools/checks.py:0
+msgid ""
+"Send this detail and the technical summary to the person who changed it."
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#: model_terms:ir.ui.view,arch_db:myndaris_pdf_checkup.pdf_incident_view_search
+msgid "Sent without Design"
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#: model:ir.model.fields.selection,name:myndaris_pdf_checkup.selection__myndaris_pdf_incident__email_state__sent
+msgid "Sent without design"
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#: model:ir.model.fields,field_description:myndaris_pdf_checkup.field_myndaris_pdf_checkup_line__sequence
+msgid "Sequence"
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#: model:ir.model.fields,field_description:myndaris_pdf_checkup.field_myndaris_pdf_change__key
+msgid "Setting"
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#. odoo-python
+#: code:addons/myndaris_pdf_checkup/tools/checks.py:0
+msgid ""
+"Several databases answer at %s, and the PDF engine does not say which one it"
+" wants. Odoo does not give it the styles, and the PDF files come out without"
+" design."
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#: model:ir.model.fields,field_description:myndaris_pdf_checkup.field_myndaris_pdf_checkup__figure_size
+msgid "Size of the Test PDF"
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#: model:ir.model.fields,field_description:myndaris_pdf_checkup.field_myndaris_pdf_checkup_line__fix_code
+#: model:ir.model.fields,field_description:myndaris_pdf_checkup.field_myndaris_pdf_fix__name
+#: model_terms:ir.ui.view,arch_db:myndaris_pdf_checkup.pdf_fix_view_form
+msgid "Solution"
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#. odoo-python
+#: code:addons/myndaris_pdf_checkup/tools/checks.py:0
+msgid ""
+"Somebody told Odoo to wait %s seconds before it creates the pages "
+"(report.print_delay). It usually waits one."
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#. odoo-python
+#: code:addons/myndaris_pdf_checkup/tools/checks.py:0
+msgid ""
+"Something blocks the images (a proxy, a cache or a security filter): send "
+"the technical summary to the person who manages the server."
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#: model:ir.model.fields,field_description:myndaris_pdf_checkup.field_myndaris_pdf_change__state
+msgid "Status"
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#: model:ir.model.fields.selection,name:myndaris_pdf_checkup.selection__myndaris_pdf_checkup__protection__stop
+msgid "Stop the email"
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#: model_terms:ir.ui.view,arch_db:myndaris_pdf_checkup.report_sample
+msgid "Styles: this table has its columns aligned"
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#: model:ir.model.fields,field_description:myndaris_pdf_checkup.field_myndaris_pdf_checkup_line__detail
+msgid "Technical Detail"
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#: model:ir.model.fields,field_description:myndaris_pdf_checkup.field_myndaris_pdf_checkup__summary
+msgid "Technical Summary"
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#: model_terms:ir.ui.view,arch_db:myndaris_pdf_checkup.pdf_checkup_view_form
+msgid "Technical detail"
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#: model_terms:ir.ui.view,arch_db:myndaris_pdf_checkup.pdf_checkup_view_form
+msgid "Technical summary"
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#: model:ir.model.fields,field_description:myndaris_pdf_checkup.field_myndaris_pdf_checkup__sample_pdf
+msgid "Test PDF"
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#: model:ir.model.fields,field_description:myndaris_pdf_checkup.field_myndaris_pdf_checkup__fixed_pdf
+msgid "Test PDF with the Solution"
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#: model_terms:ir.ui.view,arch_db:myndaris_pdf_checkup.report_sample
+msgid "Test document"
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#. odoo-python
+#: code:addons/myndaris_pdf_checkup/tools/checks.py:0
+msgid ""
+"The PDF engine creates the file, but there is nothing in it. It usually "
+"means that the engine is damaged or that the server has no memory left."
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#. odoo-python
+#: code:addons/myndaris_pdf_checkup/tools/checks.py:0
+msgid "The PDF engine does not work"
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#. odoo-python
+#: code:addons/myndaris_pdf_checkup/tools/checks.py:0
+msgid "The PDF engine is an incomplete build"
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#. odoo-python
+#: code:addons/myndaris_pdf_checkup/tools/checks.py:0
+msgid "The PDF engine is installed"
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#. odoo-python
+#: code:addons/myndaris_pdf_checkup/tools/checks.py:0
+msgid "The PDF engine is not installed"
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#. odoo-python
+#: code:addons/myndaris_pdf_checkup/tools/checks.py:0
+msgid "The PDF engine is old"
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#. odoo-python
+#: code:addons/myndaris_pdf_checkup/tools/checks.py:0
+msgid ""
+"The PDF engine shares the limit of the worker that starts it (%s MB). With "
+"long documents it stops halfway."
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#. odoo-python
+#: code:addons/myndaris_pdf_checkup/tools/checks.py:0
+msgid ""
+"The PDF engine stopped halfway, usually because the memory limit of Odoo is "
+"too low for it."
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#. odoo-python
+#: code:addons/myndaris_pdf_checkup/tools/checks.py:0
+msgid "The address can change by itself"
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#. odoo-python
+#: code:addons/myndaris_pdf_checkup/tools/checks.py:0
+msgid "The address of Odoo answers with an error"
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#. odoo-python
+#: code:addons/myndaris_pdf_checkup/tools/checks.py:0
+msgid "The address of Odoo does not answer in time"
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#. odoo-python
+#: code:addons/myndaris_pdf_checkup/tools/checks.py:0
+msgid "The address of Odoo does not work"
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#. odoo-python
+#: code:addons/myndaris_pdf_checkup/tools/checks.py:0
+msgid "The address of Odoo is incomplete"
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#. odoo-python
+#: code:addons/myndaris_pdf_checkup/tools/checks.py:0
+msgid "The address of Odoo sends to another place"
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#. odoo-python
+#: code:addons/myndaris_pdf_checkup/tools/checks.py:0
+msgid "The connection fails (%s)."
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#. odoo-python
+#: code:addons/myndaris_pdf_checkup/tools/checks.py:0
+msgid "The design of your documents is not chosen"
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#. odoo-python
+#: code:addons/myndaris_pdf_checkup/tools/checks.py:0
+msgid "The disk of the server is almost full"
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#. odoo-python
+#: code:addons/myndaris_pdf_checkup/tools/checks.py:0
+msgid "The document layout is chosen"
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#. odoo-python
+#: code:addons/myndaris_pdf_checkup/wizard/pdf_fix.py:0
+msgid ""
+"The documents of your company will be printed in this format. Labels, "
+"tickets and other documents with their own format do not change."
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#. odoo-python
+#: code:addons/myndaris_pdf_checkup/tools/checks.py:0
+msgid "The header can come out cut"
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#: model_terms:ir.ui.view,arch_db:myndaris_pdf_checkup.report_sample
+msgid "The images do not load"
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#: model:ir.model.fields,help:myndaris_pdf_checkup.field_myndaris_pdf_checkup__report_id
+msgid ""
+"The last document of this type is printed as a test. Nothing is saved or "
+"sent."
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#: model_terms:ir.ui.view,arch_db:myndaris_pdf_checkup.pdf_checkup_view_form
+msgid ""
+"The last one of that type is printed as a test. Nothing is saved or sent."
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#. odoo-python
+#: code:addons/myndaris_pdf_checkup/tools/checks.py:0
+msgid "The limits of memory, time and disk are fine."
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#. odoo-python
+#: code:addons/myndaris_pdf_checkup/tools/checks.py:0
+msgid "The logo is too heavy"
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#. odoo-python
+#: code:addons/myndaris_pdf_checkup/tools/checks.py:0
+msgid "The memory limit is too low for PDFs"
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#. odoo-python
+#: code:addons/myndaris_pdf_checkup/tools/checks.py:0
+msgid "The paper format has no size"
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#. odoo-python
+#: code:addons/myndaris_pdf_checkup/tools/checks.py:0
+msgid "The paper format is right"
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#: model_terms:ir.ui.view,arch_db:myndaris_pdf_checkup.pdf_checkup_view_form
+msgid ""
+"The person who prints sees a warning, and the document is written down in "
+"\"Documents without Design\". When the cause is solved, delete the faulty "
+"files there and send the documents again."
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#: model_terms:ir.ui.view,arch_db:myndaris_pdf_checkup.pdf_checkup_view_form
+msgid ""
+"The person who prints sees a warning, the emails of Odoo with that PDF are "
+"not sent (they stay as failed in the conversation) and the document is "
+"written down in \"Documents without Design\". When the cause is solved, "
+"delete the faulty files there and send the documents again."
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#. odoo-python
+#: code:addons/myndaris_pdf_checkup/wizard/pdf_fix.py:0
+msgid ""
+"The prepared style files will be deleted, and Odoo will create them again "
+"the next time they are needed. The first page that each person opens can "
+"take a few seconds more."
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#. odoo-python
+#: code:addons/myndaris_pdf_checkup/tools/checks.py:0
+msgid ""
+"The program that creates PDF files (%(engine)s) is in the server, but it "
+"does not start. It is usually a build for another system or a missing "
+"library."
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#: model_terms:ir.ui.view,arch_db:myndaris_pdf_checkup.pdf_checkup_view_form
+msgid "The same PDF with the solution"
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#. odoo-python
+#: code:addons/myndaris_pdf_checkup/tools/checks.py:0
+msgid "The security certificate of the address is not valid"
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#. odoo-python
+#: code:addons/myndaris_pdf_checkup/tools/checks.py:0
+msgid "The server does not know where that is, even if your browser does."
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#. odoo-python
+#: code:addons/myndaris_pdf_checkup/tools/checks.py:0
+msgid ""
+"The server does not trust its certificate (expired, incomplete or self-made)"
+" and downloads nothing."
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#. odoo-python
+#: code:addons/myndaris_pdf_checkup/tools/checks.py:0
+msgid ""
+"The server has %(engine)s %(version)s and Odoo recommends %(recommended)s. "
+"Old versions misplace the headers and fail with secure addresses (https)."
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#. odoo-python
+#: code:addons/myndaris_pdf_checkup/tools/checks.py:0
+msgid "The server has enough room to print"
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#: model_terms:ir.ui.view,arch_db:myndaris_pdf_checkup.pdf_change_view_list
+msgid "The setting will go back to the value it had before. Continue?"
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#. odoo-python
+#: code:addons/myndaris_pdf_checkup/tools/checks.py:0
+msgid "The style files are damaged or missing"
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#. odoo-python
+#: code:addons/myndaris_pdf_checkup/tools/checks.py:0
+msgid "The style sheet has a mistake"
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#. odoo-python
+#: code:addons/myndaris_pdf_checkup/tools/checks.py:0
+msgid "The styles and images are downloaded from %s without problems."
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#. odoo-python
+#: code:addons/myndaris_pdf_checkup/tools/checks.py:0
+msgid ""
+"The styles do, but the test image is not in the file. Photos, QR codes and "
+"signatures can be missing in your documents."
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#. odoo-python
+#: code:addons/myndaris_pdf_checkup/tools/checks.py:0
+msgid "The test PDF comes out blank"
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#. odoo-python
+#: code:addons/myndaris_pdf_checkup/tools/checks.py:0
+msgid "The test PDF comes out right"
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#. odoo-python
+#: code:addons/myndaris_pdf_checkup/tools/checks.py:0
+msgid ""
+"The test PDF comes out right, but %s does not: the problem is in this "
+"document, not in the server."
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#. odoo-python
+#: code:addons/myndaris_pdf_checkup/tools/checks.py:0
+msgid "The test PDF comes out without design"
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#. odoo-python
+#: code:addons/myndaris_pdf_checkup/tools/checks.py:0
+msgid "The test PDF could not be printed"
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#. odoo-python
+#: code:addons/myndaris_pdf_checkup/tools/checks.py:0
+msgid "The test PDF took %s seconds."
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#. odoo-python
+#: code:addons/myndaris_pdf_checkup/tools/checks.py:0
+msgid "The test PDF was not printed with the current address"
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#. odoo-python
+#: code:addons/myndaris_pdf_checkup/tools/checks.py:0
+msgid ""
+"The test PDF works, but %s gives an error: the problem is in this document, "
+"not in the server."
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#. odoo-python
+#: code:addons/myndaris_pdf_checkup/tools/checks.py:0
+msgid "The test image is inside the file."
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#. odoo-python
+#: code:addons/myndaris_pdf_checkup/tools/checks.py:0
+msgid ""
+"The texts in this language come out as empty boxes, because the server has "
+"no font with its characters."
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#. odoo-python
+#: code:addons/myndaris_pdf_checkup/tools/checks.py:0
+msgid "The time limit is too short for long PDFs"
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#. odoo-python
+#: code:addons/myndaris_pdf_checkup/models/pdf_change.py:0
+msgid "The usual address of Odoo"
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#. odoo-python
+#: code:addons/myndaris_pdf_checkup/tools/checks.py:0
+msgid "Then rebuild the style files with the button and check again."
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#. odoo-python
+#: code:addons/myndaris_pdf_checkup/tools/checks.py:0
+msgid "There are no fonts for %s"
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#. odoo-python
+#: code:addons/myndaris_pdf_checkup/models/pdf_checkup.py:0
+msgid "There is a problem with your PDFs"
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#. odoo-python
+#: code:addons/myndaris_pdf_checkup/tools/checks.py:0
+msgid "There is no \"%s\" to test yet"
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#. odoo-python
+#: code:addons/myndaris_pdf_checkup/wizard/pdf_fix.py:0
+msgid ""
+"There is nothing to undo: no setting, document or image of yours is touched."
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#. odoo-python
+#: code:addons/myndaris_pdf_checkup/tools/checks.py:0
+msgid ""
+"Think of what was installed or changed last (an app, a theme, a style) and "
+"undo it."
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#. odoo-python
+#: code:addons/myndaris_pdf_checkup/models/pdf_incident.py:0
+msgid "This document no longer exists."
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#. odoo-python
+#: code:addons/myndaris_pdf_checkup/tools/checks.py:0
+msgid ""
+"This is what your customers receive now: the text is there, but not the "
+"columns, the colors or the font of your company. It is the result of the "
+"problem with the address or the styles."
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#: model:ir.model.fields,field_description:myndaris_pdf_checkup.field_myndaris_pdf_checkup__figure_time
+msgid "Time to Print"
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#: model:ir.model.fields,field_description:myndaris_pdf_checkup.field_myndaris_pdf_incident__times
+msgid "Times"
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#: model:ir.model.fields,field_description:myndaris_pdf_checkup.field_myndaris_pdf_checkup__problem_ids
+msgid "To Fix"
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#: model:ir.model.fields.selection,name:myndaris_pdf_checkup.selection__myndaris_pdf_checkup__state__warning
+#: model:ir.model.fields.selection,name:myndaris_pdf_checkup.selection__myndaris_pdf_checkup_line__state__warning
+msgid "To improve"
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#. odoo-python
+#: code:addons/myndaris_pdf_checkup/tools/checks.py:0
+msgid ""
+"To print, Odoo downloads the styles, the fonts and the images of the PDF "
+"from %(address)s. %(reason)s"
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#: model_terms:ir.ui.view,arch_db:myndaris_pdf_checkup.pdf_checkup_view_form
+msgid ""
+"To send it to your technician or to ask for help. It has no names, addresses"
+" or documents."
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#: model:ir.model.fields,field_description:myndaris_pdf_checkup.field_myndaris_pdf_incident__model_name
+msgid "Type of Document"
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#: model:ir.model.fields,field_description:myndaris_pdf_checkup.field_myndaris_pdf_fix__fix_code
+msgid "Type of Solution"
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#: model_terms:ir.ui.view,arch_db:myndaris_pdf_checkup.pdf_change_view_list
+msgid "Undo"
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#: model:ir.model.fields,field_description:myndaris_pdf_checkup.field_myndaris_pdf_fix__undo_text
+msgid "Undo Text"
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#: model:ir.model.fields.selection,name:myndaris_pdf_checkup.selection__myndaris_pdf_change__state__undone
+msgid "Undone"
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#: model:ir.model.fields.selection,name:myndaris_pdf_checkup.selection__myndaris_pdf_checkup_line__fix_code__print_delay
+msgid "Use the usual wait"
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#. odoo-python
+#: code:addons/myndaris_pdf_checkup/models/pdf_change.py:0
+msgid "Usual value"
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#: model:ir.model.fields.selection,name:myndaris_pdf_checkup.selection__myndaris_pdf_checkup__protection__warn
+#: model_terms:ir.ui.view,arch_db:myndaris_pdf_checkup.pdf_checkup_view_form
+msgid "Warn"
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#: model_terms:ir.ui.view,arch_db:myndaris_pdf_checkup.pdf_checkup_view_form
+msgid "Warn and stop the email"
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#. odoo-python
+#: code:addons/myndaris_pdf_checkup/tools/checks.py:0
+msgid ""
+"We printed the test PDF through %s, another address of this same server, and"
+" it came out right."
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#. odoo-python
+#: code:addons/myndaris_pdf_checkup/tools/checks.py:0
+msgid ""
+"What answers there is not this Odoo: it may be a sign-in page, a maintenance"
+" page or another server."
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#: model_terms:ir.ui.view,arch_db:myndaris_pdf_checkup.pdf_checkup_view_form
+msgid "What to do"
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#: model_terms:ir.ui.view,arch_db:myndaris_pdf_checkup.pdf_checkup_view_form
+msgid ""
+"When a PDF comes out without its design, Odoo sends it anyway and says "
+"nothing. Choose what you prefer:"
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#. odoo-python
+#: code:addons/myndaris_pdf_checkup/tools/checks.py:0
+msgid ""
+"When there is one, check again: the last one will be printed as a test."
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#: model_terms:ir.actions.act_window,help:myndaris_pdf_checkup.action_pdf_change
+msgid ""
+"When you use a solution of the checkup, the value before and after is "
+"written down here, with a button to undo it."
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#. odoo-python
+#: code:addons/myndaris_pdf_checkup/tools/checks.py:0
+msgid ""
+"While Odoo prints, the PDF engine asks Odoo itself for the styles and "
+"images. With only one worker nobody can answer, so Odoo refuses to print."
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#. odoo-python
+#: code:addons/myndaris_pdf_checkup/tools/checks.py:0
+msgid ""
+"With its styles. Pages: %(pages)s. Size: %(size)s KB. Paper: %(width)s × "
+"%(height)s mm."
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#: model:ir.model.fields.selection,name:myndaris_pdf_checkup.selection__myndaris_pdf_checkup__state__error
+msgid "With problems"
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#. odoo-python
+#: code:addons/myndaris_pdf_checkup/tools/checks.py:0
+msgid ""
+"With the developer mode on, go to Settings > Technical > System Parameters "
+"and create \"report.url\" with that address."
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#. odoo-python
+#: code:addons/myndaris_pdf_checkup/tools/checks.py:0
+msgid "With the logo of your company (%s KB)."
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#: model_terms:ir.actions.act_window,help:myndaris_pdf_checkup.action_pdf_incident
+msgid ""
+"With the protection on, the documents printed without their design appear here. Odoo keeps the PDF of each invoice and\n"
+"                sends the same one every time: when the cause is solved, select the documents, delete their faulty files and send them\n"
+"                again. The list is cleaned after 90 days."
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#: model_terms:ir.ui.view,arch_db:myndaris_pdf_checkup.pdf_checkup_view_form
+msgid ""
+"Without design, without logo, blank, slow or with an error: this page prints a real\n"
+"                            test PDF, looks for the cause and tells you how to solve it."
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#. odoo-python
+#: code:addons/myndaris_pdf_checkup/tools/checks.py:0
+msgid ""
+"Without it the margins are wrong, and the header is printed over the text."
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#. odoo-python
+#: code:addons/myndaris_pdf_checkup/tools/checks.py:0
+msgid ""
+"Write them in Settings > Technical > Paper Format, or choose a standard "
+"format with the button."
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#. odoo-python
+#: code:addons/myndaris_pdf_checkup/wizard/pdf_fix.py:0
+msgid ""
+"You can go back at any time with the Undo button of \"Changes Made\", on "
+"this same page."
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#. odoo-python
+#: code:addons/myndaris_pdf_checkup/tools/checks.py:0
+msgid "You do not have permission to test \"%s\""
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#. odoo-python
+#: code:addons/myndaris_pdf_checkup/models/pdf_checkup.py:0
+msgid "Your PDFs cannot be printed"
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#. odoo-python
+#: code:addons/myndaris_pdf_checkup/models/pdf_checkup.py:0
+msgid "Your PDFs come out blank"
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#. odoo-python
+#: code:addons/myndaris_pdf_checkup/models/pdf_checkup.py:0
+msgid "Your PDFs come out right"
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#. odoo-python
+#: code:addons/myndaris_pdf_checkup/models/pdf_checkup.py:0
+msgid "Your PDFs come out without design"
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#. odoo-python
+#: code:addons/myndaris_pdf_checkup/models/pdf_checkup.py:0
+msgid "Your PDFs work, but they can be better"
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#. odoo-python
+#: code:addons/myndaris_pdf_checkup/tools/checks.py:0
+msgid "Your company has no paper format"
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#. odoo-python
+#: code:addons/myndaris_pdf_checkup/tools/checks.py:0
+msgid ""
+"Your document layout uses %(font)s, but the test PDF came out with: "
+"%(used)s."
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#. odoo-python
+#: code:addons/myndaris_pdf_checkup/tools/checks.py:0
+msgid ""
+"Your documents are printed in %(paper)s, and in %(country)s the usual one is"
+" %(usual)s."
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#. odoo-python
+#: code:addons/myndaris_pdf_checkup/tools/checks.py:0
+msgid "Your documents have no logo"
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#. odoo-python
+#: code:addons/myndaris_pdf_checkup/tools/checks.py:0
+msgid "Your font is replaced by another one"
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#. odoo-python
+#: code:addons/myndaris_pdf_checkup/tools/checks.py:0
+msgid "Your font is used"
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#. odoo-python
+#: code:addons/myndaris_pdf_checkup/tools/checks.py:0
+msgid "Your paper is not the usual one in your country"
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#: model_terms:ir.ui.view,arch_db:myndaris_pdf_checkup.pdf_checkup_view_form
+msgid "Your test PDF now"
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#. odoo-python
+#: code:addons/myndaris_pdf_checkup/tools/checks.py:0
+msgid ""
+"Your user cannot see everything that this document contains, so it was not "
+"tested. The other results are still valid."
+msgstr ""
+
+#. module: myndaris_pdf_checkup
+#: model_terms:ir.ui.view,arch_db:myndaris_pdf_checkup.pdf_checkup_view_form
+msgid "for"
+msgstr ""

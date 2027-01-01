@@ -1,0 +1,63 @@
+<section style="max-width: 880px; margin: 0 auto; padding: 32px 16px; font-family: Arial, Helvetica, sans-serif; color: #2b2b2b; line-height: 1.6;">
+    <img src="banner.png" alt="Mailing Rest Period for Odoo Email Marketing: limit how many mass mailings each person receives" style="display: block; width: 100%; height: auto; margin: 0 0 24px 0;"/>
+    <h1 style="font-size: 30px; margin: 0 0 8px 0;">Mailing Rest Period for Odoo Email Marketing</h1>
+    <p style="font-size: 17px; margin: 0 0 24px 0;">Limit how many marketing emails each person receives: no more than N mass mailings every X days. Whoever has already received enough is left out of the next campaign, or receives it later.</p>
+
+    <h2 style="font-size: 22px; margin: 24px 0 8px 0;">What it does</h2>
+    <ul style="padding-left: 20px;">
+        <li><strong>Email frequency cap for your mailings.</strong> Exclude the contacts who already received a mass mailing in the last 7, 14 or 30 days, without building filters by hand.</li>
+        <li><strong>You know it before sending.</strong> The mailing shows how many recipients are resting, who they are, the last mailing they received and the day they can receive mailings again.</li>
+        <li><strong>Nobody is lost.</strong> If you want, the same mailing is scheduled later, only for the people who were left out, for the day when all of them have rested, at the same hour.</li>
+        <li><strong>Exceptions.</strong> Each mailing can follow the general limit, have its own, or be marked as important to reach everyone. A mailing list can ignore the limit, and a mailing can be set not to count for the next ones.</li>
+        <li><strong>The same person is one person.</strong> The email address is what counts, in any kind of recipient: mailing contacts, customers, leads, event attendees, orders and the others that Odoo allows.</li>
+        <li><strong>Correct statistics.</strong> The people who were left out appear as cancelled in the statistics of the mailing, with the reason and the date of the last email. The opening and click rates do not change.</li>
+        <li><strong>A/B tests.</strong> The test versions are only drawn among the people who can receive them, so your samples keep their size.</li>
+        <li><strong>Report of mailing frequency.</strong> How many mailings each person received in the last 7, 30 and 90 days, how many were opened and how many were avoided.</li>
+        <li><strong>Several companies.</strong> Each company has its own limit, and decides whether the mailings of the other companies count.</li>
+        <li>Made for large mailing lists: the check is done by the database, with its own indexes. English and Spanish are included.</li>
+    </ul>
+
+    <!-- screenshots -->
+    <h2 style="font-size: 22px; margin: 24px 0 8px 0;">Screenshots</h2>
+    <p style="margin: 16px 0 6px 0;">Before sending, the mailing says how many people are resting and will be left out.</p>
+    <img src="main_screenshot.jpg" alt="Before sending, the mailing says how many people are resting and will be left out" style="display: block; width: 100%; height: auto; border: 1px solid #dddddd;"/>
+    <p style="margin: 16px 0 6px 0;">Who they are, the last mailing they received and the day they can receive mailings again.</p>
+    <img src="screenshot_2.jpg" alt="Who they are, the last mailing they received and the day they can receive mailings again" style="display: block; width: 100%; height: auto; border: 1px solid #dddddd;"/>
+    <p style="margin: 16px 0 6px 0;">Every mailing can follow the general limit, have its own or reach everyone.</p>
+    <img src="screenshot_3.jpg" alt="Every mailing can follow the general limit, have its own or reach everyone" style="display: block; width: 100%; height: auto; border: 1px solid #dddddd;"/>
+    <p style="margin: 16px 0 6px 0;">Reporting: how many mailings each person receives and opens, and how many were avoided.</p>
+    <img src="screenshot_4.jpg" alt="Reporting: how many mailings each person receives and opens, and how many were avoided" style="display: block; width: 100%; height: auto; border: 1px solid #dddddd;"/>
+    <p style="margin: 16px 0 6px 0;">The general limit, in the settings of Email Marketing.</p>
+    <img src="screenshot_5.jpg" alt="The general limit, in the settings of Email Marketing" style="display: block; width: 100%; height: auto; border: 1px solid #dddddd;"/>
+    <!-- /screenshots -->
+
+    <h2 style="font-size: 22px; margin: 24px 0 8px 0;">How to configure it</h2>
+    <ol style="padding-left: 20px;">
+        <li>Install the module. From that moment there is a limit of 1 email every 7 days, which also applies to the mailings that are waiting to be sent.</li>
+        <li>Change the limit in <strong>Email Marketing &gt; Configuration &gt; Settings &gt; Rest Period</strong>, and choose whether those who rest receive the mailing later.</li>
+        <li>In the <strong>Settings</strong> tab of a mailing, choose another limit or mark it as important.</li>
+        <li>In the form of a mailing list, tick <strong>Ignore the rest period</strong> if its members must receive every mailing sent to that list.</li>
+        <li>The report is in <strong>Email Marketing &gt; Reporting &gt; Mailing Frequency</strong>.</li>
+    </ol>
+
+    <h2 style="font-size: 22px; margin: 24px 0 8px 0;">What counts as a received email</h2>
+    <ul style="padding-left: 20px;">
+        <li>The days are calendar days: with a limit of 1 email every 7 days, whoever received a mailing on a Monday can receive another one from the next Monday, at any hour. A weekly newsletter keeps working.</li>
+        <li>Only the emails of Email Marketing that were delivered, and those that are leaving at that moment. The mailings sent before the installation count too.</li>
+        <li>Tests, bounced or cancelled emails, text messages, invoices, order confirmations and the rest of the automatic emails never count, and are never stopped.</li>
+    </ul>
+
+    <h2 style="font-size: 22px; margin: 24px 0 8px 0;">What it does not do</h2>
+    <ul style="padding-left: 20px;">
+        <li>It does not limit text messages (SMS), only mass mailings by email.</li>
+        <li>It does not stop the emails of the automated campaigns of Odoo Enterprise (Marketing Automation), but those emails do count as received for the next mailings.</li>
+        <li>It does not control the speed of sending or the daily quota of your email provider.</li>
+        <li>The number in the notice is for that moment or, if the mailing is scheduled, for its date. If other mailings go out before, it can change. The limit is checked again for each person at the time of sending.</li>
+        <li>The mass mailings that start in a list of customers or leads, from the send email window, follow the general limit too, but that window does not show the notice.</li>
+        <li>The history is the statistics that Odoo already keeps. If you delete a mailing that was sent, its emails stop counting.</li>
+        <li>The later mailing is sent once: whoever is resting again on that day is left out. It cannot be an A/B test.</li>
+        <li>The module does not connect to any external service and does not store more personal data than the reason why a person was left out, in the statistics of the mailing.</li>
+    </ul>
+
+    <p style="margin-top: 32px; font-size: 14px; color: #555555;">Free module under the LGPL-3 license, made by Myndaris.</p>
+</section>
