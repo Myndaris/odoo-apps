@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="myndaris_email_control.ListRenderer" t-inherit="web.ListRenderer" t-inherit-mode="primary">
+        <xpath expr="//div[hasclass('o_list_renderer')]" position="before">
+            <EmailControlHeader list="props.list"/>
+        </xpath>
+    </t>
+
+    <t t-name="myndaris_email_control.KanbanRenderer" t-inherit="web.KanbanRenderer" t-inherit-mode="primary">
+        <xpath expr="//div[hasclass('o_kanban_renderer')]" position="before">
+            <EmailControlHeader list="props.list"/>
+        </xpath>
+    </t>
+</templates>

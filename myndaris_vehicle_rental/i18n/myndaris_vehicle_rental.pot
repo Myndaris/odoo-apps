@@ -1,0 +1,4529 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* myndaris_vehicle_rental
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0-20261203\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2027-01-01 00:02+0000\n"
+"PO-Revision-Date: 2027-01-01 00:02+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: myndaris_vehicle_rental
+#. odoo-python
+#: code:addons/myndaris_vehicle_rental/models/rental_communication.py:0
+msgid "%(kind)s: communicate before %(deadline)s"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#. odoo-python
+#: code:addons/myndaris_vehicle_rental/models/rental_booking.py:0
+msgid "%(name)s, %(days)s day(s)"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#. odoo-python
+#: code:addons/myndaris_vehicle_rental/models/rental_rate.py:0
+msgid "%(number)s day(s) x %(price)s"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#. odoo-python
+#: code:addons/myndaris_vehicle_rental/models/rental_rate.py:0
+msgid "%(number)s week(s) x %(price)s"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#. odoo-python
+#: code:addons/myndaris_vehicle_rental/models/rental_rate.py:0
+msgid "%(season)s: %(percentage)s%% on %(number)s day(s)"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#. odoo-python
+#: code:addons/myndaris_vehicle_rental/models/rental_booking.py:0
+msgid ""
+"%(vehicle)s is not free: rental %(rental)s, from %(start)s to %(end)s. There"
+" must be %(minutes)s minutes between two rentals."
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#. odoo-python
+#: code:addons/myndaris_vehicle_rental/models/rental_booking.py:0
+msgid "%(vehicle)s is out of service from %(start)s to %(end)s: %(reason)s."
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#. odoo-python
+#: code:addons/myndaris_vehicle_rental/models/rental_booking.py:0
+msgid "%s has no email address."
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#. odoo-python
+#: code:addons/myndaris_vehicle_rental/models/rental_booking.py:0
+msgid "%s is a company. Add the person who drives."
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#. odoo-python
+#: code:addons/myndaris_vehicle_rental/models/rental_booking.py:0
+msgid "%s is not a photo. Use JPG, PNG or WEBP images."
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#. odoo-python
+#: code:addons/myndaris_vehicle_rental/models/rental_booking.py:0
+msgid ""
+"%s is part of the Spanish register. Its personal data is deleted "
+"automatically at the end of the retention period."
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.actions.report,print_report_name:myndaris_vehicle_rental.action_report_rental_contract
+msgid "'Contract %s' % object.name.replace('/', '-')"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.actions.report,print_report_name:myndaris_vehicle_rental.action_report_rental_return
+msgid "'Return %s' % object.name.replace('/', '-')"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.rental_booking_view_form_check_out
+msgid "). Check it."
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.rental_booking_view_form
+msgid ", at the end of their retention period."
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.report_rental_contract_document
+msgid ", held on"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.report_rental_return_document
+msgid ", included:"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.report_rental_contract_document
+msgid ". Extra distance:"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.report_rental_return_document
+msgid ". Returned:"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.report_rental_contract_document
+msgid ". Signed on the screen on"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.rental_booking_view_form_check_in
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.rental_booking_view_form_check_out
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.rental_damage_view_form
+msgid "10 cm, on the bumper..."
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#. odoo-javascript
+#: code:addons/myndaris_vehicle_rental/static/src/planning/rental_planning.js:0
+msgid "2 weeks"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields,help:myndaris_vehicle_rental.field_myndaris_rental_season__percentage
+msgid ""
+"20 makes these days 20% more expensive and -10 makes them 10% cheaper. If "
+"two seasons share a day, both percentages are added."
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:mail.template,body_html:myndaris_vehicle_rental.mail_template_rental_contract
+msgid ""
+"<div style=\"margin: 0px; padding: 0px; font-size: 13px;\">\n"
+"    <p>Hello <t t-out=\"object.partner_id.name or ''\">Marc Demo</t>,</p>\n"
+"    <p>You will find attached the signed contract <strong t-out=\"object.name or ''\">RENT/2027/0001</strong> of the vehicle <strong t-out=\"object._get_vehicle_text() or ''\">1234 BBB, Aurelia One</strong>.</p>\n"
+"    <p>Return: <strong t-out=\"object._format_moment(object.date_end) or ''\">1/18/27, 10:00 AM</strong>, <t t-out=\"object.return_location_id._get_address_text(object.company_id) or ''\">Main office</t>.</p>\n"
+"    <p t-if=\"object.company_id.phone\">If you have a breakdown or an accident, call us: <t t-out=\"object.company_id.phone\">+34 600 000 000</t>.</p>\n"
+"    <p>Have a good trip!</p>\n"
+"    <p t-out=\"object.company_id.name or ''\">Your rental company</p>\n"
+"</div>\n"
+"        "
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:mail.template,body_html:myndaris_vehicle_rental.mail_template_rental_confirmation
+msgid ""
+"<div style=\"margin: 0px; padding: 0px; font-size: 13px;\">\n"
+"    <p>Hello <t t-out=\"object.partner_id.name or ''\">Marc Demo</t>,</p>\n"
+"    <p>Your booking <strong t-out=\"object.name or ''\">RENT/2027/0001</strong> is confirmed.</p>\n"
+"    <table style=\"border-collapse: collapse; font-size: 13px; margin: 0 0 13px 0;\">\n"
+"        <tr><td style=\"padding: 4px 16px 4px 0;\">Vehicle</td><td style=\"padding: 4px 0;\"><strong t-out=\"object._get_vehicle_text() or ''\">1234 BBB, Aurelia One</strong></td></tr>\n"
+"        <tr><td style=\"padding: 4px 16px 4px 0;\">Pick-up</td><td style=\"padding: 4px 0;\"><strong t-out=\"object._format_moment(object.date_start) or ''\">1/15/27, 10:00 AM</strong><br/><t t-out=\"object.pickup_location_id._get_address_text(object.company_id) or ''\">Main office</t></td></tr>\n"
+"        <tr><td style=\"padding: 4px 16px 4px 0;\">Return</td><td style=\"padding: 4px 0;\"><strong t-out=\"object._format_moment(object.date_end) or ''\">1/18/27, 10:00 AM</strong><br/><t t-out=\"object.return_location_id._get_address_text(object.company_id) or ''\">Main office</t></td></tr>\n"
+"        <tr><td style=\"padding: 4px 16px 4px 0;\">Price, taxes included</td><td style=\"padding: 4px 0;\"><strong t-out=\"format_amount(object.amount_total, object.currency_id) or ''\">$ 120.00</strong></td></tr>\n"
+"        <tr t-if=\"object.deposit_amount\"><td style=\"padding: 4px 16px 4px 0;\">Deposit</td><td style=\"padding: 4px 0;\"><t t-out=\"format_amount(object.deposit_amount, object.currency_id) or ''\">$ 300.00</t></td></tr>\n"
+"        <tr><td style=\"padding: 4px 16px 4px 0;\">Distance included</td><td style=\"padding: 4px 0;\"><t t-if=\"object.km_included\" t-out=\"object._format_distance(object.km_included) or ''\">750 km</t><t t-else=\"\">Unlimited</t></td></tr>\n"
+"    </table>\n"
+"    <p>Please bring the identity document and the driving licence of each driver, and the card for the deposit.</p>\n"
+"    <p>\n"
+"        <t t-out=\"object.company_id.name or ''\">Your rental company</t>\n"
+"        <t t-if=\"object.company_id.phone\"><br/><t t-out=\"object.company_id.phone\">+34 600 000 000</t></t>\n"
+"    </p>\n"
+"</div>\n"
+"        "
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.rental_vehicle_block
+msgid "<span class=\"small text-muted\">Colour</span><br/>"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.report_rental_contract_document
+msgid "<span class=\"small text-muted\">Fuel or battery</span><br/>"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.rental_vehicle_block
+msgid "<span class=\"small text-muted\">License plate</span><br/>"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.report_rental_contract_document
+msgid "<span class=\"small text-muted\">Odometer</span><br/>"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.report_rental_contract_document
+msgid "<span class=\"small text-muted\">Pick-up</span><br/>"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.report_rental_contract_document
+msgid "<span class=\"small text-muted\">Return</span><br/>"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.rental_vehicle_block
+msgid "<span class=\"small text-muted\">Type</span><br/>"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.rental_vehicle_block
+msgid "<span class=\"small text-muted\">VIN</span><br/>"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.rental_vehicle_block
+msgid "<span class=\"small text-muted\">Vehicle</span><br/>"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.rental_booking_view_form
+msgid "<span class=\"text-muted ms-2\" invisible=\"km_included\">(unlimited)</span>"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.rental_booking_view_form_check_in
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.rental_booking_view_form_sign
+msgid "<span invisible=\"km_included\">Unlimited</span>"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.rental_booking_view_form
+msgid "<span invisible=\"name != '/'\">New Rental</span>"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.rental_booking_view_form
+msgid ""
+"<span>The contract is signed, but its PDF could not be made: there is no "
+"copy of what the customer signed. Make it now, before any data "
+"changes.</span>"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.rental_booking_view_form
+msgid "<strong>Data that is still missing:</strong>"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.report_rental_contract_document
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.report_rental_return_document
+msgid "<strong>Deposit:</strong>"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.report_rental_contract_document
+msgid "<strong>Distance included:</strong>"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.rental_booking_view_form_check_in
+msgid "<strong>Extra charges, without taxes</strong>"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.report_rental_contract_document
+msgid "<strong>On return:</strong>"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.report_rental_contract_document
+msgid "<strong>Payment:</strong>"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.rental_price_block
+msgid "<strong>Total</strong>"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#. odoo-python
+#: code:addons/myndaris_vehicle_rental/models/rental_season.py:0
+msgid "A price cannot go down by more than 100%."
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model_terms:ir.actions.act_window,help:myndaris_vehicle_rental.rental_rate_action
+msgid ""
+"A rate has the price per day and per week, the included distance, the "
+"deposit and the charges on return. Give each vehicle its rate."
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.rental_booking_view_form_sign
+msgid "Accept and Sign"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_booking__message_needaction
+msgid "Action Needed"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_extra__active
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_location__active
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_rate__active
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_season__active
+msgid "Active"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_booking__activity_ids
+msgid "Activities"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_communication__activity_id
+msgid "Activity"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_booking__activity_exception_decoration
+msgid "Activity Exception Decoration"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_booking__activity_state
+msgid "Activity State"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_booking__activity_type_icon
+msgid "Activity Type Icon"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#. odoo-javascript
+#: code:addons/myndaris_vehicle_rental/static/src/photos/rental_photos_field.xml:0
+msgid "Add photos"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model_terms:ir.actions.act_window,help:myndaris_vehicle_rental.rental_person_action
+msgid ""
+"Add the drivers from each rental, in its tab \"Drivers\". Here you can find "
+"who was driving a vehicle on a date, for example when a traffic fine "
+"arrives."
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model_terms:ir.actions.act_window,help:myndaris_vehicle_rental.rental_vehicle_action
+msgid "Add the first vehicle that you rent"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#. odoo-python
+#: code:addons/myndaris_vehicle_rental/models/rental_booking.py:0
+msgid "Add the main driver before signing the contract."
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields.selection,name:myndaris_vehicle_rental.selection__myndaris_rental_person__role__additional
+#: model:myndaris.rental.extra,name:myndaris_vehicle_rental.rental_extra_driver
+msgid "Additional driver"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#. odoo-python
+#: code:addons/myndaris_vehicle_rental/wizard/rental_register_export.py:0
+msgid "Additional driver %s"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#. odoo-python
+#: code:addons/myndaris_vehicle_rental/wizard/rental_register_export.py:0
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_location__street
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_person__street
+msgid "Address"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.rental_person_view_form
+msgid "Address and Contact"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.rental_location_view_list
+msgid "Address of your company"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.res_config_settings_view_form
+msgid ""
+"After these years from the end of each rental, the data of the drivers, the "
+"signature and the photos are deleted automatically. Enquiries that are not "
+"confirmed: 90 days."
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_person__age
+msgid "Age at Pick-up"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.rental_booking_view_form_check_in
+msgid "Agreed Return"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.report_rental_return_document
+msgid "Agreed:"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.rental_booking_view_form
+msgid "All the data that this app keeps for the register is complete."
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#. odoo-javascript
+#: code:addons/myndaris_vehicle_rental/static/src/planning/rental_planning.xml:0
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.rental_season_view_list
+msgid "All the rates"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model_terms:ir.actions.act_window,help:myndaris_vehicle_rental.rental_block_action
+msgid "All the vehicles are in service"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:res.groups,comment:myndaris_vehicle_rental.group_manager
+msgid ""
+"Also sets the rates, the extras and the vehicles, creates the invoices and "
+"sees the reports. It includes the administrator access to Fleet and the "
+"access to Invoicing."
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_charge__amount
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.rental_price_block
+msgid "Amount"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.rental_booking_view_form
+msgid "Amount Returned"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields,help:myndaris_vehicle_rental.field_myndaris_rental_damage__amount
+msgid "Amount for the customer. It is added to the charges of the return."
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.rental_booking_view_form
+msgid ""
+"Annex II also asks for the number of the card. For safety, this app only "
+"keeps its type and last four digits: if the form of the authority asks for "
+"the full number, write it there."
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.fleet_vehicle_view_search_rental
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.rental_extra_view_form
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.rental_extra_view_search
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.rental_rate_view_form
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.rental_rate_view_search
+msgid "Archived"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_booking__message_attachment_count
+msgid "Attachment Count"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_booking__user_id
+msgid "Attended by"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_booking__availability_warning
+msgid "Availability Warning"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_booking__available_vehicle_ids
+msgid "Available Vehicle"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields.selection,name:myndaris_vehicle_rental.selection__myndaris_rental_booking__deposit_method__transfer
+#: model:ir.model.fields.selection,name:myndaris_vehicle_rental.selection__myndaris_rental_booking__payment_type__transfer
+msgid "Bank transfer"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#. odoo-javascript
+#: code:addons/myndaris_vehicle_rental/static/src/planning/rental_planning.js:0
+#: model:ir.model.fields.selection,name:myndaris_vehicle_rental.selection__myndaris_rental_booking__state__booked
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.rental_booking_view_search
+msgid "Booked"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#. odoo-python
+#: code:addons/myndaris_vehicle_rental/wizard/rental_register_export.py:0
+msgid "Booked on"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields.selection,name:myndaris_vehicle_rental.selection__fleet_vehicle__myndaris_rental_status__booked
+msgid "Booked today"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields.selection,name:myndaris_vehicle_rental.selection__myndaris_rental_communication__kind__booking
+msgid "Booking"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:myndaris.rental.extra,name:myndaris_vehicle_rental.rental_extra_booster
+msgid "Booster cushion"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.rental_booking_view_form
+msgid "Calculate the charges of the return again"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_charge__automatic
+msgid "Calculated"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields,help:myndaris_vehicle_rental.field_myndaris_rental_charge__automatic
+msgid "Calculated on the return or on an extension, and not written by hand."
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields,help:myndaris_vehicle_rental.field_myndaris_rental_booking__rental_amount
+msgid ""
+"Calculated with the rate. You can write another price if you agree it with "
+"the customer."
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.rental_booking_view_form
+msgid "Cancel Rental"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.rental_booking_view_form
+msgid "Cancel this rental?"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields.selection,name:myndaris_vehicle_rental.selection__myndaris_rental_communication__kind__cancellation
+msgid "Cancellation"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields.selection,name:myndaris_vehicle_rental.selection__myndaris_rental_booking__state__cancelled
+msgid "Cancelled"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_booking__cancelled_on
+msgid "Cancelled on"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields.selection,name:myndaris_vehicle_rental.selection__fleet_vehicle__myndaris_rental_type__car
+msgid "Car"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields.selection,name:myndaris_vehicle_rental.selection__myndaris_rental_booking__payment_type__card
+msgid "Card"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#. odoo-python
+#: code:addons/myndaris_vehicle_rental/wizard/rental_register_export.py:0
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_booking__payment_card_expiry
+msgid "Card Expiry"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields.selection,name:myndaris_vehicle_rental.selection__myndaris_rental_booking__deposit_method__cash
+#: model:ir.model.fields.selection,name:myndaris_vehicle_rental.selection__myndaris_rental_booking__payment_type__cash
+msgid "Cash"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.rental_booking_view_form
+msgid "Change Contract"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_damage__amount
+msgid "Charge"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_extra__charge_by
+msgid "Charged"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields,help:myndaris_vehicle_rental.field_myndaris_rental_rate__price_fuel
+msgid ""
+"Charged for each eighth of the tank, or of the battery, that is missing on "
+"return."
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields,help:myndaris_vehicle_rental.field_myndaris_rental_rate__price_late_hour
+msgid ""
+"Charged for each hour of delay after the grace minutes. A day of delay never"
+" costs more than the price per day."
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_booking__return_preview
+msgid "Charges"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.rental_rate_view_form
+msgid "Charges on Return"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#. odoo-python
+#: code:addons/myndaris_vehicle_rental/wizard/rental_register_export.py:0
+msgid "Chassis Number"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#. odoo-python
+#: code:addons/myndaris_vehicle_rental/models/rental_booking.py:0
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.rental_booking_view_form
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.rental_booking_view_form_check_out
+msgid "Check Out"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.rental_booking_view_form
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.report_rental_return_document
+msgid "Check-out"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.rental_booking_view_form
+msgid "Check-out and Return"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:myndaris.rental.extra,name:myndaris_vehicle_rental.rental_extra_child_seat
+msgid "Child seat"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.rental_booking_view_form
+msgid "Child seat, additional driver..."
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model_terms:ir.actions.act_window,help:myndaris_vehicle_rental.rental_extra_action
+msgid ""
+"Child seats, additional drivers, snow chains, delivery at the airport... "
+"with a price per day or per rental."
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.rental_booking_view_form
+msgid "Choose a rate..."
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model_terms:ir.actions.act_window,help:myndaris_vehicle_rental.rental_booking_action
+msgid ""
+"Choose the dates, a free vehicle and the customer: the price is calculated "
+"with your rates. Then add the drivers, hand over the vehicle with photos and"
+" let the customer sign on the screen."
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#. odoo-python
+#: code:addons/myndaris_vehicle_rental/models/rental_booking.py:0
+msgid ""
+"Choose the rate of %s before you confirm it: the price, the kilometres and "
+"the deposit depend on it."
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:myndaris.rental.season,name:myndaris_vehicle_rental.rental_season_christmas
+msgid "Christmas"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.rental_booking_view_form
+msgid "Class"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.rental_booking_view_form_check_in
+msgid "Cleaning, objects left inside..."
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.rental_booking_view_form
+msgid "Cleaning, traffic fine..."
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#. odoo-javascript
+#: code:addons/myndaris_vehicle_rental/static/src/planning/rental_planning.xml:0
+msgid "Click on a free day, or drag over several, to book."
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.rental_booking_view_form_check_in
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.rental_booking_view_form_check_out
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.rental_booking_view_form_deposit
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.rental_booking_view_form_sign
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.rental_register_export_view_form
+msgid "Close"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#. odoo-python
+#: code:addons/myndaris_vehicle_rental/wizard/rental_register_export.py:0
+msgid "Colour"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields.selection,name:myndaris_vehicle_rental.selection__myndaris_rental_communication__state__done
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.rental_communication_view_search
+msgid "Communicated"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_communication__done_at
+msgid "Communicated on"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.actions.act_window,name:myndaris_vehicle_rental.rental_communication_action
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_booking__communication_ids
+#: model:ir.ui.menu,name:myndaris_vehicle_rental.menu_rental_communications
+msgid "Communications"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model,name:myndaris_vehicle_rental.model_res_company
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_register_export__company_ids
+msgid "Companies"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_block__company_id
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_booking__company_id
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_charge__company_id
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_communication__company_id
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_damage__company_id
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_extra__company_id
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_location__company_id
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_person__company_id
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_rate__company_id
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_season__company_id
+msgid "Company"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.report_rental_contract_document
+msgid "Condition of the vehicle on check-out"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_booking__terms
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.rental_booking_view_form
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.rental_booking_view_form_sign
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.report_rental_contract_document
+msgid "Conditions"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.res_config_settings_view_form
+msgid "Conditions of the contract"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model,name:myndaris_vehicle_rental.model_res_config_settings
+msgid "Config Settings"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.ui.menu,name:myndaris_vehicle_rental.menu_rental_config
+msgid "Configuration"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.rental_booking_view_form_deposit
+msgid "Confirm"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.rental_booking_view_form
+msgid "Confirm Booking"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.rental_booking_view_form_check_in
+msgid "Confirm Return"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model_terms:ir.actions.act_window,help:myndaris_vehicle_rental.rental_booking_action_report
+msgid ""
+"Confirm some rentals to see the income, the days and the distance of each "
+"vehicle and rate."
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_person__partner_id
+msgid "Contact"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.rental_booking_view_form
+msgid "Contract"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#. odoo-python
+#: code:addons/myndaris_vehicle_rental/models/rental_booking.py:0
+msgid "Contract %s"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#. odoo-python
+#: code:addons/myndaris_vehicle_rental/models/rental_booking.py:0
+msgid "Contract %s.pdf"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.rental_booking_view_search
+msgid "Contract Not Signed"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#. odoo-python
+#: code:addons/myndaris_vehicle_rental/wizard/rental_register_export.py:0
+msgid "Contract Number"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#. odoo-python
+#: code:addons/myndaris_vehicle_rental/wizard/rental_register_export.py:0
+msgid "Contract Place"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.rental_booking_view_form
+msgid "Correct their data"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_location__country_id
+msgid "Country"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#. odoo-python
+#: code:addons/myndaris_vehicle_rental/wizard/rental_register_export.py:0
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_person__country_id
+msgid "Country of Residence"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields.selection,name:myndaris_vehicle_rental.selection__myndaris_rental_damage__kind__crack
+msgid "Crack or break"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.rental_booking_view_form
+msgid "Create Invoice"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model_terms:ir.actions.act_window,help:myndaris_vehicle_rental.rental_location_action
+msgid "Create a location"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model_terms:ir.actions.act_window,help:myndaris_vehicle_rental.rental_rate_action
+msgid "Create a rate"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model_terms:ir.actions.act_window,help:myndaris_vehicle_rental.rental_season_action
+msgid "Create a season"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model_terms:ir.actions.act_window,help:myndaris_vehicle_rental.rental_extra_action
+msgid "Create an extra"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model_terms:ir.actions.act_window,help:myndaris_vehicle_rental.rental_booking_action
+msgid "Create your first rental"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_block__create_uid
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_booking__create_uid
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_charge__create_uid
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_communication__create_uid
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_damage__create_uid
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_extra__create_uid
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_location__create_uid
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_person__create_uid
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_rate__create_uid
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_register_export__create_uid
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_season__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_block__create_date
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_booking__create_date
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_charge__create_date
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_communication__create_date
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_damage__create_date
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_extra__create_date
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_location__create_date
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_person__create_date
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_rate__create_date
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_register_export__create_date
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_season__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_booking__currency_id
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_charge__currency_id
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_damage__currency_id
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_extra__currency_id
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_rate__currency_id
+msgid "Currency"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#. odoo-python
+#: code:addons/myndaris_vehicle_rental/models/rental_booking.py:0
+#: code:addons/myndaris_vehicle_rental/wizard/rental_register_export.py:0
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_booking__partner_id
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_communication__partner_id
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.rental_booking_view_search
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.report_rental_contract_document
+msgid "Customer"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields.selection,name:myndaris_vehicle_rental.selection__myndaris_rental_person__role__renter
+msgid "Customer who does not drive"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_booking__signature
+msgid "Customer's Signature"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.report_rental_contract_document
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.report_rental_return_document
+msgid "Customer:"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields.selection,name:myndaris_vehicle_rental.selection__myndaris_rental_person__document_type__dni
+msgid "DNI (Spanish identity card)"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_charge__damage_id
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_damage__kind
+#: model:ir.model.fields.selection,name:myndaris_vehicle_rental.selection__myndaris_rental_charge__kind__damage
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.rental_damage_view_search
+msgid "Damage"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:product.template,name:myndaris_vehicle_rental.product_damage_product_template
+msgid "Damage to a rented vehicle"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#. odoo-python
+#: code:addons/myndaris_vehicle_rental/models/rental_booking.py:0
+msgid "Damage: %s"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.actions.act_window,name:myndaris_vehicle_rental.rental_damage_action
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_fleet_vehicle__myndaris_rental_damage_ids
+#: model:ir.ui.menu,name:myndaris_vehicle_rental.menu_rental_damages
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.fleet_vehicle_view_form_rental
+msgid "Damages"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_booking__damage_out_ids
+msgid "Damages Found on Check-out"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.rental_booking_view_form_check_in
+msgid "Damages That It Already Had"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.rental_booking_view_form_sign
+msgid "Damages That the Vehicle Already Has"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.rental_booking_view_form
+msgid "Damages before the Rental"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_communication__event_at
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_damage__date
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.rental_communication_view_search
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.report_rental_return_document
+msgid "Date"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#. odoo-python
+#: code:addons/myndaris_vehicle_rental/wizard/rental_register_export.py:0
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_person__birth_date
+msgid "Date of Birth"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.report_rental_contract_document
+msgid "Date of birth"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#. odoo-javascript
+#: code:addons/myndaris_vehicle_rental/static/src/planning/rental_planning.xml:0
+msgid "Dates"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_booking__days
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_charge__days
+msgid "Days"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_extra__max_days
+msgid "Days Charged at Most"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields,help:myndaris_vehicle_rental.field_myndaris_rental_booking__days
+msgid ""
+"Days of 24 hours that are charged. The grace minutes of the settings do not "
+"start another day."
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields,help:myndaris_vehicle_rental.field_myndaris_rental_charge__days
+msgid "Days that are charged. It is 1 for the prices per rental."
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_communication__due_at
+msgid "Deadline"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields.selection,name:myndaris_vehicle_rental.selection__myndaris_rental_communication__state__urgent
+msgid "Deadline close"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields.selection,name:myndaris_vehicle_rental.selection__myndaris_rental_charge__kind__late
+msgid "Delay"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields,help:myndaris_vehicle_rental.field_res_company__myndaris_rental_grace
+#: model:ir.model.fields,help:myndaris_vehicle_rental.field_res_config_settings__myndaris_rental_grace
+msgid ""
+"Delay that is not charged when the vehicle comes back. It also decides when "
+"another day starts to count."
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.res_config_settings_view_form
+msgid ""
+"Delay that is not charged. It also decides when another day starts to count."
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#. odoo-python
+#: code:addons/myndaris_vehicle_rental/models/rental_booking.py:0
+msgid "Delay: %s hour(s)"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#. odoo-javascript
+#: code:addons/myndaris_vehicle_rental/static/src/photos/rental_photos_field.xml:0
+msgid "Delete the photo"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:myndaris.rental.extra,name:myndaris_vehicle_rental.rental_extra_delivery
+msgid "Delivery to another address"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields.selection,name:myndaris_vehicle_rental.selection__myndaris_rental_damage__kind__dent
+msgid "Dent"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_booking__deposit_amount
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_rate__deposit
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.rental_booking_view_form
+msgid "Deposit"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.rental_booking_view_search
+msgid "Deposit Held"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_booking__deposit_held_on
+msgid "Deposit Held on"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_booking__deposit_method
+msgid "Deposit Method"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.rental_booking_view_form
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.rental_booking_view_form_check_out
+msgid "Deposit Received"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_booking__deposit_returned_on
+msgid "Deposit Returned on"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_booking__deposit_state
+msgid "Deposit Status"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.rental_booking_view_form
+msgid "Deposit and Payment"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_booking__rate_deposit
+msgid "Deposit of the Rate"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_booking__deposit_returned
+msgid "Deposit to Return"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#. odoo-python
+#: code:addons/myndaris_vehicle_rental/models/rental_planning.py:0
+msgid "Deposits to return"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_charge__name
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.rental_price_block
+msgid "Description"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_damage__description
+msgid "Details"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_account_move__display_name
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_fleet_vehicle__display_name
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_block__display_name
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_booking__display_name
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_charge__display_name
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_communication__display_name
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_damage__display_name
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_extra__display_name
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_location__display_name
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_person__display_name
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_rate__display_name
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_register_export__display_name
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_season__display_name
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_res_company__display_name
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_res_config_settings__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.rental_rate_view_form
+msgid "Distance"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_booking__km_driven
+msgid "Distance Driven"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.rental_booking_view_form
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.rental_booking_view_form_check_in
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.rental_booking_view_form_sign
+msgid "Distance Included"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#. odoo-python
+#: code:addons/myndaris_vehicle_rental/models/rental_booking.py:0
+msgid ""
+"Do not store the full number of a card. Write only its type and the last "
+"four digits, for example: Visa 1234."
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.rental_booking_view_form
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.rental_person_view_list
+msgid "Document"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#. odoo-python
+#: code:addons/myndaris_vehicle_rental/wizard/rental_register_export.py:0
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_person__document_number
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.rental_person_view_search
+msgid "Document Number"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#. odoo-python
+#: code:addons/myndaris_vehicle_rental/wizard/rental_register_export.py:0
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_person__document_type
+msgid "Document Type"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.rental_booking_view_form
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.rental_booking_view_form_check_out
+msgid "Documents, spare wheel, objects inside..."
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.rental_register_export_view_form
+msgid "Download CSV"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.report_rental_return_document
+msgid "Driven:"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.rental_person_view_form
+msgid "Driver"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#. odoo-python
+#: code:addons/myndaris_vehicle_rental/models/rental_booking.py:0
+#: model:ir.actions.act_window,name:myndaris_vehicle_rental.rental_person_action
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_booking__person_ids
+#: model:ir.ui.menu,name:myndaris_vehicle_rental.menu_rental_people
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.rental_booking_view_form
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.rental_rate_view_form
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.report_rental_contract_document
+msgid "Drivers"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:res.groups,name:myndaris_vehicle_rental.group_identity
+msgid "Drivers, contracts and register"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.rental_person_view_form
+msgid "Driving Licence"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.report_rental_contract_document
+msgid "Driving licence"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#. odoo-python
+#: code:addons/myndaris_vehicle_rental/wizard/rental_register_export.py:0
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_booking__partner_email
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_person__email
+msgid "Email"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.rental_booking_view_form
+msgid "Email the Signed Contract"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields.selection,name:myndaris_vehicle_rental.selection__myndaris_rental_booking__fuel_in__0
+#: model:ir.model.fields.selection,name:myndaris_vehicle_rental.selection__myndaris_rental_booking__fuel_out__0
+msgid "Empty"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.rental_booking_view_search
+msgid "Enquiries"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#. odoo-javascript
+#: code:addons/myndaris_vehicle_rental/static/src/planning/rental_planning.js:0
+#: model:ir.model.fields.selection,name:myndaris_vehicle_rental.selection__myndaris_rental_booking__state__draft
+msgid "Enquiry"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_season__every_year
+msgid "Every Year"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.ui.menu,name:myndaris_vehicle_rental.menu_rental_export
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.rental_communication_view_list
+msgid "Export CSV"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model,name:myndaris_vehicle_rental.model_myndaris_rental_register_export
+msgid "Export of the Spanish Rental Register"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.actions.act_window,name:myndaris_vehicle_rental.rental_register_export_action
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.rental_register_export_view_form
+msgid "Export the Register"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_charge__extended_id
+msgid "Extended Extra"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields.selection,name:myndaris_vehicle_rental.selection__myndaris_rental_charge__kind__extension
+msgid "Extension"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#. odoo-python
+#: code:addons/myndaris_vehicle_rental/models/rental_booking.py:0
+msgid "Extension of %(extra)s: %(days)s day(s) more"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#. odoo-python
+#: code:addons/myndaris_vehicle_rental/models/rental_booking.py:0
+msgid "Extension: %(days)s day(s) more, until %(date)s"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_charge__extra_id
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_extra__name
+#: model:ir.model.fields.selection,name:myndaris_vehicle_rental.selection__myndaris_rental_charge__kind__extra
+msgid "Extra"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#. odoo-python
+#: code:addons/myndaris_vehicle_rental/models/rental_booking.py:0
+msgid "Extra distance: %(extra)s over the %(included)s included"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields.selection,name:myndaris_vehicle_rental.selection__myndaris_rental_charge__kind__km
+#: model:product.template,name:myndaris_vehicle_rental.product_km_product_template
+msgid "Extra kilometres"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.actions.act_window,name:myndaris_vehicle_rental.rental_extra_action
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_booking__extra_ids
+#: model:ir.ui.menu,name:myndaris_vehicle_rental.menu_rental_extras
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.rental_booking_view_form
+msgid "Extras"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:myndaris.rental.rate,name:myndaris_vehicle_rental.rental_rate_family_car
+msgid "Family car"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields.selection,name:myndaris_vehicle_rental.selection__myndaris_rental_person__sex__female
+msgid "Female"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_person__first_name
+msgid "First Name"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#. odoo-python
+#: code:addons/myndaris_vehicle_rental/wizard/rental_register_export.py:0
+msgid "First Name or Company"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#. odoo-python
+#: code:addons/myndaris_vehicle_rental/wizard/rental_register_export.py:0
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_person__surname1
+msgid "First Surname"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_booking__message_follower_ids
+msgid "Followers"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_booking__message_partner_ids
+msgid "Followers (Partners)"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields,help:myndaris_vehicle_rental.field_myndaris_rental_booking__activity_type_icon
+msgid "Font awesome icon e.g. fa-tasks"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_fleet_vehicle__myndaris_rental_ok
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.fleet_vehicle_view_search_rental
+msgid "For Rent"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model_terms:ir.actions.act_window,help:myndaris_vehicle_rental.rental_communication_action
+msgid ""
+"For companies in Spain. Each booking, each start of a rental and each "
+"cancellation is listed here with its 24-hour deadline (Royal Decree "
+"933/2021). This app does not send anything to the authority: make the "
+"communication yourself and mark it as done."
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields,help:myndaris_vehicle_rental.field_myndaris_rental_rate__price_week
+msgid "For each 7 days. With 0, the weeks are charged by days."
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields,help:myndaris_vehicle_rental.field_myndaris_rental_person__licence_class
+msgid "For example B, A2 or C1."
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields,help:myndaris_vehicle_rental.field_myndaris_rental_extra__max_days
+msgid ""
+"For example, with 10 a child seat is never charged for more than 10 days. "
+"With 0, there is no limit."
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields,help:myndaris_vehicle_rental.field_myndaris_rental_block__reason
+msgid "For example: workshop, inspection, sold."
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.report_rental_contract_document
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.report_rental_return_document
+msgid "For the rental company:"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_damage__found
+msgid "Found"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields.selection,name:myndaris_vehicle_rental.selection__fleet_vehicle__myndaris_rental_status__free
+msgid "Free"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#. odoo-python
+#: code:addons/myndaris_vehicle_rental/models/rental_planning.py:0
+msgid "Free now"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.rental_booking_view_form
+msgid "Free vehicles on those dates..."
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_block__date_start
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_register_export__date_from
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_season__date_from
+msgid "From"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields.selection,name:myndaris_vehicle_rental.selection__myndaris_rental_damage__position__front
+msgid "Front"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields.selection,name:myndaris_vehicle_rental.selection__myndaris_rental_damage__position__front_left
+msgid "Front left"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields.selection,name:myndaris_vehicle_rental.selection__myndaris_rental_damage__position__front_right
+msgid "Front right"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields.selection,name:myndaris_vehicle_rental.selection__myndaris_rental_charge__kind__fuel
+msgid "Fuel"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.rental_booking_view_form_check_in
+msgid "Fuel on Check-out"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.rental_booking_view_form
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.rental_booking_view_form_check_in
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.rental_booking_view_form_check_out
+msgid "Fuel or Battery"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_booking__fuel_out
+msgid "Fuel or Battery on Check-out"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_booking__fuel_in
+msgid "Fuel or Battery on Return"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.report_rental_return_document
+msgid "Fuel or battery"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:product.template,name:myndaris_vehicle_rental.product_fuel_product_template
+msgid "Fuel or battery charge"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#. odoo-python
+#: code:addons/myndaris_vehicle_rental/models/rental_booking.py:0
+msgid "Fuel or battery: from %(before)s to %(after)s"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields.selection,name:myndaris_vehicle_rental.selection__myndaris_rental_booking__fuel_in__8
+#: model:ir.model.fields.selection,name:myndaris_vehicle_rental.selection__myndaris_rental_booking__fuel_out__8
+msgid "Full"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_person__name
+msgid "Full Name"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#. odoo-python
+#: code:addons/myndaris_vehicle_rental/wizard/rental_register_export.py:0
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_fleet_vehicle__myndaris_rental_gps
+msgid "GPS Device"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:myndaris.rental.extra,name:myndaris_vehicle_rental.rental_extra_gps
+msgid "GPS navigator"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.rental_booking_view_form
+msgid ""
+"Go back to the previous step? The date and the automatic charges of this "
+"step are deleted."
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#. odoo-javascript
+#: code:addons/myndaris_vehicle_rental/static/src/planning/rental_planning.xml:0
+msgid "Go to the Vehicles"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_res_company__myndaris_rental_grace
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_res_config_settings__myndaris_rental_grace
+msgid "Grace Minutes"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.res_config_settings_view_form
+msgid "Grace period"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.rental_booking_view_form_check_out
+msgid "Hand Over"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.rental_booking_view_form_check_out
+msgid "Hand Over and Sign"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_booking__date_out
+msgid "Handed over on"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_booking__has_message
+msgid "Has Message"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields.selection,name:myndaris_vehicle_rental.selection__myndaris_rental_booking__deposit_state__held
+msgid "Held"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields.selection,name:myndaris_vehicle_rental.selection__myndaris_rental_booking__deposit_method__card
+msgid "Hold on a card"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_res_company__myndaris_rental_warning_hours
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_res_config_settings__myndaris_rental_warning_hours
+msgid "Hours of Notice"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_account_move__id
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_fleet_vehicle__id
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_block__id
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_booking__id
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_charge__id
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_communication__id
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_damage__id
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_extra__id
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_location__id
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_person__id
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_rate__id
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_register_export__id
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_season__id
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_res_company__id
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_res_config_settings__id
+msgid "ID"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_booking__activity_exception_icon
+msgid "Icon"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields,help:myndaris_vehicle_rental.field_myndaris_rental_booking__activity_exception_icon
+msgid "Icon to indicate an exception activity."
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#. odoo-python
+#: code:addons/myndaris_vehicle_rental/models/rental_person.py:0
+msgid "Identity card"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.report_rental_contract_document
+msgid "Identity document"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields,help:myndaris_vehicle_rental.field_myndaris_rental_booking__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields,help:myndaris_vehicle_rental.field_myndaris_rental_booking__message_has_error
+#: model:ir.model.fields,help:myndaris_vehicle_rental.field_myndaris_rental_booking__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields,help:myndaris_vehicle_rental.field_myndaris_rental_person__role
+msgid ""
+"If the customer is a person who does not drive, add them too: the register "
+"needs their data. If it is a company, its data comes from the contact."
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.rental_person_view_form
+msgid "If they have rented before, the rest is filled in"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.standard_terms
+msgid ""
+"In case of accident, theft or breakdown, call us at once, do not admit any "
+"fault and, if there are other vehicles or injured people, fill in the "
+"accident report or call the police."
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields.selection,name:myndaris_vehicle_rental.selection__myndaris_rental_damage__found__other
+msgid "In the garage"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields.selection,name:myndaris_vehicle_rental.selection__myndaris_rental_damage__position__interior
+msgid "Interior"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_charge__invoice_id
+msgid "Invoice"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.actions.act_window,name:myndaris_vehicle_rental.rental_product_action
+#: model:ir.ui.menu,name:myndaris_vehicle_rental.menu_rental_products
+msgid "Invoice Products"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_booking__rental_invoice_id
+msgid "Invoice of the Rental"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_charge__is_invoiced
+msgid "Invoiced"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#. odoo-python
+#: code:addons/myndaris_vehicle_rental/models/rental_booking.py:0
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_booking__invoice_ids
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.rental_booking_view_form
+msgid "Invoices"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.rental_rate_view_form
+msgid "Invoicing"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_booking__message_is_follower
+msgid "Is Follower"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.rental_register_export_view_form
+msgid ""
+"It contains identity data: save it in a safe place and delete it when you no"
+" longer need it."
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields,help:myndaris_vehicle_rental.field_myndaris_rental_extra__product_id
+#: model:ir.model.fields,help:myndaris_vehicle_rental.field_myndaris_rental_rate__product_id
+msgid "Its taxes and its income account are used on the invoices."
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model,name:myndaris_vehicle_rental.model_account_move
+msgid "Journal Entry"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.res_config_settings_view_form
+msgid "Keep the data of the drivers"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#. odoo-python
+#: code:addons/myndaris_vehicle_rental/models/res_company.py:0
+msgid "Keep the personal data for at least one year."
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields.selection,name:myndaris_vehicle_rental.selection__myndaris_rental_booking__deposit_state__kept
+msgid "Kept"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields,help:myndaris_vehicle_rental.field_myndaris_rental_rate__km_day
+msgid ""
+"Kilometres (or miles) included for each day. With 0, they are unlimited."
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_booking__km_included
+msgid "Kilometres Included"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_rate__km_day
+msgid "Kilometres per Day"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_booking__known_damage_ids
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.rental_booking_view_form_check_out
+msgid "Known Damages"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#. odoo-python
+#: code:addons/myndaris_vehicle_rental/wizard/rental_register_export.py:0
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_person__phone
+msgid "Landline"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_booking__last_odometer
+msgid "Last Known Odometer"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_block__write_uid
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_booking__write_uid
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_charge__write_uid
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_communication__write_uid
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_damage__write_uid
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_extra__write_uid
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_location__write_uid
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_person__write_uid
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_rate__write_uid
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_register_export__write_uid
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_season__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_block__write_date
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_booking__write_date
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_charge__write_date
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_communication__write_date
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_damage__write_date
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_extra__write_date
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_location__write_date
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_person__write_date
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_rate__write_date
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_register_export__write_date
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_season__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#. odoo-javascript
+#. odoo-python
+#: code:addons/myndaris_vehicle_rental/models/rental_planning.py:0
+#: code:addons/myndaris_vehicle_rental/static/src/planning/rental_planning.js:0
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_booking__is_late
+#: model:ir.model.fields.selection,name:myndaris_vehicle_rental.selection__fleet_vehicle__myndaris_rental_status__late
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.rental_booking_view_form
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.rental_booking_view_kanban
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.rental_booking_view_search
+msgid "Late"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:product.template,name:myndaris_vehicle_rental.product_late_product_template
+msgid "Late return"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_booking__charge_ids
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.rental_booking_view_form
+msgid "Later Charges"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields,help:myndaris_vehicle_rental.field_myndaris_rental_extra__company_id
+msgid "Leave it empty to share the extra between all the companies."
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields,help:myndaris_vehicle_rental.field_myndaris_rental_location__company_id
+msgid "Leave it empty to share the location between all the companies."
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields,help:myndaris_vehicle_rental.field_myndaris_rental_rate__company_id
+msgid "Leave it empty to share the rate between all the companies."
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields,help:myndaris_vehicle_rental.field_myndaris_rental_season__company_id
+msgid "Leave it empty to share the season between all the companies."
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields,help:myndaris_vehicle_rental.field_myndaris_rental_season__rate_ids
+msgid "Leave it empty to use the season with all the rates."
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields.selection,name:myndaris_vehicle_rental.selection__myndaris_rental_damage__position__left
+msgid "Left side"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#. odoo-python
+#: code:addons/myndaris_vehicle_rental/wizard/rental_register_export.py:0
+msgid "Lessor"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#. odoo-python
+#: code:addons/myndaris_vehicle_rental/wizard/rental_register_export.py:0
+msgid "Lessor Address"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#. odoo-python
+#: code:addons/myndaris_vehicle_rental/wizard/rental_register_export.py:0
+msgid "Lessor Country"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#. odoo-python
+#: code:addons/myndaris_vehicle_rental/wizard/rental_register_export.py:0
+msgid "Lessor Email"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#. odoo-python
+#: code:addons/myndaris_vehicle_rental/wizard/rental_register_export.py:0
+msgid "Lessor Phone"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#. odoo-python
+#: code:addons/myndaris_vehicle_rental/wizard/rental_register_export.py:0
+msgid "Lessor Province"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#. odoo-python
+#: code:addons/myndaris_vehicle_rental/wizard/rental_register_export.py:0
+msgid "Lessor Tax ID"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#. odoo-python
+#: code:addons/myndaris_vehicle_rental/wizard/rental_register_export.py:0
+msgid "Lessor Town"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#. odoo-python
+#: code:addons/myndaris_vehicle_rental/wizard/rental_register_export.py:0
+msgid "Lessor Website"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.rental_booking_view_form
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.rental_person_view_list
+msgid "Licence"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#. odoo-python
+#: code:addons/myndaris_vehicle_rental/wizard/rental_register_export.py:0
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_person__licence_class
+msgid "Licence Class"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_person__licence_country_id
+msgid "Licence Country"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_person__licence_date
+msgid "Licence Issued on"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#. odoo-python
+#: code:addons/myndaris_vehicle_rental/wizard/rental_register_export.py:0
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_person__licence_number
+msgid "Licence Number"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#. odoo-python
+#: code:addons/myndaris_vehicle_rental/wizard/rental_register_export.py:0
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_person__licence_support
+msgid "Licence Support Number"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#. odoo-python
+#: code:addons/myndaris_vehicle_rental/wizard/rental_register_export.py:0
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_person__licence_expiry
+msgid "Licence Valid until"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#. odoo-python
+#: code:addons/myndaris_vehicle_rental/wizard/rental_register_export.py:0
+msgid "License Plate"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.res_config_settings_view_form
+msgid ""
+"Lists what has to be communicated to the authority within 24 hours and "
+"exports the data. This app does not send anything: you make the "
+"communication."
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_location__name
+msgid "Location"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.actions.act_window,name:myndaris_vehicle_rental.rental_location_action
+#: model:ir.ui.menu,name:myndaris_vehicle_rental.menu_rental_locations
+msgid "Locations"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.rental_booking_view_form
+msgid "MM/YYYY"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#. odoo-python
+#: code:addons/myndaris_vehicle_rental/wizard/rental_register_export.py:0
+#: model:ir.model.fields.selection,name:myndaris_vehicle_rental.selection__myndaris_rental_person__role__main
+msgid "Main driver"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:myndaris.rental.location,name:myndaris_vehicle_rental.rental_location_office
+msgid "Main office"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#. odoo-python
+#: code:addons/myndaris_vehicle_rental/wizard/rental_register_export.py:0
+msgid "Make"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.fleet_vehicle_view_form_rental
+msgid "Make and model"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.rental_booking_view_form
+msgid "Make the Copy"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields.selection,name:myndaris_vehicle_rental.selection__myndaris_rental_person__sex__male
+msgid "Male"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:res.groups,name:myndaris_vehicle_rental.group_manager
+msgid "Manager"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:res.groups,comment:myndaris_vehicle_rental.group_user
+msgid ""
+"Manages the bookings, the check-outs, the returns and the deposits. Does not"
+" see the identity data of the drivers, the contracts or the register."
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.rental_booking_view_form
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.rental_communication_view_list
+msgid "Mark as Communicated"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#. odoo-javascript
+#: code:addons/myndaris_vehicle_rental/static/src/planning/rental_planning.xml:0
+msgid ""
+"Mark the vehicles that you rent and give them a rate: each one gets its line"
+" here."
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_communication__done_uid
+msgid "Marked by"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_booking__message_has_error
+msgid "Message Delivery error"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_booking__message_ids
+msgid "Messages"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_rate__min_age
+msgid "Minimum Age"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_rate__min_licence_years
+msgid "Minimum Years of Licence"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.res_config_settings_view_form
+msgid "Minutes"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_res_company__myndaris_rental_turnaround
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_res_config_settings__myndaris_rental_turnaround
+msgid "Minutes between Rentals"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_communication__register_missing
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_person__register_missing
+msgid "Missing Data"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_booking__register_missing
+msgid "Missing Data for the Register"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields.selection,name:myndaris_vehicle_rental.selection__myndaris_rental_damage__kind__missing
+msgid "Missing part"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#. odoo-python
+#: code:addons/myndaris_vehicle_rental/wizard/rental_register_export.py:0
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_person__mobile
+msgid "Mobile"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#. odoo-python
+#: code:addons/myndaris_vehicle_rental/models/rental_person.py:0
+msgid "Mobile or Email"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields.selection,name:myndaris_vehicle_rental.selection__myndaris_rental_booking__payment_type__mobile
+msgid "Mobile payment"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#. odoo-python
+#: code:addons/myndaris_vehicle_rental/wizard/rental_register_export.py:0
+msgid "Model"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#. odoo-javascript
+#: code:addons/myndaris_vehicle_rental/static/src/planning/rental_planning.js:0
+msgid "Month"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields.selection,name:myndaris_vehicle_rental.selection__fleet_vehicle__myndaris_rental_type__motorbike
+#: model:myndaris.rental.rate,name:myndaris_vehicle_rental.rental_rate_motorbike
+msgid "Motorbike"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields.selection,name:myndaris_vehicle_rental.selection__fleet_vehicle__myndaris_rental_type__motorhome
+#: model:myndaris.rental.rate,name:myndaris_vehicle_rental.rental_rate_motorhome
+msgid "Motorhome"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_booking__my_activity_date_deadline
+msgid "My Activity Deadline"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.report_rental_contract_document
+msgid "Name"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.rental_booking_view_form_sign
+msgid "Name of the person who signs"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#. odoo-python
+#: code:addons/myndaris_vehicle_rental/wizard/rental_register_export.py:0
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_person__nationality_id
+msgid "Nationality"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_booking__damage_in_ids
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.rental_booking_view_form
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.rental_booking_view_form_check_in
+msgid "New Damages"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#. odoo-javascript
+#: code:addons/myndaris_vehicle_rental/static/src/planning/rental_planning.xml:0
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.fleet_vehicle_view_form_rental
+msgid "New Rental"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.report_rental_return_document
+msgid "New damages"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#. odoo-javascript
+#: code:addons/myndaris_vehicle_rental/static/src/planning/rental_planning.xml:0
+msgid "New rental of this vehicle"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_booking__activity_date_deadline
+msgid "Next Activity Deadline"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_booking__activity_summary
+msgid "Next Activity Summary"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_booking__activity_type_id
+msgid "Next Activity Type"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#. odoo-javascript
+#: code:addons/myndaris_vehicle_rental/static/src/planning/rental_planning.xml:0
+msgid "Next dates"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#. odoo-python
+#: code:addons/myndaris_vehicle_rental/wizard/rental_register_export.py:0
+msgid "No"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model_terms:ir.actions.act_window,help:myndaris_vehicle_rental.rental_damage_action
+msgid "No damages to repair"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model_terms:ir.actions.act_window,help:myndaris_vehicle_rental.rental_person_action
+msgid "No drivers yet"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#. odoo-python
+#: code:addons/myndaris_vehicle_rental/models/rental_booking.py:0
+msgid "No extra charges."
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.rental_booking_view_form
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.report_rental_contract_document
+msgid "No known damages."
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#. odoo-javascript
+#: code:addons/myndaris_vehicle_rental/static/src/photos/rental_photos_field.xml:0
+msgid "No photos"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#. odoo-javascript
+#: code:addons/myndaris_vehicle_rental/static/src/planning/rental_planning.xml:0
+msgid "No vehicle matches the filters."
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.report_rental_return_document
+msgid "None."
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.rental_damage_view_search
+msgid "Not Repaired"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.fleet_vehicle_view_search_rental
+msgid "Not for Rent"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.rental_booking_view_form
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.rental_booking_view_form_check_in
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.rental_booking_view_form_check_out
+msgid "Notes"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_booking__notes_out
+msgid "Notes on Check-out"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_booking__notes_in
+msgid "Notes on Return"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model_terms:ir.actions.act_window,help:myndaris_vehicle_rental.rental_communication_action
+msgid "Nothing to communicate"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_booking__message_needaction_counter
+msgid "Number of Actions"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_booking__driver_count
+msgid "Number of Drivers"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_booking__invoice_count
+msgid "Number of Invoices"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_fleet_vehicle__myndaris_rental_count
+msgid "Number of Rentals"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_rate__vehicle_count
+msgid "Number of Vehicles"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#. odoo-javascript
+#: code:addons/myndaris_vehicle_rental/static/src/planning/rental_planning.xml:0
+msgid "Number of days"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_booking__message_has_error_counter
+msgid "Number of errors"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields,help:myndaris_vehicle_rental.field_myndaris_rental_booking__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields,help:myndaris_vehicle_rental.field_myndaris_rental_booking__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields,help:myndaris_vehicle_rental.field_myndaris_rental_person__licence_support
+msgid "Number of the card itself, different from the number of the licence."
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields,help:myndaris_vehicle_rental.field_fleet_vehicle__myndaris_rental_gps
+msgid "Number of the locator of the vehicle, if it has one."
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields,help:myndaris_vehicle_rental.field_myndaris_rental_communication__reference
+msgid "Number that the authority gave to the communication, if any."
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.rental_booking_view_form
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.rental_booking_view_form_check_in
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.rental_booking_view_form_check_out
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.report_rental_return_document
+msgid "Odometer"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_booking__odometer_unit
+msgid "Odometer Unit"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields,help:myndaris_vehicle_rental.field_myndaris_rental_booking__last_odometer
+msgid "Odometer measure of the vehicle at the moment of this log"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#. odoo-python
+#: code:addons/myndaris_vehicle_rental/wizard/rental_register_export.py:0
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_booking__odometer_out
+msgid "Odometer on Check-out"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#. odoo-python
+#: code:addons/myndaris_vehicle_rental/wizard/rental_register_export.py:0
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_booking__odometer_in
+msgid "Odometer on Return"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.rental_booking_view_form_check_in
+msgid "On Check-out"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields.selection,name:myndaris_vehicle_rental.selection__myndaris_rental_booking__state__out
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.rental_booking_view_search
+msgid "On Rent"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields.selection,name:myndaris_vehicle_rental.selection__myndaris_rental_damage__found__out
+msgid "On check-out"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#. odoo-python
+#: code:addons/myndaris_vehicle_rental/wizard/rental_register_export.py:0
+msgid "On paper"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#. odoo-javascript
+#: code:addons/myndaris_vehicle_rental/static/src/planning/rental_planning.js:0
+#: model:ir.model.fields.selection,name:myndaris_vehicle_rental.selection__fleet_vehicle__myndaris_rental_status__out
+msgid "On rent"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields.selection,name:myndaris_vehicle_rental.selection__myndaris_rental_damage__found__in
+msgid "On return"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#. odoo-python
+#: code:addons/myndaris_vehicle_rental/models/rental_booking.py:0
+msgid "Only enquiries can be deleted. Cancel the rental instead."
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#. odoo-python
+#: code:addons/myndaris_vehicle_rental/models/rental_booking.py:0
+msgid "Only the contracts signed on the screen can be sent."
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.standard_terms
+msgid ""
+"Only the drivers named in this contract may drive the vehicle. They must "
+"have a valid driving licence during the whole rental."
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.rental_communication_view_list
+msgid "Open"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_fleet_vehicle__myndaris_rental_damage_count
+msgid "Open Damages"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields.selection,name:myndaris_vehicle_rental.selection__fleet_vehicle__myndaris_rental_type__other
+#: model:ir.model.fields.selection,name:myndaris_vehicle_rental.selection__myndaris_rental_booking__deposit_method__other
+#: model:ir.model.fields.selection,name:myndaris_vehicle_rental.selection__myndaris_rental_booking__payment_type__other
+#: model:ir.model.fields.selection,name:myndaris_vehicle_rental.selection__myndaris_rental_charge__kind__other
+#: model:ir.model.fields.selection,name:myndaris_vehicle_rental.selection__myndaris_rental_damage__kind__other
+#: model:ir.model.fields.selection,name:myndaris_vehicle_rental.selection__myndaris_rental_damage__position__other
+#: model:ir.model.fields.selection,name:myndaris_vehicle_rental.selection__myndaris_rental_person__sex__other
+msgid "Other"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.rental_booking_view_form_check_out
+msgid "Other Damages Found Now"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields.selection,name:myndaris_vehicle_rental.selection__myndaris_rental_person__document_type__other
+msgid "Other identity card"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.actions.act_window,name:myndaris_vehicle_rental.rental_block_action
+#: model:ir.ui.menu,name:myndaris_vehicle_rental.menu_rental_blocks
+msgid "Out of Service"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#. odoo-javascript
+#: code:addons/myndaris_vehicle_rental/static/src/planning/rental_planning.js:0
+#: model:ir.model.fields.selection,name:myndaris_vehicle_rental.selection__fleet_vehicle__myndaris_rental_status__blocked
+msgid "Out of service"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields.selection,name:myndaris_vehicle_rental.selection__myndaris_rental_communication__state__late
+msgid "Overdue"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#. odoo-python
+#: code:addons/myndaris_vehicle_rental/wizard/rental_register_export.py:0
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_booking__payment_holder
+msgid "Paid by"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields.selection,name:myndaris_vehicle_rental.selection__myndaris_rental_booking__deposit_state__partial
+msgid "Partly returned"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#. odoo-python
+#: code:addons/myndaris_vehicle_rental/models/rental_person.py:0
+#: model:ir.model.fields.selection,name:myndaris_vehicle_rental.selection__myndaris_rental_person__document_type__passport
+msgid "Passport"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#. odoo-python
+#: code:addons/myndaris_vehicle_rental/models/rental_booking.py:0
+msgid "Payment"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#. odoo-python
+#: code:addons/myndaris_vehicle_rental/wizard/rental_register_export.py:0
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_booking__payment_date
+msgid "Payment Date"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#. odoo-python
+#: code:addons/myndaris_vehicle_rental/wizard/rental_register_export.py:0
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_booking__payment_reference
+msgid "Payment Details"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#. odoo-python
+#: code:addons/myndaris_vehicle_rental/wizard/rental_register_export.py:0
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_booking__payment_type
+msgid "Payment Method"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.rental_booking_view_form
+msgid "Payment of the Rental"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields.selection,name:myndaris_vehicle_rental.selection__myndaris_rental_booking__payment_type__platform
+msgid "Payment platform"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.rental_booking_view_search
+msgid "Pending"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields.selection,name:myndaris_vehicle_rental.selection__myndaris_rental_extra__charge_by__day
+msgid "Per day"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields.selection,name:myndaris_vehicle_rental.selection__myndaris_rental_extra__charge_by__rental
+msgid "Per rental"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.rental_person_view_form
+msgid "Person"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields,help:myndaris_vehicle_rental.field_myndaris_rental_booking__partner_id
+#: model:ir.model.fields,help:myndaris_vehicle_rental.field_myndaris_rental_communication__partner_id
+msgid "Person or company that rents the vehicle and receives the invoice."
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.res_config_settings_view_form
+msgid "Personal Data"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_booking__data_deleted_on
+msgid "Personal Data Deleted on"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.standard_terms
+msgid "Personal data:"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_booking__partner_phone
+msgid "Phone"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_damage__photo
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.rental_damage_view_form
+msgid "Photo"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.rental_booking_view_form_check_in
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.rental_booking_view_form_check_out
+msgid "Photos"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_booking__photo_out_ids
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.rental_booking_view_form
+msgid "Photos on Check-out"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_booking__photo_in_ids
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.rental_booking_view_form
+msgid "Photos on Return"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.report_rental_contract_document
+msgid "Photos taken on check-out and kept with this rental:"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#. odoo-python
+#: code:addons/myndaris_vehicle_rental/wizard/rental_register_export.py:0
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_booking__date_start
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_person__date_start
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.rental_booking_view_search
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.rental_person_view_search
+msgid "Pick-up"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#. odoo-python
+#: code:addons/myndaris_vehicle_rental/wizard/rental_register_export.py:0
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_booking__pickup_location_id
+msgid "Pick-up Place"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.rental_register_export_view_form
+msgid "Pick-up from"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.rental_register_export_view_form
+msgid "Pick-up to"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#. odoo-python
+#: code:addons/myndaris_vehicle_rental/models/rental_planning.py:0
+msgid "Pick-ups today"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.actions.client,name:myndaris_vehicle_rental.rental_planning_action
+#: model:ir.ui.menu,name:myndaris_vehicle_rental.menu_rental_planning
+msgid "Planning"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#. odoo-javascript
+#: code:addons/myndaris_vehicle_rental/static/src/planning/rental_planning.xml:0
+msgid "Planning of the vehicles"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#. odoo-javascript
+#: code:addons/myndaris_vehicle_rental/static/src/planning/rental_planning.xml:0
+msgid "Plate or model"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#. odoo-python
+#: code:addons/myndaris_vehicle_rental/wizard/rental_register_export.py:0
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_location__zip
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_person__zip
+msgid "Postal Code"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#. odoo-javascript
+#: code:addons/myndaris_vehicle_rental/static/src/planning/rental_planning.xml:0
+msgid "Previous dates"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_charge__price_unit
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_extra__price
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.rental_booking_view_form
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.rental_booking_view_form_sign
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.rental_rate_view_form
+msgid "Price"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_season__percentage
+msgid "Price Change (%)"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_booking__price_details
+msgid "Price by the Rate"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_booking__price_fuel
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_rate__price_fuel
+msgid "Price per 1/8 of Fuel"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_rate__price_day
+msgid "Price per Day"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_booking__price_km
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_rate__price_km
+msgid "Price per Extra Kilometre"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_booking__price_late_hour
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_rate__price_late_hour
+msgid "Price per Hour Late"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_rate__price_week
+msgid "Price per Week"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.rental_booking_view_form
+msgid "Prices on Return"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.rental_rate_view_form
+msgid ""
+"Prices without taxes, unless the taxes of the product are included in the "
+"price. The rentals that are already signed or handed over keep their price."
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.rental_booking_view_form
+msgid "Print Contract"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.rental_booking_view_form_sign
+msgid ""
+"Print the contract, let the customer sign it and keep that sheet. Continue?"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.res_config_settings_view_form
+msgid ""
+"Printed on the contract. If it is empty, the standard conditions are "
+"printed. Ask a lawyer to check them for your business."
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields,help:myndaris_vehicle_rental.field_res_company__myndaris_rental_terms
+#: model:ir.model.fields,help:myndaris_vehicle_rental.field_res_config_settings__myndaris_rental_terms
+msgid ""
+"Printed on the contract. Leave it empty to print the standard conditions."
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_charge__product_id
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_extra__product_id
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_rate__product_id
+msgid "Product for the Invoice"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_charge__quantity
+msgid "Quantity"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model_terms:ir.actions.act_window,help:myndaris_vehicle_rental.rental_season_action
+msgid ""
+"Raise or lower the price of some dates by a percentage. Each day of a rental"
+" uses its own season."
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#. odoo-javascript
+#: code:addons/myndaris_vehicle_rental/static/src/planning/rental_planning.xml:0
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_booking__rate_id
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_rate__name
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.fleet_vehicle_view_search_rental
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.rental_booking_view_search
+msgid "Rate"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.actions.act_window,name:myndaris_vehicle_rental.rental_rate_action
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_season__rate_ids
+#: model:ir.ui.menu,name:myndaris_vehicle_rental.menu_rental_rates
+msgid "Rates"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields.selection,name:myndaris_vehicle_rental.selection__myndaris_rental_damage__position__rear
+msgid "Rear"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields.selection,name:myndaris_vehicle_rental.selection__myndaris_rental_damage__position__rear_left
+msgid "Rear left"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields.selection,name:myndaris_vehicle_rental.selection__myndaris_rental_damage__position__rear_right
+msgid "Rear right"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_block__reason
+msgid "Reason"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_booking__deposit_note
+msgid "Reason for Keeping It"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:myndaris.rental.extra,name:myndaris_vehicle_rental.rental_extra_cover
+msgid "Reduced excess cover"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_booking__name
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_communication__reference
+msgid "Reference"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.rental_booking_view_search
+msgid "Reference, Customer or Plate"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.res_config_settings_view_form
+msgid "Register for Spain (Royal Decree 933/2021)"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_charge__booking_id
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_communication__booking_id
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_damage__booking_id
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_person__booking_id
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.fleet_vehicle_view_form
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.fleet_vehicle_view_form_rental
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.rental_booking_view_form
+msgid "Rental"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#. odoo-python
+#: code:addons/myndaris_vehicle_rental/models/rental_booking.py:0
+msgid "Rental %(rental)s: %(vehicle)s, from %(start)s to %(end)s"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.actions.act_window,name:myndaris_vehicle_rental.rental_booking_action_report
+#: model:ir.ui.menu,name:myndaris_vehicle_rental.menu_rental_analysis
+msgid "Rental Analysis"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model,name:myndaris_vehicle_rental.model_myndaris_rental_charge
+msgid "Rental Charge"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model,name:myndaris_vehicle_rental.model_myndaris_rental_communication
+msgid "Rental Communication to the Spanish Authority"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_res_company__myndaris_rental_terms
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_res_config_settings__myndaris_rental_terms
+msgid "Rental Conditions"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.actions.report,name:myndaris_vehicle_rental.action_report_rental_contract
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.report_rental_contract_document
+msgid "Rental Contract"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model,name:myndaris_vehicle_rental.model_myndaris_rental_person
+msgid "Rental Driver"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model,name:myndaris_vehicle_rental.model_myndaris_rental_extra
+msgid "Rental Extra"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_booking__is_rental_invoiced
+msgid "Rental Invoiced"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model,name:myndaris_vehicle_rental.model_myndaris_rental_location
+msgid "Rental Location"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_booking__rental_amount
+msgid "Rental Price"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model,name:myndaris_vehicle_rental.model_myndaris_rental_rate
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_fleet_vehicle__myndaris_rental_rate_id
+msgid "Rental Rate"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model,name:myndaris_vehicle_rental.model_myndaris_rental_season
+msgid "Rental Season"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_fleet_vehicle__myndaris_rental_status
+msgid "Rental Status"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_fleet_vehicle__myndaris_rental_type
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.fleet_vehicle_view_search_rental
+msgid "Rental Type"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.report_rental_contract_document
+msgid "Rental company"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:product.template,name:myndaris_vehicle_rental.product_extra_product_template
+msgid "Rental extra"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#. odoo-python
+#: code:addons/myndaris_vehicle_rental/controllers/main.py:0
+msgid "Rental register %s.csv"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#. odoo-python
+#: code:addons/myndaris_vehicle_rental/models/rental_booking.py:0
+msgid "Rental, %s day(s)"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.actions.act_window,name:myndaris_vehicle_rental.rental_booking_action
+#: model:ir.ui.menu,name:myndaris_vehicle_rental.menu_rental_bookings
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.fleet_vehicle_view_form_rental
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.rental_booking_view_activity
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.res_config_settings_view_form
+msgid "Rentals"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.rental_booking_view_form
+msgid "Reopen"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_damage__repaired
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.rental_damage_view_search
+msgid "Repaired"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_damage__repaired_on
+msgid "Repaired on"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.ui.menu,name:myndaris_vehicle_rental.menu_rental_reporting
+msgid "Reporting"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_booking__activity_user_id
+msgid "Responsible User"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#. odoo-python
+#: code:addons/myndaris_vehicle_rental/models/rental_booking.py:0
+#: code:addons/myndaris_vehicle_rental/wizard/rental_register_export.py:0
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_booking__date_end
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.rental_booking_view_form
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.rental_booking_view_form_check_in
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.rental_booking_view_search
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.report_rental_return_document
+msgid "Return"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#. odoo-python
+#: code:addons/myndaris_vehicle_rental/wizard/rental_register_export.py:0
+msgid "Return Country"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#. odoo-python
+#: code:addons/myndaris_vehicle_rental/wizard/rental_register_export.py:0
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_booking__return_location_id
+msgid "Return Place"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.actions.report,name:myndaris_vehicle_rental.action_report_rental_return
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.rental_booking_view_form
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.report_rental_return_document
+msgid "Return Receipt"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.rental_booking_view_form
+msgid "Return Vehicle"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#. odoo-python
+#: code:addons/myndaris_vehicle_rental/models/rental_booking.py:0
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.rental_booking_view_form
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.rental_booking_view_form_deposit
+msgid "Return the Deposit"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#. odoo-javascript
+#: code:addons/myndaris_vehicle_rental/static/src/planning/rental_planning.js:0
+#: model:ir.model.fields.selection,name:myndaris_vehicle_rental.selection__myndaris_rental_booking__deposit_state__returned
+#: model:ir.model.fields.selection,name:myndaris_vehicle_rental.selection__myndaris_rental_booking__state__returned
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.rental_booking_view_search
+msgid "Returned"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_booking__date_in
+msgid "Returned on"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#. odoo-python
+#: code:addons/myndaris_vehicle_rental/models/rental_planning.py:0
+msgid "Returned, to invoice"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#. odoo-python
+#: code:addons/myndaris_vehicle_rental/models/rental_planning.py:0
+msgid "Returns today"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields.selection,name:myndaris_vehicle_rental.selection__myndaris_rental_damage__position__right
+msgid "Right side"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#. odoo-python
+#: code:addons/myndaris_vehicle_rental/wizard/rental_register_export.py:0
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_person__role
+msgid "Role"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields.selection,name:myndaris_vehicle_rental.selection__myndaris_rental_damage__position__roof
+msgid "Roof"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:myndaris.rental.extra,name:myndaris_vehicle_rental.rental_extra_rack
+msgid "Roof rack"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.rental_booking_view_form
+msgid ""
+"Royal Decree 933/2021 asks rental companies in Spain to send this data to "
+"the authority within 24 hours. <strong>This app does not send "
+"anything:</strong> make the communication yourself and mark it here."
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_booking__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:myndaris.rental.rate,name:myndaris_vehicle_rental.rental_rate_suv
+msgid "SUV"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields.selection,name:myndaris_vehicle_rental.selection__myndaris_rental_damage__kind__scratch
+msgid "Scratch"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_season__name
+msgid "Season"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.actions.act_window,name:myndaris_vehicle_rental.rental_season_action
+#: model:ir.ui.menu,name:myndaris_vehicle_rental.menu_rental_seasons
+msgid "Seasons"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#. odoo-python
+#: code:addons/myndaris_vehicle_rental/wizard/rental_register_export.py:0
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_person__surname2
+msgid "Second Surname"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.fleet_vehicle_view_form
+msgid "See its damages"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.fleet_vehicle_view_form
+msgid "See its rentals"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:res.groups,comment:myndaris_vehicle_rental.group_identity
+msgid ""
+"Sees and writes the identity data of the drivers, the payment data, the "
+"signed contracts and the Spanish register."
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_register_export__booking_ids
+msgid "Selected Rentals"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.rental_booking_view_form
+msgid "Send Confirmation"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:mail.template,description:myndaris_vehicle_rental.mail_template_rental_confirmation
+msgid ""
+"Sent from a rental with its dates, its price and what the customer has to "
+"bring"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:mail.template,description:myndaris_vehicle_rental.mail_template_rental_contract
+msgid "Sent from a rental with the signed contract in PDF"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_extra__sequence
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_location__sequence
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_rate__sequence
+msgid "Sequence"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.actions.act_window,name:myndaris_vehicle_rental.rental_settings_action
+#: model:ir.ui.menu,name:myndaris_vehicle_rental.menu_rental_settings
+msgid "Settings"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#. odoo-python
+#: code:addons/myndaris_vehicle_rental/wizard/rental_register_export.py:0
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_person__sex
+msgid "Sex"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields,help:myndaris_vehicle_rental.field_fleet_vehicle__myndaris_rental_ok
+msgid "Show this vehicle in the planning and in the rentals."
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.rental_booking_view_form
+msgid "Sign Contract"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.rental_booking_view_form_sign
+msgid "Sign the Contract"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#. odoo-python
+#: code:addons/myndaris_vehicle_rental/wizard/rental_register_export.py:0
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.rental_booking_view_form
+msgid "Signature"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.report_rental_contract_document
+msgid "Signature of the customer"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_booking__signed_contract
+msgid "Signed Contract"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_booking__signed_contract_name
+msgid "Signed Contract Name"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_booking__signed_copy_missing
+msgid "Signed Copy Missing"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_booking__signed_by
+msgid "Signed by"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#. odoo-python
+#: code:addons/myndaris_vehicle_rental/wizard/rental_register_export.py:0
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_booking__signed_on
+msgid "Signed on"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_booking__signed_on_paper
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.rental_booking_view_form_sign
+msgid "Signed on Paper"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:myndaris.rental.rate,name:myndaris_vehicle_rental.rental_rate_small_car
+msgid "Small car"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:myndaris.rental.extra,name:myndaris_vehicle_rental.rental_extra_chains
+msgid "Snow chains"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.ui.menu,name:myndaris_vehicle_rental.menu_rental_register
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.rental_booking_view_form
+msgid "Spanish Register"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_booking__spain_register
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_res_company__myndaris_rental_spain
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_res_config_settings__myndaris_rental_spain
+msgid "Spanish Rental Register"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields.selection,name:myndaris_vehicle_rental.selection__myndaris_rental_damage__kind__stain
+msgid "Stain or tear"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.res_config_settings_view_form
+msgid "Start from the standard conditions"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields.selection,name:myndaris_vehicle_rental.selection__myndaris_rental_communication__kind__start
+msgid "Start of the rental"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#. odoo-python
+#: code:addons/myndaris_vehicle_rental/wizard/rental_register_export.py:0
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_booking__state
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_communication__state
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.rental_booking_view_search
+msgid "Status"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields,help:myndaris_vehicle_rental.field_myndaris_rental_booking__activity_state
+msgid ""
+"Status based on activities\n"
+"Overdue: Due date is already passed\n"
+"Today: Activity date is today\n"
+"Planned: Future activities."
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:myndaris.rental.season,name:myndaris_vehicle_rental.rental_season_summer
+msgid "Summer"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields.selection,name:myndaris_vehicle_rental.selection__myndaris_rental_person__document_type__nie
+msgid "TIE / NIE (residence in Spain)"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#. odoo-python
+#: code:addons/myndaris_vehicle_rental/wizard/rental_register_export.py:0
+msgid "Tax ID"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.report_rental_contract_document
+msgid "Tax ID:"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_booking__amount_tax
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.rental_price_block
+msgid "Taxes"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#. odoo-python
+#: code:addons/myndaris_vehicle_rental/models/rental_communication.py:0
+msgid ""
+"The 24 hours of Royal Decree 933/2021 are about to end. Send the data to the"
+" authority yourself and then mark it as communicated in the register."
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_booking__partner_is_company
+msgid "The Customer Is a Company"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#. odoo-python
+#: code:addons/myndaris_vehicle_rental/models/rental_booking.py:0
+msgid "The PDF of the contract could not be made."
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#. odoo-python
+#: code:addons/myndaris_vehicle_rental/models/res_company.py:0
+msgid ""
+"The Spanish register must be kept for three years (Royal Decree 933/2021, "
+"article 5.3)."
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#. odoo-python
+#: code:addons/myndaris_vehicle_rental/models/rental_booking.py:0
+msgid "The amount to return must be between 0 and the deposit."
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#. odoo-python
+#: code:addons/myndaris_vehicle_rental/models/rental_damage.py:0
+msgid "The charge of a damage cannot be negative."
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#. odoo-python
+#: code:addons/myndaris_vehicle_rental/models/rental_booking.py:0
+msgid ""
+"The charges of the return are already on an invoice. Add other charges by "
+"hand."
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#. odoo-python
+#: code:addons/myndaris_vehicle_rental/models/rental_booking.py:0
+msgid ""
+"The contract %s is already signed. Use \"Change Contract\" first, and let "
+"the customer sign it again."
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#. odoo-python
+#: code:addons/myndaris_vehicle_rental/models/rental_booking.py:0
+msgid "The contract is already signed."
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.rental_booking_view_form
+msgid ""
+"The contract is not signed yet. The customer can sign it on this screen, on "
+"a tablet or on paper."
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#. odoo-python
+#: code:addons/myndaris_vehicle_rental/models/rental_booking.py:0
+msgid "The contract will be sent to %s."
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.rental_booking_view_form
+msgid "The customer is the main driver"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.standard_terms
+msgid ""
+"The customer pays the traffic fines, tolls and parking charges of the rental"
+" period. We may give the data of the driver to the authority that asks for "
+"it."
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.standard_terms
+msgid ""
+"The customer receives the vehicle in good order, with its documents, and "
+"with the damages listed in this contract. Any other damage must be reported "
+"before leaving."
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.standard_terms
+msgid ""
+"The customer returns the vehicle on the agreed date and place, with the same"
+" fuel or battery level. The extra distance, the missing fuel and the delay "
+"are charged at the prices of this contract. To keep the vehicle longer, ask "
+"us before the return date."
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model_terms:ir.actions.act_window,help:myndaris_vehicle_rental.rental_damage_action
+msgid ""
+"The damages that you find on each check-out and return are listed here. They"
+" are printed on the next contract, so that nobody pays for a scratch that "
+"was already there."
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.rental_booking_view_form_check_out
+msgid "The deposit is not collected yet:"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.standard_terms
+msgid ""
+"The deposit is returned after checking the vehicle. The charges of this "
+"contract and the damages caused during the rental can be deducted from it, "
+"with an explanation in writing."
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.rental_booking_view_form
+msgid "The deposit of this rate is"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#. odoo-python
+#: code:addons/myndaris_vehicle_rental/models/rental_person.py:0
+msgid ""
+"The drivers of %s cannot change now: the contract is signed or the rental "
+"has ended. You can still correct their data."
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#. odoo-python
+#: code:addons/myndaris_vehicle_rental/models/rental_booking.py:0
+msgid "The email template of the contract has been deleted."
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#. odoo-python
+#: code:addons/myndaris_vehicle_rental/wizard/rental_register_export.py:0
+msgid "The end date must be after the start date."
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#. odoo-python
+#: code:addons/myndaris_vehicle_rental/models/rental_block.py:0
+msgid "The end must be later than the start."
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.rental_register_export_view_form
+msgid ""
+"The file has one row for each person of each rental, with the data that "
+"Annex II of Royal Decree 933/2021 asks for. This app does not send it to "
+"anyone."
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#. odoo-python
+#: code:addons/myndaris_vehicle_rental/models/res_company.py:0
+msgid "The hours of notice must be between 0 and 24."
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#. odoo-python
+#: code:addons/myndaris_vehicle_rental/models/rental_booking.py:0
+msgid "The main driver"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#. odoo-python
+#: code:addons/myndaris_vehicle_rental/models/res_company.py:0
+msgid "The minutes cannot be negative."
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#. odoo-python
+#: code:addons/myndaris_vehicle_rental/models/rental_booking.py:0
+msgid "The name and the signature of the customer are missing."
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#. odoo-python
+#: code:addons/myndaris_vehicle_rental/models/rental_booking.py:0
+msgid "The odometer cannot be negative."
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.rental_booking_view_form_check_out
+msgid "The odometer is lower than the last known one ("
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#. odoo-python
+#: code:addons/myndaris_vehicle_rental/models/rental_booking.py:0
+msgid "The odometer on return cannot be lower than on check-out (%s)."
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.rental_register_export_view_form
+msgid ""
+"The only thing it does not have is the full number of the cards: this app "
+"keeps their type and last four digits. If the form of the authority asks for"
+" it, write it there."
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.rental_booking_view_form
+msgid ""
+"The personal data of the drivers, the signature and the photos were deleted "
+"on"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#. odoo-python
+#: code:addons/myndaris_vehicle_rental/models/rental_booking.py:0
+msgid "The personal data of this rental is already deleted."
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#. odoo-python
+#: code:addons/myndaris_vehicle_rental/models/rental_booking.py:0
+msgid "The photo %s is too big (15 MB at most)."
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model_terms:ir.actions.act_window,help:myndaris_vehicle_rental.rental_location_action
+msgid ""
+"The places where you hand over the vehicles and take them back: your office,"
+" the airport, a hotel..."
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#. odoo-python
+#: code:addons/myndaris_vehicle_rental/models/rental_extra.py:0
+msgid "The price and the days cannot be negative."
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.rental_booking_view_form
+msgid "The price of this rental is 0. Confirm it anyway?"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#. odoo-python
+#: code:addons/myndaris_vehicle_rental/models/rental_booking.py:0
+msgid "The price, the kilometres and the deposit cannot be negative."
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model_terms:ir.actions.act_window,help:myndaris_vehicle_rental.rental_product_action
+msgid "The products of the invoices are not here"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#. odoo-python
+#: code:addons/myndaris_vehicle_rental/models/rental_booking.py:0
+msgid ""
+"The rental %(rental)s is in the status \"%(status)s\" and this step is not "
+"possible."
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#. odoo-python
+#: code:addons/myndaris_vehicle_rental/models/rental_person.py:0
+msgid ""
+"The rental %s can only have one main driver. Choose \"Additional driver\" "
+"for the others."
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#. odoo-python
+#: code:addons/myndaris_vehicle_rental/models/rental_booking.py:0
+msgid "The return must be later than the pick-up."
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#. odoo-python
+#: code:addons/myndaris_vehicle_rental/models/rental_season.py:0
+msgid ""
+"The season \"%s\" ends before it starts. If it crosses the new year, write "
+"the following year in the last day."
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#. odoo-python
+#: code:addons/myndaris_vehicle_rental/models/rental_booking.py:0
+msgid ""
+"The signature has been removed to change the contract. The customer has to "
+"sign it again."
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.rental_booking_view_form
+msgid "The signature is deleted and the customer has to sign again. Continue?"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#. odoo-python
+#: code:addons/myndaris_vehicle_rental/models/rental_booking.py:0
+msgid "The signature of the contract"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#. odoo-python
+#: code:addons/myndaris_vehicle_rental/models/rental_booking.py:0
+msgid "The signed contract has been emailed to the customer."
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.res_config_settings_view_form
+msgid "The standard conditions are printed..."
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#. odoo-python
+#: code:addons/myndaris_vehicle_rental/models/rental_rate.py:0
+msgid "The values of a rate cannot be negative."
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#. odoo-python
+#: code:addons/myndaris_vehicle_rental/models/rental_booking.py:0
+msgid "The vehicle cannot come back before it is handed over."
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#. odoo-python
+#: code:addons/myndaris_vehicle_rental/models/rental_booking.py:0
+msgid ""
+"The vehicle has not come back from the rental %s yet. Register its return "
+"first, or choose another vehicle."
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#. odoo-python
+#: code:addons/myndaris_vehicle_rental/models/rental_block.py:0
+msgid ""
+"The vehicle is already booked on those dates (%s). Move that rental to "
+"another vehicle first."
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.standard_terms
+msgid ""
+"The vehicle may not be used for races, for towing or carrying passengers for"
+" payment, off public roads, under the influence of alcohol or drugs, or "
+"outside the country without written permission."
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#. odoo-python
+#: code:addons/myndaris_vehicle_rental/models/fleet_vehicle.py:0
+msgid ""
+"The vehicles for rent need a rate, or they would be rented for free. Choose "
+"the rental rate first and then mark \"For Rent\": %s"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model_terms:ir.actions.act_window,help:myndaris_vehicle_rental.rental_product_action
+msgid ""
+"Their taxes and their income accounts are used on the invoices of the "
+"rentals."
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#. odoo-python
+#: code:addons/myndaris_vehicle_rental/wizard/rental_register_export.py:0
+msgid "There are no confirmed rentals with a pick-up on those dates."
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#. odoo-python
+#: code:addons/myndaris_vehicle_rental/models/rental_booking.py:0
+msgid "There is no deposit to collect in %s."
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model_terms:ir.actions.act_window,help:myndaris_vehicle_rental.rental_booking_action_report
+msgid "There is nothing to analyse yet"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#. odoo-python
+#: code:addons/myndaris_vehicle_rental/models/rental_booking.py:0
+msgid "There is nothing to invoice in %s."
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#. odoo-python
+#: code:addons/myndaris_vehicle_rental/models/rental_charge.py:0
+msgid ""
+"This charge is already on an invoice. Cancel or credit that invoice first."
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.rental_booking_view_form
+msgid ""
+"This is only a record: it does not charge the card or create accounting "
+"entries."
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#. odoo-python
+#: code:addons/myndaris_vehicle_rental/models/rental_booking.py:0
+msgid "This rental already has a main driver."
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#. odoo-python
+#: code:addons/myndaris_vehicle_rental/models/rental_booking.py:0
+msgid ""
+"This rental has a signed contract or an invoice. Change the contract or "
+"cancel the invoice first."
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#. odoo-python
+#: code:addons/myndaris_vehicle_rental/models/rental_booking.py:0
+msgid ""
+"This rental has an invoice. Cancel or credit it before you cancel the "
+"rental."
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.rental_booking_view_form_check_out
+msgid "This rental has no driver yet. The contract needs the main driver."
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.rental_booking_view_form
+msgid ""
+"This rental has no rate or its price is 0. Check it before you confirm the "
+"booking."
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.rental_booking_view_form
+msgid ""
+"This vehicle should be back already. Call the customer, or change the return"
+" date if you agree an extension."
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.res_config_settings_view_form
+msgid "Time between two rentals"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields,help:myndaris_vehicle_rental.field_res_company__myndaris_rental_turnaround
+#: model:ir.model.fields,help:myndaris_vehicle_rental.field_res_config_settings__myndaris_rental_turnaround
+msgid "Time to clean and check a vehicle before the next customer."
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_block__date_end
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_register_export__date_to
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_season__date_to
+msgid "To"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.rental_communication_view_search
+msgid "To Communicate"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_booking__to_invoice
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.rental_booking_view_search
+msgid "To Invoice"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.res_config_settings_view_form
+msgid "To clean and check the vehicle before the next customer."
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields.selection,name:myndaris_vehicle_rental.selection__myndaris_rental_booking__deposit_state__pending
+msgid "To collect"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields.selection,name:myndaris_vehicle_rental.selection__myndaris_rental_communication__state__pending
+msgid "To communicate"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#. odoo-python
+#: code:addons/myndaris_vehicle_rental/models/rental_planning.py:0
+msgid "To communicate (Spain)"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#. odoo-javascript
+#: code:addons/myndaris_vehicle_rental/static/src/planning/rental_planning.xml:0
+msgid "Today"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_booking__amount_total
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.rental_booking_view_form
+msgid "Total"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.rental_booking_view_form_deposit
+msgid "Total of the Rental"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.rental_booking_view_form_sign
+msgid "Total, Taxes Included"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#. odoo-python
+#: code:addons/myndaris_vehicle_rental/models/rental_booking.py:0
+msgid "Total: %s"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#. odoo-python
+#: code:addons/myndaris_vehicle_rental/wizard/rental_register_export.py:0
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_location__city
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_person__city
+msgid "Town"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields.selection,name:myndaris_vehicle_rental.selection__fleet_vehicle__myndaris_rental_type__truck
+msgid "Truck"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_charge__kind
+msgid "Type"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields,help:myndaris_vehicle_rental.field_myndaris_rental_booking__payment_reference
+msgid ""
+"Type and last four digits of the card, bank account or number of the "
+"operation. Never write the full number of a card."
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields,help:myndaris_vehicle_rental.field_myndaris_rental_booking__activity_exception_decoration
+msgid "Type of the exception activity on record."
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.rental_booking_view_form
+msgid "Type the name of the customer..."
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.rental_communication_view_list
+msgid "Undo"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.rental_booking_view_form
+msgid "Undo Last Step"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_booking__amount_untaxed
+msgid "Untaxed Amount"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#. odoo-python
+#: code:addons/myndaris_vehicle_rental/models/rental_booking.py:0
+msgid "Upload the photos again from this rental."
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields,help:myndaris_vehicle_rental.field_myndaris_rental_season__every_year
+msgid "Use the same days and months each year."
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:res.groups,name:myndaris_vehicle_rental.group_user
+msgid "User"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#. odoo-python
+#: code:addons/myndaris_vehicle_rental/models/rental_booking.py:0
+msgid "VIN (chassis number)"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.rental_booking_view_form
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.rental_person_view_list
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.report_rental_contract_document
+msgid "Valid until"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields.selection,name:myndaris_vehicle_rental.selection__fleet_vehicle__myndaris_rental_type__van
+#: model:myndaris.rental.rate,name:myndaris_vehicle_rental.rental_rate_van
+msgid "Van"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#. odoo-javascript
+#. odoo-python
+#: code:addons/myndaris_vehicle_rental/models/rental_booking.py:0
+#: code:addons/myndaris_vehicle_rental/static/src/planning/rental_planning.xml:0
+#: model:ir.model,name:myndaris_vehicle_rental.model_fleet_vehicle
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_block__vehicle_id
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_booking__vehicle_id
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_communication__vehicle_id
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_damage__vehicle_id
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_person__vehicle_id
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.fleet_vehicle_view_form_rental
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.rental_booking_view_search
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.rental_damage_view_search
+msgid "Vehicle"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model,name:myndaris_vehicle_rental.model_myndaris_rental_damage
+msgid "Vehicle Damage"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model,name:myndaris_vehicle_rental.model_myndaris_rental_booking
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_account_bank_statement_line__myndaris_rental_booking_id
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_account_move__myndaris_rental_booking_id
+#: model:ir.ui.menu,name:myndaris_vehicle_rental.menu_rental_root
+#: model:res.groups.privilege,name:myndaris_vehicle_rental.privilege_rental
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.account_move_view_form
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.res_config_settings_view_form
+msgid "Vehicle Rental"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:mail.template,name:myndaris_vehicle_rental.mail_template_rental_confirmation
+msgid "Vehicle Rental: Booking Confirmation"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:res.groups.privilege,name:myndaris_vehicle_rental.privilege_rental_identity
+msgid "Vehicle Rental: Identity Data"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:mail.template,name:myndaris_vehicle_rental.mail_template_rental_contract
+msgid "Vehicle Rental: Signed Contract"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.actions.server,name:myndaris_vehicle_rental.ir_cron_rental_delete_personal_data_ir_actions_server
+msgid "Vehicle Rental: delete the personal data at the end of its period"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.actions.server,name:myndaris_vehicle_rental.ir_cron_rental_warn_deadlines_ir_actions_server
+msgid "Vehicle Rental: warn about the deadlines of the Spanish register"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#. odoo-python
+#: code:addons/myndaris_vehicle_rental/wizard/rental_register_export.py:0
+msgid "Vehicle Type"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.fleet_vehicle_view_form_rental
+msgid "Vehicle for Rent"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model,name:myndaris_vehicle_rental.model_myndaris_rental_block
+msgid "Vehicle out of Service"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:product.template,name:myndaris_vehicle_rental.product_rental_product_template
+msgid "Vehicle rental"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.actions.act_window,name:myndaris_vehicle_rental.rental_vehicle_action
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_rate__vehicle_ids
+#: model:ir.ui.menu,name:myndaris_vehicle_rental.menu_rental_fleet
+#: model:ir.ui.menu,name:myndaris_vehicle_rental.menu_rental_vehicles
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.rental_rate_view_form
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.rental_rate_view_list
+msgid "Vehicles"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.fleet_vehicle_view_form_rental
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.rental_extra_view_form
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.rental_location_view_list
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.rental_rate_view_form
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.rental_season_view_list
+msgid "Visible to all"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.res_config_settings_view_form
+msgid "Warn this many hours before the deadline"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_communication__warned_at
+msgid "Warned on"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_person__licence_warning
+msgid "Warning"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_booking__driver_warning
+msgid "Warnings about the Drivers"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_booking__website_message_ids
+msgid "Website Messages"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields,help:myndaris_vehicle_rental.field_myndaris_rental_booking__website_message_ids
+msgid "Website communication history"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#. odoo-javascript
+#: code:addons/myndaris_vehicle_rental/static/src/planning/rental_planning.js:0
+msgid "Week"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_communication__kind
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.rental_communication_view_search
+msgid "What"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields.selection,name:myndaris_vehicle_rental.selection__myndaris_rental_damage__position__wheels
+msgid "Wheels and tyres"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_myndaris_rental_damage__position
+msgid "Where"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields.selection,name:myndaris_vehicle_rental.selection__myndaris_rental_damage__position__glass
+msgid "Windscreen and windows"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields,help:myndaris_vehicle_rental.field_myndaris_rental_booking__km_included
+msgid "With 0, the kilometres are unlimited."
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#. odoo-javascript
+#: code:addons/myndaris_vehicle_rental/static/src/planning/rental_planning.js:0
+msgid "Without rate"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.rental_block_view_form
+msgid "Workshop, inspection..."
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model_terms:ir.actions.act_window,help:myndaris_vehicle_rental.rental_block_action
+msgid ""
+"Write down the dates when a vehicle is in the workshop or at the inspection:"
+" it cannot be booked on those days and the planning shows it in grey."
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model_terms:ir.actions.act_window,help:myndaris_vehicle_rental.rental_vehicle_action
+msgid ""
+"Write its plate and its model and choose a rate. If it is already in the "
+"Fleet app, remove the filter \"For Rent\", select it in the list, choose its"
+" rate and then mark \"For Rent\"."
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#. odoo-python
+#: code:addons/myndaris_vehicle_rental/models/rental_booking.py:0
+msgid "Write the date, the odometer and the fuel level."
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.rental_booking_view_form
+msgid ""
+"Write the document number first: if the person has rented before, the rest "
+"is filled in. Do not attach copies of the identity documents."
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#. odoo-python
+#: code:addons/myndaris_vehicle_rental/models/rental_booking.py:0
+msgid "Write why you keep part of the deposit."
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.res_config_settings_view_form
+msgid "Years"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_res_company__myndaris_rental_retention_years
+#: model:ir.model.fields,field_description:myndaris_vehicle_rental.field_res_config_settings__myndaris_rental_retention_years
+msgid "Years to Keep Personal Data"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#. odoo-python
+#: code:addons/myndaris_vehicle_rental/wizard/rental_register_export.py:0
+msgid "Yes"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.rental_booking_view_form
+msgid ""
+"You are holding the deposit of this customer. Cancel the rental and return "
+"the deposit afterwards?"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#. odoo-python
+#: code:addons/myndaris_vehicle_rental/models/rental_booking.py:0
+msgid "You are not holding a deposit for this rental."
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#. odoo-python
+#: code:addons/myndaris_vehicle_rental/models/rental_booking.py:0
+msgid "You are still holding the deposit of %s. Return it first."
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.rental_booking_view_form
+msgid ""
+"You are still holding the deposit of this customer. Return it from the tab "
+"\"Deposit and Payment\"."
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields,help:myndaris_vehicle_rental.field_myndaris_rental_rate__min_licence_years
+msgid ""
+"You see a warning if a driver has had the licence for less time. With 0, it "
+"is not checked."
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:ir.model.fields,help:myndaris_vehicle_rental.field_myndaris_rental_rate__min_age
+msgid "You see a warning if a driver is younger. With 0, it is not checked."
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.rental_booking_view_form
+msgid "You write them down when the vehicle comes back."
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.rental_booking_view_form_sign
+msgid "Your Rental"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#. odoo-python
+#: code:addons/myndaris_vehicle_rental/models/rental_booking.py:0
+msgid "Your company"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#. odoo-javascript
+#: code:addons/myndaris_vehicle_rental/static/src/planning/rental_planning.xml:0
+msgid "Your planning is ready for the first vehicle"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:mail.template,subject:myndaris_vehicle_rental.mail_template_rental_contract
+msgid "Your rental contract {{ object.name }}"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model:mail.template,subject:myndaris_vehicle_rental.mail_template_rental_confirmation
+msgid "Your vehicle rental {{ object.name }}"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#. odoo-python
+#: code:addons/myndaris_vehicle_rental/models/rental_booking.py:0
+msgid "address"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.rental_booking_view_form
+msgid "and you have received"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#. odoo-python
+#: code:addons/myndaris_vehicle_rental/models/rental_booking.py:0
+msgid "colour"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#. odoo-python
+#: code:addons/myndaris_vehicle_rental/models/rental_booking.py:0
+msgid "country"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#. odoo-python
+#: code:addons/myndaris_vehicle_rental/models/rental_booking.py:0
+msgid "date"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#. odoo-python
+#: code:addons/myndaris_vehicle_rental/models/rental_booking.py:0
+msgid "details"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.fleet_vehicle_view_form_rental
+msgid "e.g. 1234 BBB"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.rental_location_view_list
+msgid "e.g. Airport"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.rental_extra_view_form
+msgid "e.g. Child seat"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.rental_booking_view_form_deposit
+msgid "e.g. Scratch on the rear bumper"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.rental_rate_view_form
+msgid "e.g. Small car"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.rental_season_view_list
+msgid "e.g. Summer"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.rental_booking_view_form
+msgid "e.g. Visa 1234, last 4 digits only"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#. odoo-python
+#: code:addons/myndaris_vehicle_rental/models/rental_booking.py:0
+msgid "email"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.report_rental_contract_document
+msgid "for each hour late, after"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.report_rental_contract_document
+msgid "for each missing 1/8 of fuel or battery."
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#. odoo-python
+#: code:addons/myndaris_vehicle_rental/models/rental_person.py:0
+msgid "licence held for less than %s year(s)"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#. odoo-python
+#: code:addons/myndaris_vehicle_rental/models/rental_booking.py:0
+msgid "make"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#. odoo-python
+#: code:addons/myndaris_vehicle_rental/models/rental_booking.py:0
+msgid "method"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.report_rental_contract_document
+msgid "minutes."
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#. odoo-python
+#: code:addons/myndaris_vehicle_rental/models/rental_booking.py:0
+msgid "model"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.report_rental_contract_document
+msgid "per"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#. odoo-python
+#: code:addons/myndaris_vehicle_rental/models/rental_booking.py:0
+msgid "phone"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#. odoo-python
+#: code:addons/myndaris_vehicle_rental/models/rental_booking.py:0
+msgid "phone or email"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#. odoo-python
+#: code:addons/myndaris_vehicle_rental/models/rental_booking.py:0
+msgid "plate"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#. odoo-python
+#: code:addons/myndaris_vehicle_rental/models/rental_booking.py:0
+msgid "province"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#. odoo-python
+#: code:addons/myndaris_vehicle_rental/models/rental_booking.py:0
+msgid "tax ID"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#. odoo-python
+#: code:addons/myndaris_vehicle_rental/models/rental_person.py:0
+msgid "the driving licence expires before the return"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#. odoo-python
+#: code:addons/myndaris_vehicle_rental/models/rental_person.py:0
+msgid "the letter of the document does not match its number"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#. odoo-python
+#: code:addons/myndaris_vehicle_rental/models/rental_booking.py:0
+msgid "town"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.report_rental_contract_document
+msgid "unlimited"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#: model_terms:ir.ui.view,arch_db:myndaris_vehicle_rental.standard_terms
+msgid ""
+"uses the data of this contract to manage the rental, the payment and its "
+"legal obligations, and gives it to the authorities when the law requires it."
+" You can ask us to see, correct or delete it, and complain to the data "
+"protection authority."
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#. odoo-python
+#: code:addons/myndaris_vehicle_rental/models/rental_booking.py:0
+msgid "who pays"
+msgstr ""
+
+#. module: myndaris_vehicle_rental
+#. odoo-python
+#: code:addons/myndaris_vehicle_rental/models/rental_person.py:0
+msgid "younger than %s"
+msgstr ""

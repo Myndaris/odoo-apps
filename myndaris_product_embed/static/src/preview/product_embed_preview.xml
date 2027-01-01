@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates>
+
+    <t t-name="myndaris_product_embed.Preview">
+        <div class="o_myndaris_product_embed_preview">
+            <iframe t-if="props.record.data.website_id" t-att-src="url" t-attf-style="height: {{state.height}}px;"
+                    title="Preview of the cards" t-on-load="onLoad"/>
+        </div>
+    </t>
+
+</templates>

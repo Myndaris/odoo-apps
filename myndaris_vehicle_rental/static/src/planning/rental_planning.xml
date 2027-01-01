@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="myndaris_vehicle_rental.RentalPlanning">
+        <div class="o_action o_myndaris_rental_planning">
+            <ControlPanel/>
+            <div class="o_content o_myndaris_rental_content">
+                <div class="o_myndaris_rental_counters d-flex flex-wrap gap-2 mb-3">
+                    <button t-foreach="this.state.data.counters" t-as="counter" t-key="counter.key" type="button"
+                            class="o_myndaris_rental_counter btn btn-light border" t-attf-class="o_myndaris_rental_counter_{{ counter.key }}"
+                            t-att-class="{ 'o_myndaris_rental_counter_zero': !counter.count, 'active': counter.key === 'free' and this.state.onlyFree }"
+                            t-att-aria-pressed="counter.key === 'free' ? (this.state.onlyFree ? 'true' : 'false') : undefined"
+                            t-on-click="() => this.openCounter(counter)">
+                        <span class="o_myndaris_rental_counter_number" t-out="counter.count"/>
+                        <span t-out="counter.label"/>
+                    </button>
+                </div>
+
+                <div class="o_myndaris_rental_toolbar d-flex flex-wrap align-items-center gap-2 mb-2">
+                    <button type="button" class="o_myndaris_rental_new btn btn-primary" t-on-click="() => this.newRental()">New Rental</button>
+                    <div class="btn-group" role="group" aria-label="Dates">
+                        <button type="button" class="o_myndaris_rental_previous btn btn-secondary" title="Previous dates" aria-label="Previous dates" t-on-click="() => this.load(this.state.data.previous_day)">
+                            <i class="fa fa-chevron-left" aria-hidden="true"/>
+                        </button>
+                        <button type="button" class="btn btn-secondary" t-on-click="() => this.load(false)">Today</button>
+                        <button type="button" class="o_myndaris_rental_next btn btn-secondary" title="Next dates" aria-label="Next dates" t-on-click="() => this.load(this.state.data.next_day)">
+                            <i class="fa fa-chevron-right" aria-hidden="true"/>
+                        </button>
+                    </div>
+                    <strong class="o_myndaris_rental_title" aria-live="polite" t-out="this.state.data.title"/>
+                    <div class="btn-group ms-md-auto" role="group" aria-label="Number of days">
+                        <button t-foreach="this.lengths" t-as="length" t-key="length.days" type="button" class="btn btn-secondary"
+                                t-att-class="{ 'active': this.state.days === length.days }" t-att-aria-pressed="this.state.days === length.days ? 'true' : 'false'"
+                                t-on-click="() => this.setLength(length.days)" t-out="length.label"/>
+                    </div>
+                    <select t-if="this.state.data.rates.length > 1" class="o_myndaris_rental_filter form-select" aria-label="Rate" t-on-change="(ev) => this.setRate(ev)">
+                        <option value="">All the rates</option>
+                        <option t-foreach="this.state.data.rates" t-as="rate" t-key="rate.id" t-att-value="rate.id" t-att-selected="rate.id === this.state.rateId" t-out="rate.name"/>
+                    </select>
+                    <input type="search" class="o_myndaris_rental_filter form-control" placeholder="Plate or model" aria-label="Plate or model"
+                           t-att-value="this.state.search" t-on-input="(ev) => this.setSearch(ev)"/>
+                </div>
+
+                <div t-if="!this.state.data.rows.length" class="o_myndaris_rental_empty text-center border rounded p-5">
+                    <h3>Your planning is ready for the first vehicle</h3>
+                    <p class="text-muted">Mark the vehicles that you rent and give them a rate: each one gets its line here.</p>
+                    <button type="button" class="btn btn-primary" t-on-click="() => this.openVehicles()">Go to the Vehicles</button>
+                </div>
+                <div t-elif="!this.rows.length" class="o_myndaris_rental_empty text-center border rounded p-5 text-muted">No vehicle matches the filters.</div>
+                <div t-else="" class="o_myndaris_rental_board border rounded" t-attf-style="--myndaris-rental-days: {{ this.state.data.length }};"
+                     t-att-class="{ 'o_myndaris_rental_month': this.state.data.length > 14 }"
+                     tabindex="0" role="region" aria-label="Planning of the vehicles"
+                     t-on-pointerleave="() => this.cancelSelection()" t-on-pointercancel="() => this.cancelSelection()">
+                    <div class="o_myndaris_rental_head">
+                        <div class="o_myndaris_rental_vehicle">Vehicle</div>
+                        <div class="o_myndaris_rental_days">
+                            <div t-foreach="this.state.data.days" t-as="day" t-key="day.date" class="o_myndaris_rental_day" t-att-title="day.label"
+                                 t-att-class="{ 'o_myndaris_rental_today': day.is_today, 'o_myndaris_rental_weekend': day.is_weekend }">
+                                <span class="o_myndaris_rental_weekday" t-out="day.weekday"/>
+                                <span class="o_myndaris_rental_number" t-out="day.number"/>
+                            </div>
+                        </div>
+                    </div>
+                    <t t-foreach="this.groups" t-as="group" t-key="group_index">
+                        <div t-if="this.state.data.rates.length > 1" class="o_myndaris_rental_group"><span t-out="group.name"/></div>
+                        <div t-foreach="group.rows" t-as="row" t-key="row.id" class="o_myndaris_rental_row" t-att-data-vehicle="row.id">
+                            <div class="o_myndaris_rental_vehicle">
+                                <button type="button" class="o_myndaris_rental_vehicle_name" t-on-click="() => this.openVehicle(row)">
+                                    <img t-if="row.has_image" t-attf-src="/web/image/fleet.vehicle/{{ row.id }}/image_128" alt="" class="o_myndaris_rental_picture"/>
+                                    <span class="o_myndaris_rental_vehicle_text">
+                                        <strong t-out="row.plate"/>
+                                        <span class="text-muted" t-out="row.model"/>
+                                    </span>
+                                </button>
+                                <span class="o_myndaris_rental_dot" t-attf-class="o_myndaris_rental_dot_{{ row.status }}" role="img" t-att-title="row.status_label" t-att-aria-label="row.status_label"/>
+                                <button type="button" class="o_myndaris_rental_add btn btn-sm btn-light border" title="New rental of this vehicle" t-attf-aria-label="New rental of this vehicle: {{ row.plate }}"
+                                        t-on-click="() => this.newRental(row)">
+                                    <i class="fa fa-plus" aria-hidden="true"/>
+                                </button>
+                            </div>
+                            <div class="o_myndaris_rental_track" t-att-style="this.getTrackStyle(row)" t-on-click="() => this.finishSelection(row)">
+                                <div t-foreach="this.state.data.days" t-as="day" t-key="day.date" class="o_myndaris_rental_cell"
+                                     t-att-class="{ 'o_myndaris_rental_today': day.is_today, 'o_myndaris_rental_weekend': day.is_weekend, 'o_myndaris_rental_selected': this.isSelected(row, day_index) }"
+                                     t-on-pointerdown="(ev) => this.startSelection(ev, row, day_index)" t-on-pointerenter="(ev) => this.extendSelection(ev, row, day_index)"/>
+                                <span t-if="this.state.data.now !== false" class="o_myndaris_rental_now" t-attf-style="left: {{ this.state.data.now }}%;"/>
+                                <button t-foreach="row.bars" t-as="bar" t-key="bar.key" type="button" class="o_myndaris_rental_bar" t-attf-class="o_myndaris_rental_bar_{{ bar.state }}"
+                                        t-att-style="this.getBarStyle(bar)" t-att-title="bar.title" t-att-aria-label="bar.title" t-on-click.stop="() => this.openForm(bar.model, bar.id)">
+                                    <span t-out="bar.label"/>
+                                </button>
+                            </div>
+                        </div>
+                    </t>
+                </div>
+
+                <div t-if="this.state.data.rows.length" class="o_myndaris_rental_legend d-flex flex-wrap gap-3 mt-2 small text-muted">
+                    <span t-foreach="this.legend" t-as="item" t-key="item.state" class="d-inline-flex align-items-center gap-1">
+                        <span class="o_myndaris_rental_sample" t-attf-class="o_myndaris_rental_bar_{{ item.state }}" aria-hidden="true"/>
+                        <t t-out="item.label"/>
+                    </span>
+                    <span class="ms-md-auto">Click on a free day, or drag over several, to book.</span>
+                </div>
+            </div>
+        </div>
+    </t>
+
+</templates>

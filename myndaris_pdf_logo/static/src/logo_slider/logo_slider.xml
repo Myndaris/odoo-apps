@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="myndaris_pdf_logo.LogoSlider">
+        <span t-if="props.readonly"><t t-esc="value"/> mm</span>
+        <div t-else="" class="d-flex align-items-center gap-2">
+            <input type="range" class="form-range flex-grow-1" step="1"
+                   t-att-id="props.id" t-att-min="props.min" t-att-max="props.max" t-att-value="value"
+                   t-on-input="onInput" t-on-change="onChange"/>
+            <input type="number" class="o_input flex-shrink-0 text-end" style="width: 3.5rem;" aria-label="Millimeters"
+                   t-att-min="props.min" t-att-max="props.max" t-att-value="value" t-on-change="onChange"/>
+            <span class="flex-shrink-0 text-nowrap">mm</span>
+        </div>
+    </t>
+
+</templates>

@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="recipe_category_view_list" model="ir.ui.view">
+        <field name="name">myndaris.recipe.category.list</field>
+        <field name="model">myndaris.recipe.category</field>
+        <field name="arch" type="xml">
+            <list editable="bottom">
+                <field name="sequence" widget="handle"/>
+                <field name="name" placeholder="e.g. Desserts"/>
+                <field name="description" placeholder="e.g. Sweet endings for every season"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="recipe_category_action" model="ir.actions.act_window">
+        <field name="name">Recipe Categories</field>
+        <field name="res_model">myndaris.recipe.category</field>
+        <field name="view_mode">list</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Create your first category</p>
+            <p>Each category has its own page with its recipes, for example: Desserts.</p>
+        </field>
+    </record>
+
+    <record id="recipe_diet_view_list" model="ir.ui.view">
+        <field name="name">myndaris.recipe.diet.list</field>
+        <field name="model">myndaris.recipe.diet</field>
+        <field name="arch" type="xml">
+            <list editable="bottom">
+                <field name="sequence" widget="handle"/>
+                <field name="name" placeholder="e.g. Vegetarian"/>
+                <field name="schema_type"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="recipe_diet_action" model="ir.actions.act_window">
+        <field name="name">Recipe Diets</field>
+        <field name="res_model">myndaris.recipe.diet</field>
+        <field name="view_mode">list</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Create your first diet</p>
+            <p>Visitors can filter the recipes by diet, for example: Vegetarian.</p>
+        </field>
+    </record>
+
+    <record id="recipe_unit_view_list" model="ir.ui.view">
+        <field name="name">myndaris.recipe.unit.list</field>
+        <field name="model">myndaris.recipe.unit</field>
+        <field name="arch" type="xml">
+            <list editable="bottom">
+                <field name="sequence" widget="handle"/>
+                <field name="name" placeholder="e.g. slice"/>
+                <field name="name_plural" placeholder="e.g. slices"/>
+                <field name="other_names" placeholder="e.g. gr, grams"/>
+                <field name="use_fractions"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="recipe_unit_action" model="ir.actions.act_window">
+        <field name="name">Recipe Units</field>
+        <field name="res_model">myndaris.recipe.unit</field>
+        <field name="view_mode">list</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Create your first unit</p>
+            <p>The units of the ingredients, for example: g, cup or slice.</p>
+        </field>
+    </record>
+
+    <menuitem id="recipe_configuration_menu"
+        name="Recipes"
+        parent="website.menu_website_global_configuration"
+        sequence="44"
+        groups="website.group_website_designer">
+        <menuitem id="recipe_category_menu" name="Categories" action="recipe_category_action" sequence="10"/>
+        <menuitem id="recipe_diet_menu" name="Diets" action="recipe_diet_action" sequence="20"/>
+        <menuitem id="recipe_unit_menu" name="Units" action="recipe_unit_action" sequence="30"/>
+    </menuitem>
+
+</odoo>

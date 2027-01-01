@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="myndaris_email_control.PauseSystray">
+        <div t-if="pauses.length" class="o_myndaris_email_pause_systray d-flex align-items-center">
+            <button type="button" class="btn btn-warning btn-sm fw-bold text-nowrap mx-1" t-att-title="details" t-on-click="openPanel">
+                <i class="fa fa-pause-circle" role="img" aria-label="Customer emails paused"/>
+                <span class="d-none d-md-inline ms-1">Customer emails paused</span>
+            </button>
+        </div>
+    </t>
+</templates>

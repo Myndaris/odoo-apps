@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.form.myndaris.email.control</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="base_setup.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//block[@id='user_default_rights']" position="before">
+                <block title="Automatic Email Control" id="myndaris_email_control">
+                    <setting id="myndaris_email_panel" string="Automatic Emails" help="See and switch off the emails that Odoo sends on its own.">
+                        <div class="mt8">
+                            <button name="%(myndaris_email_control.action_open_panel)d" type="action" string="Open the Panel" icon="oi-arrow-right" class="btn-link"/>
+                        </div>
+                    </setting>
+                    <setting id="myndaris_email_log" string="List of Stopped Emails" help="It keeps the date, the document and the kind of email, never its content. Older lines are deleted every day.">
+                        <div class="mt8">
+                            <label for="myndaris_email_log_days" string="Keep it for" class="o_light_label me-1"/>
+                            <field name="myndaris_email_log_days" class="oe_inline o_field_narrow"/> days
+                        </div>
+                    </setting>
+                </block>
+            </xpath>
+        </field>
+    </record>
+</odoo>

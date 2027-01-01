@@ -1,0 +1,229 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="recipe_view_kanban" model="ir.ui.view">
+        <field name="name">myndaris.recipe.kanban</field>
+        <field name="model">myndaris.recipe</field>
+        <field name="arch" type="xml">
+            <kanban sample="1">
+                <field name="is_published"/>
+                <templates>
+                    <t t-name="card" class="flex-row">
+                        <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                        <field name="active" invisible="1"/>
+                        <aside class="o_kanban_aside_full">
+                            <field name="image_256" widget="image" options="{'img_class': 'object-fit-cover'}" alt="Photo of the recipe"/>
+                        </aside>
+                        <main class="ps-2">
+                            <field name="name" class="fw-bold fs-5"/>
+                            <field name="category_ids" widget="many2many_tags"/>
+                            <div class="mt-1">
+                                <span invisible="not total_time"><field name="total_time"/> min · </span><field name="servings"/> <field name="servings_unit" invisible="not servings_unit"/><span invisible="servings_unit">servings</span>
+                            </div>
+                            <footer class="pt-1">
+                                <span class="badge text-bg-success" invisible="not is_published">Published</span>
+                                <span class="badge text-bg-light" invisible="is_published">Not published</span>
+                            </footer>
+                        </main>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="recipe_view_list" model="ir.ui.view">
+        <field name="name">myndaris.recipe.list</field>
+        <field name="model">myndaris.recipe</field>
+        <field name="arch" type="xml">
+            <list multi_edit="1" sample="1">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="category_ids" widget="many2many_tags" optional="show"/>
+                <field name="diet_ids" widget="many2many_tags" optional="show"/>
+                <field name="difficulty" optional="show"/>
+                <field name="total_time" optional="show"/>
+                <field name="servings" optional="hide"/>
+                <field name="date" optional="show"/>
+                <field name="website_id" groups="website.group_multi_website" optional="show"/>
+                <field name="is_published" string="Published" widget="boolean_toggle"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="recipe_view_form" model="ir.ui.view">
+        <field name="name">myndaris.recipe.form</field>
+        <field name="model">myndaris.recipe</field>
+        <field name="arch" type="xml">
+            <form string="Recipe">
+                <header>
+                    <button name="website_publish_button" type="object" string="Publish" class="btn-primary"
+                            invisible="not id or is_published or not active"/>
+                    <button name="website_publish_button" type="object" string="Unpublish"
+                            invisible="not id or not is_published"/>
+                    <button name="%(myndaris_recipes.recipe_paste_action)d" type="action" string="Paste a recipe"
+                            invisible="not id" class="btn-secondary"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box" invisible="not id">
+                        <field name="is_published" widget="website_redirect_button"/>
+                    </div>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <field name="active" invisible="1"/>
+                    <field name="has_shop" invisible="1"/>
+                    <field name="image_1920" widget="image" class="oe_avatar" options="{'preview_image': 'image_256'}"/>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" placeholder="e.g. Lemon and Almond Cake"/></h1>
+                        <field name="summary" placeholder="One or two sentences that make people want to cook it"/>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="category_ids" widget="many2many_tags" placeholder="e.g. Desserts"/>
+                            <field name="diet_ids" widget="many2many_tags" placeholder="e.g. Vegetarian"/>
+                            <field name="cuisine" placeholder="e.g. Italian"/>
+                            <field name="author" placeholder="Your website"/>
+                            <field name="website_id" options="{'no_create': True}" placeholder="All websites" groups="website.group_multi_website"/>
+                        </group>
+                        <group>
+                            <field name="difficulty"/>
+                            <field name="prep_time"/>
+                            <field name="cook_time"/>
+                            <field name="rest_time"/>
+                            <label for="servings"/>
+                            <div class="o_row">
+                                <field name="servings" class="oe_inline"/>
+                                <field name="servings_unit" placeholder="servings"/>
+                            </div>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Ingredients" name="ingredients">
+                            <field name="ingredient_ids">
+                                <list editable="bottom" decoration-bf="display_type == 'section'" decoration-info="display_type == 'section'">
+                                    <control>
+                                        <create name="add_ingredient" string="Add an ingredient"/>
+                                        <create name="add_section" string="Add a group title" context="{'default_display_type': 'section'}"/>
+                                    </control>
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="display_type" column_invisible="1"/>
+                                    <field name="quantity" invisible="display_type == 'section'" options="{'hide_trailing_zeros': true}"/>
+                                    <field name="unit_id" invisible="display_type == 'section'" options="{'no_open': True}"/>
+                                    <field name="name" placeholder="e.g. Flour"/>
+                                    <field name="note" invisible="display_type == 'section'" placeholder="e.g. sifted"/>
+                                    <field name="product_ref" widget="myndaris_recipe_product" invisible="display_type == 'section'" column_invisible="not parent.has_shop"/>
+                                </list>
+                            </field>
+                            <p class="text-muted">Titles such as "For the dough" divide the ingredients in groups. Write 0.5 for half: visitors will see ½ if the unit uses fractions.</p>
+                            <group>
+                                <field name="allergens" placeholder="e.g. Gluten, eggs, milk"/>
+                            </group>
+                        </page>
+                        <page string="Steps" name="steps">
+                            <field name="step_ids">
+                                <list editable="bottom" open_form_view="True">
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="image_1920" widget="image" string="Photo" options="{'preview_image': 'image_128', 'size': [60, 60]}" width="80px"/>
+                                    <field name="name" optional="show" placeholder="Optional" width="200px"/>
+                                    <field name="description" placeholder="e.g. Beat the eggs with the sugar until they are pale."/>
+                                    <field name="timer" optional="show" width="100px"/>
+                                </list>
+                                <form string="Step">
+                                    <sheet>
+                                        <field name="image_1920" widget="image" class="oe_avatar" options="{'preview_image': 'image_256'}"/>
+                                        <group>
+                                            <field name="name" placeholder="Optional, e.g. Prepare the dough"/>
+                                            <field name="description" placeholder="e.g. Beat the eggs with the sugar until they are pale."/>
+                                            <field name="timer"/>
+                                        </group>
+                                    </sheet>
+                                </form>
+                            </field>
+                        </page>
+                        <page string="Tips and Article" name="article">
+                            <h3>Tips</h3>
+                            <field name="tips" placeholder="Substitutions, how to keep it, what to serve it with…"/>
+                            <h3 class="mt-4">Article</h3>
+                            <p class="text-muted">It is shown under the recipe. You can also write it on the page itself, with the blocks of the website editor.</p>
+                            <field name="description" placeholder="The story of the recipe"/>
+                        </page>
+                        <page string="Nutrition" name="nutrition">
+                            <p class="text-muted">Optional. Values per serving. Only the ones that you fill in are shown.</p>
+                            <group>
+                                <group>
+                                    <field name="calories"/>
+                                    <field name="fat"/>
+                                    <field name="saturated_fat"/>
+                                    <field name="carbohydrates"/>
+                                </group>
+                                <group>
+                                    <field name="sugars"/>
+                                    <field name="fibre"/>
+                                    <field name="protein"/>
+                                    <field name="salt"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="Search Engines" name="seo">
+                            <div class="alert alert-info" role="status" invisible="not google_missing">
+                                To have a better result in Google, add: <field name="google_missing" class="fw-bold"/>
+                            </div>
+                            <div class="alert alert-success" role="status" invisible="google_missing">
+                                This recipe has all the basic data for the recipe results of Google. Google decides when to show them.
+                            </div>
+                            <group>
+                                <field name="date"/>
+                                <field name="website_meta_title" placeholder="The name of the recipe"/>
+                                <field name="website_meta_description" string="Meta Description" placeholder="The summary of the recipe"/>
+                                <field name="website_meta_keywords" string="Keywords" placeholder="e.g. quick, Christmas, for children"/>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="recipe_view_search" model="ir.ui.view">
+        <field name="name">myndaris.recipe.search</field>
+        <field name="model">myndaris.recipe</field>
+        <field name="arch" type="xml">
+            <search string="Recipes">
+                <field name="name" string="Recipe"/>
+                <field name="ingredient_ids" string="Ingredient"/>
+                <field name="category_ids"/>
+                <field name="diet_ids"/>
+                <field name="cuisine"/>
+                <filter name="published" string="Published" domain="[('is_published', '=', True)]"/>
+                <filter name="unpublished" string="Not Published" domain="[('is_published', '=', False)]"/>
+                <separator/>
+                <filter name="without_photo" string="Without Photo" domain="[('image_1920', '=', False)]"/>
+                <separator/>
+                <filter name="inactive" string="Archived" domain="[('active', '=', False)]"/>
+                <group>
+                    <filter name="group_by_category" string="Category" context="{'group_by': 'category_ids'}"/>
+                    <filter name="group_by_diet" string="Diet" context="{'group_by': 'diet_ids'}"/>
+                    <filter name="group_by_difficulty" string="Difficulty" context="{'group_by': 'difficulty'}"/>
+                    <filter name="group_by_website" string="Website" context="{'group_by': 'website_id'}" groups="website.group_multi_website"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="recipe_action" model="ir.actions.act_window">
+        <field name="name">Recipes</field>
+        <field name="res_model">myndaris.recipe</field>
+        <field name="view_mode">kanban,list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Create your first recipe</p>
+            <p>Add a photo, the ingredients and the steps, and publish it. If you already have it in a document, save the recipe with its name and use "Paste a recipe".</p>
+        </field>
+    </record>
+
+    <menuitem id="recipe_menu"
+        name="Recipes"
+        action="recipe_action"
+        parent="website.menu_content"
+        sequence="61"
+        groups="website.group_website_designer"/>
+
+</odoo>

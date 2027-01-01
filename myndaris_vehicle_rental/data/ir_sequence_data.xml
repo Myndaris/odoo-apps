@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+
+    <record id="ir_sequence_rental_booking" model="ir.sequence">
+        <field name="name">Vehicle Rental</field>
+        <field name="code">myndaris.rental.booking</field>
+        <field name="prefix">RENT/%(range_year)s/</field>
+        <field name="padding">4</field>
+        <field name="use_date_range" eval="True"/>
+        <field name="company_id" eval="False"/>
+    </record>
+
+</odoo>

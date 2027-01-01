@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_myndaris_email_app_system,myndaris.email.app settings,model_myndaris_email_app,base.group_system,1,0,0,0
+access_myndaris_email_rule_system,myndaris.email.rule settings,model_myndaris_email_rule,base.group_system,1,1,0,0
+access_myndaris_email_stopped_system,myndaris.email.stopped settings,model_myndaris_email_stopped,base.group_system,1,0,0,1
+access_myndaris_email_pause_system,myndaris.email.pause settings,model_myndaris_email_pause,base.group_system,1,1,1,1

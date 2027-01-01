@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_myndaris_product_embed_sale_manager,myndaris.product.embed.sale.manager,model_myndaris_product_embed,sales_team.group_sale_manager,1,1,1,1
+access_myndaris_product_embed_designer,myndaris.product.embed.designer,model_myndaris_product_embed,website.group_website_designer,1,1,1,1
+access_myndaris_product_embed_stat_sale_manager,myndaris.product.embed.stat.sale.manager,model_myndaris_product_embed_stat,sales_team.group_sale_manager,1,0,0,0
+access_myndaris_product_embed_stat_designer,myndaris.product.embed.stat.designer,model_myndaris_product_embed_stat,website.group_website_designer,1,0,0,0

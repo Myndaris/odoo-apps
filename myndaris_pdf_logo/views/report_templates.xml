@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Pages with the documents as HTML -->
+    <template id="report_layout" inherit_id="web.report_layout">
+        <xpath expr="//head" position="inside">
+            <style t-out="env['res.company']._myndaris_get_logo_css()"/>
+        </xpath>
+    </template>
+
+    <!-- Header and footer of the PDF files -->
+    <template id="minimal_layout" inherit_id="web.minimal_layout">
+        <xpath expr="//head" position="inside">
+            <style t-if="subst" t-out="env['res.company']._myndaris_get_logo_css()"/>
+        </xpath>
+    </template>
+
+    <!-- These layouts have a drawing behind the header, that grows with the logo -->
+    <template id="external_layout_folder" inherit_id="web.external_layout_folder">
+        <xpath expr="//t[@t-set='header_shape_height']" position="after">
+            <t t-set="header_shape_height" t-value="company._myndaris_get_background_height(header_shape_height)"/>
+        </xpath>
+    </template>
+    <template id="external_layout_wave" inherit_id="web.external_layout_wave">
+        <xpath expr="//t[@t-set='header_shape_height']" position="after">
+            <t t-set="header_shape_height" t-value="company._myndaris_get_background_height(header_shape_height)"/>
+        </xpath>
+    </template>
+
+</odoo>

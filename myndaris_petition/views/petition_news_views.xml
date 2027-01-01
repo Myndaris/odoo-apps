@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="petition_news_view_form" model="ir.ui.view">
+        <field name="name">myndaris.petition.news.form</field>
+        <field name="model">myndaris.petition.news</field>
+        <field name="arch" type="xml">
+            <form string="News">
+                <sheet>
+                    <field name="petition_id" invisible="1"/>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" placeholder="e.g. We have met with the City Council"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="date"/>
+                            <field name="is_published"/>
+                        </group>
+                        <group>
+                            <field name="mail_state" widget="badge" decoration-success="mail_state == 'sent'" decoration-info="mail_state == 'sending'"/>
+                            <field name="mail_count" invisible="mail_state == 'none'"/>
+                        </group>
+                    </group>
+                    <field name="body" placeholder="What has happened since the last time, and what comes next"/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+</odoo>

@@ -1,0 +1,3336 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* myndaris_club_members
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0-20261203\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-31 22:17+0000\n"
+"PO-Revision-Date: 2026-12-31 22:17+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: myndaris_club_members
+#. odoo-python
+#: code:addons/myndaris_club_members/models/club_fee.py:0
+msgid ""
+"%(member)s already has a fee of this type for those dates (from %(date)s)."
+msgstr ""
+
+#. module: myndaris_club_members
+#. odoo-python
+#: code:addons/myndaris_club_members/models/website.py:0
+msgid ""
+"%(user)s cannot take care of the applications: they need access to Club "
+"Members and to the company %(company)s."
+msgstr ""
+
+#. module: myndaris_club_members
+#. odoo-python
+#: code:addons/myndaris_club_members/models/club_member.py:0
+msgid ""
+"%s has fees, so their history has to stay. Use the button \"Leaves the "
+"club\" and, later, \"Delete personal data\"."
+msgstr ""
+
+#. module: myndaris_club_members
+#. odoo-python
+#: code:addons/myndaris_club_members/models/club_member.py:0
+msgid "%s has not left the club yet."
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.actions.report,print_report_name:myndaris_club_members.action_report_club_card
+msgid "'Card - %s' % (object.number or object.name)"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.join_form
+msgid ""
+". We have copied the contact details: change them if they are different."
+msgstr ""
+
+#. module: myndaris_club_members
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.card_page
+msgid "<br/>Member since"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:mail.template,body_html:myndaris_club_members.mail_template_fee
+msgid ""
+"<div style=\"margin: 0px; padding: 0px;\">\n"
+"    <p style=\"margin: 0px 0px 16px 0px; padding: 0px; font-size: 13px;\">\n"
+"        Hello <t t-out=\"object.payer_id.name or ''\">Olivia Bennett</t>,\n"
+"    </p>\n"
+"    <p style=\"margin: 0px 0px 16px 0px; padding: 0px; font-size: 13px;\">\n"
+"        This is the membership fee:\n"
+"    </p>\n"
+"    <table style=\"width: 100%; margin: 0px 0px 16px 0px; font-size: 13px; border-collapse: collapse;\">\n"
+"        <tr t-foreach=\"object._get_mail_fees()\" t-as=\"fee\">\n"
+"            <td style=\"padding: 8px 8px 8px 0px; border-bottom: 1px solid #dddddd;\"><strong t-out=\"fee.name or ''\">Olivia Bennett</strong><br/><t t-out=\"fee.type_id.name or ''\">Adult</t>, <t t-out=\"fee._get_period_text()\">01/01/2027 - 12/31/2027</t></td>\n"
+"            <td style=\"padding: 8px 0px; border-bottom: 1px solid #dddddd; text-align: right; white-space: nowrap;\" t-out=\"format_amount(fee.total_included, fee.currency_id)\">€ 40.00</td>\n"
+"        </tr>\n"
+"        <tr>\n"
+"            <td style=\"padding: 8px 8px 8px 0px;\"><strong>To pay before <t t-out=\"format_date(object.date_due)\">01/31/2027</t></strong></td>\n"
+"            <td style=\"padding: 8px 0px; text-align: right; white-space: nowrap;\"><strong t-out=\"object._get_mail_total()\">€ 40.00</strong></td>\n"
+"        </tr>\n"
+"    </table>\n"
+"    <t t-set=\"payment_url\" t-value=\"object._get_mail_payment_url()\"/>\n"
+"    <p t-if=\"payment_url\" style=\"margin: 24px 0px; padding: 0px; font-size: 13px; text-align: center;\">\n"
+"        <a t-att-href=\"payment_url\" style=\"display: inline-block; padding: 12px 24px; background-color: #0E7C6F; color: #FFFFFF; border-radius: 6px; text-decoration: none; font-size: 15px;\">See the invoice</a>\n"
+"    </p>\n"
+"    <p style=\"margin: 0px 0px 16px 0px; padding: 0px; font-size: 13px;\">\n"
+"        If you have already paid it, you do not have to do anything else. Thank you for being part of the club.\n"
+"    </p>\n"
+"    <p style=\"margin: 0px; padding: 0px; font-size: 13px;\">\n"
+"        <t t-out=\"object.company_id.name or ''\">Harbour Sports Club</t><t t-if=\"object.company_id.phone\"><br/><t t-out=\"object.company_id.phone\">+34 600 000 000</t></t>\n"
+"    </p>\n"
+"</div>\n"
+"        "
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:mail.template,body_html:myndaris_club_members.mail_template_fee_reminder
+msgid ""
+"<div style=\"margin: 0px; padding: 0px;\">\n"
+"    <p style=\"margin: 0px 0px 16px 0px; padding: 0px; font-size: 13px;\">\n"
+"        Hello <t t-out=\"object.payer_id.name or ''\">Olivia Bennett</t>,\n"
+"    </p>\n"
+"    <p style=\"margin: 0px 0px 16px 0px; padding: 0px; font-size: 13px;\">\n"
+"        We have not received the payment of this membership fee yet:\n"
+"    </p>\n"
+"    <table style=\"width: 100%; margin: 0px 0px 16px 0px; font-size: 13px; border-collapse: collapse;\">\n"
+"        <tr t-foreach=\"object._get_mail_fees()\" t-as=\"fee\">\n"
+"            <td style=\"padding: 8px 8px 8px 0px; border-bottom: 1px solid #dddddd;\"><strong t-out=\"fee.name or ''\">Olivia Bennett</strong><br/><t t-out=\"fee.type_id.name or ''\">Adult</t>, <t t-out=\"fee._get_period_text()\">01/01/2027 - 12/31/2027</t></td>\n"
+"            <td style=\"padding: 8px 0px; border-bottom: 1px solid #dddddd; text-align: right; white-space: nowrap;\" t-out=\"format_amount(fee.total_included, fee.currency_id)\">€ 40.00</td>\n"
+"        </tr>\n"
+"        <tr>\n"
+"            <td style=\"padding: 8px 8px 8px 0px;\"><strong>To pay before <t t-out=\"format_date(object.date_due)\">01/31/2027</t></strong></td>\n"
+"            <td style=\"padding: 8px 0px; text-align: right; white-space: nowrap;\"><strong t-out=\"object._get_mail_total()\">€ 40.00</strong></td>\n"
+"        </tr>\n"
+"    </table>\n"
+"    <t t-set=\"payment_url\" t-value=\"object._get_mail_payment_url()\"/>\n"
+"    <p t-if=\"payment_url\" style=\"margin: 24px 0px; padding: 0px; font-size: 13px; text-align: center;\">\n"
+"        <a t-att-href=\"payment_url\" style=\"display: inline-block; padding: 12px 24px; background-color: #0E7C6F; color: #FFFFFF; border-radius: 6px; text-decoration: none; font-size: 15px;\">See the invoice</a>\n"
+"    </p>\n"
+"    <p style=\"margin: 0px 0px 16px 0px; padding: 0px; font-size: 13px;\">\n"
+"        If you have paid it in the last few days, please ignore this email. If there is any problem, reply to it and we will help you.\n"
+"    </p>\n"
+"    <p style=\"margin: 0px; padding: 0px; font-size: 13px;\">\n"
+"        <t t-out=\"object.company_id.name or ''\">Harbour Sports Club</t><t t-if=\"object.company_id.phone\"><br/><t t-out=\"object.company_id.phone\">+34 600 000 000</t></t>\n"
+"    </p>\n"
+"</div>\n"
+"        "
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:mail.template,body_html:myndaris_club_members.mail_template_card
+msgid ""
+"<div style=\"margin: 0px; padding: 0px;\">\n"
+"    <p style=\"margin: 0px 0px 16px 0px; padding: 0px; font-size: 13px;\">\n"
+"        Hello,\n"
+"    </p>\n"
+"    <p style=\"margin: 0px 0px 16px 0px; padding: 0px; font-size: 13px;\">\n"
+"        This is the membership card of <strong t-out=\"object.name or ''\">Olivia Bennett</strong>, member number <strong t-out=\"object.number or ''\">0012</strong>.\n"
+"    </p>\n"
+"    <p style=\"margin: 24px 0px; padding: 0px; font-size: 13px; text-align: center;\">\n"
+"        <a t-att-href=\"object.card_url\" style=\"display: inline-block; padding: 12px 24px; background-color: #0E7C6F; color: #FFFFFF; border-radius: 6px; text-decoration: none; font-size: 15px;\">Open the card</a>\n"
+"    </p>\n"
+"    <p style=\"margin: 0px 0px 16px 0px; padding: 0px; font-size: 13px;\">\n"
+"        Open it on your phone and show its QR code when somebody asks you for it. You can also download it as a PDF to print it.\n"
+"    </p>\n"
+"    <p style=\"margin: 0px 0px 16px 0px; padding: 0px; font-size: 13px;\">\n"
+"        This link is personal: anybody who has it can see the card. If you lose it or share it by mistake, tell us and we will send you a new one.\n"
+"    </p>\n"
+"    <p style=\"margin: 0px; padding: 0px; font-size: 13px;\">\n"
+"        <t t-out=\"object.company_id.name or ''\">Harbour Sports Club</t><t t-if=\"object.company_id.phone\"><br/><t t-out=\"object.company_id.phone\">+34 600 000 000</t></t>\n"
+"    </p>\n"
+"</div>\n"
+"        "
+msgstr ""
+
+#. module: myndaris_club_members
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.view_club_member_form
+msgid ""
+"<span class=\"o_stat_text\">Card on the</span><span "
+"class=\"o_stat_text\">phone</span>"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.view_club_member_form
+msgid "<span class=\"o_stat_text\">Contact</span>"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.view_club_fee_form
+msgid "<span class=\"o_stat_text\">Invoice</span>"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.view_club_application_form
+msgid "<span class=\"o_stat_text\">Member</span>"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.view_partner_form
+msgid "<span class=\"o_stat_text\">Membership</span>"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.view_club_type_form
+msgid "<span class=\"text-muted\">(0: no limit)</span>"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.res_config_settings_view_form
+msgid ""
+"<span class=\"text-muted\">This company has no website yet, so it cannot "
+"have the join form. Create one in Website &gt; Configuration, or change to "
+"another company.</span>"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.view_club_type_overview
+msgid "<span>New applications</span>"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.view_club_type_overview
+msgid "<span>No current fee</span>"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.view_club_type_overview
+msgid "<span>Payment pending</span>"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.view_club_type_overview
+msgid "<span>Unpaid</span>"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.view_club_type_overview
+msgid "<span>Up to date</span>"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.view_club_application_form
+msgid ""
+"<strong>Are they already in your contacts?</strong> These contacts have the "
+"same email address:"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.join_privacy
+msgid "<strong>How long the application is kept:</strong> up to"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.join_privacy
+msgid "<strong>How long the data of the members is kept:</strong>"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.view_club_application_form
+msgid ""
+"<strong>Is the parent or guardian already in your contacts?</strong> These "
+"contacts have the same email address:"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.join_privacy
+msgid ""
+"<strong>What it is for:</strong> to answer your application and to manage "
+"your membership and its fees. It is not used for anything else."
+msgstr ""
+
+#. module: myndaris_club_members
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.join_privacy
+msgid "<strong>Who is responsible for your data:</strong>"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.join_privacy
+msgid ""
+"<strong>Why we can use it:</strong> because you ask us for a membership and "
+"we need the data to manage it (article 6.1.b of the GDPR) and, for the "
+"invoices, because the law requires it (article 6.1.c)."
+msgstr ""
+
+#. module: myndaris_club_members
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.join_privacy
+msgid ""
+"<strong>Your rights:</strong> you can ask us to see, correct or delete your "
+"data, and complain to the data protection authority."
+msgstr ""
+
+#. module: myndaris_club_members
+#. odoo-python
+#: code:addons/myndaris_club_members/models/club_fee.py:0
+msgid ""
+"A fee with an invoice is cancelled from the invoice: cancel it or create a "
+"credit note."
+msgstr ""
+
+#. module: myndaris_club_members
+#. odoo-python
+#: code:addons/myndaris_club_members/models/club_member.py:0
+msgid "A member cannot leave before joining."
+msgstr ""
+
+#. module: myndaris_club_members
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.view_club_application_form
+msgid "A new contact is created"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.res_config_settings_view_form
+msgid ""
+"A page where visitors choose a membership type and send their details. "
+"Nobody is a member until you approve them. Check your fees before turning it"
+" on."
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_application__message_needaction
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_member__message_needaction
+msgid "Action Needed"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_type__active
+msgid "Active"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_application__activity_ids
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_member__activity_ids
+msgid "Activities"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_application__activity_exception_decoration
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_member__activity_exception_decoration
+msgid "Activity Exception Decoration"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_application__activity_state
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_member__activity_state
+msgid "Activity State"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_application__activity_type_icon
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_member__activity_type_icon
+msgid "Activity Type Icon"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.join_form
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.join_received
+msgid "Add another member of the family"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.res_config_settings_view_form
+msgid "Add it to the website menu"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.join_form
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.res_config_settings_view_form
+msgid "Address"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:myndaris.club.type,name:myndaris_club_members.type_adult
+msgid "Adult"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_member__age
+msgid "Age"
+msgstr ""
+
+#. module: myndaris_club_members
+#. odoo-python
+#: code:addons/myndaris_club_members/wizard/club_renewal.py:0
+msgid "Age: %s"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.view_club_type_form
+msgid "Ages"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.ui.menu,name:myndaris_club_members.menu_club_fee
+msgid "All Fees"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.view_club_renewal_form
+msgid "All of them"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:res.groups,comment:myndaris_club_members.group_club_manager
+msgid ""
+"Also sets up the membership types, invoices the fees and deletes personal "
+"data. Includes access to Invoicing."
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.model.constraint,message:myndaris_club_members.constraint_myndaris_club_member_number_unique
+msgid "Another member already has this number."
+msgstr ""
+
+#. module: myndaris_club_members
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.view_club_application_form
+msgid "Application"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.join_received
+msgid "Application received"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.actions.act_window,name:myndaris_club_members.action_club_application
+#: model:ir.ui.menu,name:myndaris_club_members.menu_club_application
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.res_config_settings_view_form
+msgid "Applications"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.view_club_application_form
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.view_club_application_list
+msgid "Approve"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.model.fields.selection,name:myndaris_club_members.selection__myndaris_club_application__state__approved
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.view_club_application_search
+msgid "Approved"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.model.fields.selection,name:myndaris_club_members.selection__myndaris_club_type__start_month__4
+msgid "April"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.view_club_type_form
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.view_club_type_search
+msgid "Archived"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.res_config_settings_view_form
+msgid ""
+"Ask also for the address, for example if your invoices need it. Ask only for"
+" what the club really uses."
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.model.fields,field_description:myndaris_club_members.field_res_config_settings__myndaris_club_ask_address
+#: model:ir.model.fields,field_description:myndaris_club_members.field_website__myndaris_club_ask_address
+msgid "Ask for the Address in the Join Form"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.model.fields.selection,name:myndaris_club_members.selection__myndaris_club_leave__leave_reason__request
+#: model:ir.model.fields.selection,name:myndaris_club_members.selection__myndaris_club_member__leave_reason__request
+msgid "At their request"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_application__message_attachment_count
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_member__message_attachment_count
+msgid "Attachment Count"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.model.fields.selection,name:myndaris_club_members.selection__myndaris_club_type__start_month__8
+msgid "August"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.view_club_member_form
+msgid "Automatic"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_member__avatar_128
+msgid "Avatar 128"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.join_received
+msgid "Back to the website"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.join_form
+msgid "Become a member"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.model.fields,help:myndaris_club_members.field_myndaris_club_member__payer_id
+msgid "By default, the contact of the family, the guardian or the member."
+msgstr ""
+
+#. module: myndaris_club_members
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.view_club_fee_form
+msgid "Cancel"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_leave__cancel_fees
+msgid "Cancel the Fees without an Invoice"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_fee__is_cancelled
+#: model:ir.model.fields.selection,name:myndaris_club_members.selection__myndaris_club_fee__state__cancel
+msgid "Cancelled"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.view_club_member_form
+msgid "Card"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_member__card_token
+msgid "Card Token"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.res_config_settings_view_form
+msgid "Card for the new members"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_member__card_url
+msgid "Card on the Phone"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_type__prorate
+msgid "Charge Only the Remaining Months"
+msgstr ""
+
+#. module: myndaris_club_members
+#. odoo-python
+#: code:addons/myndaris_club_members/models/club_member.py:0
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.view_club_member_form
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.view_club_member_list
+msgid "Charge the Fee"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.model.fields,help:myndaris_club_members.field_myndaris_club_type__joining_fee
+msgid "Charged only once, with the first fee. With 0, there is none."
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_renewal_line__warning
+msgid "Check"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_member__check_token
+msgid "Check Token"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.check_page
+msgid "Check a card"
+msgstr ""
+
+#. module: myndaris_club_members
+#. odoo-python
+#: code:addons/myndaris_club_members/models/club_application.py:0
+msgid "Choose a membership type of the same company."
+msgstr ""
+
+#. module: myndaris_club_members
+#. odoo-python
+#: code:addons/myndaris_club_members/controllers/main.py:0
+msgid "Choose a membership type."
+msgstr ""
+
+#. module: myndaris_club_members
+#. odoo-python
+#: code:addons/myndaris_club_members/models/club_member.py:0
+msgid "Choose only members of one company to charge their fees."
+msgstr ""
+
+#. module: myndaris_club_members
+#. odoo-python
+#: code:addons/myndaris_club_members/models/club_member.py:0
+msgid "Choose or create the contact of the member."
+msgstr ""
+
+#. module: myndaris_club_members
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.view_club_fee_form
+msgid "Choose the members covered by this fee"
+msgstr ""
+
+#. module: myndaris_club_members
+#. odoo-python
+#: code:addons/myndaris_club_members/models/club_fee.py:0
+msgid "Choose who pays the fee of %s."
+msgstr ""
+
+#. module: myndaris_club_members
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.join_form
+msgid ""
+"Choose your membership and send us your details. We will check them and "
+"write to you."
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_application__city
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.join_form
+msgid "City"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.view_club_renewal_form
+msgid "Close"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.ui.menu,name:myndaris_club_members.menu_club_root
+#: model:res.groups.privilege,name:myndaris_club_members.privilege_club
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.res_config_settings_view_form
+msgid "Club Members"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:mail.template,name:myndaris_club_members.mail_template_card
+msgid "Club Members: Membership Card"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:mail.template,name:myndaris_club_members.mail_template_fee
+msgid "Club Members: Membership Fee"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:mail.template,name:myndaris_club_members.mail_template_fee_reminder
+msgid "Club Members: Unpaid Fee Reminder"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.actions.server,name:myndaris_club_members.ir_cron_club_delete_old_ir_actions_server
+msgid "Club Members: delete old personal data"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.actions.server,name:myndaris_club_members.ir_cron_club_reminders_ir_actions_server
+msgid "Club Members: remind the unpaid fees"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.actions.server,name:myndaris_club_members.ir_cron_club_states_ir_actions_server
+msgid "Club Members: update the status of the members"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.model,name:myndaris_club_members.model_myndaris_club_member
+msgid "Club Membership"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_type__color
+msgid "Color"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.model.fields,help:myndaris_club_members.field_myndaris_club_member__type_color
+#: model:ir.model.fields,help:myndaris_club_members.field_myndaris_club_type__color
+msgid "Color of the membership cards of this type."
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.model,name:myndaris_club_members.model_res_company
+msgid "Companies"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_application__company_id
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_evolution__company_id
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_family__company_id
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_fee__company_id
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_member__company_id
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_renewal__company_id
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_renewal_line__company_id
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_type__company_id
+msgid "Company"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.check_page
+msgid "Compare the number and the initials with the card."
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.model,name:myndaris_club_members.model_res_config_settings
+msgid "Config Settings"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.ui.menu,name:myndaris_club_members.menu_club_config
+msgid "Configuration"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.view_club_leave_form
+msgid "Confirm"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.model,name:myndaris_club_members.model_res_partner
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_member__partner_id
+msgid "Contact"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.view_club_application_form
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.view_club_member_form
+msgid "Contact Details"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.view_club_fee_form
+msgid "Create Invoice"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.view_club_fee_list
+msgid "Create Invoices"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.model.fields.selection,name:myndaris_club_members.selection__myndaris_club_renewal__mode__invoice
+msgid "Create and confirm the invoices"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.model.fields.selection,name:myndaris_club_members.selection__myndaris_club_renewal__mode__draft
+msgid "Create draft invoices, to check them first"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.view_club_renewal_form
+msgid "Create the Fees"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.model.fields.selection,name:myndaris_club_members.selection__res_company__myndaris_club_approval_fee__invoice
+msgid "Create the invoice and email it"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model_terms:ir.actions.act_window,help:myndaris_club_members.action_club_overview
+msgid "Create them in Configuration &gt; Membership Types."
+msgstr ""
+
+#. module: myndaris_club_members
+#: model_terms:ir.actions.act_window,help:myndaris_club_members.action_club_family
+msgid "Create your first family"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model_terms:ir.actions.act_window,help:myndaris_club_members.action_club_member
+msgid "Create your first member"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model_terms:ir.actions.act_window,help:myndaris_club_members.action_club_type
+msgid "Create your first membership type"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_application__create_uid
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_family__create_uid
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_fee__create_uid
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_leave__create_uid
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_member__create_uid
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_renewal__create_uid
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_renewal_line__create_uid
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_type__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_application__create_date
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_family__create_date
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_fee__create_date
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_leave__create_date
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_member__create_date
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_renewal__create_date
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_renewal_line__create_date
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_type__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.res_config_settings_view_form
+msgid "Credit"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_fee__currency_id
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_renewal__currency_id
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_renewal_line__currency_id
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_type__currency_id
+msgid "Currency"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.view_club_member_search
+msgid "Current Members"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.view_club_member_former_list
+msgid "Data Deleted"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_evolution__date
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.view_club_evolution_search
+msgid "Date"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_application__birthdate
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_member__birthdate
+msgid "Date of Birth"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.join_form
+msgid "Date of birth"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.res_config_settings_view_form
+msgid "Days"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.model.fields,field_description:myndaris_club_members.field_res_company__myndaris_club_reminder_days
+#: model:ir.model.fields,field_description:myndaris_club_members.field_res_config_settings__myndaris_club_reminder_days
+msgid "Days between Fee Reminders"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.res_config_settings_view_form
+msgid "Days between emails"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.model.fields,field_description:myndaris_club_members.field_res_company__myndaris_club_application_days
+#: model:ir.model.fields,field_description:myndaris_club_members.field_res_config_settings__myndaris_club_application_days
+msgid "Days to Keep Processed Applications"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_type__payment_days
+msgid "Days to Pay"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.model.fields.selection,name:myndaris_club_members.selection__myndaris_club_leave__leave_reason__deceased
+#: model:ir.model.fields.selection,name:myndaris_club_members.selection__myndaris_club_member__leave_reason__deceased
+msgid "Deceased"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.model.fields.selection,name:myndaris_club_members.selection__myndaris_club_type__start_month__12
+msgid "December"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.model.fields.selection,name:myndaris_club_members.selection__myndaris_club_leave__leave_reason__rules
+#: model:ir.model.fields.selection,name:myndaris_club_members.selection__myndaris_club_member__leave_reason__rules
+msgid "Decision of the club"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.view_club_member_form
+msgid "Delete"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.view_club_member_form
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.view_club_member_former_list
+msgid "Delete Personal Data"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.res_config_settings_view_form
+msgid ""
+"Delete the personal data of those who left the club after these months. With"
+" 0, nothing is deleted automatically: the join page says so, and you can do "
+"it by hand in Members > Former Members."
+msgstr ""
+
+#. module: myndaris_club_members
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.view_club_member_form
+msgid "Delete the personal data?"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_type__description
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.view_club_type_form
+msgid "Description"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.view_club_evolution_pivot
+msgid "Difference"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.view_club_leave_form
+msgid "Discard"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_application__display_name
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_evolution__display_name
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_family__display_name
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_fee__display_name
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_leave__display_name
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_member__display_name
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_renewal__display_name
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_renewal_line__display_name
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_type__display_name
+#: model:ir.model.fields,field_description:myndaris_club_members.field_res_company__display_name
+#: model:ir.model.fields,field_description:myndaris_club_members.field_res_config_settings__display_name
+#: model:ir.model.fields,field_description:myndaris_club_members.field_res_partner__display_name
+#: model:ir.model.fields,field_description:myndaris_club_members.field_website__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.card_page
+msgid "Download to print"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.model.fields.selection,name:myndaris_club_members.selection__myndaris_club_fee__state__draft
+msgid "Draft Invoice"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.view_club_family_form
+msgid "Each member has their own invoices"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.res_config_settings_view_form
+msgid "Edit the email"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_application__email
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_member__email
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.join_form
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.view_club_application_form
+msgid "Email"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_renewal__send_mail
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.view_club_fee_form
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.view_club_fee_list
+msgid "Email the Fee"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.model.fields.selection,name:myndaris_club_members.selection__res_company__myndaris_club_approval_fee__mail
+msgid "Email the amount and the last day to pay"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.res_config_settings_view_form
+msgid "Email the card as soon as you approve an application."
+msgstr ""
+
+#. module: myndaris_club_members
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.join_form
+msgid "Email<span class=\"o_myndaris_club_optional d-none\"> (optional)</span>"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.res_config_settings_view_form
+msgid "Emails"
+msgstr ""
+
+#. module: myndaris_club_members
+#. odoo-python
+#: code:addons/myndaris_club_members/models/club_member.py:0
+msgid "Emails on their way: %s."
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.model.fields,help:myndaris_club_members.field_myndaris_club_fee__date_end
+msgid "Empty if the membership has no end."
+msgstr ""
+
+#. module: myndaris_club_members
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.view_club_renewal_form
+msgid ""
+"Everybody already has a fee up to that day. Choose a later day to prepare "
+"the next renewals."
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.actions.act_window,name:myndaris_club_members.action_club_evolution
+#: model:ir.ui.menu,name:myndaris_club_members.menu_club_report_evolution
+msgid "Evolution"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.model,name:myndaris_club_members.model_myndaris_club_evolution
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.view_club_evolution_graph
+msgid "Evolution of the Members"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_application__partner_id
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.view_club_application_form
+msgid "Existing Contact"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_application__guardian_partner_id
+msgid "Existing Contact of the Guardian"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.actions.act_window,name:myndaris_club_members.action_club_family
+#: model:ir.ui.menu,name:myndaris_club_members.menu_club_family
+msgid "Families and Groups"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:myndaris.club.type,name:myndaris_club_members.type_family
+msgid "Family"
+msgstr ""
+
+#. module: myndaris_club_members
+#. odoo-python
+#: code:addons/myndaris_club_members/models/club_application.py:0
+msgid "Family of %s"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_member__family_id
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.view_club_family_form
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.view_club_member_search
+msgid "Family or Group"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.model,name:myndaris_club_members.model_myndaris_club_family
+msgid "Family or Group of Members"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.model.fields.selection,name:myndaris_club_members.selection__myndaris_club_type__start_month__2
+msgid "February"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_fee__amount
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_renewal_line__amount
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_type__fee
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.view_club_type_form
+msgid "Fee"
+msgstr ""
+
+#. module: myndaris_club_members
+#. odoo-python
+#: code:addons/myndaris_club_members/models/club_fee.py:0
+msgid "Fee Invoices"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_type__period_type
+msgid "Fee Period"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.report_club_card_document
+msgid "Fee not paid"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.actions.act_window,name:myndaris_club_members.action_club_fee
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_member__fee_ids
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_renewal__line_ids
+#: model:ir.ui.menu,name:myndaris_club_members.menu_club_fees
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.view_club_fee_graph
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.view_club_fee_pivot
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.view_club_member_form
+msgid "Fees"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_family__payer_id
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_member__payer_id
+msgid "Fees Invoiced to"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_renewal__until
+msgid "Fees That Start until"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.view_club_renewal_form
+msgid "Fees:"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.model.fields,field_description:myndaris_club_members.field_res_company__myndaris_club_approval_fee
+#: model:ir.model.fields,field_description:myndaris_club_members.field_res_config_settings__myndaris_club_approval_fee
+msgid "First Fee on Approval"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_member__first_join_date
+msgid "First Joined on"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.join_form
+msgid "First and last name"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.res_config_settings_view_form
+msgid "First fee of the new members"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.model.fields.selection,name:myndaris_club_members.selection__myndaris_club_type__period_type__calendar
+msgid "Fixed dates, the same for everybody"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_application__message_follower_ids
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_member__message_follower_ids
+msgid "Followers"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_application__message_partner_ids
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_member__message_partner_ids
+msgid "Followers (Partners)"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.model.fields,help:myndaris_club_members.field_myndaris_club_application__activity_type_icon
+#: model:ir.model.fields,help:myndaris_club_members.field_myndaris_club_member__activity_type_icon
+msgid "Font awesome icon e.g. fa-tasks"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model_terms:ir.actions.act_window,help:myndaris_club_members.action_club_type
+msgid ""
+"For example Adult, Youth or Family, each one with its fee and its period."
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:myndaris.club.type,description:myndaris_club_members.type_adult
+msgid "For people aged 18 or over."
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.actions.act_window,name:myndaris_club_members.action_club_member_former
+#: model:ir.ui.menu,name:myndaris_club_members.menu_club_former
+msgid "Former Members"
+msgstr ""
+
+#. module: myndaris_club_members
+#. odoo-python
+#: code:addons/myndaris_club_members/models/club_member.py:0
+msgid "Former member"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.res_config_settings_view_form
+msgid "Former members"
+msgstr ""
+
+#. module: myndaris_club_members
+#. odoo-python
+#: code:addons/myndaris_club_members/models/club_member.py:0
+msgid "Former members have no card."
+msgstr ""
+
+#. module: myndaris_club_members
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.join_form
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.view_club_type_overview
+msgid "Free"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.model.fields.selection,name:myndaris_club_members.selection__myndaris_club_member__state__trial
+msgid "Free Trial"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_type__trial_days
+msgid "Free Trial (Days)"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_fee__date_start
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_renewal_line__date_start
+msgid "From"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_type__age_from
+msgid "From Age"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.model.fields.selection,name:myndaris_club_members.selection__myndaris_club_type__period_type__joining
+msgid "From the day each member joins"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.model.fields,help:myndaris_club_members.field_myndaris_club_leave__left_date
+msgid ""
+"From this day, the card is not valid. It can be a future day, for example "
+"the end of the year."
+msgstr ""
+
+#. module: myndaris_club_members
+#: model_terms:ir.actions.act_window,help:myndaris_club_members.action_club_fee_unpaid
+msgid "Good news: nobody owes a fee"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_application__guardian_email
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_member__guardian_email
+msgid "Guardian's Email"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_application__guardian_phone
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_member__guardian_phone
+msgid "Guardian's Phone"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.model.fields.selection,name:myndaris_club_members.selection__myndaris_club_type__period_months__6
+msgid "Half year"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_leave__has_fees
+msgid "Has Fees"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_application__has_message
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_member__has_message
+msgid "Has Message"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_leave__has_open_fees
+msgid "Has Open Fees"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_renewal__has_taxes
+msgid "Has Taxes"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model_terms:ir.actions.act_window,help:myndaris_club_members.action_club_member_former
+msgid ""
+"Here you can bring somebody back, or delete the personal data that the club "
+"no longer needs."
+msgstr ""
+
+#. module: myndaris_club_members
+#: model_terms:ir.actions.act_window,help:myndaris_club_members.action_club_evolution
+msgid ""
+"Here you will see how many members the club has each month, and who joins "
+"and leaves."
+msgstr ""
+
+#. module: myndaris_club_members
+#: model_terms:ir.actions.act_window,help:myndaris_club_members.action_club_member_report
+msgid ""
+"Here you will see how many members there are of each type and with each "
+"status."
+msgstr ""
+
+#. module: myndaris_club_members
+#: model_terms:ir.actions.act_window,help:myndaris_club_members.action_club_fee_report
+msgid ""
+"Here you will see what has been charged and what is still unpaid, by year "
+"and by type."
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:myndaris.club.type,name:myndaris_club_members.type_honorary
+msgid "Honorary"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.join_form
+msgid "I have read this information and I accept the rules of the club."
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_application__id
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_evolution__id
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_family__id
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_fee__id
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_leave__id
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_member__id
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_renewal__id
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_renewal_line__id
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_type__id
+#: model:ir.model.fields,field_description:myndaris_club_members.field_res_company__id
+#: model:ir.model.fields,field_description:myndaris_club_members.field_res_config_settings__id
+#: model:ir.model.fields,field_description:myndaris_club_members.field_res_partner__id
+#: model:ir.model.fields,field_description:myndaris_club_members.field_website__id
+msgid "ID"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_application__activity_exception_icon
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_member__activity_exception_icon
+msgid "Icon"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.model.fields,help:myndaris_club_members.field_myndaris_club_application__activity_exception_icon
+#: model:ir.model.fields,help:myndaris_club_members.field_myndaris_club_member__activity_exception_icon
+msgid "Icon to indicate an exception activity."
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.model.fields,help:myndaris_club_members.field_myndaris_club_application__message_needaction
+#: model:ir.model.fields,help:myndaris_club_members.field_myndaris_club_member__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.model.fields,help:myndaris_club_members.field_myndaris_club_application__message_has_error
+#: model:ir.model.fields,help:myndaris_club_members.field_myndaris_club_application__message_has_sms_error
+#: model:ir.model.fields,help:myndaris_club_members.field_myndaris_club_member__message_has_error
+#: model:ir.model.fields,help:myndaris_club_members.field_myndaris_club_member__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.model.fields,help:myndaris_club_members.field_myndaris_club_renewal__type_ids
+msgid "If it is empty, all of them."
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.model.fields,help:myndaris_club_members.field_myndaris_club_renewal__member_ids
+msgid "If it is empty, all the members of the club are checked."
+msgstr ""
+
+#. module: myndaris_club_members
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.view_club_application_form
+msgid ""
+"If one of them is the guardian, choose it below, in \"Parent or Guardian\". "
+"If not, just approve."
+msgstr ""
+
+#. module: myndaris_club_members
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.view_club_application_form
+msgid ""
+"If one of them is this person, choose it in \"Existing Contact\". If not, "
+"just approve."
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.model.fields,help:myndaris_club_members.field_myndaris_club_application__guardian_partner_id
+msgid ""
+"If the parent or guardian is already in your contacts, choose them. If it is"
+" empty, a new contact is created, unless they are already in the same "
+"family."
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.model.fields,help:myndaris_club_members.field_myndaris_club_application__partner_id
+msgid ""
+"If this person is already in your contacts, choose them. If it is empty, a "
+"new contact is created."
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_member__image_1920
+msgid "Image"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.actions.act_window,name:myndaris_club_members.action_club_fee_report
+#: model:ir.ui.menu,name:myndaris_club_members.menu_club_report_fees
+msgid "Income from Fees"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.check_page
+msgid "Initials"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_member__notes
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.view_club_member_form
+msgid "Internal Notes"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.res_config_settings_view_form
+msgid "Introduction"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.model.fields,field_description:myndaris_club_members.field_res_config_settings__myndaris_club_intro
+#: model:ir.model.fields,field_description:myndaris_club_members.field_website__myndaris_club_intro
+msgid "Introduction of the Join Form"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_fee__invoice_id
+msgid "Invoice"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_fee__payer_id
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_renewal_line__payer_id
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.view_club_fee_search
+msgid "Invoiced to"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_application__message_is_follower
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_member__message_is_follower
+msgid "Is Follower"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.join_received
+msgid "Is anybody else in your family joining?"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.model.fields.selection,name:myndaris_club_members.selection__myndaris_club_type__start_month__1
+msgid "January"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.model.fields,help:myndaris_club_members.field_myndaris_club_type__start_month
+msgid ""
+"January for calendar years, September for a school year, July for a sports "
+"season..."
+msgstr ""
+
+#. module: myndaris_club_members
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.view_club_member_former_list
+msgid "Join Again"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.res_config_settings_view_form
+msgid "Join Form on the Website"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.view_club_type_list
+msgid "Join Page"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.view_club_type_form
+msgid "Join Page and Card"
+msgstr ""
+
+#. module: myndaris_club_members
+#. odoo-python
+#: code:addons/myndaris_club_members/models/res_config_settings.py:0
+msgid "Join the club"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_member__join_date
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.view_club_member_search
+msgid "Joined on"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.view_club_renewal_form
+msgid "Joining"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_fee__joining_amount
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_renewal_line__joining_amount
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_type__joining_fee
+msgid "Joining Fee"
+msgstr ""
+
+#. module: myndaris_club_members
+#. odoo-python
+#: code:addons/myndaris_club_members/models/club_fee.py:0
+msgid "Joining fee"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.join_form
+msgid "Joining fee, only once:"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.view_club_member_form
+msgid "Joins Again"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.model.fields.selection,name:myndaris_club_members.selection__myndaris_club_type__start_month__7
+msgid "July"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.model.fields.selection,name:myndaris_club_members.selection__myndaris_club_type__start_month__6
+msgid "June"
+msgstr ""
+
+#. module: myndaris_club_members
+#. odoo-python
+#: code:addons/myndaris_club_members/models/res_company.py:0
+msgid "Keep the processed applications at least one day."
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_application__lang
+msgid "Language"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_fee__last_reminder_date
+msgid "Last Reminder"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_application__write_uid
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_family__write_uid
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_fee__write_uid
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_leave__write_uid
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_member__write_uid
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_renewal__write_uid
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_renewal_line__write_uid
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_type__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_application__write_date
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_family__write_date
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_fee__write_date
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_leave__write_date
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_member__write_date
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_renewal__write_date
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_renewal_line__write_date
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_type__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.model.fields,help:myndaris_club_members.field_myndaris_club_member__valid_until
+msgid ""
+"Last day on which the card is valid. Empty if it is not valid or if the "
+"membership has no end."
+msgstr ""
+
+#. module: myndaris_club_members
+#. odoo-python
+#: code:addons/myndaris_club_members/models/res_company.py:0
+msgid "Leave at least one day between two fee reminders."
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.actions.server,name:myndaris_club_members.action_server_club_member_leave
+#: model:ir.model,name:myndaris_club_members.model_myndaris_club_leave
+msgid "Leave the Club"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.join_form
+msgid "Leave this field empty"
+msgstr ""
+
+#. module: myndaris_club_members
+#. odoo-python
+#: code:addons/myndaris_club_members/models/club_member.py:0
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.view_club_leave_form
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.view_club_member_form
+msgid "Leaves the Club"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_leave__left_date
+msgid "Leaving Date"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.model.fields.selection,name:myndaris_club_members.selection__myndaris_club_member__state__left
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.view_club_member_form
+msgid "Left"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_member__previous_left_date
+msgid "Left before on"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_member__left_date
+msgid "Left on"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.view_club_member_search
+msgid "Left over a Year Ago"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.card_page
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.report_club_card_document
+msgid "Life membership"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.report_club_card_document
+msgid "Logo"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.view_club_member_form
+msgid "Lost card: make a new one"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:res.groups,name:myndaris_club_members.group_club_manager
+msgid "Manager"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.model.fields.selection,name:myndaris_club_members.selection__myndaris_club_type__start_month__3
+msgid "March"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.model.fields.selection,name:myndaris_club_members.selection__myndaris_club_type__start_month__5
+msgid "May"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_application__member_id
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_evolution__member_id
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_type__member_ids
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.view_club_member_form
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.view_club_member_search
+msgid "Member"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_member__number
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.card_page
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.check_page
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.report_club_card_document
+msgid "Member No."
+msgstr ""
+
+#. module: myndaris_club_members
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.report_club_card_document
+msgid "Member since"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.actions.act_window,name:myndaris_club_members.action_club_member
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_evolution__balance
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_family__member_ids
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_fee__name
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_leave__member_ids
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_renewal_line__member_ids
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_type__member_count
+#: model:ir.ui.menu,name:myndaris_club_members.menu_club_member
+#: model:ir.ui.menu,name:myndaris_club_members.menu_club_members
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.view_club_family_list
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.view_club_fee_form
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.view_club_member_activity
+msgid "Members"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_fee__member_ids
+msgid "Members Covered"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.view_club_evolution_pivot
+msgid "Members Who Join and Leave"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_evolution__left_count
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.view_club_evolution_search
+msgid "Members Who Left"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.actions.act_window,name:myndaris_club_members.action_club_member_report
+#: model:ir.ui.menu,name:myndaris_club_members.menu_club_report_members
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.view_club_member_graph
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.view_club_member_pivot
+msgid "Members by Type"
+msgstr ""
+
+#. module: myndaris_club_members
+#. odoo-python
+#: code:addons/myndaris_club_members/models/res_partner.py:0
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.view_club_member_form
+msgid "Membership"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.model,name:myndaris_club_members.model_myndaris_club_application
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.view_club_application_form
+msgid "Membership Application"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.actions.report,name:myndaris_club_members.action_report_club_card
+msgid "Membership Cards"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.model,name:myndaris_club_members.model_myndaris_club_fee
+#: model:product.template,name:myndaris_club_members.product_membership_fee_product_template
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.view_club_fee_form
+msgid "Membership Fee"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.model,name:myndaris_club_members.model_myndaris_club_type
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_application__type_id
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_evolution__type_id
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_fee__type_id
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_member__type_id
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_renewal_line__type_id
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.view_club_application_search
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.view_club_evolution_search
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.view_club_fee_search
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.view_club_member_search
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.view_club_type_form
+msgid "Membership Type"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.actions.act_window,name:myndaris_club_members.action_club_type
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_renewal__type_ids
+#: model:ir.ui.menu,name:myndaris_club_members.menu_club_type
+msgid "Membership Types"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.card_page
+msgid "Membership card"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.check_page
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.join_form
+msgid "Membership type"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.model.fields,field_description:myndaris_club_members.field_res_partner__myndaris_club_member_ids
+#: model:ir.model.fields,field_description:myndaris_club_members.field_res_users__myndaris_club_member_ids
+msgid "Memberships"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_application__message
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.view_club_application_form
+msgid "Message"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.join_form
+msgid "Message (optional)"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_application__message_has_error
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_member__message_has_error
+msgid "Message Delivery error"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_application__message_ids
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_member__message_ids
+msgid "Messages"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.model.fields.selection,name:myndaris_club_members.selection__myndaris_club_type__period_months__1
+msgid "Month"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.res_config_settings_view_form
+msgid "Months"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.model.fields,field_description:myndaris_club_members.field_res_company__myndaris_club_retention_months
+#: model:ir.model.fields,field_description:myndaris_club_members.field_res_config_settings__myndaris_club_retention_months
+msgid "Months to Keep Former Members"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.model.fields.selection,name:myndaris_club_members.selection__myndaris_club_leave__leave_reason__moved
+#: model:ir.model.fields.selection,name:myndaris_club_members.selection__myndaris_club_member__leave_reason__moved
+msgid "Moved away"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_application__my_activity_date_deadline
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_member__my_activity_date_deadline
+msgid "My Activity Deadline"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_application__name
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_family__name
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_member__name
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_type__name
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.check_page
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.view_club_application_form
+msgid "Name"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:myndaris.club.type,description:myndaris_club_members.type_honorary
+msgid "Named by the club. They do not pay a fee."
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.model.fields.selection,name:myndaris_club_members.selection__myndaris_club_application__state__new
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.view_club_application_search
+msgid "New"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_type__application_count
+msgid "New Applications"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_evolution__joined_count
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.view_club_evolution_search
+msgid "New Members"
+msgstr ""
+
+#. module: myndaris_club_members
+#. odoo-python
+#: code:addons/myndaris_club_members/models/club_member.py:0
+msgid "New card: the previous QR code and address no longer work."
+msgstr ""
+
+#. module: myndaris_club_members
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.join_form
+msgid "New member"
+msgstr ""
+
+#. module: myndaris_club_members
+#. odoo-python
+#: code:addons/myndaris_club_members/models/club_application.py:0
+msgid "New membership application"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_application__next_ids
+msgid "Next"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_application__activity_date_deadline
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_member__activity_date_deadline
+msgid "Next Activity Deadline"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_application__activity_summary
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_member__activity_summary
+msgid "Next Activity Summary"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_application__activity_type_id
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_member__activity_type_id
+msgid "Next Activity Type"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_type__renew_count
+#: model:ir.model.fields.selection,name:myndaris_club_members.selection__myndaris_club_member__state__renew
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.view_club_member_search
+msgid "No Current Fee"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model_terms:ir.actions.act_window,help:myndaris_club_members.action_club_member_former
+msgid "Nobody has left the club"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.view_club_application_form
+msgid ""
+"Nobody is told automatically: write to this person if you want to explain "
+"the reason. The application will be deleted after the days written in the "
+"settings."
+msgstr ""
+
+#. module: myndaris_club_members
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.res_config_settings_view_form
+msgid "Nobody will be told that there is a new application."
+msgstr ""
+
+#. module: myndaris_club_members
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.view_club_fee_search
+msgid "Not Paid"
+msgstr ""
+
+#. module: myndaris_club_members
+#. odoo-python
+#: code:addons/myndaris_club_members/models/club_member.py:0
+msgid "Not sent, because there is no email address or nothing to send: %s."
+msgstr ""
+
+#. module: myndaris_club_members
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.card_invalid
+msgid "Not valid"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.card_page
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.check_page
+msgid "Not valid today"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.model.fields.selection,name:myndaris_club_members.selection__myndaris_club_type__start_month__11
+msgid "November"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_application__message_needaction_counter
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_member__message_needaction_counter
+msgid "Number of Actions"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_member__fee_count
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_renewal__line_count
+msgid "Number of Fees"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_family__member_count
+msgid "Number of Members"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_application__message_has_error_counter
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_member__message_has_error_counter
+msgid "Number of errors"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.model.fields,help:myndaris_club_members.field_myndaris_club_application__message_needaction_counter
+#: model:ir.model.fields,help:myndaris_club_members.field_myndaris_club_member__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.model.fields,help:myndaris_club_members.field_myndaris_club_application__message_has_error_counter
+#: model:ir.model.fields,help:myndaris_club_members.field_myndaris_club_member__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.model.fields.selection,name:myndaris_club_members.selection__myndaris_club_type__start_month__10
+msgid "October"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_type__is_public
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.view_club_type_search
+msgid "On the Join Page"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.model.fields,help:myndaris_club_members.field_myndaris_club_fee__date_due
+msgid "Once the invoice is confirmed, it is the due date of the invoice."
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_type__period_months
+msgid "One Fee Every"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_type__is_family
+msgid "One Fee per Family"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:myndaris.club.type,description:myndaris_club_members.type_family
+msgid "One single fee for everybody who lives in the same home."
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.model.fields,field_description:myndaris_club_members.field_res_config_settings__myndaris_club_join
+#: model:ir.model.fields,field_description:myndaris_club_members.field_website__myndaris_club_join
+msgid "Online Join Form"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_renewal__member_ids
+msgid "Only These Members"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.model.fields.selection,name:myndaris_club_members.selection__myndaris_club_type__period_type__unlimited
+msgid "Only one fee, for life"
+msgstr ""
+
+#. module: myndaris_club_members
+#. odoo-python
+#: code:addons/myndaris_club_members/models/club_member.py:0
+msgid "Only the data of the members who have already left can be deleted."
+msgstr ""
+
+#. module: myndaris_club_members
+#. odoo-python
+#: code:addons/myndaris_club_members/models/club_fee.py:0
+msgid ""
+"Only the fees without an invoice can be marked as paid here. For the others,"
+" register the payment on the invoice."
+msgstr ""
+
+#. module: myndaris_club_members
+#. odoo-python
+#: code:addons/myndaris_club_members/models/club_member.py:0
+msgid "Only the managers of Club Members can delete personal data."
+msgstr ""
+
+#. module: myndaris_club_members
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.view_club_member_form
+msgid "Only the staff of the club can read these notes"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.model.fields.selection,name:myndaris_club_members.selection__res_company__myndaris_club_approval_fee__write
+msgid "Only write it down"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.model.fields.selection,name:myndaris_club_members.selection__myndaris_club_renewal__mode__fee
+msgid "Only write the fees down, without invoices"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.check_page
+msgid "Open the member"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.res_config_settings_view_form
+msgid "Open the page"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model_terms:ir.actions.act_window,help:myndaris_club_members.action_club_member
+msgid ""
+"Or import the list that you already have from a spreadsheet, with one row "
+"per member: name, email, phone, membership type, number and date."
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.model.fields.selection,name:myndaris_club_members.selection__myndaris_club_leave__leave_reason__other
+#: model:ir.model.fields.selection,name:myndaris_club_members.selection__myndaris_club_member__leave_reason__other
+msgid "Other"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_fee__is_overdue
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.view_club_fee_form
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.view_club_fee_search
+msgid "Overdue"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.actions.act_window,name:myndaris_club_members.action_club_overview
+#: model:ir.ui.menu,name:myndaris_club_members.menu_club_overview
+msgid "Overview"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.model.fields.selection,name:myndaris_club_members.selection__myndaris_club_fee__state__paid
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.view_club_fee_search
+msgid "Paid"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.view_club_fee_form
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.view_club_fee_list
+msgid "Paid without Invoice"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_fee__is_paid_by_hand
+msgid "Paid without an Invoice"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_application__guardian_name
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_member__guardian_id
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.view_club_application_form
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.view_club_member_form
+msgid "Parent or Guardian"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.join_form
+msgid "Parent or guardian"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_fee__date_due
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_renewal_line__date_due
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.view_club_fee_kanban
+msgid "Pay before"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.view_club_fee_form
+msgid "Payment"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_type__pending_count
+#: model:ir.model.fields.selection,name:myndaris_club_members.selection__myndaris_club_member__state__pending
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.view_club_member_search
+msgid "Payment Pending"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.view_club_type_list
+msgid "Per Family"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_type__period_text
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.view_club_fee_form
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.view_club_type_form
+msgid "Period"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.res_config_settings_view_form
+msgid "Person in charge"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.res_config_settings_view_form
+msgid "Personal Data"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_member__is_anonymized
+msgid "Personal Data Deleted"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_application__phone
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_member__phone
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.join_form
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.view_club_application_form
+msgid "Phone"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.join_form
+msgid "Phone (optional)"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.report_club_card_document
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.view_club_member_kanban
+msgid "Photo"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.check_page
+msgid "Photo of the member"
+msgstr ""
+
+#. module: myndaris_club_members
+#. odoo-python
+#: code:addons/myndaris_club_members/controllers/main.py:0
+msgid "Please accept the rules to send the application."
+msgstr ""
+
+#. module: myndaris_club_members
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.join_form
+msgid "Please check the fields marked below."
+msgstr ""
+
+#. module: myndaris_club_members
+#. odoo-python
+#: code:addons/myndaris_club_members/controllers/main.py:0
+msgid "Please fill in this field."
+msgstr ""
+
+#. module: myndaris_club_members
+#. odoo-python
+#: code:addons/myndaris_club_members/controllers/main.py:0
+msgid "Please write a valid email address."
+msgstr ""
+
+#. module: myndaris_club_members
+#. odoo-python
+#: code:addons/myndaris_club_members/controllers/main.py:0
+msgid "Please write a valid phone number."
+msgstr ""
+
+#. module: myndaris_club_members
+#. odoo-python
+#: code:addons/myndaris_club_members/controllers/main.py:0
+msgid "Please write the date of birth."
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.model.fields,help:myndaris_club_members.field_myndaris_club_type__fee
+msgid "Price of each period. With 0, the members of this type do not pay."
+msgstr ""
+
+#. module: myndaris_club_members
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.view_club_member_form
+msgid "Print Card"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.view_club_member_list
+msgid "Print Cards"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.view_club_member_form
+msgid "Private link"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_application__processed_date
+msgid "Processed Date"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_type__product_id
+msgid "Product for the Invoice"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model_terms:ir.actions.act_window,help:myndaris_club_members.action_club_family
+msgid ""
+"Put together the members of a home, a team or a group. One person can "
+"receive all their invoices, and they can share one single fee if their "
+"membership type has that option."
+msgstr ""
+
+#. module: myndaris_club_members
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.report_club_card_document
+msgid "QR code"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.card_page
+msgid "QR code to check this card"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.model.fields.selection,name:myndaris_club_members.selection__myndaris_club_type__period_months__3
+msgid "Quarter"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_leave__leave_reason
+msgid "Reason"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_member__leave_reason
+msgid "Reason for Leaving"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.view_club_application_form
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.view_club_application_list
+msgid "Received on"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.res_config_settings_view_form
+msgid "Receives an activity for each application."
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:res.groups,comment:myndaris_club_members.group_club_user
+msgid ""
+"Registers members, approves applications, sends the cards and writes down "
+"the fees, without changing them."
+msgstr ""
+
+#. module: myndaris_club_members
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.view_club_application_form
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.view_club_application_list
+msgid "Reject"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.model.fields.selection,name:myndaris_club_members.selection__myndaris_club_application__state__rejected
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.view_club_application_search
+msgid "Rejected"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_fee__reminder_count
+msgid "Reminders"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.model.fields,field_description:myndaris_club_members.field_res_company__myndaris_club_reminders
+#: model:ir.model.fields,field_description:myndaris_club_members.field_res_config_settings__myndaris_club_reminders
+msgid "Reminders of Unpaid Fees"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.res_config_settings_view_form
+msgid "Reminders of unpaid fees"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model_terms:ir.actions.act_window,help:myndaris_club_members.action_club_fee_unpaid
+msgid ""
+"Remove the filter \"Overdue\" to see also the fees that still have days to "
+"be paid."
+msgstr ""
+
+#. module: myndaris_club_members
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.view_club_renewal_form
+msgid ""
+"Remove the lines that you do not want, or change their dates and amounts:"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_renewal_line__renewal_id
+msgid "Renewal"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.actions.act_window,name:myndaris_club_members.action_club_renewal
+#: model:ir.model,name:myndaris_club_members.model_myndaris_club_renewal
+#: model:ir.ui.menu,name:myndaris_club_members.menu_club_renewal
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.view_club_renewal_form
+msgid "Renewals"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.model,name:myndaris_club_members.model_myndaris_club_renewal_line
+msgid "Renewals: Fee"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.view_club_application_form
+msgid "Reopen"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.ui.menu,name:myndaris_club_members.menu_club_reports
+msgid "Reports"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_application__activity_user_id
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_member__activity_user_id
+msgid "Responsible User"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.model.fields,field_description:myndaris_club_members.field_res_config_settings__myndaris_club_user_id
+#: model:ir.model.fields,field_description:myndaris_club_members.field_website__myndaris_club_user_id
+msgid "Responsible for the Membership Applications"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_application__consent_date
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_member__consent_date
+msgid "Rules Accepted on"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.model.fields,field_description:myndaris_club_members.field_res_config_settings__myndaris_club_terms
+#: model:ir.model.fields,field_description:myndaris_club_members.field_website__myndaris_club_terms
+msgid "Rules and Privacy of the Join Form"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.res_config_settings_view_form
+msgid "Rules and data protection"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.res_config_settings_view_form
+msgid ""
+"Rules of the club, who is responsible for the data, how to use the rights..."
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_application__message_has_sms_error
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_member__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_application__previous_id
+msgid "Same Family as"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.report_club_card_document
+msgid "Scan the code to check it"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.view_club_member_form
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.view_club_member_list
+msgid "Send Card"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.view_club_fee_form
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.view_club_fee_list
+msgid "Send Reminder"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.join_form
+msgid "Send application"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.model.fields,field_description:myndaris_club_members.field_res_company__myndaris_club_welcome_mail
+#: model:ir.model.fields,field_description:myndaris_club_members.field_res_config_settings__myndaris_club_welcome_mail
+msgid "Send the Membership Card on Approval"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:mail.template,description:myndaris_club_members.mail_template_fee_reminder
+msgid ""
+"Sent by hand or, if the club turns it on, some days after the last day to "
+"pay"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:mail.template,description:myndaris_club_members.mail_template_card
+msgid "Sent when an application is approved and with the button \"Send Card\""
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:mail.template,description:myndaris_club_members.mail_template_fee
+msgid ""
+"Sent when an application is approved, from the renewals and with the button "
+"\"Email the Fee\""
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.model.fields.selection,name:myndaris_club_members.selection__myndaris_club_type__start_month__9
+msgid "September"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_type__sequence
+msgid "Sequence"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.actions.act_window,name:myndaris_club_members.action_club_settings
+#: model:ir.ui.menu,name:myndaris_club_members.menu_club_settings
+msgid "Settings"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.res_config_settings_view_form
+msgid ""
+"Show a small \"Powered by Myndaris\" link at the bottom of the page. It is "
+"optional."
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.model.fields,field_description:myndaris_club_members.field_res_config_settings__myndaris_club_credit
+#: model:ir.model.fields,field_description:myndaris_club_members.field_website__myndaris_club_credit
+msgid "Show a small 'Powered by Myndaris' link on the join page"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.model.fields,help:myndaris_club_members.field_myndaris_club_type__description
+msgid "Shown on the join page: who it is for and what the member gets."
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_application__similar_guardian_ids
+msgid "Similar Guardian"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_application__similar_partner_ids
+msgid "Similar Partner"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.check_page
+msgid "Staff of the club: sign in to see the member"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.view_club_fee_search
+msgid "Start of the Period"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_application__state
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_fee__state
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_member__state
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.check_page
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.view_club_application_search
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.view_club_fee_search
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.view_club_member_search
+msgid "Status"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.model.fields,help:myndaris_club_members.field_myndaris_club_application__activity_state
+#: model:ir.model.fields,help:myndaris_club_members.field_myndaris_club_member__activity_state
+msgid ""
+"Status based on activities\n"
+"Overdue: Due date is already passed\n"
+"Today: Activity date is today\n"
+"Planned: Future activities."
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_leave__stop_reminders
+msgid "Stop the Reminders of Their Invoices"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_application__street
+msgid "Street"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.res_config_settings_view_form
+msgid "Text at the top of the page."
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_type__start_month
+msgid "The Year Starts in"
+msgstr ""
+
+#. module: myndaris_club_members
+#. odoo-python
+#: code:addons/myndaris_club_members/models/club_fee.py:0
+msgid "The amount of a fee cannot be negative."
+msgstr ""
+
+#. module: myndaris_club_members
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.res_config_settings_view_form
+msgid ""
+"The applications that you have approved or rejected are deleted after these "
+"days. The approved ones are already members. Those that nobody answers are "
+"deleted after one year."
+msgstr ""
+
+#. module: myndaris_club_members
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.view_club_leave_form
+msgid ""
+"The card stops being valid and there are no more fees. The data stays in "
+"Former Members until you delete it."
+msgstr ""
+
+#. module: myndaris_club_members
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.join_form
+msgid ""
+"The club is not accepting new members on the website at the moment. Please "
+"contact us."
+msgstr ""
+
+#. module: myndaris_club_members
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.join_received
+msgid ""
+"The club will check it and write to you. You do not have to pay anything "
+"yet."
+msgstr ""
+
+#. module: myndaris_club_members
+#. odoo-python
+#: code:addons/myndaris_club_members/models/club_member.py:0
+msgid "The data of this member has been deleted. Create a new member."
+msgstr ""
+
+#. module: myndaris_club_members
+#. odoo-python
+#: code:addons/myndaris_club_members/models/club_member.py:0
+msgid "The date of birth cannot be in the future."
+msgstr ""
+
+#. module: myndaris_club_members
+#. odoo-python
+#: code:addons/myndaris_club_members/models/club_fee.py:0
+msgid "The fee cannot end before it starts."
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.model.fields,help:myndaris_club_members.field_myndaris_club_leave__cancel_fees
+msgid ""
+"The fees with an invoice are not touched: decide in Invoicing if they have "
+"to be paid."
+msgstr ""
+
+#. module: myndaris_club_members
+#. odoo-python
+#: code:addons/myndaris_club_members/models/club_type.py:0
+msgid "The fees, the days and the ages cannot be negative."
+msgstr ""
+
+#. module: myndaris_club_members
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.join_form
+msgid "The first"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.model.fields,help:myndaris_club_members.field_myndaris_club_type__trial_days
+msgid "The first fee starts when the trial ends. With 0, there is no trial."
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.model.fields,help:myndaris_club_members.field_myndaris_club_type__product_id
+msgid ""
+"The invoices use the taxes and the income account of this product, never its"
+" price."
+msgstr ""
+
+#. module: myndaris_club_members
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.join_privacy
+msgid "The invoices, as long as the law requires it."
+msgstr ""
+
+#. module: myndaris_club_members
+#. odoo-python
+#: code:addons/myndaris_club_members/models/res_config_settings.py:0
+msgid "The join page is in the menu of %s."
+msgstr ""
+
+#. module: myndaris_club_members
+#. odoo-python
+#: code:addons/myndaris_club_members/models/club_type.py:0
+msgid "The last age must be higher than the first one."
+msgstr ""
+
+#. module: myndaris_club_members
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.view_club_member_form
+msgid ""
+"The member, or the guardian if they are under 18, will receive an email with"
+" the card."
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.model.fields,help:myndaris_club_members.field_myndaris_club_type__is_family
+msgid "The members of the same family with this type share one fee."
+msgstr ""
+
+#. module: myndaris_club_members
+#. odoo-python
+#: code:addons/myndaris_club_members/models/res_company.py:0
+msgid "The months to keep the former members cannot be negative."
+msgstr ""
+
+#. module: myndaris_club_members
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.view_club_member_form
+msgid ""
+"The name, the contact details, the messages, the files and the notes of this"
+" former member will be deleted. The contact is deleted too, unless invoices "
+"or other documents use it. This cannot be undone."
+msgstr ""
+
+#. module: myndaris_club_members
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.view_club_member_former_list
+msgid ""
+"The names, the contact details, the messages, the files and the notes of the"
+" selected former members will be deleted. Their contacts are deleted too, "
+"unless invoices or other documents use them. This cannot be undone."
+msgstr ""
+
+#. module: myndaris_club_members
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.join_form
+msgid "The new member is under 18, so we will write to this person."
+msgstr ""
+
+#. module: myndaris_club_members
+#. odoo-python
+#: code:addons/myndaris_club_members/models/club_member.py:0
+msgid ""
+"The personal data has been deleted. The number, the type, the dates and the "
+"fees stay for the statistics."
+msgstr ""
+
+#. module: myndaris_club_members
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.view_club_member_form
+msgid ""
+"The previous QR code and link will stop working. Send or print the new card "
+"afterwards."
+msgstr ""
+
+#. module: myndaris_club_members
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.view_club_application_list
+msgid ""
+"The selected applications will be rejected. Nobody is told automatically."
+msgstr ""
+
+#. module: myndaris_club_members
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.view_club_member_list
+msgid "The selected members will receive an email with their card."
+msgstr ""
+
+#. module: myndaris_club_members
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.view_club_member_former_list
+msgid "The selected people will be members again from today."
+msgstr ""
+
+#. module: myndaris_club_members
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.view_club_application_list
+msgid ""
+"The selected people will become members and receive the emails that are "
+"turned on in the settings: their card and their first fee."
+msgstr ""
+
+#. module: myndaris_club_members
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.res_config_settings_view_form
+msgid "The settings of the join form are only for this website."
+msgstr ""
+
+#. module: myndaris_club_members
+#: model_terms:ir.actions.act_window,help:myndaris_club_members.action_club_fee
+#: model_terms:ir.actions.act_window,help:myndaris_club_members.action_club_fee_report
+msgid "There are no fees yet"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model_terms:ir.actions.act_window,help:myndaris_club_members.action_club_evolution
+#: model_terms:ir.actions.act_window,help:myndaris_club_members.action_club_member_report
+msgid "There are no members yet"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model_terms:ir.actions.act_window,help:myndaris_club_members.action_club_overview
+msgid "There are no membership types"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model_terms:ir.actions.act_window,help:myndaris_club_members.action_club_application
+msgid "There are no new applications"
+msgstr ""
+
+#. module: myndaris_club_members
+#. odoo-python
+#: code:addons/myndaris_club_members/wizard/club_renewal.py:0
+msgid "There is no fee to create up to that day."
+msgstr ""
+
+#. module: myndaris_club_members
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.card_page
+msgid ""
+"There is no paid fee for today. Contact the club to bring your membership up"
+" to date."
+msgstr ""
+
+#. module: myndaris_club_members
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.res_config_settings_view_form
+msgid "There is no website"
+msgstr ""
+
+#. module: myndaris_club_members
+#. odoo-python
+#: code:addons/myndaris_club_members/models/club_application.py:0
+msgid "These applications are already closed."
+msgstr ""
+
+#. module: myndaris_club_members
+#. odoo-python
+#: code:addons/myndaris_club_members/models/club_member.py:0
+msgid ""
+"These contacts stay in Odoo because invoices, users or other documents use "
+"them: %s."
+msgstr ""
+
+#. module: myndaris_club_members
+#. odoo-python
+#: code:addons/myndaris_club_members/models/club_fee.py:0
+msgid "These fees already have an invoice or do not need one."
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.model.fields,help:myndaris_club_members.field_myndaris_club_type__payment_days
+msgid ""
+"They count from the start of the period, or from the day of the invoice if "
+"it is later. Meanwhile, the membership is valid."
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.model.fields.selection,name:myndaris_club_members.selection__myndaris_club_renewal__mode__paid
+msgid "They have already paid, without invoices"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.model.fields,help:myndaris_club_members.field_myndaris_club_leave__stop_reminders
+msgid ""
+"They have confirmed invoices that are not paid. If you do not stop them, the"
+" automatic reminders go on."
+msgstr ""
+
+#. module: myndaris_club_members
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.join_form
+msgid "They will be in the same family as"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.card_invalid
+msgid ""
+"This card does not exist or has been replaced by a new one. Ask the club."
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.model.constraint,message:myndaris_club_members.constraint_myndaris_club_member_partner_unique
+msgid ""
+"This contact is already a member. Look for them also among the former "
+"members."
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.model.fields,help:myndaris_club_members.field_myndaris_club_family__payer_id
+msgid ""
+"This contact receives the invoices and the reminders of the whole family. If"
+" it is empty, each member has their own."
+msgstr ""
+
+#. module: myndaris_club_members
+#. odoo-python
+#: code:addons/myndaris_club_members/models/club_fee.py:0
+msgid "This fee has an invoice. Cancel the invoice or create a credit note."
+msgstr ""
+
+#. module: myndaris_club_members
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.view_club_member_form
+msgid "This member is under 18. Write down who their parent or guardian is."
+msgstr ""
+
+#. module: myndaris_club_members
+#. odoo-python
+#: code:addons/myndaris_club_members/controllers/main.py:0
+msgid "This membership type is not for the age of the new member."
+msgstr ""
+
+#. module: myndaris_club_members
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.view_club_member_form
+msgid ""
+"This person will be a member again from today. The card will say since when "
+"they joined the first time."
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.model.fields,help:myndaris_club_members.field_myndaris_club_type__prorate
+msgid ""
+"Those who join when the period has already started pay the months that are "
+"left, counting the current one."
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_fee__date_end
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_renewal_line__date_end
+msgid "To"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_type__age_to
+msgid "To Age"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.model.fields.selection,name:myndaris_club_members.selection__myndaris_club_fee__state__to_invoice
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.view_club_fee_search
+msgid "To Invoice"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.model.fields.selection,name:myndaris_club_members.selection__myndaris_club_fee__state__open
+msgid "To Pay"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_fee__total
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_renewal__total
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_renewal_line__total
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.view_club_fee_list
+msgid "Total"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_fee__total_included
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_renewal_line__total_included
+msgid "Total with Taxes"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_member__trial_end
+msgid "Trial Ends on"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_member__type_color
+msgid "Type Color"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.model.fields,help:myndaris_club_members.field_myndaris_club_application__activity_exception_decoration
+#: model:ir.model.fields,help:myndaris_club_members.field_myndaris_club_member__activity_exception_decoration
+msgid "Type of the exception activity on record."
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_application__is_minor
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_member__is_minor
+msgid "Under 18"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:myndaris.club.type,description:myndaris_club_members.type_youth
+msgid "Under 18, with the authorization of a parent or guardian."
+msgstr ""
+
+#. module: myndaris_club_members
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.view_club_fee_form
+msgid "Undo"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.view_club_member_form
+msgid "Undo the Leaving"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.card_invalid
+msgid "Unknown card"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_type__unpaid_count
+#: model:ir.model.fields.selection,name:myndaris_club_members.selection__myndaris_club_member__state__unpaid
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.view_club_member_search
+msgid "Unpaid"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.actions.act_window,name:myndaris_club_members.action_club_fee_unpaid
+#: model:ir.ui.menu,name:myndaris_club_members.menu_club_fee_unpaid
+msgid "Unpaid Fees"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.model.fields.selection,name:myndaris_club_members.selection__myndaris_club_leave__leave_reason__unpaid
+#: model:ir.model.fields.selection,name:myndaris_club_members.selection__myndaris_club_member__leave_reason__unpaid
+msgid "Unpaid fees"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.view_club_member_kanban
+msgid "Until"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_type__active_count
+#: model:ir.model.fields.selection,name:myndaris_club_members.selection__myndaris_club_member__state__active
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.view_club_member_search
+msgid "Up to Date"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.res_config_settings_view_form
+msgid ""
+"Up to three emails for each unpaid fee. You can also send them by hand."
+msgstr ""
+
+#. module: myndaris_club_members
+#: model_terms:ir.actions.act_window,help:myndaris_club_members.action_club_fee
+msgid ""
+"Use Fees &gt; Renewals to create the fees of all the members at once, with "
+"or without invoices."
+msgstr ""
+
+#. module: myndaris_club_members
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.view_club_member_form
+msgid ""
+"Use it if it was a mistake or they have changed their mind: everything stays"
+" as if they had never left. The fees that were cancelled stay cancelled."
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:res.groups,name:myndaris_club_members.group_club_user
+msgid "User"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_member__valid_until
+msgid "Valid Until"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.check_page
+msgid "Valid today"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.card_page
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.check_page
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.report_club_card_document
+msgid "Valid until"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.model.fields,help:myndaris_club_members.field_myndaris_club_type__is_public
+msgid "Visitors can ask for this type on the website."
+msgstr ""
+
+#. module: myndaris_club_members
+#. odoo-python
+#: code:addons/myndaris_club_members/controllers/main.py:0
+msgid ""
+"We have received too many applications from your connection. Please try "
+"again in an hour, or contact the club directly."
+msgstr ""
+
+#. module: myndaris_club_members
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.join_received
+msgid "We have received your application"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.model,name:myndaris_club_members.model_website
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_application__website_id
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.res_config_settings_view_form
+msgid "Website"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_application__website_message_ids
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_member__website_message_ids
+msgid "Website Messages"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.model.fields,help:myndaris_club_members.field_myndaris_club_application__website_message_ids
+#: model:ir.model.fields,help:myndaris_club_members.field_myndaris_club_member__website_message_ids
+msgid "Website communication history"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.res_config_settings_view_form
+msgid ""
+"What happens with the fee when you approve an application. The invoice is "
+"created also if the person who approves has no access to Invoicing."
+msgstr ""
+
+#. module: myndaris_club_members
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.res_config_settings_view_form
+msgid ""
+"What the new members accept. If it is empty, the page shows a basic notice "
+"about their data, with the periods written below."
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_renewal__mode
+msgid "What to Do"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model_terms:ir.actions.act_window,help:myndaris_club_members.action_club_application
+msgid ""
+"When somebody fills in the join form of your website, you approve or reject "
+"them here. Turn the form on in Configuration &gt; Settings."
+msgstr ""
+
+#. module: myndaris_club_members
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.view_club_type_form
+msgid "Who it is for and what the member gets. It is shown on the join page."
+msgstr ""
+
+#. module: myndaris_club_members
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.view_club_member_form
+msgid "Whoever has this link sees the card. You can send it by any means."
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.model.fields,help:myndaris_club_members.field_myndaris_club_renewal__send_mail
+msgid ""
+"Whoever pays receives the amount, the last day to pay and a link to the "
+"invoice."
+msgstr ""
+
+#. module: myndaris_club_members
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.view_club_fee_list
+msgid ""
+"Whoever pays the selected fees will receive an email that says that they are"
+" unpaid."
+msgstr ""
+
+#. module: myndaris_club_members
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.view_club_fee_list
+msgid ""
+"Whoever pays the selected fees will receive an email with the amount, the "
+"last day to pay and, if there is one, a link to the invoice."
+msgstr ""
+
+#. module: myndaris_club_members
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.view_club_fee_form
+msgid ""
+"Whoever pays this fee will receive an email that says that it is unpaid."
+msgstr ""
+
+#. module: myndaris_club_members
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.view_club_fee_form
+msgid ""
+"Whoever pays this fee will receive an email with the amount, the last day to"
+" pay and, if there is one, a link to the invoice."
+msgstr ""
+
+#. module: myndaris_club_members
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.res_config_settings_view_form
+msgid "Why people should join the club"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.model.fields,help:myndaris_club_members.field_myndaris_club_type__age_to
+msgid "With 0, there is no limit."
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_fee__no_reminders
+msgid "Without Automatic Reminders"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.model.fields.selection,name:myndaris_club_members.selection__myndaris_club_type__period_months__12
+msgid "Year"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.model.fields,help:myndaris_club_members.field_myndaris_club_fee__no_reminders
+msgid "You can still send them by hand."
+msgstr ""
+
+#. module: myndaris_club_members
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.join_received
+msgid "You do not have to write the contact details again."
+msgstr ""
+
+#. module: myndaris_club_members
+#. odoo-python
+#: code:addons/myndaris_club_members/wizard/club_renewal.py:0
+msgid "You need access to Invoicing to create the invoices."
+msgstr ""
+
+#. module: myndaris_club_members
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.card_page
+msgid ""
+"Your fee has not been paid yet. The card is valid until the last day to pay "
+"it."
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:myndaris.club.type,name:myndaris_club_members.type_youth
+msgid "Youth"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:ir.model.fields,field_description:myndaris_club_members.field_myndaris_club_application__zip
+msgid "ZIP"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.join_form
+msgid "ZIP code"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.join_privacy
+msgid "days after our answer, and one year if there is no answer."
+msgstr ""
+
+#. module: myndaris_club_members
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.join_form
+msgid "days are free"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.view_club_type_form
+msgid "e.g. Adult"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.view_club_family_form
+msgid "e.g. Bennett family"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.view_club_application_form
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.view_club_member_form
+msgid "e.g. Olivia Bennett"
+msgstr ""
+
+#. module: myndaris_club_members
+#. odoo-python
+#: code:addons/myndaris_club_members/models/club_type.py:0
+msgid "every six months"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.view_club_type_form
+msgid "from"
+msgstr ""
+
+#. module: myndaris_club_members
+#. odoo-python
+#: code:addons/myndaris_club_members/models/club_fee.py:0
+msgid "from %s, for life"
+msgstr ""
+
+#. module: myndaris_club_members
+#. odoo-python
+#: code:addons/myndaris_club_members/models/club_fee.py:0
+#: code:addons/myndaris_club_members/models/res_partner.py:0
+msgid "id"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.join_privacy
+msgid "months more."
+msgstr ""
+
+#. module: myndaris_club_members
+#. odoo-python
+#: code:addons/myndaris_club_members/models/club_type.py:0
+msgid "one single payment"
+msgstr ""
+
+#. module: myndaris_club_members
+#. odoo-python
+#: code:addons/myndaris_club_members/models/club_type.py:0
+msgid "per month"
+msgstr ""
+
+#. module: myndaris_club_members
+#. odoo-python
+#: code:addons/myndaris_club_members/models/club_type.py:0
+msgid "per quarter"
+msgstr ""
+
+#. module: myndaris_club_members
+#. odoo-python
+#: code:addons/myndaris_club_members/models/club_type.py:0
+msgid "per year"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.view_club_type_form
+msgid "to"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.join_privacy
+msgid "while they belong to the club and"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.join_privacy
+msgid ""
+"while they belong to the club and, after they leave, until the club deletes "
+"it or they ask us to delete it."
+msgstr ""
+
+#. module: myndaris_club_members
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.view_club_member_form
+msgid "years old)"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:mail.template,subject:myndaris_club_members.mail_template_fee
+msgid "{{ object.company_id.name }}: membership fee"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:mail.template,subject:myndaris_club_members.mail_template_card
+msgid "{{ object.company_id.name }}: your membership card"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model:mail.template,subject:myndaris_club_members.mail_template_fee_reminder
+msgid "{{ object.company_id.name }}: your membership fee is unpaid"
+msgstr ""
+
+#. module: myndaris_club_members
+#: model_terms:ir.ui.view,arch_db:myndaris_club_members.view_club_renewal_form
+msgid "· Total:"
+msgstr ""

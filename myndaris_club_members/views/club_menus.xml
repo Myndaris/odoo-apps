@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <menuitem id="menu_club_root" name="Club Members" sequence="115" web_icon="myndaris_club_members,static/img/menu_icon.png" groups="group_club_user">
+        <menuitem id="menu_club_overview" name="Overview" sequence="10" action="action_club_overview"/>
+        <menuitem id="menu_club_members" name="Members" sequence="20">
+            <menuitem id="menu_club_member" name="Members" sequence="10" action="action_club_member"/>
+            <menuitem id="menu_club_application" name="Applications" sequence="20" action="action_club_application"/>
+            <menuitem id="menu_club_family" name="Families and Groups" sequence="30" action="action_club_family"/>
+            <menuitem id="menu_club_former" name="Former Members" sequence="40" action="action_club_member_former"/>
+        </menuitem>
+        <menuitem id="menu_club_fees" name="Fees" sequence="30">
+            <menuitem id="menu_club_renewal" name="Renewals" sequence="10" action="action_club_renewal"/>
+            <menuitem id="menu_club_fee_unpaid" name="Unpaid Fees" sequence="20" action="action_club_fee_unpaid"/>
+            <menuitem id="menu_club_fee" name="All Fees" sequence="30" action="action_club_fee"/>
+        </menuitem>
+        <menuitem id="menu_club_reports" name="Reports" sequence="40">
+            <menuitem id="menu_club_report_members" name="Members by Type" sequence="10" action="action_club_member_report"/>
+            <menuitem id="menu_club_report_evolution" name="Evolution" sequence="20" action="action_club_evolution"/>
+            <menuitem id="menu_club_report_fees" name="Income from Fees" sequence="30" action="action_club_fee_report"/>
+        </menuitem>
+        <menuitem id="menu_club_config" name="Configuration" sequence="90" groups="group_club_manager">
+            <menuitem id="menu_club_settings" name="Settings" sequence="10" action="action_club_settings" groups="base.group_system"/>
+            <menuitem id="menu_club_type" name="Membership Types" sequence="20" action="action_club_type"/>
+        </menuitem>
+    </menuitem>
+
+</odoo>

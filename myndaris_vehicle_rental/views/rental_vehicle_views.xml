@@ -1,0 +1,314 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Vehicles: the form of Fleet needs its own permissions, so the front desk has a simpler one -->
+
+    <record id="fleet_vehicle_view_form_rental" model="ir.ui.view">
+        <field name="name">fleet.vehicle.form.myndaris.rental</field>
+        <field name="model">fleet.vehicle</field>
+        <field name="priority">90</field>
+        <field name="arch" type="xml">
+            <form string="Vehicle for Rent">
+                <field name="currency_id" invisible="1"/>
+                <header>
+                    <button name="action_create_myndaris_rental" type="object" string="New Rental" class="btn-primary" invisible="not id or not myndaris_rental_ok"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_myndaris_rentals" type="object" class="oe_stat_button" icon="fa-calendar">
+                            <field name="myndaris_rental_count" widget="statinfo" string="Rentals"/>
+                        </button>
+                        <button name="action_view_myndaris_damages" type="object" class="oe_stat_button" icon="fa-warning">
+                            <field name="myndaris_rental_damage_count" widget="statinfo" string="Damages"/>
+                        </button>
+                    </div>
+                    <field name="image_128" widget="image" class="oe_avatar"/>
+                    <div class="oe_title">
+                        <label for="model_id"/>
+                        <h1><field name="model_id" placeholder="Make and model" class="w-100"/></h1>
+                        <label for="license_plate"/>
+                        <h2><field name="license_plate" placeholder="e.g. 1234 BBB"/></h2>
+                    </div>
+                    <group>
+                        <group string="Rental">
+                            <field name="myndaris_rental_ok"/>
+                            <field name="myndaris_rental_status" widget="badge" invisible="not id or not myndaris_rental_ok"
+                                   decoration-success="myndaris_rental_status == 'free'" decoration-info="myndaris_rental_status in ('booked', 'out')"
+                                   decoration-danger="myndaris_rental_status == 'late'" decoration-muted="myndaris_rental_status == 'blocked'"/>
+                            <field name="myndaris_rental_type"/>
+                            <field name="myndaris_rental_rate_id" required="myndaris_rental_ok"/>
+                            <field name="company_id" groups="base.group_multi_company" placeholder="Visible to all"/>
+                        </group>
+                        <group string="Vehicle">
+                            <label for="odometer"/>
+                            <div class="o_row">
+                                <field name="odometer" class="oe_inline"/>
+                                <field name="odometer_unit" class="oe_inline ms-1"/>
+                            </div>
+                            <field name="vin_sn"/>
+                            <field name="color"/>
+                            <field name="fuel_type"/>
+                            <field name="transmission"/>
+                            <field name="seats"/>
+                            <field name="myndaris_rental_gps"/>
+                        </group>
+                    </group>
+                    <separator string="Damages" invisible="not myndaris_rental_damage_ids"/>
+                    <field name="myndaris_rental_damage_ids" readonly="1" invisible="not myndaris_rental_damage_ids">
+                        <list create="0" delete="0" no_open="1" decoration-muted="repaired">
+                            <field name="date"/>
+                            <field name="position"/>
+                            <field name="kind"/>
+                            <field name="description"/>
+                            <field name="repaired" widget="boolean"/>
+                        </list>
+                    </field>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="fleet_vehicle_view_list_rental" model="ir.ui.view">
+        <field name="name">fleet.vehicle.list.myndaris.rental</field>
+        <field name="model">fleet.vehicle</field>
+        <field name="priority">90</field>
+        <field name="arch" type="xml">
+            <list multi_edit="1" sample="1">
+                <field name="license_plate" readonly="1" class="fw-bold"/>
+                <field name="model_id" readonly="1"/>
+                <field name="myndaris_rental_type"/>
+                <field name="myndaris_rental_rate_id"/>
+                <field name="myndaris_rental_ok"/>
+                <field name="odometer" readonly="1" optional="show" width="125px"/>
+                <field name="odometer_unit" readonly="1" nolabel="1" optional="show"/>
+                <field name="myndaris_rental_damage_count" optional="show" width="125px"/>
+                <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+                <field name="myndaris_rental_status" widget="badge" decoration-success="myndaris_rental_status == 'free'"
+                       decoration-info="myndaris_rental_status in ('booked', 'out')" decoration-danger="myndaris_rental_status == 'late'"
+                       decoration-muted="myndaris_rental_status == 'blocked'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="fleet_vehicle_view_kanban_rental" model="ir.ui.view">
+        <field name="name">fleet.vehicle.kanban.myndaris.rental</field>
+        <field name="model">fleet.vehicle</field>
+        <field name="priority">90</field>
+        <field name="arch" type="xml">
+            <kanban group_create="0" group_edit="0" group_delete="0" records_draggable="0" quick_create="false" sample="1">
+                <templates>
+                    <t t-name="card" class="flex-row">
+                        <aside class="me-2">
+                            <field name="image_128" widget="image" options="{'size': [0, 48]}"/>
+                        </aside>
+                        <main class="ps-1 flex-grow-1">
+                            <div class="d-flex justify-content-between gap-2">
+                                <field name="license_plate" class="fw-bold fs-5"/>
+                                <field name="myndaris_rental_status" widget="badge" decoration-success="myndaris_rental_status == 'free'"
+                                       decoration-info="myndaris_rental_status in ('booked', 'out')" decoration-danger="myndaris_rental_status == 'late'"
+                                       decoration-muted="myndaris_rental_status == 'blocked'"/>
+                            </div>
+                            <field name="model_id"/>
+                            <field name="myndaris_rental_rate_id" class="text-muted small"/>
+                        </main>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="fleet_vehicle_view_search_rental" model="ir.ui.view">
+        <field name="name">fleet.vehicle.search.myndaris.rental</field>
+        <field name="model">fleet.vehicle</field>
+        <field name="priority">90</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="license_plate"/>
+                <field name="model_id"/>
+                <field name="vin_sn"/>
+                <field name="myndaris_rental_rate_id"/>
+                <filter name="for_rent" string="For Rent" domain="[('myndaris_rental_ok', '=', True)]"/>
+                <filter name="not_for_rent" string="Not for Rent" domain="[('myndaris_rental_ok', '=', False)]"/>
+                <separator/>
+                <filter name="archived" string="Archived" domain="[('active', '=', False)]"/>
+                <group>
+                    <filter name="group_rate" string="Rate" context="{'group_by': 'myndaris_rental_rate_id'}"/>
+                    <filter name="group_type" string="Rental Type" context="{'group_by': 'myndaris_rental_type'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="rental_vehicle_action" model="ir.actions.act_window">
+        <field name="name">Vehicles</field>
+        <field name="res_model">fleet.vehicle</field>
+        <field name="view_mode">list,kanban,form</field>
+        <field name="view_ids" eval="[(5, 0, 0),
+            (0, 0, {'view_mode': 'list', 'view_id': ref('fleet_vehicle_view_list_rental')}),
+            (0, 0, {'view_mode': 'kanban', 'view_id': ref('fleet_vehicle_view_kanban_rental')}),
+            (0, 0, {'view_mode': 'form', 'view_id': ref('fleet_vehicle_view_form_rental')})]"/>
+        <field name="search_view_id" ref="fleet_vehicle_view_search_rental"/>
+        <field name="context">{'search_default_for_rent': 1, 'default_myndaris_rental_ok': True}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Add the first vehicle that you rent</p>
+            <p>Write its plate and its model and choose a rate. If it is already in the Fleet app, remove the filter "For Rent", select it in the list, choose its rate and then mark "For Rent".</p>
+        </field>
+    </record>
+
+    <record id="fleet_vehicle_view_form" model="ir.ui.view">
+        <field name="name">fleet.vehicle.form.inherit.myndaris.rental</field>
+        <field name="model">fleet.vehicle</field>
+        <field name="inherit_id" ref="fleet.fleet_vehicle_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page string="Rental" name="myndaris_rental" groups="myndaris_vehicle_rental.group_user">
+                    <group>
+                        <group>
+                            <field name="myndaris_rental_ok"/>
+                            <field name="myndaris_rental_type" invisible="not myndaris_rental_ok"/>
+                            <field name="myndaris_rental_rate_id" invisible="not myndaris_rental_ok" required="myndaris_rental_ok"/>
+                            <field name="myndaris_rental_gps" invisible="not myndaris_rental_ok"/>
+                        </group>
+                        <group invisible="not myndaris_rental_ok or not id">
+                            <field name="myndaris_rental_status"/>
+                            <div colspan="2">
+                                <button name="action_view_myndaris_rentals" type="object" string="See its rentals" class="btn btn-secondary me-1"/>
+                                <button name="action_view_myndaris_damages" type="object" string="See its damages" class="btn btn-secondary"/>
+                            </div>
+                        </group>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Damages -->
+
+    <record id="rental_damage_view_form" model="ir.ui.view">
+        <field name="name">myndaris.rental.damage.form</field>
+        <field name="model">myndaris.rental.damage</field>
+        <field name="arch" type="xml">
+            <form>
+                <field name="currency_id" invisible="1"/>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="vehicle_id" readonly="booking_id" options="{'no_create': True}" context="{'form_view_ref': 'myndaris_vehicle_rental.fleet_vehicle_view_form_rental'}"/>
+                            <field name="position"/>
+                            <field name="kind"/>
+                            <field name="description" placeholder="10 cm, on the bumper..."/>
+                            <field name="date"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                        <group>
+                            <field name="found"/>
+                            <field name="booking_id" invisible="not booking_id"/>
+                            <field name="amount" invisible="found != 'in'"/>
+                            <field name="repaired"/>
+                            <field name="repaired_on" invisible="not repaired"/>
+                        </group>
+                    </group>
+                    <separator string="Photo"/>
+                    <field name="photo" widget="image" options="{'size': [0, 300]}"/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="rental_damage_view_list" model="ir.ui.view">
+        <field name="name">myndaris.rental.damage.list</field>
+        <field name="model">myndaris.rental.damage</field>
+        <field name="arch" type="xml">
+            <list decoration-muted="repaired" sample="1">
+                <field name="currency_id" column_invisible="1"/>
+                <field name="vehicle_id"/>
+                <field name="date"/>
+                <field name="position"/>
+                <field name="kind"/>
+                <field name="description"/>
+                <field name="found"/>
+                <field name="booking_id" optional="show"/>
+                <field name="amount" optional="show"/>
+                <field name="repaired" widget="boolean_toggle"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="rental_damage_view_search" model="ir.ui.view">
+        <field name="name">myndaris.rental.damage.search</field>
+        <field name="model">myndaris.rental.damage</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="vehicle_id"/>
+                <field name="description"/>
+                <field name="booking_id"/>
+                <filter name="open" string="Not Repaired" domain="[('repaired', '=', False)]"/>
+                <filter name="repaired" string="Repaired" domain="[('repaired', '=', True)]"/>
+                <group>
+                    <filter name="group_vehicle" string="Vehicle" context="{'group_by': 'vehicle_id'}"/>
+                    <filter name="group_kind" string="Damage" context="{'group_by': 'kind'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="rental_damage_action" model="ir.actions.act_window">
+        <field name="name">Damages</field>
+        <field name="res_model">myndaris.rental.damage</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{'search_default_open': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No damages to repair</p>
+            <p>The damages that you find on each check-out and return are listed here. They are printed on the next contract, so that nobody pays for a scratch that was already there.</p>
+        </field>
+    </record>
+
+    <!-- Out of service -->
+
+    <record id="rental_block_view_form" model="ir.ui.view">
+        <field name="name">myndaris.rental.block.form</field>
+        <field name="model">myndaris.rental.block</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="vehicle_id" options="{'no_create': True}" context="{'form_view_ref': 'myndaris_vehicle_rental.fleet_vehicle_view_form_rental'}"/>
+                            <field name="reason" placeholder="Workshop, inspection..."/>
+                        </group>
+                        <group>
+                            <field name="date_start"/>
+                            <field name="date_end"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="rental_block_view_list" model="ir.ui.view">
+        <field name="name">myndaris.rental.block.list</field>
+        <field name="model">myndaris.rental.block</field>
+        <field name="arch" type="xml">
+            <list sample="1">
+                <field name="vehicle_id"/>
+                <field name="reason"/>
+                <field name="date_start"/>
+                <field name="date_end"/>
+                <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="rental_block_action" model="ir.actions.act_window">
+        <field name="name">Out of Service</field>
+        <field name="res_model">myndaris.rental.block</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">All the vehicles are in service</p>
+            <p>Write down the dates when a vehicle is in the workshop or at the inspection: it cannot be booked on those days and the planning shows it in grey.</p>
+        </field>
+    </record>
+
+</odoo>

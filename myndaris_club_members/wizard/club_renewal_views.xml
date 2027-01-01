@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_club_renewal_form" model="ir.ui.view">
+        <field name="name">myndaris.club.renewal.form</field>
+        <field name="model">myndaris.club.renewal</field>
+        <field name="arch" type="xml">
+            <form string="Renewals">
+                <group>
+                    <group>
+                        <field name="company_id" invisible="1"/>
+                        <field name="currency_id" invisible="1"/>
+                        <field name="has_taxes" invisible="1"/>
+                        <field name="member_ids" widget="many2many_tags" options="{'no_create': True}" invisible="not member_ids"/>
+                        <field name="type_ids" widget="many2many_tags" options="{'no_create': True}" placeholder="All of them"/>
+                        <field name="until"/>
+                    </group>
+                    <group>
+                        <field name="mode" widget="radio"/>
+                        <field name="send_mail" invisible="mode not in ('invoice', 'fee')"/>
+                    </group>
+                </group>
+                <div class="alert alert-info" role="status" invisible="line_count">
+                    Everybody already has a fee up to that day. Choose a later day to prepare the next renewals.
+                </div>
+                <div invisible="not line_count">
+                    <p class="mb-1">Remove the lines that you do not want, or change their dates and amounts:</p>
+                    <field name="line_ids">
+                        <list editable="bottom" create="0" limit="20">
+                            <field name="currency_id" column_invisible="1"/>
+                            <field name="company_id" column_invisible="1"/>
+                            <field name="member_ids" widget="many2many_tags" readonly="1" force_save="1"/>
+                            <field name="type_id" readonly="1" force_save="1"/>
+                            <field name="payer_id" optional="show"/>
+                            <field name="date_start"/>
+                            <field name="date_end"/>
+                            <field name="date_due"/>
+                            <field name="amount" width="90px"/>
+                            <field name="joining_amount" string="Joining" optional="show" width="90px"/>
+                            <field name="total"/>
+                            <field name="total_included" column_invisible="not parent.has_taxes"/>
+                            <field name="warning" class="text-warning" optional="show"/>
+                        </list>
+                    </field>
+                    <div class="text-end fs-4">Fees: <field name="line_count" class="oe_inline"/> · Total: <field name="total" class="oe_inline fw-bold"/></div>
+                </div>
+                <footer>
+                    <button name="action_confirm" type="object" string="Create the Fees" class="btn-primary" invisible="not line_count" data-hotkey="q"/>
+                    <button string="Close" class="btn-secondary" special="cancel" data-hotkey="x"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_club_renewal" model="ir.actions.act_window">
+        <field name="name">Renewals</field>
+        <field name="res_model">myndaris.club.renewal</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="context">{'dialog_size': 'extra-large'}</field>
+    </record>
+
+</odoo>

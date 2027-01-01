@@ -1,0 +1,492 @@
+.o_myndaris_quiz {
+    --o-myndaris-quiz-line: rgba(128, 128, 128, 0.35);
+    --o-myndaris-quiz-soft: rgba(128, 128, 128, 0.14);
+    --o-myndaris-quiz-radius: 0.75rem;
+
+    .o_myndaris_quiz_content {
+        max-width: 60rem;
+        margin-inline: auto;
+        scroll-margin-top: 100px;
+    }
+
+    [hidden] {
+        display: none !important;
+    }
+
+    ul {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+}
+
+// A block without a quiz that the visitor can see.
+.o_myndaris_quiz_empty {
+    display: none !important;
+}
+
+.o_myndaris_quiz_text {
+    white-space: pre-line;
+    text-wrap: pretty;
+}
+
+.o_myndaris_quiz_heading {
+    outline: none;
+    text-wrap: balance;
+}
+
+// === Start === //
+
+.o_myndaris_quiz_start {
+    text-align: center;
+
+    .o_myndaris_quiz_intro {
+        max-width: 40rem;
+        margin-inline: auto;
+    }
+
+    .o_myndaris_quiz_title {
+        margin: 0 0 1rem;
+        text-wrap: balance;
+    }
+
+    .o_myndaris_quiz_text {
+        margin-bottom: 1.5rem;
+    }
+}
+
+.o_myndaris_quiz_with_cover {
+    display: grid;
+    border: 1px solid var(--o-myndaris-quiz-line);
+    border-radius: var(--o-myndaris-quiz-radius);
+    overflow: hidden;
+
+    .o_myndaris_quiz_intro {
+        padding: clamp(1.5rem, 5vw, 3rem);
+    }
+
+    @include media-breakpoint-up(md) {
+        grid-template-columns: 1fr 1fr;
+        align-items: center;
+        text-align: start;
+    }
+}
+
+.o_myndaris_quiz_cover {
+    align-self: stretch;
+    min-height: 12rem;
+    position: relative;
+
+    img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    @include media-breakpoint-up(md) {
+        min-height: 24rem;
+    }
+}
+
+// === Questions === //
+
+.o_myndaris_quiz_bar {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 0.5rem;
+    max-width: 46rem;
+    margin: 0 auto 2rem;
+}
+
+.o_myndaris_quiz_back {
+    justify-self: start;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding-inline: 0;
+}
+
+.o_myndaris_quiz_count {
+    font-size: $small-font-size;
+    font-variant-numeric: tabular-nums;
+}
+
+.o_myndaris_quiz_track {
+    grid-column: 1 / -1;
+    height: 0.5rem;
+    border-radius: 0.25rem;
+    background-color: var(--o-myndaris-quiz-soft);
+    overflow: hidden;
+}
+
+.o_myndaris_quiz_progress {
+    width: 0;
+    height: 100%;
+    border-radius: inherit;
+    background-color: $primary;
+    transition: width 0.4s ease-out;
+}
+
+.o_myndaris_quiz_question {
+    max-width: 46rem;
+    margin-inline: auto;
+    animation: o_myndaris_quiz_in 0.3s ease-out;
+
+    .o_myndaris_quiz_heading {
+        margin: 0 0 1.25rem;
+    }
+}
+
+@keyframes o_myndaris_quiz_in {
+    from {
+        opacity: 0;
+        transform: translateX(1.5rem);
+    }
+}
+
+.o_myndaris_quiz_help {
+    margin: -0.75rem 0 1.25rem;
+
+    & + & {
+        margin-top: -1rem;
+        font-size: $small-font-size;
+    }
+}
+
+.o_myndaris_quiz_answers {
+    display: grid;
+    gap: 0.75rem;
+}
+
+.o_myndaris_quiz_answer {
+    display: flex;
+    flex-direction: column;
+    padding: 0;
+    border: 1px solid var(--o-myndaris-quiz-line);
+    border-radius: var(--o-myndaris-quiz-radius);
+    color: inherit;
+    background-color: transparent;
+    text-align: start;
+    overflow: hidden;
+    transition: border-color 0.15s, background-color 0.15s, box-shadow 0.15s;
+
+    &:hover {
+        border-color: $primary;
+        box-shadow: 0 0.25rem 0.75rem rgba(0, 0, 0, 0.08);
+    }
+
+    &:focus-visible {
+        outline: 3px solid rgba($primary, 0.5);
+        outline-offset: 2px;
+    }
+
+    &[aria-pressed="true"] {
+        border-color: $primary;
+        background-color: rgba($primary, 0.08);
+        box-shadow: inset 0 0 0 1px $primary;
+    }
+}
+
+.o_myndaris_quiz_label {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    flex: 1;
+    padding: 0.9rem 1.1rem;
+    font-weight: 500;
+    overflow-wrap: anywhere;
+}
+
+.o_myndaris_quiz_mark {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 1.35rem;
+    height: 1.35rem;
+    // At least 3:1 on white and on black.
+    border: 1px solid #808080;
+    border-radius: 50%;
+
+    [data-multiple] & {
+        border-radius: 0.3rem;
+    }
+
+    [aria-pressed="true"] & {
+        border-color: $primary;
+        background-color: $primary;
+
+        &::after {
+            content: "";
+            width: 0.4rem;
+            height: 0.7rem;
+            border: solid color-contrast($primary);
+            border-width: 0 2px 2px 0;
+            transform: translateY(-10%) rotate(45deg);
+        }
+    }
+}
+
+.o_myndaris_quiz_cards {
+    grid-template-columns: repeat(2, 1fr);
+
+    @include media-breakpoint-up(md) {
+        &:has(> :nth-child(3):last-child),
+        &:has(> :nth-child(5)) {
+            grid-template-columns: repeat(3, 1fr);
+        }
+    }
+
+    .o_myndaris_quiz_label {
+        padding: 0.75rem 0.9rem;
+    }
+}
+
+.o_myndaris_quiz_picture {
+    display: block;
+    aspect-ratio: 4 / 3;
+    background-color: var(--o-myndaris-quiz-soft);
+    overflow: hidden;
+
+    img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.3s;
+    }
+
+    .o_myndaris_quiz_answer:hover & img {
+        transform: scale(1.04);
+    }
+}
+
+.o_myndaris_quiz_continue {
+    margin-top: 1.5rem;
+}
+
+.o_myndaris_quiz_loading {
+    display: grid;
+    justify-items: center;
+    gap: 1rem;
+    padding: 4rem 0;
+}
+
+.o_myndaris_quiz_error {
+    max-width: 46rem;
+    margin-inline: auto;
+}
+
+// === Result === //
+
+.o_myndaris_quiz_shared_title {
+    margin-bottom: 0.5rem;
+    text-align: center;
+}
+
+.o_myndaris_quiz_result {
+    animation: o_myndaris_quiz_up 0.4s ease-out;
+}
+
+@keyframes o_myndaris_quiz_up {
+    from {
+        opacity: 0;
+        transform: translateY(1rem);
+    }
+}
+
+.o_myndaris_quiz_result_head {
+    max-width: 46rem;
+    margin: 0 auto 2rem;
+    text-align: center;
+}
+
+.o_myndaris_quiz_products {
+    display: grid;
+    gap: 1.25rem;
+}
+
+.o_myndaris_quiz_product {
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--o-myndaris-quiz-line);
+    border-radius: var(--o-myndaris-quiz-radius);
+    // The colors of the page, also inside a colored section.
+    color: $body-color;
+    background-color: $body-bg;
+    overflow: hidden;
+}
+
+.o_myndaris_quiz_product_picture {
+    display: block;
+    position: relative;
+    aspect-ratio: 1;
+    background-color: #fff;
+
+    // The whole product, also if its picture is tall or wide.
+    img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+    }
+}
+
+.o_myndaris_quiz_product_body {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    flex: 1;
+    gap: 0.75rem;
+    padding: 1.25rem;
+
+    > * {
+        margin: 0;
+    }
+}
+
+.o_myndaris_quiz_best {
+    padding: 0.2rem 0.75rem;
+    border-radius: 1rem;
+    color: color-contrast($primary);
+    background-color: $primary;
+    font-size: $small-font-size;
+    font-weight: bold;
+}
+
+.o_myndaris_quiz_product_name {
+    font-size: 1.25rem;
+    overflow-wrap: anywhere;
+
+    a {
+        color: inherit;
+        text-decoration: none;
+
+        &:hover,
+        &:focus {
+            text-decoration: underline;
+        }
+    }
+}
+
+.o_myndaris_quiz_reasons {
+    display: grid;
+    gap: 0.4rem;
+
+    li {
+        position: relative;
+        padding-inline-start: 1.6rem;
+
+        &::before {
+            content: "";
+            position: absolute;
+            inset-inline-start: 0;
+            top: 0.2em;
+            width: 1.1rem;
+            height: 1.1rem;
+            border-radius: 50%;
+            // White on this green has a contrast ratio above 6:1.
+            background: #1b6e3c url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath fill='none' stroke='%23fff' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round' d='M5.5 10.5l3 3 6-7'/%3E%3C/svg%3E") center / contain no-repeat;
+        }
+    }
+}
+
+.o_myndaris_quiz_price {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.5rem;
+    margin-top: auto;
+    font-size: 1.15rem;
+
+    del {
+        font-size: 1rem;
+    }
+}
+
+.o_myndaris_quiz_product_actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+@include media-breakpoint-up(md) {
+    .o_myndaris_quiz_products {
+        grid-template-columns: repeat(6, 1fr);
+
+        // The best one takes the whole row, except when there are only two.
+        &:not([data-count="2"]) > :first-child {
+            grid-column: 1 / -1;
+            flex-direction: row;
+
+            .o_myndaris_quiz_product_picture {
+                flex: 0 0 40%;
+            }
+
+            .o_myndaris_quiz_product_body {
+                justify-content: center;
+                padding: 2rem;
+            }
+
+            .o_myndaris_quiz_product_name {
+                font-size: 1.6rem;
+            }
+
+            .o_myndaris_quiz_price {
+                margin-top: 0;
+            }
+        }
+
+        > li {
+            grid-column: span 2;
+        }
+
+        &[data-count="2"] > li,
+        &[data-count="3"] > li,
+        &[data-count="5"] > li,
+        &[data-count="6"] > :nth-child(2),
+        &[data-count="6"] > :nth-child(3) {
+            grid-column: span 3;
+        }
+    }
+}
+
+.o_myndaris_quiz_result_actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-top: 2rem;
+}
+
+.o_myndaris_quiz_shared {
+    margin: 1rem 0 0;
+    text-align: center;
+}
+
+.o_myndaris_quiz_link {
+    max-width: 30rem;
+    margin: 1rem auto 0;
+}
+
+.o_myndaris_quiz_credit {
+    display: block;
+    margin-top: 2rem;
+    text-align: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .o_myndaris_quiz_question,
+    .o_myndaris_quiz_result {
+        animation: none;
+    }
+
+    .o_myndaris_quiz_progress,
+    .o_myndaris_quiz_answer,
+    .o_myndaris_quiz_picture img {
+        transition: none;
+    }
+}

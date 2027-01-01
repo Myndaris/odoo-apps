@@ -1,0 +1,64 @@
+<section style="max-width: 880px; margin: 0 auto; padding: 32px 16px; font-family: Arial, Helvetica, sans-serif; color: #2b2b2b; line-height: 1.6;">
+    <img src="banner.png" alt="Vehicle Rental Desk for Odoo: planning, rates, signed contract, check-out and return of cars, vans and motorbikes" style="display: block; width: 100%; height: auto; margin: 0 0 24px 0;"/>
+    <h1 style="font-size: 30px; margin: 0 0 8px 0;">Vehicle Rental Desk for Odoo: car rental, van and motorbike rental</h1>
+    <p style="font-size: 17px; margin: 0 0 24px 0;">The front desk of a rent a car company, on top of the Odoo Fleet app: see which vehicle is free, give a price in seconds, hand over the keys with photos and a contract signed on the screen, and invoice what is due when the vehicle comes back.</p>
+
+    <h2 style="font-size: 22px; margin: 24px 0 8px 0;">What it does</h2>
+    <ul style="padding-left: 20px;">
+        <li><strong>Planning by vehicle:</strong> one line for each car, van or motorbike and one bar for each rental. Click on a free day, or drag over several, to book. The work of today is at the top: pick-ups, returns, late vehicles, deposits to return.</li>
+        <li><strong>No double bookings:</strong> only the free vehicles are offered, with the time that you need to clean them between two customers. Vehicles in the workshop are blocked.</li>
+        <li><strong>Daily and weekly rates</strong> with included kilometres (or miles), deposit, minimum age and years of licence. Seasons raise or lower the price of some dates.</li>
+        <li><strong>Extras</strong> per day or per rental: additional driver, child seat, GPS, snow chains, roof rack, delivery to another address... Edit the examples or add your own.</li>
+        <li><strong>Main and additional drivers</strong> with their driving licence. A customer who comes back is filled in from the document number. You see a warning if the licence expires during the rental or the driver is too young.</li>
+        <li><strong>Check-out and return</strong> from a phone, a tablet or a computer: odometer, fuel or battery, photos and damages. The damages that the vehicle already had are printed on the next contract.</li>
+        <li><strong>Rental contract in PDF signed on the screen,</strong> with your own conditions. The signed copy is kept, and you can email it to the customer.</li>
+        <li><strong>Extra charges on return:</strong> extra kilometres, missing fuel, delay and damages are calculated in front of the customer. If the rental is extended, the added days are charged too, also in the extras per day.</li>
+        <li><strong>Deposit record:</strong> to collect, held, returned or partly kept, with the reason.</li>
+        <li><strong>Invoice in one click</strong> with the Odoo invoicing, before or after the return, without charging anything twice.</li>
+        <li><strong>Register for Spain:</strong> the data of Annex II of Royal Decree 933/2021 for vehicle rental, a list of what has to be communicated within 24 hours, a warning before each deadline and a CSV export. Everything except the full number of the cards, which is not kept.</li>
+    </ul>
+
+    <!-- screenshots -->
+    <h2 style="font-size: 22px; margin: 24px 0 8px 0;">Screenshots</h2>
+    <p style="margin: 16px 0 6px 0;">The planning: every vehicle, its rentals and the work of today.</p>
+    <img src="main_screenshot.jpg" alt="The planning: every vehicle, its rentals and the work of today" style="display: block; width: 100%; height: auto; border: 1px solid #dddddd;"/>
+    <p style="margin: 16px 0 6px 0;">Check-out with odometer, fuel, photos and the damages that it already has.</p>
+    <img src="screenshot_2.jpg" alt="Check-out with odometer, fuel, photos and the damages that it already has" style="display: block; width: 100%; height: auto; border: 1px solid #dddddd;"/>
+    <p style="margin: 16px 0 6px 0;">The customer reads the conditions and signs on the screen.</p>
+    <img src="screenshot_3.jpg" alt="The customer reads the conditions and signs on the screen" style="display: block; width: 100%; height: auto; border: 1px solid #dddddd;"/>
+    <p style="margin: 16px 0 6px 0;">On return, the extra kilometres, fuel, delay and damages are calculated at once.</p>
+    <img src="screenshot_4.jpg" alt="On return, the extra kilometres, fuel, delay and damages are calculated at once" style="display: block; width: 100%; height: auto; border: 1px solid #dddddd;"/>
+    <p style="margin: 16px 0 6px 0;">The rental: price by the rate, extras, drivers, deposit and invoice.</p>
+    <img src="screenshot_5.jpg" alt="The rental: price by the rate, extras, drivers, deposit and invoice" style="display: block; width: 100%; height: auto; border: 1px solid #dddddd;"/>
+    <!-- /screenshots -->
+
+    <h2 style="font-size: 22px; margin: 24px 0 8px 0;">How to configure it</h2>
+    <ol style="padding-left: 20px;">
+        <li>Install the module, open the <strong>Vehicle Rental</strong> app and go to <strong>Configuration &gt; Rates</strong>. There are six example rates (small car, family car, SUV, van, motorbike and motorhome): write your own prices, kilometres and deposits.</li>
+        <li>In <strong>Vehicles</strong>, add your vehicles and choose their rate. If they are already in Fleet, remove the filter "For Rent", select them in the list, choose their rate and then mark "For Rent".</li>
+        <li>Check the <strong>Extras</strong>, the <strong>Seasons</strong> (the examples do not change the price until you write a percentage) and the <strong>Locations</strong>.</li>
+        <li>In <strong>Configuration &gt; Settings</strong> (only for the administrators of Odoo), set the minutes between rentals and the grace period, and write the conditions of your contract. There is a standard text to start from: ask a lawyer to check it.</li>
+        <li>Give access to your team in <strong>Settings &gt; Users</strong>. A <strong>User</strong> manages bookings, check-outs, returns and deposits. A <strong>Manager</strong> also sets the rates and the vehicles, invoices and sees the reports. To change the taxes and the accounts of the <strong>Invoice Products</strong>, the manager also needs the permission of Odoo to edit products. <strong>Drivers, contracts and register</strong> is a separate permission: only the people who have it see the identity data and the signed contracts.</li>
+        <li>Create your first rental from the <strong>Planning</strong>.</li>
+    </ol>
+
+    <h2 style="font-size: 22px; margin: 24px 0 8px 0;">Personal data and emails</h2>
+    <ul style="padding-left: 20px;">
+        <li>It stores in your Odoo the identity, address, contact and driving licence data of the drivers, how the rental was paid, the signature, the signed contract and the photos of the vehicle.</li>
+        <li>It does not ask for copies of identity documents and it refuses full card numbers: write only the type and the last four digits. If the form of the authority asks for the full number, you write it there.</li>
+        <li>That data is deleted automatically some years after the end of each rental (three by default, the period that Spain asks for), and 90 days after the dates of an enquiry that was never confirmed. The contacts, the rentals and the invoices stay in your Odoo.</li>
+        <li>It emails the booking confirmation and the signed contract only when you press the button. The warning of a deadline is an Odoo activity, which can also send its usual email to your employee. Everything goes through the email server of your Odoo.</li>
+        <li>It does not connect to any external service.</li>
+    </ul>
+
+    <h2 style="font-size: 22px; margin: 24px 0 8px 0;">What it does not do</h2>
+    <ul style="padding-left: 20px;">
+        <li>It does not send anything to the Spanish Ministry of the Interior or to any other authority. You make the communication yourself, with the CSV or on their website, and mark it as done.</li>
+        <li>It does not take bookings or payments on your website.</li>
+        <li>The deposit is only a record: it does not block money on a card and it does not create accounting entries.</li>
+        <li>It does not read GPS devices, tolls or traffic fines. With the list of drivers you find who was driving on a date.</li>
+        <li>It helps you with the documents, but it does not guarantee that your company complies with the law. Check the rules of your country.</li>
+    </ul>
+
+    <p style="margin-top: 32px; font-size: 14px; color: #555555;">Free module under the LGPL-3 license, made by Myndaris.</p>
+</section>

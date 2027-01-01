@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="paperformat_club_card" model="report.paperformat">
+        <field name="name">Club Members: A4 for cards</field>
+        <field name="format">A4</field>
+        <field name="orientation">Portrait</field>
+        <field name="margin_top">8</field>
+        <field name="margin_bottom">8</field>
+        <field name="margin_left">17</field>
+        <field name="margin_right">10</field>
+        <field name="header_spacing">0</field>
+        <field name="dpi">96</field>
+        <field name="disable_shrinking" eval="True"/>
+    </record>
+
+    <record id="action_report_club_card" model="ir.actions.report">
+        <field name="name">Membership Cards</field>
+        <field name="model">myndaris.club.member</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">myndaris_club_members.report_club_card</field>
+        <field name="print_report_name">'Card - %s' % (object.number or object.name)</field>
+        <field name="paperformat_id" ref="paperformat_club_card"/>
+        <field name="binding_model_id" ref="model_myndaris_club_member"/>
+        <field name="binding_type">report</field>
+    </record>
+
+</odoo>

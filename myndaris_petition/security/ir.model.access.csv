@@ -1,0 +1,12 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_myndaris_petition_public,myndaris.petition public,model_myndaris_petition,base.group_public,1,0,0,0
+access_myndaris_petition_portal,myndaris.petition portal,model_myndaris_petition,base.group_portal,1,0,0,0
+access_myndaris_petition_user,myndaris.petition user,model_myndaris_petition,base.group_user,1,0,0,0
+access_myndaris_petition_designer,myndaris.petition designer,model_myndaris_petition,website.group_website_designer,1,1,1,0
+access_myndaris_petition_manager,myndaris.petition manager,model_myndaris_petition,group_petition_manager,1,1,1,1
+access_myndaris_petition_news_public,myndaris.petition.news public,model_myndaris_petition_news,base.group_public,1,0,0,0
+access_myndaris_petition_news_portal,myndaris.petition.news portal,model_myndaris_petition_news,base.group_portal,1,0,0,0
+access_myndaris_petition_news_user,myndaris.petition.news user,model_myndaris_petition_news,base.group_user,1,0,0,0
+access_myndaris_petition_news_designer,myndaris.petition.news designer,model_myndaris_petition_news,website.group_website_designer,1,1,1,1
+access_myndaris_petition_news_manager,myndaris.petition.news manager,model_myndaris_petition_news,group_petition_manager,1,1,1,1
+access_myndaris_petition_signature_manager,myndaris.petition.signature manager,model_myndaris_petition_signature,group_petition_manager,1,1,0,1

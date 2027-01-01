@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+
+    <record id="rule_club_type_company" model="ir.rule">
+        <field name="name">Club Membership types: multi-company</field>
+        <field name="model_id" ref="model_myndaris_club_type"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_club_family_company" model="ir.rule">
+        <field name="name">Club Families: multi-company</field>
+        <field name="model_id" ref="model_myndaris_club_family"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_club_member_company" model="ir.rule">
+        <field name="name">Club Members: multi-company</field>
+        <field name="model_id" ref="model_myndaris_club_member"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_club_fee_company" model="ir.rule">
+        <field name="name">Club Fees: multi-company</field>
+        <field name="model_id" ref="model_myndaris_club_fee"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_club_application_company" model="ir.rule">
+        <field name="name">Club Applications: multi-company</field>
+        <field name="model_id" ref="model_myndaris_club_application"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_club_evolution_company" model="ir.rule">
+        <field name="name">Club Evolution: multi-company</field>
+        <field name="model_id" ref="model_myndaris_club_evolution"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+
+    <record id="rule_club_leave_own" model="ir.rule">
+        <field name="name">Club Leaving: only their own</field>
+        <field name="model_id" ref="model_myndaris_club_leave"/>
+        <field name="domain_force">[('create_uid', '=', user.id)]</field>
+    </record>
+    <record id="rule_club_renewal_own" model="ir.rule">
+        <field name="name">Club Renewals: only their own</field>
+        <field name="model_id" ref="model_myndaris_club_renewal"/>
+        <field name="domain_force">[('create_uid', '=', user.id)]</field>
+    </record>
+    <record id="rule_club_renewal_line_own" model="ir.rule">
+        <field name="name">Club Renewals, fees: only their own</field>
+        <field name="model_id" ref="model_myndaris_club_renewal_line"/>
+        <field name="domain_force">[('create_uid', '=', user.id)]</field>
+    </record>
+
+</odoo>

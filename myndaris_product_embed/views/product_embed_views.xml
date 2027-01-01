@@ -1,0 +1,168 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="product_embed_view_form" model="ir.ui.view">
+        <field name="name">myndaris.product.embed.form</field>
+        <field name="model">myndaris.product.embed</field>
+        <field name="arch" type="xml">
+            <form string="Product Embed">
+                <header>
+                    <button name="action_open" type="object" string="Open Cards" invisible="not id or not active"/>
+                </header>
+                <sheet>
+                    <field name="id" invisible="1"/>
+                    <field name="active" invisible="1"/>
+                    <field name="website_lang_ids" invisible="1"/>
+                    <field name="website_lang_count" invisible="1"/>
+                    <div name="button_box" class="oe_button_box">
+                        <button name="action_view_statistics" type="object" class="oe_stat_button" icon="fa-mouse-pointer"
+                                invisible="not id" title="Visits sent to your shop in the last 30 days">
+                            <field name="visit_count" widget="statinfo" string="Visits"/>
+                        </button>
+                    </div>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <div class="alert alert-warning mb-3" role="alert" invisible="not notice">
+                        <field name="notice"/>
+                    </div>
+                    <div class="row">
+                        <div class="col-12 col-lg-6">
+                            <div class="oe_title mw-100">
+                                <label for="name"/>
+                                <h1><field name="name" placeholder="e.g. Spring plants for the garden blog"/></h1>
+                            </div>
+                            <group string="Products">
+                                <field name="website_id" options="{'no_create': True}" groups="website.group_multi_website"/>
+                                <field name="website_id" invisible="1"/>
+                                <field name="source" widget="radio"/>
+                                <field name="product_ids" widget="many2many_tags" options="{'no_create': True}"
+                                       invisible="source != 'products'" required="source == 'products'"
+                                       placeholder="Choose one or several products"/>
+                                <field name="category_id" options="{'no_create': True}"
+                                       invisible="source != 'category'" required="source == 'category'"/>
+                                <field name="max_products" invisible="source != 'category'"/>
+                            </group>
+                            <group string="Design">
+                                <field name="layout" widget="radio" options="{'horizontal': true}"/>
+                                <field name="color_button" widget="color"/>
+                                <field name="color_background" widget="color"/>
+                                <field name="button_text" placeholder="View product"/>
+                                <field name="lang_id" options="{'no_create': True, 'no_open': True}"
+                                       placeholder="Default language of the website" invisible="website_lang_count &lt; 2"/>
+                            </group>
+                            <group string="What to Show">
+                                <field name="show_price" widget="boolean_toggle"/>
+                                <field name="show_old_price" widget="boolean_toggle" invisible="not show_price"/>
+                                <field name="show_availability" widget="boolean_toggle"/>
+                                <field name="show_shop_name" widget="boolean_toggle"/>
+                                <field name="show_credit" widget="boolean_toggle"/>
+                            </group>
+                        </div>
+                        <div class="col-12 col-lg-6">
+                            <div class="o_horizontal_separator mt-3 mb-2 text-uppercase fw-bolder small">Preview</div>
+                            <widget name="myndaris_product_embed_preview"/>
+                            <div class="o_horizontal_separator mt-4 mb-2 text-uppercase fw-bolder small">Code to Copy</div>
+                            <div invisible="not id">
+                                <p class="text-muted">
+                                    Paste it where the cards have to appear, in an HTML block of the other website. If you
+                                    change this form later, the cards change by themselves: you do not need to paste it again.
+                                </p>
+                                <div class="border rounded p-3 mb-2 bg-100">
+                                    <field name="code" nolabel="1" class="o_myndaris_product_embed_code mb-0"/>
+                                </div>
+                                <field name="code" widget="CopyClipboardButton" string="Copy the Code" nolabel="1"/>
+                            </div>
+                            <p class="text-muted" invisible="id">Save to get the code.</p>
+                            <group string="Other Website" class="mt-3">
+                                <field name="reference" placeholder="e.g. garden-blog"/>
+                                <field name="is_sales_source" widget="boolean_toggle" invisible="not reference"/>
+                                <field name="allowed_domains" placeholder="Any website, or for example:&#10;garden-blog.com&#10;press.example.com"/>
+                                <field name="adjust_height" widget="boolean_toggle"/>
+                            </group>
+                            <p class="text-muted small">
+                                For several partners, duplicate this embed (Actions menu) and give each copy its own reference: you will
+                                see the visits that each website sends.
+                            </p>
+                        </div>
+                    </div>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="product_embed_view_list" model="ir.ui.view">
+        <field name="name">myndaris.product.embed.list</field>
+        <field name="model">myndaris.product.embed</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="source" optional="hide"/>
+                <field name="product_ids" widget="many2many_tags" optional="show"/>
+                <field name="category_id" optional="show"/>
+                <field name="layout" optional="show"/>
+                <field name="reference" optional="show"/>
+                <field name="website_id" groups="website.group_multi_website"/>
+                <field name="visit_count" string="Visits (30 Days)" width="150px"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="product_embed_view_search" model="ir.ui.view">
+        <field name="name">myndaris.product.embed.search</field>
+        <field name="model">myndaris.product.embed</field>
+        <field name="arch" type="xml">
+            <search string="Product Embeds">
+                <field name="name"/>
+                <field name="reference"/>
+                <field name="product_ids"/>
+                <field name="category_id"/>
+                <field name="website_id" groups="website.group_multi_website"/>
+                <filter name="from_products" string="Chosen Products" domain="[('source', '=', 'products')]"/>
+                <filter name="from_category" string="Categories" domain="[('source', '=', 'category')]"/>
+                <separator/>
+                <filter name="with_reference" string="With Partner Reference" domain="[('reference', '!=', False)]"/>
+                <separator/>
+                <filter name="inactive" string="Archived" domain="[('active', '=', False)]"/>
+                <group>
+                    <filter name="group_by_reference" string="Partner Reference" context="{'group_by': 'reference'}"/>
+                    <filter name="group_by_layout" string="Layout" context="{'group_by': 'layout'}"/>
+                    <filter name="group_by_website" string="Website" context="{'group_by': 'website_id'}"
+                            groups="website.group_multi_website"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="product_embed_action" model="ir.actions.act_window">
+        <field name="name">Product Embeds</field>
+        <field name="res_model">myndaris.product.embed</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Create your first product embed</p>
+            <p>Show products of your shop on blogs, partner websites and online media. Choose the products and the
+                design, copy the code and paste it in the other website: the price and the stock are always up to date.</p>
+        </field>
+    </record>
+
+    <menuitem id="product_embed_menu"
+        name="Product Embeds"
+        action="product_embed_action"
+        parent="website_sale.menu_catalog"
+        sequence="90"
+        groups="sales_team.group_sale_manager,website.group_website_designer"/>
+
+    <!-- The eCommerce menu needs a role in Sales: this one is for the designers of the website. -->
+    <menuitem id="product_embed_content_menu"
+        name="Product Embeds"
+        action="product_embed_action"
+        parent="website.menu_content"
+        sequence="35"
+        groups="website.group_website_designer"/>
+
+    <menuitem id="product_embed_statistics_menu"
+        name="Product Embeds"
+        action="product_embed_stat_action"
+        parent="website.menu_reporting"
+        sequence="50"
+        groups="sales_team.group_sale_manager,website.group_website_designer"/>
+
+</odoo>

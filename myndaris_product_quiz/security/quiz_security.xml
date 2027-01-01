@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+
+    <record id="quiz_company_rule" model="ir.rule">
+        <field name="name">Product Quiz: companies of the website</field>
+        <field name="model_id" ref="model_myndaris_quiz"/>
+        <field name="domain_force">['|', ('website_id', '=', False), ('website_id.company_id', 'in', company_ids)]</field>
+    </record>
+
+    <record id="quiz_question_company_rule" model="ir.rule">
+        <field name="name">Product Quiz Question: companies of the website</field>
+        <field name="model_id" ref="model_myndaris_quiz_question"/>
+        <field name="domain_force">['|', ('quiz_id.website_id', '=', False), ('quiz_id.website_id.company_id', 'in', company_ids)]</field>
+    </record>
+
+    <record id="quiz_answer_company_rule" model="ir.rule">
+        <field name="name">Product Quiz Answer: companies of the website</field>
+        <field name="model_id" ref="model_myndaris_quiz_answer"/>
+        <field name="domain_force">['|', ('question_id.quiz_id.website_id', '=', False), ('question_id.quiz_id.website_id.company_id', 'in', company_ids)]</field>
+    </record>
+
+    <record id="quiz_rule_company_rule" model="ir.rule">
+        <field name="name">Product Quiz Rule: companies of the website</field>
+        <field name="model_id" ref="model_myndaris_quiz_rule"/>
+        <field name="domain_force">['|', ('answer_id.question_id.quiz_id.website_id', '=', False), ('answer_id.question_id.quiz_id.website_id.company_id', 'in', company_ids)]</field>
+    </record>
+
+    <record id="quiz_stat_company_rule" model="ir.rule">
+        <field name="name">Product Quiz Statistics: companies of the website</field>
+        <field name="model_id" ref="model_myndaris_quiz_stat"/>
+        <field name="domain_force">['|', ('quiz_id.website_id', '=', False), ('quiz_id.website_id.company_id', 'in', company_ids)]</field>
+    </record>
+
+</odoo>

@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- One card with the size of a bank card: 85.6 x 54 mm. Needs: member -->
+    <template id="report_club_card_document">
+        <t t-set="card" t-value="member._get_card_values()"/>
+        <t t-set="club" t-value="member.company_id.sudo()"/>
+        <div t-attf-style="position: relative; float: left; box-sizing: border-box; width: 85.6mm; height: 54mm; margin: 0 3mm 2mm 0; overflow: hidden; border: 0.3mm solid #b9c2c7; border-radius: 3mm; color: #1f2a2e; background: #ffffff;">
+            <div style="position: absolute; left: 4mm; top: 3.5mm; width: 48mm; height: 10mm; overflow: hidden;">
+                <img t-if="club.partner_id.image_512" t-att-src="image_data_uri(club.partner_id.image_512)" style="max-width: 48mm; max-height: 10mm;" alt="Logo"/>
+                <strong t-else="" style="font-size: 4mm;" t-out="club.name"/>
+            </div>
+            <div t-attf-style="position: absolute; right: 4mm; top: 4.5mm; max-width: 27mm; padding: 1mm 3mm; border-radius: 4mm; font-size: 3mm; line-height: 4mm; height: 6mm; overflow: hidden; font-weight: bold; background: {{card['background']}}; color: {{card['color']}};" t-out="member.type_id.name"/>
+            <!-- A background, because wkhtmltopdf does not know object-fit and would stretch the photo -->
+            <div t-if="member.partner_id.image_256" role="img" aria-label="Photo"
+                 t-attf-style="position: absolute; left: 4mm; top: 17mm; width: 17mm; height: 22mm; border-radius: 1.5mm; background-image: url('{{image_data_uri(member.partner_id.image_256)}}'); background-size: cover; background-position: center;"/>
+            <div t-attf-style="position: absolute; left: {{'24mm' if member.partner_id.image_256 else '4mm'}}; top: 16mm; right: 30mm; height: 24mm; overflow: hidden;">
+                <div t-attf-style="font-size: {{'4.6mm' if len(member.name) &lt; 20 else '3.8mm'}}; line-height: 5mm; max-height: 10mm; overflow: hidden; font-weight: bold;" t-out="member.name"/>
+                <div style="font-size: 3.2mm; line-height: 4.6mm; margin-top: 1.5mm;">Member No. <strong t-out="member.number"/></div>
+                <div style="font-size: 3.2mm; line-height: 4.6mm;">Member since <t t-out="member._get_first_year()"/></div>
+            </div>
+            <img t-att-src="member._get_qr_image()" style="position: absolute; right: 3mm; top: 14mm; width: 26mm; height: 26mm;" alt="QR code"/>
+            <!-- The date never breaks: in long languages it is the text on the right that takes two lines -->
+            <div t-attf-style="position: absolute; left: 0; right: 0; bottom: 0; box-sizing: border-box; height: 10.5mm; border-radius: 0 0 2.7mm 2.7mm; padding: 0 4mm; background: {{card['background']}}; color: {{card['color']}};">
+                <div style="display: table; width: 100%; height: 10.5mm;">
+                    <div style="display: table-cell; vertical-align: middle; white-space: nowrap; font-size: 3.4mm; line-height: 4.6mm;">
+                        <t t-if="card['valid_until']">Valid until <strong t-out="card['valid_until']" t-options="{'widget': 'date'}"/></t>
+                        <strong t-elif="card['is_valid']">Life membership</strong>
+                        <t t-else="">Fee not paid</t>
+                    </div>
+                    <div style="display: table-cell; vertical-align: middle; padding-left: 3mm; text-align: right; font-size: 2.8mm; line-height: 3.4mm;">Scan the code to check it</div>
+                </div>
+            </div>
+        </div>
+    </template>
+
+    <template id="report_club_card">
+        <t t-call="web.html_container">
+            <div class="article">
+                <div class="page">
+                    <t t-set="members" t-value="docs.filtered(lambda m: m.state != 'left')"/>
+                    <!-- Two cards in each row: the fixed width is wider than the container of the reports -->
+                    <div t-foreach="range(0, len(members), 2)" t-as="first" style="clear: both; width: 180mm; height: 56mm; margin-left: -4mm; page-break-inside: avoid;">
+                        <t t-foreach="members[first:first + 2]" t-as="card_member">
+                            <!-- In the language of whoever receives it, the name of the membership type too -->
+                            <t t-set="card_lang" t-value="card_member._get_mail_partner().lang or card_member.env.lang"/>
+                            <t t-set="member" t-value="card_member.with_context(lang=card_lang)"/>
+                            <t t-call="myndaris_club_members.report_club_card_document" t-lang="card_lang"/>
+                        </t>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+
+</odoo>

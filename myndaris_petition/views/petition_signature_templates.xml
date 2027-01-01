@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Page after sending the form -->
+    <template id="petition_check_email" name="Petition: Check Your Email">
+        <t t-call="website.layout">
+            <div id="wrap" class="o_myndaris_petitions">
+                <section class="container py-5 o_not_editable o_myndaris_petition_message">
+                    <div class="text-center">
+                        <span class="o_myndaris_petition_icon"><i class="fa fa-envelope" aria-hidden="true"/></span>
+                        <h1 class="h2 mt-3">One last step: check your email</h1>
+                        <p class="lead">We have sent an email to <strong t-out="email"/>. Open its link to confirm your signature.</p>
+                    </div>
+                    <div class="rounded border p-4 mt-4">
+                        <h2 class="h6">You do not see the email?</h2>
+                        <ul class="mb-3 ps-3">
+                            <li>Wait a few minutes and look in the spam folder.</li>
+                            <li>Check that the address is right. If it is not, sign again with the right one.</li>
+                            <li>Have you tried several times? We only send a few emails a day to each address.</li>
+                        </ul>
+                        <a t-att-href="petition.website_url"><i class="fa fa-angle-left me-1" aria-hidden="true"/>Back to the petition</a>
+                    </div>
+                    <t t-call="myndaris_petition.credit"/>
+                </section>
+            </div>
+        </t>
+    </template>
+
+    <!-- Page of the links in the emails: to confirm the signature, and then to share the petition or change the choices -->
+    <template id="petition_signature" name="Petition: Your Signature">
+        <t t-call="website.layout">
+            <div id="wrap" class="o_myndaris_petitions">
+                <section class="container py-5 o_not_editable o_myndaris_petition_message o_myndaris_petition">
+                    <t t-if="signature.state == 'confirmed'" t-call="myndaris_petition.petition_thanks"/>
+                    <t t-elif="state == 'open'" t-call="myndaris_petition.petition_confirm"/>
+                    <div t-else="" class="text-center">
+                        <h1 class="h2">This petition is closed</h1>
+                        <p class="lead">It closed before you confirmed your signature, so it could not be counted. Thank you anyway for your support.</p>
+                        <a class="btn btn-primary" t-att-href="petition.website_url">See the petition</a>
+                    </div>
+                    <t t-call="myndaris_petition.credit"/>
+                </section>
+            </div>
+        </t>
+    </template>
+
+    <template id="petition_confirm" name="Petition: Confirm the Signature">
+        <div class="card o_myndaris_petition_box">
+            <form class="card-body p-4 o_myndaris_petition_form" t-attf-action="/petitions/signature/#{signature.id}/confirm" method="post">
+                <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                <h1 class="h3">Confirm your signature</h1>
+                <p>You are going to sign the petition <strong t-out="petition.name"/>. Check your data:</p>
+                <div t-if="errors" class="alert alert-danger" role="alert">Your signature has not been sent yet. Please review the marked fields.</div>
+                <t t-call="myndaris_petition.petition_fields"/>
+                <t t-call="myndaris_petition.petition_choices"/>
+                <button type="submit" class="btn btn-primary btn-lg w-100 mt-2">Confirm my signature</button>
+                <p class="small text-muted mt-3 mb-0">When you confirm it, you agree that <strong t-out="organizer"/> uses your data for this petition.</p>
+                <t t-call="myndaris_petition.petition_privacy"/>
+            </form>
+        </div>
+        <p class="text-center small mt-3">Was it not you? Close this page: the signature does not count, and the data is deleted in 7 days. You can also <button type="submit" class="btn btn-link btn-sm p-0 align-baseline" form="petition_withdraw">delete it now</button>.</p>
+        <form id="petition_withdraw" t-attf-action="/petitions/signature/#{signature.id}/withdraw" method="post">
+            <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+        </form>
+    </template>
+
+    <template id="petition_thanks" name="Petition: Thank You">
+        <div class="text-center">
+            <span class="o_myndaris_petition_icon"><i class="fa fa-check" aria-hidden="true"/></span>
+            <h1 class="h2 mt-3">Thank you, <t t-out="signature.name"/>!</h1>
+            <p class="lead">You have signed <a t-att-href="petition.website_url" t-out="petition.name"/></p>
+        </div>
+        <div class="card o_myndaris_petition_box mt-4">
+            <div class="card-body p-4">
+                <t t-call="myndaris_petition.petition_counter"/>
+                <div class="border-top mt-4 pt-4" t-if="state == 'open'">
+                    <p t-if="petition.thank_you" class="o_myndaris_petition_thank_you" t-out="petition.thank_you"/>
+                    <p t-else="">Thank you for your support! Now, share the petition: each person who shares it brings more signatures.</p>
+                    <t t-call="myndaris_petition.petition_share"/>
+                </div>
+            </div>
+        </div>
+        <section class="mt-5" aria-labelledby="petition_choices_title">
+            <h2 class="h5" id="petition_choices_title">Your signature</h2>
+            <div t-if="is_saved" class="alert alert-success" role="status">Your changes have been saved.</div>
+            <form t-attf-action="/petitions/signature/#{signature.id}/save" method="post">
+                <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                <t t-call="myndaris_petition.petition_choices"/>
+                <button type="submit" class="btn btn-outline-primary btn-sm mt-2">Save the changes</button>
+            </form>
+            <details class="small mt-4">
+                <summary>Withdraw my signature</summary>
+                <p class="mt-2">Your signature will stop counting and your data will be deleted. You will be able to sign again if you change your mind.</p>
+                <form t-attf-action="/petitions/signature/#{signature.id}/withdraw" method="post">
+                    <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                    <button type="submit" class="btn btn-outline-danger btn-sm">Withdraw my signature</button>
+                </form>
+            </details>
+        </section>
+    </template>
+
+    <template id="petition_withdrawn" name="Petition: Signature Withdrawn">
+        <t t-call="website.layout">
+            <div id="wrap" class="o_myndaris_petitions">
+                <section class="container py-5 o_not_editable o_myndaris_petition_message text-center">
+                    <h1 class="h2">Your signature has been withdrawn</h1>
+                    <p class="lead">It does not count any more and your data has been deleted.</p>
+                    <a class="btn btn-primary" t-att-href="petition.website_url">Back to the petition</a>
+                    <t t-call="myndaris_petition.credit"/>
+                </section>
+            </div>
+        </t>
+    </template>
+
+    <template id="petition_link_expired" name="Petition: Link Expired">
+        <t t-call="website.layout">
+            <div id="wrap" class="o_myndaris_petitions">
+                <section class="container py-5 o_not_editable o_myndaris_petition_message text-center">
+                    <h1 class="h2">This link does not work any more</h1>
+                    <p class="lead">If you have already confirmed your signature with another email, it counts and you do not have to do anything.</p>
+                    <p>If not, open the link of the most recent email. If it is more than 7 days old, or if you have withdrawn your signature, you can sign the petition again.</p>
+                    <a class="btn btn-primary" href="/petitions">See the petitions</a>
+                    <t t-call="myndaris_petition.credit"/>
+                </section>
+            </div>
+        </t>
+    </template>
+
+</odoo>

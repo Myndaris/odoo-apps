@@ -1,0 +1,1841 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* myndaris_petition
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: myndaris_petition
+#. odoo-python
+#: code:addons/myndaris_petition/models/petition.py:0
+msgid "%s (copy)"
+msgstr "%s (copia)"
+
+#. module: myndaris_petition
+#: model_terms:ir.ui.view,arch_db:myndaris_petition.petition_fields
+msgid "(optional)"
+msgstr "(opcional)"
+
+#. module: myndaris_petition
+#: model_terms:ir.ui.view,arch_db:myndaris_petition.petition_confirm
+msgid ". Check your data:"
+msgstr ". Revisa tus datos:"
+
+#. module: myndaris_petition
+#: model_terms:ir.ui.view,arch_db:myndaris_petition.petition_check_email
+msgid ". Open its link to confirm your signature."
+msgstr ". Abre su enlace para confirmar tu firma."
+
+#. module: myndaris_petition
+#: model:mail.template,body_html:myndaris_petition.mail_template_petition_already_signed
+msgid ""
+"<div style=\"margin: 0px; padding: 24px 12px; background-color: #F3F5F4; font-family: Arial, Helvetica, sans-serif;\">\n"
+"    <table role=\"presentation\" align=\"center\" cellpadding=\"0\" cellspacing=\"0\" style=\"width: 100%; max-width: 560px; margin: 0px auto; background-color: #FFFFFF; border-radius: 8px;\">\n"
+"        <tr>\n"
+"            <td style=\"padding: 28px 32px; font-size: 15px; line-height: 1.6; color: #2B2B2B;\">\n"
+"                <p style=\"margin: 0px 0px 20px 0px; padding: 0px 0px 14px 0px; border-bottom: 1px solid #E1E6E4; font-size: 14px; font-weight: bold;\" t-out=\"object._get_mail_organizer() or ''\">Green Neighbours</p>\n"
+"                <h1 style=\"margin: 0px 0px 14px 0px; font-size: 22px; line-height: 1.3; color: #1F2A2E;\">Your signature already counts</h1>\n"
+"                <p style=\"margin: 0px 0px 14px 0px;\">Somebody has used this email address again to sign this petition. It had already signed, so nothing has changed:</p>\n"
+"                <p style=\"margin: 0px 0px 14px 0px; padding: 12px 16px; background-color: #F3F5F4; border-radius: 6px; font-size: 17px; font-weight: bold;\" t-out=\"object.petition_id.name or ''\">Trees for the Main Square</p>\n"
+"                <p style=\"margin: 0px 0px 14px 0px;\">You do not have to do anything. Do you want to help more? Share it with your friends:</p>\n"
+"                <p style=\"margin: 22px 0px 24px 0px;\">\n"
+"                    <a t-att-href=\"object._get_petition_link()\" t-attf-style=\"display: inline-block; padding: 13px 26px; border-radius: 6px; font-size: 16px; font-weight: bold; text-decoration: none; background-color: {{ object._get_mail_company().email_secondary_color or '#1F6F50' }}; color: {{ object._get_mail_company().email_primary_color or '#FFFFFF' }};\">See the petition</a>\n"
+"                </p>\n"
+"                <p style=\"margin: 0px 0px 10px 0px; font-size: 13px; color: #5B6663;\">You can <a t-att-href=\"object._get_link()\" style=\"color: #1F6F50;\">change or withdraw your signature</a> at any time.</p>\n"
+"            </td>\n"
+"        </tr>\n"
+"    </table>\n"
+"</div>\n"
+"        "
+msgstr "<div style=\"margin: 0px; padding: 24px 12px; background-color: #F3F5F4; font-family: Arial, Helvetica, sans-serif;\">\n    <table role=\"presentation\" align=\"center\" cellpadding=\"0\" cellspacing=\"0\" style=\"width: 100%; max-width: 560px; margin: 0px auto; background-color: #FFFFFF; border-radius: 8px;\">\n        <tr>\n            <td style=\"padding: 28px 32px; font-size: 15px; line-height: 1.6; color: #2B2B2B;\">\n                <p style=\"margin: 0px 0px 20px 0px; padding: 0px 0px 14px 0px; border-bottom: 1px solid #E1E6E4; font-size: 14px; font-weight: bold;\" t-out=\"object._get_mail_organizer() or ''\">Vecinos Verdes</p>\n                <h1 style=\"margin: 0px 0px 14px 0px; font-size: 22px; line-height: 1.3; color: #1F2A2E;\">Tu firma ya cuenta</h1>\n                <p style=\"margin: 0px 0px 14px 0px;\">Alguien ha vuelto a usar esta dirección de correo para firmar esta petición. Ya había firmado, así que no ha cambiado nada:</p>\n                <p style=\"margin: 0px 0px 14px 0px; padding: 12px 16px; background-color: #F3F5F4; border-radius: 6px; font-size: 17px; font-weight: bold;\" t-out=\"object.petition_id.name or ''\">Árboles para la Plaza Mayor</p>\n                <p style=\"margin: 0px 0px 14px 0px;\">No tienes que hacer nada. ¿Quieres ayudar más? Compártela con tus amigos:</p>\n                <p style=\"margin: 22px 0px 24px 0px;\">\n                    <a t-att-href=\"object._get_petition_link()\" t-attf-style=\"display: inline-block; padding: 13px 26px; border-radius: 6px; font-size: 16px; font-weight: bold; text-decoration: none; background-color: {{ object._get_mail_company().email_secondary_color or '#1F6F50' }}; color: {{ object._get_mail_company().email_primary_color or '#FFFFFF' }};\">Ver la petición</a>\n                </p>\n                <p style=\"margin: 0px 0px 10px 0px; font-size: 13px; color: #5B6663;\">Puedes <a t-att-href=\"object._get_link()\" style=\"color: #1F6F50;\">cambiar o retirar tu firma</a> en cualquier momento.</p>\n            </td>\n        </tr>\n    </table>\n</div>\n        "
+
+#. module: myndaris_petition
+#: model:mail.template,body_html:myndaris_petition.mail_template_petition_confirm
+msgid ""
+"<div style=\"margin: 0px; padding: 24px 12px; background-color: #F3F5F4; font-family: Arial, Helvetica, sans-serif;\">\n"
+"    <table role=\"presentation\" align=\"center\" cellpadding=\"0\" cellspacing=\"0\" style=\"width: 100%; max-width: 560px; margin: 0px auto; background-color: #FFFFFF; border-radius: 8px;\">\n"
+"        <tr>\n"
+"            <td style=\"padding: 28px 32px; font-size: 15px; line-height: 1.6; color: #2B2B2B;\">\n"
+"                <p style=\"margin: 0px 0px 20px 0px; padding: 0px 0px 14px 0px; border-bottom: 1px solid #E1E6E4; font-size: 14px; font-weight: bold;\" t-out=\"object._get_mail_organizer() or ''\">Green Neighbours</p>\n"
+"                <h1 style=\"margin: 0px 0px 14px 0px; font-size: 22px; line-height: 1.3; color: #1F2A2E;\">Your signature is almost ready</h1>\n"
+"                <p style=\"margin: 0px 0px 14px 0px;\">This email address has been used to sign this petition:</p>\n"
+"                <p style=\"margin: 0px 0px 14px 0px; padding: 12px 16px; background-color: #F3F5F4; border-radius: 6px; font-size: 17px; font-weight: bold;\" t-out=\"object.petition_id.name or ''\">Trees for the Main Square</p>\n"
+"                <p style=\"margin: 0px 0px 14px 0px;\">Please confirm it, so that your signature counts:</p>\n"
+"                <p style=\"margin: 22px 0px 24px 0px;\">\n"
+"                    <a t-att-href=\"object._get_link()\" t-attf-style=\"display: inline-block; padding: 13px 26px; border-radius: 6px; font-size: 16px; font-weight: bold; text-decoration: none; background-color: {{ object._get_mail_company().email_secondary_color or '#1F6F50' }}; color: {{ object._get_mail_company().email_primary_color or '#FFFFFF' }};\">Confirm my signature</a>\n"
+"                </p>\n"
+"                <p style=\"margin: 0px 0px 10px 0px; font-size: 13px; color: #5B6663;\">The link works for 7 days.</p>\n"
+"                <p style=\"margin: 0px 0px 10px 0px; font-size: 13px; color: #5B6663;\">Was it not you? You do not have to do anything. Without confirmation, the signature does not count and your email address is deleted after 7 days.</p>\n"
+"            </td>\n"
+"        </tr>\n"
+"    </table>\n"
+"</div>\n"
+"        "
+msgstr "<div style=\"margin: 0px; padding: 24px 12px; background-color: #F3F5F4; font-family: Arial, Helvetica, sans-serif;\">\n    <table role=\"presentation\" align=\"center\" cellpadding=\"0\" cellspacing=\"0\" style=\"width: 100%; max-width: 560px; margin: 0px auto; background-color: #FFFFFF; border-radius: 8px;\">\n        <tr>\n            <td style=\"padding: 28px 32px; font-size: 15px; line-height: 1.6; color: #2B2B2B;\">\n                <p style=\"margin: 0px 0px 20px 0px; padding: 0px 0px 14px 0px; border-bottom: 1px solid #E1E6E4; font-size: 14px; font-weight: bold;\" t-out=\"object._get_mail_organizer() or ''\">Vecinos Verdes</p>\n                <h1 style=\"margin: 0px 0px 14px 0px; font-size: 22px; line-height: 1.3; color: #1F2A2E;\">Tu firma está casi lista</h1>\n                <p style=\"margin: 0px 0px 14px 0px;\">Se ha usado esta dirección de correo para firmar esta petición:</p>\n                <p style=\"margin: 0px 0px 14px 0px; padding: 12px 16px; background-color: #F3F5F4; border-radius: 6px; font-size: 17px; font-weight: bold;\" t-out=\"object.petition_id.name or ''\">Árboles para la Plaza Mayor</p>\n                <p style=\"margin: 0px 0px 14px 0px;\">Confírmala para que tu firma cuente:</p>\n                <p style=\"margin: 22px 0px 24px 0px;\">\n                    <a t-att-href=\"object._get_link()\" t-attf-style=\"display: inline-block; padding: 13px 26px; border-radius: 6px; font-size: 16px; font-weight: bold; text-decoration: none; background-color: {{ object._get_mail_company().email_secondary_color or '#1F6F50' }}; color: {{ object._get_mail_company().email_primary_color or '#FFFFFF' }};\">Confirmar mi firma</a>\n                </p>\n                <p style=\"margin: 0px 0px 10px 0px; font-size: 13px; color: #5B6663;\">El enlace funciona durante 7 días.</p>\n                <p style=\"margin: 0px 0px 10px 0px; font-size: 13px; color: #5B6663;\">¿No has sido tú? No tienes que hacer nada. Sin confirmación, la firma no cuenta y tu dirección de correo se borra a los 7 días.</p>\n            </td>\n        </tr>\n    </table>\n</div>\n        "
+
+#. module: myndaris_petition
+#: model:mail.template,body_html:myndaris_petition.mail_template_petition_news
+msgid ""
+"<div style=\"margin: 0px; padding: 24px 12px; background-color: #F3F5F4; font-family: Arial, Helvetica, sans-serif;\">\n"
+"    <table role=\"presentation\" align=\"center\" cellpadding=\"0\" cellspacing=\"0\" style=\"width: 100%; max-width: 560px; margin: 0px auto; background-color: #FFFFFF; border-radius: 8px;\">\n"
+"        <tr>\n"
+"            <td style=\"padding: 28px 32px; font-size: 15px; line-height: 1.6; color: #2B2B2B;\">\n"
+"                <p style=\"margin: 0px 0px 20px 0px; padding: 0px 0px 14px 0px; border-bottom: 1px solid #E1E6E4; font-size: 14px; font-weight: bold;\" t-out=\"object._get_mail_organizer() or ''\">Green Neighbours</p>\n"
+"                <t t-set=\"news\" t-value=\"object._get_mailed_news()\"/>\n"
+"                <p style=\"margin: 0px 0px 6px 0px; font-size: 13px; color: #5B6663;\">News of the petition: <t t-out=\"object.petition_id.name or ''\">Trees for the Main Square</t></p>\n"
+"                <h1 style=\"margin: 0px 0px 14px 0px; font-size: 22px; line-height: 1.3; color: #1F2A2E;\" t-out=\"news.name or ''\">We have met with the City Council</h1>\n"
+"                <div t-out=\"news.body or ''\">They have received the signatures and will answer before the summer.</div>\n"
+"                <p style=\"margin: 22px 0px 24px 0px;\">\n"
+"                    <a t-att-href=\"object._get_petition_link()\" t-attf-style=\"display: inline-block; padding: 13px 26px; border-radius: 6px; font-size: 16px; font-weight: bold; text-decoration: none; background-color: {{ object._get_mail_company().email_secondary_color or '#1F6F50' }}; color: {{ object._get_mail_company().email_primary_color or '#FFFFFF' }};\">See the petition</a>\n"
+"                </p>\n"
+"                <p style=\"margin: 0px 0px 10px 0px; padding: 14px 0px 0px 0px; border-top: 1px solid #E1E6E4; font-size: 13px; color: #5B6663;\">You receive this email because you signed the petition and asked for its news. <a t-att-href=\"object._get_link()\" style=\"color: #1F6F50;\">Stop receiving them or change your signature</a>.</p>\n"
+"            </td>\n"
+"        </tr>\n"
+"    </table>\n"
+"</div>\n"
+"        "
+msgstr "<div style=\"margin: 0px; padding: 24px 12px; background-color: #F3F5F4; font-family: Arial, Helvetica, sans-serif;\">\n    <table role=\"presentation\" align=\"center\" cellpadding=\"0\" cellspacing=\"0\" style=\"width: 100%; max-width: 560px; margin: 0px auto; background-color: #FFFFFF; border-radius: 8px;\">\n        <tr>\n            <td style=\"padding: 28px 32px; font-size: 15px; line-height: 1.6; color: #2B2B2B;\">\n                <p style=\"margin: 0px 0px 20px 0px; padding: 0px 0px 14px 0px; border-bottom: 1px solid #E1E6E4; font-size: 14px; font-weight: bold;\" t-out=\"object._get_mail_organizer() or ''\">Vecinos Verdes</p>\n                <t t-set=\"news\" t-value=\"object._get_mailed_news()\"/>\n                <p style=\"margin: 0px 0px 6px 0px; font-size: 13px; color: #5B6663;\">Novedades de la petición: <t t-out=\"object.petition_id.name or ''\">Árboles para la Plaza Mayor</t></p>\n                <h1 style=\"margin: 0px 0px 14px 0px; font-size: 22px; line-height: 1.3; color: #1F2A2E;\" t-out=\"news.name or ''\">Nos hemos reunido con el Ayuntamiento</h1>\n                <div t-out=\"news.body or ''\">Han recibido las firmas y responderán antes del verano.</div>\n                <p style=\"margin: 22px 0px 24px 0px;\">\n                    <a t-att-href=\"object._get_petition_link()\" t-attf-style=\"display: inline-block; padding: 13px 26px; border-radius: 6px; font-size: 16px; font-weight: bold; text-decoration: none; background-color: {{ object._get_mail_company().email_secondary_color or '#1F6F50' }}; color: {{ object._get_mail_company().email_primary_color or '#FFFFFF' }};\">Ver la petición</a>\n                </p>\n                <p style=\"margin: 0px 0px 10px 0px; padding: 14px 0px 0px 0px; border-top: 1px solid #E1E6E4; font-size: 13px; color: #5B6663;\">Recibes este correo porque firmaste la petición y pediste sus novedades. <a t-att-href=\"object._get_link()\" style=\"color: #1F6F50;\">Dejar de recibirlas o cambiar tu firma</a>.</p>\n            </td>\n        </tr>\n    </table>\n</div>\n        "
+
+#. module: myndaris_petition
+#: model_terms:ir.ui.view,arch_db:myndaris_petition.petition_check_email
+msgid "<i class=\"fa fa-angle-left me-1\" aria-hidden=\"true\"/>Back to the petition"
+msgstr "<i class=\"fa fa-angle-left me-1\" aria-hidden=\"true\"/>Volver a la petición"
+
+#. module: myndaris_petition
+#: model_terms:ir.ui.view,arch_db:myndaris_petition.petition_counter
+msgid "<i class=\"fa fa-check me-1\" aria-hidden=\"true\"/>Goal reached"
+msgstr "<i class=\"fa fa-check me-1\" aria-hidden=\"true\"/>Objetivo conseguido"
+
+#. module: myndaris_petition
+#: model_terms:ir.ui.view,arch_db:myndaris_petition.petition_form
+msgid ""
+"<i class=\"fa fa-envelope-o me-1\" aria-hidden=\"true\"/>You will receive an"
+" email to confirm your signature."
+msgstr "<i class=\"fa fa-envelope-o me-1\" aria-hidden=\"true\"/>Recibirás un correo para confirmar tu firma."
+
+#. module: myndaris_petition
+#: model_terms:ir.ui.view,arch_db:myndaris_petition.petition_card
+msgid "<i class=\"fa fa-trophy me-1\" aria-hidden=\"true\"/>Victory"
+msgstr "<i class=\"fa fa-trophy me-1\" aria-hidden=\"true\"/>Conseguida"
+
+#. module: myndaris_petition
+#: model_terms:ir.ui.view,arch_db:myndaris_petition.petition_finished
+msgid "<i class=\"fa fa-trophy me-2\" aria-hidden=\"true\"/>Victory!"
+msgstr "<i class=\"fa fa-trophy me-2\" aria-hidden=\"true\"/>¡Lo hemos conseguido!"
+
+#. module: myndaris_petition
+#: model_terms:ir.ui.view,arch_db:myndaris_petition.petition_view_kanban
+msgid ""
+"<span class=\"badge text-bg-warning\" invisible=\"is_published\">Not "
+"published</span>"
+msgstr "<span class=\"badge text-bg-warning\" invisible=\"is_published\">Sin publicar</span>"
+
+#. module: myndaris_petition
+#: model_terms:ir.ui.view,arch_db:myndaris_petition.petition_share
+msgid ""
+"<span class=\"d-none\" data-copy=\"done\">Link copied</span>\n"
+"            <span class=\"d-none\" data-copy=\"failed\">Copy it from the address bar of the browser</span>"
+msgstr "<span class=\"d-none\" data-copy=\"done\">Enlace copiado</span>\n            <span class=\"d-none\" data-copy=\"failed\">Cópialo de la barra de direcciones del navegador</span>"
+
+#. module: myndaris_petition
+#: model_terms:ir.ui.view,arch_db:myndaris_petition.petition
+msgid "<span class=\"small\">signatures</span>"
+msgstr "<span class=\"small\">firmas</span>"
+
+#. module: myndaris_petition
+#: model_terms:ir.ui.view,arch_db:myndaris_petition.petition_counter
+msgid "<strong>Today is the last day to sign</strong>"
+msgstr "<strong>Hoy es el último día para firmar</strong>"
+
+#. module: myndaris_petition
+#: model:ir.model.fields,field_description:myndaris_petition.field_myndaris_petition__active
+msgid "Active"
+msgstr "Activo"
+
+#. module: myndaris_petition
+#: model_terms:ir.ui.view,arch_db:myndaris_petition.petitions
+msgid "Add a petition"
+msgstr "Añadir una petición"
+
+#. module: myndaris_petition
+#: model:ir.model.fields,help:myndaris_petition.field_res_config_settings__myndaris_petition_privacy_url
+#: model:ir.model.fields,help:myndaris_petition.field_website__myndaris_petition_privacy_url
+msgid "Address of your privacy policy. The forms of the petitions link to it."
+msgstr "Dirección de tu política de privacidad. Los formularios de las peticiones la enlazan."
+
+#. module: myndaris_petition
+#: model:ir.model.fields,field_description:myndaris_petition.field_myndaris_petition__addressed_to
+msgid "Addressed To"
+msgstr "Dirigida a"
+
+#. module: myndaris_petition
+#: model_terms:ir.ui.view,arch_db:myndaris_petition.petition_privacy
+msgid ""
+"After the petition closes, the data is kept until the organizer deletes it."
+msgstr "Cuando la petición se cierra, los datos se guardan hasta que quien la organiza los borre."
+
+#. module: myndaris_petition
+#: model:ir.model.fields,help:myndaris_petition.field_myndaris_petition__retention_months
+msgid ""
+"After these months from the closing of the petition, the names, email "
+"addresses, cities and comments are deleted and only the number of signatures"
+" is kept. 0 to do it only by hand."
+msgstr "Cuando pasan estos meses desde el cierre de la petición, se borran los nombres, correos, ciudades y comentarios, y solo se conserva el número de firmas. 0 para hacerlo solo a mano."
+
+#. module: myndaris_petition
+#: model:ir.model.fields,field_description:myndaris_petition.field_myndaris_petition_signature__is_public
+msgid "Agrees to Be Shown"
+msgstr "Acepta aparecer"
+
+#. module: myndaris_petition
+#: model_terms:ir.ui.view,arch_db:myndaris_petition.petitions
+msgid "All"
+msgstr "Todas"
+
+#. module: myndaris_petition
+#: model:ir.ui.menu,name:myndaris_petition.petition_menu_petitions
+msgid "All Petitions"
+msgstr "Todas las peticiones"
+
+#. module: myndaris_petition
+#: model_terms:ir.ui.view,arch_db:myndaris_petition.petition_view_form
+msgid "All websites"
+msgstr "Todos los sitios web"
+
+#. module: myndaris_petition
+#: model:ir.model.fields,help:myndaris_petition.field_myndaris_petition__ask_comment
+msgid ""
+"An optional comment. It is only shown on the website if the signer agrees "
+"and you approve it."
+msgstr "Un comentario opcional. Solo sale en la web si quien firma lo acepta y tú lo apruebas."
+
+#. module: myndaris_petition
+#. odoo-python
+#: code:addons/myndaris_petition/models/petition_signature.py:0
+msgid "Anonymous signature"
+msgstr "Firma anónima"
+
+#. module: myndaris_petition
+#: model_terms:ir.ui.view,arch_db:myndaris_petition.petition_view_form
+#: model_terms:ir.ui.view,arch_db:myndaris_petition.petition_view_kanban
+#: model_terms:ir.ui.view,arch_db:myndaris_petition.petition_view_search
+msgid "Archived"
+msgstr "Archivada"
+
+#. module: myndaris_petition
+#: model:ir.model.fields,field_description:myndaris_petition.field_myndaris_petition__ask_comment
+msgid "Ask Why They Sign"
+msgstr "Preguntar por qué firman"
+
+#. module: myndaris_petition
+#: model_terms:ir.ui.view,arch_db:myndaris_petition.petition_withdrawn
+msgid "Back to the petition"
+msgstr "Volver a la petición"
+
+#. module: myndaris_petition
+#: model:ir.model.fields.selection,name:myndaris_petition.selection__myndaris_petition_news__mail_state__sending
+msgid "Being sent"
+msgstr "Enviándose"
+
+#. module: myndaris_petition
+#: model_terms:ir.ui.view,arch_db:myndaris_petition.petition
+msgid "Breadcrumb"
+msgstr "Ruta de navegación"
+
+#. module: myndaris_petition
+#: model:ir.model.fields,field_description:myndaris_petition.field_myndaris_petition__can_publish
+msgid "Can Publish"
+msgstr "Puede publicar"
+
+#. module: myndaris_petition
+#: model_terms:ir.ui.view,arch_db:myndaris_petition.petition_check_email
+msgid ""
+"Check that the address is right. If it is not, sign again with the right "
+"one."
+msgstr "Comprueba que la dirección es correcta. Si no lo es, vuelve a firmar con la buena."
+
+#. module: myndaris_petition
+#: model_terms:ir.ui.view,arch_db:myndaris_petition.petition_signature_view_form
+msgid "Choices of the Signer"
+msgstr "Lo que ha elegido"
+
+#. module: myndaris_petition
+#. odoo-python
+#: code:addons/myndaris_petition/controllers/main.py:0
+#: model:ir.model.fields,field_description:myndaris_petition.field_myndaris_petition__city_mode
+#: model:ir.model.fields,field_description:myndaris_petition.field_myndaris_petition_signature__city
+#: model_terms:ir.ui.view,arch_db:myndaris_petition.petition_fields
+#: model_terms:ir.ui.view,arch_db:myndaris_petition.petition_signature_view_search
+msgid "City"
+msgstr "Ciudad"
+
+#. module: myndaris_petition
+#. odoo-python
+#: code:addons/myndaris_petition/models/petition.py:0
+msgid ""
+"Close the petition first: without the email addresses, repeated signatures "
+"could not be detected."
+msgstr "Cierra antes la petición: sin los correos, no se podrían detectar las firmas repetidas."
+
+#. module: myndaris_petition
+#: model:ir.model.fields.selection,name:myndaris_petition.selection__myndaris_petition__state__closed
+#: model_terms:ir.ui.view,arch_db:myndaris_petition.petition_card
+#: model_terms:ir.ui.view,arch_db:myndaris_petition.petition_view_search
+msgid "Closed"
+msgstr "Cerrada"
+
+#. module: myndaris_petition
+#: model:ir.model.fields,field_description:myndaris_petition.field_myndaris_petition__closed_on
+msgid "Closed On"
+msgstr "Cerrada el"
+
+#. module: myndaris_petition
+#: model_terms:ir.ui.view,arch_db:myndaris_petition.petition_view_search
+msgid "Collecting Signatures"
+msgstr "Recogiendo firmas"
+
+#. module: myndaris_petition
+#: model:ir.model.fields.selection,name:myndaris_petition.selection__myndaris_petition__state__open
+msgid "Collecting signatures"
+msgstr "Recogiendo firmas"
+
+#. module: myndaris_petition
+#. odoo-python
+#: code:addons/myndaris_petition/controllers/main.py:0
+#: model:ir.model.fields,field_description:myndaris_petition.field_myndaris_petition_signature__comment
+#: model_terms:ir.ui.view,arch_db:myndaris_petition.petition_signature_view_form
+msgid "Comment"
+msgstr "Comentario"
+
+#. module: myndaris_petition
+#: model_terms:ir.ui.view,arch_db:myndaris_petition.petition_signature_view_search
+msgid "Comments to Review"
+msgstr "Comentarios por revisar"
+
+#. module: myndaris_petition
+#: model:ir.model,name:myndaris_petition.model_res_config_settings
+msgid "Config Settings"
+msgstr "Ajustes de configuración"
+
+#. module: myndaris_petition
+#: model_terms:ir.ui.view,arch_db:myndaris_petition.petition_confirm
+msgid "Confirm my signature"
+msgstr "Confirmar mi firma"
+
+#. module: myndaris_petition
+#. odoo-python
+#: code:addons/myndaris_petition/controllers/main.py:0
+#: model_terms:ir.ui.view,arch_db:myndaris_petition.petition_confirm
+msgid "Confirm your signature"
+msgstr "Confirma tu firma"
+
+#. module: myndaris_petition
+#: model:mail.template,subject:myndaris_petition.mail_template_petition_confirm
+msgid "Confirm your signature: {{ object.petition_id.name }}"
+msgstr "Confirma tu firma: {{ object.petition_id.name }}"
+
+#. module: myndaris_petition
+#: model:ir.model.fields.selection,name:myndaris_petition.selection__myndaris_petition_signature__state__confirmed
+#: model_terms:ir.ui.view,arch_db:myndaris_petition.petition_signature_view_search
+msgid "Confirmed"
+msgstr "Confirmada"
+
+#. module: myndaris_petition
+#: model_terms:ir.ui.view,arch_db:myndaris_petition.petition_share
+msgid "Copy the link"
+msgstr "Copiar el enlace"
+
+#. module: myndaris_petition
+#: model_terms:ir.ui.view,arch_db:myndaris_petition.res_config_settings_view_form
+msgid "Create and edit the petitions"
+msgstr "Crear y editar las peticiones"
+
+#. module: myndaris_petition
+#: model_terms:ir.actions.act_window,help:myndaris_petition.petition_action
+#: model_terms:ir.ui.view,arch_db:myndaris_petition.petitions
+msgid "Create your first petition"
+msgstr "Crea tu primera petición"
+
+#. module: myndaris_petition
+#: model:ir.model.fields,field_description:myndaris_petition.field_myndaris_petition__create_uid
+#: model:ir.model.fields,field_description:myndaris_petition.field_myndaris_petition_news__create_uid
+#: model:ir.model.fields,field_description:myndaris_petition.field_myndaris_petition_signature__create_uid
+msgid "Created by"
+msgstr "Creado por"
+
+#. module: myndaris_petition
+#: model:ir.model.fields,field_description:myndaris_petition.field_myndaris_petition__create_date
+#: model:ir.model.fields,field_description:myndaris_petition.field_myndaris_petition_news__create_date
+#: model:ir.model.fields,field_description:myndaris_petition.field_myndaris_petition_signature__create_date
+msgid "Created on"
+msgstr "Creado el"
+
+#. module: myndaris_petition
+#: model:res.groups,comment:myndaris_petition.group_petition_manager
+msgid ""
+"Creates petitions, sees and exports who has signed, sends the news by email "
+"and deletes the personal data."
+msgstr "Crea peticiones, ve y exporta quién ha firmado, envía las novedades por correo y borra los datos personales."
+
+#. module: myndaris_petition
+#: model:ir.model.fields,field_description:myndaris_petition.field_myndaris_petition_news__date
+msgid "Date"
+msgstr "Fecha"
+
+#. module: myndaris_petition
+#: model_terms:ir.ui.view,arch_db:myndaris_petition.petition_signature_view_search
+msgid "Day"
+msgstr "Día"
+
+#. module: myndaris_petition
+#: model_terms:ir.ui.view,arch_db:myndaris_petition.petition_view_form
+msgid "Delete the personal data now"
+msgstr "Borrar ahora los datos personales"
+
+#. module: myndaris_petition
+#: model:ir.model.fields,field_description:myndaris_petition.field_myndaris_petition__display_name
+#: model:ir.model.fields,field_description:myndaris_petition.field_myndaris_petition_news__display_name
+#: model:ir.model.fields,field_description:myndaris_petition.field_myndaris_petition_signature__display_name
+#: model:ir.model.fields,field_description:myndaris_petition.field_res_config_settings__display_name
+#: model:ir.model.fields,field_description:myndaris_petition.field_website__display_name
+msgid "Display Name"
+msgstr "Nombre mostrado"
+
+#. module: myndaris_petition
+#: model:ir.model.fields.selection,name:myndaris_petition.selection__myndaris_petition__city_mode__hidden
+msgid "Do not ask"
+msgstr "No preguntar"
+
+#. module: myndaris_petition
+#: model:ir.model.fields.selection,name:myndaris_petition.selection__myndaris_petition__signer_display__none
+msgid "Do not show the signers"
+msgstr "No mostrar quién firma"
+
+#. module: myndaris_petition
+#. odoo-python
+#: code:addons/myndaris_petition/controllers/main.py:0
+#: model:ir.model.fields,field_description:myndaris_petition.field_myndaris_petition_news__mail_state
+#: model:ir.model.fields,field_description:myndaris_petition.field_myndaris_petition_signature__email
+msgid "Email"
+msgstr "Correo electrónico"
+
+#. module: myndaris_petition
+#: model_terms:ir.ui.view,arch_db:myndaris_petition.petition_fields
+msgid "Email <span class=\"text-danger\" aria-hidden=\"true\">*</span>"
+msgstr "Correo electrónico <span class=\"text-danger\" aria-hidden=\"true\">*</span>"
+
+#. module: myndaris_petition
+#: model:ir.model.fields,field_description:myndaris_petition.field_myndaris_petition_signature__email_key
+msgid "Email Key"
+msgstr "Buzón de correo"
+
+#. module: myndaris_petition
+#: model:ir.model.fields,field_description:myndaris_petition.field_myndaris_petition_news__mail_count
+msgid "Emails"
+msgstr "Correos"
+
+#. module: myndaris_petition
+#. odoo-python
+#: code:addons/myndaris_petition/models/petition_news.py:0
+msgid "Emails on their way: %s."
+msgstr "Correos en camino: %s."
+
+#. module: myndaris_petition
+#: model_terms:ir.ui.view,arch_db:myndaris_petition.petitions
+msgid "Filter the petitions"
+msgstr "Filtrar las peticiones"
+
+#. module: myndaris_petition
+#: model:ir.model.fields.selection,name:myndaris_petition.selection__myndaris_petition__signer_display__initial
+#: model:ir.model.fields.selection,name:myndaris_petition.selection__myndaris_petition_signature__public_name_mode__initial
+msgid "First name and initial of the surname"
+msgstr "Nombre e inicial del apellido"
+
+#. module: myndaris_petition
+#: model:ir.model.fields.selection,name:myndaris_petition.selection__myndaris_petition__signer_display__full
+#: model:ir.model.fields.selection,name:myndaris_petition.selection__myndaris_petition_signature__public_name_mode__full
+msgid "Full name"
+msgstr "Nombre completo"
+
+#. module: myndaris_petition
+#: model:ir.model.fields,field_description:myndaris_petition.field_myndaris_petition__goal
+msgid "Goal"
+msgstr "Objetivo"
+
+#. module: myndaris_petition
+#: model_terms:ir.ui.view,arch_db:myndaris_petition.petition_card
+#: model_terms:ir.ui.view,arch_db:myndaris_petition.petition_counter
+msgid "Goal:"
+msgstr "Objetivo:"
+
+#. module: myndaris_petition
+#: model_terms:ir.ui.view,arch_db:myndaris_petition.petition_check_email
+msgid ""
+"Have you tried several times? We only send a few emails a day to each "
+"address."
+msgstr "¿Lo has intentado varias veces? Solo enviamos unos pocos correos al día a cada dirección."
+
+#. module: myndaris_petition
+#: model:ir.model.fields,field_description:myndaris_petition.field_myndaris_petition_signature__is_hidden
+msgid "Hide on the Website"
+msgstr "Ocultar en la web"
+
+#. module: myndaris_petition
+#. odoo-python
+#: code:addons/myndaris_petition/controllers/main.py:0
+msgid "I have just signed this petition: %s"
+msgstr "Acabo de firmar esta petición: %s"
+
+#. module: myndaris_petition
+#: model_terms:ir.ui.view,arch_db:myndaris_petition.petition_form
+msgid "I want to sign this petition and I agree that"
+msgstr "Quiero firmar esta petición y acepto que"
+
+#. module: myndaris_petition
+#: model:ir.model.fields,field_description:myndaris_petition.field_myndaris_petition__id
+#: model:ir.model.fields,field_description:myndaris_petition.field_myndaris_petition_news__id
+#: model:ir.model.fields,field_description:myndaris_petition.field_myndaris_petition_signature__id
+#: model:ir.model.fields,field_description:myndaris_petition.field_res_config_settings__id
+#: model:ir.model.fields,field_description:myndaris_petition.field_website__id
+msgid "ID"
+msgstr "ID"
+
+#. module: myndaris_petition
+#: model_terms:ir.ui.view,arch_db:myndaris_petition.petition_link_expired
+msgid ""
+"If not, open the link of the most recent email. If it is more than 7 days "
+"old, or if you have withdrawn your signature, you can sign the petition "
+"again."
+msgstr "Si no, abre el enlace del correo más reciente. Si tiene más de 7 días, o si has retirado tu firma, puedes volver a firmar la petición."
+
+#. module: myndaris_petition
+#: model_terms:ir.ui.view,arch_db:myndaris_petition.petition_link_expired
+msgid ""
+"If you have already confirmed your signature with another email, it counts "
+"and you do not have to do anything."
+msgstr "Si ya has confirmado tu firma con otro correo, la firma cuenta y no tienes que hacer nada."
+
+#. module: myndaris_petition
+#: model:ir.model.fields,field_description:myndaris_petition.field_myndaris_petition__image_1920
+msgid "Image"
+msgstr "Imagen"
+
+#. module: myndaris_petition
+#: model:ir.model.fields,field_description:myndaris_petition.field_myndaris_petition__image_1024
+msgid "Image 1024"
+msgstr "Imagen 1024"
+
+#. module: myndaris_petition
+#: model:ir.model.fields,field_description:myndaris_petition.field_myndaris_petition__image_128
+msgid "Image 128"
+msgstr "Imagen 128"
+
+#. module: myndaris_petition
+#: model:ir.model.fields,field_description:myndaris_petition.field_myndaris_petition__image_256
+msgid "Image 256"
+msgstr "Imagen 256"
+
+#. module: myndaris_petition
+#: model:ir.model.fields,field_description:myndaris_petition.field_myndaris_petition__image_512
+msgid "Image 512"
+msgstr "Imagen 512"
+
+#. module: myndaris_petition
+#: model_terms:ir.ui.view,arch_db:myndaris_petition.petition_view_kanban
+msgid "Image of the petition"
+msgstr "Imagen de la petición"
+
+#. module: myndaris_petition
+#: model_terms:ir.ui.view,arch_db:myndaris_petition.petition_signature_view_list
+msgid "In the List"
+msgstr "En la lista"
+
+#. module: myndaris_petition
+#: model_terms:ir.ui.view,arch_db:myndaris_petition.petition_counter
+msgid "Includes"
+msgstr "Incluye"
+
+#. module: myndaris_petition
+#: model:ir.model.fields,field_description:myndaris_petition.field_myndaris_petition__is_published
+msgid "Is Published"
+msgstr "Está publicada"
+
+#. module: myndaris_petition
+#: model_terms:ir.ui.view,arch_db:myndaris_petition.petition_signature
+msgid ""
+"It closed before you confirmed your signature, so it could not be counted. "
+"Thank you anyway for your support."
+msgstr "Se cerró antes de que confirmaras tu firma, así que no se ha podido contar. Gracias de todos modos por tu apoyo."
+
+#. module: myndaris_petition
+#: model_terms:ir.ui.view,arch_db:myndaris_petition.petition_withdrawn
+msgid "It does not count any more and your data has been deleted."
+msgstr "Ya no cuenta y tus datos se han borrado."
+
+#. module: myndaris_petition
+#: model_terms:ir.ui.view,arch_db:myndaris_petition.petition_fields
+msgid "It is only shown on the website if you tick the box below."
+msgstr "Solo sale en la web si marcas la casilla de abajo."
+
+#. module: myndaris_petition
+#: model_terms:ir.ui.view,arch_db:myndaris_petition.petition_finished
+msgid "It stopped collecting signatures on"
+msgstr "Dejó de recoger firmas el"
+
+#. module: myndaris_petition
+#: model_terms:ir.ui.view,arch_db:myndaris_petition.petition_view_form
+msgid "Keywords"
+msgstr "Palabras clave"
+
+#. module: myndaris_petition
+#: model:ir.model.fields,field_description:myndaris_petition.field_myndaris_petition_signature__lang
+msgid "Language"
+msgstr "Idioma"
+
+#. module: myndaris_petition
+#: model:ir.model.fields,field_description:myndaris_petition.field_myndaris_petition__date_close
+msgid "Last Day to Sign"
+msgstr "Último día para firmar"
+
+#. module: myndaris_petition
+#: model:ir.model.fields,field_description:myndaris_petition.field_myndaris_petition_news__last_signature_id
+msgid "Last Signature"
+msgstr "Última firma"
+
+#. module: myndaris_petition
+#: model:ir.model.fields,field_description:myndaris_petition.field_myndaris_petition__write_uid
+#: model:ir.model.fields,field_description:myndaris_petition.field_myndaris_petition_news__write_uid
+#: model:ir.model.fields,field_description:myndaris_petition.field_myndaris_petition_signature__write_uid
+msgid "Last Updated by"
+msgstr "Última actualización por"
+
+#. module: myndaris_petition
+#: model:ir.model.fields,field_description:myndaris_petition.field_myndaris_petition__write_date
+#: model:ir.model.fields,field_description:myndaris_petition.field_myndaris_petition_news__write_date
+#: model:ir.model.fields,field_description:myndaris_petition.field_myndaris_petition_signature__write_date
+msgid "Last Updated on"
+msgstr "Última actualización el"
+
+#. module: myndaris_petition
+#: model_terms:ir.ui.view,arch_db:myndaris_petition.petition_form
+msgid "Leave this field empty"
+msgstr "Deja este campo vacío"
+
+#. module: myndaris_petition
+#: model:ir.model.fields,field_description:myndaris_petition.field_myndaris_petition__signature_ids
+msgid "List of Signatures"
+msgstr "Lista de firmas"
+
+#. module: myndaris_petition
+#: model_terms:ir.ui.view,arch_db:myndaris_petition.petition_view_form
+msgid "Meta Description"
+msgstr "Metadescripción"
+
+#. module: myndaris_petition
+#: model:ir.model.fields,field_description:myndaris_petition.field_myndaris_petition__retention_months
+msgid "Months to Keep the Data"
+msgstr "Meses que se guardan los datos"
+
+#. module: myndaris_petition
+#: model_terms:ir.ui.view,arch_db:myndaris_petition.petition_choices
+msgid "My city is shown too, and my comment if the organizer chooses it."
+msgstr "También sale mi ciudad, y mi comentario si lo elige quien organiza la petición."
+
+#. module: myndaris_petition
+#: model_terms:ir.ui.view,arch_db:myndaris_petition.petition_choices
+msgid "My city is shown too."
+msgstr "También sale mi ciudad."
+
+#. module: myndaris_petition
+#: model_terms:ir.ui.view,arch_db:myndaris_petition.petition_choices
+msgid "My comment is shown too, if the organizer chooses it."
+msgstr "También sale mi comentario, si lo elige quien organiza la petición."
+
+#. module: myndaris_petition
+#. odoo-python
+#: code:addons/myndaris_petition/controllers/main.py:0
+#: model:ir.model.fields,field_description:myndaris_petition.field_myndaris_petition_signature__name
+#: model_terms:ir.ui.view,arch_db:myndaris_petition.petition_signature_view_list
+msgid "Name"
+msgstr "Nombre"
+
+#. module: myndaris_petition
+#: model_terms:ir.ui.view,arch_db:myndaris_petition.petition_fields
+msgid "Name and surname <span class=\"text-danger\" aria-hidden=\"true\">*</span>"
+msgstr "Nombre y apellidos <span class=\"text-danger\" aria-hidden=\"true\">*</span>"
+
+#. module: myndaris_petition
+#: model:ir.model.fields,field_description:myndaris_petition.field_myndaris_petition__news_ids
+#: model_terms:ir.ui.view,arch_db:myndaris_petition.petition_news
+#: model_terms:ir.ui.view,arch_db:myndaris_petition.petition_news_view_form
+#: model_terms:ir.ui.view,arch_db:myndaris_petition.petition_signature_view_list
+#: model_terms:ir.ui.view,arch_db:myndaris_petition.petition_view_form
+msgid "News"
+msgstr "Novedades"
+
+#. module: myndaris_petition
+#: model_terms:ir.ui.view,arch_db:myndaris_petition.petition_view_form
+msgid "No limit"
+msgstr "Sin límite"
+
+#. module: myndaris_petition
+#. odoo-python
+#: code:addons/myndaris_petition/controllers/main.py:0
+msgid "No."
+msgstr "N.º"
+
+#. module: myndaris_petition
+#. odoo-python
+#: code:addons/myndaris_petition/models/petition_news.py:0
+msgid "None of the signers has asked to receive the news by email yet."
+msgstr "Todavía no ha pedido las novedades por correo ninguna de las personas que han firmado."
+
+#. module: myndaris_petition
+#: model_terms:ir.ui.view,arch_db:myndaris_petition.petition_view_search
+msgid "Not Published"
+msgstr "Sin publicar"
+
+#. module: myndaris_petition
+#: model:ir.model.fields.selection,name:myndaris_petition.selection__myndaris_petition_news__mail_state__none
+msgid "Not sent"
+msgstr "Sin enviar"
+
+#. module: myndaris_petition
+#: model:ir.model.fields,field_description:myndaris_petition.field_myndaris_petition_news__is_published
+#: model_terms:ir.ui.view,arch_db:myndaris_petition.petition_signature_view_form
+msgid "On the Website"
+msgstr "En la web"
+
+#. module: myndaris_petition
+#: model_terms:ir.ui.view,arch_db:myndaris_petition.petition_check_email
+msgid "One last step: check your email"
+msgstr "Un último paso: mira tu correo"
+
+#. module: myndaris_petition
+#: model:ir.model.fields,help:myndaris_petition.field_myndaris_petition__summary
+msgid ""
+"One or two sentences. They are also shown in the list of petitions and when "
+"the page is shared."
+msgstr "Una o dos frases. También salen en la lista de peticiones y al compartir la página."
+
+#. module: myndaris_petition
+#: model_terms:ir.ui.view,arch_db:myndaris_petition.petition_view_form
+msgid "One or two sentences: what you ask for and why"
+msgstr "Una o dos frases: qué pides y por qué"
+
+#. module: myndaris_petition
+#: model:ir.model.fields,field_description:myndaris_petition.field_myndaris_petition__signature_count
+msgid "Online Signatures"
+msgstr "Firmas en la web"
+
+#. module: myndaris_petition
+#: model_terms:ir.ui.view,arch_db:myndaris_petition.petition_signers
+msgid "Only the people who agreed to appear are shown."
+msgstr "Solo salen las personas que han aceptado aparecer."
+
+#. module: myndaris_petition
+#: model:ir.model.fields,help:myndaris_petition.field_myndaris_petition__signer_display
+msgid ""
+"Only the people who tick the box to appear in it are shown. If you change to"
+" the full name later, those who had agreed to the initial keep it."
+msgstr "Solo salen las personas que marcan la casilla para aparecer. Si más tarde cambias al nombre completo, quienes habían aceptado la inicial siguen saliendo con ella."
+
+#. module: myndaris_petition
+#: model:ir.model.fields.selection,name:myndaris_petition.selection__myndaris_petition__city_mode__optional
+msgid "Optional"
+msgstr "Opcional"
+
+#. module: myndaris_petition
+#: model_terms:ir.ui.view,arch_db:myndaris_petition.res_config_settings_view_form
+msgid "Optional. It is a small text at the end of the pages."
+msgstr "Opcional. Es un texto pequeño al final de las páginas."
+
+#. module: myndaris_petition
+#: model:ir.model.fields,field_description:myndaris_petition.field_myndaris_petition__organizer
+msgid "Organizer"
+msgstr "Quién la organiza"
+
+#. module: myndaris_petition
+#: model_terms:ir.ui.view,arch_db:myndaris_petition.petition_view_form
+msgid "Personal Data"
+msgstr "Datos personales"
+
+#. module: myndaris_petition
+#: model:ir.model.fields,field_description:myndaris_petition.field_myndaris_petition_signature__is_anonymous
+msgid "Personal Data Deleted"
+msgstr "Datos personales borrados"
+
+#. module: myndaris_petition
+#: model:ir.model,name:myndaris_petition.model_myndaris_petition
+#: model:ir.model.fields,field_description:myndaris_petition.field_myndaris_petition_news__petition_id
+#: model:ir.model.fields,field_description:myndaris_petition.field_myndaris_petition_signature__petition_id
+#: model_terms:ir.ui.view,arch_db:myndaris_petition.petition_signature_view_search
+#: model_terms:ir.ui.view,arch_db:myndaris_petition.petition_view_form
+#: model_terms:ir.ui.view,arch_db:myndaris_petition.petition_view_search
+msgid "Petition"
+msgstr "Petición"
+
+#. module: myndaris_petition
+#: model:ir.model,name:myndaris_petition.model_myndaris_petition_news
+msgid "Petition News"
+msgstr "Novedad de una petición"
+
+#. module: myndaris_petition
+#: model:ir.model,name:myndaris_petition.model_myndaris_petition_signature
+msgid "Petition Signature"
+msgstr "Firma de una petición"
+
+#. module: myndaris_petition
+#: model_terms:ir.ui.view,arch_db:myndaris_petition.petition
+msgid "Petition started by"
+msgstr "Petición iniciada por"
+
+#. module: myndaris_petition
+#: model_terms:ir.ui.view,arch_db:myndaris_petition.petition
+msgid "Petition to"
+msgstr "Petición para"
+
+#. module: myndaris_petition
+#. odoo-python
+#: code:addons/myndaris_petition/controllers/main.py:0
+#: model:ir.actions.act_window,name:myndaris_petition.petition_action
+#: model:ir.ui.menu,name:myndaris_petition.petition_menu
+#: model:res.groups.privilege,name:myndaris_petition.privilege_petition
+#: model:website.menu,name:myndaris_petition.website_menu_petitions
+#: model_terms:ir.ui.view,arch_db:myndaris_petition.petition
+#: model_terms:ir.ui.view,arch_db:myndaris_petition.petition_view_search
+#: model_terms:ir.ui.view,arch_db:myndaris_petition.petitions
+#: model_terms:ir.ui.view,arch_db:myndaris_petition.res_config_settings_view_form
+msgid "Petitions"
+msgstr "Peticiones"
+
+#. module: myndaris_petition
+#: model:res.groups,name:myndaris_petition.group_petition_manager
+msgid "Petitions Manager"
+msgstr "Responsable de peticiones"
+
+#. module: myndaris_petition
+#: model:mail.template,name:myndaris_petition.mail_template_petition_already_signed
+msgid "Petitions: Already Signed"
+msgstr "Peticiones: ya había firmado"
+
+#. module: myndaris_petition
+#: model:mail.template,name:myndaris_petition.mail_template_petition_confirm
+msgid "Petitions: Confirm the Signature"
+msgstr "Peticiones: confirmar la firma"
+
+#. module: myndaris_petition
+#: model:mail.template,name:myndaris_petition.mail_template_petition_news
+msgid "Petitions: News for the Signers"
+msgstr "Peticiones: novedades para quienes han firmado"
+
+#. module: myndaris_petition
+#: model:ir.actions.server,name:myndaris_petition.ir_cron_petition_daily_ir_actions_server
+msgid ""
+"Petitions: close them after their last day and delete old personal data"
+msgstr "Peticiones: cerrarlas después de su último día y borrar los datos personales antiguos"
+
+#. module: myndaris_petition
+#: model:ir.actions.server,name:myndaris_petition.ir_cron_petition_send_news_ir_actions_server
+msgid "Petitions: send the news to the signers"
+msgstr "Peticiones: enviar las novedades a quienes han firmado"
+
+#. module: myndaris_petition
+#: model_terms:ir.ui.view,arch_db:myndaris_petition.petitions
+msgid "Please come back soon."
+msgstr "Vuelve pronto."
+
+#. module: myndaris_petition
+#. odoo-python
+#: code:addons/myndaris_petition/controllers/main.py:0
+msgid "Please tick this box to sign."
+msgstr "Marca esta casilla para firmar."
+
+#. module: myndaris_petition
+#. odoo-python
+#: code:addons/myndaris_petition/controllers/main.py:0
+msgid "Please write a valid email address."
+msgstr "Escribe un correo electrónico válido."
+
+#. module: myndaris_petition
+#. odoo-python
+#: code:addons/myndaris_petition/controllers/main.py:0
+msgid ""
+"Please write only your city, without web addresses, email addresses or phone"
+" numbers."
+msgstr "Escribe solo tu ciudad, sin direcciones web, correos ni teléfonos."
+
+#. module: myndaris_petition
+#. odoo-python
+#: code:addons/myndaris_petition/controllers/main.py:0
+msgid ""
+"Please write only your name, without web addresses, email addresses or phone"
+" numbers."
+msgstr "Escribe solo tu nombre, sin direcciones web, correos ni teléfonos."
+
+#. module: myndaris_petition
+#. odoo-python
+#: code:addons/myndaris_petition/controllers/main.py:0
+msgid "Please write your city."
+msgstr "Escribe tu ciudad."
+
+#. module: myndaris_petition
+#. odoo-python
+#: code:addons/myndaris_petition/controllers/main.py:0
+msgid "Please write your name."
+msgstr "Escribe tu nombre."
+
+#. module: myndaris_petition
+#: model:ir.model.fields,field_description:myndaris_petition.field_res_config_settings__myndaris_petition_privacy_url
+#: model:ir.model.fields,field_description:myndaris_petition.field_website__myndaris_petition_privacy_url
+msgid "Privacy Policy Page"
+msgstr "Página de la política de privacidad"
+
+#. module: myndaris_petition
+#: model_terms:ir.ui.view,arch_db:myndaris_petition.petition_privacy
+msgid "Privacy policy"
+msgstr "Política de privacidad"
+
+#. module: myndaris_petition
+#: model_terms:ir.ui.view,arch_db:myndaris_petition.petition_view_form
+#: model_terms:ir.ui.view,arch_db:myndaris_petition.petition_view_list
+msgid "Progress"
+msgstr "Progreso"
+
+#. module: myndaris_petition
+#: model:ir.model.fields,field_description:myndaris_petition.field_myndaris_petition__progress
+msgid "Progress (%)"
+msgstr "Progreso (%)"
+
+#. module: myndaris_petition
+#: model_terms:ir.ui.view,arch_db:myndaris_petition.petition_card
+#: model_terms:ir.ui.view,arch_db:myndaris_petition.petition_counter
+msgid "Progress towards the goal"
+msgstr "Progreso hacia el objetivo"
+
+#. module: myndaris_petition
+#: model_terms:ir.ui.view,arch_db:myndaris_petition.res_config_settings_view_form
+msgid ""
+"Protects your email account from abuse. When there are so many without "
+"confirmation, the forms ask the visitors to try again later."
+msgstr "Protege tu cuenta de correo de los abusos. Cuando hay tantas sin confirmar, los formularios piden que se intente más tarde."
+
+#. module: myndaris_petition
+#: model:ir.model.fields,field_description:myndaris_petition.field_myndaris_petition__signer_display
+msgid "Public List of Signers"
+msgstr "Lista pública de firmantes"
+
+#. module: myndaris_petition
+#. odoo-python
+#: code:addons/myndaris_petition/models/petition_news.py:0
+msgid "Publish the petition and the news first: the email has a link to them."
+msgstr "Publica antes la petición y la novedad: el correo lleva un enlace a ellas."
+
+#. module: myndaris_petition
+#: model_terms:ir.ui.view,arch_db:myndaris_petition.petition_view_list
+#: model_terms:ir.ui.view,arch_db:myndaris_petition.petition_view_search
+msgid "Published"
+msgstr "Publicada"
+
+#. module: myndaris_petition
+#: model:ir.model.fields,field_description:myndaris_petition.field_myndaris_petition_signature__reminded_on
+msgid "Reminded On"
+msgstr "Recordatorio enviado el"
+
+#. module: myndaris_petition
+#: model:ir.model.fields.selection,name:myndaris_petition.selection__myndaris_petition__city_mode__required
+msgid "Required"
+msgstr "Obligatoria"
+
+#. module: myndaris_petition
+#: model:ir.model.fields,help:myndaris_petition.field_myndaris_petition__website_id
+msgid "Restrict to a specific website."
+msgstr "Limitar a un sitio web concreto."
+
+#. module: myndaris_petition
+#: model:ir.model.fields,field_description:myndaris_petition.field_myndaris_petition__is_seo_optimized
+msgid "SEO optimized"
+msgstr "SEO optimizado"
+
+#. module: myndaris_petition
+#: model_terms:ir.ui.view,arch_db:myndaris_petition.petition_thanks
+msgid "Save the changes"
+msgstr "Guardar los cambios"
+
+#. module: myndaris_petition
+#: model_terms:ir.ui.view,arch_db:myndaris_petition.petition_view_form
+msgid "Search Engines"
+msgstr "Buscadores"
+
+#. module: myndaris_petition
+#: model_terms:ir.ui.view,arch_db:myndaris_petition.petition_finished
+msgid "See other petitions"
+msgstr "Ver otras peticiones"
+
+#. module: myndaris_petition
+#: model_terms:ir.ui.view,arch_db:myndaris_petition.petition_signature
+msgid "See the petition"
+msgstr "Ver la petición"
+
+#. module: myndaris_petition
+#: model_terms:ir.ui.view,arch_db:myndaris_petition.petition_link_expired
+msgid "See the petitions"
+msgstr "Ver las peticiones"
+
+#. module: myndaris_petition
+#: model_terms:ir.ui.view,arch_db:myndaris_petition.petition_view_form
+msgid "Send by email"
+msgstr "Enviar por correo"
+
+#. module: myndaris_petition
+#: model_terms:ir.ui.view,arch_db:myndaris_petition.petition_choices
+msgid "Send me the news of this petition by email."
+msgstr "Enviarme por correo las novedades de esta petición."
+
+#. module: myndaris_petition
+#: model:ir.model.fields.selection,name:myndaris_petition.selection__myndaris_petition_news__mail_state__sent
+msgid "Sent"
+msgstr "Enviada"
+
+#. module: myndaris_petition
+#: model:mail.template,description:myndaris_petition.mail_template_petition_news
+msgid ""
+"Sent to the signers who asked for the news of a petition, when somebody of "
+"the team sends them."
+msgstr "Se envía a quienes pidieron las novedades de una petición, cuando alguien del equipo las manda."
+
+#. module: myndaris_petition
+#: model:mail.template,description:myndaris_petition.mail_template_petition_already_signed
+msgid "Sent when somebody signs a petition again with the same email address."
+msgstr "Se envía cuando alguien vuelve a firmar una petición con el mismo correo."
+
+#. module: myndaris_petition
+#: model:mail.template,description:myndaris_petition.mail_template_petition_confirm
+msgid ""
+"Sent when somebody signs a petition on the website. The signature only "
+"counts after opening its link and confirming it."
+msgstr "Se envía cuando alguien firma una petición en la web. La firma solo cuenta después de abrir su enlace y confirmarla."
+
+#. module: myndaris_petition
+#: model:ir.model.fields,field_description:myndaris_petition.field_myndaris_petition__seo_name
+msgid "Seo name"
+msgstr "Nombre SEO"
+
+#. module: myndaris_petition
+#: model:ir.model.fields,field_description:myndaris_petition.field_myndaris_petition__sequence
+msgid "Sequence"
+msgstr "Secuencia"
+
+#. module: myndaris_petition
+#: model_terms:ir.ui.view,arch_db:myndaris_petition.petition
+msgid "Share this petition"
+msgstr "Comparte esta petición"
+
+#. module: myndaris_petition
+#: model_terms:ir.ui.view,arch_db:myndaris_petition.petition_signature_view_list
+msgid "Show"
+msgstr "Mostrar"
+
+#. module: myndaris_petition
+#: model:ir.model.fields,field_description:myndaris_petition.field_res_config_settings__myndaris_petition_credit
+#: model:ir.model.fields,field_description:myndaris_petition.field_website__myndaris_petition_credit
+msgid "Show a small 'Powered by Myndaris' link under the petitions"
+msgstr "Mostrar un pequeño enlace «Powered by Myndaris» debajo de las peticiones"
+
+#. module: myndaris_petition
+#: model_terms:ir.ui.view,arch_db:myndaris_petition.petition_choices
+msgid "Show me on the page of the petition as \"Jane D.\""
+msgstr "Mostrarme en la página de la petición como «Ana G.»"
+
+#. module: myndaris_petition
+#: model_terms:ir.ui.view,arch_db:myndaris_petition.petition_choices
+msgid "Show my full name on the page of the petition."
+msgstr "Mostrar mi nombre completo en la página de la petición."
+
+#. module: myndaris_petition
+#: model:ir.model.fields,field_description:myndaris_petition.field_myndaris_petition_signature__show_comment
+msgid "Show the Comment"
+msgstr "Mostrar el comentario"
+
+#. module: myndaris_petition
+#: model:ir.model.fields,field_description:myndaris_petition.field_myndaris_petition_signature__public_name_mode
+msgid "Shown As"
+msgstr "Cómo sale"
+
+#. module: myndaris_petition
+#: model:ir.model.fields,help:myndaris_petition.field_myndaris_petition__thank_you
+msgid ""
+"Shown after confirming the signature. If it is empty, a general text is "
+"used."
+msgstr "Sale después de confirmar la firma. Si está vacío, se usa un texto general."
+
+#. module: myndaris_petition
+#: model:ir.model.fields,help:myndaris_petition.field_myndaris_petition_signature__show_comment
+msgid "Shows the comment on the page of the petition, next to the name."
+msgstr "Muestra el comentario en la página de la petición, junto al nombre."
+
+#. module: myndaris_petition
+#: model_terms:ir.ui.view,arch_db:myndaris_petition.petition_view_form
+msgid "Sign Form"
+msgstr "Formulario"
+
+#. module: myndaris_petition
+#: model_terms:ir.ui.view,arch_db:myndaris_petition.petition
+msgid "Sign now"
+msgstr "Firmar"
+
+#. module: myndaris_petition
+#: model_terms:ir.ui.view,arch_db:myndaris_petition.petition
+#: model_terms:ir.ui.view,arch_db:myndaris_petition.petition_form
+msgid "Sign the petition"
+msgstr "Firmar la petición"
+
+#. module: myndaris_petition
+#: model_terms:ir.ui.view,arch_db:myndaris_petition.petition_form
+msgid "Sign this petition"
+msgstr "Firma esta petición"
+
+#. module: myndaris_petition
+#: model_terms:ir.ui.view,arch_db:myndaris_petition.petition_signature_view_form
+msgid "Signature"
+msgstr "Firma"
+
+#. module: myndaris_petition
+#: model_terms:ir.ui.view,arch_db:myndaris_petition.petition_view_form
+msgid "Signature list (CSV)"
+msgstr "Lista de firmas (CSV)"
+
+#. module: myndaris_petition
+#. odoo-python
+#: code:addons/myndaris_petition/controllers/main.py:0
+msgid "Signature withdrawn"
+msgstr "Firma retirada"
+
+#. module: myndaris_petition
+#: model:ir.actions.act_window,name:myndaris_petition.petition_signature_action
+#: model:ir.model.fields,field_description:myndaris_petition.field_myndaris_petition__total_count
+#: model:ir.ui.menu,name:myndaris_petition.petition_menu_signatures
+#: model_terms:ir.ui.view,arch_db:myndaris_petition.petition_signature_view_graph
+#: model_terms:ir.ui.view,arch_db:myndaris_petition.petition_signature_view_search
+#: model_terms:ir.ui.view,arch_db:myndaris_petition.petition_view_form
+msgid "Signatures"
+msgstr "Firmas"
+
+#. module: myndaris_petition
+#: model:ir.model.fields,field_description:myndaris_petition.field_myndaris_petition__offline_count
+msgid "Signatures on Paper"
+msgstr "Firmas en papel"
+
+#. module: myndaris_petition
+#: model_terms:ir.ui.view,arch_db:myndaris_petition.petition_view_form
+msgid ""
+"Signatures that nobody confirms are always deleted after 7 days. The signers"
+" can withdraw their signature at any time with the link of their email."
+msgstr "Las firmas que nadie confirma se borran siempre a los 7 días. Quien ha firmado puede retirar su firma en cualquier momento con el enlace de su correo."
+
+#. module: myndaris_petition
+#: model:ir.model.fields,help:myndaris_petition.field_myndaris_petition__offline_count
+msgid ""
+"Signatures that you have collected outside this website. They are added to "
+"the counter, and the page says so."
+msgstr "Firmas que has recogido fuera de este sitio web. Se suman al contador, y la página lo indica."
+
+#. module: myndaris_petition
+#: model:ir.model.fields,help:myndaris_petition.field_myndaris_petition__goal
+msgid ""
+"Signatures that you want to reach. You can raise it at any time. 0 to have "
+"no goal."
+msgstr "Firmas a las que quieres llegar. Puedes subirlo en cualquier momento. 0 para no tener objetivo."
+
+#. module: myndaris_petition
+#. odoo-python
+#: code:addons/myndaris_petition/controllers/main.py:0
+#: model:ir.model.fields,field_description:myndaris_petition.field_myndaris_petition_signature__date_confirmed
+#: model_terms:ir.ui.view,arch_db:myndaris_petition.petition_signature_view_search
+msgid "Signed on"
+msgstr "Firmada el"
+
+#. module: myndaris_petition
+#: model_terms:ir.ui.view,arch_db:myndaris_petition.petition_signature_view_search
+msgid "Signer"
+msgstr "Firmante"
+
+#. module: myndaris_petition
+#: model:ir.model.fields,field_description:myndaris_petition.field_myndaris_petition__state
+#: model:ir.model.fields,field_description:myndaris_petition.field_myndaris_petition_signature__state
+#: model_terms:ir.ui.view,arch_db:myndaris_petition.petition_view_search
+msgid "Status"
+msgstr "Estado"
+
+#. module: myndaris_petition
+#: model:ir.model.fields,field_description:myndaris_petition.field_myndaris_petition__summary
+msgid "Summary"
+msgstr "Resumen"
+
+#. module: myndaris_petition
+#: model_terms:ir.ui.view,arch_db:myndaris_petition.petition_view_form
+msgid ""
+"Tell how it goes: meetings, answers, the victory. The news is shown on the "
+"page of the petition, and you can also send it by email to the signers who "
+"asked for it."
+msgstr "Cuenta cómo va: reuniones, respuestas, la victoria. Las novedades salen en la página de la petición y también puedes enviarlas por correo a quienes lo pidieron al firmar."
+
+#. module: myndaris_petition
+#: model:ir.model.fields,field_description:myndaris_petition.field_myndaris_petition__body
+#: model:ir.model.fields,field_description:myndaris_petition.field_myndaris_petition_news__body
+#: model_terms:ir.ui.view,arch_db:myndaris_petition.petition_view_form
+msgid "Text"
+msgstr "Texto"
+
+#. module: myndaris_petition
+#: model_terms:ir.ui.view,arch_db:myndaris_petition.petition_thanks
+#: model_terms:ir.ui.view,arch_db:myndaris_petition.petition_view_form
+msgid ""
+"Thank you for your support! Now, share the petition: each person who shares "
+"it brings more signatures."
+msgstr "¡Gracias por tu apoyo! Ahora, comparte la petición: cada persona que la comparte consigue más firmas."
+
+#. module: myndaris_petition
+#: model_terms:ir.ui.view,arch_db:myndaris_petition.petition_finished
+msgid "Thank you to everybody who signed it."
+msgstr "Gracias a todas las personas que la han firmado."
+
+#. module: myndaris_petition
+#: model_terms:ir.ui.view,arch_db:myndaris_petition.petition_thanks
+msgid "Thank you,"
+msgstr "¡Gracias,"
+
+#. module: myndaris_petition
+#: model:ir.model.fields,field_description:myndaris_petition.field_myndaris_petition__thank_you
+msgid "Thank-you Message"
+msgstr "Mensaje de agradecimiento"
+
+#. module: myndaris_petition
+#: model_terms:ir.ui.view,arch_db:myndaris_petition.petition_privacy
+msgid "The data is deleted"
+msgstr "Los datos se borran"
+
+#. module: myndaris_petition
+#: model_terms:ir.ui.view,arch_db:myndaris_petition.petition_privacy
+msgid "The data is deleted 1 month after the petition closes."
+msgstr "Los datos se borran 1 mes después de cerrarse la petición."
+
+#. module: myndaris_petition
+#: model:ir.model.fields,help:myndaris_petition.field_myndaris_petition__website_absolute_url
+msgid "The full absolute URL to access the document through the website."
+msgstr "La dirección absoluta completa para acceder al documento en el sitio web."
+
+#. module: myndaris_petition
+#: model:ir.model.fields,help:myndaris_petition.field_myndaris_petition__website_url
+msgid "The full relative URL to access the document through the website."
+msgstr "La dirección relativa completa para acceder al documento en el sitio web."
+
+#. module: myndaris_petition
+#: model:ir.model.constraint,message:myndaris_petition.constraint_myndaris_petition_counts_not_negative
+msgid "The goal, the signatures on paper and the months cannot be negative."
+msgstr "El objetivo, las firmas en papel y los meses no pueden ser negativos."
+
+#. module: myndaris_petition
+#. odoo-python
+#: code:addons/myndaris_petition/models/petition.py:0
+msgid ""
+"The last day to sign \"%s\" has already passed. To collect signatures, "
+"choose another day or leave it empty."
+msgstr "El último día para firmar «%s» ya ha pasado. Para recoger firmas, elige otro día o déjalo vacío."
+
+#. module: myndaris_petition
+#: model_terms:ir.ui.view,arch_db:myndaris_petition.petition_view_form
+msgid ""
+"The names, email addresses, cities and comments of all the signers will be "
+"deleted. Only the number of signatures will be kept. This cannot be undone. "
+"Download the list first if you need it."
+msgstr "Se borrarán los nombres, correos, ciudades y comentarios de todas las personas que han firmado. Solo se conservará el número de firmas. No se puede deshacer. Descarga antes la lista si la necesitas."
+
+#. module: myndaris_petition
+#: model_terms:ir.ui.view,arch_db:myndaris_petition.petition_view_form
+msgid ""
+"The news will be sent now to all the signers who asked for it. Have you "
+"reviewed the text?"
+msgstr "La novedad se enviará ahora a todas las personas que lo pidieron al firmar. ¿Has repasado el texto?"
+
+#. module: myndaris_petition
+#. odoo-python
+#: code:addons/myndaris_petition/models/petition.py:0
+msgid ""
+"The personal data of the signers has been deleted, so repeated signatures "
+"could not be detected. Duplicate the petition to start again."
+msgstr "Los datos personales de quienes firmaron se han borrado, así que no se podrían detectar las firmas repetidas. Duplica la petición para empezar de nuevo."
+
+#. module: myndaris_petition
+#: model_terms:ir.ui.view,arch_db:myndaris_petition.petition_signature_view_form
+msgid ""
+"The personal data of this signature has been deleted. It still counts in the"
+" total."
+msgstr "Los datos personales de esta firma se han borrado. Sigue contando en el total."
+
+#. module: myndaris_petition
+#: model:ir.model.fields,help:myndaris_petition.field_myndaris_petition__date_close
+msgid ""
+"The petition closes by itself after this day. Leave it empty if there is no "
+"limit."
+msgstr "La petición se cierra sola después de este día. Déjalo vacío si no hay límite."
+
+#. module: myndaris_petition
+#. odoo-python
+#: code:addons/myndaris_petition/models/website.py:0
+msgid "The petitions need to accept at least one signature per hour."
+msgstr "Las peticiones tienen que admitir al menos una firma por hora."
+
+#. module: myndaris_petition
+#: model_terms:ir.ui.view,arch_db:myndaris_petition.res_config_settings_view_form
+msgid ""
+"The sign forms link to this page of your website. Without it, they only have"
+" a short explanation."
+msgstr "Los formularios de firma enlazan a esta página de tu web. Sin ella, solo tienen una explicación breve."
+
+#. module: myndaris_petition
+#: model:ir.model.fields,help:myndaris_petition.field_myndaris_petition_signature__wants_news
+msgid "The signer asked to receive the news of the petition by email."
+msgstr "La persona pidió recibir por correo las novedades de la petición."
+
+#. module: myndaris_petition
+#: model:ir.model.fields,help:myndaris_petition.field_myndaris_petition_signature__is_public
+msgid "The signer ticked the box to appear in the public list."
+msgstr "La persona marcó la casilla para aparecer en la lista pública."
+
+#. module: myndaris_petition
+#: model_terms:ir.ui.view,arch_db:myndaris_petition.petition_view_form
+msgid "The summary of the petition"
+msgstr "El resumen de la petición"
+
+#. module: myndaris_petition
+#: model_terms:ir.ui.view,arch_db:myndaris_petition.petition_view_form
+msgid "The title of the petition"
+msgstr "El título de la petición"
+
+#. module: myndaris_petition
+#: model_terms:ir.ui.view,arch_db:myndaris_petition.petitions
+msgid "There are no petitions at this moment"
+msgstr "Ahora mismo no hay peticiones"
+
+#. module: myndaris_petition
+#: model_terms:ir.actions.act_window,help:myndaris_petition.petition_signature_action
+msgid "There are no signatures yet"
+msgstr "Todavía no hay firmas"
+
+#. module: myndaris_petition
+#: model_terms:ir.ui.view,arch_db:myndaris_petition.res_config_settings_view_form
+msgid "They are in the page /petitions of your website."
+msgstr "Están en la página /petitions de tu sitio web."
+
+#. module: myndaris_petition
+#: model_terms:ir.ui.view,arch_db:myndaris_petition.petition_signers
+msgid "They have signed"
+msgstr "Han firmado"
+
+#. module: myndaris_petition
+#: model_terms:ir.actions.act_window,help:myndaris_petition.petition_signature_action
+msgid ""
+"They will appear here when the visitors sign on your website and confirm it "
+"with the link of the email. Publish a petition and share its address to "
+"start."
+msgstr "Aparecerán aquí cuando los visitantes firmen en tu web y lo confirmen con el enlace del correo. Para empezar, publica una petición y comparte su dirección."
+
+#. module: myndaris_petition
+#. odoo-python
+#: code:addons/myndaris_petition/controllers/main.py:0
+msgid "This link does not work"
+msgstr "Este enlace no funciona"
+
+#. module: myndaris_petition
+#: model_terms:ir.ui.view,arch_db:myndaris_petition.petition_link_expired
+msgid "This link does not work any more"
+msgstr "Este enlace ya no funciona"
+
+#. module: myndaris_petition
+#. odoo-python
+#: code:addons/myndaris_petition/models/petition_news.py:0
+msgid "This news has already been sent."
+msgstr "Esta novedad ya se ha enviado."
+
+#. module: myndaris_petition
+#: model:ir.model.constraint,message:myndaris_petition.constraint_myndaris_petition_signature_email_uniq
+msgid "This person has already signed the petition."
+msgstr "Esta persona ya ha firmado la petición."
+
+#. module: myndaris_petition
+#. odoo-python
+#: code:addons/myndaris_petition/models/petition_signature.py:0
+msgid ""
+"This person has not agreed to appear on the website, so the comment cannot "
+"be shown."
+msgstr "Esta persona no ha aceptado aparecer en la web, así que el comentario no se puede mostrar."
+
+#. module: myndaris_petition
+#: model_terms:ir.ui.view,arch_db:myndaris_petition.petition_finished
+msgid ""
+"This petition has achieved its aim. Thank you to everybody who signed it."
+msgstr "Esta petición ha logrado lo que pedía. Gracias a todas las personas que la han firmado."
+
+#. module: myndaris_petition
+#: model_terms:ir.ui.view,arch_db:myndaris_petition.petition_view_form
+msgid ""
+"This petition has no last day to sign: the personal data is kept until you "
+"close it, and then during the months that you write here."
+msgstr "Esta petición no tiene un último día para firmar: los datos personales se guardan hasta que la cierres y, después, durante los meses que escribas aquí."
+
+#. module: myndaris_petition
+#: model_terms:ir.ui.view,arch_db:myndaris_petition.petition_finished
+#: model_terms:ir.ui.view,arch_db:myndaris_petition.petition_signature
+msgid "This petition is closed"
+msgstr "Esta petición está cerrada"
+
+#. module: myndaris_petition
+#: model_terms:ir.ui.view,arch_db:myndaris_petition.petition_signature_view_form
+msgid ""
+"This signature does not count yet: the person has to confirm it with the "
+"link of the email. Without confirmation, it is deleted after 7 days."
+msgstr "Esta firma todavía no cuenta: la persona tiene que confirmarla con el enlace del correo. Si no la confirma, se borra a los 7 días."
+
+#. module: myndaris_petition
+#: model:ir.model.fields,field_description:myndaris_petition.field_myndaris_petition__name
+#: model:ir.model.fields,field_description:myndaris_petition.field_myndaris_petition_news__name
+msgid "Title"
+msgstr "Título"
+
+#. module: myndaris_petition
+#: model_terms:ir.ui.view,arch_db:myndaris_petition.petition_card
+msgid "To:"
+msgstr "Para:"
+
+#. module: myndaris_petition
+#: model_terms:ir.ui.view,arch_db:myndaris_petition.petitions
+msgid ""
+"Together we are heard. Choose a petition, sign it in one minute and share "
+"it."
+msgstr "Si nos unimos, nos escuchan. Elige una petición, fírmala en un minuto y compártela."
+
+#. module: myndaris_petition
+#: model:ir.model.fields,field_description:myndaris_petition.field_res_config_settings__myndaris_petition_hour_limit
+#: model:ir.model.fields,field_description:myndaris_petition.field_website__myndaris_petition_hour_limit
+msgid "Unconfirmed Signatures per Hour"
+msgstr "Firmas sin confirmar por hora"
+
+#. module: myndaris_petition
+#: model_terms:ir.ui.view,arch_db:myndaris_petition.petition
+#: model_terms:ir.ui.view,arch_db:myndaris_petition.petition_card
+msgid "Unpublished"
+msgstr "Sin publicar"
+
+#. module: myndaris_petition
+#: model:ir.model.fields,help:myndaris_petition.field_myndaris_petition_signature__is_hidden
+msgid ""
+"Use it for names that you do not want on your website. The signature still "
+"counts."
+msgstr "Úsalo con los nombres que no quieras en tu web. La firma sigue contando."
+
+#. module: myndaris_petition
+#: model_terms:ir.ui.view,arch_db:myndaris_petition.petition_view_search
+msgid "Victories"
+msgstr "Conseguidas"
+
+#. module: myndaris_petition
+#: model:ir.model.fields.selection,name:myndaris_petition.selection__myndaris_petition__state__victory
+msgid "Victory"
+msgstr "Conseguida"
+
+#. module: myndaris_petition
+#: model:ir.model.fields,field_description:myndaris_petition.field_myndaris_petition__website_published
+msgid "Visible on current website"
+msgstr "Visible en el sitio web actual"
+
+#. module: myndaris_petition
+#: model_terms:ir.ui.view,arch_db:myndaris_petition.petition_check_email
+msgid "Wait a few minutes and look in the spam folder."
+msgstr "Espera unos minutos y mira en la carpeta de correo no deseado."
+
+#. module: myndaris_petition
+#: model_terms:ir.ui.view,arch_db:myndaris_petition.petition_signature_view_search
+msgid "Waiting for Confirmation"
+msgstr "Sin confirmar"
+
+#. module: myndaris_petition
+#: model:ir.model.fields.selection,name:myndaris_petition.selection__myndaris_petition_signature__state__pending
+msgid "Waiting for confirmation"
+msgstr "Sin confirmar"
+
+#. module: myndaris_petition
+#: model_terms:ir.ui.view,arch_db:myndaris_petition.petition_signature_view_search
+msgid "Want News"
+msgstr "Quieren novedades"
+
+#. module: myndaris_petition
+#: model:ir.model.fields,field_description:myndaris_petition.field_myndaris_petition_signature__wants_news
+msgid "Wants News"
+msgstr "Quiere novedades"
+
+#. module: myndaris_petition
+#: model_terms:ir.ui.view,arch_db:myndaris_petition.petition_confirm
+msgid ""
+"Was it not you? Close this page: the signature does not count, and the data "
+"is deleted in 7 days. You can also"
+msgstr "¿No has sido tú? Cierra esta página: la firma no cuenta y los datos se borran a los 7 días. También puedes"
+
+#. module: myndaris_petition
+#. odoo-python
+#: code:addons/myndaris_petition/controllers/main.py:0
+msgid ""
+"We are receiving many signatures at this moment. Please try again in one "
+"hour."
+msgstr "Estamos recibiendo muchas firmas en este momento. Inténtalo otra vez dentro de una hora."
+
+#. module: myndaris_petition
+#: model_terms:ir.ui.view,arch_db:myndaris_petition.petition_check_email
+msgid "We have sent an email to"
+msgstr "Hemos enviado un correo a"
+
+#. module: myndaris_petition
+#: model:ir.model,name:myndaris_petition.model_website
+#: model:ir.model.fields,field_description:myndaris_petition.field_myndaris_petition__website_id
+#: model:ir.model.fields,field_description:myndaris_petition.field_myndaris_petition_signature__website_id
+#: model_terms:ir.ui.view,arch_db:myndaris_petition.petition_signature_view_search
+#: model_terms:ir.ui.view,arch_db:myndaris_petition.petition_view_search
+msgid "Website"
+msgstr "Sitio web"
+
+#. module: myndaris_petition
+#: model:ir.model.fields,field_description:myndaris_petition.field_myndaris_petition__website_absolute_url
+msgid "Website Absolute URL"
+msgstr "URL absoluta del sitio web"
+
+#. module: myndaris_petition
+#: model:ir.model.fields,field_description:myndaris_petition.field_myndaris_petition__website_url
+msgid "Website URL"
+msgstr "URL del sitio web"
+
+#. module: myndaris_petition
+#: model:ir.model.fields,field_description:myndaris_petition.field_myndaris_petition__website_meta_description
+msgid "Website meta description"
+msgstr "Metadescripción del sitio web"
+
+#. module: myndaris_petition
+#: model:ir.model.fields,field_description:myndaris_petition.field_myndaris_petition__website_meta_keywords
+msgid "Website meta keywords"
+msgstr "Palabras clave del sitio web"
+
+#. module: myndaris_petition
+#: model:ir.model.fields,field_description:myndaris_petition.field_myndaris_petition__website_meta_title
+msgid "Website meta title"
+msgstr "Título meta del sitio web"
+
+#. module: myndaris_petition
+#: model:ir.model.fields,field_description:myndaris_petition.field_myndaris_petition__website_meta_og_img
+msgid "Website opengraph image"
+msgstr "Imagen Open Graph del sitio web"
+
+#. module: myndaris_petition
+#: model_terms:ir.ui.view,arch_db:myndaris_petition.petition_view_form
+msgid "What Visitors See"
+msgstr "Qué ven los visitantes"
+
+#. module: myndaris_petition
+#: model_terms:ir.ui.view,arch_db:myndaris_petition.petition_view_form
+msgid "What You Ask"
+msgstr "Qué preguntas"
+
+#. module: myndaris_petition
+#: model_terms:ir.ui.view,arch_db:myndaris_petition.petition_news_view_form
+msgid "What has happened since the last time, and what comes next"
+msgstr "Qué ha pasado desde la última vez y qué viene ahora"
+
+#. module: myndaris_petition
+#: model_terms:ir.ui.view,arch_db:myndaris_petition.petition_view_form
+msgid "What is happening, what you ask for and why it matters"
+msgstr "Qué está pasando, qué pides y por qué es importante"
+
+#. module: myndaris_petition
+#: model:ir.model.fields,help:myndaris_petition.field_myndaris_petition_signature__public_name_mode
+msgid ""
+"What the box said when the signer ticked it. The page never shows more than "
+"this, even if you change the petition later."
+msgstr "Lo que ponía en la casilla cuando la persona la marcó. La página nunca muestra más que esto, aunque después cambies la petición."
+
+#. module: myndaris_petition
+#: model_terms:ir.ui.view,arch_db:myndaris_petition.petition_privacy
+msgid "What we do with your data"
+msgstr "Qué hacemos con tus datos"
+
+#. module: myndaris_petition
+#: model:ir.model.fields,help:myndaris_petition.field_res_config_settings__myndaris_petition_hour_limit
+#: model:ir.model.fields,help:myndaris_petition.field_website__myndaris_petition_hour_limit
+msgid ""
+"When so many signatures of the last hour are still waiting for confirmation,"
+" the forms ask the visitors to try again later. The confirmed ones do not "
+"use up the limit."
+msgstr "Cuando hay tantas firmas de la última hora sin confirmar, los formularios piden que se intente más tarde. Las confirmadas no gastan el límite."
+
+#. module: myndaris_petition
+#: model_terms:ir.ui.view,arch_db:myndaris_petition.petition_confirm
+msgid "When you confirm it, you agree that"
+msgstr "Al confirmarla, aceptas que"
+
+#. module: myndaris_petition
+#: model:ir.model.fields,help:myndaris_petition.field_myndaris_petition__addressed_to
+msgid "Who can decide about it, for example: the City Council."
+msgstr "Quién puede decidirlo, por ejemplo: el Ayuntamiento."
+
+#. module: myndaris_petition
+#: model:ir.model.fields,help:myndaris_petition.field_myndaris_petition__organizer
+msgid ""
+"Who starts the petition and looks after the data of the signers. If it is "
+"empty, the company of the website is shown."
+msgstr "Quién inicia la petición y es responsable de los datos de quienes firman. Si está vacío, sale la empresa del sitio web."
+
+#. module: myndaris_petition
+#: model_terms:ir.ui.view,arch_db:myndaris_petition.petition_fields
+msgid "Why do you sign? <span class=\"text-muted small\">(optional)</span>"
+msgstr "¿Por qué firmas? <span class=\"text-muted small\">(opcional)</span>"
+
+#. module: myndaris_petition
+#: model_terms:ir.ui.view,arch_db:myndaris_petition.petition_comments
+msgid "Why people sign"
+msgstr "Por qué firman"
+
+#. module: myndaris_petition
+#: model_terms:ir.ui.view,arch_db:myndaris_petition.petition_view_form
+msgid ""
+"With 0 months, the personal data is kept until you delete it here by hand. "
+"The sign form tells the visitors so."
+msgstr "Con 0 meses, los datos personales se guardan hasta que los borres aquí a mano. El formulario se lo dice a los visitantes."
+
+#. module: myndaris_petition
+#: model_terms:ir.ui.view,arch_db:myndaris_petition.petition_signature_view_search
+msgid "With a Comment"
+msgstr "Con comentario"
+
+#. module: myndaris_petition
+#: model_terms:ir.ui.view,arch_db:myndaris_petition.petition_thanks
+msgid "Withdraw my signature"
+msgstr "Retirar mi firma"
+
+#. module: myndaris_petition
+#. odoo-python
+#: code:addons/myndaris_petition/models/website.py:0
+msgid ""
+"Write the address of the privacy policy like this: /privacy or "
+"https://www.example.com/privacy"
+msgstr "Escribe la dirección de la política de privacidad así: /privacy o https://www.example.com/privacy"
+
+#. module: myndaris_petition
+#: model_terms:ir.actions.act_window,help:myndaris_petition.petition_action
+msgid ""
+"Write what you ask for, add an image and a goal, and publish it. Visitors "
+"sign on your website and confirm it with an email, so be sure that your Odoo"
+" can send emails."
+msgstr "Escribe lo que pides, añade una imagen y un objetivo, y publícala. Los visitantes firman en tu web y lo confirman con un correo, así que asegúrate de que tu Odoo puede enviar correos."
+
+#. module: myndaris_petition
+#: model_terms:ir.ui.view,arch_db:myndaris_petition.petitions
+msgid ""
+"Write what you ask for, add an image and a goal, and publish it. Visitors "
+"will sign it here."
+msgstr "Escribe lo que pides, añade una imagen y un objetivo, y publícala. Los visitantes la firmarán aquí."
+
+#. module: myndaris_petition
+#: model_terms:ir.ui.view,arch_db:myndaris_petition.petition_confirm
+msgid "You are going to sign the petition"
+msgstr "Vas a firmar la petición"
+
+#. module: myndaris_petition
+#: model_terms:ir.ui.view,arch_db:myndaris_petition.petition_view_form
+msgid "You can also write it on the page itself, with the website editor."
+msgstr "También puedes escribirlo en la propia página, con el editor del sitio web."
+
+#. module: myndaris_petition
+#: model_terms:ir.ui.view,arch_db:myndaris_petition.petition_counter
+msgid "You can sign until"
+msgstr "Puedes firmar hasta el"
+
+#. module: myndaris_petition
+#: model_terms:ir.ui.view,arch_db:myndaris_petition.petition_counter
+msgid "You can sign until tomorrow,"
+msgstr "Puedes firmar hasta mañana,"
+
+#. module: myndaris_petition
+#: model_terms:ir.ui.view,arch_db:myndaris_petition.petition_privacy
+msgid ""
+"You can withdraw your signature at any time with the link of the email."
+msgstr "Puedes retirar tu firma en cualquier momento con el enlace del correo."
+
+#. module: myndaris_petition
+#: model_terms:ir.ui.view,arch_db:myndaris_petition.petition_check_email
+msgid "You do not see the email?"
+msgstr "¿No ves el correo?"
+
+#. module: myndaris_petition
+#: model:mail.template,subject:myndaris_petition.mail_template_petition_already_signed
+msgid "You had already signed: {{ object.petition_id.name }}"
+msgstr "Ya habías firmado: {{ object.petition_id.name }}"
+
+#. module: myndaris_petition
+#: model_terms:ir.ui.view,arch_db:myndaris_petition.petition_thanks
+msgid "You have signed"
+msgstr "Has firmado"
+
+#. module: myndaris_petition
+#: model_terms:ir.ui.view,arch_db:myndaris_petition.res_config_settings_view_form
+msgid "Your Petitions"
+msgstr "Tus peticiones"
+
+#. module: myndaris_petition
+#: model_terms:ir.ui.view,arch_db:myndaris_petition.petition_thanks
+msgid "Your changes have been saved."
+msgstr "Los cambios se han guardado."
+
+#. module: myndaris_petition
+#: model_terms:ir.ui.view,arch_db:myndaris_petition.petition_view_form
+msgid "Your company"
+msgstr "Tu empresa"
+
+#. module: myndaris_petition
+#: model_terms:ir.ui.view,arch_db:myndaris_petition.petition_privacy
+msgid ""
+"Your name and your comment are only shown on the page of the petition if you"
+" tick the box."
+msgstr "Tu nombre y tu comentario solo salen en la página de la petición si marcas la casilla."
+
+#. module: myndaris_petition
+#: model_terms:ir.ui.view,arch_db:myndaris_petition.petition_privacy
+msgid ""
+"Your name is only shown on the page of the petition if you tick the box."
+msgstr "Tu nombre solo sale en la página de la petición si marcas la casilla."
+
+#. module: myndaris_petition
+#. odoo-python
+#: code:addons/myndaris_petition/controllers/main.py:0
+#: model_terms:ir.ui.view,arch_db:myndaris_petition.petition_thanks
+msgid "Your signature"
+msgstr "Tu firma"
+
+#. module: myndaris_petition
+#: model_terms:ir.ui.view,arch_db:myndaris_petition.petition_withdrawn
+msgid "Your signature has been withdrawn"
+msgstr "Has retirado tu firma"
+
+#. module: myndaris_petition
+#: model_terms:ir.ui.view,arch_db:myndaris_petition.petition_confirm
+#: model_terms:ir.ui.view,arch_db:myndaris_petition.petition_form
+msgid "Your signature has not been sent yet. Please review the marked fields."
+msgstr "Tu firma todavía no se ha enviado. Revisa los campos marcados."
+
+#. module: myndaris_petition
+#: model_terms:ir.ui.view,arch_db:myndaris_petition.petition_thanks
+msgid ""
+"Your signature will stop counting and your data will be deleted. You will be"
+" able to sign again if you change your mind."
+msgstr "Tu firma dejará de contar y tus datos se borrarán. Podrás volver a firmar si cambias de idea."
+
+#. module: myndaris_petition
+#: model_terms:ir.ui.view,arch_db:myndaris_petition.petition_counter
+msgid "days left)"
+msgstr "días restantes)"
+
+#. module: myndaris_petition
+#: model_terms:ir.ui.view,arch_db:myndaris_petition.petition_confirm
+msgid "delete it now"
+msgstr "borrarlos ahora"
+
+#. module: myndaris_petition
+#: model_terms:ir.ui.view,arch_db:myndaris_petition.res_config_settings_view_form
+msgid "e.g. /privacy"
+msgstr "p. ej. /privacy"
+
+#. module: myndaris_petition
+#: model_terms:ir.ui.view,arch_db:myndaris_petition.petition_view_form
+msgid "e.g. The City Council"
+msgstr "p. ej. El Ayuntamiento"
+
+#. module: myndaris_petition
+#: model_terms:ir.ui.view,arch_db:myndaris_petition.petition_view_form
+msgid "e.g. Trees for the Main Square"
+msgstr "p. ej. Árboles para la Plaza Mayor"
+
+#. module: myndaris_petition
+#: model_terms:ir.ui.view,arch_db:myndaris_petition.petition_news_view_form
+msgid "e.g. We have met with the City Council"
+msgstr "p. ej. Nos hemos reunido con el Ayuntamiento"
+
+#. module: myndaris_petition
+#: model_terms:ir.ui.view,arch_db:myndaris_petition.petition_privacy
+msgid "months after the petition closes."
+msgstr "meses después de cerrarse la petición."
+
+#. module: myndaris_petition
+#: model_terms:ir.ui.view,arch_db:myndaris_petition.petition_view_kanban
+msgid "of"
+msgstr "de"
+
+#. module: myndaris_petition
+#: model_terms:ir.ui.view,arch_db:myndaris_petition.petition_counter
+msgid "on paper."
+msgstr "en papel."
+
+#. module: myndaris_petition
+#: model_terms:ir.ui.view,arch_db:myndaris_petition.petition_counter
+msgid "people have signed"
+msgstr "personas han firmado"
+
+#. module: myndaris_petition
+#: model_terms:ir.ui.view,arch_db:myndaris_petition.petition_counter
+msgid "person has signed"
+msgstr "persona ha firmado"
+
+#. module: myndaris_petition
+#: model_terms:ir.ui.view,arch_db:myndaris_petition.petition_card
+msgid "signature"
+msgstr "firma"
+
+#. module: myndaris_petition
+#: model_terms:ir.ui.view,arch_db:myndaris_petition.petition_card
+#: model_terms:ir.ui.view,arch_db:myndaris_petition.petition_view_kanban
+msgid "signatures"
+msgstr "firmas"
+
+#. module: myndaris_petition
+#: model_terms:ir.ui.view,arch_db:myndaris_petition.petition_view_form
+msgid "signatures in total"
+msgstr "firmas en total"
+
+#. module: myndaris_petition
+#: model_terms:ir.ui.view,arch_db:myndaris_petition.petition_form
+msgid "uses my data for it. <span class=\"text-danger\" aria-hidden=\"true\">*</span>"
+msgstr "use mis datos para ello. <span class=\"text-danger\" aria-hidden=\"true\">*</span>"
+
+#. module: myndaris_petition
+#: model_terms:ir.ui.view,arch_db:myndaris_petition.petition_confirm
+msgid "uses your data for this petition."
+msgstr "use tus datos para esta petición."
+
+#. module: myndaris_petition
+#: model_terms:ir.ui.view,arch_db:myndaris_petition.petition_privacy
+msgid ""
+"uses your data to count the signatures of this petition and to hand them in "
+"to"
+msgstr "usa tus datos para contar las firmas de esta petición y entregarlas. Destinatario:"
+
+#. module: myndaris_petition
+#: model_terms:ir.ui.view,arch_db:myndaris_petition.petition_privacy
+msgid "uses your data to count the signatures of this petition."
+msgstr "usa tus datos para contar las firmas de esta petición."
+
+#. module: myndaris_petition
+#: model:mail.template,subject:myndaris_petition.mail_template_petition_news
+msgid "{{ object._get_mailed_news().name or object.petition_id.name }}"
+msgstr "{{ object._get_mailed_news().name or object.petition_id.name }}"

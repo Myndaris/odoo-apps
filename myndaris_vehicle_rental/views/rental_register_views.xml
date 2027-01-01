@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Drivers -->
+
+    <record id="rental_person_view_form" model="ir.ui.view">
+        <field name="name">myndaris.rental.person.form</field>
+        <field name="model">myndaris.rental.person</field>
+        <field name="arch" type="xml">
+            <form string="Driver">
+                <div class="alert alert-warning mb-0" role="alert" invisible="not licence_warning">
+                    <field name="licence_warning"/>
+                </div>
+                <sheet>
+                    <group>
+                        <group string="Person">
+                            <field name="role"/>
+                            <field name="document_type"/>
+                            <field name="document_number" placeholder="If they have rented before, the rest is filled in"/>
+                            <field name="first_name"/>
+                            <field name="surname1"/>
+                            <field name="surname2"/>
+                            <field name="sex"/>
+                            <field name="birth_date"/>
+                            <field name="age" invisible="not birth_date"/>
+                            <field name="nationality_id" options="{'no_create': True, 'no_open': True}"/>
+                        </group>
+                        <group string="Driving Licence" invisible="role == 'renter'">
+                            <field name="licence_number"/>
+                            <field name="licence_class"/>
+                            <field name="licence_date"/>
+                            <field name="licence_expiry"/>
+                            <field name="licence_support"/>
+                            <field name="licence_country_id" options="{'no_create': True, 'no_open': True}"/>
+                        </group>
+                        <group string="Address and Contact">
+                            <field name="street"/>
+                            <field name="zip"/>
+                            <field name="city"/>
+                            <field name="country_id" options="{'no_create': True, 'no_open': True}"/>
+                            <field name="mobile"/>
+                            <field name="phone"/>
+                            <field name="email"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="rental_person_view_list" model="ir.ui.view">
+        <field name="name">myndaris.rental.person.list</field>
+        <field name="model">myndaris.rental.person</field>
+        <field name="arch" type="xml">
+            <list create="0" delete="0" sample="1">
+                <field name="name"/>
+                <field name="role"/>
+                <field name="document_number" string="Document"/>
+                <field name="licence_number" string="Licence" optional="show"/>
+                <field name="licence_expiry" string="Valid until" optional="show"/>
+                <field name="booking_id"/>
+                <field name="vehicle_id" optional="show"/>
+                <field name="date_start"/>
+                <field name="licence_warning" optional="hide"/>
+                <field name="register_missing" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="rental_person_view_search" model="ir.ui.view">
+        <field name="name">myndaris.rental.person.search</field>
+        <field name="model">myndaris.rental.person</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="document_number"/>
+                <field name="licence_number"/>
+                <field name="booking_id"/>
+                <filter name="date_start" string="Pick-up" date="date_start"/>
+                <group>
+                    <filter name="group_document" string="Document Number" context="{'group_by': 'document_number'}"/>
+                    <filter name="group_date" string="Pick-up" context="{'group_by': 'date_start:month'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="rental_person_action" model="ir.actions.act_window">
+        <field name="name">Drivers</field>
+        <field name="res_model">myndaris.rental.person</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{'create': False}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No drivers yet</p>
+            <p>Add the drivers from each rental, in its tab "Drivers". Here you can find who was driving a vehicle on a date, for example when a traffic fine arrives.</p>
+        </field>
+    </record>
+
+    <!-- Communications of the Spanish register -->
+
+    <record id="rental_communication_view_list" model="ir.ui.view">
+        <field name="name">myndaris.rental.communication.list</field>
+        <field name="model">myndaris.rental.communication</field>
+        <field name="arch" type="xml">
+            <list create="0" delete="0" editable="bottom" decoration-danger="state == 'late'" decoration-warning="state == 'urgent'" decoration-muted="state == 'done'" sample="1">
+                <header>
+                    <button name="action_mark_done" type="object" string="Mark as Communicated"/>
+                    <button name="action_export" type="object" string="Export CSV"/>
+                </header>
+                <field name="due_at"/>
+                <field name="kind" width="145px"/>
+                <field name="booking_id"/>
+                <field name="vehicle_id" optional="hide"/>
+                <field name="event_at" optional="hide"/>
+                <field name="register_missing" optional="show"/>
+                <field name="done_at" optional="hide"/>
+                <field name="done_uid" optional="hide"/>
+                <field name="reference"/>
+                <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+                <field name="state" widget="badge" width="125px" decoration-danger="state == 'late'" decoration-warning="state == 'urgent'" decoration-success="state == 'done'"/>
+                <button name="action_mark_done" type="object" string="Mark as Communicated" class="btn-link" invisible="done_at"/>
+                <button name="action_undo" type="object" string="Undo" class="btn-link" invisible="not done_at"/>
+                <button name="action_open_booking" type="object" string="Open" class="btn-link"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="rental_communication_view_search" model="ir.ui.view">
+        <field name="name">myndaris.rental.communication.search</field>
+        <field name="model">myndaris.rental.communication</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="booking_id"/>
+                <field name="reference"/>
+                <filter name="pending" string="To Communicate" domain="[('done_at', '=', False)]"/>
+                <filter name="done" string="Communicated" domain="[('done_at', '!=', False)]"/>
+                <separator/>
+                <filter name="event_at" string="Date" date="event_at"/>
+                <group>
+                    <filter name="group_kind" string="What" context="{'group_by': 'kind'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="rental_communication_action" model="ir.actions.act_window">
+        <field name="name">Communications</field>
+        <field name="res_model">myndaris.rental.communication</field>
+        <field name="view_mode">list</field>
+        <field name="context">{'search_default_pending': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Nothing to communicate</p>
+            <p>For companies in Spain. Each booking, each start of a rental and each cancellation is listed here with its 24-hour deadline (Royal Decree 933/2021). This app does not send anything to the authority: make the communication yourself and mark it as done.</p>
+        </field>
+    </record>
+
+</odoo>
