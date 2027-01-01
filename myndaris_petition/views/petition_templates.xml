@@ -1,0 +1,324 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Page with all the petitions -->
+    <template id="petitions" name="Petitions">
+        <t t-call="website.layout">
+            <div id="wrap" class="o_myndaris_petitions">
+                <div class="oe_structure oe_empty" id="oe_structure_myndaris_petitions_top"/>
+                <section class="container py-4 py-lg-5">
+                    <h1>Petitions</h1>
+                    <p class="lead">Together we are heard. Choose a petition, sign it in one minute and share it.</p>
+                    <nav t-if="statuses" class="o_not_editable d-flex flex-wrap gap-2 mb-4" aria-label="Filter the petitions">
+                        <a href="/petitions" t-attf-class="btn btn-sm rounded-pill o_myndaris_petitions_filter #{'' if status else 'active'}"
+                           t-att-aria-current="None if status else 'page'">All</a>
+                        <a t-foreach="statuses" t-as="item" t-attf-href="/petitions?status=#{item[0]}"
+                           t-attf-class="btn btn-sm rounded-pill o_myndaris_petitions_filter #{'active' if status == item[0] else ''}"
+                           t-att-aria-current="'page' if status == item[0] else None" t-out="item[1]"/>
+                    </nav>
+                    <t t-if="petitions">
+                        <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4 o_not_editable">
+                            <div t-foreach="petitions" t-as="petition" class="col">
+                                <t t-call="myndaris_petition.petition_card"/>
+                            </div>
+                        </div>
+                        <div class="o_not_editable d-flex justify-content-center mt-5">
+                            <t t-call="website.pager"/>
+                        </div>
+                    </t>
+                    <div t-else="" class="o_not_editable o_myndaris_petitions_empty text-center rounded border p-5 my-4">
+                        <i class="fa fa-bullhorn fa-3x text-primary" aria-hidden="true"/>
+                        <t t-if="is_petition_editor">
+                            <h2 class="h4 mt-3">Create your first petition</h2>
+                            <p class="text-muted">Write what you ask for, add an image and a goal, and publish it. Visitors will sign it here.</p>
+                            <a class="btn btn-primary" href="/odoo/action-myndaris_petition.petition_action">Add a petition</a>
+                        </t>
+                        <t t-else="">
+                            <h2 class="h4 mt-3">There are no petitions at this moment</h2>
+                            <p class="text-muted mb-0">Please come back soon.</p>
+                        </t>
+                    </div>
+                    <t t-call="myndaris_petition.credit"/>
+                </section>
+                <div class="oe_structure oe_empty" id="oe_structure_myndaris_petitions_bottom"/>
+            </div>
+        </t>
+    </template>
+
+    <template id="petition_card" name="Petition Card">
+        <t t-set="card_state" t-value="petition._get_public_state()"/>
+        <article class="card h-100 overflow-hidden o_myndaris_petition_card">
+            <div class="o_myndaris_petition_card_image">
+                <img t-if="petition.image_128" class="w-100 h-100" alt="" loading="lazy" t-att-src="website.image_url(petition, 'image_512')"/>
+                <i t-else="" class="fa fa-bullhorn fa-3x" aria-hidden="true"/>
+                <div class="position-absolute top-0 start-0 m-2 d-flex gap-1">
+                    <span t-if="not petition.is_published" class="badge text-bg-danger">Unpublished</span>
+                    <span t-if="card_state == 'victory'" class="badge text-bg-success"><i class="fa fa-trophy me-1" aria-hidden="true"/>Victory</span>
+                    <span t-elif="card_state == 'closed'" class="badge text-bg-secondary">Closed</span>
+                </div>
+            </div>
+            <div class="card-body d-flex flex-column">
+                <p t-if="petition.addressed_to" class="small text-muted mb-1">To: <t t-out="petition.addressed_to"/></p>
+                <h2 class="h5 mb-2"><a class="stretched-link text-reset text-decoration-none" t-att-href="petition.website_url" t-out="petition.name"/></h2>
+                <p t-if="petition.summary" class="o_myndaris_petition_card_summary small mb-3" t-out="petition.summary"/>
+                <div class="mt-auto">
+                    <div t-if="petition.goal" class="progress o_myndaris_petition_progress mb-2" role="progressbar" aria-label="Progress towards the goal"
+                         t-att-aria-valuenow="petition.progress" aria-valuemin="0" aria-valuemax="100">
+                        <div class="progress-bar" t-attf-style="width: #{petition.progress}%"/>
+                    </div>
+                    <p class="small mb-0 d-flex justify-content-between gap-2">
+                        <span><strong t-out="petition.total_count" t-options="{'widget': 'integer'}"/> <t t-if="petition.total_count == 1">signature</t><t t-else="">signatures</t></span>
+                        <span t-if="petition.goal" class="text-muted">Goal: <t t-out="petition.goal" t-options="{'widget': 'integer'}"/></span>
+                    </p>
+                </div>
+            </div>
+        </article>
+    </template>
+
+    <template id="credit" name="Petitions: Credit Line">
+        <p t-if="website.myndaris_petition_credit" class="o_not_editable small text-muted text-center mt-5 mb-0" t-translation="off"><a class="text-reset" href="https://myndaris.com/" target="_blank" rel="nofollow noopener">Powered by Myndaris</a></p>
+    </template>
+
+    <!-- Page of one petition -->
+    <template id="petition" name="Petition">
+        <t t-set="pageName" t-value="'o_myndaris_petition_page'"/>
+        <t t-call="website.layout">
+            <div id="wrap" class="o_myndaris_petitions">
+                <article class="container py-4 o_myndaris_petition">
+                    <nav class="o_not_editable mb-3" aria-label="Breadcrumb">
+                        <ol class="breadcrumb px-0 mb-0">
+                            <li class="breadcrumb-item"><a href="/petitions">Petitions</a></li>
+                            <li class="breadcrumb-item active" aria-current="page" t-out="petition.name"/>
+                        </ol>
+                    </nav>
+                    <div class="o_myndaris_petition_grid">
+                        <div class="o_myndaris_petition_main">
+                            <span t-if="not petition.is_published" class="o_not_editable badge text-bg-danger mb-2">Unpublished</span>
+                            <p t-if="petition.addressed_to" class="o_myndaris_petition_to mb-2">Petition to <strong t-field="petition.addressed_to"/></p>
+                            <h1 t-field="petition.name"/>
+                            <p t-if="petition.summary" class="lead" t-field="petition.summary"/>
+                            <img t-if="petition.image_128" class="o_myndaris_petition_image w-100 rounded mb-4" alt="" t-att-src="website.image_url(petition, 'image_1024')"/>
+                            <div t-field="petition.body" class="o_myndaris_petition_text"/>
+                            <p class="o_not_editable text-muted small mt-4 mb-0">Petition started by <strong t-out="organizer"/></p>
+                        </div>
+                        <aside class="o_not_editable o_myndaris_petition_aside" id="sign" aria-label="Sign the petition">
+                            <div class="card o_myndaris_petition_box">
+                                <div class="card-body p-4">
+                                    <t t-call="myndaris_petition.petition_counter"/>
+                                    <t t-if="state == 'open'" t-call="myndaris_petition.petition_form"/>
+                                    <t t-else="" t-call="myndaris_petition.petition_finished"/>
+                                </div>
+                            </div>
+                            <div class="mt-4">
+                                <h2 class="h6">Share this petition</h2>
+                                <t t-call="myndaris_petition.petition_share"/>
+                            </div>
+                        </aside>
+                        <div class="o_not_editable o_myndaris_petition_more">
+                            <t t-if="news" t-call="myndaris_petition.petition_news"/>
+                            <t t-if="comments" t-call="myndaris_petition.petition_comments"/>
+                            <t t-if="signers" t-call="myndaris_petition.petition_signers"/>
+                        </div>
+                    </div>
+                    <div t-if="state == 'open'" class="o_not_editable o_myndaris_petition_bar d-lg-none">
+                        <span><strong t-out="petition.total_count" t-options="{'widget': 'integer'}"/><t t-if="petition.goal"> / <t t-out="petition.goal" t-options="{'widget': 'integer'}"/></t> <span class="small">signatures</span></span>
+                        <a class="btn btn-primary" href="#sign">Sign now</a>
+                    </div>
+                    <t t-call="myndaris_petition.credit"/>
+                </article>
+            </div>
+        </t>
+    </template>
+
+    <template id="petition_counter" name="Petition: Counter">
+        <div class="o_myndaris_petition_counter">
+            <p class="mb-2">
+                <strong class="o_myndaris_petition_number" t-att-data-count="petition.total_count" t-out="petition.total_count" t-options="{'widget': 'integer'}"/>
+                <span t-if="petition.total_count == 1">person has signed</span>
+                <span t-else="">people have signed</span>
+            </p>
+            <t t-if="petition.goal">
+                <div class="progress o_myndaris_petition_progress" role="progressbar" aria-label="Progress towards the goal"
+                     t-att-aria-valuenow="petition.progress" aria-valuemin="0" aria-valuemax="100">
+                    <div class="progress-bar" t-attf-style="width: #{petition.progress}%"/>
+                </div>
+                <p class="small text-muted d-flex justify-content-between gap-2 mt-2 mb-0">
+                    <span t-if="petition.total_count &gt;= petition.goal"><i class="fa fa-check me-1" aria-hidden="true"/>Goal reached</span>
+                    <span t-else=""><t t-out="petition.progress"/>%</span>
+                    <span>Goal: <t t-out="petition.goal" t-options="{'widget': 'integer'}"/></span>
+                </p>
+            </t>
+            <p t-if="petition.offline_count" class="small text-muted mt-1 mb-0">Includes <t t-out="petition.offline_count" t-options="{'widget': 'integer'}"/> on paper.</p>
+            <p t-if="days_left is not None" class="small mt-2 mb-0">
+                <i class="fa fa-calendar me-1" aria-hidden="true"/>
+                <t t-if="days_left == 0"><strong>Today is the last day to sign</strong></t>
+                <t t-elif="days_left == 1">You can sign until tomorrow, <t t-out="date_close"/></t>
+                <t t-else="">You can sign until <t t-out="date_close"/> (<t t-out="days_left"/> days left)</t>
+            </p>
+        </div>
+    </template>
+
+    <!-- Form to sign, on the page of the petition -->
+    <template id="petition_form" name="Petition: Sign Form">
+        <form t-attf-action="#{petition.website_url}/sign#sign" method="post" class="o_myndaris_petition_form mt-4 pt-4 border-top">
+            <h2 class="h4 mb-3">Sign this petition</h2>
+            <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+            <div t-if="errors.get('common')" class="alert alert-warning" role="alert" t-out="errors['common']"/>
+            <div t-elif="errors" class="alert alert-danger" role="alert">Your signature has not been sent yet. Please review the marked fields.</div>
+            <t t-call="myndaris_petition.petition_fields"/>
+            <div class="o_myndaris_petition_extra" aria-hidden="true">
+                <label for="myndaris_petition_extra">Leave this field empty</label>
+                <input type="text" id="myndaris_petition_extra" name="myndaris_petition_extra" tabindex="-1" autocomplete="off"/>
+            </div>
+            <t t-call="myndaris_petition.petition_choices"/>
+            <div class="form-check mb-3">
+                <input type="checkbox" id="petition_consent" name="consent" value="1" required="required" t-att-checked="has_consent or None"
+                       t-attf-class="form-check-input #{'is-invalid' if errors.get('consent') else ''}"
+                       t-att-aria-describedby="'petition_consent_error' if errors.get('consent') else None"/>
+                <label for="petition_consent" class="form-check-label small">I want to sign this petition and I agree that <strong t-out="organizer"/> uses my data for it. <span class="text-danger" aria-hidden="true">*</span></label>
+                <div t-if="errors.get('consent')" id="petition_consent_error" class="invalid-feedback" t-out="errors['consent']"/>
+            </div>
+            <button type="submit" class="btn btn-primary btn-lg w-100">Sign the petition</button>
+            <p class="small text-muted mt-2 mb-0"><i class="fa fa-envelope-o me-1" aria-hidden="true"/>You will receive an email to confirm your signature.</p>
+            <t t-call="myndaris_petition.petition_privacy"/>
+        </form>
+    </template>
+
+    <!-- Fields of the form to sign and of the form to confirm the signature -->
+    <template id="petition_fields" name="Petition: Fields of the Signer">
+        <div class="mb-3">
+            <label for="petition_name" class="form-label">Name and surname <span class="text-danger" aria-hidden="true">*</span></label>
+            <input type="text" id="petition_name" name="name" maxlength="80" required="required" autocomplete="name" t-att-value="values.get('name')"
+                   t-attf-class="form-control #{'is-invalid' if errors.get('name') else ''}"
+                   t-att-aria-describedby="'petition_name_error' if errors.get('name') else None"/>
+            <div t-if="errors.get('name')" id="petition_name_error" class="invalid-feedback" t-out="errors['name']"/>
+        </div>
+        <div t-if="not signature" class="mb-3">
+            <label for="petition_email" class="form-label">Email <span class="text-danger" aria-hidden="true">*</span></label>
+            <input type="email" id="petition_email" name="email" maxlength="254" required="required" autocomplete="email" t-att-value="values.get('email')"
+                   t-attf-class="form-control #{'is-invalid' if errors.get('email') else ''}"
+                   t-att-aria-describedby="'petition_email_error' if errors.get('email') else None"/>
+            <div t-if="errors.get('email')" id="petition_email_error" class="invalid-feedback" t-out="errors['email']"/>
+        </div>
+        <div t-if="petition.city_mode != 'hidden'" class="mb-3">
+            <label for="petition_city" class="form-label">City <span t-if="petition.city_mode == 'required'" class="text-danger" aria-hidden="true">*</span><span t-else="" class="text-muted small">(optional)</span></label>
+            <input type="text" id="petition_city" name="city" maxlength="60" autocomplete="address-level2" t-att-value="values.get('city')"
+                   t-att-required="'required' if petition.city_mode == 'required' else None"
+                   t-attf-class="form-control #{'is-invalid' if errors.get('city') else ''}"
+                   t-att-aria-describedby="'petition_city_error' if errors.get('city') else None"/>
+            <div t-if="errors.get('city')" id="petition_city_error" class="invalid-feedback" t-out="errors['city']"/>
+        </div>
+        <div t-if="petition.ask_comment" class="mb-3">
+            <label for="petition_comment" class="form-label">Why do you sign? <span class="text-muted small">(optional)</span></label>
+            <textarea id="petition_comment" name="comment" rows="2" maxlength="500" class="form-control" t-out="values.get('comment') or ''"
+                      t-att-aria-describedby="'petition_comment_hint' if petition.signer_display != 'none' else None"/>
+            <div t-if="petition.signer_display != 'none'" id="petition_comment_hint" class="form-text">It is only shown on the website if you tick the box below.</div>
+        </div>
+    </template>
+
+    <!-- What the signer can choose. None of the boxes is ticked beforehand. The first one says everything that is
+         going to be shown: those who agreed to the initial are not offered the full name if the petition changes. -->
+    <template id="petition_choices" name="Petition: Choices of the Signer">
+        <t t-set="is_signed" t-value="signature and signature.state == 'confirmed'"/>
+        <t t-set="is_full_name" t-value="petition.signer_display == 'full' and values.get('public_name_mode') != 'initial'"/>
+        <t t-set="shows_city" t-value="signature.city if is_signed else petition.city_mode != 'hidden'"/>
+        <t t-set="shows_comment" t-value="signature.comment if is_signed else petition.ask_comment"/>
+        <div t-if="petition.signer_display != 'none'" class="form-check mb-2">
+            <input type="checkbox" id="petition_is_public" name="is_public" t-att-value="'full' if is_full_name else 'initial'" class="form-check-input" t-att-checked="values.get('is_public') or None"/>
+            <label for="petition_is_public" class="form-check-label small">
+                <t t-if="is_full_name">Show my full name on the page of the petition.</t>
+                <t t-else="">Show me on the page of the petition as "Jane D."</t>
+                <span t-if="shows_city and shows_comment" class="d-block text-muted">My city is shown too, and my comment if the organizer chooses it.</span>
+                <span t-elif="shows_city" class="d-block text-muted">My city is shown too.</span>
+                <span t-elif="shows_comment" class="d-block text-muted">My comment is shown too, if the organizer chooses it.</span>
+            </label>
+        </div>
+        <div class="form-check mb-2">
+            <input type="checkbox" id="petition_wants_news" name="wants_news" value="1" class="form-check-input" t-att-checked="values.get('wants_news') or None"/>
+            <label for="petition_wants_news" class="form-check-label small">Send me the news of this petition by email.</label>
+        </div>
+    </template>
+
+    <template id="petition_privacy" name="Petition: Personal Data">
+        <details class="small mt-3">
+            <summary>What we do with your data</summary>
+            <ul class="ps-3 mt-2 mb-0">
+                <li t-if="petition.addressed_to"><strong t-out="organizer"/> uses your data to count the signatures of this petition and to hand them in to <t t-out="petition.addressed_to"/>.</li>
+                <li t-else=""><strong t-out="organizer"/> uses your data to count the signatures of this petition.</li>
+                <t t-if="petition.signer_display != 'none'">
+                    <li t-if="petition.ask_comment">Your name and your comment are only shown on the page of the petition if you tick the box.</li>
+                    <li t-else="">Your name is only shown on the page of the petition if you tick the box.</li>
+                </t>
+                <li t-if="petition.retention_months == 1">The data is deleted 1 month after the petition closes.</li>
+                <li t-elif="petition.retention_months">The data is deleted <t t-out="petition.retention_months"/> months after the petition closes.</li>
+                <li t-else="">After the petition closes, the data is kept until the organizer deletes it.</li>
+                <li>You can withdraw your signature at any time with the link of the email.</li>
+            </ul>
+            <p t-if="website.myndaris_petition_privacy_url" class="mt-2 mb-0"><a t-att-href="website.myndaris_petition_privacy_url" target="_blank" rel="noopener">Privacy policy</a></p>
+        </details>
+    </template>
+
+    <template id="petition_finished" name="Petition: Finished">
+        <div t-if="state == 'victory'" class="o_myndaris_petition_victory rounded p-3 mt-4">
+            <h2 class="h4"><i class="fa fa-trophy me-2" aria-hidden="true"/>Victory!</h2>
+            <p class="mb-0">This petition has achieved its aim. Thank you to everybody who signed it.</p>
+        </div>
+        <div t-else="" class="border-top mt-4 pt-4">
+            <h2 class="h4">This petition is closed</h2>
+            <p class="mb-0"><t t-if="date_close">It stopped collecting signatures on <t t-out="date_close"/>. </t>Thank you to everybody who signed it.</p>
+        </div>
+        <a class="btn btn-outline-primary w-100 mt-3" href="/petitions">See other petitions</a>
+    </template>
+
+    <template id="petition_share" name="Petition: Share Links">
+        <ul t-attf-class="list-unstyled d-flex flex-wrap gap-2 mb-0 o_myndaris_petition_share #{'o_myndaris_petition_share_text' if signature else ''}">
+            <li t-foreach="share_links" t-as="link">
+                <a class="btn btn-outline-primary" t-att-href="link[2]" t-att-title="link[1]" t-att-aria-label="link[1]" target="_blank" rel="noopener noreferrer"><i t-attf-class="fa fa-#{link[0]}" aria-hidden="true"/><span t-if="signature" class="ms-2" t-out="link[1]"/></a>
+            </li>
+            <li>
+                <button type="button" class="btn btn-outline-primary o_myndaris_petition_copy" title="Copy the link" aria-label="Copy the link" t-att-data-url="petition_url"><i class="fa fa-link" aria-hidden="true"/><span t-if="signature" class="ms-2">Copy the link</span></button>
+            </li>
+        </ul>
+        <p class="small mb-0 mt-1" role="status">
+            <span class="d-none" data-copy="done">Link copied</span>
+            <span class="d-none" data-copy="failed">Copy it from the address bar of the browser</span>
+        </p>
+    </template>
+
+    <template id="petition_news" name="Petition: News">
+        <section class="mb-5" aria-labelledby="petition_news_title">
+            <h2 class="h3 mb-3" id="petition_news_title">News</h2>
+            <article t-foreach="news" t-as="item" class="o_myndaris_petition_news_item">
+                <p class="small text-muted mb-1" t-out="item.date" t-options="{'widget': 'date', 'format': 'long'}"/>
+                <h3 class="h5" t-out="item.name"/>
+                <div t-out="item.body"/>
+            </article>
+        </section>
+    </template>
+
+    <template id="petition_comments" name="Petition: Comments">
+        <section class="mb-5" aria-labelledby="petition_comments_title">
+            <h2 class="h3 mb-3" id="petition_comments_title">Why people sign</h2>
+            <div class="o_myndaris_petition_comments">
+                <figure t-foreach="comments" t-as="signer" class="rounded p-3 mb-0">
+                    <blockquote class="mb-2" t-out="signer.comment"/>
+                    <figcaption class="small text-muted"><strong t-out="signer._get_public_name()"/><t t-if="signer.city">, <t t-out="signer.city"/></t></figcaption>
+                </figure>
+            </div>
+        </section>
+    </template>
+
+    <template id="petition_signers" name="Petition: Last Signers">
+        <section class="mb-4" aria-labelledby="petition_signers_title">
+            <h2 class="h3 mb-3" id="petition_signers_title">They have signed</h2>
+            <ul class="list-unstyled o_myndaris_petition_signers mb-2">
+                <li t-foreach="signers" t-as="signer">
+                    <span class="o_myndaris_petition_initial" aria-hidden="true" t-out="(signer.name or '?')[0].upper()"/>
+                    <span><strong t-out="signer._get_public_name()"/><t t-if="signer.city">, <t t-out="signer.city"/></t><br/><small class="text-muted" t-field="signer.date_confirmed" t-options="{'widget': 'relative'}"/></span>
+                </li>
+            </ul>
+            <p class="small text-muted mb-0">Only the people who agreed to appear are shown.</p>
+        </section>
+    </template>
+
+</odoo>

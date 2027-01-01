@@ -1,0 +1,346 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Page with all the recipes, or with those of one category -->
+    <template id="recipes" name="Recipes">
+        <t t-call="website.layout">
+            <div id="wrap" class="o_myndaris_recipes_page">
+                <div class="oe_structure oe_empty" id="oe_structure_myndaris_recipes_top"/>
+                <section class="container py-4 py-lg-5">
+                    <t t-if="category">
+                        <nav class="o_not_editable mb-2" aria-label="Breadcrumb">
+                            <a href="/recipes"><i class="fa fa-angle-left me-1" aria-hidden="true"/>All the recipes</a>
+                        </nav>
+                        <h1 t-field="category.name"/>
+                        <p t-if="category.description" class="lead" t-field="category.description"/>
+                    </t>
+                    <t t-else="">
+                        <h1>Recipes</h1>
+                        <p class="lead">Find what to cook today: search by name or by the ingredients that you have at home.</p>
+                    </t>
+                    <t t-if="has_recipes">
+                        <t t-call="myndaris_recipes.recipes_filters"/>
+                        <div t-if="recipes" class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-4 o_not_editable">
+                            <div t-foreach="recipes" t-as="recipe" class="col">
+                                <t t-call="myndaris_recipes.recipe_card"/>
+                            </div>
+                        </div>
+                        <div t-else="" class="o_not_editable o_myndaris_recipes_none text-center border rounded p-5">
+                            <h2 class="h4">No recipe matches your search</h2>
+                            <p class="text-muted">Try with fewer words or remove a filter.</p>
+                            <a class="btn btn-primary" href="/recipes">Show all the recipes</a>
+                        </div>
+                        <div class="o_not_editable d-flex justify-content-center mt-5">
+                            <t t-call="website.pager"/>
+                        </div>
+                    </t>
+                    <div t-else="" class="o_not_editable o_myndaris_recipes_empty text-center rounded border p-5 my-4">
+                        <i class="fa fa-cutlery fa-3x text-primary" aria-hidden="true"/>
+                        <t t-if="is_recipe_editor">
+                            <h2 class="h4 mt-3">Create your first recipe</h2>
+                            <p class="text-muted">Add a photo, the ingredients and the steps, and publish it. Visitors will see it here.</p>
+                            <a class="btn btn-primary" href="/odoo/action-myndaris_recipes.recipe_action">Add recipes</a>
+                        </t>
+                        <t t-else="">
+                            <h2 class="h4 mt-3">There are no recipes to show yet</h2>
+                            <p class="text-muted mb-0">Please come back soon.</p>
+                        </t>
+                    </div>
+                    <t t-call="myndaris_recipes.credit"/>
+                </section>
+                <div class="oe_structure oe_empty" id="oe_structure_myndaris_recipes_bottom"/>
+                <script t-if="recipes_data" type="application/ld+json" t-out="recipes_data"/>
+            </div>
+        </t>
+    </template>
+
+    <template id="recipes_filters" name="Recipes: Search and Filters">
+        <div class="o_not_editable o_myndaris_recipes_tools mb-4">
+            <form t-att-action="filters_url" method="get" role="search" aria-label="Search recipes" class="o_myndaris_recipes_filters">
+                <div class="input-group mb-3">
+                    <span class="input-group-text"><i class="fa fa-search" aria-hidden="true"/></span>
+                    <input type="search" name="search" class="form-control" maxlength="100" autocomplete="off"
+                           placeholder="Recipe or ingredient, e.g. lemon" aria-label="Recipe or ingredient"
+                           t-att-value="filters.get('search')"/>
+                    <button type="submit" class="btn btn-primary">Search</button>
+                </div>
+                <div class="o_myndaris_recipes_selects">
+                    <select name="difficulty" class="form-select" aria-label="Difficulty">
+                        <option value="">Any difficulty</option>
+                        <option t-foreach="difficulties" t-as="option" t-att-value="option[0]" t-att-selected="filters.get('difficulty') == option[0]" t-out="option[1]"/>
+                    </select>
+                    <select name="time" class="form-select" aria-label="Maximum time">
+                        <option value="">Any time</option>
+                        <option t-foreach="times" t-as="option" t-att-value="option[0]" t-att-selected="filters.get('time') == option[0]">Up to <t t-out="option[1]"/></option>
+                    </select>
+                    <select t-if="diets" name="diet" class="form-select" aria-label="Diet">
+                        <option value="">Any diet</option>
+                        <option t-foreach="diets" t-as="option" t-att-value="option.id" t-att-selected="filters.get('diet') == str(option.id)" t-out="option.name"/>
+                    </select>
+                </div>
+            </form>
+            <nav t-if="categories" class="o_myndaris_recipes_categories mt-3" aria-label="Categories">
+                <a t-attf-href="/recipes#{filters_query}" t-attf-class="btn btn-sm rounded-pill #{'' if category else 'active'}"
+                   t-att-aria-current="None if category else 'page'">All</a>
+                <a t-foreach="categories" t-as="item" t-attf-href="#{category_urls[item.id]}#{filters_query}"
+                   t-attf-class="btn btn-sm rounded-pill #{'active' if item == category else ''}"
+                   t-att-aria-current="'page' if item == category else None" t-out="item.name"/>
+            </nav>
+            <p class="o_myndaris_recipes_count small text-muted mt-3 mb-0" role="status">
+                <t t-if="recipes_total == 1">1 recipe</t>
+                <t t-else=""><t t-out="recipes_total"/> recipes</t>
+                <a t-if="filters" class="ms-2 o_myndaris_recipes_clear" t-att-href="filters_url">Remove the filters</a>
+            </p>
+        </div>
+    </template>
+
+    <template id="recipe_card" name="Recipe Card">
+        <article class="card h-100 overflow-hidden o_myndaris_recipe_card">
+            <div class="o_myndaris_recipe_card_photo">
+                <img t-if="recipe.image_128" class="w-100 h-100" alt="" loading="lazy" t-att-src="website.image_url(recipe, 'image_512')"/>
+                <i t-else="" class="fa fa-cutlery fa-3x" aria-hidden="true"/>
+                <span t-if="not recipe.is_published" class="badge text-bg-danger position-absolute top-0 start-0 m-2">Unpublished</span>
+            </div>
+            <div class="card-body d-flex flex-column">
+                <p t-if="recipe.category_ids" class="small text-muted mb-1" t-out="recipe.category_ids[0].name"/>
+                <h3 t-if="is_related" class="h5 mb-2"><a class="stretched-link text-reset text-decoration-none" t-att-href="recipe.website_url" t-out="recipe.name"/></h3>
+                <h2 t-else="" class="h5 mb-2"><a class="stretched-link text-reset text-decoration-none" t-att-href="recipe.website_url" t-out="recipe.name"/></h2>
+                <p t-if="recipe.summary" class="o_myndaris_recipe_card_summary small mb-3" t-out="recipe.summary"/>
+                <ul class="list-unstyled d-flex flex-wrap column-gap-3 row-gap-1 small text-muted mt-auto mb-0">
+                    <li t-if="recipe.total_time"><i class="fa fa-clock-o me-1" aria-hidden="true"/><span class="visually-hidden">Total time: </span><t t-out="recipe._format_minutes(recipe.total_time)"/></li>
+                    <li t-if="recipe.difficulty"><i class="fa fa-signal me-1" aria-hidden="true"/><span class="visually-hidden">Difficulty: </span><span t-field="recipe.difficulty"/></li>
+                    <li t-if="recipe.diet_ids"><i class="fa fa-leaf me-1" aria-hidden="true"/><span class="visually-hidden">Diet: </span><t t-out="', '.join(recipe.diet_ids.mapped('name'))"/></li>
+                </ul>
+            </div>
+        </article>
+    </template>
+
+    <template id="credit" name="Recipes: Credit Line">
+        <p t-if="website.myndaris_recipes_credit" class="o_not_editable o_myndaris_recipes_credit small text-muted text-center mt-5 mb-0" t-translation="off"><a class="text-reset" href="https://myndaris.com/" target="_blank" rel="nofollow noopener">Powered by Myndaris</a></p>
+    </template>
+
+    <!-- Page of one recipe -->
+    <template id="recipe" name="Recipe">
+        <t t-set="pageName" t-value="'o_myndaris_recipe_page'"/>
+        <t t-call="website.layout">
+            <div id="wrap" class="o_myndaris_recipes_page">
+                <article class="container py-4 o_myndaris_recipe" t-att-data-servings="recipe.servings">
+                    <nav class="o_not_editable o_myndaris_no_print mb-3" aria-label="Breadcrumb">
+                        <ol class="breadcrumb p-0 mb-0">
+                            <li class="breadcrumb-item"><a href="/recipes">Recipes</a></li>
+                            <li t-if="category" class="breadcrumb-item"><a t-att-href="category_url" t-out="category.name"/></li>
+                            <li class="breadcrumb-item active" aria-current="page" t-out="recipe.name"/>
+                        </ol>
+                    </nav>
+
+                    <div class="row g-4 g-lg-5 align-items-center o_myndaris_recipe_top">
+                        <div t-if="recipe.image_128" class="col-lg-6 order-lg-2 o_myndaris_recipe_photo">
+                            <img class="w-100 rounded" t-att-src="website.image_url(recipe, 'image_1024')" t-att-alt="recipe.name"/>
+                        </div>
+                        <div t-attf-class="#{'col-lg-6' if recipe.image_128 else 'col-lg-9'}">
+                            <span t-if="not recipe.is_published" class="o_not_editable badge text-bg-danger mb-2">Unpublished</span>
+                            <h1 t-field="recipe.name"/>
+                            <p t-if="recipe.summary" class="lead" t-field="recipe.summary"/>
+                            <p t-if="recipe.author or recipe.cuisine" class="o_not_editable text-muted mb-3">
+                                <span t-if="recipe.author">By <span t-out="recipe.author"/></span>
+                                <t t-if="recipe.author and recipe.cuisine"> · </t>
+                                <span t-if="recipe.cuisine">Cuisine: <span t-out="recipe.cuisine"/></span>
+                            </p>
+                            <ul t-if="recipe.diet_ids" class="o_not_editable list-unstyled d-flex flex-wrap gap-2 mb-3" aria-label="Diets">
+                                <li t-foreach="recipe.diet_ids" t-as="diet" class="o_myndaris_recipe_tag"><i class="fa fa-leaf me-1" aria-hidden="true"/><t t-out="diet.name"/></li>
+                            </ul>
+                            <dl class="o_not_editable o_myndaris_recipe_facts mb-4">
+                                <div t-if="recipe.prep_time"><dt>Preparation</dt><dd t-out="recipe._format_minutes(recipe.prep_time)"/></div>
+                                <div t-if="recipe.cook_time"><dt>Cooking</dt><dd t-out="recipe._format_minutes(recipe.cook_time)"/></div>
+                                <div t-if="recipe.rest_time"><dt>Resting</dt><dd t-out="recipe._format_minutes(recipe.rest_time)"/></div>
+                                <div t-if="recipe.total_time"><dt>Total</dt><dd t-out="recipe._format_minutes(recipe.total_time)"/></div>
+                                <div t-if="recipe.difficulty"><dt>Difficulty</dt><dd><span t-field="recipe.difficulty"/></dd></div>
+                            </dl>
+                            <div class="o_not_editable o_myndaris_no_print d-flex flex-wrap gap-2">
+                                <button t-if="recipe.step_ids" type="button" class="btn btn-primary o_myndaris_recipe_cook" disabled="disabled"><i class="fa fa-cutlery me-2" aria-hidden="true"/>Cooking mode</button>
+                                <button type="button" class="btn btn-outline-primary o_myndaris_recipe_print" disabled="disabled"><i class="fa fa-print me-2" aria-hidden="true"/>Print</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row g-4 g-lg-5 mt-1 o_myndaris_recipe_body">
+                        <div t-if="ingredient_groups" class="col-lg-5 col-xl-4 o_myndaris_recipe_side">
+                            <t t-call="myndaris_recipes.recipe_ingredients"/>
+                        </div>
+                        <div t-attf-class="#{'col-lg-7 col-xl-8' if ingredient_groups else 'col-lg-9'}">
+                            <t t-if="recipe.step_ids" t-call="myndaris_recipes.recipe_steps"/>
+                            <section t-if="recipe.tips" class="o_myndaris_recipe_tips rounded p-4 mt-4">
+                                <h2 class="h5"><i class="fa fa-lightbulb-o me-2" aria-hidden="true"/>Tips</h2>
+                                <div t-field="recipe.tips"/>
+                            </section>
+                        </div>
+                    </div>
+
+                    <t t-if="nutrition" t-call="myndaris_recipes.recipe_nutrition"/>
+                    <t t-if="products" t-call="myndaris_recipes.recipe_products"/>
+                    <t t-call="myndaris_recipes.recipe_share"/>
+                    <p class="o_myndaris_only_print small"><t t-out="website.name"/> · <t t-out="recipe_url"/></p>
+                    <t t-call="myndaris_recipes.credit"/>
+                    <t t-if="recipe.step_ids" t-call="myndaris_recipes.cooking_mode"/>
+                </article>
+                <div t-field="recipe.description" class="oe_structure o_myndaris_no_print o_myndaris_recipe_article"/>
+                <section t-if="related" class="container py-4 py-lg-5 o_not_editable o_myndaris_no_print">
+                    <h2 class="h3 mb-4">More recipes</h2>
+                    <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-4">
+                        <t t-set="is_related" t-value="True"/>
+                        <div t-foreach="related" t-as="recipe" class="col">
+                            <t t-call="myndaris_recipes.recipe_card"/>
+                        </div>
+                    </div>
+                </section>
+                <script type="application/ld+json" t-out="recipe_data"/>
+            </div>
+        </t>
+    </template>
+
+    <template id="recipe_ingredients" name="Recipe: Ingredients">
+        <section class="o_myndaris_recipe_ingredients rounded border p-4">
+            <h2 class="h4">Ingredients</h2>
+            <div class="o_not_editable o_myndaris_recipe_servings mb-3">
+                <label class="fw-bold" for="myndaris_recipe_servings">
+                    <t t-if="recipe.servings_unit" t-out="recipe.servings_unit"/>
+                    <t t-else="">Servings</t>
+                </label>
+                <span class="o_myndaris_only_print o_myndaris_recipe_servings_print" t-out="recipe.servings"/>
+                <div class="input-group o_myndaris_no_print">
+                    <button type="button" class="btn btn-outline-primary o_myndaris_recipe_less" aria-label="Less" disabled="disabled"><i class="fa fa-minus" aria-hidden="true"/></button>
+                    <input type="number" id="myndaris_recipe_servings" class="form-control text-center" min="1" max="999" step="1"
+                           inputmode="numeric" autocomplete="off" disabled="disabled" t-att-value="recipe.servings"/>
+                    <button type="button" class="btn btn-outline-primary o_myndaris_recipe_more" aria-label="More" disabled="disabled"><i class="fa fa-plus" aria-hidden="true"/></button>
+                </div>
+            </div>
+            <div class="o_not_editable o_myndaris_recipe_scaled d-none small mb-3 o_myndaris_no_print">
+                <span role="status">Quantities recalculated. The times and the size of the pan may change too.</span>
+                <button type="button" class="btn btn-link btn-sm p-0 border-0 align-baseline o_myndaris_recipe_reset">Back to the original</button>
+            </div>
+            <div t-foreach="ingredient_groups" t-as="group" class="o_myndaris_recipe_group">
+                <h3 t-if="group[0]" class="h6 mt-3" t-field="group[0].name"/>
+                <ul class="list-unstyled mb-0">
+                    <li t-foreach="group[1]" t-as="line" class="form-check o_myndaris_recipe_ingredient">
+                        <input type="checkbox" class="form-check-input o_not_editable" autocomplete="off" t-attf-id="ingredient-#{line.id}"/>
+                        <label class="form-check-label" t-attf-for="ingredient-#{line.id}">
+                            <span t-if="line.quantity" class="o_not_editable fw-bold o_myndaris_recipe_quantity" t-att-data-quantity="line.quantity"
+                                  t-att-data-fractions="'1' if not line.unit_id or line.unit_id.use_fractions else None"
+                                  t-att-data-one="line.unit_id.name" t-att-data-many="line.unit_id.name_plural or line.unit_id.name"><t t-out="line._format_quantity()"/><t t-if="line.unit_id"> <t t-out="line._get_unit_name()"/></t></span>
+                            <t t-if="line.quantity" t-out="line._get_link_word()"/>
+                            <span t-field="line.name"/><t t-if="line.note">, <span class="text-muted" t-field="line.note"/></t>
+                        </label>
+                    </li>
+                </ul>
+            </div>
+            <div t-if="recipe.allergens" class="o_myndaris_recipe_allergens border-top mt-3 pt-3 small">
+                <strong>Allergens:</strong> <span t-field="recipe.allergens"/>
+            </div>
+        </section>
+    </template>
+
+    <template id="recipe_steps" name="Recipe: Steps">
+        <section class="o_myndaris_recipe_steps">
+            <h2 class="h4 mb-3">Steps</h2>
+            <ol class="list-unstyled mb-0">
+                <li t-foreach="recipe.step_ids" t-as="step" class="o_myndaris_recipe_step" t-attf-id="step-#{step_index + 1}" t-att-data-timer="step.timer or None">
+                    <h3 t-if="step.name" class="h5" t-field="step.name"/>
+                    <p class="mb-0 o_myndaris_recipe_step_text" t-field="step.description"/>
+                    <p t-if="step.timer" class="o_not_editable small text-muted mt-2 mb-0"><i class="fa fa-clock-o me-1" aria-hidden="true"/><t t-out="recipe._format_minutes(step.timer)"/></p>
+                    <img t-if="step.image_128" class="o_not_editable rounded mt-3 o_myndaris_recipe_step_photo" loading="lazy"
+                         t-att-src="website.image_url(step, 'image_1024')" t-attf-alt="Photo of step #{step_index + 1}"/>
+                </li>
+            </ol>
+        </section>
+    </template>
+
+    <template id="recipe_nutrition" name="Recipe: Nutrition">
+        <section class="o_not_editable o_myndaris_recipe_nutrition mt-5">
+            <h2 class="h4">Nutrition</h2>
+            <p class="small text-muted mb-2">Approximate values per serving</p>
+            <dl class="mb-0">
+                <div t-foreach="nutrition" t-as="value">
+                    <dt t-out="value[1]"/>
+                    <dd t-out="value[2]"/>
+                </div>
+            </dl>
+        </section>
+    </template>
+
+    <template id="recipe_products" name="Recipe: Shop Products">
+        <section class="o_not_editable o_myndaris_no_print o_myndaris_recipe_products mt-5">
+            <h2 class="h4 mb-3">Buy the ingredients in our shop</h2>
+            <ul class="list-unstyled mb-0">
+                <li t-foreach="products" t-as="product" class="position-relative border rounded p-3 d-flex align-items-center gap-3">
+                    <img class="rounded flex-shrink-0" width="72" height="72" loading="lazy" alt="" t-att-src="product['image']"/>
+                    <div>
+                        <a class="stretched-link fw-bold text-reset text-decoration-none" t-att-href="product['url']" t-out="product['name']"/>
+                        <div t-if="product['show_price']" t-out="product['price']" t-options="{'widget': 'monetary', 'display_currency': website.currency_id}"/>
+                    </div>
+                </li>
+            </ul>
+        </section>
+    </template>
+
+    <template id="recipe_share" name="Recipe: Share">
+        <section class="o_not_editable o_myndaris_no_print o_myndaris_recipe_share border-top mt-5 pt-4" aria-labelledby="myndaris_recipe_share">
+            <h2 class="h6 mb-0" id="myndaris_recipe_share">Share this recipe</h2>
+            <ul class="list-unstyled d-flex flex-wrap gap-2 mb-0">
+                <li t-foreach="share_links" t-as="link">
+                    <a t-att-href="link[2]" t-att-title="link[1]" t-att-aria-label="link[1]" target="_blank" rel="noopener noreferrer"><i t-attf-class="fa fa-#{link[0]}" aria-hidden="true"/></a>
+                </li>
+                <li>
+                    <button type="button" class="o_myndaris_recipe_copy" title="Copy the link" aria-label="Copy the link" disabled="disabled" t-att-data-url="recipe_url"><i class="fa fa-link" aria-hidden="true"/></button>
+                </li>
+            </ul>
+            <span class="small" role="status">
+                <span class="d-none" data-copy="done">Link copied</span>
+                <span class="d-none" data-copy="failed">Copy it from the address bar of the browser</span>
+            </span>
+        </section>
+    </template>
+
+    <!-- One step at a time, in big letters. The script fills it with the steps and ingredients of the page. -->
+    <template id="cooking_mode" name="Recipe: Cooking Mode">
+        <dialog class="o_not_editable o_myndaris_no_print o_myndaris_cooking" aria-labelledby="myndaris_cooking_title">
+            <div class="o_myndaris_cooking_bar">
+                <div class="o_myndaris_cooking_name">
+                    <strong id="myndaris_cooking_title" t-out="recipe.name"/>
+                    <span class="small" role="status">
+                        <span class="d-none" data-screen="on">The screen stays on</span>
+                        <span class="d-none" data-screen="off">Your browser cannot keep the screen on: check the settings of your device</span>
+                    </span>
+                </div>
+                <button t-if="ingredient_groups" type="button" class="btn btn-outline-primary o_myndaris_cooking_list" aria-expanded="false" aria-controls="myndaris_cooking_ingredients">Ingredients</button>
+                <button type="button" class="btn btn-outline-primary o_myndaris_cooking_close" aria-label="Close the cooking mode"><i class="fa fa-times" aria-hidden="true"/></button>
+            </div>
+            <div class="o_myndaris_cooking_progress" aria-hidden="true"><div/></div>
+            <div class="o_myndaris_cooking_main">
+                <div id="myndaris_cooking_ingredients" class="d-none o_myndaris_cooking_ingredients" role="region" aria-label="Ingredients" tabindex="0"/>
+                <div class="o_myndaris_cooking_step" aria-live="polite">
+                    <p class="o_myndaris_cooking_count">Step <span data-step="current">1</span> of <span data-step="total" t-out="len(recipe.step_ids)"/></p>
+                    <div class="o_myndaris_cooking_text"/>
+                </div>
+                <button type="button" class="btn btn-outline-primary btn-lg d-none o_myndaris_cooking_timer"><i class="fa fa-clock-o me-2" aria-hidden="true"/>Start the timer: <span/></button>
+            </div>
+            <ul class="o_myndaris_cooking_timers list-unstyled mb-0"/>
+            <div class="o_myndaris_cooking_bar">
+                <button type="button" class="btn btn-outline-primary btn-lg o_myndaris_cooking_previous"><i class="fa fa-arrow-left me-2" aria-hidden="true"/>Previous</button>
+                <button type="button" class="btn btn-primary btn-lg o_myndaris_cooking_next">
+                    <span data-next="step">Next<i class="fa fa-arrow-right ms-2" aria-hidden="true"/></span>
+                    <span class="d-none" data-next="end">Finish<i class="fa fa-check ms-2" aria-hidden="true"/></span>
+                </button>
+            </div>
+            <template class="o_myndaris_cooking_timer_item">
+                <li>
+                    <span>Step <span data-timer="step"/></span>
+                    <strong data-timer="left"/>
+                    <strong class="d-none" data-timer="end" role="alert"/>
+                    <button type="button" class="btn btn-sm" aria-label="Remove the timer"><i class="fa fa-times" aria-hidden="true"/></button>
+                </li>
+            </template>
+            <span class="d-none" data-text="time-up">Time is up!</span>
+        </dialog>
+    </template>
+
+</odoo>

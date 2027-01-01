@@ -1,0 +1,217 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="petition_view_kanban" model="ir.ui.view">
+        <field name="name">myndaris.petition.kanban</field>
+        <field name="model">myndaris.petition</field>
+        <field name="arch" type="xml">
+            <kanban sample="1">
+                <field name="is_published"/>
+                <templates>
+                    <t t-name="card" class="flex-row">
+                        <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                        <field name="active" invisible="1"/>
+                        <aside class="o_kanban_aside_full">
+                            <field name="image_256" widget="image" options="{'img_class': 'object-fit-cover'}" alt="Image of the petition"/>
+                        </aside>
+                        <main class="ps-2">
+                            <field name="name" class="fw-bold fs-5"/>
+                            <field name="addressed_to" class="text-muted"/>
+                            <div class="mt-1">
+                                <field name="total_count" class="fw-bold"/> signatures<span invisible="not goal"> of <field name="goal"/></span>
+                            </div>
+                            <field name="progress" widget="progressbar" invisible="not goal"/>
+                            <footer class="pt-1 gap-1">
+                                <field name="state" widget="badge" decoration-info="state == 'open'" decoration-success="state == 'victory'"/>
+                                <span class="badge text-bg-warning" invisible="is_published">Not published</span>
+                            </footer>
+                        </main>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="petition_view_list" model="ir.ui.view">
+        <field name="name">myndaris.petition.list</field>
+        <field name="model">myndaris.petition</field>
+        <field name="arch" type="xml">
+            <list sample="1">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="addressed_to" optional="show"/>
+                <field name="total_count"/>
+                <field name="goal" optional="show"/>
+                <field name="progress" widget="progressbar" string="Progress" optional="show"/>
+                <field name="date_close" optional="show"/>
+                <field name="website_id" groups="website.group_multi_website" optional="show"/>
+                <field name="state" widget="badge" decoration-info="state == 'open'" decoration-success="state == 'victory'"/>
+                <field name="is_published" string="Published" widget="boolean_toggle"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="petition_view_form" model="ir.ui.view">
+        <field name="name">myndaris.petition.form</field>
+        <field name="model">myndaris.petition</field>
+        <field name="arch" type="xml">
+            <form string="Petition">
+                <header>
+                    <button name="action_export_signatures" type="object" string="Signature list (CSV)" class="btn-secondary"
+                            invisible="not signature_count" groups="myndaris_petition.group_petition_manager"/>
+                    <field name="state" widget="statusbar" options="{'clickable': '1'}"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box" invisible="not id">
+                        <button name="action_view_signatures" type="object" class="oe_stat_button" icon="fa-users"
+                                groups="myndaris_petition.group_petition_manager">
+                            <field name="signature_count" widget="statinfo" string="Signatures"/>
+                        </button>
+                        <field name="is_published" widget="website_redirect_button"/>
+                    </div>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <field name="active" invisible="1"/>
+                    <field name="image_1920" widget="image" class="oe_avatar" options="{'preview_image': 'image_256'}"/>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" placeholder="e.g. Trees for the Main Square"/></h1>
+                        <field name="summary" placeholder="One or two sentences: what you ask for and why"/>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="addressed_to" placeholder="e.g. The City Council"/>
+                            <field name="organizer" placeholder="Your company"/>
+                            <field name="website_id" options="{'no_create': True}" placeholder="All websites" groups="website.group_multi_website"/>
+                        </group>
+                        <group>
+                            <field name="goal"/>
+                            <field name="offline_count"/>
+                            <field name="date_close" placeholder="No limit"/>
+                            <label for="progress" string="Progress" invisible="not goal"/>
+                            <div invisible="not goal">
+                                <field name="progress" widget="progressbar" class="w-100"/>
+                                <field name="total_count" class="oe_inline"/> signatures in total
+                            </div>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Text" name="text">
+                            <p class="text-muted">You can also write it on the page itself, with the website editor.</p>
+                            <field name="body" placeholder="What is happening, what you ask for and why it matters"/>
+                        </page>
+                        <page string="Sign Form" name="form">
+                            <group>
+                                <group string="What You Ask">
+                                    <field name="city_mode"/>
+                                    <field name="ask_comment"/>
+                                </group>
+                                <group string="What Visitors See">
+                                    <field name="signer_display"/>
+                                </group>
+                            </group>
+                            <group>
+                                <field name="thank_you" placeholder="Thank you for your support! Now, share the petition: each person who shares it brings more signatures."/>
+                            </group>
+                        </page>
+                        <page string="News" name="news">
+                            <p class="text-muted">Tell how it goes: meetings, answers, the victory. The news is shown on the page of the petition, and you can also send it by email to the signers who asked for it.</p>
+                            <field name="news_ids">
+                                <list>
+                                    <field name="date"/>
+                                    <field name="name"/>
+                                    <field name="is_published" widget="boolean_toggle"/>
+                                    <field name="mail_state" widget="badge" decoration-success="mail_state == 'sent'" decoration-info="mail_state == 'sending'"/>
+                                    <field name="mail_count" optional="hide"/>
+                                    <button name="action_send" type="object" string="Send by email" class="btn-link" icon="fa-envelope"
+                                            invisible="mail_state != 'none'" groups="myndaris_petition.group_petition_manager"
+                                            confirm="The news will be sent now to all the signers who asked for it. Have you reviewed the text?"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Personal Data" name="personal_data">
+                            <div class="alert alert-warning" role="status" invisible="state != 'open' or date_close or not retention_months">
+                                This petition has no last day to sign: the personal data is kept until you close it, and then during the months that you write here.
+                            </div>
+                            <div class="alert alert-warning" role="status" invisible="retention_months">
+                                With 0 months, the personal data is kept until you delete it here by hand. The sign form tells the visitors so.
+                            </div>
+                            <group>
+                                <group>
+                                    <field name="retention_months"/>
+                                    <field name="closed_on" invisible="not closed_on"/>
+                                </group>
+                                <div groups="myndaris_petition.group_petition_manager" invisible="state == 'open' or not signature_count">
+                                    <button name="action_delete_personal_data" type="object" string="Delete the personal data now" class="btn-secondary"
+                                            confirm="The names, email addresses, cities and comments of all the signers will be deleted. Only the number of signatures will be kept. This cannot be undone. Download the list first if you need it."/>
+                                </div>
+                            </group>
+                            <p class="text-muted">Signatures that nobody confirms are always deleted after 7 days. The signers can withdraw their signature at any time with the link of their email.</p>
+                        </page>
+                        <page string="Search Engines" name="seo">
+                            <group>
+                                <field name="website_meta_title" placeholder="The title of the petition"/>
+                                <field name="website_meta_description" string="Meta Description" placeholder="The summary of the petition"/>
+                                <field name="website_meta_keywords" string="Keywords"/>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="petition_view_search" model="ir.ui.view">
+        <field name="name">myndaris.petition.search</field>
+        <field name="model">myndaris.petition</field>
+        <field name="arch" type="xml">
+            <search string="Petitions">
+                <field name="name" string="Petition"/>
+                <field name="addressed_to"/>
+                <filter name="open" string="Collecting Signatures" domain="[('state', '=', 'open')]"/>
+                <filter name="victory" string="Victories" domain="[('state', '=', 'victory')]"/>
+                <filter name="closed" string="Closed" domain="[('state', '=', 'closed')]"/>
+                <separator/>
+                <filter name="published" string="Published" domain="[('is_published', '=', True)]"/>
+                <filter name="unpublished" string="Not Published" domain="[('is_published', '=', False)]"/>
+                <separator/>
+                <filter name="inactive" string="Archived" domain="[('active', '=', False)]"/>
+                <group expand="0" string="Group By">
+                    <filter name="group_by_state" string="Status" context="{'group_by': 'state'}"/>
+                    <filter name="group_by_website" string="Website" context="{'group_by': 'website_id'}" groups="website.group_multi_website"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="petition_action" model="ir.actions.act_window">
+        <field name="name">Petitions</field>
+        <field name="res_model">myndaris.petition</field>
+        <field name="view_mode">kanban,list,form</field>
+        <!-- What is published can be read by everybody, but each company works with its own petitions. -->
+        <field name="domain">['|', ('website_id', '=', False), ('website_id.company_id', 'in', allowed_company_ids)]</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Create your first petition</p>
+            <p>Write what you ask for, add an image and a goal, and publish it. Visitors sign on your website and confirm it with an email, so be sure that your Odoo can send emails.</p>
+        </field>
+    </record>
+
+    <menuitem id="petition_menu"
+        name="Petitions"
+        parent="website.menu_content"
+        sequence="62"
+        groups="website.group_website_designer,myndaris_petition.group_petition_manager"/>
+
+    <menuitem id="petition_menu_petitions"
+        name="All Petitions"
+        action="petition_action"
+        parent="petition_menu"
+        sequence="10"/>
+
+    <menuitem id="petition_menu_signatures"
+        name="Signatures"
+        action="petition_signature_action"
+        parent="petition_menu"
+        sequence="20"
+        groups="myndaris_petition.group_petition_manager"/>
+
+</odoo>

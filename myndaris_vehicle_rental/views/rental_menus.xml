@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <menuitem id="menu_rental_root" name="Vehicle Rental" sequence="36"
+              web_icon="myndaris_vehicle_rental,static/img/menu_icon.png" groups="group_user"/>
+
+    <menuitem id="menu_rental_planning" name="Planning" parent="menu_rental_root"
+              action="rental_planning_action" sequence="10"/>
+    <menuitem id="menu_rental_bookings" name="Rentals" parent="menu_rental_root"
+              action="rental_booking_action" sequence="20"/>
+
+    <menuitem id="menu_rental_fleet" name="Vehicles" parent="menu_rental_root" sequence="30"/>
+    <menuitem id="menu_rental_vehicles" name="Vehicles" parent="menu_rental_fleet"
+              action="rental_vehicle_action" sequence="10"/>
+    <menuitem id="menu_rental_damages" name="Damages" parent="menu_rental_fleet"
+              action="rental_damage_action" sequence="20"/>
+    <menuitem id="menu_rental_blocks" name="Out of Service" parent="menu_rental_fleet"
+              action="rental_block_action" sequence="30"/>
+
+    <menuitem id="menu_rental_people" name="Drivers" parent="menu_rental_root"
+              action="rental_person_action" groups="group_identity" sequence="40"/>
+    <menuitem id="menu_rental_register" name="Spanish Register" parent="menu_rental_root"
+              groups="group_identity" sequence="50"/>
+    <menuitem id="menu_rental_communications" name="Communications" parent="menu_rental_register"
+              action="rental_communication_action" sequence="10"/>
+    <menuitem id="menu_rental_export" name="Export CSV" parent="menu_rental_register"
+              action="rental_register_export_action" sequence="20"/>
+
+    <menuitem id="menu_rental_reporting" name="Reporting" parent="menu_rental_root"
+              groups="group_manager" sequence="80"/>
+    <menuitem id="menu_rental_analysis" name="Rental Analysis" parent="menu_rental_reporting"
+              action="rental_booking_action_report" sequence="10"/>
+
+    <menuitem id="menu_rental_config" name="Configuration" parent="menu_rental_root"
+              groups="group_manager" sequence="90"/>
+    <menuitem id="menu_rental_settings" name="Settings" parent="menu_rental_config"
+              action="rental_settings_action" groups="base.group_system" sequence="10"/>
+    <menuitem id="menu_rental_rates" name="Rates" parent="menu_rental_config"
+              action="rental_rate_action" sequence="20"/>
+    <menuitem id="menu_rental_seasons" name="Seasons" parent="menu_rental_config"
+              action="rental_season_action" sequence="30"/>
+    <menuitem id="menu_rental_extras" name="Extras" parent="menu_rental_config"
+              action="rental_extra_action" sequence="40"/>
+    <menuitem id="menu_rental_locations" name="Locations" parent="menu_rental_config"
+              action="rental_location_action" sequence="50"/>
+    <menuitem id="menu_rental_products" name="Invoice Products" parent="menu_rental_config"
+              action="rental_product_action" groups="product.group_product_manager" sequence="60"/>
+
+</odoo>

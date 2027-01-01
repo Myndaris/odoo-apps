@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_root" name="Automatic Emails" parent="base.menu_administration" sequence="3" groups="base.group_system"/>
+    <menuitem id="menu_panel" name="Control Panel" parent="menu_root" action="action_open_panel" sequence="10"/>
+    <menuitem id="menu_stopped" name="Stopped Emails" parent="menu_root" action="action_email_stopped" sequence="20"/>
+</odoo>

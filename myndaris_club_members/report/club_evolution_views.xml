@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_club_evolution_graph" model="ir.ui.view">
+        <field name="name">myndaris.club.evolution.graph</field>
+        <field name="model">myndaris.club.evolution</field>
+        <field name="arch" type="xml">
+            <!-- The graph shows the last measure: the balance, added up month after month, is the number of members -->
+            <graph string="Evolution of the Members" type="line" cumulated="1" cumulated_start="1" sample="1">
+                <field name="date" interval="month"/>
+                <field name="joined_count" type="measure"/>
+                <field name="left_count" type="measure"/>
+                <field name="balance" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="view_club_evolution_pivot" model="ir.ui.view">
+        <field name="name">myndaris.club.evolution.pivot</field>
+        <field name="model">myndaris.club.evolution</field>
+        <field name="arch" type="xml">
+            <pivot string="Members Who Join and Leave" sample="1">
+                <field name="date" interval="month" type="row"/>
+                <field name="joined_count" type="measure"/>
+                <field name="left_count" type="measure"/>
+                <field name="balance" type="measure" string="Difference"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="view_club_evolution_search" model="ir.ui.view">
+        <field name="name">myndaris.club.evolution.search</field>
+        <field name="model">myndaris.club.evolution</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="type_id"/>
+                <filter name="joined" string="New Members" domain="[('joined_count', '=', 1)]"/>
+                <filter name="left" string="Members Who Left" domain="[('left_count', '=', 1)]"/>
+                <separator/>
+                <filter name="filter_date" string="Date" date="date"/>
+                <group>
+                    <filter name="group_type" string="Membership Type" context="{'group_by': 'type_id'}"/>
+                    <filter name="group_date" string="Date" context="{'group_by': 'date:month'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_club_evolution" model="ir.actions.act_window">
+        <field name="name">Evolution</field>
+        <field name="res_model">myndaris.club.evolution</field>
+        <field name="view_mode">graph,pivot</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">There are no members yet</p>
+            <p>Here you will see how many members the club has each month, and who joins and leaves.</p>
+        </field>
+    </record>
+
+</odoo>

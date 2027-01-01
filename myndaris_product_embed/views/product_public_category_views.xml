@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="product_public_category_view_form" model="ir.ui.view">
+        <field name="name">product.public.category.form.product.embed</field>
+        <field name="model">product.public.category</field>
+        <field name="inherit_id" ref="website_sale.product_public_category_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet/field[@name='image_1920']" position="before">
+                <div class="oe_button_box" name="button_box">
+                    <button name="action_myndaris_product_embed" type="object" class="oe_stat_button" icon="fa-code"
+                            invisible="not id" title="Show products of this category on other websites"
+                            groups="sales_team.group_sale_manager,website.group_website_designer">
+                        <field name="myndaris_embed_count" widget="statinfo" string="Embeds"
+                               invisible="not myndaris_embed_count"/>
+                        <div class="o_stat_info" invisible="myndaris_embed_count">
+                            <span class="o_stat_text">Embed on Other Websites</span>
+                        </div>
+                    </button>
+                </div>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

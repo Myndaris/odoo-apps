@@ -1,0 +1,53 @@
+.o_myndaris_club_types {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 12px;
+
+    label {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+        padding: 18px;
+        border: 2px solid $border-color;
+        border-top: 6px solid var(--club-color);
+        border-radius: 12px;
+        cursor: pointer;
+    }
+
+    input {
+        position: absolute;
+        opacity: 0;
+
+        &:checked + label {
+            border-color: var(--club-color);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.14);
+        }
+
+        &:checked + label .o_myndaris_club_check_mark {
+            visibility: visible;
+        }
+
+        &:focus-visible + label {
+            outline: 3px solid var(--club-color);
+            outline-offset: 3px;
+        }
+    }
+}
+
+.o_myndaris_club_check_mark {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    visibility: hidden;
+    color: var(--club-color);
+}
+
+.o_myndaris_club_text {
+    white-space: pre-line;
+}
+
+.o_myndaris_club_trap {
+    position: absolute;
+    left: -9999px;
+}

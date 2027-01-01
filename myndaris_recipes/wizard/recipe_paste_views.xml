@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="recipe_paste_view_form" model="ir.ui.view">
+        <field name="name">myndaris.recipe.paste.form</field>
+        <field name="model">myndaris.recipe.paste</field>
+        <field name="arch" type="xml">
+            <form string="Paste a Recipe">
+                <p class="text-muted">Copy the recipe from a document or an email and paste it here. Each line is one ingredient, and each line or paragraph is one step. Check the result after adding them.</p>
+                <group>
+                    <group string="Ingredients">
+                        <field name="recipe_id" invisible="1"/>
+                        <field name="ingredients" nolabel="1" colspan="2" class="o_myndaris_recipe_paste"
+                               placeholder="For the dough:&#10;200 g flour, sifted&#10;1 1/2 tsp yeast&#10;2 eggs&#10;&#10;For the filling:&#10;…"/>
+                    </group>
+                    <group string="Steps">
+                        <field name="steps" nolabel="1" colspan="2" class="o_myndaris_recipe_paste"
+                               placeholder="1. Mix the flour and the yeast.&#10;2. Add the eggs and knead for 5 minutes.&#10;…"/>
+                    </group>
+                </group>
+                <p class="text-muted">A line that ends with a colon is the title of a group.</p>
+                <group>
+                    <field name="replace"/>
+                </group>
+                <footer>
+                    <button name="action_paste" type="object" string="Add to the recipe" class="btn-primary" data-hotkey="q"/>
+                    <button special="cancel" string="Cancel" class="btn-secondary" data-hotkey="x"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="recipe_paste_action" model="ir.actions.act_window">
+        <field name="name">Paste a Recipe</field>
+        <field name="res_model">myndaris.recipe.paste</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="context">{'default_recipe_id': active_id}</field>
+    </record>
+
+</odoo>

@@ -1,0 +1,24 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_rental_location_user,Vehicle Rental: users read the locations,model_myndaris_rental_location,group_user,1,0,0,0
+access_rental_location_manager,Vehicle Rental: managers edit the locations,model_myndaris_rental_location,group_manager,1,1,1,1
+access_rental_season_user,Vehicle Rental: users read the seasons,model_myndaris_rental_season,group_user,1,0,0,0
+access_rental_season_manager,Vehicle Rental: managers edit the seasons,model_myndaris_rental_season,group_manager,1,1,1,1
+access_rental_rate_user,Vehicle Rental: users read the rates,model_myndaris_rental_rate,group_user,1,0,0,0
+access_rental_rate_manager,Vehicle Rental: managers edit the rates,model_myndaris_rental_rate,group_manager,1,1,1,1
+access_rental_extra_user,Vehicle Rental: users read the extras,model_myndaris_rental_extra,group_user,1,0,0,0
+access_rental_extra_manager,Vehicle Rental: managers edit the extras,model_myndaris_rental_extra,group_manager,1,1,1,1
+access_rental_booking_user,Vehicle Rental: users manage the rentals,model_myndaris_rental_booking,group_user,1,1,1,0
+access_rental_booking_manager,Vehicle Rental: managers can also delete enquiries,model_myndaris_rental_booking,group_manager,1,1,1,1
+access_rental_charge_user,Vehicle Rental: users manage the charges,model_myndaris_rental_charge,group_user,1,1,1,1
+access_rental_damage_user,Vehicle Rental: users manage the damages,model_myndaris_rental_damage,group_user,1,1,1,1
+access_rental_block_user,Vehicle Rental: users take vehicles out of service,model_myndaris_rental_block,group_user,1,1,1,1
+access_rental_person_identity,Vehicle Rental: drivers only for the identity group,model_myndaris_rental_person,group_identity,1,1,1,1
+access_rental_communication_identity,Vehicle Rental: register only for the identity group,model_myndaris_rental_communication,group_identity,1,1,0,0
+access_rental_register_export_identity,Vehicle Rental: export only for the identity group,model_myndaris_rental_register_export,group_identity,1,1,1,1
+access_rental_fleet_vehicle_user,Vehicle Rental: users read vehicle,fleet.model_fleet_vehicle,group_user,1,0,0,0
+access_rental_fleet_vehicle_model_user,Vehicle Rental: users read vehicle model,fleet.model_fleet_vehicle_model,group_user,1,0,0,0
+access_rental_fleet_vehicle_model_brand_user,Vehicle Rental: users read vehicle model brand,fleet.model_fleet_vehicle_model_brand,group_user,1,0,0,0
+access_rental_fleet_vehicle_model_category_user,Vehicle Rental: users read vehicle model category,fleet.model_fleet_vehicle_model_category,group_user,1,0,0,0
+access_rental_fleet_vehicle_state_user,Vehicle Rental: users read vehicle state,fleet.model_fleet_vehicle_state,group_user,1,0,0,0
+access_rental_fleet_vehicle_tag_user,Vehicle Rental: users read vehicle tag,fleet.model_fleet_vehicle_tag,group_user,1,0,0,0
+access_rental_fleet_vehicle_odometer_user,Vehicle Rental: users read vehicle odometer,fleet.model_fleet_vehicle_odometer,group_user,1,0,0,0

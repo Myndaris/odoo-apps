@@ -1,0 +1,191 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="quiz_view_form" model="ir.ui.view">
+        <field name="name">myndaris.quiz.view.form</field>
+        <field name="model">myndaris.quiz</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="website_publish_button" type="object" string="Publish" class="btn-primary"
+                            invisible="is_published or not id"/>
+                    <button name="open_website_url" type="object" string="Try It" invisible="not id"/>
+                    <button name="action_reset_stats" type="object" string="Reset Statistics" invisible="not start_count"
+                            confirm="All the totals of this quiz will be deleted. This cannot be undone."/>
+                </header>
+                <div class="alert alert-warning mb-0" role="alert" invisible="not setup_warning">
+                    <field name="setup_warning" class="mb-0"/>
+                </div>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_visits" type="object" class="oe_stat_button" icon="fa-play" invisible="not id">
+                            <field name="start_count" widget="statinfo" string="Started"/>
+                        </button>
+                        <button name="action_view_visits" type="object" class="oe_stat_button" icon="fa-flag-checkered" invisible="not id">
+                            <field name="finish_count" widget="statinfo" string="Finished"/>
+                        </button>
+                        <field name="website_url" invisible="1"/>
+                        <field name="is_published" widget="website_redirect_button" invisible="not id"/>
+                    </div>
+                    <field name="image" widget="image" class="oe_avatar" options="{'size': [128, 128], 'img_class': 'rounded'}"/>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" placeholder="e.g. Which plant suits you?"/></h1>
+                        <field name="description" placeholder="e.g. Answer four questions and find the plants that will live well in your home."/>
+                    </div>
+                    <notebook>
+                        <page string="Questions" name="questions">
+                            <field name="question_ids">
+                                <list>
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="name"/>
+                                    <field name="answer_summary" string="Answers"/>
+                                    <field name="multiple" optional="hide"/>
+                                </list>
+                                <form>
+                                    <group>
+                                        <field name="quiz_id" invisible="1"/>
+                                        <field name="name" placeholder="e.g. How much light does the room get?"/>
+                                        <field name="description" placeholder="e.g. Think of the place where you would put the plant."/>
+                                        <field name="multiple"/>
+                                    </group>
+                                    <separator string="Answers"/>
+                                    <field name="answer_ids">
+                                        <list>
+                                            <field name="sequence" widget="handle"/>
+                                            <field name="image_512" widget="image" string="Picture" options="{'size': [40, 40], 'img_class': 'rounded'}" width="70px"/>
+                                            <field name="name"/>
+                                            <field name="rule_summary"/>
+                                            <field name="next_step" optional="show"/>
+                                            <field name="next_question_id" optional="hide"/>
+                                            <field name="chosen_count" optional="show" width="100px"/>
+                                        </list>
+                                        <form>
+                                            <field name="question_id" invisible="1"/>
+                                            <field name="quiz_id" invisible="1"/>
+                                            <field name="rule_summary" invisible="1"/>
+                                            <group>
+                                                <group>
+                                                    <field name="name" placeholder="e.g. Plenty of sun"/>
+                                                    <field name="reason" placeholder="e.g. It loves the sun"/>
+                                                    <field name="next_step"/>
+                                                    <field name="next_question_id" options="{'no_create': True, 'no_open': True}"
+                                                           invisible="next_step != 'jump'" required="next_step == 'jump'"/>
+                                                </group>
+                                                <group>
+                                                    <field name="image" widget="image" options="{'size': [128, 128], 'img_class': 'rounded'}"/>
+                                                </group>
+                                            </group>
+                                            <separator string="What it recommends"/>
+                                            <p class="text-muted">
+                                                In each line, choose products, shop categories or product tags. The products with the most points at the end are recommended, and those that an answer leaves out never are.
+                                            </p>
+                                            <field name="rule_ids">
+                                                <list editable="bottom">
+                                                    <field name="effect" width="130px"/>
+                                                    <field name="points" invisible="effect == 'exclude'" width="70px"/>
+                                                    <field name="product_ids" widget="many2many_tags" options="{'no_create': True}"/>
+                                                    <field name="category_ids" widget="many2many_tags" options="{'no_create': True}"/>
+                                                    <field name="tag_ids" widget="many2many_tags" options="{'no_create': True}"/>
+                                                </list>
+                                            </field>
+                                        </form>
+                                    </field>
+                                </form>
+                            </field>
+                            <p class="text-muted" invisible="question_ids">
+                                Three to six short questions work best. Every answer can have a picture and recommend products, shop categories or product tags.
+                            </p>
+                        </page>
+                        <page string="Result" name="result">
+                            <group>
+                                <group string="Recommended products" name="products">
+                                    <field name="max_products"/>
+                                    <field name="show_reasons"/>
+                                    <field name="show_price"/>
+                                    <field name="show_cart"/>
+                                    <field name="show_share"/>
+                                </group>
+                                <group string="Texts" name="texts">
+                                    <field name="result_title" placeholder="Our recommendation for you"/>
+                                    <field name="result_text" placeholder="Optional text above the products"/>
+                                </group>
+                                <group string="If nothing matches" name="fallback">
+                                    <field name="fallback_product_ids" widget="many2many_tags" options="{'no_create': True}" placeholder="e.g. Your best sellers"/>
+                                    <field name="fallback_text" placeholder="Leave it empty to use our text"/>
+                                </group>
+                                <group string="Where it is shown" name="publication" groups="website.group_multi_website">
+                                    <field name="website_id" options="{'no_create': True}" placeholder="All websites"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="Statistics" name="statistics" invisible="not id">
+                            <group>
+                                <group>
+                                    <field name="start_count"/>
+                                    <field name="finish_count"/>
+                                    <field name="finish_rate" widget="percentage"/>
+                                </group>
+                            </group>
+                            <button name="action_view_products" type="object" string="Most recommended products" class="btn-secondary me-2" icon="fa-trophy"/>
+                            <button name="action_view_answers" type="object" string="Answers" class="btn-secondary me-2" icon="fa-check-square-o"/>
+                            <button name="action_view_visits" type="object" string="Visits by day" class="btn-secondary" icon="fa-line-chart"/>
+                            <p class="text-muted mt-3">
+                                Only daily totals are kept: nothing about the visitors, nor which answers were chosen together. The answers are counted when the quiz is finished. Your own tests, known robots and a browser that repeats the quiz more than ten times in a day do not count.
+                            </p>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="quiz_view_list" model="ir.ui.view">
+        <field name="name">myndaris.quiz.view.list</field>
+        <field name="model">myndaris.quiz</field>
+        <field name="arch" type="xml">
+            <list>
+                <header>
+                    <button name="action_create_example" type="object" string="Create an Example" display="always"/>
+                </header>
+                <field name="name"/>
+                <field name="start_count"/>
+                <field name="finish_count"/>
+                <field name="finish_rate" widget="percentage"/>
+                <field name="website_id" groups="website.group_multi_website" optional="show"/>
+                <field name="is_published" widget="boolean_toggle" string="Published"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="quiz_view_search" model="ir.ui.view">
+        <field name="name">myndaris.quiz.view.search</field>
+        <field name="model">myndaris.quiz</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="question_ids" string="Questions"/>
+                <filter name="published" string="Published" domain="[('is_published', '=', True)]"/>
+                <filter name="unpublished" string="Not published" domain="[('is_published', '=', False)]"/>
+                <group>
+                    <filter name="group_website" string="Website" context="{'group_by': 'website_id'}" groups="website.group_multi_website"/>
+                    <filter name="group_published" string="Published" context="{'group_by': 'is_published'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="quiz_action" model="ir.actions.act_window">
+        <field name="name">Product Quizzes</field>
+        <field name="res_model">myndaris.quiz</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Create your first product quiz</p>
+            <p>Write a few questions and say which products suit each answer. Your visitors will get the products with the most points. To see how it works, press "Create an Example": it uses the products of your shop.</p>
+        </field>
+    </record>
+
+    <menuitem id="quiz_menu" name="Product Quizzes" action="quiz_action" parent="website.menu_content" sequence="65"
+              groups="website.group_website_restricted_editor"/>
+
+</odoo>

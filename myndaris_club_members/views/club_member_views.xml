@@ -1,0 +1,313 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_club_member_form" model="ir.ui.view">
+        <field name="name">myndaris.club.member.form</field>
+        <field name="model">myndaris.club.member</field>
+        <field name="arch" type="xml">
+            <form string="Member" duplicate="0">
+                <header>
+                    <button name="action_charge" type="object" string="Charge the Fee" class="btn-primary" invisible="not id or state not in ('renew', 'trial')"/>
+                    <button name="action_send_card" type="object" string="Send Card" class="btn-secondary" invisible="not id or state == 'left'"
+                            confirm="The member, or the guardian if they are under 18, will receive an email with the card."/>
+                    <button name="action_print_card" type="object" string="Print Card" class="btn-secondary" invisible="not id or state == 'left'"/>
+                    <button name="action_leave" type="object" string="Leaves the Club" class="btn-secondary" invisible="not id or left_date"/>
+                    <button name="action_rejoin" type="object" string="Joins Again" class="btn-primary" invisible="state != 'left' or is_anonymized"
+                            confirm="This person will be a member again from today. The card will say since when they joined the first time."/>
+                    <button name="action_undo_leave" type="object" string="Undo the Leaving" class="btn-secondary" invisible="not left_date or is_anonymized"
+                            confirm="Use it if it was a mistake or they have changed their mind: everything stays as if they had never left. The fees that were cancelled stay cancelled."/>
+                    <button name="action_delete_personal_data" type="object" string="Delete Personal Data" class="btn-secondary" groups="myndaris_club_members.group_club_manager"
+                            invisible="state != 'left' or is_anonymized"
+                            confirm="The name, the contact details, the messages, the files and the notes of this former member will be deleted. The contact is deleted too, unless invoices or other documents use it. This cannot be undone."
+                            confirm-label="Delete" confirm-title="Delete the personal data?"/>
+                    <field name="state" widget="statusbar" statusbar_visible="pending,active"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_open_fees" type="object" class="oe_stat_button" icon="fa-money" invisible="not fee_count">
+                            <field name="fee_count" widget="statinfo" string="Fees"/>
+                        </button>
+                        <button name="action_open_card" type="object" class="oe_stat_button" icon="fa-id-card-o" invisible="not card_url or state == 'left'">
+                            <div class="o_stat_info"><span class="o_stat_text">Card on the</span><span class="o_stat_text">phone</span></div>
+                        </button>
+                        <button name="action_open_contact" type="object" class="oe_stat_button" icon="fa-user-o" invisible="not id or not partner_id">
+                            <div class="o_stat_info"><span class="o_stat_text">Contact</span></div>
+                        </button>
+                    </div>
+                    <widget name="web_ribbon" title="Left" bg_color="text-bg-danger" invisible="state != 'left'"/>
+                    <field name="avatar_128" invisible="1"/>
+                    <field name="is_anonymized" invisible="1"/>
+                    <field name="is_minor" invisible="1"/>
+                    <field name="company_id" invisible="1"/>
+                    <field name="image_1920" widget="image" class="oe_avatar" options="{'preview_image': 'avatar_128', 'size': [90, 90]}" invisible="not partner_id"/>
+                    <div class="oe_title">
+                        <label for="partner_id" string="Member" invisible="is_anonymized"/>
+                        <h1>
+                            <field name="partner_id" placeholder="e.g. Olivia Bennett" required="not is_anonymized" invisible="is_anonymized" readonly="id"
+                                   context="{'default_is_company': False}" options="{'no_open': True}" class="text-break"/>
+                            <field name="name" readonly="1" invisible="not is_anonymized"/>
+                        </h1>
+                    </div>
+                    <div class="alert alert-warning" role="alert" invisible="not is_minor or guardian_id or is_anonymized">
+                        This member is under 18. Write down who their parent or guardian is.
+                    </div>
+                    <group>
+                        <group string="Membership">
+                            <field name="number" placeholder="Automatic"/>
+                            <field name="type_id" options="{'no_create': True}"/>
+                            <field name="family_id" invisible="is_anonymized"/>
+                            <field name="join_date"/>
+                            <field name="first_join_date" invisible="not first_join_date"/>
+                            <field name="trial_end" invisible="not trial_end"/>
+                            <field name="valid_until" invisible="not valid_until"/>
+                            <field name="left_date" invisible="not left_date" readonly="1"/>
+                            <field name="leave_reason" invisible="not left_date"/>
+                            <field name="company_id" groups="base.group_multi_company" options="{'no_create': True}" readonly="id"/>
+                        </group>
+                        <group string="Contact Details" invisible="is_anonymized">
+                            <field name="email" widget="email"/>
+                            <field name="phone" widget="phone"/>
+                            <label for="birthdate"/>
+                            <div class="d-flex align-items-baseline gap-2">
+                                <field name="birthdate" class="oe_inline w-auto"/>
+                                <span class="text-muted text-nowrap" invisible="not birthdate">(<field name="age" class="oe_inline"/> years old)</span>
+                            </div>
+                            <field name="payer_id"/>
+                            <field name="consent_date" invisible="not consent_date"/>
+                        </group>
+                        <group string="Parent or Guardian" invisible="is_anonymized or (not is_minor and not guardian_id)">
+                            <field name="guardian_id" context="{'default_is_company': False}"/>
+                            <field name="guardian_phone" widget="phone" invisible="not guardian_id"/>
+                            <field name="guardian_email" widget="email" invisible="not guardian_id"/>
+                        </group>
+                        <group string="Card" invisible="not card_url or state == 'left'">
+                            <field name="card_url" widget="CopyClipboardChar" string="Private link" help="Whoever has this link sees the card. You can send it by any means."/>
+                            <div colspan="2">
+                                <button name="action_new_card" type="object" string="Lost card: make a new one" class="btn-link px-0" icon="fa-refresh"
+                                        confirm="The previous QR code and link will stop working. Send or print the new card afterwards."/>
+                            </div>
+                        </group>
+                    </group>
+                    <notebook invisible="is_anonymized and not fee_count">
+                        <page string="Fees" name="fees">
+                            <field name="fee_ids" readonly="1">
+                                <list decoration-danger="is_overdue" decoration-muted="state == 'cancel'">
+                                    <field name="date_start"/>
+                                    <field name="date_end"/>
+                                    <field name="type_id"/>
+                                    <field name="currency_id" column_invisible="1"/>
+                                    <field name="is_overdue" column_invisible="1"/>
+                                    <field name="total"/>
+                                    <field name="date_due"/>
+                                    <field name="state" widget="badge" decoration-success="state == 'paid'" decoration-warning="state in ('to_invoice', 'draft')" decoration-info="state == 'open'"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Internal Notes" name="notes" invisible="is_anonymized">
+                            <field name="notes" placeholder="Only the staff of the club can read these notes"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_club_member_list" model="ir.ui.view">
+        <field name="name">myndaris.club.member.list</field>
+        <field name="model">myndaris.club.member</field>
+        <field name="arch" type="xml">
+            <list sample="1" decoration-muted="state == 'left'">
+                <header>
+                    <button name="action_charge" type="object" string="Charge the Fee"/>
+                    <button name="action_send_card" type="object" string="Send Card" confirm="The selected members will receive an email with their card."/>
+                    <button name="action_print_card" type="object" string="Print Cards"/>
+                </header>
+                <field name="number"/>
+                <field name="name"/>
+                <field name="type_id"/>
+                <field name="family_id" optional="show"/>
+                <field name="state" widget="badge" decoration-success="state == 'active'" decoration-info="state == 'trial'" decoration-warning="state in ('pending', 'renew')" decoration-danger="state == 'unpaid'"/>
+                <field name="valid_until" optional="show"/>
+                <field name="email" optional="show"/>
+                <field name="phone" optional="show"/>
+                <field name="join_date" optional="hide"/>
+                <field name="guardian_id" optional="hide"/>
+                <field name="payer_id" optional="hide"/>
+                <field name="left_date" optional="hide"/>
+                <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+                <field name="activity_ids" widget="list_activity" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_club_member_kanban" model="ir.ui.view">
+        <field name="name">myndaris.club.member.kanban</field>
+        <field name="model">myndaris.club.member</field>
+        <field name="arch" type="xml">
+            <kanban sample="1">
+                <field name="type_color"/>
+                <templates>
+                    <t t-name="card" class="flex-row">
+                        <aside class="o_kanban_aside_full">
+                            <field name="avatar_128" widget="image" options="{'img_class': 'object-fit-cover w-100 h-100'}" alt="Photo"/>
+                        </aside>
+                        <main class="ps-2 pb-1">
+                            <div class="d-flex justify-content-between">
+                                <field name="name" class="fw-bold fs-5"/>
+                                <span class="text-muted">#<field name="number"/></span>
+                            </div>
+                            <div>
+                                <span class="d-inline-block rounded-circle me-1" t-attf-style="width: 10px; height: 10px; background: {{record.type_color.raw_value}};"/>
+                                <field name="type_id"/><t t-if="record.family_id.raw_value"> · <field name="family_id"/></t>
+                            </div>
+                            <footer class="mt-auto pt-1">
+                                <span class="small text-muted" invisible="not valid_until">Until <field name="valid_until"/></span>
+                                <field name="state" widget="badge" class="ms-auto" decoration-success="state == 'active'" decoration-info="state == 'trial'" decoration-warning="state in ('pending', 'renew')" decoration-danger="state == 'unpaid'" decoration-muted="state == 'left'"/>
+                            </footer>
+                        </main>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="view_club_member_search" model="ir.ui.view">
+        <field name="name">myndaris.club.member.search</field>
+        <field name="model">myndaris.club.member</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name" string="Member" filter_domain="['|', '|', ('name', 'ilike', self), ('number', 'ilike', self), ('email', 'ilike', self)]"/>
+                <field name="family_id"/>
+                <field name="type_id"/>
+                <field name="guardian_id"/>
+                <filter name="current" string="Current Members" domain="[('state', '!=', 'left')]"/>
+                <separator/>
+                <filter name="active" string="Up to Date" domain="[('state', 'in', ('active', 'trial'))]"/>
+                <filter name="pending" string="Payment Pending" domain="[('state', '=', 'pending')]"/>
+                <filter name="unpaid" string="Unpaid" domain="[('state', '=', 'unpaid')]"/>
+                <filter name="renew" string="No Current Fee" domain="[('state', '=', 'renew')]"/>
+                <separator/>
+                <filter name="to_delete" string="Left over a Year Ago" domain="[('is_anonymized', '=', False), ('state', '=', 'left'), ('left_date', '&lt;', (context_today() - relativedelta(years=1)).strftime('%Y-%m-%d'))]"/>
+                <separator/>
+                <filter name="filter_join_date" string="Joined on" date="join_date"/>
+                <group>
+                    <filter name="group_state" string="Status" context="{'group_by': 'state'}"/>
+                    <filter name="group_type" string="Membership Type" context="{'group_by': 'type_id'}"/>
+                    <filter name="group_family" string="Family or Group" context="{'group_by': 'family_id'}"/>
+                    <filter name="group_join_date" string="Joined on" context="{'group_by': 'join_date:year'}"/>
+                </group>
+                <searchpanel>
+                    <field name="state" icon="fa-check-circle" enable_counters="1"/>
+                    <field name="type_id" icon="fa-id-card-o" enable_counters="1"/>
+                </searchpanel>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_club_member_graph" model="ir.ui.view">
+        <field name="name">myndaris.club.member.graph</field>
+        <field name="model">myndaris.club.member</field>
+        <field name="arch" type="xml">
+            <graph string="Members by Type" type="bar" sample="1">
+                <field name="type_id"/>
+                <field name="state"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="view_club_member_pivot" model="ir.ui.view">
+        <field name="name">myndaris.club.member.pivot</field>
+        <field name="model">myndaris.club.member</field>
+        <field name="arch" type="xml">
+            <pivot string="Members by Type" sample="1">
+                <field name="type_id" type="row"/>
+                <field name="state" type="col"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="view_club_member_activity" model="ir.ui.view">
+        <field name="name">myndaris.club.member.activity</field>
+        <field name="model">myndaris.club.member</field>
+        <field name="arch" type="xml">
+            <activity string="Members">
+                <field name="avatar_128"/>
+                <templates>
+                    <div t-name="activity-box">
+                        <field name="name" display="full"/>
+                        <field name="type_id" display="full" muted="1"/>
+                    </div>
+                </templates>
+            </activity>
+        </field>
+    </record>
+
+    <record id="action_club_member" model="ir.actions.act_window">
+        <field name="name">Members</field>
+        <field name="res_model">myndaris.club.member</field>
+        <field name="path">club-members</field>
+        <field name="view_mode">kanban,list,form,activity</field>
+        <field name="context">{'search_default_current': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Create your first member</p>
+            <p>Or import the list that you already have from a spreadsheet, with one row per member: name, email, phone, membership type, number and date.</p>
+        </field>
+    </record>
+
+    <record id="action_club_member_report" model="ir.actions.act_window">
+        <field name="name">Members by Type</field>
+        <field name="res_model">myndaris.club.member</field>
+        <field name="view_mode">graph,pivot</field>
+        <field name="context">{'search_default_current': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">There are no members yet</p>
+            <p>Here you will see how many members there are of each type and with each status.</p>
+        </field>
+    </record>
+
+    <record id="action_server_club_member_leave" model="ir.actions.server">
+        <field name="name">Leave the Club</field>
+        <field name="model_id" ref="model_myndaris_club_member"/>
+        <field name="binding_model_id" ref="model_myndaris_club_member"/>
+        <field name="binding_view_types">list</field>
+        <field name="state">code</field>
+        <field name="code">action = records.action_leave()</field>
+    </record>
+
+    <record id="view_club_member_former_list" model="ir.ui.view">
+        <field name="name">myndaris.club.member.former.list</field>
+        <field name="model">myndaris.club.member</field>
+        <field name="priority">99</field>
+        <field name="arch" type="xml">
+            <list create="0" decoration-muted="is_anonymized" default_order="left_date desc">
+                <header>
+                    <button name="action_rejoin" type="object" string="Join Again" confirm="The selected people will be members again from today."/>
+                    <button name="action_delete_personal_data" type="object" string="Delete Personal Data" groups="myndaris_club_members.group_club_manager"
+                            confirm="The names, the contact details, the messages, the files and the notes of the selected former members will be deleted. Their contacts are deleted too, unless invoices or other documents use them. This cannot be undone."/>
+                </header>
+                <field name="number"/>
+                <field name="name"/>
+                <field name="type_id"/>
+                <field name="join_date"/>
+                <field name="left_date" width="110px"/>
+                <field name="leave_reason"/>
+                <field name="is_anonymized" string="Data Deleted"/>
+                <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_club_member_former" model="ir.actions.act_window">
+        <field name="name">Former Members</field>
+        <field name="res_model">myndaris.club.member</field>
+        <field name="view_mode">list,form</field>
+        <field name="view_ids" eval="[(5, 0, 0), (0, 0, {'view_mode': 'list', 'view_id': ref('view_club_member_former_list')}), (0, 0, {'view_mode': 'form', 'view_id': ref('view_club_member_form')})]"/>
+        <field name="domain">[('state', '=', 'left')]</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Nobody has left the club</p>
+            <p>Here you can bring somebody back, or delete the personal data that the club no longer needs.</p>
+        </field>
+    </record>
+
+</odoo>

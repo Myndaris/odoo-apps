@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- A complete and light page: it does not load the header, footer, styles or scripts of the website. -->
+    <template id="embed_page" name="Product Embed">&lt;!DOCTYPE html&gt;
+<html t-att-lang="html_lang" t-att-dir="html_dir">
+    <head>
+        <meta charset="utf-8"/>
+        <meta name="viewport" content="width=device-width, initial-scale=1"/>
+        <meta name="robots" content="noindex, nofollow"/>
+        <title t-out="shop_name"/>
+        <t t-call-assets="myndaris_product_embed.assets_card" defer_load="True"/>
+    </head>
+    <body class="o_mpe_page" t-att-style="css_variables">
+        <t t-call="myndaris_product_embed.embed_content"/>
+    </body>
+</html>
+    </template>
+
+    <!-- Apart from the page: Odoo does not translate the templates that begin with the DOCTYPE. -->
+    <template id="embed_content" name="Product Embed: content">
+        <main t-attf-class="o_mpe o_mpe_layout_#{embed.layout}" t-attf-style="--o-mpe-count: #{len(cards) or 1};">
+            <ul t-if="cards" class="o_mpe_cards" role="list">
+                <li t-foreach="cards" t-as="card" class="o_mpe_card">
+                    <div class="o_mpe_photo">
+                        <img t-if="card['image_url']" t-att-src="card['image_url']" alt="" width="512" height="512"/>
+                        <svg t-else="" viewBox="0 0 24 24" width="48" height="48" aria-hidden="true">
+                            <path d="M4 7.5 12 3l8 4.5v9L12 21l-8-4.5zM4 7.5l8 4.5 8-4.5M12 12v9" fill="none"
+                                  stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <div class="o_mpe_details">
+                        <h2 class="o_mpe_name" t-out="card['name']"/>
+                        <p t-if="card.get('price')" class="o_mpe_price">
+                            <t t-if="card['old_price']">
+                                <span class="o_mpe_hidden">Price before the reduction:</span>
+                                <del t-out="card['old_price']"/>
+                                <span class="o_mpe_hidden">Current price:</span>
+                            </t>
+                            <strong t-out="card['price']"/>
+                        </p>
+                        <p t-elif="card.get('price_note')" class="o_mpe_price_note" t-out="card['price_note']"/>
+                        <p t-if="card.get('stock_state')" t-attf-class="o_mpe_stock o_mpe_stock_#{card['stock_state']}"
+                           t-out="card['stock_text']"/>
+                        <a class="o_mpe_button" t-att-href="card['url']" target="_blank" rel="nofollow noopener">
+                            <t t-if="embed.button_text" t-out="embed.button_text"/>
+                            <t t-else="">View product</t>
+                            <span class="o_mpe_hidden">
+                                <t t-out="card['name']"/> (opens in a new tab)
+                            </span>
+                        </a>
+                    </div>
+                </li>
+            </ul>
+            <p t-elif="is_preview" class="o_mpe_empty">Choose a published product to see here how it looks.</p>
+            <p t-else="" class="o_mpe_empty">
+                This product is not available right now.
+                <a t-att-href="shop_url" target="_blank" rel="nofollow noopener">Visit the shop</a>
+            </p>
+            <footer t-if="cards and (embed.show_shop_name or embed.show_credit)" class="o_mpe_footer">
+                <span t-if="embed.show_shop_name">Sold by <strong t-out="shop_name"/></span>
+                <a t-if="embed.show_credit" href="https://myndaris.com/" target="_blank" rel="nofollow noopener"
+                   t-translation="off">Powered by Myndaris</a>
+            </footer>
+        </main>
+    </template>
+
+</odoo>

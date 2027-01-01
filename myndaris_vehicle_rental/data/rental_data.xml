@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+
+    <record id="rental_location_office" model="myndaris.rental.location">
+        <field name="name">Main office</field>
+    </record>
+
+    <!-- Example prices: each business writes its own -->
+    <record id="rental_rate_small_car" model="myndaris.rental.rate">
+        <field name="name">Small car</field>
+        <field name="sequence">10</field>
+        <field name="price_day">32</field>
+        <field name="price_week">195</field>
+        <field name="km_day">250</field>
+        <field name="price_km">0.12</field>
+        <field name="price_fuel">8</field>
+        <field name="price_late_hour">10</field>
+        <field name="deposit">300</field>
+        <field name="min_age">21</field>
+        <field name="min_licence_years">1</field>
+    </record>
+    <record id="rental_rate_family_car" model="myndaris.rental.rate">
+        <field name="name">Family car</field>
+        <field name="sequence">20</field>
+        <field name="price_day">48</field>
+        <field name="price_week">290</field>
+        <field name="km_day">250</field>
+        <field name="price_km">0.15</field>
+        <field name="price_fuel">9</field>
+        <field name="price_late_hour">12</field>
+        <field name="deposit">500</field>
+        <field name="min_age">21</field>
+        <field name="min_licence_years">2</field>
+    </record>
+    <record id="rental_rate_suv" model="myndaris.rental.rate">
+        <field name="name">SUV</field>
+        <field name="sequence">30</field>
+        <field name="price_day">65</field>
+        <field name="price_week">395</field>
+        <field name="km_day">250</field>
+        <field name="price_km">0.20</field>
+        <field name="price_fuel">10</field>
+        <field name="price_late_hour">15</field>
+        <field name="deposit">700</field>
+        <field name="min_age">23</field>
+        <field name="min_licence_years">2</field>
+    </record>
+    <record id="rental_rate_van" model="myndaris.rental.rate">
+        <field name="name">Van</field>
+        <field name="sequence">40</field>
+        <field name="price_day">70</field>
+        <field name="price_week">420</field>
+        <field name="km_day">200</field>
+        <field name="price_km">0.20</field>
+        <field name="price_fuel">11</field>
+        <field name="price_late_hour">15</field>
+        <field name="deposit">600</field>
+        <field name="min_age">23</field>
+        <field name="min_licence_years">2</field>
+    </record>
+    <record id="rental_rate_motorbike" model="myndaris.rental.rate">
+        <field name="name">Motorbike</field>
+        <field name="sequence">50</field>
+        <field name="price_day">40</field>
+        <field name="price_week">240</field>
+        <field name="km_day">200</field>
+        <field name="price_km">0.12</field>
+        <field name="price_fuel">3</field>
+        <field name="price_late_hour">10</field>
+        <field name="deposit">500</field>
+        <field name="min_age">21</field>
+        <field name="min_licence_years">2</field>
+    </record>
+    <record id="rental_rate_motorhome" model="myndaris.rental.rate">
+        <field name="name">Motorhome</field>
+        <field name="sequence">60</field>
+        <field name="price_day">110</field>
+        <field name="price_week">690</field>
+        <field name="km_day">250</field>
+        <field name="price_km">0.25</field>
+        <field name="price_fuel">12</field>
+        <field name="price_late_hour">20</field>
+        <field name="deposit">1000</field>
+        <field name="min_age">25</field>
+        <field name="min_licence_years">3</field>
+    </record>
+
+    <!-- They do not change any price until someone writes a percentage -->
+    <record id="rental_season_summer" model="myndaris.rental.season">
+        <field name="name">Summer</field>
+        <field name="date_from">2026-07-01</field>
+        <field name="date_to">2026-08-31</field>
+        <field name="percentage">0</field>
+    </record>
+    <record id="rental_season_christmas" model="myndaris.rental.season">
+        <field name="name">Christmas</field>
+        <field name="date_from">2026-12-20</field>
+        <field name="date_to">2027-01-07</field>
+        <field name="percentage">0</field>
+    </record>
+
+    <record id="rental_extra_driver" model="myndaris.rental.extra">
+        <field name="name">Additional driver</field>
+        <field name="sequence">10</field>
+        <field name="price">5</field>
+        <field name="charge_by">day</field>
+        <field name="max_days">10</field>
+    </record>
+    <record id="rental_extra_child_seat" model="myndaris.rental.extra">
+        <field name="name">Child seat</field>
+        <field name="sequence">20</field>
+        <field name="price">6</field>
+        <field name="charge_by">day</field>
+        <field name="max_days">10</field>
+    </record>
+    <record id="rental_extra_booster" model="myndaris.rental.extra">
+        <field name="name">Booster cushion</field>
+        <field name="sequence">30</field>
+        <field name="price">3</field>
+        <field name="charge_by">day</field>
+        <field name="max_days">10</field>
+    </record>
+    <record id="rental_extra_gps" model="myndaris.rental.extra">
+        <field name="name">GPS navigator</field>
+        <field name="sequence">40</field>
+        <field name="price">5</field>
+        <field name="charge_by">day</field>
+    </record>
+    <record id="rental_extra_chains" model="myndaris.rental.extra">
+        <field name="name">Snow chains</field>
+        <field name="sequence">50</field>
+        <field name="price">20</field>
+        <field name="charge_by">rental</field>
+    </record>
+    <record id="rental_extra_rack" model="myndaris.rental.extra">
+        <field name="name">Roof rack</field>
+        <field name="sequence">60</field>
+        <field name="price">25</field>
+        <field name="charge_by">rental</field>
+    </record>
+    <record id="rental_extra_cover" model="myndaris.rental.extra">
+        <field name="name">Reduced excess cover</field>
+        <field name="sequence">70</field>
+        <field name="price">12</field>
+        <field name="charge_by">day</field>
+    </record>
+    <record id="rental_extra_delivery" model="myndaris.rental.extra">
+        <field name="name">Delivery to another address</field>
+        <field name="sequence">80</field>
+        <field name="price">30</field>
+        <field name="charge_by">rental</field>
+    </record>
+
+</odoo>

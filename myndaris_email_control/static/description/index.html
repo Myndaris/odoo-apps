@@ -1,0 +1,51 @@
+<section style="max-width: 880px; margin: 0 auto; padding: 32px 16px; font-family: Arial, Helvetica, sans-serif; color: #2b2b2b; line-height: 1.6;">
+    <img src="banner.png" alt="Automatic Email Control for Odoo: see and stop the emails Odoo sends on its own" style="display: block; width: 100%; height: auto; margin: 0 0 24px 0;"/>
+    <h1 style="font-size: 30px; margin: 0 0 8px 0;">Automatic Email Control for Odoo</h1>
+    <p style="font-size: 17px; margin: 0 0 24px 0;">See in one list the emails that Odoo sends on its own to your customers and colleagues, and switch off the ones you do not want.</p>
+
+    <h2 style="font-size: 22px; margin: 24px 0 8px 0;">What it does</h2>
+    <ul style="padding-left: 20px;">
+        <li>Lists the automatic emails of your installed apps in plain words: order confirmation, delivery confirmation, abandoned cart, meeting reminders, emails of the stages of a task, "You have been assigned", activities, messages to followers, digests and many more.</li>
+        <li>Says who receives each email and when it is sent, and gives it a switch. With several companies, each one has its own switches and its own pause.</li>
+        <li>Shows a preview and sends you a test, filled with a real document, when the email has a template.</li>
+        <li>Pauses every automatic email to customers until the date you choose, for example while you import data or test a new version. A warning stays in the top bar and the pause ends by itself.</li>
+        <li>Keeps a list of what was stopped, with the date, the document and the kind of email. The content and the attachments are never kept, the addresses are deleted within a day, and old lines are deleted after the days you choose.</li>
+        <li>Never stops what a person writes, or sends by pressing a button, nor passwords, invitations and security codes.</li>
+    </ul>
+
+    <!-- screenshots -->
+    <h2 style="font-size: 22px; margin: 24px 0 8px 0;">Screenshots</h2>
+    <p style="margin: 16px 0 6px 0;">Every email that Odoo sends on its own, with its switch.</p>
+    <img src="main_screenshot.jpg" alt="Every email that Odoo sends on its own, with its switch" style="display: block; width: 100%; height: auto; border: 1px solid #dddddd;"/>
+    <p style="margin: 16px 0 6px 0;">Pause everything to customers during a migration or a test.</p>
+    <img src="screenshot_2.jpg" alt="Pause everything to customers during a migration or a test" style="display: block; width: 100%; height: auto; border: 1px solid #dddddd;"/>
+    <p style="margin: 16px 0 6px 0;">Read each email before deciding.</p>
+    <img src="screenshot_3.jpg" alt="Read each email before deciding" style="display: block; width: 100%; height: auto; border: 1px solid #dddddd;"/>
+    <p style="margin: 16px 0 6px 0;">A warning is always visible while the pause lasts.</p>
+    <img src="screenshot_4.jpg" alt="A warning is always visible while the pause lasts" style="display: block; width: 100%; height: auto; border: 1px solid #dddddd;"/>
+    <p style="margin: 16px 0 6px 0;">What was stopped, when and in which document.</p>
+    <img src="screenshot_5.jpg" alt="What was stopped, when and in which document" style="display: block; width: 100%; height: auto; border: 1px solid #dddddd;"/>
+    <!-- /screenshots -->
+
+    <h2 style="font-size: 22px; margin: 24px 0 8px 0;">How to configure it</h2>
+    <ol style="padding-left: 20px;">
+        <li>Install the module and go to <strong>Settings &gt; Automatic Emails &gt; Control Panel</strong>. After the installation everything is sent as before.</li>
+        <li>Look for an email by its name or by its app and switch it off. It can be switched on again at any time.</li>
+        <li>To stop everything for some time, press <strong>Pause Emails to Customers</strong> and choose the date.</li>
+        <li>See what did not go out in <strong>Settings &gt; Automatic Emails &gt; Stopped Emails</strong>. The days it is kept are in the general settings, 90 by default.</li>
+    </ol>
+    <p>Only administrators with access to the settings can use the panel. When a message of a document is stopped, it stays in the document, marked as cancelled.</p>
+    <p>With several companies, an email follows the switches of the company of its document. A document without a company, such as a meeting, follows the main company of the person in charge of it, and an email without a document, such as the digest, follows the company of the colleague who receives it.</p>
+
+    <h2 style="font-size: 22px; margin: 24px 0 8px 0;">What it does not do</h2>
+    <ul style="padding-left: 20px;">
+        <li>It does not send later what was stopped: those emails are cancelled.</li>
+        <li>It does not stop emails that were already waiting to go out before a pause. The pause window tells you how many there are and lets you see them.</li>
+        <li>It does not stop SMS, WhatsApp messages, letters, Email Marketing campaigns or notifications inside Odoo.</li>
+        <li>Apps of other companies get a line for each of their templates. If they write emails without a template, those have no switch, but the pause stops the ones to customers. An app that talks to the mail server without using the email queue of Odoo cannot be stopped.</li>
+        <li>If an app writes a message in the name of a person or uses the email composer, it counts as written by a person and it is sent, also during a pause.</li>
+        <li>It does not replace the settings of each app: an email that is off in its own app is still listed here, and it is not sent.</li>
+    </ul>
+
+    <p style="margin-top: 32px; font-size: 14px; color: #555555;">Free module under the LGPL-3 license, made by Myndaris.</p>
+</section>

@@ -1,0 +1,6 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_quiz_editor,myndaris.quiz editor,model_myndaris_quiz,website.group_website_restricted_editor,1,1,1,1
+access_quiz_question_editor,myndaris.quiz.question editor,model_myndaris_quiz_question,website.group_website_restricted_editor,1,1,1,1
+access_quiz_answer_editor,myndaris.quiz.answer editor,model_myndaris_quiz_answer,website.group_website_restricted_editor,1,1,1,1
+access_quiz_rule_editor,myndaris.quiz.rule editor,model_myndaris_quiz_rule,website.group_website_restricted_editor,1,1,1,1
+access_quiz_stat_editor,myndaris.quiz.stat editor,model_myndaris_quiz_stat,website.group_website_restricted_editor,1,0,0,1

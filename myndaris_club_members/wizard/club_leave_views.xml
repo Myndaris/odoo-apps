@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_club_leave_form" model="ir.ui.view">
+        <field name="name">myndaris.club.leave.form</field>
+        <field name="model">myndaris.club.leave</field>
+        <field name="arch" type="xml">
+            <form string="Leaves the Club">
+                <group>
+                    <field name="member_ids" widget="many2many_tags" options="{'no_create': True}"/>
+                    <field name="left_date"/>
+                    <field name="leave_reason"/>
+                    <field name="has_fees" invisible="1"/>
+                    <field name="cancel_fees" invisible="not has_fees"/>
+                    <field name="has_open_fees" invisible="1"/>
+                    <field name="stop_reminders" invisible="not has_open_fees"/>
+                </group>
+                <p class="text-muted">The card stops being valid and there are no more fees. The data stays in Former Members until you delete it.</p>
+                <footer>
+                    <button name="action_confirm" type="object" string="Confirm" class="btn-primary" data-hotkey="q"/>
+                    <button string="Discard" class="btn-secondary" special="cancel" data-hotkey="x"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+</odoo>

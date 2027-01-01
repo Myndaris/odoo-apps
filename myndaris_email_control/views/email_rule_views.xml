@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="email_rule_view_search" model="ir.ui.view">
+        <field name="name">myndaris.email.rule.search</field>
+        <field name="model">myndaris.email.rule</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name" string="Email" filter_domain="['|', '|', ('name', 'ilike', self), ('moment', 'ilike', self), ('recipient_info', 'ilike', self)]"/>
+                <field name="app_id"/>
+                <filter name="external" string="To customers" domain="[('audience', 'in', ('external', 'both'))]"/>
+                <filter name="internal" string="To colleagues" domain="[('audience', 'in', ('internal', 'both'))]"/>
+                <separator/>
+                <filter name="off" string="Switched off" domain="[('enabled', '=', False)]"/>
+                <filter name="on" string="Sent" domain="[('enabled', '=', True)]"/>
+                <separator/>
+                <filter name="locked" string="Always sent" domain="[('locked', '=', True)]"/>
+                <group>
+                    <filter name="group_app" string="App" context="{'group_by': 'app_id'}"/>
+                    <filter name="group_audience" string="For" context="{'group_by': 'audience'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="email_rule_view_list" model="ir.ui.view">
+        <field name="name">myndaris.email.rule.list</field>
+        <field name="model">myndaris.email.rule</field>
+        <field name="arch" type="xml">
+            <list js_class="myndaris_email_control_list" class="o_myndaris_email_list" default_group_by="app_id" expand="1" create="0" delete="0" export_xlsx="0" limit="200" decoration-muted="not enabled">
+                <header>
+                    <button name="action_switch_off" type="object" string="Switch Off"/>
+                    <button name="action_switch_on" type="object" string="Switch On"/>
+                </header>
+                <field name="locked" column_invisible="1"/>
+                <field name="preview_template_id" column_invisible="1"/>
+                <field name="enabled" string="Sent" widget="myndaris_email_switch" readonly="locked" width="65px"/>
+                <field name="name" string="Email" class="fw-bold text-wrap" width="215px"/>
+                <field name="audience" widget="badge" decoration-info="audience == 'external'" decoration-warning="audience == 'both'" decoration-muted="audience == 'internal'" optional="show" width="185px"/>
+                <field name="recipient_info" class="text-wrap" optional="show" width="175px"/>
+                <field name="moment" class="text-wrap" optional="show"/>
+                <field name="stopped_count" string="Stopped (30 days)" optional="show" width="135px"/>
+                <button name="action_preview" type="object" string="Preview" icon="fa-eye" invisible="not preview_template_id"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="email_rule_view_kanban" model="ir.ui.view">
+        <field name="name">myndaris.email.rule.kanban</field>
+        <field name="model">myndaris.email.rule</field>
+        <field name="arch" type="xml">
+            <kanban js_class="myndaris_email_control_kanban" class="o_kanban_mobile" create="0" delete="0" limit="200">
+                <field name="locked"/>
+                <templates>
+                    <t t-name="card">
+                        <div class="d-flex align-items-start gap-2">
+                            <div class="flex-grow-1">
+                                <field name="name" class="fw-bold d-block"/>
+                                <field name="app_id" class="text-muted small"/>
+                            </div>
+                            <field name="enabled" widget="myndaris_email_switch" readonly="locked"/>
+                        </div>
+                        <field name="moment" class="d-block mt-1"/>
+                        <footer class="pt-2">
+                            <field name="audience" widget="badge" decoration-info="audience == 'external'" decoration-warning="audience == 'both'" decoration-muted="audience == 'internal'"/>
+                            <div class="badge text-bg-light border ms-1" invisible="not locked">Always sent</div>
+                        </footer>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="email_rule_view_form" model="ir.ui.view">
+        <field name="name">myndaris.email.rule.form</field>
+        <field name="model">myndaris.email.rule</field>
+        <field name="arch" type="xml">
+            <form create="0" delete="0">
+                <header>
+                    <button name="action_send_test" type="object" string="Send Me a Test" class="btn-primary" invisible="not preview_template_id"/>
+                    <button name="action_preview" type="object" string="Preview" invisible="not preview_template_id"/>
+                    <button name="action_open_template" type="object" string="Change the Text" invisible="not preview_template_id"/>
+                </header>
+                <sheet>
+                    <div name="button_box" class="oe_button_box">
+                        <button name="action_view_stopped" type="object" class="oe_stat_button" icon="fa-ban">
+                            <field name="stopped_count" widget="statinfo" string="Stopped (30 days)"/>
+                        </button>
+                    </div>
+                    <div class="oe_title">
+                        <h1><field name="name"/></h1>
+                    </div>
+                    <div class="alert alert-info" role="status" invisible="not locked">
+                        This email is always sent, also during a pause: people need it to enter Odoo, to keep their account safe or as proof of a request.
+                    </div>
+                    <group>
+                        <group>
+                            <field name="locked" invisible="1"/>
+                            <field name="preview_template_id" invisible="1"/>
+                            <field name="enabled" string="Sent" widget="boolean_toggle" invisible="locked"/>
+                            <field name="app_id"/>
+                            <field name="audience"/>
+                            <field name="stopped_company_ids" widget="many2many_tags" groups="base.group_multi_company" invisible="locked" options="{'no_create': True}"/>
+                        </group>
+                        <group>
+                            <field name="recipient_info"/>
+                            <field name="moment"/>
+                        </group>
+                    </group>
+                    <p class="text-muted" invisible="locked">When it is switched off, only the email stops. If it belongs to a message of a document, the message stays there, marked as cancelled, and colleagues who read their notifications inside Odoo still see it.</p>
+                    <p class="text-muted" invisible="preview_template_id">There is no preview because Odoo writes this email each time, without a template.</p>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_email_rule" model="ir.actions.act_window">
+        <field name="name">Automatic Emails</field>
+        <field name="res_model">myndaris.email.rule</field>
+        <field name="view_mode">list,kanban,form</field>
+        <field name="domain">[('available', '=', True)]</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No automatic email matches your search</p>
+            <p>Remove the filters to see every email that your apps send on their own.</p>
+        </field>
+    </record>
+
+    <record id="action_open_panel" model="ir.actions.server">
+        <field name="name">Automatic Emails</field>
+        <field name="model_id" ref="model_myndaris_email_rule"/>
+        <field name="groups_id" eval="[(4, ref('base.group_system'))]"/>
+        <field name="state">code</field>
+        <field name="code">action = model.action_open_panel()</field>
+    </record>
+</odoo>

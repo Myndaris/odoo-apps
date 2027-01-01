@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+
+    <record id="rental_booking_rule_company" model="ir.rule">
+        <field name="name">Vehicle Rental: booking of the companies</field>
+        <field name="model_id" ref="model_myndaris_rental_booking"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+
+    <record id="rental_charge_rule_company" model="ir.rule">
+        <field name="name">Vehicle Rental: charge of the companies</field>
+        <field name="model_id" ref="model_myndaris_rental_charge"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+
+    <record id="rental_damage_rule_company" model="ir.rule">
+        <field name="name">Vehicle Rental: damage of the companies</field>
+        <field name="model_id" ref="model_myndaris_rental_damage"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+
+    <record id="rental_block_rule_company" model="ir.rule">
+        <field name="name">Vehicle Rental: block of the companies</field>
+        <field name="model_id" ref="model_myndaris_rental_block"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+
+    <record id="rental_person_rule_company" model="ir.rule">
+        <field name="name">Vehicle Rental: person of the companies</field>
+        <field name="model_id" ref="model_myndaris_rental_person"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+
+    <record id="rental_communication_rule_company" model="ir.rule">
+        <field name="name">Vehicle Rental: communication of the companies</field>
+        <field name="model_id" ref="model_myndaris_rental_communication"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+
+    <record id="rental_location_rule_company" model="ir.rule">
+        <field name="name">Vehicle Rental: location of the companies</field>
+        <field name="model_id" ref="model_myndaris_rental_location"/>
+        <field name="domain_force">[('company_id', 'in', company_ids + [False])]</field>
+    </record>
+
+    <record id="rental_season_rule_company" model="ir.rule">
+        <field name="name">Vehicle Rental: season of the companies</field>
+        <field name="model_id" ref="model_myndaris_rental_season"/>
+        <field name="domain_force">[('company_id', 'in', company_ids + [False])]</field>
+    </record>
+
+    <record id="rental_rate_rule_company" model="ir.rule">
+        <field name="name">Vehicle Rental: rate of the companies</field>
+        <field name="model_id" ref="model_myndaris_rental_rate"/>
+        <field name="domain_force">[('company_id', 'in', company_ids + [False])]</field>
+    </record>
+
+    <record id="rental_extra_rule_company" model="ir.rule">
+        <field name="name">Vehicle Rental: extra of the companies</field>
+        <field name="model_id" ref="model_myndaris_rental_extra"/>
+        <field name="domain_force">[('company_id', 'in', company_ids + [False])]</field>
+    </record>
+
+    <record id="rental_register_export_rule_own" model="ir.rule">
+        <field name="name">Vehicle Rental: each user sees their own exports</field>
+        <field name="model_id" ref="model_myndaris_rental_register_export"/>
+        <field name="domain_force">[('create_uid', '=', user.id)]</field>
+    </record>
+
+    <!-- The officers of Fleet only see the vehicles that they drive -->
+    <record id="rental_vehicle_rule_user" model="ir.rule">
+        <field name="name">Vehicle Rental: users read all the vehicles</field>
+        <field name="model_id" ref="fleet.model_fleet_vehicle"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('group_user'))]"/>
+        <field name="perm_write" eval="False"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+
+    <record id="rental_odometer_rule_user" model="ir.rule">
+        <field name="name">Vehicle Rental: users read all the odometers</field>
+        <field name="model_id" ref="fleet.model_fleet_vehicle_odometer"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('group_user'))]"/>
+        <field name="perm_write" eval="False"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+
+</odoo>

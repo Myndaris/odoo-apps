@@ -1,0 +1,218 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- The windows of each step of a rental: they show the same rental with only what the step needs -->
+
+    <record id="rental_booking_view_form_check_out" model="ir.ui.view">
+        <field name="name">myndaris.rental.booking.form.check.out</field>
+        <field name="model">myndaris.rental.booking</field>
+        <field name="priority">90</field>
+        <field name="arch" type="xml">
+            <form string="Check Out">
+                <field name="company_id" invisible="1"/>
+                <field name="currency_id" invisible="1"/>
+                <field name="signed_on" invisible="1"/>
+                <field name="driver_count" invisible="1"/>
+                <field name="deposit_state" invisible="1"/>
+                <div class="alert alert-warning" role="alert" invisible="driver_count">This rental has no driver yet. The contract needs the main driver.</div>
+                <div class="alert alert-warning" role="alert" invisible="not driver_warning"><field name="driver_warning" readonly="1"/></div>
+                <div class="alert alert-warning d-flex flex-wrap align-items-center gap-2" role="alert" invisible="not deposit_amount or deposit_state != 'pending'">
+                    <span>The deposit is not collected yet: <field name="deposit_amount" class="oe_inline fw-bold" readonly="1"/></span>
+                    <button name="action_deposit_held_and_check_out" type="object" string="Deposit Received" class="btn btn-sm btn-secondary"/>
+                </div>
+                <div class="alert alert-warning" role="alert" invisible="not odometer_out or odometer_out &gt;= last_odometer">
+                    The odometer is lower than the last known one (<field name="last_odometer" class="oe_inline" readonly="1"/>). Check it.
+                </div>
+                <group>
+                    <group>
+                        <field name="vehicle_id" readonly="1" options="{'no_open': True}"/>
+                        <field name="date_out" options="{'show_seconds': False}" required="1"/>
+                        <label for="odometer_out" string="Odometer"/>
+                        <div class="o_row">
+                            <field name="odometer_out" class="oe_inline" required="1"/>
+                            <field name="odometer_unit" class="oe_inline ms-1"/>
+                        </div>
+                    </group>
+                    <group>
+                        <field name="partner_id" readonly="1" options="{'no_open': True}"/>
+                        <field name="date_end" options="{'show_seconds': False}" readonly="1"/>
+                        <field name="notes_out" string="Notes" placeholder="Documents, spare wheel, objects inside..."/>
+                    </group>
+                </group>
+                <group>
+                    <field name="fuel_out" string="Fuel or Battery" widget="selection_badge" required="1"/>
+                </group>
+                <separator string="Photos"/>
+                <field name="photo_out_ids" widget="myndaris_rental_photos"/>
+                <separator string="Known Damages" invisible="not known_damage_ids"/>
+                <field name="known_damage_ids" readonly="1" invisible="not known_damage_ids">
+                    <list create="0" delete="0" no_open="1"><field name="position"/><field name="kind"/><field name="description"/><field name="date"/></list>
+                </field>
+                <separator string="Other Damages Found Now"/>
+                <field name="damage_out_ids" context="{'default_found': 'out', 'default_vehicle_id': vehicle_id}">
+                    <list editable="bottom">
+                        <field name="company_id" column_invisible="1"/>
+                        <field name="vehicle_id" column_invisible="1"/>
+                        <field name="found" column_invisible="1"/>
+                        <field name="position"/>
+                        <field name="kind"/>
+                        <field name="description" placeholder="10 cm, on the bumper..."/>
+                        <field name="photo" widget="image" options="{'size': [0, 45]}"/>
+                    </list>
+                </field>
+                <footer>
+                    <button name="action_confirm_check_out_and_sign" type="object" string="Hand Over and Sign" class="btn-primary"
+                            groups="myndaris_vehicle_rental.group_identity" invisible="signed_on or not driver_count" data-hotkey="q"/>
+                    <button name="action_confirm_check_out" type="object" string="Hand Over" class="btn-secondary" data-hotkey="w"/>
+                    <button string="Close" class="btn-secondary" special="cancel" data-hotkey="x"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="rental_booking_view_form_check_in" model="ir.ui.view">
+        <field name="name">myndaris.rental.booking.form.check.in</field>
+        <field name="model">myndaris.rental.booking</field>
+        <field name="priority">90</field>
+        <field name="arch" type="xml">
+            <form string="Return">
+                <field name="company_id" invisible="1"/>
+                <field name="currency_id" invisible="1"/>
+                <field name="price_km" invisible="1"/>
+                <field name="price_fuel" invisible="1"/>
+                <field name="price_late_hour" invisible="1"/>
+                <group>
+                    <group>
+                        <field name="vehicle_id" readonly="1" options="{'no_open': True}"/>
+                        <field name="date_in" options="{'show_seconds': False}" required="1"/>
+                        <label for="odometer_in" string="Odometer"/>
+                        <div class="o_row">
+                            <field name="odometer_in" class="oe_inline" required="1"/>
+                            <field name="odometer_unit" class="oe_inline ms-1"/>
+                        </div>
+                        <field name="notes_in" string="Notes" placeholder="Cleaning, objects left inside..."/>
+                    </group>
+                    <group>
+                        <field name="date_end" options="{'show_seconds': False}" string="Agreed Return" readonly="1"/>
+                        <label for="odometer_out" string="On Check-out"/>
+                        <div class="o_row">
+                            <field name="odometer_out" class="oe_inline" readonly="1"/>
+                            <field name="odometer_unit" class="oe_inline ms-1"/>
+                        </div>
+                        <field name="fuel_out" string="Fuel on Check-out" readonly="1"/>
+                        <label for="km_included" string="Distance Included"/>
+                        <div class="o_row">
+                            <field name="km_included" class="oe_inline" readonly="1" invisible="not km_included"/>
+                            <field name="odometer_unit" class="oe_inline ms-1" invisible="not km_included"/>
+                            <span invisible="km_included">Unlimited</span>
+                        </div>
+                    </group>
+                </group>
+                <group>
+                    <field name="fuel_in" string="Fuel or Battery" widget="selection_badge" required="1"/>
+                </group>
+                <separator string="Photos"/>
+                <field name="photo_in_ids" widget="myndaris_rental_photos"/>
+                <separator string="Damages That It Already Had" invisible="not known_damage_ids"/>
+                <field name="known_damage_ids" readonly="1" invisible="not known_damage_ids">
+                    <list create="0" delete="0" no_open="1"><field name="position"/><field name="kind"/><field name="description"/><field name="date"/></list>
+                </field>
+                <separator string="New Damages"/>
+                <field name="damage_in_ids" context="{'default_found': 'in', 'default_vehicle_id': vehicle_id}">
+                    <list editable="bottom">
+                        <field name="company_id" column_invisible="1"/>
+                        <field name="currency_id" column_invisible="1"/>
+                        <field name="vehicle_id" column_invisible="1"/>
+                        <field name="found" column_invisible="1"/>
+                        <field name="position"/>
+                        <field name="kind"/>
+                        <field name="description" placeholder="10 cm, on the bumper..."/>
+                        <field name="photo" widget="image" options="{'size': [0, 45]}"/>
+                        <field name="amount"/>
+                    </list>
+                </field>
+                <div class="alert alert-info mt-3 mb-0" role="status">
+                    <strong>Extra charges, without taxes</strong>
+                    <field name="return_preview" class="mb-0"/>
+                </div>
+                <footer>
+                    <button name="action_confirm_check_in" type="object" string="Confirm Return" class="btn-primary" data-hotkey="q"/>
+                    <button string="Close" class="btn-secondary" special="cancel" data-hotkey="x"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="rental_booking_view_form_sign" model="ir.ui.view">
+        <field name="name">myndaris.rental.booking.form.sign</field>
+        <field name="model">myndaris.rental.booking</field>
+        <field name="priority">90</field>
+        <field name="arch" type="xml">
+            <form string="Sign the Contract">
+                <field name="currency_id" invisible="1"/>
+                <group>
+                    <group string="Your Rental">
+                        <field name="partner_id" readonly="1" options="{'no_open': True}"/>
+                        <field name="vehicle_id" readonly="1" options="{'no_open': True}"/>
+                        <field name="date_start" options="{'show_seconds': False}" readonly="1"/>
+                        <field name="date_end" options="{'show_seconds': False}" readonly="1"/>
+                        <field name="return_location_id" readonly="1" options="{'no_open': True}"/>
+                    </group>
+                    <group string="Price">
+                        <field name="amount_total" string="Total, Taxes Included" class="fw-bold"/>
+                        <field name="deposit_amount" readonly="1" invisible="not deposit_amount"/>
+                        <label for="km_included" string="Distance Included"/>
+                        <div class="o_row">
+                            <field name="km_included" class="oe_inline" readonly="1" invisible="not km_included"/>
+                            <field name="odometer_unit" class="oe_inline ms-1" invisible="not km_included"/>
+                            <span invisible="km_included">Unlimited</span>
+                        </div>
+                        <field name="price_km" readonly="1" invisible="not km_included"/>
+                        <field name="price_fuel" readonly="1" invisible="not price_fuel"/>
+                        <field name="price_late_hour" readonly="1" invisible="not price_late_hour"/>
+                    </group>
+                </group>
+                <separator string="Damages That the Vehicle Already Has" invisible="not known_damage_ids"/>
+                <field name="known_damage_ids" readonly="1" invisible="not known_damage_ids">
+                    <list create="0" delete="0" no_open="1"><field name="position"/><field name="kind"/><field name="description"/></list>
+                </field>
+                <separator string="Conditions"/>
+                <div class="o_myndaris_rental_terms border rounded p-3" tabindex="0" role="region" aria-label="Conditions"><field name="terms"/></div>
+                <group class="mt-3">
+                    <group>
+                        <field name="signed_by" placeholder="Name of the person who signs"/>
+                        <field name="signature" widget="signature" options="{'full_name': 'signed_by', 'size': ['', 120]}" nolabel="1" colspan="2"/>
+                    </group>
+                </group>
+                <footer>
+                    <button name="action_sign" type="object" string="Accept and Sign" class="btn-primary" data-hotkey="q"/>
+                    <button name="action_sign_on_paper" type="object" string="Signed on Paper" class="btn-secondary"
+                            confirm="Print the contract, let the customer sign it and keep that sheet. Continue?"/>
+                    <button string="Close" class="btn-secondary" special="cancel" data-hotkey="x"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="rental_booking_view_form_deposit" model="ir.ui.view">
+        <field name="name">myndaris.rental.booking.form.deposit</field>
+        <field name="model">myndaris.rental.booking</field>
+        <field name="priority">90</field>
+        <field name="arch" type="xml">
+            <form string="Return the Deposit">
+                <field name="currency_id" invisible="1"/>
+                <group>
+                    <field name="deposit_amount" readonly="1"/>
+                    <field name="amount_total" string="Total of the Rental"/>
+                    <field name="deposit_returned"/>
+                    <field name="deposit_note" placeholder="e.g. Scratch on the rear bumper" invisible="deposit_returned == deposit_amount" required="deposit_returned != deposit_amount"/>
+                </group>
+                <footer>
+                    <button name="action_confirm_deposit_return" type="object" string="Confirm" class="btn-primary" data-hotkey="q"/>
+                    <button string="Close" class="btn-secondary" special="cancel" data-hotkey="x"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+</odoo>

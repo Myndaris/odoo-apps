@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="myndaris_vehicle_rental.RentalPhotosField">
+        <div class="o_myndaris_rental_photos d-flex flex-wrap gap-2 mb-3">
+            <div t-foreach="this.files" t-as="file" t-key="file.id" class="o_myndaris_rental_photo position-relative">
+                <a t-attf-href="/web/image/{{ file.id }}" target="_blank" t-att-title="file.name">
+                    <img t-attf-src="/web/image/{{ file.id }}/320x240?crop=1" t-att-alt="file.name" class="rounded border"/>
+                </a>
+                <button t-if="!this.props.readonly" type="button" class="btn btn-sm btn-light position-absolute top-0 end-0 m-1 lh-1 p-1"
+                        t-on-click.stop="() => this.onFileRemove(file.id)" title="Delete the photo" aria-label="Delete the photo">
+                    <i class="fa fa-times fa-fw" aria-hidden="true"/>
+                </button>
+            </div>
+            <FileInput t-if="!this.props.readonly" acceptedFileExtensions="'image/*'" multiUpload="true"
+                       onUpload.bind="this.onFileUploaded" resModel="this.props.record.resModel" resId="this.props.record.resId or 0">
+                <button type="button" class="o_myndaris_rental_add_photo btn btn-light border d-flex flex-column align-items-center justify-content-center gap-1">
+                    <i class="fa fa-camera fa-2x" aria-hidden="true"/>
+                    <span>Add photos</span>
+                </button>
+            </FileInput>
+            <span t-elif="!this.files.length" class="text-muted">No photos</span>
+        </div>
+    </t>
+
+</templates>

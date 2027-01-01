@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+
+    <record id="product_category_rental" model="product.category">
+        <field name="name">Vehicle Rental</field>
+    </record>
+
+    <!-- Their taxes and income accounts are the ones of the invoices -->
+    <record id="product_rental" model="product.product">
+        <field name="name">Vehicle rental</field>
+        <field name="type">service</field>
+        <field name="categ_id" ref="product_category_rental"/>
+        <field name="list_price">0.0</field>
+        <field name="purchase_ok" eval="False"/>
+    </record>
+    <record id="product_extra" model="product.product">
+        <field name="name">Rental extra</field>
+        <field name="type">service</field>
+        <field name="categ_id" ref="product_category_rental"/>
+        <field name="list_price">0.0</field>
+        <field name="purchase_ok" eval="False"/>
+    </record>
+    <record id="product_km" model="product.product">
+        <field name="name">Extra kilometres</field>
+        <field name="type">service</field>
+        <field name="categ_id" ref="product_category_rental"/>
+        <field name="list_price">0.0</field>
+        <field name="purchase_ok" eval="False"/>
+    </record>
+    <record id="product_fuel" model="product.product">
+        <field name="name">Fuel or battery charge</field>
+        <field name="type">service</field>
+        <field name="categ_id" ref="product_category_rental"/>
+        <field name="list_price">0.0</field>
+        <field name="purchase_ok" eval="False"/>
+    </record>
+    <record id="product_late" model="product.product">
+        <field name="name">Late return</field>
+        <field name="type">service</field>
+        <field name="categ_id" ref="product_category_rental"/>
+        <field name="list_price">0.0</field>
+        <field name="purchase_ok" eval="False"/>
+    </record>
+    <record id="product_damage" model="product.product">
+        <field name="name">Damage to a rented vehicle</field>
+        <field name="type">service</field>
+        <field name="categ_id" ref="product_category_rental"/>
+        <field name="list_price">0.0</field>
+        <field name="purchase_ok" eval="False"/>
+    </record>
+
+</odoo>

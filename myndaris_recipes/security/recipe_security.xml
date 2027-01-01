@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+
+    <!-- The rules of the companies are for the people who work with the recipes. Customers with an account can visit
+         the websites of every company, and they see the same as any visitor. -->
+
+    <record id="recipe_rule_company" model="ir.rule">
+        <field name="name">Recipes: websites of the allowed companies</field>
+        <field name="model_id" ref="model_myndaris_recipe"/>
+        <field name="domain_force">['|', ('website_id', '=', False), ('website_id.company_id', 'in', company_ids)]</field>
+        <field name="groups" eval="[(4, ref('base.group_user'))]"/>
+    </record>
+
+    <record id="recipe_rule_public" model="ir.rule">
+        <field name="name">Recipes: visitors only see the published ones</field>
+        <field name="model_id" ref="model_myndaris_recipe"/>
+        <field name="domain_force">[('website_published', '=', True)]</field>
+        <field name="groups" eval="[(4, ref('base.group_public')), (4, ref('base.group_portal'))]"/>
+    </record>
+
+    <record id="recipe_ingredient_rule_company" model="ir.rule">
+        <field name="name">Recipe ingredients: websites of the allowed companies</field>
+        <field name="model_id" ref="model_myndaris_recipe_ingredient"/>
+        <field name="domain_force">['|', ('recipe_id.website_id', '=', False), ('recipe_id.website_id.company_id', 'in', company_ids)]</field>
+        <field name="groups" eval="[(4, ref('base.group_user'))]"/>
+    </record>
+
+    <record id="recipe_ingredient_rule_public" model="ir.rule">
+        <field name="name">Recipe ingredients: visitors only see those of published recipes</field>
+        <field name="model_id" ref="model_myndaris_recipe_ingredient"/>
+        <field name="domain_force">[('recipe_id.website_published', '=', True)]</field>
+        <field name="groups" eval="[(4, ref('base.group_public')), (4, ref('base.group_portal'))]"/>
+    </record>
+
+    <record id="recipe_step_rule_company" model="ir.rule">
+        <field name="name">Recipe steps: websites of the allowed companies</field>
+        <field name="model_id" ref="model_myndaris_recipe_step"/>
+        <field name="domain_force">['|', ('recipe_id.website_id', '=', False), ('recipe_id.website_id.company_id', 'in', company_ids)]</field>
+        <field name="groups" eval="[(4, ref('base.group_user'))]"/>
+    </record>
+
+    <record id="recipe_step_rule_public" model="ir.rule">
+        <field name="name">Recipe steps: visitors only see those of published recipes</field>
+        <field name="model_id" ref="model_myndaris_recipe_step"/>
+        <field name="domain_force">[('recipe_id.website_published', '=', True)]</field>
+        <field name="groups" eval="[(4, ref('base.group_public')), (4, ref('base.group_portal'))]"/>
+    </record>
+
+</odoo>

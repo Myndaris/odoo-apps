@@ -1,0 +1,461 @@
+$-myndaris-recipe-soft: rgba($primary, 0.08);
+$-myndaris-recipe-line: rgba($body-color, 0.18);
+
+//------------------------------------------------------------------------------
+// List
+//------------------------------------------------------------------------------
+
+.o_myndaris_recipes_selects {
+    display: grid;
+    gap: 0.75rem;
+    grid-template-columns: repeat(auto-fit, minmax(#{"min(100%, 150px)"}, 1fr));
+}
+
+.o_myndaris_recipes_tools {
+    input:placeholder-shown,
+    select {
+        text-overflow: ellipsis;
+    }
+}
+
+.o_myndaris_recipes_categories {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+
+    .btn {
+        padding: 0.3rem 0.9rem;
+        border: 1px solid rgba($body-color, 0.35);
+        color: $body-color;
+
+        &:hover {
+            border-color: $primary;
+        }
+
+        &.active {
+            border-color: $primary;
+            color: color-contrast($primary);
+            background-color: $primary;
+        }
+    }
+}
+
+@include media-breakpoint-down(sm) {
+    .o_myndaris_recipes_selects > :last-child:nth-child(odd) {
+        grid-column: 1 / -1;
+    }
+
+    // One row that is moved with the finger, so that the first recipe is not too far down.
+    .o_myndaris_recipes_categories {
+        flex-wrap: nowrap;
+        margin: 0 calc(var(--gutter-x) * -0.5);
+        padding: 0.25rem calc(var(--gutter-x) * 0.5);
+        overflow-x: auto;
+
+        .btn {
+            flex: 0 0 auto;
+        }
+    }
+}
+
+.o_myndaris_recipe_card {
+    transition: box-shadow 0.15s;
+
+    &:hover,
+    &:focus-within {
+        box-shadow: 0 0.5rem 1.25rem rgba(0, 0, 0, 0.12);
+    }
+
+    .stretched-link:focus-visible {
+        outline: none;
+
+        &::after {
+            outline: 3px solid $primary;
+            outline-offset: -3px;
+        }
+    }
+}
+
+.o_myndaris_recipe_card_photo {
+    display: flex;
+    position: relative;
+    align-items: center;
+    justify-content: center;
+    aspect-ratio: 4 / 3;
+    color: rgba($primary, 0.5);
+    background-color: $-myndaris-recipe-soft;
+
+    img {
+        object-fit: cover;
+    }
+}
+
+.o_myndaris_recipe_card_summary {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+}
+
+//------------------------------------------------------------------------------
+// Recipe
+//------------------------------------------------------------------------------
+
+.o_myndaris_recipe_photo img {
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+}
+
+.o_myndaris_recipe_tag {
+    padding: 0.15rem 0.75rem;
+    border: 1px solid $-myndaris-recipe-line;
+    border-radius: 50rem;
+    font-size: 0.875rem;
+}
+
+.o_myndaris_recipe_facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 1.5rem;
+
+    > div {
+        padding-left: 0.75rem;
+        border-left: 3px solid $primary;
+    }
+
+    dt {
+        font-size: 0.8125rem;
+        font-weight: normal;
+    }
+
+    dd {
+        margin: 0;
+        font-weight: bold;
+    }
+}
+
+.o_myndaris_recipe_servings {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+
+    label::first-letter {
+        text-transform: uppercase;
+    }
+
+    .input-group {
+        flex-wrap: nowrap;
+        width: 9.5rem;
+    }
+
+    input {
+        appearance: textfield;
+
+        &::-webkit-inner-spin-button {
+            appearance: none;
+        }
+    }
+}
+
+.o_myndaris_recipe_ingredient {
+    padding-top: 0.35rem;
+    padding-bottom: 0.35rem;
+
+    + .o_myndaris_recipe_ingredient {
+        border-top: 1px solid $-myndaris-recipe-line;
+    }
+
+    label {
+        cursor: pointer;
+    }
+
+    input:checked + label {
+        text-decoration: line-through;
+        opacity: 0.65;
+    }
+}
+
+@include media-breakpoint-up(lg) {
+    .o_myndaris_recipe_ingredients {
+        position: sticky;
+        top: 96px;
+    }
+}
+
+.o_myndaris_recipe_steps ol {
+    counter-reset: myndaris-recipe-step;
+}
+
+.o_myndaris_recipe_step {
+    position: relative;
+    min-height: 2.5rem;
+    margin-bottom: 1.75rem;
+    padding: 0.35rem 0 0 3.5rem;
+    scroll-margin-top: 96px;
+    counter-increment: myndaris-recipe-step;
+
+    &::before {
+        display: flex;
+        position: absolute;
+        top: 0;
+        left: 0;
+        align-items: center;
+        justify-content: center;
+        width: 2.5rem;
+        height: 2.5rem;
+        border-radius: 50%;
+        content: counter(myndaris-recipe-step);
+        font-weight: bold;
+        color: color-contrast($primary);
+        background-color: $primary;
+    }
+}
+
+.o_myndaris_recipe_step_photo {
+    display: block;
+    width: 100%;
+    max-width: 480px;
+    height: auto;
+}
+
+.o_myndaris_recipe_tips {
+    background-color: $-myndaris-recipe-soft;
+
+    :last-child {
+        margin-bottom: 0;
+    }
+}
+
+.o_myndaris_recipe_nutrition dl {
+    display: grid;
+    gap: 0.75rem;
+    grid-template-columns: repeat(2, 1fr);
+
+    @include media-breakpoint-up(md) {
+        grid-template-columns: repeat(4, 1fr);
+    }
+
+    > div {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        padding: 0.75rem;
+        border: 1px solid $-myndaris-recipe-line;
+        border-radius: $border-radius;
+    }
+
+    dt {
+        font-size: 0.8125rem;
+        font-weight: normal;
+    }
+
+    dd {
+        margin: 0;
+        font-size: 1.125rem;
+        font-weight: bold;
+    }
+}
+
+.o_myndaris_recipe_products {
+    ul {
+        display: grid;
+        gap: 1rem;
+        grid-template-columns: repeat(auto-fill, minmax(#{"min(100%, 260px)"}, 1fr));
+    }
+
+    li:hover,
+    li:focus-within {
+        border-color: $primary !important;
+    }
+
+    img {
+        object-fit: contain;
+    }
+}
+
+.o_myndaris_recipe_share {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1rem;
+
+    a,
+    button {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 2.5rem;
+        height: 2.5rem;
+        border: 1px solid $-myndaris-recipe-line;
+        border-radius: 50%;
+        color: $body-color;
+        background: none;
+
+        &:hover {
+            border-color: $primary;
+            color: $body-color;
+            background-color: $-myndaris-recipe-soft;
+        }
+    }
+}
+
+.o_myndaris_only_print {
+    display: none;
+}
+
+//------------------------------------------------------------------------------
+// Cooking mode
+//------------------------------------------------------------------------------
+
+.o_myndaris_cooking[open] {
+    display: flex;
+    flex-direction: column;
+    width: 100vw;
+    max-width: none;
+    height: 100vh;
+    height: 100dvh;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    color: $body-color;
+    background-color: $body-bg;
+}
+
+.o_myndaris_cooking_bar {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding: 0.75rem 1rem;
+}
+
+@include media-breakpoint-down(sm) {
+    .o_myndaris_cooking .btn-lg {
+        padding-right: 1.25rem;
+        padding-left: 1.25rem;
+        white-space: nowrap;
+    }
+}
+
+.o_myndaris_cooking_name {
+    flex: 1 1 auto;
+    min-width: 0;
+
+    > * {
+        display: block;
+    }
+
+    strong {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+}
+
+.o_myndaris_cooking_progress {
+    flex: 0 0 auto;
+    height: 6px;
+    background-color: $-myndaris-recipe-line;
+
+    > div {
+        width: 0;
+        height: 100%;
+        background-color: $primary;
+        transition: width 0.25s;
+    }
+}
+
+.o_myndaris_cooking_main {
+    flex: 1 1 auto;
+    width: 100%;
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 1.5rem 1rem;
+    overflow-y: auto;
+}
+
+.o_myndaris_cooking_count {
+    margin-bottom: 0.5rem;
+    font-weight: bold;
+}
+
+.o_myndaris_cooking_text {
+    margin-bottom: 1.5rem;
+
+    h3 {
+        font-size: clamp(1.5rem, 5vw, 2.25rem);
+    }
+
+    p {
+        font-size: clamp(1.375rem, 4.5vw, 2rem);
+        line-height: 1.45;
+    }
+
+    img {
+        display: block;
+        max-width: 100%;
+        height: auto;
+        max-height: 45vh;
+        margin-top: 1.25rem;
+    }
+}
+
+.o_myndaris_cooking_ingredients {
+    max-height: 45vh;
+    margin-bottom: 1.5rem;
+    padding: 1rem 1.25rem;
+    border-radius: $border-radius;
+    overflow-y: auto;
+    font-size: 1.125rem;
+    background-color: $-myndaris-recipe-soft;
+
+    ul {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        columns: 2 260px;
+    }
+
+    li {
+        padding: 0.2rem 0;
+        break-inside: avoid;
+    }
+}
+
+.o_myndaris_cooking_timers {
+    display: flex;
+    flex: 0 0 auto;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    padding: 0 1rem;
+
+    li {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.25rem 0.25rem 0.25rem 1rem;
+        border: 2px solid $primary;
+        border-radius: 50rem;
+        font-size: 1.125rem;
+        font-variant-numeric: tabular-nums;
+    }
+
+    .o_myndaris_cooking_timer_done {
+        color: color-contrast($primary);
+        background-color: $primary;
+
+        .btn {
+            color: inherit;
+        }
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .o_myndaris_recipe_card,
+    .o_myndaris_cooking_progress > div {
+        transition: none;
+    }
+}

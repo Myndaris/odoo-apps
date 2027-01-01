@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="email_pause_view_form" model="ir.ui.view">
+        <field name="name">myndaris.email.pause.form</field>
+        <field name="model">myndaris.email.pause</field>
+        <field name="arch" type="xml">
+            <form string="Pause Emails to Customers" disable_autofocus="1">
+                <p tabindex="0">Useful when you import data, move to a new system or try something with real documents.</p>
+                <group>
+                    <field name="until" options="{'show_seconds': false}"/>
+                    <field name="several_companies" invisible="1"/>
+                    <field name="company_ids" widget="many2many_tags" options="{'no_create': True}" invisible="not several_companies"/>
+                </group>
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <strong>What stops</strong>
+                        <ul class="mb-0 ps-3">
+                            <li>Every automatic email to customers, vendors and other people outside your company.</li>
+                            <li>They are not sent later: they are cancelled and noted in the list of stopped emails.</li>
+                        </ul>
+                    </div>
+                    <div class="col-md-6">
+                        <strong>What is still sent</strong>
+                        <ul class="mb-0 ps-3">
+                            <li>Messages that somebody writes or sends with a button, and Email Marketing campaigns.</li>
+                            <li>Emails to colleagues.</li>
+                            <li>Passwords, invitations and security codes.</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="alert alert-warning mt-3 mb-0" role="status" invisible="queue_count == 0">
+                    <field name="queue_count" class="fw-bold oe_inline"/> emails created before the pause are waiting to go out and will be sent.
+                    <button name="action_view_queue" type="object" string="See them" class="btn btn-link p-0 align-baseline"/>
+                </div>
+                <footer>
+                    <button name="action_pause" type="object" string="Pause Emails" class="btn-primary" data-hotkey="q"/>
+                    <button string="Cancel" special="cancel" class="btn-secondary" data-hotkey="x"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_email_pause" model="ir.actions.act_window">
+        <field name="name">Pause Emails to Customers</field>
+        <field name="res_model">myndaris.email.pause</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+</odoo>

@@ -1,0 +1,15 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_club_type_user,myndaris.club.type user,model_myndaris_club_type,group_club_user,1,0,0,0
+access_club_type_manager,myndaris.club.type manager,model_myndaris_club_type,group_club_manager,1,1,1,1
+access_club_family_user,myndaris.club.family user,model_myndaris_club_family,group_club_user,1,1,1,0
+access_club_family_manager,myndaris.club.family manager,model_myndaris_club_family,group_club_manager,1,1,1,1
+access_club_member_user,myndaris.club.member user,model_myndaris_club_member,group_club_user,1,1,1,0
+access_club_member_manager,myndaris.club.member manager,model_myndaris_club_member,group_club_manager,1,1,1,1
+access_club_fee_user,myndaris.club.fee user,model_myndaris_club_fee,group_club_user,1,0,1,0
+access_club_fee_manager,myndaris.club.fee manager,model_myndaris_club_fee,group_club_manager,1,1,1,1
+access_club_application_user,myndaris.club.application user,model_myndaris_club_application,group_club_user,1,1,1,0
+access_club_application_manager,myndaris.club.application manager,model_myndaris_club_application,group_club_manager,1,1,1,1
+access_club_evolution_user,myndaris.club.evolution user,model_myndaris_club_evolution,group_club_user,1,0,0,0
+access_club_leave_user,myndaris.club.leave user,model_myndaris_club_leave,group_club_user,1,1,1,0
+access_club_renewal_user,myndaris.club.renewal user,model_myndaris_club_renewal,group_club_user,1,1,1,0
+access_club_renewal_line_user,myndaris.club.renewal.line user,model_myndaris_club_renewal_line,group_club_user,1,1,1,1

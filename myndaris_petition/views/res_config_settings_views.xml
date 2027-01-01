@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.myndaris.petition</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="website.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//block[@id='website_email_marketing']" position="after">
+                <block title="Petitions" id="myndaris_petition_settings" invisible="not website_id">
+                    <setting id="myndaris_petition_manage_setting" string="Your Petitions"
+                             help="They are in the page /petitions of your website.">
+                        <button type="action" name="%(myndaris_petition.petition_action)d"
+                                string="Create and edit the petitions" class="btn-link" icon="oi-arrow-right"/>
+                    </setting>
+                    <setting id="myndaris_petition_privacy_setting"
+                             help="The sign forms link to this page of your website. Without it, they only have a short explanation.">
+                        <field name="myndaris_petition_privacy_url" placeholder="e.g. /privacy"/>
+                    </setting>
+                    <setting id="myndaris_petition_limit_setting"
+                             help="Protects your email account from abuse. When there are so many without confirmation, the forms ask the visitors to try again later.">
+                        <field name="myndaris_petition_hour_limit"/>
+                    </setting>
+                    <setting id="myndaris_petition_credit_setting"
+                             help="Optional. It is a small text at the end of the pages.">
+                        <field name="myndaris_petition_credit"/>
+                    </setting>
+                </block>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

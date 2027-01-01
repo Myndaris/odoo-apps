@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+
+    <record id="petition_rule_company" model="ir.rule">
+        <field name="name">Petitions: employees work with the websites of their companies</field>
+        <field name="model_id" ref="model_myndaris_petition"/>
+        <field name="domain_force">['|', ('website_id', '=', False), ('website_id.company_id', 'in', company_ids)]</field>
+        <field name="groups" eval="[(4, ref('base.group_user'))]"/>
+    </record>
+
+    <!-- The visitors with an account can belong to another company: everybody can read what is published. -->
+    <record id="petition_rule_public" model="ir.rule">
+        <field name="name">Petitions: everybody sees the published ones</field>
+        <field name="model_id" ref="model_myndaris_petition"/>
+        <field name="domain_force">[('website_published', '=', True)]</field>
+        <field name="groups" eval="[(4, ref('base.group_public')), (4, ref('base.group_portal')), (4, ref('base.group_user'))]"/>
+        <field name="perm_write" eval="False"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+
+    <record id="petition_news_rule_company" model="ir.rule">
+        <field name="name">Petition news: employees work with the websites of their companies</field>
+        <field name="model_id" ref="model_myndaris_petition_news"/>
+        <field name="domain_force">['|', ('petition_id.website_id', '=', False), ('petition_id.website_id.company_id', 'in', company_ids)]</field>
+        <field name="groups" eval="[(4, ref('base.group_user'))]"/>
+    </record>
+
+    <record id="petition_news_rule_public" model="ir.rule">
+        <field name="name">Petition news: everybody sees the published ones</field>
+        <field name="model_id" ref="model_myndaris_petition_news"/>
+        <field name="domain_force">[('is_published', '=', True), ('petition_id.website_published', '=', True)]</field>
+        <field name="groups" eval="[(4, ref('base.group_public')), (4, ref('base.group_portal')), (4, ref('base.group_user'))]"/>
+        <field name="perm_write" eval="False"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+
+    <record id="petition_signature_rule_company" model="ir.rule">
+        <field name="name">Petition signatures: websites of the allowed companies</field>
+        <field name="model_id" ref="model_myndaris_petition_signature"/>
+        <field name="domain_force">['|', ('petition_id.website_id', '=', False), ('petition_id.website_id.company_id', 'in', company_ids)]</field>
+    </record>
+
+</odoo>

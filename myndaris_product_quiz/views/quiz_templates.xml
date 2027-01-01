@@ -1,0 +1,171 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- The whole quiz, from the values of `_get_quiz_values`. The browser shows one screen at a time. -->
+    <template id="quiz_content" name="Product Quiz Content">
+        <p t-if="not is_visible" class="alert alert-info" role="status">
+            Only you can see this quiz: it is not published on this website yet.
+        </p>
+        <p t-if="not questions" class="alert alert-info" role="status">
+            This quiz has no questions with answers yet.
+        </p>
+
+        <div class="o_myndaris_quiz_screen" data-screen="start">
+            <div t-attf-class="o_myndaris_quiz_start #{'o_myndaris_quiz_with_cover' if image_url else ''}">
+                <div t-if="image_url" class="o_myndaris_quiz_cover">
+                    <img t-att-src="image_url" alt=""/>
+                </div>
+                <div class="o_myndaris_quiz_intro">
+                    <h1 t-if="is_page" class="o_myndaris_quiz_title h2" t-out="quiz.name"/>
+                    <h2 t-else="" class="o_myndaris_quiz_title" t-out="quiz.name"/>
+                    <p t-if="quiz.description" class="o_myndaris_quiz_text lead" t-out="quiz.description"/>
+                    <button t-if="questions" type="button" class="btn btn-primary btn-lg" data-quiz-action="start">Start the quiz</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="o_myndaris_quiz_screen" data-screen="questions" hidden="hidden">
+            <div class="o_myndaris_quiz_bar">
+                <button type="button" class="o_myndaris_quiz_back btn btn-link" data-quiz-action="back">
+                    <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M10 3 5 8l5 5"/></svg>
+                    <span>Back</span>
+                </button>
+                <span class="o_myndaris_quiz_count" t-att-data-text="progress_text"/>
+                <div class="o_myndaris_quiz_track" role="progressbar" aria-label="Progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                    <div class="o_myndaris_quiz_progress"/>
+                </div>
+            </div>
+            <div t-foreach="questions" t-as="question" class="o_myndaris_quiz_question" hidden="hidden"
+                 t-att-data-question-id="question['id']" t-att-data-next-id="str(question['next_id'])"
+                 t-att-data-remaining="question['remaining']" t-att-data-multiple="'1' if question['multiple'] else None">
+                <h2 class="o_myndaris_quiz_heading h3" tabindex="-1" t-out="question['name']"/>
+                <p t-if="question['description']" class="o_myndaris_quiz_help" t-out="question['description']"/>
+                <p t-if="question['multiple']" class="o_myndaris_quiz_help">You can choose several answers.</p>
+                <div t-attf-class="o_myndaris_quiz_answers #{'o_myndaris_quiz_cards' if question['has_images'] else ''}"
+                     role="group" t-att-aria-label="question['name']">
+                    <button t-foreach="question['answers']" t-as="answer" type="button" class="o_myndaris_quiz_answer"
+                            aria-pressed="false" t-att-data-answer-id="answer['id']"
+                            t-att-data-next-id="str(answer['next_id']) if answer['is_jump'] else None">
+                        <span t-if="question['has_images']" class="o_myndaris_quiz_picture">
+                            <img t-if="answer['image_url']" t-att-src="answer['image_url']" alt="" loading="lazy"/>
+                        </span>
+                        <span class="o_myndaris_quiz_label">
+                            <span class="o_myndaris_quiz_mark" aria-hidden="true"/>
+                            <span t-out="answer['name']"/>
+                        </span>
+                    </button>
+                </div>
+                <button t-if="question['multiple']" type="button" class="o_myndaris_quiz_continue btn btn-primary btn-lg"
+                        data-quiz-action="continue" disabled="disabled">Continue</button>
+            </div>
+            <div class="o_myndaris_quiz_loading" role="status" hidden="hidden">
+                <span class="spinner-border text-primary" aria-hidden="true"/>
+                <div>Looking for your products…</div>
+            </div>
+            <div class="o_myndaris_quiz_error alert alert-danger" role="alert" hidden="hidden">
+                <p t-out="error_text"/>
+                <button type="button" class="btn btn-secondary" data-quiz-action="retry">Try again</button>
+            </div>
+        </div>
+
+        <div class="o_myndaris_quiz_screen" data-screen="result" hidden="hidden"/>
+
+        <t t-call="myndaris_product_quiz.quiz_credit"/>
+    </template>
+
+    <template id="quiz_credit" name="Product Quiz Credit">
+        <small t-if="show_credit" class="o_myndaris_quiz_credit"><a href="https://myndaris.com/" target="_blank" rel="nofollow noopener">Powered by Myndaris</a></small>
+    </template>
+
+    <!-- Only for the people who can edit the quizzes. -->
+    <template id="quiz_missing" name="Product Quiz Not Chosen">
+        <p class="alert alert-info" role="status">Only you can see this message: choose a quiz in the options of this block.</p>
+    </template>
+
+    <!-- The recommendation, from the values of `_get_result_values`. -->
+    <template id="quiz_result" name="Product Quiz Result">
+        <div class="o_myndaris_quiz_result" t-att-data-url="result_url">
+            <div class="o_myndaris_quiz_result_head">
+                <h2 class="o_myndaris_quiz_heading" tabindex="-1">
+                    <t t-if="needs_login">Your result is ready</t>
+                    <t t-elif="is_fallback">No exact match this time</t>
+                    <t t-elif="quiz.result_title" t-out="quiz.result_title"/>
+                    <t t-else="">Our recommendation for you</t>
+                </h2>
+                <p t-if="needs_login" class="o_myndaris_quiz_text">Sign in to see the products that suit you.</p>
+                <p t-elif="is_fallback and quiz.fallback_text" class="o_myndaris_quiz_text" t-out="quiz.fallback_text"/>
+                <p t-elif="is_fallback and products" class="o_myndaris_quiz_text">Nothing matches all your answers, but you may like this.</p>
+                <p t-elif="is_fallback" class="o_myndaris_quiz_text">No product matches all your answers. Try other ones, or have a look at the whole shop.</p>
+                <p t-elif="quiz.result_text" class="o_myndaris_quiz_text" t-out="quiz.result_text"/>
+            </div>
+
+            <ul t-if="products" class="o_myndaris_quiz_products" t-att-data-count="len(products)">
+                <li t-foreach="product_values" t-as="item" class="o_myndaris_quiz_product">
+                    <t t-set="product" t-value="item['product']"/>
+                    <a class="o_myndaris_quiz_product_picture" t-att-href="product.website_url" tabindex="-1" aria-hidden="true">
+                        <img t-att-src="website.image_url(product, 'image_1024' if item_first else 'image_512')" alt=""/>
+                    </a>
+                    <div class="o_myndaris_quiz_product_body">
+                        <span t-if="item_first and len(products) &gt; 1 and not is_fallback" class="o_myndaris_quiz_best">Best match</span>
+                        <h3 class="o_myndaris_quiz_product_name"><a t-att-href="product.website_url" t-out="product.name"/></h3>
+                        <ul t-if="item['reasons']" class="o_myndaris_quiz_reasons">
+                            <li t-foreach="item['reasons']" t-as="reason" t-out="reason"/>
+                        </ul>
+                        <p t-if="item['show_price']" class="o_myndaris_quiz_price">
+                            <strong t-out="item['price']" t-options="{'widget': 'monetary', 'display_currency': website.currency_id}"/>
+                            <del t-if="item['old_price']" t-out="item['old_price']" t-options="{'widget': 'monetary', 'display_currency': website.currency_id}"/>
+                        </p>
+                        <div class="o_myndaris_quiz_product_actions">
+                            <button t-if="item['variant_id']" type="button" class="btn btn-primary" data-quiz-action="cart"
+                                    t-att-data-product-id="item['variant_id']" t-att-data-product-template-id="product.id"
+                                    t-att-aria-label="'%s: %s' % (cart_text, product.name)" t-out="cart_text"/>
+                            <a t-attf-class="btn #{'btn-outline-primary' if item['variant_id'] else 'btn-primary'}"
+                               t-att-href="product.website_url" t-att-aria-label="'%s: %s' % (view_text, product.name)" t-out="view_text"/>
+                        </div>
+                    </div>
+                </li>
+            </ul>
+
+            <div class="o_myndaris_quiz_result_actions">
+                <a t-if="needs_login" class="btn btn-primary" t-att-href="login_url">Sign in</a>
+                <a t-elif="is_fallback" class="btn btn-primary" href="/shop">Visit the shop</a>
+                <button t-if="quiz.show_share and not needs_login and not is_fallback" type="button" class="btn btn-outline-primary" data-quiz-action="share">Share this result</button>
+                <a t-if="is_shared" class="btn btn-link" t-att-href="quiz.website_url">Take the quiz yourself</a>
+                <button t-else="" type="button" class="btn btn-link" data-quiz-action="restart">Start again</button>
+            </div>
+            <p class="o_myndaris_quiz_shared" role="status" hidden="hidden">The link has been copied.</p>
+            <input class="o_myndaris_quiz_link form-control" type="text" readonly="readonly" aria-label="Link to this result" hidden="hidden"/>
+        </div>
+    </template>
+
+    <template id="quiz_page" name="Product Quiz Page">
+        <t t-call="website.layout">
+            <div id="wrap">
+                <div class="oe_structure" id="oe_structure_myndaris_quiz_top"/>
+                <section class="o_myndaris_quiz" t-att-data-quiz-id="quiz.id" data-is-ready="1">
+                    <div class="container py-5">
+                        <div class="o_myndaris_quiz_content"><t t-call="myndaris_product_quiz.quiz_content"/></div>
+                    </div>
+                </section>
+                <div class="oe_structure" id="oe_structure_myndaris_quiz_bottom"/>
+            </div>
+        </t>
+    </template>
+
+    <template id="quiz_result_page" name="Product Quiz Result Page">
+        <t t-call="website.layout">
+            <div id="wrap">
+                <section class="o_myndaris_quiz" t-att-data-quiz-id="quiz.id" data-is-ready="1">
+                    <div class="container py-5">
+                        <div class="o_myndaris_quiz_content">
+                            <h1 class="o_myndaris_quiz_shared_title h5" t-out="quiz.name"/>
+                            <t t-call="myndaris_product_quiz.quiz_result"/>
+                            <t t-call="myndaris_product_quiz.quiz_credit"/>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </t>
+    </template>
+
+</odoo>

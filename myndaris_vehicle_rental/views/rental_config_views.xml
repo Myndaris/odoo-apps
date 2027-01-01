@@ -1,0 +1,230 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Rates -->
+
+    <record id="rental_rate_view_form" model="ir.ui.view">
+        <field name="name">myndaris.rental.rate.form</field>
+        <field name="model">myndaris.rental.rate</field>
+        <field name="arch" type="xml">
+            <form>
+                <field name="currency_id" invisible="1"/>
+                <field name="active" invisible="1"/>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_vehicles" type="object" class="oe_stat_button" icon="fa-car">
+                            <field name="vehicle_count" widget="statinfo" string="Vehicles"/>
+                        </button>
+                    </div>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" placeholder="e.g. Small car"/></h1>
+                    </div>
+                    <group>
+                        <group string="Price">
+                            <field name="price_day"/>
+                            <field name="price_week"/>
+                            <field name="deposit"/>
+                        </group>
+                        <group string="Distance">
+                            <field name="km_day"/>
+                            <field name="price_km" invisible="not km_day"/>
+                        </group>
+                        <group string="Charges on Return">
+                            <field name="price_fuel"/>
+                            <field name="price_late_hour"/>
+                        </group>
+                        <group string="Drivers">
+                            <field name="min_age"/>
+                            <field name="min_licence_years"/>
+                        </group>
+                        <group string="Invoicing">
+                            <field name="product_id"/>
+                            <field name="company_id" groups="base.group_multi_company" placeholder="Visible to all"/>
+                        </group>
+                    </group>
+                    <p class="text-muted">Prices without taxes, unless the taxes of the product are included in the price. The rentals that are already signed or handed over keep their price.</p>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="rental_rate_view_list" model="ir.ui.view">
+        <field name="name">myndaris.rental.rate.list</field>
+        <field name="model">myndaris.rental.rate</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="sequence" widget="handle"/>
+                <field name="currency_id" column_invisible="1"/>
+                <field name="name"/>
+                <field name="price_day"/>
+                <field name="price_week" width="130px"/>
+                <field name="km_day" width="150px"/>
+                <field name="price_km" optional="show" width="170px"/>
+                <field name="deposit"/>
+                <field name="min_age" optional="hide"/>
+                <field name="vehicle_count" string="Vehicles" width="85px"/>
+                <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="rental_rate_view_search" model="ir.ui.view">
+        <field name="name">myndaris.rental.rate.search</field>
+        <field name="model">myndaris.rental.rate</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <filter name="archived" string="Archived" domain="[('active', '=', False)]"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="rental_rate_action" model="ir.actions.act_window">
+        <field name="name">Rates</field>
+        <field name="res_model">myndaris.rental.rate</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Create a rate</p>
+            <p>A rate has the price per day and per week, the included distance, the deposit and the charges on return. Give each vehicle its rate.</p>
+        </field>
+    </record>
+
+    <!-- Seasons -->
+
+    <record id="rental_season_view_list" model="ir.ui.view">
+        <field name="name">myndaris.rental.season.list</field>
+        <field name="model">myndaris.rental.season</field>
+        <field name="arch" type="xml">
+            <list editable="bottom">
+                <field name="name" placeholder="e.g. Summer"/>
+                <field name="date_from"/>
+                <field name="date_to"/>
+                <field name="every_year"/>
+                <field name="percentage" width="150px"/>
+                <field name="rate_ids" widget="many2many_tags" placeholder="All the rates" options="{'no_create': True}"/>
+                <field name="company_id" groups="base.group_multi_company" optional="hide" placeholder="Visible to all"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="rental_season_action" model="ir.actions.act_window">
+        <field name="name">Seasons</field>
+        <field name="res_model">myndaris.rental.season</field>
+        <field name="view_mode">list</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Create a season</p>
+            <p>Raise or lower the price of some dates by a percentage. Each day of a rental uses its own season.</p>
+        </field>
+    </record>
+
+    <!-- Extras -->
+
+    <record id="rental_extra_view_form" model="ir.ui.view">
+        <field name="name">myndaris.rental.extra.form</field>
+        <field name="model">myndaris.rental.extra</field>
+        <field name="arch" type="xml">
+            <form>
+                <field name="currency_id" invisible="1"/>
+                <field name="active" invisible="1"/>
+                <sheet>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <group>
+                        <group>
+                            <field name="name" placeholder="e.g. Child seat"/>
+                            <field name="price"/>
+                            <field name="charge_by"/>
+                            <field name="max_days" invisible="charge_by != 'day'"/>
+                        </group>
+                        <group>
+                            <field name="product_id"/>
+                            <field name="company_id" groups="base.group_multi_company" placeholder="Visible to all"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="rental_extra_view_list" model="ir.ui.view">
+        <field name="name">myndaris.rental.extra.list</field>
+        <field name="model">myndaris.rental.extra</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="sequence" widget="handle"/>
+                <field name="currency_id" column_invisible="1"/>
+                <field name="name"/>
+                <field name="price"/>
+                <field name="charge_by"/>
+                <field name="max_days" optional="show" width="170px"/>
+                <field name="product_id" optional="hide"/>
+                <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="rental_extra_view_search" model="ir.ui.view">
+        <field name="name">myndaris.rental.extra.search</field>
+        <field name="model">myndaris.rental.extra</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <filter name="archived" string="Archived" domain="[('active', '=', False)]"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="rental_extra_action" model="ir.actions.act_window">
+        <field name="name">Extras</field>
+        <field name="res_model">myndaris.rental.extra</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Create an extra</p>
+            <p>Child seats, additional drivers, snow chains, delivery at the airport... with a price per day or per rental.</p>
+        </field>
+    </record>
+
+    <!-- Locations -->
+
+    <record id="rental_location_view_list" model="ir.ui.view">
+        <field name="name">myndaris.rental.location.list</field>
+        <field name="model">myndaris.rental.location</field>
+        <field name="arch" type="xml">
+            <list editable="bottom">
+                <field name="sequence" widget="handle"/>
+                <field name="name" placeholder="e.g. Airport"/>
+                <field name="street" placeholder="Address of your company"/>
+                <field name="zip"/>
+                <field name="city"/>
+                <field name="country_id" options="{'no_create': True}"/>
+                <field name="company_id" groups="base.group_multi_company" optional="hide" placeholder="Visible to all"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="rental_location_action" model="ir.actions.act_window">
+        <field name="name">Locations</field>
+        <field name="res_model">myndaris.rental.location</field>
+        <field name="view_mode">list</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Create a location</p>
+            <p>The places where you hand over the vehicles and take them back: your office, the airport, a hotel...</p>
+        </field>
+    </record>
+
+    <!-- Products for the invoices -->
+
+    <record id="rental_product_action" model="ir.actions.act_window">
+        <field name="name">Invoice Products</field>
+        <field name="res_model">product.product</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain" eval="[('id', 'in', [ref('product_rental'), ref('product_extra'), ref('product_km'), ref('product_fuel'), ref('product_late'), ref('product_damage')])]"/>
+        <field name="context">{'create': False}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">The products of the invoices are not here</p>
+            <p>Their taxes and their income accounts are used on the invoices of the rentals.</p>
+        </field>
+    </record>
+
+</odoo>

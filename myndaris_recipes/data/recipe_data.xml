@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+
+    <record id="recipe_category_starters" model="myndaris.recipe.category">
+        <field name="name">Starters</field>
+        <field name="sequence">10</field>
+    </record>
+    <record id="recipe_category_main_courses" model="myndaris.recipe.category">
+        <field name="name">Main Courses</field>
+        <field name="sequence">20</field>
+    </record>
+    <record id="recipe_category_desserts" model="myndaris.recipe.category">
+        <field name="name">Desserts</field>
+        <field name="sequence">30</field>
+    </record>
+    <record id="recipe_category_breakfast_and_brunch" model="myndaris.recipe.category">
+        <field name="name">Breakfast and Brunch</field>
+        <field name="sequence">40</field>
+    </record>
+    <record id="recipe_category_bread_and_baking" model="myndaris.recipe.category">
+        <field name="name">Bread and Baking</field>
+        <field name="sequence">50</field>
+    </record>
+    <record id="recipe_category_soups_and_salads" model="myndaris.recipe.category">
+        <field name="name">Soups and Salads</field>
+        <field name="sequence">60</field>
+    </record>
+    <record id="recipe_category_drinks" model="myndaris.recipe.category">
+        <field name="name">Drinks</field>
+        <field name="sequence">70</field>
+    </record>
+
+    <record id="recipe_diet_vegetarian" model="myndaris.recipe.diet">
+        <field name="name">Vegetarian</field>
+        <field name="schema_type">VegetarianDiet</field>
+        <field name="sequence">10</field>
+    </record>
+    <record id="recipe_diet_vegan" model="myndaris.recipe.diet">
+        <field name="name">Vegan</field>
+        <field name="schema_type">VeganDiet</field>
+        <field name="sequence">20</field>
+    </record>
+    <record id="recipe_diet_gluten_free" model="myndaris.recipe.diet">
+        <field name="name">Gluten-free</field>
+        <field name="schema_type">GlutenFreeDiet</field>
+        <field name="sequence">30</field>
+    </record>
+    <record id="recipe_diet_low_in_lactose" model="myndaris.recipe.diet">
+        <field name="name">Low in lactose</field>
+        <field name="schema_type">LowLactoseDiet</field>
+        <field name="sequence">40</field>
+    </record>
+
+    <record id="recipe_unit_g" model="myndaris.recipe.unit">
+        <field name="name">g</field>
+        <field name="other_names">gr, grs, gram, grams</field>
+        <field name="use_fractions" eval="False"/>
+        <field name="sequence">10</field>
+    </record>
+    <record id="recipe_unit_kg" model="myndaris.recipe.unit">
+        <field name="name">kg</field>
+        <field name="other_names">kgs, kilo, kilos, kilogram, kilograms</field>
+        <field name="use_fractions" eval="False"/>
+        <field name="sequence">20</field>
+    </record>
+    <record id="recipe_unit_ml" model="myndaris.recipe.unit">
+        <field name="name">ml</field>
+        <field name="other_names">mls, millilitre, millilitres, milliliter, milliliters</field>
+        <field name="use_fractions" eval="False"/>
+        <field name="sequence">30</field>
+    </record>
+    <record id="recipe_unit_cl" model="myndaris.recipe.unit">
+        <field name="name">cl</field>
+        <field name="other_names">centilitre, centilitres, centiliter, centiliters</field>
+        <field name="use_fractions" eval="False"/>
+        <field name="sequence">40</field>
+    </record>
+    <record id="recipe_unit_l" model="myndaris.recipe.unit">
+        <field name="name">l</field>
+        <field name="other_names">lt, litre, litres, liter, liters</field>
+        <field name="use_fractions" eval="False"/>
+        <field name="sequence">50</field>
+    </record>
+    <record id="recipe_unit_tsp" model="myndaris.recipe.unit">
+        <field name="name">teaspoon</field>
+        <field name="name_plural">teaspoons</field>
+        <field name="other_names">tsp, tsps</field>
+        <field name="sequence">60</field>
+    </record>
+    <record id="recipe_unit_tbsp" model="myndaris.recipe.unit">
+        <field name="name">tablespoon</field>
+        <field name="name_plural">tablespoons</field>
+        <field name="other_names">tbsp, tbsps, tbs</field>
+        <field name="sequence">70</field>
+    </record>
+    <record id="recipe_unit_cup" model="myndaris.recipe.unit">
+        <field name="name">cup</field>
+        <field name="name_plural">cups</field>
+        <field name="sequence">80</field>
+    </record>
+    <record id="recipe_unit_pinch" model="myndaris.recipe.unit">
+        <field name="name">pinch</field>
+        <field name="name_plural">pinches</field>
+        <field name="sequence">90</field>
+    </record>
+    <record id="recipe_unit_clove" model="myndaris.recipe.unit">
+        <field name="name">clove</field>
+        <field name="name_plural">cloves</field>
+        <field name="sequence">100</field>
+    </record>
+    <record id="recipe_unit_slice" model="myndaris.recipe.unit">
+        <field name="name">slice</field>
+        <field name="name_plural">slices</field>
+        <field name="sequence">110</field>
+    </record>
+    <record id="recipe_unit_leaf" model="myndaris.recipe.unit">
+        <field name="name">leaf</field>
+        <field name="name_plural">leaves</field>
+        <field name="sequence">120</field>
+    </record>
+    <record id="recipe_unit_sprig" model="myndaris.recipe.unit">
+        <field name="name">sprig</field>
+        <field name="name_plural">sprigs</field>
+        <field name="sequence">130</field>
+    </record>
+    <record id="recipe_unit_bunch" model="myndaris.recipe.unit">
+        <field name="name">bunch</field>
+        <field name="name_plural">bunches</field>
+        <field name="sequence">140</field>
+    </record>
+    <record id="recipe_unit_can" model="myndaris.recipe.unit">
+        <field name="name">can</field>
+        <field name="name_plural">cans</field>
+        <field name="other_names">tin, tins</field>
+        <field name="sequence">150</field>
+    </record>
+    <record id="recipe_unit_packet" model="myndaris.recipe.unit">
+        <field name="name">packet</field>
+        <field name="name_plural">packets</field>
+        <field name="other_names">pack, packs, package, packages, sachet, sachets</field>
+        <field name="sequence">160</field>
+    </record>
+    <record id="recipe_unit_oz" model="myndaris.recipe.unit">
+        <field name="name">oz</field>
+        <field name="other_names">ounce, ounces</field>
+        <field name="sequence">170</field>
+    </record>
+    <record id="recipe_unit_lb" model="myndaris.recipe.unit">
+        <field name="name">lb</field>
+        <field name="other_names">lbs, pound, pounds</field>
+        <field name="sequence">180</field>
+    </record>
+
+</odoo>

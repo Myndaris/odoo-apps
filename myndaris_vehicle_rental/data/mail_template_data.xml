@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+
+    <record id="mail_template_rental_confirmation" model="mail.template">
+        <field name="name">Vehicle Rental: Booking Confirmation</field>
+        <field name="model_id" ref="model_myndaris_rental_booking"/>
+        <field name="subject">Your vehicle rental {{ object.name }}</field>
+        <field name="email_from">{{ (object.company_id.email_formatted or user.email_formatted) }}</field>
+        <field name="use_default_to" eval="False"/>
+        <field name="partner_to">{{ object.partner_id.id }}</field>
+        <field name="lang">{{ object.partner_id.lang }}</field>
+        <field name="description">Sent from a rental with its dates, its price and what the customer has to bring</field>
+        <field name="body_html" type="html">
+<div style="margin: 0px; padding: 0px; font-size: 13px;">
+    <p>Hello <t t-out="object.partner_id.name or ''">Marc Demo</t>,</p>
+    <p>Your booking <strong t-out="object.name or ''">RENT/2027/0001</strong> is confirmed.</p>
+    <table style="border-collapse: collapse; font-size: 13px; margin: 0 0 13px 0;">
+        <tr><td style="padding: 4px 16px 4px 0;">Vehicle</td><td style="padding: 4px 0;"><strong t-out="object._get_vehicle_text() or ''">1234 BBB, Aurelia One</strong></td></tr>
+        <tr><td style="padding: 4px 16px 4px 0;">Pick-up</td><td style="padding: 4px 0;"><strong t-out="object._format_moment(object.date_start) or ''">1/15/27, 10:00 AM</strong><br/><t t-out="object.pickup_location_id._get_address_text(object.company_id) or ''">Main office</t></td></tr>
+        <tr><td style="padding: 4px 16px 4px 0;">Return</td><td style="padding: 4px 0;"><strong t-out="object._format_moment(object.date_end) or ''">1/18/27, 10:00 AM</strong><br/><t t-out="object.return_location_id._get_address_text(object.company_id) or ''">Main office</t></td></tr>
+        <tr><td style="padding: 4px 16px 4px 0;">Price, taxes included</td><td style="padding: 4px 0;"><strong t-out="format_amount(object.amount_total, object.currency_id) or ''">$ 120.00</strong></td></tr>
+        <tr t-if="object.deposit_amount"><td style="padding: 4px 16px 4px 0;">Deposit</td><td style="padding: 4px 0;"><t t-out="format_amount(object.deposit_amount, object.currency_id) or ''">$ 300.00</t></td></tr>
+        <tr><td style="padding: 4px 16px 4px 0;">Distance included</td><td style="padding: 4px 0;"><t t-if="object.km_included" t-out="object._format_distance(object.km_included) or ''">750 km</t><t t-else="">Unlimited</t></td></tr>
+    </table>
+    <p>Please bring the identity document and the driving licence of each driver, and the card for the deposit.</p>
+    <p>
+        <t t-out="object.company_id.name or ''">Your rental company</t>
+        <t t-if="object.company_id.phone"><br/><t t-out="object.company_id.phone">+34 600 000 000</t></t>
+    </p>
+</div>
+        </field>
+    </record>
+
+    <record id="mail_template_rental_contract" model="mail.template">
+        <field name="name">Vehicle Rental: Signed Contract</field>
+        <field name="model_id" ref="model_myndaris_rental_booking"/>
+        <field name="subject">Your rental contract {{ object.name }}</field>
+        <field name="email_from">{{ (object.company_id.email_formatted or user.email_formatted) }}</field>
+        <field name="use_default_to" eval="False"/>
+        <field name="email_to">{{ object.partner_id.email_formatted }}</field>
+        <field name="lang">{{ object.partner_id.lang }}</field>
+        <field name="description">Sent from a rental with the signed contract in PDF</field>
+        <field name="auto_delete" eval="True"/>
+        <field name="body_html" type="html">
+<div style="margin: 0px; padding: 0px; font-size: 13px;">
+    <p>Hello <t t-out="object.partner_id.name or ''">Marc Demo</t>,</p>
+    <p>You will find attached the signed contract <strong t-out="object.name or ''">RENT/2027/0001</strong> of the vehicle <strong t-out="object._get_vehicle_text() or ''">1234 BBB, Aurelia One</strong>.</p>
+    <p>Return: <strong t-out="object._format_moment(object.date_end) or ''">1/18/27, 10:00 AM</strong>, <t t-out="object.return_location_id._get_address_text(object.company_id) or ''">Main office</t>.</p>
+    <p t-if="object.company_id.phone">If you have a breakdown or an accident, call us: <t t-out="object.company_id.phone">+34 600 000 000</t>.</p>
+    <p>Have a good trip!</p>
+    <p t-out="object.company_id.name or ''">Your rental company</p>
+</div>
+        </field>
+    </record>
+
+</odoo>

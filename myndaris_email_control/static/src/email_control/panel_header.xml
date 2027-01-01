@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="myndaris_email_control.PanelHeader">
+        <div class="o_myndaris_email_header border-bottom p-3" t-if="state.data">
+            <div class="d-flex flex-wrap align-items-center gap-3 rounded border p-3"
+                 t-att-class="state.data.paused_until ? 'bg-warning-subtle border-warning text-warning-emphasis' : 'bg-view'">
+                <i class="fa fa-2x" t-att-class="state.data.paused_until ? 'fa-pause-circle' : 'fa-paper-plane text-primary'" role="img" aria-hidden="true"/>
+                <div class="o_myndaris_email_status flex-grow-1" role="status">
+                    <t t-if="state.data.paused_until">
+                        <div class="fw-bold fs-5">Emails to customers are paused until <t t-esc="pausedUntil"/></div>
+                        <div>Automatic emails to people outside the company are not sent now, nor later.</div>
+                    </t>
+                    <t t-else="">
+                        <div class="fw-bold fs-5">These are the emails that Odoo sends on its own</div>
+                        <div class="text-muted">Switch off the ones you do not want. What a person writes is never stopped.</div>
+                    </t>
+                    <div t-if="state.data.company" class="small mt-1">Company: <strong t-esc="state.data.company"/></div>
+                </div>
+                <div class="d-flex gap-4 text-center">
+                    <div>
+                        <div class="fs-3 fw-bold lh-1" t-esc="state.data.total"/>
+                        <small>automatic emails</small>
+                    </div>
+                    <div class="o_myndaris_email_off">
+                        <div class="fs-3 fw-bold lh-1" t-esc="state.data.off"/>
+                        <small>switched off</small>
+                    </div>
+                    <button type="button" class="o_myndaris_email_stopped btn btn-link text-reset p-0 text-center" t-on-click="openStopped">
+                        <div class="fs-3 fw-bold lh-1" t-esc="state.data.stopped"/>
+                        <small class="text-decoration-underline">stopped in 30 days</small>
+                    </button>
+                </div>
+                <button t-if="state.data.paused_until" type="button" class="o_myndaris_email_resume btn btn-primary" t-on-click="resume">Resume Emails Now</button>
+                <button t-else="" type="button" class="o_myndaris_email_pause btn btn-secondary" t-on-click="openPause">Pause Emails to Customers…</button>
+            </div>
+        </div>
+    </t>
+</templates>

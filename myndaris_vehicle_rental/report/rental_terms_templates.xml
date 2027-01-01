@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Printed when the company has not written its own conditions -->
+    <template id="standard_terms">
+        <ol>
+            <li>Only the drivers named in this contract may drive the vehicle. They must have a valid driving licence during the whole rental.</li>
+            <li>The customer receives the vehicle in good order, with its documents, and with the damages listed in this contract. Any other damage must be reported before leaving.</li>
+            <li>The vehicle may not be used for races, for towing or carrying passengers for payment, off public roads, under the influence of alcohol or drugs, or outside the country without written permission.</li>
+            <li>The customer returns the vehicle on the agreed date and place, with the same fuel or battery level. The extra distance, the missing fuel and the delay are charged at the prices of this contract. To keep the vehicle longer, ask us before the return date.</li>
+            <li>The customer pays the traffic fines, tolls and parking charges of the rental period. We may give the data of the driver to the authority that asks for it.</li>
+            <li>In case of accident, theft or breakdown, call us at once, do not admit any fault and, if there are other vehicles or injured people, fill in the accident report or call the police.</li>
+            <li>The deposit is returned after checking the vehicle. The charges of this contract and the damages caused during the rental can be deducted from it, with an explanation in writing.</li>
+            <li>Personal data: <t t-out="company.name"/> uses the data of this contract to manage the rental, the payment and its legal obligations, and gives it to the authorities when the law requires it. You can ask us to see, correct or delete it, and complain to the data protection authority.</li>
+        </ol>
+    </template>
+
+</odoo>

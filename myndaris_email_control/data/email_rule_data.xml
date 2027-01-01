@@ -1,0 +1,974 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="app_sale" model="myndaris.email.app">
+        <field name="name">Sales</field>
+        <field name="sequence">10</field>
+    </record>
+    <record id="app_website_sale" model="myndaris.email.app">
+        <field name="name">Online Shop</field>
+        <field name="sequence">15</field>
+    </record>
+    <record id="app_account" model="myndaris.email.app">
+        <field name="name">Invoicing</field>
+        <field name="sequence">20</field>
+    </record>
+    <record id="app_purchase" model="myndaris.email.app">
+        <field name="name">Purchase</field>
+        <field name="sequence">30</field>
+    </record>
+    <record id="app_stock" model="myndaris.email.app">
+        <field name="name">Inventory</field>
+        <field name="sequence">40</field>
+    </record>
+    <record id="app_crm" model="myndaris.email.app">
+        <field name="name">CRM</field>
+        <field name="sequence">50</field>
+    </record>
+    <record id="app_project" model="myndaris.email.app">
+        <field name="name">Project</field>
+        <field name="sequence">60</field>
+    </record>
+    <record id="app_calendar" model="myndaris.email.app">
+        <field name="name">Calendar</field>
+        <field name="sequence">70</field>
+    </record>
+    <record id="app_event" model="myndaris.email.app">
+        <field name="name">Events</field>
+        <field name="sequence">80</field>
+    </record>
+    <record id="app_website" model="myndaris.email.app">
+        <field name="name">Website</field>
+        <field name="sequence">90</field>
+    </record>
+    <record id="app_website_slides" model="myndaris.email.app">
+        <field name="name">eLearning</field>
+        <field name="sequence">95</field>
+    </record>
+    <record id="app_survey" model="myndaris.email.app">
+        <field name="name">Surveys</field>
+        <field name="sequence">100</field>
+    </record>
+    <record id="app_loyalty" model="myndaris.email.app">
+        <field name="name">Discounts and Loyalty</field>
+        <field name="sequence">105</field>
+    </record>
+    <record id="app_mass_mailing" model="myndaris.email.app">
+        <field name="name">Email Marketing</field>
+        <field name="sequence">110</field>
+    </record>
+    <record id="app_hr" model="myndaris.email.app">
+        <field name="name">Employees</field>
+        <field name="sequence">120</field>
+    </record>
+    <record id="app_hr_holidays" model="myndaris.email.app">
+        <field name="name">Time Off</field>
+        <field name="sequence">125</field>
+    </record>
+    <record id="app_hr_expense" model="myndaris.email.app">
+        <field name="name">Expenses</field>
+        <field name="sequence">130</field>
+    </record>
+    <record id="app_hr_recruitment" model="myndaris.email.app">
+        <field name="name">Recruitment</field>
+        <field name="sequence">135</field>
+    </record>
+    <record id="app_lunch" model="myndaris.email.app">
+        <field name="name">Lunch</field>
+        <field name="sequence">140</field>
+    </record>
+    <record id="app_maintenance" model="myndaris.email.app">
+        <field name="name">Maintenance</field>
+        <field name="sequence">145</field>
+    </record>
+    <record id="app_gamification" model="myndaris.email.app">
+        <field name="name">Goals and Badges</field>
+        <field name="sequence">150</field>
+    </record>
+    <record id="app_mail" model="myndaris.email.app">
+        <field name="name">Messages and Activities</field>
+        <field name="sequence">200</field>
+    </record>
+    <record id="app_security" model="myndaris.email.app">
+        <field name="name">Users and Security</field>
+        <field name="sequence">900</field>
+    </record>
+
+    <record id="rule_sale_confirmation" model="myndaris.email.rule">
+        <field name="name">Order confirmation</field>
+        <field name="code">sale_confirmation</field>
+        <field name="app_id" ref="app_sale"/>
+        <field name="module">sale</field>
+        <field name="sequence">10</field>
+        <field name="audience">external</field>
+        <field name="recipient_info">The customer</field>
+        <field name="moment">When the customer signs, pays or buys online. If you confirm it by hand, only when the quotation template has its own email.</field>
+        <field name="templates">sale.mail_template_sale_confirmation</field>
+        <field name="methods">sale.order._send_order_confirmation_mail</field>
+        <field name="match">template</field>
+        <field name="match_models">sale.order</field>
+    </record>
+
+    <record id="rule_sale_payment" model="myndaris.email.rule">
+        <field name="name">Payment received for an order</field>
+        <field name="code">sale_payment</field>
+        <field name="app_id" ref="app_sale"/>
+        <field name="module">sale</field>
+        <field name="sequence">20</field>
+        <field name="audience">external</field>
+        <field name="recipient_info">The customer</field>
+        <field name="moment">When the customer pays online but the order cannot be confirmed yet (pending or partial payment).</field>
+        <field name="templates">sale.mail_template_sale_payment_executed</field>
+        <field name="methods">sale.order._send_payment_succeeded_for_order_mail</field>
+    </record>
+
+    <record id="rule_sale_invoice" model="myndaris.email.rule">
+        <field name="name">Invoice after an online payment</field>
+        <field name="code">sale_invoice</field>
+        <field name="app_id" ref="app_sale"/>
+        <field name="module">sale</field>
+        <field name="sequence">30</field>
+        <field name="audience">external</field>
+        <field name="recipient_info">The customer</field>
+        <field name="moment">After an online payment, only if automatic invoices are switched on in the Sales settings.</field>
+        <field name="methods">payment.transaction._send_invoice</field>
+    </record>
+
+    <record id="rule_sale_assigned" model="myndaris.email.rule">
+        <field name="name">You have been assigned to an order</field>
+        <field name="code">sale_assigned</field>
+        <field name="app_id" ref="app_sale"/>
+        <field name="module">sale</field>
+        <field name="sequence">40</field>
+        <field name="audience">internal</field>
+        <field name="recipient_info">The new salesperson</field>
+        <field name="moment">When somebody else puts a colleague in charge of a quotation or an order.</field>
+        <field name="match">assign</field>
+        <field name="match_models">sale.order</field>
+    </record>
+
+    <record id="rule_sale_updates" model="myndaris.email.rule">
+        <field name="name">News about quotations and orders</field>
+        <field name="code">sale_updates</field>
+        <field name="app_id" ref="app_sale"/>
+        <field name="module">sale</field>
+        <field name="sequence">50</field>
+        <field name="audience">internal</field>
+        <field name="recipient_info">Colleagues who follow the order or its sales team</field>
+        <field name="moment">When a quotation is sent or viewed and when an order is confirmed, depending on what each follower chose.</field>
+        <field name="match">notice</field>
+        <field name="match_models">sale.order</field>
+    </record>
+
+    <record id="rule_website_sale_cart" model="myndaris.email.rule">
+        <field name="name">Abandoned cart reminder</field>
+        <field name="code">website_sale_cart</field>
+        <field name="app_id" ref="app_website_sale"/>
+        <field name="module">website_sale</field>
+        <field name="sequence">10</field>
+        <field name="audience">external</field>
+        <field name="recipient_info">Customers who left products in the cart</field>
+        <field name="moment">Some hours after leaving the cart, only if the option is on in the website settings.</field>
+        <field name="templates">website_sale.mail_template_sale_cart_recovery</field>
+        <field name="methods">website._send_abandoned_cart_email,sale.order._cart_recovery_email_send</field>
+    </record>
+
+    <record id="rule_website_sale_back" model="myndaris.email.rule">
+        <field name="name">Product back in stock</field>
+        <field name="code">website_sale_back</field>
+        <field name="app_id" ref="app_website_sale"/>
+        <field name="module">website_sale_stock</field>
+        <field name="sequence">20</field>
+        <field name="audience">external</field>
+        <field name="recipient_info">Visitors who asked to be told</field>
+        <field name="moment">When a product they were waiting for is available again.</field>
+        <field name="methods">product.product._send_availability_email</field>
+    </record>
+
+    <record id="rule_account_product" model="myndaris.email.rule">
+        <field name="name">Email linked to a product</field>
+        <field name="code">account_product</field>
+        <field name="app_id" ref="app_account"/>
+        <field name="module">product_email_template</field>
+        <field name="sequence">10</field>
+        <field name="audience">external</field>
+        <field name="recipient_info">The customer</field>
+        <field name="moment">When you confirm an invoice with a product that has its own email template.</field>
+        <field name="methods">account.move.invoice_validate_send_email</field>
+    </record>
+
+    <record id="rule_account_updates" model="myndaris.email.rule">
+        <field name="name">News about invoices</field>
+        <field name="code">account_updates</field>
+        <field name="app_id" ref="app_account"/>
+        <field name="module">account</field>
+        <field name="sequence">20</field>
+        <field name="audience">internal</field>
+        <field name="recipient_info">Colleagues who follow the invoice or its sales team</field>
+        <field name="moment">When an invoice is created, confirmed or paid, depending on what each follower chose.</field>
+        <field name="match">notice</field>
+        <field name="match_models">account.move</field>
+    </record>
+
+    <record id="rule_purchase_reminder" model="myndaris.email.rule">
+        <field name="name">Reminder before the delivery date</field>
+        <field name="code">purchase_reminder</field>
+        <field name="app_id" ref="app_purchase"/>
+        <field name="module">purchase</field>
+        <field name="sequence">10</field>
+        <field name="audience">external</field>
+        <field name="recipient_info">The vendor</field>
+        <field name="moment">Some days before the expected arrival, only if the reminder is on in the vendor or in the order.</field>
+        <field name="templates">purchase.email_template_edi_purchase_reminder</field>
+    </record>
+
+    <record id="rule_purchase_assigned" model="myndaris.email.rule">
+        <field name="name">You have been assigned to a purchase</field>
+        <field name="code">purchase_assigned</field>
+        <field name="app_id" ref="app_purchase"/>
+        <field name="module">purchase</field>
+        <field name="sequence">20</field>
+        <field name="audience">internal</field>
+        <field name="recipient_info">The new buyer</field>
+        <field name="moment">When somebody else puts a colleague in charge of a purchase order.</field>
+        <field name="match">assign</field>
+        <field name="match_models">purchase.order</field>
+    </record>
+
+    <record id="rule_purchase_updates" model="myndaris.email.rule">
+        <field name="name">News about purchases</field>
+        <field name="code">purchase_updates</field>
+        <field name="app_id" ref="app_purchase"/>
+        <field name="module">purchase</field>
+        <field name="sequence">30</field>
+        <field name="audience">internal</field>
+        <field name="recipient_info">Colleagues who follow the purchase</field>
+        <field name="moment">When a purchase is sent, confirmed or approved, depending on what each follower chose.</field>
+        <field name="match">notice</field>
+        <field name="match_models">purchase.order</field>
+    </record>
+
+    <record id="rule_stock_delivery" model="myndaris.email.rule">
+        <field name="name">Delivery confirmation</field>
+        <field name="code">stock_delivery</field>
+        <field name="app_id" ref="app_stock"/>
+        <field name="module">stock</field>
+        <field name="sequence">10</field>
+        <field name="audience">external</field>
+        <field name="recipient_info">The customer</field>
+        <field name="moment">When a delivery is validated, only if the email confirmation is on in the Inventory settings.</field>
+        <field name="templates">stock.mail_template_data_delivery_confirmation</field>
+        <field name="methods">stock.picking._send_confirmation_email</field>
+    </record>
+
+    <record id="rule_stock_assigned" model="myndaris.email.rule">
+        <field name="name">You have been assigned to a transfer</field>
+        <field name="code">stock_assigned</field>
+        <field name="app_id" ref="app_stock"/>
+        <field name="module">stock</field>
+        <field name="sequence">20</field>
+        <field name="audience">internal</field>
+        <field name="recipient_info">The new person in charge</field>
+        <field name="moment">When somebody else puts a colleague in charge of a delivery, a receipt or another transfer.</field>
+        <field name="match">assign</field>
+        <field name="match_models">stock.picking</field>
+    </record>
+
+    <record id="rule_crm_assigned" model="myndaris.email.rule">
+        <field name="name">You have been assigned to an opportunity</field>
+        <field name="code">crm_assigned</field>
+        <field name="app_id" ref="app_crm"/>
+        <field name="module">crm</field>
+        <field name="sequence">10</field>
+        <field name="audience">internal</field>
+        <field name="recipient_info">The new salesperson</field>
+        <field name="moment">When somebody else puts a colleague in charge of a lead or an opportunity.</field>
+        <field name="match">assign</field>
+        <field name="match_models">crm.lead</field>
+    </record>
+
+    <record id="rule_crm_updates" model="myndaris.email.rule">
+        <field name="name">News about opportunities</field>
+        <field name="code">crm_updates</field>
+        <field name="app_id" ref="app_crm"/>
+        <field name="module">crm</field>
+        <field name="sequence">20</field>
+        <field name="audience">internal</field>
+        <field name="recipient_info">Colleagues who follow the opportunity or its sales team</field>
+        <field name="moment">When an opportunity is created, changes stage, is won or is lost, depending on what each follower chose.</field>
+        <field name="match">notice</field>
+        <field name="match_models">crm.lead,crm.team</field>
+    </record>
+
+    <record id="rule_project_task_assigned" model="myndaris.email.rule">
+        <field name="name">You have been assigned to a task</field>
+        <field name="code">project_task_assigned</field>
+        <field name="app_id" ref="app_project"/>
+        <field name="module">project</field>
+        <field name="sequence">10</field>
+        <field name="audience">internal</field>
+        <field name="recipient_info">The colleagues added to the task</field>
+        <field name="moment">When somebody else adds a colleague to a task.</field>
+        <field name="methods">project.task._task_message_auto_subscribe_notify</field>
+    </record>
+
+    <record id="rule_project_assigned" model="myndaris.email.rule">
+        <field name="name">You have been assigned to a project</field>
+        <field name="code">project_assigned</field>
+        <field name="app_id" ref="app_project"/>
+        <field name="module">project</field>
+        <field name="sequence">20</field>
+        <field name="audience">internal</field>
+        <field name="recipient_info">The new project manager</field>
+        <field name="moment">When somebody else puts a colleague in charge of a project.</field>
+        <field name="match">assign</field>
+        <field name="match_models">project.project</field>
+    </record>
+
+    <record id="rule_project_task_stage" model="myndaris.email.rule">
+        <field name="name">A task reaches a stage</field>
+        <field name="code">project_task_stage</field>
+        <field name="app_id" ref="app_project"/>
+        <field name="module">project</field>
+        <field name="sequence">30</field>
+        <field name="audience">external</field>
+        <field name="recipient_info">The customer of the task</field>
+        <field name="moment">When a task enters a stage that has an email template.</field>
+        <field name="templates">project.mail_template_data_project_task</field>
+        <field name="match">stage</field>
+        <field name="match_models">project.task</field>
+    </record>
+
+    <record id="rule_project_stage" model="myndaris.email.rule">
+        <field name="name">A project reaches a stage</field>
+        <field name="code">project_stage</field>
+        <field name="app_id" ref="app_project"/>
+        <field name="module">project</field>
+        <field name="sequence">40</field>
+        <field name="audience">external</field>
+        <field name="recipient_info">The customer of the project</field>
+        <field name="moment">When a project enters a stage that has an email template.</field>
+        <field name="templates">project.project_done_email_template</field>
+        <field name="match">stage</field>
+        <field name="match_models">project.project</field>
+    </record>
+
+    <record id="rule_project_rating" model="myndaris.email.rule">
+        <field name="name">Request to rate the work</field>
+        <field name="code">project_rating</field>
+        <field name="app_id" ref="app_project"/>
+        <field name="module">project</field>
+        <field name="sequence">50</field>
+        <field name="audience">external</field>
+        <field name="recipient_info">The customer of the task</field>
+        <field name="moment">When a task enters a stage with customer ratings, or from time to time, as set in the project.</field>
+        <field name="templates">project.rating_project_request_email_template</field>
+        <field name="methods">project.task._send_task_rating_mail</field>
+    </record>
+
+    <record id="rule_project_task_copy" model="myndaris.email.rule">
+        <field name="name">Invitation to follow a task</field>
+        <field name="code">project_task_copy</field>
+        <field name="app_id" ref="app_project"/>
+        <field name="module">project</field>
+        <field name="sequence">60</field>
+        <field name="audience">both</field>
+        <field name="recipient_info">The people in copy of the email that created the task</field>
+        <field name="moment">When a task is created from an email with other people in copy.</field>
+        <field name="methods">project.task._send_email_notify_to_cc</field>
+    </record>
+
+    <record id="rule_project_updates" model="myndaris.email.rule">
+        <field name="name">News about tasks and projects</field>
+        <field name="code">project_updates</field>
+        <field name="app_id" ref="app_project"/>
+        <field name="module">project</field>
+        <field name="sequence">70</field>
+        <field name="audience">internal</field>
+        <field name="recipient_info">Colleagues who follow the task or the project</field>
+        <field name="moment">When a task is created, changes stage, is done or is rated, depending on what each follower chose.</field>
+        <field name="match">notice</field>
+        <field name="match_models">project.task,project.project,project.update,project.milestone</field>
+    </record>
+
+    <record id="rule_calendar_invitation" model="myndaris.email.rule">
+        <field name="name">Meeting invitation</field>
+        <field name="code">calendar_invitation</field>
+        <field name="app_id" ref="app_calendar"/>
+        <field name="module">calendar</field>
+        <field name="sequence">10</field>
+        <field name="audience">both</field>
+        <field name="recipient_info">The people invited to the meeting</field>
+        <field name="moment">When you add somebody to a meeting.</field>
+        <field name="templates">calendar.calendar_template_meeting_invitation</field>
+    </record>
+
+    <record id="rule_calendar_date" model="myndaris.email.rule">
+        <field name="name">Meeting moved to another date</field>
+        <field name="code">calendar_date</field>
+        <field name="app_id" ref="app_calendar"/>
+        <field name="module">calendar</field>
+        <field name="sequence">20</field>
+        <field name="audience">both</field>
+        <field name="recipient_info">The people invited to the meeting</field>
+        <field name="moment">When the date or the time of a meeting changes.</field>
+        <field name="templates">calendar.calendar_template_meeting_changedate</field>
+    </record>
+
+    <record id="rule_calendar_reminder" model="myndaris.email.rule">
+        <field name="name">Meeting reminder</field>
+        <field name="code">calendar_reminder</field>
+        <field name="app_id" ref="app_calendar"/>
+        <field name="module">calendar</field>
+        <field name="sequence">30</field>
+        <field name="audience">both</field>
+        <field name="recipient_info">The people invited to the meeting</field>
+        <field name="moment">Before the meeting, if it has a reminder by email.</field>
+        <field name="templates">calendar.calendar_template_meeting_reminder</field>
+        <field name="methods">calendar.alarm_manager._send_reminder</field>
+    </record>
+
+    <record id="rule_event_communication" model="myndaris.email.rule">
+        <field name="name">Registration confirmation and event reminders</field>
+        <field name="code">event_communication</field>
+        <field name="app_id" ref="app_event"/>
+        <field name="module">event</field>
+        <field name="sequence">10</field>
+        <field name="audience">external</field>
+        <field name="recipient_info">The people registered for the event</field>
+        <field name="moment">When they register and on the dates set in the Communication tab of each event.</field>
+        <field name="templates">event.event_subscription,event.event_reminder,event.event_registration_mail_template_badge</field>
+        <field name="methods">event.mail._send_mail</field>
+    </record>
+
+    <record id="rule_event_track" model="myndaris.email.rule">
+        <field name="name">A proposed talk reaches a stage</field>
+        <field name="code">event_track</field>
+        <field name="app_id" ref="app_event"/>
+        <field name="module">website_event_track</field>
+        <field name="sequence">20</field>
+        <field name="audience">external</field>
+        <field name="recipient_info">The speaker</field>
+        <field name="moment">When the proposal enters a stage that has an email template, for example when it is accepted.</field>
+        <field name="templates">website_event_track.mail_template_data_track_confirmation</field>
+        <field name="match">stage</field>
+        <field name="match_models">event.track</field>
+    </record>
+
+    <record id="rule_event_updates" model="myndaris.email.rule">
+        <field name="name">News about events</field>
+        <field name="code">event_updates</field>
+        <field name="app_id" ref="app_event"/>
+        <field name="module">event</field>
+        <field name="sequence">30</field>
+        <field name="audience">internal</field>
+        <field name="recipient_info">Colleagues who follow the event</field>
+        <field name="moment">When somebody books a stand or proposes a talk, depending on what each follower chose.</field>
+        <field name="match">notice</field>
+        <field name="match_models">event.event,event.track</field>
+    </record>
+
+    <record id="rule_website_blog" model="myndaris.email.rule">
+        <field name="name">New blog post</field>
+        <field name="code">website_blog</field>
+        <field name="app_id" ref="app_website"/>
+        <field name="module">website_blog</field>
+        <field name="sequence">10</field>
+        <field name="audience">both</field>
+        <field name="recipient_info">The people who follow the blog</field>
+        <field name="moment">When a post is published.</field>
+        <field name="methods">blog.post._check_for_publication</field>
+        <field name="match">notice</field>
+        <field name="match_models">blog.blog</field>
+    </record>
+
+    <record id="rule_website_forum" model="myndaris.email.rule">
+        <field name="name">New questions and answers in the forum</field>
+        <field name="code">website_forum</field>
+        <field name="app_id" ref="app_website"/>
+        <field name="module">website_forum</field>
+        <field name="sequence">20</field>
+        <field name="audience">both</field>
+        <field name="recipient_info">The people who follow the question, its tags or the forum</field>
+        <field name="moment">When somebody asks or answers.</field>
+        <field name="methods">forum.post._notify_state_update</field>
+        <field name="match">notice</field>
+        <field name="match_models">forum.post,forum.forum</field>
+    </record>
+
+    <record id="rule_website_donation" model="myndaris.email.rule">
+        <field name="name">Donation confirmation</field>
+        <field name="code">website_donation</field>
+        <field name="app_id" ref="app_website"/>
+        <field name="module">website_payment</field>
+        <field name="sequence">30</field>
+        <field name="audience">both</field>
+        <field name="recipient_info">The donor and the address you chose for the notice</field>
+        <field name="moment">When a donation is made on the website.</field>
+        <field name="templates">website_payment.mail_template_donation</field>
+        <field name="methods">payment.transaction._send_donation_email</field>
+    </record>
+
+    <record id="rule_website_slides_published" model="myndaris.email.rule">
+        <field name="name">New content in a course</field>
+        <field name="code">website_slides_published</field>
+        <field name="app_id" ref="app_website_slides"/>
+        <field name="module">website_slides</field>
+        <field name="sequence">10</field>
+        <field name="audience">both</field>
+        <field name="recipient_info">The attendees of the course</field>
+        <field name="moment">When you publish a lesson.</field>
+        <field name="templates">website_slides.slide_template_published</field>
+        <field name="methods">slide.slide._post_publication</field>
+        <field name="match">notice</field>
+        <field name="match_models">slide.channel</field>
+    </record>
+
+    <record id="rule_website_slides_completed" model="myndaris.email.rule">
+        <field name="name">Course completed</field>
+        <field name="code">website_slides_completed</field>
+        <field name="app_id" ref="app_website_slides"/>
+        <field name="module">website_slides</field>
+        <field name="sequence">20</field>
+        <field name="audience">both</field>
+        <field name="recipient_info">The attendee</field>
+        <field name="moment">When somebody finishes a course.</field>
+        <field name="templates">website_slides.mail_template_channel_completed</field>
+        <field name="methods">slide.channel.partner._send_completed_mail</field>
+    </record>
+
+    <record id="rule_website_slides_failed" model="myndaris.email.rule">
+        <field name="name">Certification failed</field>
+        <field name="code">website_slides_failed</field>
+        <field name="app_id" ref="app_website_slides"/>
+        <field name="module">website_slides_survey</field>
+        <field name="sequence">30</field>
+        <field name="audience">both</field>
+        <field name="recipient_info">The attendee</field>
+        <field name="moment">When somebody fails a certification and has no attempts left.</field>
+        <field name="templates">website_slides_survey.mail_template_user_input_certification_failed</field>
+    </record>
+
+    <record id="rule_survey_certification" model="myndaris.email.rule">
+        <field name="name">Certificate</field>
+        <field name="code">survey_certification</field>
+        <field name="app_id" ref="app_survey"/>
+        <field name="module">survey</field>
+        <field name="sequence">10</field>
+        <field name="audience">external</field>
+        <field name="recipient_info">The participant who passed</field>
+        <field name="moment">When somebody passes a certification.</field>
+        <field name="templates">survey.mail_template_certification</field>
+        <field name="match">template</field>
+        <field name="match_models">survey.user_input</field>
+    </record>
+
+    <record id="rule_survey_updates" model="myndaris.email.rule">
+        <field name="name">New answers to a survey</field>
+        <field name="code">survey_updates</field>
+        <field name="app_id" ref="app_survey"/>
+        <field name="module">survey</field>
+        <field name="sequence">20</field>
+        <field name="audience">internal</field>
+        <field name="recipient_info">Colleagues who follow the survey</field>
+        <field name="moment">When somebody finishes a survey, depending on what each follower chose.</field>
+        <field name="match">notice</field>
+        <field name="match_models">survey.survey,survey.user_input</field>
+    </record>
+
+    <record id="rule_loyalty" model="myndaris.email.rule">
+        <field name="name">Gift cards, coupons and points</field>
+        <field name="code">loyalty</field>
+        <field name="app_id" ref="app_loyalty"/>
+        <field name="module">loyalty</field>
+        <field name="sequence">10</field>
+        <field name="audience">external</field>
+        <field name="recipient_info">The customer</field>
+        <field name="moment">When a card or coupon is created or reaches the points set in its program.</field>
+        <field name="templates">loyalty.mail_template_gift_card,loyalty.mail_template_loyalty_card</field>
+        <field name="methods">loyalty.card._send_creation_communication,loyalty.card._send_points_reach_communication</field>
+    </record>
+
+    <record id="rule_mass_mailing" model="myndaris.email.rule">
+        <field name="name">Results of a mailing</field>
+        <field name="code">mass_mailing</field>
+        <field name="app_id" ref="app_mass_mailing"/>
+        <field name="module">mass_mailing</field>
+        <field name="sequence">10</field>
+        <field name="audience">internal</field>
+        <field name="recipient_info">The person responsible for the mailing</field>
+        <field name="moment">One day after sending it.</field>
+        <field name="methods">mailing.mailing._action_send_statistics</field>
+    </record>
+
+    <record id="rule_hr_updates" model="myndaris.email.rule">
+        <field name="name">News about employees</field>
+        <field name="code">hr_updates</field>
+        <field name="app_id" ref="app_hr"/>
+        <field name="module">hr</field>
+        <field name="sequence">10</field>
+        <field name="audience">internal</field>
+        <field name="recipient_info">The people in charge of Employees and those who follow the employee</field>
+        <field name="moment">When an employee changes personal data or a contract is about to end.</field>
+        <field name="match">notice</field>
+        <field name="match_models">hr.employee,hr.contract,hr.department</field>
+    </record>
+
+    <record id="rule_hr_leave" model="myndaris.email.rule">
+        <field name="name">Time off requested, approved or refused</field>
+        <field name="code">hr_leave</field>
+        <field name="app_id" ref="app_hr_holidays"/>
+        <field name="module">hr_holidays</field>
+        <field name="sequence">10</field>
+        <field name="audience">internal</field>
+        <field name="recipient_info">The employee and whoever approves the time off</field>
+        <field name="moment">When a request changes status.</field>
+        <field name="methods">hr.leave._notify_change,hr.leave._notify_manager</field>
+        <field name="match">notice</field>
+        <field name="match_models">hr.leave,hr.leave.allocation</field>
+    </record>
+
+    <record id="rule_hr_expense_received" model="myndaris.email.rule">
+        <field name="name">Expense created from an email</field>
+        <field name="code">hr_expense_received</field>
+        <field name="app_id" ref="app_hr_expense"/>
+        <field name="module">hr_expense</field>
+        <field name="sequence">10</field>
+        <field name="audience">internal</field>
+        <field name="recipient_info">The employee who sent the email</field>
+        <field name="moment">When an expense arrives by email and is registered.</field>
+        <field name="methods">hr.expense._send_expense_success_mail</field>
+    </record>
+
+    <record id="rule_hr_expense_updates" model="myndaris.email.rule">
+        <field name="name">Expense approved, refused or paid</field>
+        <field name="code">hr_expense_updates</field>
+        <field name="app_id" ref="app_hr_expense"/>
+        <field name="module">hr_expense</field>
+        <field name="sequence">20</field>
+        <field name="audience">internal</field>
+        <field name="recipient_info">The employee and whoever follows the expense</field>
+        <field name="moment">When an expense changes status.</field>
+        <field name="match">notice</field>
+        <field name="match_models">hr.expense,hr.expense.sheet</field>
+    </record>
+
+    <record id="rule_hr_applicant_stage" model="myndaris.email.rule">
+        <field name="name">An application reaches a stage</field>
+        <field name="code">hr_applicant_stage</field>
+        <field name="app_id" ref="app_hr_recruitment"/>
+        <field name="module">hr_recruitment</field>
+        <field name="sequence">10</field>
+        <field name="audience">external</field>
+        <field name="recipient_info">The applicant</field>
+        <field name="moment">When an application enters a stage that has an email template, for example the message that says it was received.</field>
+        <field name="templates">hr_recruitment.email_template_data_applicant_congratulations</field>
+        <field name="match">stage</field>
+        <field name="match_models">hr.applicant</field>
+    </record>
+
+    <record id="rule_hr_applicant_assigned" model="myndaris.email.rule">
+        <field name="name">You have been assigned to an application</field>
+        <field name="code">hr_applicant_assigned</field>
+        <field name="app_id" ref="app_hr_recruitment"/>
+        <field name="module">hr_recruitment</field>
+        <field name="sequence">20</field>
+        <field name="audience">internal</field>
+        <field name="recipient_info">The new recruiter</field>
+        <field name="moment">When somebody else puts a colleague in charge of an application or a job position.</field>
+        <field name="match">assign</field>
+        <field name="match_models">hr.applicant,hr.job</field>
+    </record>
+
+    <record id="rule_hr_applicant_updates" model="myndaris.email.rule">
+        <field name="name">News about applications</field>
+        <field name="code">hr_applicant_updates</field>
+        <field name="app_id" ref="app_hr_recruitment"/>
+        <field name="module">hr_recruitment</field>
+        <field name="sequence">30</field>
+        <field name="audience">internal</field>
+        <field name="recipient_info">The interviewers and the colleagues who follow the job position</field>
+        <field name="moment">When an application arrives, changes stage or gets a new interviewer.</field>
+        <field name="match">notice</field>
+        <field name="match_models">hr.applicant,hr.job</field>
+    </record>
+
+    <record id="rule_lunch_supplier" model="myndaris.email.rule">
+        <field name="name">Lunch order</field>
+        <field name="code">lunch_supplier</field>
+        <field name="app_id" ref="app_lunch"/>
+        <field name="module">lunch</field>
+        <field name="sequence">10</field>
+        <field name="audience">external</field>
+        <field name="recipient_info">The lunch vendor</field>
+        <field name="moment">Every day at the time set in the vendor.</field>
+        <field name="templates">lunch.lunch_order_mail_supplier</field>
+        <field name="methods">lunch.supplier._send_auto_email</field>
+    </record>
+
+    <record id="rule_lunch_notice" model="myndaris.email.rule">
+        <field name="name">Lunch notices</field>
+        <field name="code">lunch_notice</field>
+        <field name="app_id" ref="app_lunch"/>
+        <field name="module">lunch</field>
+        <field name="sequence">20</field>
+        <field name="audience">internal</field>
+        <field name="recipient_info">The colleagues who order lunch</field>
+        <field name="moment">When the lunch arrives and at the time of each notice.</field>
+        <field name="methods">lunch.alert._notify_chat,lunch.order.action_notify</field>
+    </record>
+
+    <record id="rule_maintenance_assigned" model="myndaris.email.rule">
+        <field name="name">You have been assigned to a maintenance request</field>
+        <field name="code">maintenance_assigned</field>
+        <field name="app_id" ref="app_maintenance"/>
+        <field name="module">maintenance</field>
+        <field name="sequence">10</field>
+        <field name="audience">internal</field>
+        <field name="recipient_info">The new technician</field>
+        <field name="moment">When somebody else puts a colleague in charge of a request.</field>
+        <field name="match">assign</field>
+        <field name="match_models">maintenance.request</field>
+    </record>
+
+    <record id="rule_maintenance_updates" model="myndaris.email.rule">
+        <field name="name">News about maintenance</field>
+        <field name="code">maintenance_updates</field>
+        <field name="app_id" ref="app_maintenance"/>
+        <field name="module">maintenance</field>
+        <field name="sequence">20</field>
+        <field name="audience">internal</field>
+        <field name="recipient_info">Colleagues who follow the request or the machine</field>
+        <field name="moment">When a request is created or changes status.</field>
+        <field name="match">notice</field>
+        <field name="match_models">maintenance.request,maintenance.equipment,maintenance.equipment.category</field>
+    </record>
+
+    <record id="rule_gamification" model="myndaris.email.rule">
+        <field name="name">Badges, ranks and goals</field>
+        <field name="code">gamification</field>
+        <field name="app_id" ref="app_gamification"/>
+        <field name="module">gamification</field>
+        <field name="sequence">10</field>
+        <field name="audience">both</field>
+        <field name="recipient_info">The person who wins the badge or takes part in the challenge</field>
+        <field name="moment">When somebody wins a badge or a rank, and in the reports of each challenge.</field>
+        <field name="templates">gamification.email_template_badge_received,gamification.email_template_goal_reminder,gamification.mail_template_data_new_rank_reached,gamification.simple_report_template</field>
+        <field name="methods">gamification.badge.user._send_badge,gamification.challenge.report_progress,gamification.goal._check_remind_delay</field>
+    </record>
+
+    <record id="rule_activity_assigned" model="myndaris.email.rule">
+        <field name="name">Activity assigned to you</field>
+        <field name="code">activity_assigned</field>
+        <field name="app_id" ref="app_mail"/>
+        <field name="module">mail</field>
+        <field name="sequence">10</field>
+        <field name="audience">internal</field>
+        <field name="recipient_info">The colleague who has to do it</field>
+        <field name="moment">When somebody else plans a call, a to-do or another activity for a colleague.</field>
+    </record>
+
+    <record id="rule_assigned_other" model="myndaris.email.rule">
+        <field name="name">You have been assigned to another document</field>
+        <field name="code">assigned_other</field>
+        <field name="app_id" ref="app_mail"/>
+        <field name="module">mail</field>
+        <field name="sequence">20</field>
+        <field name="audience">internal</field>
+        <field name="recipient_info">The new person in charge</field>
+        <field name="moment">When somebody else puts a colleague in charge of a document of an app without its own line here.</field>
+    </record>
+
+    <record id="rule_updates_customer" model="myndaris.email.rule">
+        <field name="name">News about documents, to customers</field>
+        <field name="code">updates_customer</field>
+        <field name="app_id" ref="app_mail"/>
+        <field name="module">mail</field>
+        <field name="sequence">30</field>
+        <field name="audience">external</field>
+        <field name="recipient_info">Customers and other outside people who follow the document</field>
+        <field name="moment">When Odoo writes an automatic message in an order, a task or any other document they follow.</field>
+    </record>
+
+    <record id="rule_updates_internal" model="myndaris.email.rule">
+        <field name="name">Other news about documents</field>
+        <field name="code">updates_internal</field>
+        <field name="app_id" ref="app_mail"/>
+        <field name="module">mail</field>
+        <field name="sequence">40</field>
+        <field name="audience">internal</field>
+        <field name="recipient_info">Colleagues who follow the document</field>
+        <field name="moment">When Odoo writes an automatic message in a document of an app without its own line here.</field>
+    </record>
+
+    <record id="rule_notices_other" model="myndaris.email.rule">
+        <field name="name">Other notices to colleagues</field>
+        <field name="code">notices_other</field>
+        <field name="app_id" ref="app_mail"/>
+        <field name="module">mail</field>
+        <field name="sequence">50</field>
+        <field name="audience">internal</field>
+        <field name="recipient_info">The colleague concerned</field>
+        <field name="moment">When an app warns somebody directly, for example because a scheduled message could not be sent.</field>
+    </record>
+
+    <record id="rule_automation" model="myndaris.email.rule">
+        <field name="name">Emails of automation rules</field>
+        <field name="code">automation</field>
+        <field name="app_id" ref="app_mail"/>
+        <field name="module">mail</field>
+        <field name="sequence">60</field>
+        <field name="audience">both</field>
+        <field name="recipient_info">Whoever the rule says</field>
+        <field name="moment">When an automation rule or a server action sends an email template.</field>
+    </record>
+
+    <record id="rule_stage_other" model="myndaris.email.rule">
+        <field name="name">Another document reaches a stage</field>
+        <field name="code">stage_other</field>
+        <field name="app_id" ref="app_mail"/>
+        <field name="module">mail</field>
+        <field name="sequence">70</field>
+        <field name="audience">both</field>
+        <field name="recipient_info">Whoever the template is addressed to</field>
+        <field name="moment">When a document of an app without its own line here enters a stage that has an email template.</field>
+    </record>
+
+    <record id="rule_bounce" model="myndaris.email.rule">
+        <field name="name">Reply to an email that Odoo does not accept</field>
+        <field name="code">bounce</field>
+        <field name="app_id" ref="app_mail"/>
+        <field name="module">mail</field>
+        <field name="sequence">80</field>
+        <field name="audience">external</field>
+        <field name="recipient_info">Whoever sent that email</field>
+        <field name="moment">When an email arrives at an address of your Odoo that does not exist or is private.</field>
+    </record>
+
+    <record id="rule_digest" model="myndaris.email.rule">
+        <field name="name">Summary of your figures</field>
+        <field name="code">digest</field>
+        <field name="app_id" ref="app_mail"/>
+        <field name="module">digest</field>
+        <field name="sequence">90</field>
+        <field name="audience">internal</field>
+        <field name="recipient_info">The colleagues subscribed to the digest</field>
+        <field name="moment">Every day, week, month or quarter, as set in the digest.</field>
+        <field name="methods">digest.digest._action_send_to_user</field>
+    </record>
+
+    <record id="rule_invitation_reminder" model="myndaris.email.rule">
+        <field name="name">Reminder of unused invitations</field>
+        <field name="code">invitation_reminder</field>
+        <field name="app_id" ref="app_mail"/>
+        <field name="module">auth_signup</field>
+        <field name="sequence">100</field>
+        <field name="audience">internal</field>
+        <field name="recipient_info">The person who sent the invitation</field>
+        <field name="moment">Five days after inviting a colleague who has not entered Odoo yet.</field>
+        <field name="templates">auth_signup.mail_template_data_unregistered_users</field>
+    </record>
+
+    <record id="rule_mail_group_moderation" model="myndaris.email.rule">
+        <field name="name">Messages waiting for a moderator</field>
+        <field name="code">mail_group_moderation</field>
+        <field name="app_id" ref="app_mail"/>
+        <field name="module">mail_group</field>
+        <field name="sequence">110</field>
+        <field name="audience">internal</field>
+        <field name="recipient_info">The moderators of the mailing group</field>
+        <field name="moment">Every day while there are messages to review.</field>
+        <field name="methods">mail.group._notify_moderators</field>
+    </record>
+
+    <record id="rule_mail_group_guidelines" model="myndaris.email.rule">
+        <field name="name">Guidelines of a mailing group</field>
+        <field name="code">mail_group_guidelines</field>
+        <field name="app_id" ref="app_mail"/>
+        <field name="module">mail_group</field>
+        <field name="sequence">120</field>
+        <field name="audience">both</field>
+        <field name="recipient_info">The members of the group</field>
+        <field name="moment">When somebody joins a group that sends its guidelines.</field>
+        <field name="templates">mail_group.mail_template_guidelines</field>
+        <field name="methods">mail.group.action_send_guidelines</field>
+    </record>
+
+    <record id="rule_security_password" model="myndaris.email.rule">
+        <field name="name">Password reset and invitations to users</field>
+        <field name="code">security_password</field>
+        <field name="app_id" ref="app_security"/>
+        <field name="module">auth_signup</field>
+        <field name="sequence">10</field>
+        <field name="audience">both</field>
+        <field name="recipient_info">The user</field>
+        <field name="moment">When somebody forgets the password, is invited or creates an account.</field>
+        <field name="locked" eval="True"/>
+        <field name="templates">auth_signup.set_password_email,auth_signup.mail_template_user_signup_account_created</field>
+        <field name="methods">res.users._action_reset_password</field>
+    </record>
+
+    <record id="rule_security_alert" model="myndaris.email.rule">
+        <field name="name">Security alert about an account</field>
+        <field name="code">security_alert</field>
+        <field name="app_id" ref="app_security"/>
+        <field name="module">mail</field>
+        <field name="sequence">20</field>
+        <field name="audience">both</field>
+        <field name="recipient_info">The user</field>
+        <field name="moment">When the password, the login or another security option changes.</field>
+        <field name="locked" eval="True"/>
+    </record>
+
+    <record id="rule_security_code" model="myndaris.email.rule">
+        <field name="name">Two-step verification code</field>
+        <field name="code">security_code</field>
+        <field name="app_id" ref="app_security"/>
+        <field name="module">auth_totp_mail</field>
+        <field name="sequence">30</field>
+        <field name="audience">both</field>
+        <field name="recipient_info">The user</field>
+        <field name="moment">When somebody enters with two-step verification or is asked to use it.</field>
+        <field name="locked" eval="True"/>
+        <field name="templates">auth_totp_mail.mail_template_totp_invite,auth_totp_mail_enforce.mail_template_totp_mail_code</field>
+    </record>
+
+    <record id="rule_security_portal" model="myndaris.email.rule">
+        <field name="name">Invitation to the customer portal</field>
+        <field name="code">security_portal</field>
+        <field name="app_id" ref="app_security"/>
+        <field name="module">portal</field>
+        <field name="sequence">40</field>
+        <field name="audience">external</field>
+        <field name="recipient_info">The customer you invite</field>
+        <field name="moment">When you give somebody access to the portal.</field>
+        <field name="locked" eval="True"/>
+        <field name="templates">portal.mail_template_data_portal_welcome</field>
+        <field name="methods">portal.wizard.user._send_email</field>
+    </record>
+
+    <record id="rule_security_profile" model="myndaris.email.rule">
+        <field name="name">Confirmation of an email address</field>
+        <field name="code">security_profile</field>
+        <field name="app_id" ref="app_security"/>
+        <field name="module">website_profile</field>
+        <field name="sequence">50</field>
+        <field name="audience">external</field>
+        <field name="recipient_info">The visitor who signs up on the website</field>
+        <field name="moment">When somebody signs up in the forum or in the courses.</field>
+        <field name="locked" eval="True"/>
+        <field name="templates">website_profile.validation_email</field>
+    </record>
+
+    <record id="rule_security_mail_group" model="myndaris.email.rule">
+        <field name="name">Confirmation of a mailing list</field>
+        <field name="code">security_mail_group</field>
+        <field name="app_id" ref="app_security"/>
+        <field name="module">mail_group</field>
+        <field name="sequence">60</field>
+        <field name="audience">external</field>
+        <field name="recipient_info">Whoever joins or leaves the list</field>
+        <field name="moment">When somebody asks to join or leave a mailing list.</field>
+        <field name="locked" eval="True"/>
+        <field name="templates">mail_group.mail_template_list_subscribe,mail_group.mail_template_list_unsubscribe</field>
+    </record>
+</odoo>

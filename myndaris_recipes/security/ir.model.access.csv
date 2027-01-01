@@ -1,0 +1,26 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_myndaris_recipe_public,myndaris.recipe public,model_myndaris_recipe,base.group_public,1,0,0,0
+access_myndaris_recipe_portal,myndaris.recipe portal,model_myndaris_recipe,base.group_portal,1,0,0,0
+access_myndaris_recipe_user,myndaris.recipe user,model_myndaris_recipe,base.group_user,1,0,0,0
+access_myndaris_recipe_designer,myndaris.recipe designer,model_myndaris_recipe,website.group_website_designer,1,1,1,1
+access_myndaris_recipe_ingredient_public,myndaris.recipe.ingredient public,model_myndaris_recipe_ingredient,base.group_public,1,0,0,0
+access_myndaris_recipe_ingredient_portal,myndaris.recipe.ingredient portal,model_myndaris_recipe_ingredient,base.group_portal,1,0,0,0
+access_myndaris_recipe_ingredient_user,myndaris.recipe.ingredient user,model_myndaris_recipe_ingredient,base.group_user,1,0,0,0
+access_myndaris_recipe_ingredient_designer,myndaris.recipe.ingredient designer,model_myndaris_recipe_ingredient,website.group_website_designer,1,1,1,1
+access_myndaris_recipe_step_public,myndaris.recipe.step public,model_myndaris_recipe_step,base.group_public,1,0,0,0
+access_myndaris_recipe_step_portal,myndaris.recipe.step portal,model_myndaris_recipe_step,base.group_portal,1,0,0,0
+access_myndaris_recipe_step_user,myndaris.recipe.step user,model_myndaris_recipe_step,base.group_user,1,0,0,0
+access_myndaris_recipe_step_designer,myndaris.recipe.step designer,model_myndaris_recipe_step,website.group_website_designer,1,1,1,1
+access_myndaris_recipe_category_public,myndaris.recipe.category public,model_myndaris_recipe_category,base.group_public,1,0,0,0
+access_myndaris_recipe_category_portal,myndaris.recipe.category portal,model_myndaris_recipe_category,base.group_portal,1,0,0,0
+access_myndaris_recipe_category_user,myndaris.recipe.category user,model_myndaris_recipe_category,base.group_user,1,0,0,0
+access_myndaris_recipe_category_designer,myndaris.recipe.category designer,model_myndaris_recipe_category,website.group_website_designer,1,1,1,1
+access_myndaris_recipe_diet_public,myndaris.recipe.diet public,model_myndaris_recipe_diet,base.group_public,1,0,0,0
+access_myndaris_recipe_diet_portal,myndaris.recipe.diet portal,model_myndaris_recipe_diet,base.group_portal,1,0,0,0
+access_myndaris_recipe_diet_user,myndaris.recipe.diet user,model_myndaris_recipe_diet,base.group_user,1,0,0,0
+access_myndaris_recipe_diet_designer,myndaris.recipe.diet designer,model_myndaris_recipe_diet,website.group_website_designer,1,1,1,1
+access_myndaris_recipe_unit_public,myndaris.recipe.unit public,model_myndaris_recipe_unit,base.group_public,1,0,0,0
+access_myndaris_recipe_unit_portal,myndaris.recipe.unit portal,model_myndaris_recipe_unit,base.group_portal,1,0,0,0
+access_myndaris_recipe_unit_user,myndaris.recipe.unit user,model_myndaris_recipe_unit,base.group_user,1,0,0,0
+access_myndaris_recipe_unit_designer,myndaris.recipe.unit designer,model_myndaris_recipe_unit,website.group_website_designer,1,1,1,1
+access_myndaris_recipe_paste_designer,myndaris.recipe.paste designer,model_myndaris_recipe_paste,website.group_website_designer,1,1,1,0
