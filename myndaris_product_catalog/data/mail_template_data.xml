@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+
+    <record id="mail_template_catalog" model="mail.template">
+        <field name="name">Product Catalog: Send to a Customer</field>
+        <field name="model_id" ref="model_myndaris_product_catalog"/>
+        <field name="subject">{{ object.company_id.name }}: {{ object.cover_title or object.name }}</field>
+        <field name="email_from">{{ (user.email_formatted or object.company_id.email_formatted) }}</field>
+        <field name="use_default_to" eval="False"/>
+        <field name="partner_to">{{ object.partner_id.id or '' }}</field>
+        <field name="description">Text of the message when you send a product catalog by email.</field>
+        <field name="body_html" type="html">
+<div style="margin: 0px; padding: 0px;">
+    <p style="margin: 0px 0px 14px 0px;">Hello<t t-if="object.partner_id"> <t t-out="object.partner_id.name or ''">Marina Soler</t></t>,</p>
+    <p style="margin: 0px 0px 14px 0px;">Here you have our catalog <strong t-out="object.cover_title or object.name">Spring 2027</strong>.<t t-if="object.valid_until and object.price_mode != 'none'"> The prices are valid until <t t-out="format_date(object.valid_until)">06/30/2027</t>.</t></p>
+    <p t-if="object.public_url and not object.public_expired" style="margin: 22px 0px 24px 0px;">
+        <a t-att-href="object.public_url" t-attf-style="display: inline-block; padding: 12px 24px; border-radius: 6px; font-weight: bold; text-decoration: none; background-color: {{ object.company_id.email_secondary_color or '#1F5C6B' }}; color: {{ object.company_id.email_primary_color or '#FFFFFF' }};">Download the catalog</a>
+    </p>
+    <p style="margin: 0px 0px 14px 0px;">If you need anything else, reply to this message and we will help you.</p>
+</div>
+        </field>
+        <field name="lang">{{ object.lang }}</field>
+        <field name="auto_delete" eval="False"/>
+    </record>
+
+</odoo>

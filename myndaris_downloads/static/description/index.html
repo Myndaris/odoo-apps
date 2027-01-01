@@ -1,0 +1,64 @@
+<section style="max-width: 880px; margin: 0 auto; padding: 32px 16px; font-family: Arial, Helvetica, sans-serif; color: #2b2b2b; line-height: 1.6;">
+    <img src="banner.png" alt="Downloads Page for Odoo Website: download center with manuals, catalogs and price lists" style="display: block; width: 100%; height: auto; margin: 0 0 24px 0;"/>
+    <h1 style="font-size: 30px; margin: 0 0 8px 0;">Downloads Page for Odoo Website</h1>
+    <p style="font-size: 17px; margin: 0 0 24px 0;">A download center for your website: manuals, catalogs, price lists, certificates, forms and software, with instant search, versions and links that never break. For manufacturers, distributors, schools, associations and any company that sends the same PDF again and again.</p>
+
+    <h2 style="font-size: 22px; margin: 24px 0 8px 0;">What it does</h2>
+    <ul style="padding-left: 20px;">
+        <li><strong>The page /downloads</strong> with your categories, search while the visitor writes, and filters by type of file and language. Choose between cards and a compact table.</li>
+        <li><strong>Drag several files at once</strong> to the list of documents in Odoo and each one becomes a document. The title and the version are taken from the name of the file.</li>
+        <li><strong>A link that never changes:</strong> upload a new version and the link, the page and the QR code that you printed give the new file. The older versions are kept, and you can show them or not. If the last one has a mistake, go back to another one with a button.</li>
+        <li><strong>One page per document</strong> with its description, version, date, size, languages, what is new and related documents. It is ready for search engines: title, description, breadcrumb and sitemap.</li>
+        <li><strong>You choose who can download each document:</strong> everybody, signed-in customers, customers with a tag, or those who fill in a short form. You can also hide a document from the people who cannot download it.</li>
+        <li><strong>Short form (lead magnet):</strong> name, email, company and the text that they accept. The visitor gets the file at once on the same page, and you see the answers in Odoo. If you have the CRM, each answer can create an opportunity.</li>
+        <li><strong>Documents on the product page:</strong> if you have the online shop of Odoo, choose the products of each document and it appears on their pages. Without the shop, everything else works the same.</li>
+        <li><strong>A website builder block</strong> to show some categories or the documents that you choose on any page.</li>
+        <li><strong>Publication and expiry dates,</strong> categories in the order that you want, several websites and companies, and texts in all your languages. English and Spanish are included.</li>
+        <li><strong>Downloads per day</strong> of each document, in a chart. Only totals, without cookies or visitor data.</li>
+    </ul>
+
+    <!-- screenshots -->
+    <h2 style="font-size: 22px; margin: 24px 0 8px 0;">Screenshots</h2>
+    <p style="margin: 16px 0 6px 0;">Your downloads page: categories, instant search and filters by type and language.</p>
+    <img src="main_screenshot.jpg" alt="Your downloads page: categories, instant search and filters by type and language" style="display: block; width: 100%; height: auto; border: 1px solid #dddddd;"/>
+    <p style="margin: 16px 0 6px 0;">One page per document: version, date, size, older versions and a link that never changes.</p>
+    <img src="screenshot_2.jpg" alt="One page per document: version, date, size, older versions and a link that never changes" style="display: block; width: 100%; height: auto; border: 1px solid #dddddd;"/>
+    <p style="margin: 16px 0 6px 0;">Ask for a short form if you want: the visitor gets the file at once and you get the contact.</p>
+    <img src="screenshot_3.jpg" alt="Ask for a short form if you want: the visitor gets the file at once and you get the contact" style="display: block; width: 100%; height: auto; border: 1px solid #dddddd;"/>
+    <p style="margin: 16px 0 6px 0;">In Odoo: drag several files to the list, and see who can download each one and how many times it was.</p>
+    <img src="screenshot_4.jpg" alt="In Odoo: drag several files to the list, and see who can download each one and how many times it was" style="display: block; width: 100%; height: auto; border: 1px solid #dddddd;"/>
+    <p style="margin: 16px 0 6px 0;">With the online shop of Odoo, the documents also appear on the page of each product.</p>
+    <img src="screenshot_5.jpg" alt="With the online shop of Odoo, the documents also appear on the page of each product" style="display: block; width: 100%; height: auto; border: 1px solid #dddddd;"/>
+    <!-- /screenshots -->
+
+    <h2 style="font-size: 22px; margin: 24px 0 8px 0;">How to configure it</h2>
+    <ol style="padding-left: 20px;">
+        <li>Open <strong>Website &gt; Downloads &gt; Documents</strong> and drag your files to the list.</li>
+        <li>Open each document to write its short description, and choose its category and who can download it.</li>
+        <li>Publish it. You can also select several in the list and press <strong>Publish</strong>.</li>
+        <li>When there is a new edition, press <strong>New Version</strong> in the document. The link does not change.</li>
+        <li>In <strong>Website &gt; Configuration &gt; Settings &gt; Downloads Page</strong> choose the design, the allowed types of file and their size, and the text, the privacy policy and the months of the form.</li>
+        <li>In the website editor, add the block <strong>Downloads</strong> where you want it. To change the texts of the page /downloads, or to add photos above and below the list, edit the page as any other.</li>
+        <li>The permission "Manage Downloads" says who can upload documents and read the answers. The administrator has it from the start.</li>
+    </ol>
+
+    <h2 style="font-size: 22px; margin: 24px 0 8px 0;">Security and data</h2>
+    <ul style="padding-left: 20px;">
+        <li>The files are private. Each time that somebody asks for one, the module checks if it is published, its dates and the permission. To guess the number of a document is useless.</li>
+        <li>Only the types of file that you allow are accepted. Web pages, drawings with scripts and programs are only downloaded: they are never opened inside your website.</li>
+        <li>The form stores in your Odoo the name, the email, the company, the accepted text and the documents. The answers are deleted after 12 months, or the months that you choose. If you use the option of the CRM, the opportunities have the same name, email and company, and they are not deleted with the answers. A cookie of the session, the same one that Odoo always uses, remembers that the form is already filled in.</li>
+        <li>The module does not send any email, and nothing is sent outside your Odoo. The form has a hidden trap for robots and limits per hour. If your Odoo is behind a web server such as Nginx, the limit per connection only works with the option proxy_mode of Odoo.</li>
+        <li>A small "Powered by Myndaris" link is optional and is off by default.</li>
+    </ul>
+
+    <h2 style="font-size: 22px; margin: 24px 0 8px 0;">What it does not do</h2>
+    <ul style="padding-left: 20px;">
+        <li>It does not check the email address that the visitor writes, and it does not send the file by email.</li>
+        <li>Each document has one file. For a manual in three languages, create three documents and use the language filter. It does not show links to files of other websites.</li>
+        <li>It does not look for viruses in the files, nor for words inside them. The search uses the titles, the descriptions, the categories, the file names and the search words that you add.</li>
+        <li>Odoo does not accept files of more than 128 MB, unless your server is configured for it.</li>
+        <li>The block needs JavaScript in the browser. The page /downloads does not.</li>
+    </ul>
+
+    <p style="margin: 24px 0 0 0;">Free module under the LGPL-3 license, made by Myndaris.</p>
+</section>

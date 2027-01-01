@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+<t t-inherit="website.BuilderOptions" t-inherit-mode="extension">
+    <!-- The alignment, the shape and the padding of an image would break the comparison. -->
+    <xpath expr="//image_and_fa_option" position="attributes">
+        <attribute name="t-attf-exclude" add=".o_myndaris_ba_photo" separator=", "/>
+    </xpath>
+    <!-- A click on a photo moves the handle. -->
+    <xpath expr="//image_pop_up_option" position="attributes">
+        <attribute name="exclude" add=".o_myndaris_ba_photo" separator=", "/>
+    </xpath>
+    <xpath expr="//t[@id='snippet_specific_options']" position="after">
+        <myndaris_before_after_photos_option
+            template="myndaris_before_after.PhotosOption"
+            selector=".s_myndaris_before_after"/>
+        <myndaris_before_after_style_option
+            template="myndaris_before_after.StyleOption"
+            selector=".s_myndaris_before_after"
+            exclude=".s_myndaris_before_after_gallery .s_myndaris_before_after"/>
+        <!-- In a gallery the style is chosen once, for all its comparisons. -->
+        <myndaris_before_after_gallery_option
+            template="myndaris_before_after.StyleOption"
+            selector=".s_myndaris_before_after_gallery"
+            applyTo=".s_myndaris_before_after"/>
+        <myndaris_before_after_credit_option
+            template="myndaris_before_after.CreditOption"
+            selector=".s_myndaris_before_after_gallery, .s_myndaris_before_after"
+            exclude=".s_myndaris_before_after_gallery .s_myndaris_before_after"/>
+    </xpath>
+</t>
+
+<t t-name="myndaris_before_after.PhotosOption">
+    <BuilderRow label.translate="Before Photo">
+        <BuilderButton action="'replaceMedia'" applyTo="'.o_myndaris_ba_before'" preview="false"
+            type="'success'" className="'flex-grow-1'" title.translate="Choose the photo of before"
+            label.translate="Replace"/>
+    </BuilderRow>
+    <BuilderRow label.translate="After Photo">
+        <BuilderButton action="'replaceMedia'" applyTo="'.o_myndaris_ba_after'" preview="false"
+            type="'success'" className="'flex-grow-1'" title.translate="Choose the photo of after"
+            label.translate="Replace"/>
+    </BuilderRow>
+    <BuilderRow label.translate="Order">
+        <BuilderButton action="'myndarisBeforeAfterSwap'" label.translate="Swap the Photos"/>
+    </BuilderRow>
+    <BuilderRow label.translate="Start Position" tooltip.translate="Part of the photo of before that the visitor sees at first.">
+        <BuilderRange action="'myndarisBeforeAfterPosition'" min="0" max="100" step="1" unit="'%'" withNumberInput="true"/>
+    </BuilderRow>
+</t>
+
+<t t-name="myndaris_before_after.StyleOption">
+    <BuilderRow label.translate="Proportions" tooltip.translate="Both photos fill this shape. They match best when they are taken from the same place.">
+        <BuilderSelect>
+            <BuilderSelectItem classAction="'o_myndaris_ba_ratio_21_9'">Panoramic 21:9</BuilderSelectItem>
+            <BuilderSelectItem classAction="'o_myndaris_ba_ratio_16_9'">Wide 16:9</BuilderSelectItem>
+            <BuilderSelectItem classAction="''">Photo 3:2</BuilderSelectItem>
+            <BuilderSelectItem classAction="'o_myndaris_ba_ratio_4_3'">Photo 4:3</BuilderSelectItem>
+            <BuilderSelectItem classAction="'o_myndaris_ba_ratio_1_1'">Square 1:1</BuilderSelectItem>
+            <BuilderSelectItem classAction="'o_myndaris_ba_ratio_4_5'">Portrait 4:5</BuilderSelectItem>
+            <BuilderSelectItem classAction="'o_myndaris_ba_ratio_3_4'">Portrait 3:4</BuilderSelectItem>
+            <BuilderSelectItem classAction="'o_myndaris_ba_ratio_9_16'">Phone 9:16</BuilderSelectItem>
+        </BuilderSelect>
+    </BuilderRow>
+    <BuilderRow label.translate="Direction">
+        <BuilderSelect>
+            <BuilderSelectItem classAction="''">Left to Right</BuilderSelectItem>
+            <BuilderSelectItem id="'myndaris_ba_vertical_opt'" classAction="'o_myndaris_ba_vertical'">Top to Bottom</BuilderSelectItem>
+        </BuilderSelect>
+    </BuilderRow>
+    <BuilderRow label.translate="Move It" tooltip.translate="On phones and tablets it always moves with the finger.">
+        <BuilderSelect>
+            <BuilderSelectItem classAction="''">By Dragging</BuilderSelectItem>
+            <BuilderSelectItem classAction="'o_myndaris_ba_hover'">With the Mouse Over</BuilderSelectItem>
+        </BuilderSelect>
+    </BuilderRow>
+    <BuilderRow label.translate="Handle">
+        <BuilderSelect>
+            <BuilderSelectItem classAction="''">Circle</BuilderSelectItem>
+            <BuilderSelectItem classAction="'o_myndaris_ba_handle_bar'">Bar</BuilderSelectItem>
+            <BuilderSelectItem classAction="'o_myndaris_ba_handle_line'">Only the Line</BuilderSelectItem>
+        </BuilderSelect>
+    </BuilderRow>
+    <BuilderRow label.translate="Colors" level="1">
+        <BuilderColorPicker applyTo="'.o_myndaris_ba_handle'" styleAction="'background-color'" title.translate="Handle Color"
+            enabledTabs="['solid', 'custom']" noTransparency="true"/>
+        <BuilderColorPicker applyTo="'.o_myndaris_ba_handle'" styleAction="'color'" title.translate="Arrows Color"
+            enabledTabs="['solid', 'custom']" noTransparency="true"/>
+    </BuilderRow>
+    <BuilderRow label.translate="Labels" tooltip.translate="Click on a label of the page to write another text.">
+        <BuilderSelect t-if="!this.isActiveItem('myndaris_ba_vertical_opt')">
+            <BuilderSelectItem classAction="''">Bottom</BuilderSelectItem>
+            <BuilderSelectItem classAction="'o_myndaris_ba_labels_top'">Top</BuilderSelectItem>
+            <BuilderSelectItem id="'myndaris_ba_labels_none_opt'" classAction="'o_myndaris_ba_labels_none'">Hidden</BuilderSelectItem>
+        </BuilderSelect>
+        <BuilderSelect t-else="">
+            <BuilderSelectItem classAction="''">Left</BuilderSelectItem>
+            <BuilderSelectItem classAction="'o_myndaris_ba_labels_top'">Right</BuilderSelectItem>
+            <BuilderSelectItem id="'myndaris_ba_labels_none_opt'" classAction="'o_myndaris_ba_labels_none'">Hidden</BuilderSelectItem>
+        </BuilderSelect>
+        <BuilderSelect t-if="!this.isActiveItem('myndaris_ba_labels_none_opt')">
+            <BuilderSelectItem classAction="''">Dark</BuilderSelectItem>
+            <BuilderSelectItem classAction="'o_myndaris_ba_labels_light'">Light</BuilderSelectItem>
+        </BuilderSelect>
+    </BuilderRow>
+    <BuilderRow label.translate="Corners">
+        <BuilderSelect>
+            <BuilderSelectItem classAction="'o_myndaris_ba_corners_none'">Square</BuilderSelectItem>
+            <BuilderSelectItem classAction="''">Rounded</BuilderSelectItem>
+            <BuilderSelectItem classAction="'o_myndaris_ba_corners_large'">Very Rounded</BuilderSelectItem>
+        </BuilderSelect>
+    </BuilderRow>
+</t>
+
+<t t-name="myndaris_before_after.CreditOption">
+    <BuilderRow label.translate="Credit Link" tooltip.translate="Show a small 'Powered by Myndaris' link under the comparison. Thank you!">
+        <BuilderCheckbox action="'myndarisBeforeAfterCredit'"/>
+    </BuilderRow>
+</t>
+
+</templates>

@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Results of a mailing and its resends together -->
+    <template id="resend_results">
+        <div class="o_myndaris_resend_results" style="max-width: 44rem;">
+            <div class="d-flex flex-wrap column-gap-2">
+                <div>People who received the first mailing:</div>
+                <strong t-out="received"/>
+            </div>
+            <p class="text-muted">Each person counts once, even if they opened both mailings.</p>
+            <div t-foreach="rows" t-as="row" class="mb-4">
+                <div class="d-flex justify-content-between align-items-baseline gap-3">
+                    <strong t-if="row['name'] == 'opened'">Opened at least one of the mailings</strong>
+                    <strong t-elif="row['name'] == 'clicked'">Clicked in at least one</strong>
+                    <strong t-else="">Answered at least one</strong>
+                    <span class="text-nowrap"><strong class="fs-3"><t t-out="row['total_ratio']"/>%</strong></span>
+                </div>
+                <div class="progress my-1" style="height: 0.85rem;" aria-hidden="true">
+                    <div class="progress-bar" t-attf-style="width: #{row['first_width']}%; background-color: #1A5FB4;"/>
+                    <div class="progress-bar" t-attf-style="width: #{row['extra_width']}%; background-color: #0E7C6F;"/>
+                </div>
+                <div class="d-flex flex-wrap column-gap-4">
+                    <div class="d-flex align-items-center column-gap-1">
+                        <div class="rounded-circle me-1" style="width: 0.65rem; height: 0.65rem; background-color: #1A5FB4;"/>
+                        <div>First mailing:</div>
+                        <div><t t-out="row['first']"/> (<t t-out="row['first_ratio']"/>%)</div>
+                    </div>
+                    <div class="d-flex align-items-center column-gap-1">
+                        <div class="rounded-circle me-1" style="width: 0.65rem; height: 0.65rem; background-color: #0E7C6F;"/>
+                        <div>Thanks to the resends:</div>
+                        <strong>+<t t-out="row['extra']"/></strong>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </template>
+
+    <!-- Who would receive a resend, and why the others would not -->
+    <template id="resend_summary">
+        <table class="table table-sm mb-0 o_myndaris_resend_summary" style="max-width: 32rem;">
+            <tbody>
+                <tr>
+                    <td>Received the first mailing</td>
+                    <td class="text-end" t-out="number(summary['received'])"/>
+                </tr>
+                <tr t-if="summary.get('opened')">
+                    <td>Have already opened it</td>
+                    <td class="text-end text-nowrap">− <t t-out="number(summary['opened'])"/></td>
+                </tr>
+                <tr t-if="summary.get('not_opened')">
+                    <td>Have not opened it</td>
+                    <td class="text-end text-nowrap">− <t t-out="number(summary['not_opened'])"/></td>
+                </tr>
+                <tr t-if="summary.get('clicked')">
+                    <td>Have already clicked</td>
+                    <td class="text-end text-nowrap">− <t t-out="number(summary['clicked'])"/></td>
+                </tr>
+                <tr t-if="summary.get('replied')">
+                    <td>Have answered it</td>
+                    <td class="text-end text-nowrap">− <t t-out="number(summary['replied'])"/></td>
+                </tr>
+                <tr t-if="summary.get('refused')">
+                    <td>Unsubscribed, in the blacklist or bounced</td>
+                    <td class="text-end text-nowrap">− <t t-out="number(summary['refused'])"/></td>
+                </tr>
+                <tr t-if="summary.get('limit')">
+                    <td>Have already received all the resends allowed per person</td>
+                    <td class="text-end text-nowrap">− <t t-out="number(summary['limit'])"/></td>
+                </tr>
+                <tr t-if="summary.get('changed')">
+                    <td>No longer in the lists or the filter of the mailing, or not visible to you</td>
+                    <td class="text-end text-nowrap">− <t t-out="number(summary['changed'])"/></td>
+                </tr>
+                <tr class="fw-bold">
+                    <td class="align-middle border-bottom-0">Will receive the resend</td>
+                    <td class="text-end fs-2 lh-1 border-bottom-0 o_myndaris_resend_selected" t-out="number(summary['selected'])"/>
+                </tr>
+            </tbody>
+        </table>
+    </template>
+
+</odoo>

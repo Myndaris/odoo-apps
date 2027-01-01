@@ -1,0 +1,16 @@
+id,name,model_id,group_id/id,operation,domain
+access_qr_kind_user,QR Report: users read the kinds,myndaris.qr.kind,base.group_user,r,
+access_qr_kind_manager,QR Report: managers edit the kinds,myndaris.qr.kind,maintenance.group_equipment_manager,crud,
+access_qr_option_user,QR Report: users read the options,myndaris.qr.option,base.group_user,r,
+access_qr_option_manager,QR Report: managers edit the options,myndaris.qr.option,maintenance.group_equipment_manager,crud,
+access_qr_point_user,QR Report: users read the places,myndaris.qr.point,base.group_user,r,
+access_qr_point_manager,QR Report: managers edit the places,myndaris.qr.point,maintenance.group_equipment_manager,crud,
+rule_qr_point_company,QR Report: places of the companies,myndaris.qr.point,,crud,"[('company_id', 'in', company_ids)]"
+access_qr_report_user,QR Report: users read the reports of their requests,myndaris.qr.report,base.group_user,r,"['|', '|', ('request_id.owner_user_id', '=', user.id), ('request_id.message_partner_ids', 'in', [user.partner_id.id]), ('request_id.user_ids', 'in', user.id)]"
+access_qr_report_manager,QR Report: managers clean and delete the reports,myndaris.qr.report,maintenance.group_equipment_manager,rud,
+rule_qr_report_company,QR Report: reports of the companies,myndaris.qr.report,,crud,"[('company_id', 'in', company_ids)]"
+access_qr_wrong_file_system,QR Report: administrators see the wrong files,myndaris.qr.wrong.file,base.group_system,r,
+access_qr_point_wizard_manager,QR Report: managers create places,myndaris.qr.point.wizard,maintenance.group_equipment_manager,crud,
+rule_qr_point_wizard_own,QR Report: each manager creates their own places,myndaris.qr.point.wizard,,crud,"[('create_uid', '=', user.id)]"
+access_qr_label_wizard_manager,QR Report: managers print labels,myndaris.qr.label.wizard,maintenance.group_equipment_manager,crud,
+rule_qr_label_wizard_own,QR Report: each manager prints their own labels,myndaris.qr.label.wizard,,crud,"[('create_uid', '=', user.id)]"

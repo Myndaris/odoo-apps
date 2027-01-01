@@ -1,0 +1,191 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Page with all the terms, or with those of one category -->
+    <template id="glossary" name="Glossary">
+        <t t-set="head">
+            <meta t-if="glossary_description and not main_object.sudo().website_meta_description" name="description" t-att-content="glossary_description"/>
+        </t>
+        <t t-call="website.layout">
+            <div id="wrap" class="o_myndaris_glossary_page">
+                <div class="oe_structure oe_empty" id="oe_structure_myndaris_glossary_top"/>
+                <section class="container py-4 py-lg-5">
+                    <t t-if="category">
+                        <nav class="o_not_editable mb-3" aria-label="Breadcrumb">
+                            <ol class="breadcrumb p-0 mb-0">
+                                <li class="breadcrumb-item"><a href="/glossary">Glossary</a></li>
+                                <li class="breadcrumb-item active" aria-current="page" t-out="category.name"/>
+                            </ol>
+                        </nav>
+                        <h1 t-field="category.name"/>
+                        <p t-if="category.description" class="lead" t-field="category.description"/>
+                    </t>
+                    <t t-else="">
+                        <h1>Glossary</h1>
+                        <p class="lead">The words of our trade, explained in a clear way. Look for a term or choose a letter.</p>
+                    </t>
+                    <t t-if="has_terms">
+                        <t t-call="myndaris_glossary.search"/>
+                        <div class="o_not_editable o_myndaris_glossary_results">
+                            <t t-call="myndaris_glossary.results"/>
+                        </div>
+                    </t>
+                    <div t-else="" class="o_not_editable o_myndaris_glossary_empty text-center rounded border p-5 my-4">
+                        <i class="oi oi-3x text-primary" data-icon="book" aria-hidden="true"/>
+                        <t t-if="is_editor">
+                            <h2 class="h4 mt-3">Create your first term</h2>
+                            <p class="text-muted">Write the word and a short definition, and publish it. If you already have a list, import it from a CSV file.</p>
+                            <a class="btn btn-primary" href="/odoo/action-myndaris_glossary.glossary_term_action">Add terms</a>
+                        </t>
+                        <t t-else="">
+                            <h2 class="h4 mt-3">There are no terms to show yet</h2>
+                            <p class="text-muted mb-0">Please come back soon.</p>
+                        </t>
+                    </div>
+                    <t t-call="myndaris_glossary.credit"/>
+                </section>
+                <div class="oe_structure oe_empty" id="oe_structure_myndaris_glossary_bottom"/>
+                <script t-if="glossary_data" type="application/ld+json" t-out="glossary_data"/>
+            </div>
+        </t>
+    </template>
+
+    <template id="search" name="Glossary: Search and Categories">
+        <div class="o_not_editable o_myndaris_glossary_tools mb-4">
+            <form t-att-action="glossary_url" method="get" role="search" class="o_myndaris_glossary_search" aria-label="Search the glossary">
+                <div class="input-group input-group-lg">
+                    <input type="search" name="search" class="form-control" maxlength="100" autocomplete="off"
+                           placeholder="Search a term" aria-label="Search a term" t-att-value="search"/>
+                    <button type="submit" class="btn btn-primary"><i class="oi" data-icon="search" aria-hidden="true"/><span class="visually-hidden">Search</span></button>
+                </div>
+                <span class="visually-hidden" role="status"/>
+            </form>
+            <nav t-if="categories" class="o_myndaris_glossary_categories mt-3" aria-label="Categories">
+                <a href="/glossary" t-attf-class="btn btn-sm rounded-pill #{'' if category else 'active'}"
+                   t-att-aria-current="None if category else 'page'">All</a>
+                <a t-foreach="categories" t-as="item" t-att-href="category_urls[item.id]"
+                   t-attf-class="btn btn-sm rounded-pill #{'active' if item == category else ''}"
+                   t-att-aria-current="'page' if item == category else None" t-out="item.name"/>
+            </nav>
+        </div>
+    </template>
+
+    <!-- The search replaces this part of the page while the visitor writes -->
+    <template id="results" name="Glossary: Terms">
+        <t t-if="search">
+            <p t-attf-class="o_myndaris_glossary_count #{'text-muted' if results else 'visually-hidden'}">
+                <t t-if="len(results) == 1">1 term for "<t t-out="search"/>"</t>
+                <t t-else=""><t t-out="results_count"/> terms for "<t t-out="search"/>"</t>
+                <span t-if="results_count &gt; len(results)" class="d-block">Only the first ones are shown. Write more letters to find yours.</span>
+            </p>
+            <div t-if="results" class="o_myndaris_glossary_terms">
+                <t t-foreach="results" t-as="entry" t-call="myndaris_glossary.index_entry"/>
+            </div>
+            <div t-else="" class="o_myndaris_glossary_none text-center border rounded p-5">
+                <h2 class="h4">We have not found that term</h2>
+                <p class="text-muted">Try with fewer letters or with another word.</p>
+                <a class="btn btn-primary" t-att-href="glossary_url">Show the whole glossary</a>
+            </div>
+        </t>
+        <t t-else="">
+            <nav t-if="letters" class="o_myndaris_glossary_letters mb-4" aria-label="Letters">
+                <t t-foreach="letters" t-as="letter">
+                    <a t-if="letter[1]" t-att-href="letter[1]"
+                       t-att-class="'active' if letter[0] == current_letter else None"
+                       t-att-aria-current="'true' if letter[0] == current_letter else None" t-out="letter[0]"/>
+                    <span t-else="" aria-hidden="true" t-out="letter[0]"/>
+                </t>
+            </nav>
+            <section t-foreach="groups" t-as="group" class="o_myndaris_glossary_group" t-attf-id="glossary-#{group[0]}">
+                <h2 class="o_myndaris_glossary_letter" t-out="group[0]"/>
+                <div class="o_myndaris_glossary_terms">
+                    <t t-foreach="group[1]" t-as="entry" t-call="myndaris_glossary.index_entry"/>
+                </div>
+            </section>
+            <p t-if="not groups" class="text-muted">This category has no terms yet.</p>
+        </t>
+    </template>
+
+    <template id="index_entry" name="Glossary: Term of the Index">
+        <article class="o_myndaris_glossary_entry">
+            <h3 class="h6 mb-1">
+                <a t-att-href="entry['url']" t-out="entry['name']"/>
+                <span t-if="not entry['is_published']" class="badge text-bg-danger ms-1">Unpublished</span>
+            </h3>
+            <p class="small mb-0" t-out="entry['definition']"/>
+        </article>
+    </template>
+
+    <template id="credit" name="Glossary: Credit Line">
+        <p t-if="website.myndaris_glossary_credit" class="o_not_editable o_myndaris_glossary_credit small text-muted text-center mt-5 mb-0" t-translation="off"><a class="text-reset" href="https://myndaris.com/" target="_blank" rel="nofollow noopener">Powered by Myndaris</a></p>
+    </template>
+
+    <!-- Page of one term -->
+    <template id="term" name="Glossary Term">
+        <t t-call="website.layout">
+            <div id="wrap" class="o_myndaris_glossary_page">
+                <div class="container py-4 py-lg-5">
+                    <nav class="o_not_editable mb-4" aria-label="Breadcrumb">
+                        <ol class="breadcrumb p-0 mb-0">
+                            <li class="breadcrumb-item"><a href="/glossary">Glossary</a></li>
+                            <li t-if="category" class="breadcrumb-item"><a t-att-href="category_url" t-out="category.name"/></li>
+                            <li class="breadcrumb-item active" aria-current="page" t-out="term.name"/>
+                        </ol>
+                    </nav>
+                    <div class="row g-4 g-lg-5">
+                        <article class="col-lg-8">
+                            <span t-if="not term.is_published" class="o_not_editable badge text-bg-danger mb-2">Unpublished</span>
+                            <h1 t-field="term.name"/>
+                            <p t-if="entry['names'][1:]" class="o_not_editable o_myndaris_glossary_synonyms text-muted">
+                                Also called: <t t-out="', '.join(entry['names'][1:])"/>
+                            </p>
+                            <div class="o_myndaris_glossary_text">
+                                <p class="o_myndaris_glossary_definition lead" t-field="term.definition"/>
+                                <div class="oe_structure" t-field="term.description"/>
+                            </div>
+                            <div t-if="is_editor" class="o_not_editable o_myndaris_glossary_note alert alert-info small mt-4 mb-0" role="status">
+                                Only you see this note. Visitors see this word linked and with its definition in your pages. You do not see those links while you are logged in as a website editor, so that they are never saved in your content. To see them, open your website in a private window.
+                            </div>
+                        </article>
+                        <aside class="o_not_editable col-lg-4">
+                            <form action="/glossary" method="get" role="search" class="mb-4" aria-label="Search the glossary">
+                                <div class="input-group">
+                                    <input type="search" name="search" class="form-control" maxlength="100" autocomplete="off"
+                                           placeholder="Search a term" aria-label="Search a term"/>
+                                    <button type="submit" class="btn btn-primary"><i class="oi" data-icon="search" aria-hidden="true"/><span class="visually-hidden">Search</span></button>
+                                </div>
+                            </form>
+                            <section t-if="related" class="o_myndaris_glossary_related rounded border p-4">
+                                <h2 class="h5 mb-3">
+                                    <t t-if="related_is_category">More in this category</t>
+                                    <t t-else="">Related terms</t>
+                                </h2>
+                                <ul class="list-unstyled mb-0">
+                                    <li t-foreach="related" t-as="other">
+                                        <a t-att-href="other['url']" t-out="other['name']"/>
+                                        <span class="small" t-out="other['definition']"/>
+                                    </li>
+                                </ul>
+                            </section>
+                        </aside>
+                    </div>
+                    <nav class="o_not_editable o_myndaris_glossary_browse border-top mt-5 pt-4" aria-label="Other terms">
+                        <a t-if="previous_entry" class="o_myndaris_glossary_previous" rel="prev" t-att-href="previous_entry['url']">
+                            <span class="small text-muted">Previous</span>
+                            <span t-out="previous_entry['name']"/>
+                        </a>
+                        <a class="o_myndaris_glossary_all btn btn-outline-primary" href="/glossary">See all the terms</a>
+                        <a t-if="next_entry" class="o_myndaris_glossary_next" rel="next" t-att-href="next_entry['url']">
+                            <span class="small text-muted">Next</span>
+                            <span t-out="next_entry['name']"/>
+                        </a>
+                    </nav>
+                    <t t-call="myndaris_glossary.credit"/>
+                </div>
+                <div class="oe_structure oe_empty" id="oe_structure_myndaris_glossary_term_bottom"/>
+                <script type="application/ld+json" t-out="term_data"/>
+            </div>
+        </t>
+    </template>
+
+</odoo>

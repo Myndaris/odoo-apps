@@ -1,0 +1,310 @@
+$o-myndaris-ba-arrows: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 6.5L2.5 12 8 17.5M16 6.5l5.5 5.5-5.5 5.5'/%3E%3C/svg%3E");
+
+.s_myndaris_before_after {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    border-radius: 12px;
+
+    .o_myndaris_ba_stage {
+        grid-row: 1;
+        grid-column: 1;
+        position: relative;
+        overflow: hidden;
+        aspect-ratio: 3 / 2;
+        border-radius: inherit;
+        background-color: rgba(128, 128, 128, .2);
+        cursor: ew-resize;
+        user-select: none;
+        // The finger moves the handle sideways and the page up and down.
+        touch-action: pan-y pinch-zoom;
+    }
+
+    // The photos always fill the comparison, whatever their size is.
+    .o_myndaris_ba_photo {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100% !important;
+        max-width: none !important;
+        height: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        border: 0 !important;
+        object-fit: cover;
+    }
+
+    .o_myndaris_ba_before {
+        z-index: 1;
+        clip-path: inset(0 calc(100% - var(--o_myndaris_ba_position, 50%)) 0 0);
+    }
+
+    // The range field gives the keyboard and the screen readers. The eyes see the handle.
+    .o_myndaris_ba_range {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        margin: 0;
+        opacity: 0;
+        pointer-events: none;
+    }
+
+    .o_myndaris_ba_handle {
+        position: absolute;
+        z-index: 2;
+        inset-block: 0;
+        inset-inline-start: var(--o_myndaris_ba_position, 50%);
+        width: 4px;
+        margin-inline-start: -2px;
+        background-color: #fff;
+        color: #1f2937;
+        box-shadow: 0 0 8px rgba(0, 0, 0, .35);
+
+        // More room for the finger than the line has.
+        &::before {
+            content: "";
+            position: absolute;
+            inset: 0 -20px;
+        }
+    }
+
+    .o_myndaris_ba_grip {
+        position: absolute;
+        inset: 0;
+        width: 48px;
+        height: 48px;
+        margin: auto -22px;
+        border-radius: 50%;
+        background-color: inherit;
+        color: inherit;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, .35);
+
+        &::before {
+            content: "";
+            position: absolute;
+            inset: 10px;
+            background-color: currentColor;
+            -webkit-mask: $o-myndaris-ba-arrows center / contain no-repeat;
+            mask: $o-myndaris-ba-arrows center / contain no-repeat;
+        }
+    }
+
+    .o_myndaris_ba_range:focus-visible:not(.o_myndaris_ba_range_mouse) + .o_myndaris_ba_handle .o_myndaris_ba_grip {
+        outline: 3px solid #0b57d0;
+        outline-offset: 3px;
+        box-shadow: 0 0 0 3px #fff;
+    }
+
+    .o_myndaris_ba_label {
+        // Smaller margins in a narrow comparison, so that the words fit.
+        --o_myndaris_ba_margin: clamp(8px, 2%, 12px);
+
+        grid-row: 1;
+        grid-column: 1;
+        z-index: 3;
+        align-self: end;
+        max-width: calc(50% - 2 * var(--o_myndaris_ba_margin));
+        margin: var(--o_myndaris_ba_margin);
+        padding: 4px clamp(8px, 2%, 12px);
+        border-radius: 6px;
+        background-color: rgba(17, 24, 39, .75);
+        color: #fff;
+        font-size: .875rem;
+        font-weight: 600;
+        line-height: 1.4;
+        overflow-wrap: break-word;
+        transition: opacity .15s;
+    }
+
+    // A label without text. In the website editor it is still there, to write in it again.
+    .o_myndaris_ba_blank {
+        display: none;
+    }
+
+    .o_myndaris_ba_label_before {
+        justify-self: start;
+    }
+
+    .o_myndaris_ba_label_after {
+        justify-self: end;
+    }
+
+    // The handle has passed over the label: that photo is no longer there.
+    .o_myndaris_ba_out {
+        opacity: 0;
+    }
+
+    .o_myndaris_ba_credit {
+        grid-row: 2;
+        grid-column: 1;
+        text-align: end;
+    }
+
+    // Options
+    &.o_myndaris_ba_corners_none {
+        border-radius: 0;
+    }
+
+    &.o_myndaris_ba_corners_large {
+        border-radius: 32px;
+
+        .o_myndaris_ba_label {
+            --o_myndaris_ba_margin: clamp(12px, 5%, 20px);
+
+            border-radius: 16px;
+        }
+    }
+
+    &.o_myndaris_ba_labels_top .o_myndaris_ba_label {
+        align-self: start;
+    }
+
+    &.o_myndaris_ba_labels_light .o_myndaris_ba_label {
+        background-color: rgba(255, 255, 255, .92);
+        color: #1f2937;
+    }
+
+    &.o_myndaris_ba_labels_none .o_myndaris_ba_label {
+        display: none;
+    }
+
+    &.o_myndaris_ba_handle_bar .o_myndaris_ba_grip {
+        width: 16px;
+        height: 64px;
+        margin: auto -6px;
+        border-radius: 8px;
+
+        &::before {
+            inset: 18px 6px;
+            border-radius: 2px;
+            -webkit-mask: none;
+            mask: none;
+        }
+    }
+
+    &.o_myndaris_ba_handle_line .o_myndaris_ba_grip {
+        background-color: transparent !important;
+        box-shadow: none;
+
+        &::before {
+            display: none;
+        }
+    }
+
+    $ratios: "21_9" (21 / 9), "16_9" (16 / 9), "4_3" (4 / 3), "1_1" 1, "4_5" (4 / 5), "3_4" (3 / 4), "9_16" (9 / 16);
+
+    @each $name, $ratio in $ratios {
+        &.o_myndaris_ba_ratio_#{$name} .o_myndaris_ba_stage {
+            aspect-ratio: $ratio;
+        }
+    }
+
+    &.o_myndaris_ba_vertical {
+        .o_myndaris_ba_stage {
+            cursor: ns-resize;
+            // Only the grip keeps the finger for itself: the page scrolls from any other point.
+            touch-action: auto;
+        }
+
+        .o_myndaris_ba_before {
+            clip-path: inset(0 0 calc(100% - var(--o_myndaris_ba_position, 50%)) 0);
+        }
+
+        .o_myndaris_ba_handle {
+            inset-block: var(--o_myndaris_ba_position, 50%) auto;
+            inset-inline: 0;
+            width: auto;
+            height: 4px;
+            margin: -2px 0 0;
+
+            &::before {
+                inset: -20px 0;
+            }
+        }
+
+        .o_myndaris_ba_grip {
+            margin: -22px auto;
+            touch-action: none;
+
+            &::before {
+                transform: rotate(90deg);
+            }
+        }
+
+        &.o_myndaris_ba_handle_bar .o_myndaris_ba_grip {
+            width: 64px;
+            height: 16px;
+            margin: -6px auto;
+
+            &::before {
+                inset: 6px 18px;
+                transform: none;
+            }
+        }
+
+        // Each label is in its half, so what is chosen is the side.
+        .o_myndaris_ba_label {
+            justify-self: left;
+        }
+
+        .o_myndaris_ba_label_before {
+            align-self: start;
+        }
+
+        .o_myndaris_ba_label_after {
+            align-self: end;
+        }
+
+        &.o_myndaris_ba_labels_top .o_myndaris_ba_label {
+            justify-self: right;
+        }
+    }
+
+    // A click on the photo or a key moves the handle softly. Dragging does not need it.
+    &.o_myndaris_ba_smooth {
+        .o_myndaris_ba_before {
+            transition: clip-path .2s ease-out;
+        }
+
+        .o_myndaris_ba_handle {
+            transition: inset .2s ease-out;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .o_myndaris_ba_before,
+        .o_myndaris_ba_handle,
+        .o_myndaris_ba_label {
+            transition: none !important;
+        }
+    }
+}
+
+// In the languages written from right to left, the photo of before is on the right.
+.o_rtl .s_myndaris_before_after:not(.o_myndaris_ba_vertical) .o_myndaris_ba_before {
+    clip-path: inset(0 0 0 calc(100% - var(--o_myndaris_ba_position, 50%)));
+}
+
+.o_myndaris_ba_credit {
+    padding-top: 6px;
+    font-size: 12px;
+    line-height: 1.5;
+    text-align: center;
+
+    a {
+        color: inherit;
+        text-decoration: underline;
+    }
+}
+
+// The labels do not get in the way of the handle. In the website editor they are texts to click and the
+// handle lets the clicks go to the photos.
+body:not(.editor_enable) .s_myndaris_before_after .o_myndaris_ba_label,
+body.editor_enable .s_myndaris_before_after .o_myndaris_ba_handle {
+    pointer-events: none;
+}
+
+body.editor_enable .s_myndaris_before_after .o_myndaris_ba_stage {
+    cursor: default;
+}

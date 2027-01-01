@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="mailing_resend_view_form" model="ir.ui.view">
+        <field name="name">myndaris.mailing.resend.form</field>
+        <field name="model">myndaris.mailing.resend</field>
+        <field name="arch" type="xml">
+            <form string="Resend the Mailing">
+                <sheet>
+                    <field name="mailing_id" invisible="1"/>
+                    <field name="mailing_subject" invisible="1"/>
+                    <field name="earliest_date" invisible="1"/>
+                    <field name="has_links" invisible="1"/>
+                    <field name="recipients" invisible="1"/>
+                    <div class="alert alert-warning" role="status" invisible="not waiting_id">
+                        <div class="d-flex flex-wrap align-items-baseline column-gap-2">
+                            <div>Another resend of this mailing is already waiting to be sent:</div>
+                            <field name="waiting_id" class="w-auto fw-bold" nolabel="1"/>
+                            <field name="waiting_date" class="w-auto" nolabel="1" options="{'show_seconds': False}"/>
+                        </div>
+                        <div>Cancel it first, or prepare this one as a draft and send it when the other one has gone out.</div>
+                    </div>
+                    <group>
+                        <group string="Who" name="who">
+                            <field name="mode" widget="radio" nolabel="1" colspan="2"/>
+                            <div class="alert alert-warning py-2" role="status" colspan="2"
+                                 invisible="mode == 'not_opened' or has_links">This mailing has no links, so nobody could click.</div>
+                        </group>
+                        <group string="How many" name="how_many">
+                            <field name="summary" nolabel="1" colspan="2"/>
+                            <div class="alert alert-warning py-2" role="status" colspan="2" invisible="recipients">Nobody would receive it at this moment. The number of resends allowed per person is in the settings of Email Marketing.</div>
+                        </group>
+                    </group>
+                    <group>
+                        <group string="Message" name="message">
+                            <label for="subject"/>
+                            <div>
+                                <field name="subject" class="w-100" widget="char_emojis"/>
+                                <div class="d-flex column-gap-2 text-muted" invisible="subject != mailing_subject">
+                                    <i class="oi pt-1" data-icon="lightbulb" title="Tip"/>
+                                    <div>It is the same subject as before. A different one gives people a new reason to open it.</div>
+                                </div>
+                            </div>
+                            <field name="preview" widget="char_emojis" placeholder="e.g. In case you missed it"/>
+                            <field name="email_from"/>
+                        </group>
+                        <group string="When" name="when">
+                            <field name="sent_date" options="{'show_seconds': False}"/>
+                            <label for="wait_days"/>
+                            <div class="d-flex align-items-baseline gap-1">
+                                <field name="wait_days" class="text-center" style="width: 4rem"/>
+                                <span>day(s) since then</span>
+                            </div>
+                            <field name="schedule_type" widget="radio"/>
+                            <field name="schedule_date" invisible="schedule_type != 'scheduled'"
+                                   required="schedule_type == 'scheduled'" options="{'show_seconds': False}"/>
+                            <field name="departure" invisible="not departure or schedule_type == 'scheduled'"
+                                   options="{'show_seconds': False}"/>
+                        </group>
+                    </group>
+                    <div class="d-flex column-gap-2 text-muted">
+                        <i class="oi pt-1" data-icon="info" title="Information"/>
+                        <div>
+                            <p class="mb-1">The recipients are checked again at the moment of sending: whoever opens the mailing before then is left out.</p>
+                            <p class="mb-0">Opens are an estimate. Some email programs block the images, so a person can read a mailing and count as not opened; others open every email by themselves, so it counts as opened although nobody has read it.</p>
+                        </div>
+                    </div>
+                </sheet>
+                <footer>
+                    <button name="action_send" type="object" string="Resend now" class="btn-primary"
+                            invisible="waiting_id or departure or schedule_type == 'scheduled'" data-hotkey="q"/>
+                    <button name="action_send" type="object" string="Schedule the resend" class="btn-primary"
+                            invisible="waiting_id or (not departure and schedule_type != 'scheduled')" data-hotkey="q"/>
+                    <button name="action_prepare" type="object" string="Prepare it as a draft" class="btn-secondary"
+                            data-hotkey="w"/>
+                    <button string="Discard" class="btn-secondary" special="cancel" data-hotkey="x"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+</odoo>

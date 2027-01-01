@@ -1,0 +1,15 @@
+id,name,model_id,group_id/id,operation,domain
+access_myndaris_download_company,Downloads: websites of the allowed companies,myndaris.download,,crud,"['|', ('website_id', '=', False), ('website_id.company_id', 'in', company_ids)]"
+access_myndaris_download_category_company,Download categories: websites of the allowed companies,myndaris.download.category,,crud,"['|', ('website_id', '=', False), ('website_id.company_id', 'in', company_ids)]"
+access_myndaris_download_version_company,Document versions: websites of the allowed companies,myndaris.download.version,,crud,"['|', ('document_id.website_id', '=', False), ('document_id.website_id.company_id', 'in', company_ids)]"
+access_myndaris_download_product_company,Products of the documents: websites of the allowed companies,myndaris.download.product,,crud,"['|', ('document_id.website_id', '=', False), ('document_id.website_id.company_id', 'in', company_ids)]"
+access_myndaris_download_count_company,Downloads per day: websites of the allowed companies,myndaris.download.count,,crud,"['|', ('document_id.website_id', '=', False), ('document_id.website_id.company_id', 'in', company_ids)]"
+access_myndaris_download_answer_company,Download form answers: allowed companies,myndaris.download.answer,,crud,"[('company_id', 'in', company_ids)]"
+access_myndaris_download_editor,Downloads: website editors,myndaris.download,website.group_website_restricted_editor,r,
+access_myndaris_download_manager,Downloads: managers,myndaris.download,myndaris_downloads.group_downloads_manager,crud,
+access_myndaris_download_category_editor,Download categories: website editors,myndaris.download.category,website.group_website_restricted_editor,r,
+access_myndaris_download_category_manager,Download categories: managers,myndaris.download.category,myndaris_downloads.group_downloads_manager,crud,
+access_myndaris_download_version_manager,Document versions: managers,myndaris.download.version,myndaris_downloads.group_downloads_manager,crud,
+access_myndaris_download_product_manager,Products of the documents: managers,myndaris.download.product,myndaris_downloads.group_downloads_manager,crud,
+access_myndaris_download_count_manager,Downloads per day: managers,myndaris.download.count,myndaris_downloads.group_downloads_manager,r,
+access_myndaris_download_answer_manager,Download form answers: managers,myndaris.download.answer,myndaris_downloads.group_downloads_manager,rd,

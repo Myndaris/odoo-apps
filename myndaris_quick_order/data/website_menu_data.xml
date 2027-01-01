@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+
+    <record id="website_menu_quick_order" model="website.menu">
+        <field name="name">Quick order</field>
+        <field name="url">/shop/quick-order</field>
+        <field name="parent_id" ref="website.main_menu"/>
+        <field name="sequence" type="int">21</field>
+    </record>
+
+</odoo>

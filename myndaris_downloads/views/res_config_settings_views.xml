@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.myndaris.downloads</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="website.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//block[@id='website_settings']" position="after">
+                <block title="Downloads Page" id="myndaris_downloads_settings" invisible="not website_id">
+                    <setting id="myndaris_downloads_design_setting" string="Design of the Page" help="How the documents are shown in /downloads and in the page of the products.">
+                        <field name="myndaris_downloads_design" widget="radio"/>
+                        <button type="action" name="%(myndaris_downloads.download_action)d" string="Add and edit the documents" class="btn-link mt-2" icon="east"/>
+                    </setting>
+                    <setting id="myndaris_downloads_files_setting" string="Allowed Files" help="For all the websites. Web pages, drawings with scripts and programs are only downloaded: they are never opened inside your website.">
+                        <field name="myndaris_downloads_allowed_extensions" widget="text" options="{'line_breaks': False}" class="w-100"/>
+                        <div class="mt-2">
+                            <label for="myndaris_downloads_max_file_size" string="Biggest file (MB)" class="o_light_label me-2"/>
+                            <field name="myndaris_downloads_max_file_size" class="oe_inline" style="max-width: 5rem"/>
+                            <div class="text-muted">Odoo itself stops at 128 MB, or about 95 MB when you add the file from the form of the document.</div>
+                        </div>
+                    </setting>
+                    <setting id="myndaris_downloads_consent_setting" string="Form to Download" help="Text that the visitors accept in the documents that ask for the form. It is saved with their answer.">
+                        <field name="myndaris_downloads_consent" class="w-100" placeholder="Empty: I agree that (your company) keeps these details and contacts me about this document."/>
+                        <div class="mt-2">
+                            <label for="myndaris_downloads_privacy_url" string="Privacy policy" class="o_light_label me-2"/>
+                            <field name="myndaris_downloads_privacy_url" placeholder="e.g. /privacy"/>
+                        </div>
+                        <div class="mt-2">
+                            <label for="myndaris_downloads_retention_months" string="Months to keep the answers" class="o_light_label me-2"/>
+                            <field name="myndaris_downloads_retention_months" class="oe_inline" style="max-width: 4rem"/>
+                            <div class="text-muted">The older ones are deleted automatically. 0 to keep them.</div>
+                        </div>
+                    </setting>
+                    <field name="myndaris_downloads_has_crm" invisible="1"/>
+                    <setting id="myndaris_downloads_lead_setting" invisible="not myndaris_downloads_has_crm" help="Each answer of the form creates an opportunity in your CRM, or a lead if you work with them. It is not deleted with the answers.">
+                        <field name="myndaris_downloads_create_lead"/>
+                    </setting>
+                    <setting id="myndaris_downloads_credit_setting" help="Optional and off by default. It is a small text at the end of the page /downloads.">
+                        <field name="myndaris_downloads_credit"/>
+                    </setting>
+                </block>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

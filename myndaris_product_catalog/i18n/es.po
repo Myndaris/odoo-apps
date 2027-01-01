@@ -1,0 +1,1451 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* myndaris_product_catalog
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0-20261223\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2027-01-01 06:59+0000\n"
+"PO-Revision-Date: 2027-01-01 06:59+0000\n"
+"Last-Translator: Myndaris\n"
+"Language-Team: Spanish\n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: myndaris_product_catalog
+#: model:ir.module.module,description:base.module_myndaris_product_catalog
+msgid ""
+"\n"
+"Product catalog in PDF from the products of Odoo: grids, list, data sheets or compact price list, with cover,\n"
+"table of contents, categories, variants, barcodes, QR codes of the online shop and the prices of any pricelist.\n"
+"Save it, generate it again when the prices change, send it by email or share it with a private download link.\n"
+msgstr ""
+"\n"
+"Catálogo de productos en PDF a partir de los productos de Odoo: cuadrículas, lista, fichas o lista de precios compacta, con portada,\n"
+"índice, categorías, variantes, códigos de barras, códigos QR de la tienda en línea y los precios de cualquier tarifa.\n"
+"Guárdalo, genéralo de nuevo cuando cambien los precios, envíalo por correo o compártelo con un enlace privado de descarga.\n"
+
+#. module: myndaris_product_catalog
+#. odoo-python
+#: code:addons/myndaris_product_catalog/models/product_catalog.py:0
+msgid "%s (copy)"
+msgstr "%s (copia)"
+
+#. module: myndaris_product_catalog
+#: model_terms:ir.ui.view,arch_db:myndaris_product_catalog.pdf_price_list
+#: model_terms:ir.ui.view,arch_db:myndaris_product_catalog.pdf_sheet
+msgid "(continued)"
+msgstr "(continuación)"
+
+#. module: myndaris_product_catalog
+#: model:mail.template,body_html:myndaris_product_catalog.mail_template_catalog
+msgid ""
+"<div style=\"margin: 0px; padding: 0px;\">\n"
+"    <p style=\"margin: 0px 0px 14px 0px;\">Hello<t t-if=\"object.partner_id\"> <t t-out=\"object.partner_id.name or ''\">Marina Soler</t></t>,</p>\n"
+"    <p style=\"margin: 0px 0px 14px 0px;\">Here you have our catalog <strong t-out=\"object.cover_title or object.name\">Spring 2027</strong>.<t t-if=\"object.valid_until and object.price_mode != 'none'\"> The prices are valid until <t t-out=\"format_date(object.valid_until)\">06/30/2027</t>.</t></p>\n"
+"    <p t-if=\"object.public_url and not object.public_expired\" style=\"margin: 22px 0px 24px 0px;\">\n"
+"        <a t-att-href=\"object.public_url\" t-attf-style=\"display: inline-block; padding: 12px 24px; border-radius: 6px; font-weight: bold; text-decoration: none; background-color: {{ object.company_id.email_secondary_color or '#1F5C6B' }}; color: {{ object.company_id.email_primary_color or '#FFFFFF' }};\">Download the catalog</a>\n"
+"    </p>\n"
+"    <p style=\"margin: 0px 0px 14px 0px;\">If you need anything else, reply to this message and we will help you.</p>\n"
+"</div>\n"
+"        "
+msgstr ""
+"<div style=\"margin: 0px; padding: 0px;\">\n"
+"    <p style=\"margin: 0px 0px 14px 0px;\">Hola<t t-if=\"object.partner_id\"> <t t-out=\"object.partner_id.name or ''\">Marina Soler</t></t>,</p>\n"
+"    <p style=\"margin: 0px 0px 14px 0px;\">Aquí tienes nuestro catálogo <strong t-out=\"object.cover_title or object.name\">Primavera 2027</strong>.<t t-if=\"object.valid_until and object.price_mode != 'none'\"> Los precios son válidos hasta el <t t-out=\"format_date(object.valid_until)\">30/06/2027</t>.</t></p>\n"
+"    <p t-if=\"object.public_url and not object.public_expired\" style=\"margin: 22px 0px 24px 0px;\">\n"
+"        <a t-att-href=\"object.public_url\" t-attf-style=\"display: inline-block; padding: 12px 24px; border-radius: 6px; font-weight: bold; text-decoration: none; background-color: {{ object.company_id.email_secondary_color or '#1F5C6B' }}; color: {{ object.company_id.email_primary_color or '#FFFFFF' }};\">Descargar el catálogo</a>\n"
+"    </p>\n"
+"    <p style=\"margin: 0px 0px 14px 0px;\">Si necesitas algo más, responde a este mensaje y te ayudaremos.</p>\n"
+"</div>\n"
+"        "
+
+#. module: myndaris_product_catalog
+#: model_terms:ir.ui.view,arch_db:myndaris_product_catalog.public_page
+msgid ""
+"<i class=\"oi me-2\" data-icon=\"download\" aria-hidden=\"true\"/>Download "
+"the catalog"
+msgstr "<i class=\"oi me-2\" data-icon=\"download\" aria-hidden=\"true\"/>Descargar el catálogo"
+
+#. module: myndaris_product_catalog
+#: model:ir.model.fields,help:myndaris_product_catalog.field_myndaris_product_catalog__filter_id
+msgid "A filter that you have saved as a favorite in the list of products."
+msgstr "Un filtro que hayas guardado como favorito en la lista de productos."
+
+#. module: myndaris_product_catalog
+#. odoo-python
+#: code:addons/myndaris_product_catalog/models/product_catalog.py:0
+msgid "A list can have up to %s products."
+msgstr "Una lista puede tener hasta %s productos."
+
+#. module: myndaris_product_catalog
+#: model:ir.model.fields.selection,name:myndaris_product_catalog.selection__myndaris_product_catalog__source__list
+msgid "A list that I choose"
+msgstr "Una lista que yo elijo"
+
+#. module: myndaris_product_catalog
+#: model:ir.model.fields.selection,name:myndaris_product_catalog.selection__myndaris_product_catalog__source__filter
+msgid "A saved filter"
+msgstr "Un filtro guardado"
+
+#. module: myndaris_product_catalog
+#: model:ir.model.fields,help:myndaris_product_catalog.field_myndaris_product_catalog__cover_season
+msgid "A short label on the cover, such as 'Spring 2027' or 'New collection'."
+msgstr "Una etiqueta corta en la portada, como «Primavera 2027» o «Nueva colección»."
+
+#. module: myndaris_product_catalog
+#: model:ir.model.fields.selection,name:myndaris_product_catalog.selection__myndaris_product_catalog__paper__a4
+msgid "A4"
+msgstr "A4"
+
+#. module: myndaris_product_catalog
+#: model:ir.model.fields,field_description:myndaris_product_catalog.field_myndaris_product_catalog__message_needaction
+msgid "Action Needed"
+msgstr "Requiere una acción"
+
+#. module: myndaris_product_catalog
+#: model:ir.model.fields,field_description:myndaris_product_catalog.field_myndaris_product_catalog__active
+msgid "Active"
+msgstr "Activo"
+
+#. module: myndaris_product_catalog
+#: model:ir.model.fields.selection,name:myndaris_product_catalog.selection__myndaris_product_catalog__source__all
+msgid "All the products for sale"
+msgstr "Todos los productos que se venden"
+
+#. module: myndaris_product_catalog
+#. odoo-python
+#: code:addons/myndaris_product_catalog/models/product_catalog.py:0
+msgid ""
+"An unexpected error stopped the PDF. Your administrator can see the details "
+"in the log of Odoo."
+msgstr "Un error inesperado ha detenido el PDF. Tu administrador puede ver los detalles en el registro de Odoo."
+
+#. module: myndaris_product_catalog
+#: model_terms:ir.ui.view,arch_db:myndaris_product_catalog.product_catalog_view_form
+#: model_terms:ir.ui.view,arch_db:myndaris_product_catalog.product_catalog_view_search
+msgid "Archived"
+msgstr "Archivado"
+
+#. module: myndaris_product_catalog
+#: model:ir.model.fields,field_description:myndaris_product_catalog.field_myndaris_product_catalog__message_attachment_count
+msgid "Attachment Count"
+msgstr "Número de archivos adjuntos"
+
+#. module: myndaris_product_catalog
+#: model:ir.model.fields,field_description:myndaris_product_catalog.field_myndaris_product_catalog_part__attempts
+msgid "Attempts"
+msgstr "Intentos"
+
+#. module: myndaris_product_catalog
+#: model:ir.model.fields,field_description:myndaris_product_catalog.field_myndaris_product_catalog__attempts
+msgid "Attempts to Join the Parts"
+msgstr "Intentos de unir las partes"
+
+#. module: myndaris_product_catalog
+#: model:ir.model.fields,field_description:myndaris_product_catalog.field_myndaris_product_catalog__show_attributes
+msgid "Attributes"
+msgstr "Atributos"
+
+#. module: myndaris_product_catalog
+#: model_terms:ir.ui.view,arch_db:myndaris_product_catalog.product_catalog_view_form
+msgid "Back Cover"
+msgstr "Contraportada"
+
+#. module: myndaris_product_catalog
+#: model:ir.model.fields,field_description:myndaris_product_catalog.field_myndaris_product_catalog__back_text
+msgid "Back Cover Text"
+msgstr "Texto de la contraportada"
+
+#. module: myndaris_product_catalog
+#: model:ir.model.fields,field_description:myndaris_product_catalog.field_myndaris_product_catalog__back_title
+msgid "Back Cover Title"
+msgstr "Título de la contraportada"
+
+#. module: myndaris_product_catalog
+#: model:ir.model.fields,field_description:myndaris_product_catalog.field_myndaris_product_catalog__has_back
+msgid "Back cover with your contact details"
+msgstr "Contraportada con tus datos de contacto"
+
+#. module: myndaris_product_catalog
+#: model:ir.model.fields,field_description:myndaris_product_catalog.field_myndaris_product_catalog__show_barcode
+#: model_terms:ir.ui.view,arch_db:myndaris_product_catalog.pdf_price_list_titles
+msgid "Barcode"
+msgstr "Código de barras"
+
+#. module: myndaris_product_catalog
+#: model:ir.model.fields,field_description:myndaris_product_catalog.field_myndaris_product_catalog_line__catalog_id
+#: model:ir.model.fields,field_description:myndaris_product_catalog.field_myndaris_product_catalog_part__catalog_id
+#: model_terms:ir.ui.view,arch_db:myndaris_product_catalog.product_catalog_view_search
+msgid "Catalog"
+msgstr "Catálogo"
+
+#. module: myndaris_product_catalog
+#. odoo-python
+#: code:addons/myndaris_product_catalog/models/product_catalog.py:0
+msgid "Catalog for %s"
+msgstr "Catálogo para %s"
+
+#. module: myndaris_product_catalog
+#. odoo-javascript
+#: code:addons/myndaris_product_catalog/static/src/catalog_form/catalog_layout_field.js:0
+msgid "Catalog layouts"
+msgstr "Diseños del catálogo"
+
+#. module: myndaris_product_catalog
+#. odoo-python
+#: code:addons/myndaris_product_catalog/models/product_catalog.py:0
+msgid "Catalog of %s"
+msgstr "Catálogo del %s"
+
+#. module: myndaris_product_catalog
+#: model:ir.model.fields,field_description:myndaris_product_catalog.field_myndaris_product_catalog__category_ids
+msgid "Categories"
+msgstr "Categorías"
+
+#. module: myndaris_product_catalog
+#: model:ir.model.fields,field_description:myndaris_product_catalog.field_myndaris_product_catalog__group_by
+msgid "Categories in the Catalog"
+msgstr "Categorías en el catálogo"
+
+#. module: myndaris_product_catalog
+#: model:ir.model.fields,field_description:myndaris_product_catalog.field_myndaris_product_catalog_line__categ_id
+msgid "Category"
+msgstr "Categoría"
+
+#. module: myndaris_product_catalog
+#: model:ir.model.fields.selection,name:myndaris_product_catalog.selection__myndaris_product_catalog__sort_by__category
+msgid "Category and name"
+msgstr "Categoría y nombre"
+
+#. module: myndaris_product_catalog
+#: model_terms:ir.ui.view,arch_db:myndaris_product_catalog.product_catalog_view_search
+msgid "Changed Since the Last PDF"
+msgstr "Con cambios desde el último PDF"
+
+#. module: myndaris_product_catalog
+#: model_terms:ir.actions.act_window,help:myndaris_product_catalog.product_catalog_action
+msgid ""
+"Choose the products, a layout and the prices, and Odoo makes a PDF ready to "
+"send to your customers. When something changes, generate it again with one "
+"click."
+msgstr "Elige los productos, un diseño y los precios, y Odoo hace un PDF listo para enviar a tus clientes. Cuando algo cambie, genéralo de nuevo con un clic."
+
+#. module: myndaris_product_catalog
+#: model:ir.model.fields,field_description:myndaris_product_catalog.field_myndaris_product_catalog__company_id
+#: model:ir.model.fields,field_description:myndaris_product_catalog.field_myndaris_product_catalog_line__company_id
+msgid "Company"
+msgstr "Empresa"
+
+#. module: myndaris_product_catalog
+#: model:ir.model.fields,field_description:myndaris_product_catalog.field_myndaris_product_catalog__show_logo
+msgid "Company logo"
+msgstr "Logo de la empresa"
+
+#. module: myndaris_product_catalog
+#: model_terms:ir.ui.view,arch_db:myndaris_product_catalog.pdf_contents
+msgid "Contents"
+msgstr "Índice"
+
+#. module: myndaris_product_catalog
+#: model:ir.model.fields,field_description:myndaris_product_catalog.field_myndaris_product_catalog__has_cover
+#: model_terms:ir.ui.view,arch_db:myndaris_product_catalog.product_catalog_view_form
+msgid "Cover"
+msgstr "Portada"
+
+#. module: myndaris_product_catalog
+#: model:ir.model.fields,field_description:myndaris_product_catalog.field_myndaris_product_catalog__cover_image
+msgid "Cover Photo"
+msgstr "Foto de portada"
+
+#. module: myndaris_product_catalog
+#: model_terms:ir.ui.view,arch_db:myndaris_product_catalog.product_catalog_view_form
+msgid "Cover and Texts"
+msgstr "Portada y textos"
+
+#. module: myndaris_product_catalog
+#: model:ir.actions.server,name:myndaris_product_catalog.action_create_from_templates
+#: model:ir.actions.server,name:myndaris_product_catalog.action_create_from_variants
+msgid "Create PDF Catalog"
+msgstr "Crear catálogo en PDF"
+
+#. module: myndaris_product_catalog
+#: model_terms:ir.ui.view,arch_db:myndaris_product_catalog.product_catalog_view_form
+msgid ""
+"Create a link to share the catalog by email, by chat or on your social "
+"networks. It opens a page with a button to download the PDF, and only the "
+"people who have the link can find it."
+msgstr "Crea un enlace para compartir el catálogo por correo, por chat o en tus redes sociales. Abre una página con un botón para descargar el PDF, y solo la encuentran quienes tienen el enlace."
+
+#. module: myndaris_product_catalog
+#: model_terms:ir.ui.view,arch_db:myndaris_product_catalog.product_catalog_view_form
+msgid "Create the Link"
+msgstr "Crear el enlace"
+
+#. module: myndaris_product_catalog
+#: model_terms:ir.actions.act_window,help:myndaris_product_catalog.product_catalog_action
+msgid "Create your first product catalog"
+msgstr "Crea tu primer catálogo de productos"
+
+#. module: myndaris_product_catalog
+#: model:ir.model.fields,field_description:myndaris_product_catalog.field_myndaris_product_catalog__create_uid
+#: model:ir.model.fields,field_description:myndaris_product_catalog.field_myndaris_product_catalog_line__create_uid
+#: model:ir.model.fields,field_description:myndaris_product_catalog.field_myndaris_product_catalog_part__create_uid
+msgid "Created by"
+msgstr "Creado por"
+
+#. module: myndaris_product_catalog
+#: model:ir.model.fields,field_description:myndaris_product_catalog.field_myndaris_product_catalog__create_date
+#: model:ir.model.fields,field_description:myndaris_product_catalog.field_myndaris_product_catalog_line__create_date
+#: model:ir.model.fields,field_description:myndaris_product_catalog.field_myndaris_product_catalog_part__create_date
+msgid "Created on"
+msgstr "Creado el"
+
+#. module: myndaris_product_catalog
+#: model:ir.model.fields.selection,name:myndaris_product_catalog.selection__myndaris_product_catalog__image_fit__cover
+msgid "Crop to fill the space"
+msgstr "Recortar para llenar"
+
+#. module: myndaris_product_catalog
+#: model:ir.model.fields,field_description:myndaris_product_catalog.field_myndaris_product_catalog__currency_id
+msgid "Currency"
+msgstr "Moneda"
+
+#. module: myndaris_product_catalog
+#: model:ir.model.fields,field_description:myndaris_product_catalog.field_myndaris_product_catalog__partner_id
+#: model_terms:ir.ui.view,arch_db:myndaris_product_catalog.product_catalog_view_search
+msgid "Customer"
+msgstr "Cliente"
+
+#. module: myndaris_product_catalog
+#: model_terms:ir.ui.view,arch_db:myndaris_product_catalog.public_page
+msgid "Date:"
+msgstr "Fecha:"
+
+#. module: myndaris_product_catalog
+#: model_terms:ir.ui.view,arch_db:myndaris_product_catalog.product_catalog_view_form
+msgid "Design"
+msgstr "Diseño"
+
+#. module: myndaris_product_catalog
+#: model:ir.model.fields,field_description:myndaris_product_catalog.field_myndaris_product_catalog__display_name
+#: model:ir.model.fields,field_description:myndaris_product_catalog.field_myndaris_product_catalog_line__display_name
+#: model:ir.model.fields,field_description:myndaris_product_catalog.field_myndaris_product_catalog_part__display_name
+msgid "Display Name"
+msgstr "Nombre para mostrar"
+
+#. module: myndaris_product_catalog
+#: model:ir.model.fields,field_description:myndaris_product_catalog.field_myndaris_product_catalog_part__done
+msgid "Done"
+msgstr "Hecho"
+
+#. module: myndaris_product_catalog
+#: model_terms:ir.ui.view,arch_db:myndaris_product_catalog.product_catalog_view_form
+msgid "Download"
+msgstr "Descargar"
+
+#. module: myndaris_product_catalog
+#: model_terms:ir.ui.view,arch_db:myndaris_product_catalog.product_catalog_view_list
+msgid "Download the PDF"
+msgstr "Descargar el PDF"
+
+#. module: myndaris_product_catalog
+#: model:ir.model.fields,field_description:myndaris_product_catalog.field_myndaris_product_catalog__download_count
+msgid "Downloads"
+msgstr "Descargas"
+
+#. module: myndaris_product_catalog
+#: model:ir.model.fields.selection,name:myndaris_product_catalog.selection__myndaris_product_catalog__state__draft
+msgid "Draft"
+msgstr "Borrador"
+
+#. module: myndaris_product_catalog
+#: model:ir.model.fields.selection,name:myndaris_product_catalog.selection__myndaris_product_catalog__group_by__page
+msgid "Each category on a new page"
+msgstr "Cada categoría en una página nueva"
+
+#. module: myndaris_product_catalog
+#: model:ir.model.fields.selection,name:myndaris_product_catalog.selection__myndaris_product_catalog__variant_mode__separate
+msgid "Each variant as a different product"
+msgstr "Cada variante como un producto distinto"
+
+#. module: myndaris_product_catalog
+#: model:ir.model.fields.selection,name:myndaris_product_catalog.selection__myndaris_product_catalog__state__error
+msgid "Error"
+msgstr "Error"
+
+#. module: myndaris_product_catalog
+#: model:ir.model.fields,field_description:myndaris_product_catalog.field_myndaris_product_catalog__error_message
+msgid "Error Message"
+msgstr "Mensaje de error"
+
+#. module: myndaris_product_catalog
+#: model:ir.model.fields,field_description:myndaris_product_catalog.field_myndaris_product_catalog__message_follower_ids
+msgid "Followers"
+msgstr "Seguidores"
+
+#. module: myndaris_product_catalog
+#: model:ir.model.fields,field_description:myndaris_product_catalog.field_myndaris_product_catalog__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "Seguidores (contactos)"
+
+#. module: myndaris_product_catalog
+#: model_terms:ir.ui.view,arch_db:myndaris_product_catalog.product_catalog_view_form
+msgid "For all your customers"
+msgstr "Para todos tus clientes"
+
+#. module: myndaris_product_catalog
+#: model:ir.model.fields,help:myndaris_product_catalog.field_myndaris_product_catalog__show_attributes
+msgid "For example, the colors and sizes that the customer can choose."
+msgstr "Por ejemplo, los colores y las tallas que puede elegir el cliente."
+
+#. module: myndaris_product_catalog
+#: model_terms:ir.ui.view,arch_db:myndaris_product_catalog.pdf_price
+#: model_terms:ir.ui.view,arch_db:myndaris_product_catalog.pdf_price_list
+msgid "From"
+msgstr "Desde"
+
+#. module: myndaris_product_catalog
+#: model_terms:ir.ui.view,arch_db:myndaris_product_catalog.product_catalog_view_form
+msgid "Generate Again"
+msgstr "Generar de nuevo"
+
+#. module: myndaris_product_catalog
+#: model_terms:ir.ui.view,arch_db:myndaris_product_catalog.product_catalog_view_form
+msgid "Generate the PDF"
+msgstr "Generar el PDF"
+
+#. module: myndaris_product_catalog
+#. odoo-python
+#: code:addons/myndaris_product_catalog/models/product_catalog.py:0
+msgid "Generate the PDF before you send it."
+msgstr "Genera el PDF antes de enviarlo."
+
+#. module: myndaris_product_catalog
+#: model:ir.model.fields,field_description:myndaris_product_catalog.field_myndaris_product_catalog__generated_by
+msgid "Generated by"
+msgstr "Generado por"
+
+#. module: myndaris_product_catalog
+#: model:ir.model.fields,field_description:myndaris_product_catalog.field_myndaris_product_catalog__generated_on
+msgid "Generated on"
+msgstr "Generado el"
+
+#. module: myndaris_product_catalog
+#: model:ir.model.fields,field_description:myndaris_product_catalog.field_myndaris_product_catalog__generation_start
+msgid "Generation Start"
+msgstr "Inicio de la generación"
+
+#. module: myndaris_product_catalog
+#: model:ir.model.fields.selection,name:myndaris_product_catalog.selection__myndaris_product_catalog__layout__grid_4
+msgid "Grid of four"
+msgstr "Cuadrícula de cuatro"
+
+#. module: myndaris_product_catalog
+#: model:ir.model.fields.selection,name:myndaris_product_catalog.selection__myndaris_product_catalog__layout__grid_3
+msgid "Grid of three"
+msgstr "Cuadrícula de tres"
+
+#. module: myndaris_product_catalog
+#: model:ir.model.fields,field_description:myndaris_product_catalog.field_myndaris_product_catalog__has_message
+msgid "Has Message"
+msgstr "Tiene un mensaje"
+
+#. module: myndaris_product_catalog
+#: model:ir.model.fields,field_description:myndaris_product_catalog.field_myndaris_product_catalog__color_secondary
+msgid "Highlight Color"
+msgstr "Color para resaltar"
+
+#. module: myndaris_product_catalog
+#: model:ir.model.fields,field_description:myndaris_product_catalog.field_myndaris_product_catalog__id
+#: model:ir.model.fields,field_description:myndaris_product_catalog.field_myndaris_product_catalog_line__id
+#: model:ir.model.fields,field_description:myndaris_product_catalog.field_myndaris_product_catalog_part__id
+msgid "ID"
+msgstr "ID"
+
+#. module: myndaris_product_catalog
+#: model:ir.model.fields,help:myndaris_product_catalog.field_myndaris_product_catalog__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr "Si está marcado, hay mensajes nuevos que requieren tu atención."
+
+#. module: myndaris_product_catalog
+#: model:ir.model.fields,help:myndaris_product_catalog.field_myndaris_product_catalog__message_has_error
+#: model:ir.model.fields,help:myndaris_product_catalog.field_myndaris_product_catalog__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr "Si está marcado, algunos mensajes no se han podido entregar."
+
+#. module: myndaris_product_catalog
+#: model:ir.model.fields.selection,name:myndaris_product_catalog.selection__myndaris_product_catalog__state__running
+msgid "In Progress"
+msgstr "En curso"
+
+#. module: myndaris_product_catalog
+#: model:ir.model.fields,field_description:myndaris_product_catalog.field_myndaris_product_catalog__intro_text
+msgid "Introduction"
+msgstr "Presentación"
+
+#. module: myndaris_product_catalog
+#: model:ir.model.fields,field_description:myndaris_product_catalog.field_myndaris_product_catalog__intro_title
+msgid "Introduction Title"
+msgstr "Título de la presentación"
+
+#. module: myndaris_product_catalog
+#: model_terms:ir.ui.view,arch_db:myndaris_product_catalog.product_catalog_view_form
+msgid "Introduction and Contents"
+msgstr "Presentación e índice"
+
+#. module: myndaris_product_catalog
+#: model:ir.model.fields,field_description:myndaris_product_catalog.field_myndaris_product_catalog__message_is_follower
+msgid "Is Follower"
+msgstr "Es seguidor"
+
+#. module: myndaris_product_catalog
+#: model:ir.model.fields,field_description:myndaris_product_catalog.field_myndaris_product_catalog__lang
+msgid "Language"
+msgstr "Idioma"
+
+#. module: myndaris_product_catalog
+#: model:ir.model.fields,help:myndaris_product_catalog.field_myndaris_product_catalog__lang
+msgid ""
+"Language of the product names, the descriptions and the texts that the "
+"catalog adds. Your own texts are printed as you write them. The texts that "
+"the catalog adds are in English, Spanish, Catalan, Dutch, French, German, "
+"Italian and Portuguese: in any other language, they are printed in English."
+msgstr "Idioma de los nombres de los productos, de las descripciones y de los textos que añade el catálogo. Tus propios textos salen como los escribes. Los textos que añade el catálogo están en español, alemán, catalán, francés, inglés, italiano, neerlandés y portugués: en cualquier otro idioma salen en inglés."
+
+#. module: myndaris_product_catalog
+#: model:ir.model.fields.selection,name:myndaris_product_catalog.selection__myndaris_product_catalog__layout__grid_2
+msgid "Large photos"
+msgstr "Fotos grandes"
+
+#. module: myndaris_product_catalog
+#: model:ir.model.fields,field_description:myndaris_product_catalog.field_myndaris_product_catalog__write_uid
+#: model:ir.model.fields,field_description:myndaris_product_catalog.field_myndaris_product_catalog_line__write_uid
+#: model:ir.model.fields,field_description:myndaris_product_catalog.field_myndaris_product_catalog_part__write_uid
+msgid "Last Updated by"
+msgstr "Última actualización por"
+
+#. module: myndaris_product_catalog
+#: model:ir.model.fields,field_description:myndaris_product_catalog.field_myndaris_product_catalog__write_date
+#: model:ir.model.fields,field_description:myndaris_product_catalog.field_myndaris_product_catalog_line__write_date
+#: model:ir.model.fields,field_description:myndaris_product_catalog.field_myndaris_product_catalog_part__write_date
+msgid "Last Updated on"
+msgstr "Última actualización el"
+
+#. module: myndaris_product_catalog
+#. odoo-javascript
+#: code:addons/myndaris_product_catalog/static/src/catalog_form/catalog_layout_field.xml:0
+#: model:ir.model.fields,field_description:myndaris_product_catalog.field_myndaris_product_catalog__layout
+#: model_terms:ir.ui.view,arch_db:myndaris_product_catalog.product_catalog_view_search
+msgid "Layout"
+msgstr "Diseño"
+
+#. module: myndaris_product_catalog
+#: model:ir.model.fields,help:myndaris_product_catalog.field_myndaris_product_catalog_line__product_id
+msgid "Leave it empty to print the product with all its variants."
+msgstr "Déjalo vacío para mostrar el producto con todas sus variantes."
+
+#. module: myndaris_product_catalog
+#: model:ir.model.fields,help:myndaris_product_catalog.field_myndaris_product_catalog__pricelist_id
+msgid "Leave it empty to print the sales price of the products."
+msgstr "Déjalo vacío para mostrar el precio de venta de los productos."
+
+#. module: myndaris_product_catalog
+#: model:ir.model.fields,help:myndaris_product_catalog.field_myndaris_product_catalog__currency_id
+msgid "Leave it empty to use the currency of the pricelist."
+msgstr "Déjalo vacío para usar la moneda de la tarifa."
+
+#. module: myndaris_product_catalog
+#: model:ir.model.fields,help:myndaris_product_catalog.field_myndaris_product_catalog__cover_title
+msgid "Leave it empty to use the name of the catalog."
+msgstr "Déjalo vacío para usar el nombre del catálogo."
+
+#. module: myndaris_product_catalog
+#: model:ir.model.fields,field_description:myndaris_product_catalog.field_myndaris_product_catalog__public_url
+msgid "Link"
+msgstr "Enlace"
+
+#. module: myndaris_product_catalog
+#: model:ir.model.fields,field_description:myndaris_product_catalog.field_myndaris_product_catalog__public_until
+msgid "Link Works Until"
+msgstr "El enlace funciona hasta"
+
+#. module: myndaris_product_catalog
+#: model:ir.model.fields,field_description:myndaris_product_catalog.field_myndaris_product_catalog__line_ids
+msgid "List of Products"
+msgstr "Lista de productos"
+
+#. module: myndaris_product_catalog
+#: model:ir.model.fields.selection,name:myndaris_product_catalog.selection__myndaris_product_catalog__layout__list
+msgid "List with photo"
+msgstr "Lista con foto"
+
+#. module: myndaris_product_catalog
+#: model:ir.model.fields,field_description:myndaris_product_catalog.field_myndaris_product_catalog__color_primary
+msgid "Main Color"
+msgstr "Color principal"
+
+#. module: myndaris_product_catalog
+#: model:ir.module.module,summary:base.module_myndaris_product_catalog
+msgid ""
+"Make a PDF product catalog or price list with photos, prices, cover and "
+"contents, and send it to your customers"
+msgstr "Haz un catálogo o una lista de precios en PDF con fotos, precios, portada e índice, y envíalo a tus clientes"
+
+#. module: myndaris_product_catalog
+#: model:ir.model.fields.selection,name:myndaris_product_catalog.selection__myndaris_product_catalog__sort_by__manual
+msgid "Manual order"
+msgstr "Orden manual"
+
+#. module: myndaris_product_catalog
+#: model:ir.model.fields,help:myndaris_product_catalog.field_myndaris_product_catalog__sort_by
+msgid ""
+"Manual order: the one of your list. Without a list, the order of the "
+"products in Odoo."
+msgstr "Orden manual: el de tu lista. Sin una lista, el orden que tienen los productos en Odoo."
+
+#. module: myndaris_product_catalog
+#: model:ir.model.fields,field_description:myndaris_product_catalog.field_myndaris_product_catalog__message_has_error
+msgid "Message Delivery error"
+msgstr "Error al entregar un mensaje"
+
+#. module: myndaris_product_catalog
+#: model:ir.model.fields,field_description:myndaris_product_catalog.field_myndaris_product_catalog__message_ids
+msgid "Messages"
+msgstr "Mensajes"
+
+#. module: myndaris_product_catalog
+#: model:ir.model.fields,field_description:myndaris_product_catalog.field_myndaris_product_catalog__name
+#: model:ir.model.fields.selection,name:myndaris_product_catalog.selection__myndaris_product_catalog__sort_by__name
+msgid "Name"
+msgstr "Nombre"
+
+#. module: myndaris_product_catalog
+#: model:ir.model.fields,field_description:myndaris_product_catalog.field_myndaris_product_catalog__needs_update
+msgid "Needs Update"
+msgstr "Hay que generarlo de nuevo"
+
+#. module: myndaris_product_catalog
+#. odoo-python
+#: code:addons/myndaris_product_catalog/models/product_catalog.py:0
+msgid "New Catalog"
+msgstr "Catálogo nuevo"
+
+#. module: myndaris_product_catalog
+#: model:ir.model.fields,help:myndaris_product_catalog.field_myndaris_product_catalog__show_uom
+msgid "Next to the price: per kilogram, per box..."
+msgstr "Junto al precio: por kilo, por caja..."
+
+#. module: myndaris_product_catalog
+#. odoo-python
+#: code:addons/myndaris_product_catalog/models/product_catalog.py:0
+msgid "None of these products is for sale."
+msgstr "Ninguno de estos productos está a la venta."
+
+#. module: myndaris_product_catalog
+#: model:ir.model.fields,field_description:myndaris_product_catalog.field_myndaris_product_catalog__message_needaction_counter
+msgid "Number of Actions"
+msgstr "Número de acciones"
+
+#. module: myndaris_product_catalog
+#: model:ir.model.fields,field_description:myndaris_product_catalog.field_myndaris_product_catalog__message_has_error_counter
+msgid "Number of errors"
+msgstr "Número de errores"
+
+#. module: myndaris_product_catalog
+#: model:ir.model.fields,help:myndaris_product_catalog.field_myndaris_product_catalog__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr "Número de mensajes que requieren una acción"
+
+#. module: myndaris_product_catalog
+#: model:ir.model.fields,help:myndaris_product_catalog.field_myndaris_product_catalog__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "Número de mensajes con error de entrega"
+
+#. module: myndaris_product_catalog
+#. odoo-python
+#: code:addons/myndaris_product_catalog/tools/catalog_renderer.py:0
+msgid "On request"
+msgstr "Consultar"
+
+#. module: myndaris_product_catalog
+#: model:ir.model.fields.selection,name:myndaris_product_catalog.selection__myndaris_product_catalog__group_by__heading
+msgid "One after another, with their name"
+msgstr "Una detrás de otra, con su nombre"
+
+#. module: myndaris_product_catalog
+#: model:ir.model.fields.selection,name:myndaris_product_catalog.selection__myndaris_product_catalog__layout__sheet
+msgid "One product per page"
+msgstr "Un producto por página"
+
+#. module: myndaris_product_catalog
+#: model:ir.model.fields,field_description:myndaris_product_catalog.field_myndaris_product_catalog_line__product_id
+msgid "Only This Variant"
+msgstr "Solo esta variante"
+
+#. module: myndaris_product_catalog
+#: model:ir.model.fields.selection,name:myndaris_product_catalog.selection__myndaris_product_catalog__variant_mode__none
+msgid "Only the product"
+msgstr "Solo el producto"
+
+#. module: myndaris_product_catalog
+#: model:ir.model.fields,help:myndaris_product_catalog.field_myndaris_product_catalog__name
+msgid "Only you see this name, unless the cover has no title of its own."
+msgstr "Este nombre solo lo ves tú, salvo que la portada no tenga su propio título."
+
+#. module: myndaris_product_catalog
+#: model:ir.model.fields,help:myndaris_product_catalog.field_myndaris_product_catalog__show_qr
+msgid ""
+"Opens the page of the product in your online shop. The name of the product "
+"is also a link in the PDF. Only for published products; the price list has "
+"no room for it."
+msgstr "Abre la página del producto en tu tienda en línea. En el PDF, el nombre del producto también es un enlace. Solo para productos publicados; en la lista de precios no hay sitio para él."
+
+#. module: myndaris_product_catalog
+#: model:ir.model.fields,help:myndaris_product_catalog.field_myndaris_product_catalog__valid_until
+msgid "Optional. It is printed on the cover and at the foot of the pages."
+msgstr "Opcional. Sale en la portada y al pie de las páginas."
+
+#. module: myndaris_product_catalog
+#: model:ir.model.fields,help:myndaris_product_catalog.field_myndaris_product_catalog__show_credit
+msgid "Optional. It is switched off by default."
+msgstr "Opcional. Viene desactivado."
+
+#. module: myndaris_product_catalog
+#: model:ir.model.fields,help:myndaris_product_catalog.field_myndaris_product_catalog__partner_id
+msgid ""
+"Optional. The catalog uses the pricelist, the language and the taxes of this"
+" customer, and the cover says that it has been prepared for them."
+msgstr "Opcional. El catálogo usa la tarifa, el idioma y los impuestos de este cliente, y la portada dice que se ha preparado para él."
+
+#. module: myndaris_product_catalog
+#: model:ir.model.fields,help:myndaris_product_catalog.field_myndaris_product_catalog__public_until
+msgid "Optional. The link works until the end of that day."
+msgstr "Opcional. El enlace funciona hasta el final de ese día."
+
+#. module: myndaris_product_catalog
+#: model_terms:ir.ui.view,arch_db:myndaris_product_catalog.product_catalog_view_form
+msgid ""
+"Optional: a few lines about your company or about what is new. They have a "
+"page of their own."
+msgstr "Opcional: unas líneas sobre tu empresa o sobre las novedades. Tienen su propia página."
+
+#. module: myndaris_product_catalog
+#: model_terms:ir.ui.view,arch_db:myndaris_product_catalog.pdf_sheet
+msgid "Options"
+msgstr "Opciones"
+
+#. module: myndaris_product_catalog
+#: model:ir.model.fields,field_description:myndaris_product_catalog.field_myndaris_product_catalog__sort_by
+msgid "Order"
+msgstr "Orden"
+
+#. module: myndaris_product_catalog
+#. odoo-python
+#: code:addons/myndaris_product_catalog/models/product_catalog.py:0
+msgid "Other products"
+msgstr "Otros productos"
+
+#. module: myndaris_product_catalog
+#: model:ir.model.fields,field_description:myndaris_product_catalog.field_myndaris_product_catalog__pdf_file
+#: model:ir.model.fields,field_description:myndaris_product_catalog.field_myndaris_product_catalog_part__pdf
+msgid "PDF"
+msgstr "PDF"
+
+#. module: myndaris_product_catalog
+#: model:ir.actions.server,name:myndaris_product_catalog.action_create_from_partner
+msgid "PDF Catalog with This Customer's Prices"
+msgstr "Catálogo en PDF con los precios de este cliente"
+
+#. module: myndaris_product_catalog
+#: model:ir.ui.menu,name:myndaris_product_catalog.product_catalog_menu
+msgid "PDF Catalogs"
+msgstr "Catálogos en PDF"
+
+#. module: myndaris_product_catalog
+#: model:ir.model.fields,field_description:myndaris_product_catalog.field_myndaris_product_catalog__pdf_size
+msgid "PDF Size"
+msgstr "Tamaño del PDF"
+
+#. module: myndaris_product_catalog
+#. odoo-python
+#: code:addons/myndaris_product_catalog/controllers/main.py:0
+msgid "PDF, %(pages)s pages, %(megabytes)s MB"
+msgstr "PDF, %(pages)s páginas, %(megabytes)s MB"
+
+#. module: myndaris_product_catalog
+#: model:ir.model.fields,field_description:myndaris_product_catalog.field_myndaris_product_catalog__page_count
+#: model:ir.model.fields,field_description:myndaris_product_catalog.field_myndaris_product_catalog_part__pages
+msgid "Pages"
+msgstr "Páginas"
+
+#. module: myndaris_product_catalog
+#: model:ir.model.fields,field_description:myndaris_product_catalog.field_myndaris_product_catalog__paper
+msgid "Paper"
+msgstr "Papel"
+
+#. module: myndaris_product_catalog
+#: model:ir.model.fields,field_description:myndaris_product_catalog.field_myndaris_product_catalog__part_ids
+msgid "Part"
+msgstr "Parte"
+
+#. module: myndaris_product_catalog
+#: model:ir.model,name:myndaris_product_catalog.model_myndaris_product_catalog_part
+msgid "Part of a Catalog in Progress"
+msgstr "Parte de un catálogo en curso"
+
+#. module: myndaris_product_catalog
+#: model:ir.model.fields,field_description:myndaris_product_catalog.field_myndaris_product_catalog__pdf_filename
+msgid "Pdf Filename"
+msgstr "Nombre del archivo PDF"
+
+#. module: myndaris_product_catalog
+#: model:ir.model.fields,field_description:myndaris_product_catalog.field_myndaris_product_catalog_line__image_128
+msgid "Photo"
+msgstr "Foto"
+
+#. module: myndaris_product_catalog
+#: model:ir.model.fields,field_description:myndaris_product_catalog.field_myndaris_product_catalog__printed_image
+msgid "Photo of the Printed Cover"
+msgstr "Foto de la portada impresa"
+
+#. module: myndaris_product_catalog
+#: model:ir.model.fields,field_description:myndaris_product_catalog.field_myndaris_product_catalog__image_fit
+msgid "Photos"
+msgstr "Fotos"
+
+#. module: myndaris_product_catalog
+#: model_terms:ir.ui.view,arch_db:myndaris_product_catalog.pdf_cover
+msgid "Prepared for"
+msgstr "Preparado para"
+
+#. module: myndaris_product_catalog
+#. odoo-javascript
+#: code:addons/myndaris_product_catalog/static/src/catalog_form/catalog_preview.xml:0
+msgid "Preview of the catalog"
+msgstr "Vista previa del catálogo"
+
+#. module: myndaris_product_catalog
+#: model:ir.model.fields.selection,name:myndaris_product_catalog.selection__myndaris_product_catalog__price_mode__exact
+#: model_terms:ir.ui.view,arch_db:myndaris_product_catalog.pdf_price_list_titles
+msgid "Price"
+msgstr "Precio"
+
+#. module: myndaris_product_catalog
+#: model:ir.model.fields.selection,name:myndaris_product_catalog.selection__myndaris_product_catalog__price_mode__from
+msgid "Price from"
+msgstr "Precio desde"
+
+#. module: myndaris_product_catalog
+#: model:ir.model.fields.selection,name:myndaris_product_catalog.selection__myndaris_product_catalog__layout__price_list
+msgid "Price list"
+msgstr "Lista de precios"
+
+#. module: myndaris_product_catalog
+#: model:ir.model.fields,help:myndaris_product_catalog.field_myndaris_product_catalog__price_mode
+msgid ""
+"Price: if the variants of a product have different prices, it prints 'From' and the lowest one.\n"
+"Price from: it always prints 'From' and the lowest price."
+msgstr ""
+"Precio: si las variantes de un producto tienen precios distintos, pone «Desde» y el más bajo.\n"
+"Precio desde: pone siempre «Desde» y el precio más bajo."
+
+#. module: myndaris_product_catalog
+#: model:ir.model.fields,field_description:myndaris_product_catalog.field_myndaris_product_catalog__pricelist_id
+msgid "Pricelist"
+msgstr "Tarifa"
+
+#. module: myndaris_product_catalog
+#: model:ir.model.fields,field_description:myndaris_product_catalog.field_myndaris_product_catalog__price_mode
+#: model_terms:ir.ui.view,arch_db:myndaris_product_catalog.product_catalog_view_form
+msgid "Prices"
+msgstr "Precios"
+
+#. module: myndaris_product_catalog
+#: model:ir.model.fields,field_description:myndaris_product_catalog.field_myndaris_product_catalog__valid_until
+msgid "Prices Valid Until"
+msgstr "Precios válidos hasta"
+
+#. module: myndaris_product_catalog
+#: model_terms:ir.ui.view,arch_db:myndaris_product_catalog.product_catalog_view_form
+msgid "Prices and Details"
+msgstr "Precios y datos"
+
+#. module: myndaris_product_catalog
+#. odoo-python
+#: code:addons/myndaris_product_catalog/tools/catalog_renderer.py:0
+msgid "Prices in %(currency)s, %(taxes)s"
+msgstr "Precios en %(currency)s, %(taxes)s"
+
+#. module: myndaris_product_catalog
+#: model_terms:ir.ui.view,arch_db:myndaris_product_catalog.public_page
+msgid "Prices valid until"
+msgstr "Precios válidos hasta el"
+
+#. module: myndaris_product_catalog
+#: model:ir.model.fields,field_description:myndaris_product_catalog.field_myndaris_product_catalog__printed_cover
+msgid "Printed Cover"
+msgstr "Portada impresa"
+
+#. module: myndaris_product_catalog
+#: model:ir.model.fields,field_description:myndaris_product_catalog.field_myndaris_product_catalog__printed_count
+msgid "Printed Products"
+msgstr "Productos impresos"
+
+#. module: myndaris_product_catalog
+#: model:ir.model.fields,field_description:myndaris_product_catalog.field_myndaris_product_catalog_line__product_tmpl_id
+#: model_terms:ir.ui.view,arch_db:myndaris_product_catalog.pdf_price_list_titles
+msgid "Product"
+msgstr "Producto"
+
+#. module: myndaris_product_catalog
+#: model:ir.model,name:myndaris_product_catalog.model_myndaris_product_catalog
+msgid "Product Catalog"
+msgstr "Catálogo de productos"
+
+#. module: myndaris_product_catalog
+#: model:ir.module.module,shortdesc:base.module_myndaris_product_catalog
+msgid "Product Catalog PDF"
+msgstr "Product Catalog PDF"
+
+#. module: myndaris_product_catalog
+#: model:mail.template,name:myndaris_product_catalog.mail_template_catalog
+msgid "Product Catalog: Send to a Customer"
+msgstr "Catálogo de productos: enviar a un cliente"
+
+#. module: myndaris_product_catalog
+#: model:ir.actions.act_window,name:myndaris_product_catalog.product_catalog_action
+msgid "Product Catalogs"
+msgstr "Catálogos de productos"
+
+#. module: myndaris_product_catalog
+#: model:ir.actions.server,name:myndaris_product_catalog.ir_cron_generate_ir_actions_server
+msgid "Product catalogs: generate the large ones in the background"
+msgstr "Catálogos de productos: generar los grandes en segundo plano"
+
+#. module: myndaris_product_catalog
+#: model:ir.model,name:myndaris_product_catalog.model_myndaris_product_catalog_line
+msgid "Product of a Catalog"
+msgstr "Producto de un catálogo"
+
+#. module: myndaris_product_catalog
+#: model:ir.model.fields,field_description:myndaris_product_catalog.field_myndaris_product_catalog__source
+#: model_terms:ir.ui.view,arch_db:myndaris_product_catalog.product_catalog_view_form
+#: model_terms:ir.ui.view,arch_db:myndaris_product_catalog.product_catalog_view_list
+msgid "Products"
+msgstr "Productos"
+
+#. module: myndaris_product_catalog
+#: model:ir.model.fields,field_description:myndaris_product_catalog.field_myndaris_product_catalog__left_out_count
+msgid "Products Left Out"
+msgstr "Productos que se quedan fuera"
+
+#. module: myndaris_product_catalog
+#. odoo-python
+#: code:addons/myndaris_product_catalog/models/product_catalog.py:0
+msgid "Products of the Catalog"
+msgstr "Productos del catálogo"
+
+#. module: myndaris_product_catalog
+#: model:ir.model.fields,field_description:myndaris_product_catalog.field_myndaris_product_catalog__product_count
+msgid "Products to Print"
+msgstr "Productos que saldrán"
+
+#. module: myndaris_product_catalog
+#: model:ir.model.fields,field_description:myndaris_product_catalog.field_myndaris_product_catalog__progress
+msgid "Progress"
+msgstr "Progreso"
+
+#. module: myndaris_product_catalog
+#. odoo-javascript
+#: code:addons/myndaris_product_catalog/static/src/catalog_form/catalog_preview.xml:0
+msgid "Progress of the PDF"
+msgstr "Progreso del PDF"
+
+#. module: myndaris_product_catalog
+#: model:ir.model.fields,field_description:myndaris_product_catalog.field_myndaris_product_catalog__public_expired
+msgid "Public Expired"
+msgstr "Enlace caducado"
+
+#. module: myndaris_product_catalog
+#: model_terms:ir.ui.view,arch_db:myndaris_product_catalog.product_catalog_view_form
+msgid "Public Link"
+msgstr "Enlace público"
+
+#. module: myndaris_product_catalog
+#: model:ir.model.fields,field_description:myndaris_product_catalog.field_myndaris_product_catalog__public_token
+msgid "Public Token"
+msgstr "Clave del enlace público"
+
+#. module: myndaris_product_catalog
+#: model:ir.model.fields,field_description:myndaris_product_catalog.field_myndaris_product_catalog__show_qr
+msgid "QR code of the online shop"
+msgstr "Código QR de la tienda en línea"
+
+#. module: myndaris_product_catalog
+#: model:ir.model.fields.selection,name:myndaris_product_catalog.selection__myndaris_product_catalog__state__done
+#: model_terms:ir.ui.view,arch_db:myndaris_product_catalog.product_catalog_view_search
+msgid "Ready"
+msgstr "Listo"
+
+#. module: myndaris_product_catalog
+#: model_terms:ir.ui.view,arch_db:myndaris_product_catalog.pdf_grid
+#: model_terms:ir.ui.view,arch_db:myndaris_product_catalog.pdf_list
+#: model_terms:ir.ui.view,arch_db:myndaris_product_catalog.pdf_sheet
+msgid "Ref."
+msgstr "Ref."
+
+#. module: myndaris_product_catalog
+#: model:ir.model.fields,field_description:myndaris_product_catalog.field_myndaris_product_catalog__show_reference
+#: model:ir.model.fields,field_description:myndaris_product_catalog.field_myndaris_product_catalog_line__default_code
+#: model:ir.model.fields.selection,name:myndaris_product_catalog.selection__myndaris_product_catalog__sort_by__reference
+#: model_terms:ir.ui.view,arch_db:myndaris_product_catalog.pdf_price_list_titles
+msgid "Reference"
+msgstr "Referencia"
+
+#. module: myndaris_product_catalog
+#: model:ir.model.fields,field_description:myndaris_product_catalog.field_myndaris_product_catalog__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr "Error al entregar un SMS"
+
+#. module: myndaris_product_catalog
+#: model:ir.model.fields,field_description:myndaris_product_catalog.field_myndaris_product_catalog__show_description
+msgid "Sales description"
+msgstr "Descripción de venta"
+
+#. module: myndaris_product_catalog
+#: model_terms:ir.ui.view,arch_db:myndaris_product_catalog.product_catalog_view_form
+msgid "Sales price"
+msgstr "Precio de venta"
+
+#. module: myndaris_product_catalog
+#: model:ir.model.fields,field_description:myndaris_product_catalog.field_myndaris_product_catalog__filter_id
+msgid "Saved Filter"
+msgstr "Filtro guardado"
+
+#. module: myndaris_product_catalog
+#: model:ir.model.fields,field_description:myndaris_product_catalog.field_myndaris_product_catalog__cover_season
+msgid "Season"
+msgstr "Temporada"
+
+#. module: myndaris_product_catalog
+#: model_terms:ir.ui.view,arch_db:myndaris_product_catalog.pdf_sheet
+msgid "See it in our online shop"
+msgstr "Míralo en nuestra tienda en línea"
+
+#. module: myndaris_product_catalog
+#: model_terms:ir.ui.view,arch_db:myndaris_product_catalog.product_catalog_view_form
+msgid "Send by Email"
+msgstr "Enviar por correo"
+
+#. module: myndaris_product_catalog
+#. odoo-python
+#: code:addons/myndaris_product_catalog/models/product_catalog.py:0
+msgid "Send the Catalog"
+msgstr "Enviar el catálogo"
+
+#. module: myndaris_product_catalog
+#: model:ir.model.fields,field_description:myndaris_product_catalog.field_myndaris_product_catalog_line__sequence
+#: model:ir.model.fields,field_description:myndaris_product_catalog.field_myndaris_product_catalog_part__sequence
+msgid "Sequence"
+msgstr "Secuencia"
+
+#. module: myndaris_product_catalog
+#: model_terms:ir.ui.view,arch_db:myndaris_product_catalog.pdf_back
+msgid "Shall we talk?"
+msgstr "¿Hablamos?"
+
+#. module: myndaris_product_catalog
+#: model:ir.model.fields,field_description:myndaris_product_catalog.field_myndaris_product_catalog__shop_installed
+msgid "Shop Installed"
+msgstr "Tienda instalada"
+
+#. module: myndaris_product_catalog
+#: model:ir.model.fields,field_description:myndaris_product_catalog.field_myndaris_product_catalog__show_credit
+msgid ""
+"Show a small \"Powered by Myndaris\" link on the back cover and the download"
+" page"
+msgstr "Mostrar un pequeño enlace «Powered by Myndaris» en la contraportada y en la página de descarga"
+
+#. module: myndaris_product_catalog
+#: model_terms:ir.ui.view,arch_db:myndaris_product_catalog.product_catalog_view_form
+msgid "Show for Each Product"
+msgstr "Mostrar de cada producto"
+
+#. module: myndaris_product_catalog
+#: model:ir.model.fields.selection,name:myndaris_product_catalog.selection__myndaris_product_catalog__image_fit__contain
+msgid "Show the whole photo"
+msgstr "Mostrar la foto entera"
+
+#. module: myndaris_product_catalog
+#: model:ir.model.fields.selection,name:myndaris_product_catalog.selection__myndaris_product_catalog__source__category
+msgid "Some categories"
+msgstr "Algunas categorías"
+
+#. module: myndaris_product_catalog
+#: model:ir.model.fields.selection,name:myndaris_product_catalog.selection__myndaris_product_catalog__source__tag
+msgid "Some tags"
+msgstr "Algunas etiquetas"
+
+#. module: myndaris_product_catalog
+#: model:ir.model.fields,field_description:myndaris_product_catalog.field_myndaris_product_catalog__state
+msgid "Status"
+msgstr "Estado"
+
+#. module: myndaris_product_catalog
+#: model_terms:ir.ui.view,arch_db:myndaris_product_catalog.product_catalog_view_form
+msgid "Stop"
+msgstr "Detener"
+
+#. module: myndaris_product_catalog
+#: model:ir.model.fields,field_description:myndaris_product_catalog.field_myndaris_product_catalog__cover_subtitle
+msgid "Subtitle"
+msgstr "Subtítulo"
+
+#. module: myndaris_product_catalog
+#: model:ir.model.fields,field_description:myndaris_product_catalog.field_myndaris_product_catalog__has_contents
+msgid "Table of contents"
+msgstr "Índice"
+
+#. module: myndaris_product_catalog
+#: model:ir.model.fields,field_description:myndaris_product_catalog.field_myndaris_product_catalog__tag_ids
+msgid "Tags"
+msgstr "Etiquetas"
+
+#. module: myndaris_product_catalog
+#: model:ir.model.fields,field_description:myndaris_product_catalog.field_myndaris_product_catalog__tax_mode
+msgid "Taxes"
+msgstr "Impuestos"
+
+#. module: myndaris_product_catalog
+#: model:ir.model.fields.selection,name:myndaris_product_catalog.selection__myndaris_product_catalog__tax_mode__included
+#: model_terms:ir.ui.view,arch_db:myndaris_product_catalog.pdf_sheet
+msgid "Taxes included"
+msgstr "Impuestos incluidos"
+
+#. module: myndaris_product_catalog
+#: model:ir.model.fields.selection,name:myndaris_product_catalog.selection__myndaris_product_catalog__tax_mode__excluded
+#: model_terms:ir.ui.view,arch_db:myndaris_product_catalog.pdf_sheet
+msgid "Taxes not included"
+msgstr "Impuestos no incluidos"
+
+#. module: myndaris_product_catalog
+#: model:mail.template,description:myndaris_product_catalog.mail_template_catalog
+msgid "Text of the message when you send a product catalog by email."
+msgstr "Texto del mensaje cuando envías un catálogo de productos por correo."
+
+#. module: myndaris_product_catalog
+#. odoo-python
+#: code:addons/myndaris_product_catalog/models/product_catalog.py:0
+msgid "The catalog could not be generated"
+msgstr "No se ha podido generar el catálogo"
+
+#. module: myndaris_product_catalog
+#. odoo-javascript
+#: code:addons/myndaris_product_catalog/static/src/catalog_form/catalog_preview.xml:0
+msgid "The catalog is being generated"
+msgstr "El catálogo se está generando"
+
+#. module: myndaris_product_catalog
+#: model_terms:ir.ui.view,arch_db:myndaris_product_catalog.public_page
+msgid ""
+"The catalog is no longer available at this address. Ask the company that "
+"sent it to you for a new one."
+msgstr "El catálogo ya no está disponible en esta dirección. Pide uno nuevo a la empresa que te lo envió."
+
+#. module: myndaris_product_catalog
+#: model:ir.model.fields,help:myndaris_product_catalog.field_myndaris_product_catalog__category_ids
+msgid "The categories inside them are included too."
+msgstr "También se incluyen las categorías que hay dentro de ellas."
+
+#. module: myndaris_product_catalog
+#: model_terms:ir.ui.view,arch_db:myndaris_product_catalog.product_catalog_view_form
+msgid ""
+"The link will stop working for everybody who has it. If you create another "
+"one, its address will be different."
+msgstr "El enlace dejará de funcionar para todos los que lo tienen. Si creas otro, tendrá una dirección distinta."
+
+#. module: myndaris_product_catalog
+#: model_terms:ir.ui.view,arch_db:myndaris_product_catalog.product_catalog_view_form
+msgid "The name of the catalog"
+msgstr "El nombre del catálogo"
+
+#. module: myndaris_product_catalog
+#: model_terms:ir.ui.view,arch_db:myndaris_product_catalog.product_catalog_view_form
+msgid "The one of the pricelist"
+msgstr "La de la tarifa"
+
+#. module: myndaris_product_catalog
+#: model:ir.model.fields.selection,name:myndaris_product_catalog.selection__myndaris_product_catalog__variant_mode__table
+msgid "The product with a table of its variants"
+msgstr "El producto con una tabla de sus variantes"
+
+#. module: myndaris_product_catalog
+#: model_terms:ir.ui.view,arch_db:myndaris_product_catalog.product_catalog_view_form
+msgid ""
+"The products that the catalog has now will be copied to a list. New products"
+" will not be added by themselves any more."
+msgstr "Los productos que tiene ahora el catálogo se copiarán a una lista. Los productos nuevos ya no se añadirán solos."
+
+#. module: myndaris_product_catalog
+#. odoo-python
+#: code:addons/myndaris_product_catalog/models/product_catalog.py:0
+msgid ""
+"The program that makes the PDF files is not installed on this server. Ask "
+"your administrator: it is the same one that Odoo uses for the invoices."
+msgstr "El programa que hace los archivos PDF no está instalado en este servidor. Pregunta a tu administrador: es el mismo que usa Odoo para las facturas."
+
+#. module: myndaris_product_catalog
+#. odoo-python
+#: code:addons/myndaris_product_catalog/models/product_catalog.py:0
+msgid "The saved filter \"%s\" cannot be used here. Choose another one."
+msgstr "El filtro guardado «%s» no se puede usar aquí. Elige otro."
+
+#. module: myndaris_product_catalog
+#. odoo-python
+#: code:addons/myndaris_product_catalog/models/product_catalog.py:0
+msgid ""
+"The server could not finish the PDF. Try again with fewer products or with "
+"smaller photos."
+msgstr "El servidor no ha podido terminar el PDF. Vuelve a intentarlo con menos productos o con fotos más pequeñas."
+
+#. module: myndaris_product_catalog
+#. odoo-python
+#: code:addons/myndaris_product_catalog/models/product_catalog.py:0
+msgid ""
+"There are no products to print. Check the selection: archived products and "
+"products that are not for sale are left out."
+msgstr "No hay productos para el catálogo. Revisa la selección: los productos archivados y los que no se venden se quedan fuera."
+
+#. module: myndaris_product_catalog
+#. odoo-python
+#: code:addons/myndaris_product_catalog/models/product_catalog.py:0
+msgid ""
+"This PDF is %s MB and many mail servers would refuse it. Create the public "
+"link first: the email will have a button to download the PDF instead of the "
+"file."
+msgstr "Este PDF ocupa %s MB y muchos servidores de correo lo rechazarían. Crea antes el enlace público: el correo llevará un botón para descargar el PDF en lugar del archivo."
+
+#. module: myndaris_product_catalog
+#. odoo-python
+#: code:addons/myndaris_product_catalog/models/product_catalog.py:0
+msgid ""
+"This catalog has %(count)s products and the limit of this layout is "
+"%(limit)s. Make several catalogs, for example one for each category."
+msgstr "Este catálogo tiene %(count)s productos y el límite de este diseño es %(limit)s. Haz varios catálogos, por ejemplo uno para cada categoría."
+
+#. module: myndaris_product_catalog
+#. odoo-python
+#: code:addons/myndaris_product_catalog/models/product_catalog.py:0
+msgid ""
+"This catalog is being generated. Wait until it is ready, or stop it, before "
+"you change it."
+msgstr "Este catálogo se está generando. Espera a que esté listo, o detenlo, antes de cambiarlo."
+
+#. module: myndaris_product_catalog
+#: model_terms:ir.ui.view,arch_db:myndaris_product_catalog.public_page
+msgid "This link does not work any more"
+msgstr "Este enlace ya no funciona"
+
+#. module: myndaris_product_catalog
+#: model_terms:ir.ui.view,arch_db:myndaris_product_catalog.product_catalog_view_form
+msgid "This link has expired. Change the date to use it again."
+msgstr "Este enlace ha caducado. Cambia la fecha para volver a usarlo."
+
+#. module: myndaris_product_catalog
+#: model:ir.model.fields,help:myndaris_product_catalog.field_myndaris_product_catalog__download_count
+msgid ""
+"Times that the PDF has been downloaded from the public page. It does not "
+"save who downloads it."
+msgstr "Veces que se ha descargado el PDF desde la página pública. No se guarda quién lo descarga."
+
+#. module: myndaris_product_catalog
+#: model:ir.model.fields,field_description:myndaris_product_catalog.field_myndaris_product_catalog__cover_title
+msgid "Title"
+msgstr "Título"
+
+#. module: myndaris_product_catalog
+#: model_terms:ir.ui.view,arch_db:myndaris_product_catalog.product_catalog_view_form
+msgid "Turn it into a list to remove products or change their order"
+msgstr "Convertir en una lista para quitar productos o cambiar su orden"
+
+#. module: myndaris_product_catalog
+#: model:ir.model.fields.selection,name:myndaris_product_catalog.selection__myndaris_product_catalog__paper__letter
+msgid "US Letter"
+msgstr "Carta (EE. UU.)"
+
+#. module: myndaris_product_catalog
+#: model_terms:ir.ui.view,arch_db:myndaris_product_catalog.pdf_price_list_titles
+msgid "Unit"
+msgstr "Unidad"
+
+#. module: myndaris_product_catalog
+#: model:ir.model.fields,field_description:myndaris_product_catalog.field_myndaris_product_catalog__show_uom
+msgid "Unit of measure"
+msgstr "Unidad de medida"
+
+#. module: myndaris_product_catalog
+#: model_terms:ir.ui.view,arch_db:myndaris_product_catalog.pdf_cover
+msgid "Valid until"
+msgstr "Válido hasta el"
+
+#. module: myndaris_product_catalog
+#. odoo-python
+#: code:addons/myndaris_product_catalog/tools/catalog_renderer.py:0
+msgid "Valid until %s"
+msgstr "Válido hasta el %s"
+
+#. module: myndaris_product_catalog
+#: model:ir.model.fields,field_description:myndaris_product_catalog.field_myndaris_product_catalog__variant_mode
+msgid "Variants"
+msgstr "Variantes"
+
+#. module: myndaris_product_catalog
+#: model_terms:ir.ui.view,arch_db:myndaris_product_catalog.product_catalog_view_search
+msgid "With a Public Link"
+msgstr "Con enlace público"
+
+#. module: myndaris_product_catalog
+#: model:ir.model.fields,help:myndaris_product_catalog.field_myndaris_product_catalog__has_contents
+msgid ""
+"With the page of each category or, in a catalog without categories, of each "
+"product. Each line is a link in the PDF."
+msgstr "Con la página de cada categoría o, en un catálogo sin categorías, de cada producto. En el PDF, cada línea es un enlace."
+
+#. module: myndaris_product_catalog
+#: model_terms:ir.ui.view,arch_db:myndaris_product_catalog.product_catalog_view_form
+msgid "Withdraw the Link"
+msgstr "Retirar el enlace"
+
+#. module: myndaris_product_catalog
+#: model_terms:ir.ui.view,arch_db:myndaris_product_catalog.product_catalog_view_form
+msgid "Without a limit"
+msgstr "Sin límite"
+
+#. module: myndaris_product_catalog
+#: model:ir.model.fields.selection,name:myndaris_product_catalog.selection__myndaris_product_catalog__group_by__none
+msgid "Without categories"
+msgstr "Sin categorías"
+
+#. module: myndaris_product_catalog
+#: model:ir.model.fields.selection,name:myndaris_product_catalog.selection__myndaris_product_catalog__price_mode__none
+msgid "Without prices"
+msgstr "Sin precios"
+
+#. module: myndaris_product_catalog
+#. odoo-python
+#: code:addons/myndaris_product_catalog/models/product_catalog.py:0
+msgid "Write the colors with six digits, for example #1F5C6B."
+msgstr "Escribe los colores con seis cifras, por ejemplo #1F5C6B."
+
+#. module: myndaris_product_catalog
+#: model_terms:ir.ui.view,arch_db:myndaris_product_catalog.product_catalog_view_form
+msgid "You can create it when the PDF is ready."
+msgstr "Podrás crearlo cuando el PDF esté listo."
+
+#. module: myndaris_product_catalog
+#. odoo-javascript
+#: code:addons/myndaris_product_catalog/static/src/catalog_form/catalog_preview.xml:0
+msgid ""
+"You can leave this page and go on working. We will tell you when it is "
+"ready."
+msgstr "Puedes salir de esta página y seguir trabajando. Te avisaremos cuando esté listo."
+
+#. module: myndaris_product_catalog
+#: model_terms:ir.ui.view,arch_db:myndaris_product_catalog.product_catalog_view_form
+msgid ""
+"You have made changes since the PDF was generated. Generate it again to "
+"include them."
+msgstr "Has hecho cambios después de generar el PDF. Genéralo de nuevo para incluirlos."
+
+#. module: myndaris_product_catalog
+#. odoo-javascript
+#: code:addons/myndaris_product_catalog/static/src/catalog_form/catalog_preview.xml:0
+msgid ""
+"You will see the catalog here. Choose the products and the layout, and "
+"generate the PDF."
+msgstr "Aquí verás el catálogo. Elige los productos y el diseño, y genera el PDF."
+
+#. module: myndaris_product_catalog
+#. odoo-python
+#: code:addons/myndaris_product_catalog/models/product_catalog.py:0
+msgid "Your catalog is ready"
+msgstr "Tu catálogo está listo"
+
+#. module: myndaris_product_catalog
+#. odoo-python
+#: code:addons/myndaris_product_catalog/tools/catalog_renderer.py:0
+msgid "and %s more"
+msgstr "y %s más"
+
+#. module: myndaris_product_catalog
+#: model_terms:ir.ui.view,arch_db:myndaris_product_catalog.product_catalog_view_form
+msgid "e.g. Shall we talk?"
+msgstr "p. ej. ¿Hablamos?"
+
+#. module: myndaris_product_catalog
+#: model_terms:ir.ui.view,arch_db:myndaris_product_catalog.product_catalog_view_form
+msgid "e.g. Spring 2027"
+msgstr "p. ej. Primavera 2027"
+
+#. module: myndaris_product_catalog
+#: model_terms:ir.ui.view,arch_db:myndaris_product_catalog.product_catalog_view_form
+msgid "e.g. Spring Catalog 2027"
+msgstr "p. ej. Catálogo de primavera 2027"
+
+#. module: myndaris_product_catalog
+#: model_terms:ir.ui.view,arch_db:myndaris_product_catalog.product_catalog_view_form
+msgid "e.g. Welcome"
+msgstr "p. ej. Bienvenidos"
+
+#. module: myndaris_product_catalog
+#: model_terms:ir.ui.view,arch_db:myndaris_product_catalog.product_catalog_view_kanban
+msgid "pages"
+msgstr "páginas"
+
+#. module: myndaris_product_catalog
+#: model_terms:ir.ui.view,arch_db:myndaris_product_catalog.product_catalog_view_form
+msgid ""
+"pages.\n"
+"                                Generated on"
+msgstr ""
+"páginas.\n"
+"                                Generado el"
+
+#. module: myndaris_product_catalog
+#: model_terms:ir.ui.view,arch_db:myndaris_product_catalog.product_catalog_view_form
+msgid "products in"
+msgstr "productos en"
+
+#. module: myndaris_product_catalog
+#: model_terms:ir.ui.view,arch_db:myndaris_product_catalog.product_catalog_view_form
+msgid ""
+"products of the list will not be printed: they are archived or they are not "
+"for sale."
+msgstr "productos de la lista no saldrán: están archivados o no se venden."
+
+#. module: myndaris_product_catalog
+#: model_terms:ir.ui.view,arch_db:myndaris_product_catalog.product_catalog_view_kanban
+msgid "products,"
+msgstr "productos,"
+
+#. module: myndaris_product_catalog
+#. odoo-python
+#: code:addons/myndaris_product_catalog/tools/catalog_renderer.py:0
+msgid "taxes included"
+msgstr "impuestos incluidos"
+
+#. module: myndaris_product_catalog
+#. odoo-python
+#: code:addons/myndaris_product_catalog/tools/catalog_renderer.py:0
+msgid "taxes not included"
+msgstr "impuestos no incluidos"
+
+#. module: myndaris_product_catalog
+#: model:mail.template,subject:myndaris_product_catalog.mail_template_catalog
+msgid "{{ object.company_id.name }}: {{ object.cover_title or object.name }}"
+msgstr "{{ object.company_id.name }}: {{ object.cover_title or object.name }}"

@@ -1,0 +1,9 @@
+id,name,model_id,group_id/id,operation,domain
+rule_quick_order_list_company,Quick order list: multi-company,myndaris.quick.order.list,,crud,"[('company_id', 'in', company_ids)]"
+access_quick_order_list_portal,Quick order list: own and shared in the company,myndaris.quick.order.list,base.group_portal,r,"['|', ('partner_id', '=', user.partner_id.id), '&', ('is_shared', '=', True), ('commercial_partner_id', '=', user.commercial_partner_id.id)]"
+access_quick_order_list_user,Quick order list: own and shared in the company for employees,myndaris.quick.order.list,base.group_user,r,"['|', ('partner_id', '=', user.partner_id.id), '&', ('is_shared', '=', True), ('commercial_partner_id', '=', user.commercial_partner_id.id)]"
+access_quick_order_list_salesman,Quick order list: sales team,myndaris.quick.order.list,sales_team.group_sale_salesman,crud,
+rule_quick_order_list_line_company,Product of a quick order list: multi-company,myndaris.quick.order.list.line,,crud,"[('list_id.company_id', 'in', company_ids)]"
+access_quick_order_list_line_portal,Product of a quick order list: own and shared in the company,myndaris.quick.order.list.line,base.group_portal,r,"['|', ('list_id.partner_id', '=', user.partner_id.id), '&', ('list_id.is_shared', '=', True), ('list_id.commercial_partner_id', '=', user.commercial_partner_id.id)]"
+access_quick_order_list_line_user,Product of a quick order list: own and shared in the company for employees,myndaris.quick.order.list.line,base.group_user,r,"['|', ('list_id.partner_id', '=', user.partner_id.id), '&', ('list_id.is_shared', '=', True), ('list_id.commercial_partner_id', '=', user.commercial_partner_id.id)]"
+access_quick_order_list_line_salesman,Product of a quick order list: sales team,myndaris.quick.order.list.line,sales_team.group_sale_salesman,crud,

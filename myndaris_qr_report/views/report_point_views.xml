@@ -1,0 +1,173 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="report_point_view_list" model="ir.ui.view">
+        <field name="name">myndaris.qr.point.list</field>
+        <field name="model">myndaris.qr.point</field>
+        <field name="arch" type="xml">
+            <list decoration-muted="opening == 'off'">
+                <header>
+                    <button name="action_print_labels" type="object" string="Print Labels"/>
+                </header>
+                <field name="name"/>
+                <field name="kind_id"/>
+                <field name="equipment_id" optional="show"/>
+                <field name="maintenance_team_id" optional="show" width="165px"/>
+                <field name="opening" widget="badge" decoration-success="opening == 'open'" decoration-warning="opening == 'from'" width="125px"/>
+                <field name="average_hours" string="Hours to Solve" widget="float_time" optional="show" width="125px"/>
+                <field name="open_count" width="100px"/>
+                <field name="report_count" width="110px"/>
+                <field name="printed_on" optional="hide"/>
+                <field name="needs_reprint" string="Print Again" widget="boolean" optional="show" width="100px"/>
+                <field name="company_id" groups="base.group_multi_company" optional="show"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="report_point_view_kanban" model="ir.ui.view">
+        <field name="name">myndaris.qr.point.kanban</field>
+        <field name="model">myndaris.qr.point</field>
+        <field name="arch" type="xml">
+            <kanban>
+                <templates>
+                    <t t-name="card" class="flex-row align-items-center">
+                        <field name="qr_image" widget="image" class="o_myndaris_qr_code flex-shrink-0 me-3"/>
+                        <main class="overflow-hidden">
+                            <field name="name" class="fw-bold fs-5"/>
+                            <field name="kind_id" class="text-muted"/>
+                            <div class="mt-auto pt-2 d-flex flex-wrap gap-1">
+                                <span t-if="record.open_count.raw_value" class="badge text-bg-warning"><field name="open_count"/> not solved</span>
+                                <span class="badge text-bg-light"><field name="report_count"/> received</span>
+                                <field name="opening" widget="badge" invisible="opening == 'open'"/>
+                                <span t-if="record.needs_reprint.raw_value" class="badge text-bg-danger">Print again</span>
+                                <field name="needs_reprint" invisible="1"/>
+                                <span t-if="record.was_refused.raw_value" class="badge text-bg-danger">Reports refused</span>
+                                <field name="was_refused" invisible="1"/>
+                            </div>
+                        </main>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="report_point_view_form" model="ir.ui.view">
+        <field name="name">myndaris.qr.point.form</field>
+        <field name="model">myndaris.qr.point</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_print_labels" type="object" string="Print Labels" class="btn-primary" invisible="not id"/>
+                    <button name="action_open_page" type="object" string="Open the Page" invisible="not id"/>
+                    <button name="action_new_code" type="object" string="Give a New Code" invisible="not id"
+                            groups="maintenance.group_equipment_manager"
+                            confirm="Use this if somebody is misusing the sticker. The labels printed until now stop working and you will have to print and stick new ones."/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_reports" type="object" class="oe_stat_button" icon="campaign">
+                            <field name="report_count" widget="statinfo" string="Reports"/>
+                        </button>
+                        <button name="action_view_reports" type="object" class="oe_stat_button" icon="build"
+                                context="{'search_default_not_solved': 1, 'search_default_first': 1}">
+                            <field name="open_count" widget="statinfo" string="Not Solved"/>
+                        </button>
+                        <button name="action_view_reports" type="object" class="oe_stat_button" icon="schedule" invisible="not average_hours"
+                                context="{'search_default_solved': 1, 'search_default_first': 1}">
+                            <div class="o_stat_info">
+                                <span class="o_stat_value"><field name="average_hours" widget="float_time"/></span>
+                                <span class="o_stat_text">Hours to Solve</span>
+                            </div>
+                        </button>
+                    </div>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <field name="active" invisible="1"/>
+                    <field name="is_local" invisible="1"/>
+                    <field name="needs_reprint" invisible="1"/>
+                    <field name="nobody_notified" invisible="1"/>
+                    <field name="was_refused" invisible="1"/>
+                    <field name="refused_on" invisible="1"/>
+                    <div class="alert alert-danger" role="alert" invisible="not is_local or not id">
+                        The QR code opens <field name="url" readonly="1" class="d-inline"/>, which only works on your own network.
+                        Write the public address of your website in Website &gt; Configuration &gt; Settings &gt; Domain before printing the labels.
+                    </div>
+                    <div class="alert alert-warning" role="alert" invisible="not needs_reprint">
+                        The address or the code has changed since you printed the labels. The old ones do not work: print them again.
+                    </div>
+                    <div class="alert alert-warning" role="alert" invisible="not nobody_notified or not maintenance_team_id">
+                        Nobody is told about the new problems of this place: add members to the maintenance team, or a technician to the equipment.
+                    </div>
+                    <div class="alert alert-warning" role="alert" invisible="not was_refused">
+                        Some reports of this place have been refused. Reason: <field name="refused_reason" readonly="1" class="d-inline"/>.
+                        <div invisible="refused_reason not in ('visitor', 'place')">If somebody is misusing the sticker, give the place a new code and print its label again.</div>
+                        <div invisible="refused_reason != 'network'">If your visitors share one Wi-Fi, raise the limit in Maintenance &gt; Configuration &gt; Settings &gt; QR Problem Report. If your Odoo is behind a proxy, it also needs proxy_mode.</div>
+                    </div>
+                    <field name="qr_image" widget="image" options="{'size': [0, 130]}" class="oe_avatar" readonly="1" invisible="not id"/>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" placeholder="e.g. Coffee machine, 2nd floor"/></h1>
+                    </div>
+                    <group>
+                        <group string="What Is It">
+                            <field name="kind_id" options="{'no_quick_create': True}"/>
+                            <field name="equipment_id" options="{'no_quick_create': True}"/>
+                            <field name="maintenance_team_id" options="{'no_quick_create': True}"/>
+                            <field name="company_id" groups="base.group_multi_company" options="{'no_create': True}"/>
+                        </group>
+                        <group string="When and How">
+                            <field name="opening" widget="radio" options="{'horizontal': true}"/>
+                            <field name="open_from" invisible="opening != 'from'" required="opening == 'from'"/>
+                            <field name="contact_mode"/>
+                            <field name="lang" placeholder="The language of each phone"/>
+                            <field name="website_id" groups="website.group_multi_website" options="{'no_create': True}" placeholder="Website of the company"/>
+                            <field name="printed_on" invisible="not printed_on"/>
+                        </group>
+                    </group>
+                    <group string="Texts of the Page">
+                        <field name="instructions" placeholder="e.g. If the machine keeps your coin, write down the time and we will give it back to you."/>
+                        <field name="emergency_text" placeholder="The one in the settings"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="report_point_view_search" model="ir.ui.view">
+        <field name="name">myndaris.qr.point.search</field>
+        <field name="model">myndaris.qr.point</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="equipment_id"/>
+                <field name="kind_id"/>
+                <field name="maintenance_team_id"/>
+                <filter name="to_reprint" string="Labels to Replace" domain="[('needs_reprint', '=', True)]"/>
+                <filter name="not_printed" string="Labels Not Printed Yet" domain="[('printed_on', '=', False)]"/>
+                <separator/>
+                <filter name="with_problems" string="With Problems Not Solved" domain="[('report_ids.status', 'in', ('received', 'in_progress'))]"/>
+                <separator/>
+                <filter name="with_equipment" string="Equipment" domain="[('equipment_id', '!=', False)]"/>
+                <filter name="without_equipment" string="Places Without Equipment" domain="[('equipment_id', '=', False)]"/>
+                <separator/>
+                <filter name="archived" string="Archived" domain="[('active', '=', False)]"/>
+                <group>
+                    <filter name="group_kind" string="Kind of Place" context="{'group_by': 'kind_id'}"/>
+                    <filter name="group_team" string="Maintenance Team" context="{'group_by': 'maintenance_team_id'}"/>
+                    <filter name="group_opening" string="Opening" context="{'group_by': 'opening'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_report_point" model="ir.actions.act_window">
+        <field name="name">QR Report Points</field>
+        <field name="res_model">myndaris.qr.point</field>
+        <field name="view_mode">kanban,list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Create your first QR code</p>
+            <p>Choose a machine, a room or any other place, print its label and stick it there. Anybody who scans it can tell you that something is wrong.</p>
+            <p>For many places at once, use the menu Create Several.</p>
+        </field>
+    </record>
+
+</odoo>

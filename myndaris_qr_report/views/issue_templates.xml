@@ -1,0 +1,277 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Light page of its own: the layout of the website would load its scripts, fonts and analytics, and
+         whoever scans the code may have a poor connection. -->
+    <template id="issue_layout" name="QR Problem Report: Page">
+        <t t-set="html_data" t-value="{'lang': page_lang.replace('_', '-'), 'dir': page_direction}"/>
+        <t t-set="title" t-value="'%s | %s' % (page_title, company.name)"/>
+        <t t-set="x_icon" t-value="'/web/image/website/%s/favicon' % website.id"/>
+        <t t-set="body_classname" t-value="'o_issue'"/>
+        <t t-set="head">
+            <meta name="viewport" content="width=device-width, initial-scale=1"/>
+            <meta name="robots" content="noindex, nofollow"/>
+            <meta name="referrer" content="no-referrer"/>
+            <meta name="theme-color" t-att-content="color"/>
+            <t t-call-assets="myndaris_qr_report.assets_issue"/>
+        </t>
+        <t t-call="web.layout">
+            <div class="o_issue_page" t-attf-style="--issue-color: {{color}}">
+                <header class="o_issue_header">
+                    <div class="o_issue_brand">
+                        <t t-set="logo" t-value="company._get_myndaris_qr_logo()"/>
+                        <img t-if="logo" t-att-src="logo" t-att-alt="company.name"/>
+                        <strong t-else="" t-out="company.name"/>
+                    </div>
+                    <details t-if="len(languages) &gt; 1" class="o_issue_languages">
+                        <summary aria-label="Language"><t t-out="languages.get(page_lang, page_lang)"/></summary>
+                        <ul>
+                            <li t-foreach="languages" t-as="code">
+                                <a t-attf-href="{{page_path}}?lang={{code}}" t-att-lang="code.replace('_', '-')"
+                                   t-att-aria-current="'true' if code == page_lang else None" t-out="languages[code]"/>
+                            </li>
+                        </ul>
+                    </details>
+                </header>
+                <main class="o_issue_main">
+                    <t t-out="0"/>
+                </main>
+                <footer class="o_issue_footer">
+                    <a t-if="company.myndaris_qr_privacy_url" t-att-href="company.myndaris_qr_privacy_url" target="_blank" rel="noopener">Privacy policy</a>
+                    <a t-if="company.myndaris_qr_credit" href="https://myndaris.com/" target="_blank" rel="nofollow noopener" t-translation="off">Powered by Myndaris</a>
+                </footer>
+            </div>
+        </t>
+    </template>
+
+    <template id="issue_icon" name="QR Problem Report: Drawing">
+        <svg class="o_issue_icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path t-att-d="icon_path"/></svg>
+    </template>
+
+    <template id="issue_emergency" name="QR Problem Report: Emergency Notice">
+        <t t-set="emergency" t-value="point._get_emergency_text()"/>
+        <p t-if="emergency" class="o_issue_emergency">
+            <t t-set="icon_path" t-value="icon_paths['danger']"/>
+            <t t-call="myndaris_qr_report.issue_icon"/>
+            <span t-out="emergency"/>
+        </p>
+    </template>
+
+    <template id="issue_option" name="QR Problem Report: Quick Option">
+        <label t-attf-class="o_issue_option {{'o_issue_option_reported' if is_reported else ''}}">
+            <input type="radio" name="problem" t-att-value="option_value" required="required"
+                   t-att-checked="post.get('problem') == option_value or None"/>
+            <span class="o_issue_tile">
+                <t t-call="myndaris_qr_report.issue_icon"/>
+                <span>
+                    <span t-out="option_name"/>
+                    <strong t-if="is_reported" class="o_issue_me_too">It happens to me too</strong>
+                </span>
+            </span>
+        </label>
+    </template>
+
+    <template id="issue_error" name="QR Problem Report: Error">
+        <p t-if="errors.get(field)" class="o_issue_error" t-attf-id="o_issue_error_{{field}}" t-out="errors[field]"/>
+    </template>
+
+    <template id="issue_form" name="QR Problem Report: Form">
+        <t t-set="page_title">Report a problem</t>
+        <t t-call="myndaris_qr_report.issue_layout">
+            <section class="o_issue_intro">
+                <p class="o_issue_eyebrow">Report a problem</p>
+                <h1 t-out="point.name"/>
+                <p t-if="point.instructions" class="o_issue_text" t-out="point.instructions"/>
+                <t t-call="myndaris_qr_report.issue_emergency"/>
+            </section>
+            <form class="o_issue_form" method="post" enctype="multipart/form-data" t-attf-action="/issue/{{point.code}}?lang={{page_lang}}">
+                <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                <input type="hidden" name="submission_key" t-att-value="submission_key"/>
+                <div class="o_issue_trap" aria-hidden="true">
+                    <label>Leave this box empty <input type="text" name="confirm_subject" tabindex="-1" autocomplete="off"/></label>
+                </div>
+                <div t-if="errors" class="o_issue_alert" role="alert">
+                    <t t-if="errors.get('limit')" t-out="errors['limit']"/>
+                    <t t-else="">Your report has not been sent yet. Please check the boxes in red. If you had added photos, add them again.</t>
+                </div>
+
+                <fieldset t-att-aria-describedby="'o_issue_error_problem' if errors.get('problem') else None">
+                    <t t-if="reported_options or has_other_open">
+                        <legend>Already reported here</legend>
+                        <p class="o_issue_hint">
+                            <t t-if="reported_options">We already know about this. If it happens to you too, choose it and press Send.</t>
+                            <t t-else="">We have already received another report about this place.</t>
+                        </p>
+                        <div t-if="reported_options" class="o_issue_options o_issue_options_reported">
+                            <t t-foreach="reported_options" t-as="option">
+                                <t t-set="is_reported" t-value="True"/>
+                                <t t-set="option_value" t-value="'option-%s' % option.id"/>
+                                <t t-set="option_name" t-value="option.name"/>
+                                <t t-set="icon_path" t-value="icon_paths.get(option.icon)"/>
+                                <t t-call="myndaris_qr_report.issue_option"/>
+                            </t>
+                        </div>
+                        <p class="o_issue_legend">Is it something different?</p>
+                    </t>
+                    <legend t-else="">What is the problem?</legend>
+                    <t t-set="field" t-value="'problem'"/>
+                    <t t-call="myndaris_qr_report.issue_error"/>
+                    <div class="o_issue_options">
+                        <t t-set="is_reported" t-value="False"/>
+                        <t t-foreach="free_options" t-as="option">
+                            <t t-set="option_value" t-value="'option-%s' % option.id"/>
+                            <t t-set="option_name" t-value="option.name"/>
+                            <t t-set="icon_path" t-value="icon_paths.get(option.icon)"/>
+                            <t t-call="myndaris_qr_report.issue_option"/>
+                        </t>
+                        <t t-set="option_value" t-value="'other'"/>
+                        <t t-set="option_name">Something else</t>
+                        <t t-set="icon_path" t-value="'M4 5h16v11h-9l-4 4v-4H4zM8 10.5h.01M12 10.5h.01M16 10.5h.01'"/>
+                        <t t-call="myndaris_qr_report.issue_option"/>
+                    </div>
+                </fieldset>
+
+                <div class="o_issue_field">
+                    <label for="o_issue_details">Anything that can help us? <span class="o_issue_optional">Optional</span></label>
+                    <t t-set="field" t-value="'details'"/>
+                    <t t-call="myndaris_qr_report.issue_error"/>
+                    <textarea id="o_issue_details" name="details" rows="3" t-att-maxlength="max_length['details']"
+                              t-att-aria-invalid="'true' if errors.get('details') else None"
+                              t-att-aria-describedby="'o_issue_error_details' if errors.get('details') else None"
+                              t-out="post.get('details') or ''"/>
+                </div>
+
+                <div class="o_issue_field o_issue_photos" t-att-data-max="max_photos">
+                    <label for="o_issue_photos">Photos <span class="o_issue_optional">Optional, up to <t t-out="max_photos"/></span></label>
+                    <t t-set="field" t-value="'photos'"/>
+                    <t t-call="myndaris_qr_report.issue_error"/>
+                    <input id="o_issue_photos" type="file" name="photos" multiple="multiple" accept="image/jpeg,image/png"/>
+                    <div class="o_issue_photo_list" hidden="hidden"/>
+                    <button type="button" class="o_issue_photo_button" hidden="hidden">
+                        <svg class="o_issue_icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 8h3.5l1.5-2.5h6L16.5 8H20v11H4zM12 10a3.2 3.2 0 1 1 0 6.4 3.2 3.2 0 0 1 0-6.4z"/></svg>
+                        <span>Add a photo</span>
+                    </button>
+                    <template class="o_issue_photo_template">
+                        <div class="o_issue_photo"><img alt=""/><button type="button" aria-label="Remove this photo" title="Remove this photo">&#215;</button></div>
+                    </template>
+                    <p class="o_issue_hint">Please do not take photos of people.</p>
+                </div>
+
+                <details t-if="asks_contact" class="o_issue_contact" t-att-open="'open' if any(post.get(name) for name in ('contact_name', 'contact_phone', 'contact_email')) else None">
+                    <summary>Do you want to know when it is solved? <span class="o_issue_optional">Optional</span></summary>
+                    <p class="o_issue_hint">
+                        We only use these details to answer you about this problem.
+                        <t t-if="company.myndaris_qr_retention_days">They are deleted automatically, at most <t t-out="company.myndaris_qr_retention_days"/> days after it is solved.</t>
+                    </p>
+                    <div class="o_issue_field">
+                        <label for="o_issue_name">Name</label>
+                        <input id="o_issue_name" type="text" name="contact_name" autocomplete="name" t-att-maxlength="max_length['contact_name']" t-att-value="post.get('contact_name')"/>
+                    </div>
+                    <div class="o_issue_field">
+                        <label for="o_issue_email">Email</label>
+                        <t t-set="field" t-value="'contact_email'"/>
+                        <t t-call="myndaris_qr_report.issue_error"/>
+                        <input id="o_issue_email" type="email" name="contact_email" autocomplete="email" inputmode="email"
+                               t-att-maxlength="max_length['contact_email']" t-att-value="post.get('contact_email')"
+                               t-att-aria-invalid="'true' if errors.get('contact_email') else None"
+                               t-att-aria-describedby="'o_issue_error_contact_email' if errors.get('contact_email') else None"/>
+                    </div>
+                    <div class="o_issue_field">
+                        <label for="o_issue_phone">Phone</label>
+                        <t t-set="field" t-value="'contact_phone'"/>
+                        <t t-call="myndaris_qr_report.issue_error"/>
+                        <input id="o_issue_phone" type="tel" name="contact_phone" autocomplete="tel" inputmode="tel"
+                               t-att-maxlength="max_length['contact_phone']" t-att-value="post.get('contact_phone')"
+                               t-att-aria-invalid="'true' if errors.get('contact_phone') else None"
+                               t-att-aria-describedby="'o_issue_error_contact_phone' if errors.get('contact_phone') else None"/>
+                    </div>
+                </details>
+
+                <div class="o_issue_send">
+                    <button type="submit" class="o_issue_button"><span>Send</span><span class="o_issue_sending">Sending...</span></button>
+                </div>
+            </form>
+        </t>
+    </template>
+
+    <template id="issue_status" name="QR Problem Report: Status">
+        <t t-set="page_title">Your report</t>
+        <t t-set="steps" t-value="['received', 'in_progress', 'solved']"/>
+        <t t-set="position" t-value="steps.index(report.status) if report.status in steps else -1"/>
+        <t t-call="myndaris_qr_report.issue_layout">
+            <section class="o_issue_intro">
+                <t t-if="sent">
+                    <p class="o_issue_done"><svg class="o_issue_icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></p>
+                    <h1 role="status">Thank you! We have received it</h1>
+                </t>
+                <t t-else="">
+                    <p class="o_issue_eyebrow">Your report</p>
+                    <h1 t-if="report.status == 'solved'">It is solved. Thank you!</h1>
+                    <h1 t-elif="report.status == 'closed'">This report has been closed</h1>
+                    <h1 t-elif="report.status == 'in_progress'">We are working on it</h1>
+                    <h1 t-else="">We have received your report</h1>
+                </t>
+                <p class="o_issue_text"><strong t-out="point.name"/><br/><t t-out="problem"/></p>
+            </section>
+            <section class="o_issue_form">
+                <ol t-if="position &gt;= 0" class="o_issue_steps">
+                    <li t-att-class="'is-done' if position &gt;= 0 else None" t-att-aria-current="'step' if position == 0 else None">
+                        <strong>Received</strong><span t-out="received_on"/>
+                    </li>
+                    <li t-att-class="'is-done' if position &gt;= 1 else None" t-att-aria-current="'step' if position == 1 else None">
+                        <strong>In progress</strong>
+                    </li>
+                    <li t-att-class="'is-done' if position &gt;= 2 else None" t-att-aria-current="'step' if position == 2 else None">
+                        <strong>Solved</strong><span t-if="closed_on" t-out="closed_on"/>
+                    </li>
+                </ol>
+                <t t-if="report.status in ('received', 'in_progress')">
+                    <p t-if="report.contact_email">We will send you one email when it is solved.</p>
+                    <p t-elif="report.contact_phone">We have your phone number, to tell you when it is solved.</p>
+                    <p>Save this page to see how the repair is going. The link is private: only you have it.</p>
+                    <div class="o_issue_share" hidden="hidden">
+                        <button type="button" class="o_issue_button o_issue_button_light">Save the link</button>
+                        <span class="o_issue_copied" role="status" hidden="hidden">Link copied</span>
+                    </div>
+                </t>
+                <form t-if="has_contact" method="post" class="o_issue_forget" t-attf-action="{{report._get_status_path()}}/forget?lang={{page_lang}}">
+                    <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                    <button type="submit" class="o_issue_link">Delete my name and contact details now</button>
+                </form>
+                <p t-if="point.active and point._is_open() and report._uses_current_code()"><a t-attf-href="/issue/{{point.code}}?lang={{page_lang}}">Report another problem here</a></p>
+            </section>
+        </t>
+    </template>
+
+    <template id="issue_thanks" name="QR Problem Report: Thank You">
+        <t t-set="page_title">Your report</t>
+        <t t-call="myndaris_qr_report.issue_layout">
+            <section class="o_issue_intro">
+                <h1 role="status">Thank you! We have received it</h1>
+                <p class="o_issue_text"><strong t-out="point.name"/></p>
+            </section>
+        </t>
+    </template>
+
+    <template id="issue_closed" name="QR Problem Report: Closed">
+        <t t-set="page_title">Report a problem</t>
+        <t t-call="myndaris_qr_report.issue_layout">
+            <section class="o_issue_intro">
+                <h1>Problems cannot be reported here at the moment</h1>
+                <p class="o_issue_text">If something is wrong, please tell the staff directly.</p>
+                <t t-call="myndaris_qr_report.issue_emergency"/>
+            </section>
+        </t>
+    </template>
+
+    <template id="issue_unknown" name="QR Problem Report: Unknown Code">
+        <t t-set="page_title">Report a problem</t>
+        <t t-call="myndaris_qr_report.issue_layout">
+            <section class="o_issue_intro">
+                <h1>This code does not work any more</h1>
+                <p class="o_issue_text">It may be an old label. If something is wrong, please tell the staff directly.</p>
+            </section>
+        </t>
+    </template>
+
+</odoo>

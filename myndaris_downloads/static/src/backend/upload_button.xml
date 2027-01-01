@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+<t t-name="myndaris_downloads.UploadButton">
+    <button type="button" class="btn btn-primary o_myndaris_downloads_upload" t-ref="this.buttonRef" t-att-disabled="this.state.total" t-on-click="this.onClick">
+        <t t-if="this.state.total">Uploading <t t-out="this.state.done + 1"/> / <t t-out="this.state.total"/></t>
+        <t t-else="">Upload Files</t>
+    </button>
+    <input type="file" multiple="multiple" class="d-none" t-ref="this.inputRef" t-on-change="this.onChange"/>
+</t>
+
+<t t-name="myndaris_downloads.ListButtons" t-inherit="web.ListView.Buttons" t-inherit-mode="primary">
+    <xpath expr="." position="inside">
+        <DownloadsUploadButton t-if="!this.env.inDialog" categoryId="this.props.context.default_category_id" load.bind="() => this.model.root.load()"/>
+    </xpath>
+</t>
+
+<t t-name="myndaris_downloads.KanbanButtons" t-inherit="web.KanbanView.Buttons" t-inherit-mode="primary">
+    <xpath expr="." position="inside">
+        <DownloadsUploadButton t-if="!this.env.inDialog" categoryId="this.props.context.default_category_id" load.bind="() => this.model.root.load()"/>
+    </xpath>
+</t>
+
+</templates>

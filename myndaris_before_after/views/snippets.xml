@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- One comparison. The sections below use it, and it can also be dropped next to a text. -->
+    <template id="s_myndaris_before_after" name="Before / After">
+        <t t-set="myndaris_ba_folder" t-value="'/myndaris_before_after/static/src/img/' + (myndaris_ba_sample or 'kitchen')"/>
+        <!-- These descriptions belong to the place and not to the photo: see the button that swaps the photos. -->
+        <t t-set="myndaris_ba_before_alt">Before the work</t>
+        <t t-set="myndaris_ba_after_alt">After the work</t>
+        <div class="s_myndaris_before_after" style="--o_myndaris_ba_position: 50%;">
+            <div class="o_myndaris_ba_stage o_not_editable" contenteditable="false">
+                <img class="img o_myndaris_ba_photo o_myndaris_ba_before o_editable_media o_not-animable"
+                     t-attf-src="#{myndaris_ba_folder}_before.jpg" t-att-alt="myndaris_ba_before_alt"
+                     t-att-data-myndaris-ba-alt="myndaris_ba_before_alt"/>
+                <img class="img o_myndaris_ba_photo o_myndaris_ba_after o_editable_media o_not-animable"
+                     t-attf-src="#{myndaris_ba_folder}_after.jpg" t-att-alt="myndaris_ba_after_alt"
+                     t-att-data-myndaris-ba-alt="myndaris_ba_after_alt"/>
+                <div class="o_myndaris_ba_handle" aria-hidden="true">
+                    <div class="o_myndaris_ba_grip"/>
+                </div>
+            </div>
+            <div class="o_myndaris_ba_label o_myndaris_ba_label_before">Before</div>
+            <div class="o_myndaris_ba_label o_myndaris_ba_label_after">After</div>
+        </div>
+    </template>
+
+    <template id="s_myndaris_before_after_section" name="Before After Slider">
+        <section class="s_myndaris_before_after_section pt64 pb64">
+            <div class="container">
+                <h2 style="text-align: center;">See the difference</h2>
+                <p class="lead" style="text-align: center;">Move the handle to compare the kitchen before and after the renovation.</p>
+                <div class="row">
+                    <div class="col-lg-10 offset-lg-1 pt16">
+                        <t t-set="myndaris_ba_sample" t-value="'kitchen'"/>
+                        <t t-snippet-call="myndaris_before_after.s_myndaris_before_after" string="Before / After"/>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </template>
+
+    <template id="s_myndaris_before_after_gallery" name="Before After Gallery">
+        <section class="s_myndaris_before_after_gallery pt64 pb64">
+            <div class="container">
+                <h2 style="text-align: center;">Our latest projects</h2>
+                <p class="lead" style="text-align: center;">Move the handle of each photo and see how it was before.</p>
+                <div class="row">
+                    <div class="col-lg-4 pt16 pb24">
+                        <t t-set="myndaris_ba_sample" t-value="'kitchen'"/>
+                        <t t-snippet-call="myndaris_before_after.s_myndaris_before_after" string="Before / After"/>
+                        <h3 class="h5-fs pt16">A kitchen to cook together</h3>
+                        <p>New cabinets, worktop, island and floor in three weeks.</p>
+                    </div>
+                    <div class="col-lg-4 pt16 pb24">
+                        <t t-set="myndaris_ba_sample" t-value="'bathroom'"/>
+                        <t t-snippet-call="myndaris_before_after.s_myndaris_before_after" string="Before / After"/>
+                        <h3 class="h5-fs pt16">A bathroom with more light</h3>
+                        <p>Handmade tiles, a freestanding bathtub and new plumbing.</p>
+                    </div>
+                    <div class="col-lg-4 pt16 pb24">
+                        <t t-set="myndaris_ba_sample" t-value="'house'"/>
+                        <t t-snippet-call="myndaris_before_after.s_myndaris_before_after" string="Before / After"/>
+                        <h3 class="h5-fs pt16">A house full of life again</h3>
+                        <p>Facade, roof, windows and garden, all with the same team.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </template>
+
+    <template id="snippets" name="Before After Snippets" inherit_id="website.snippets">
+        <xpath expr="//snippets[@id='snippet_structure']/t[@t-snippet='website.s_image_gallery']" position="before">
+            <t t-snippet="myndaris_before_after.s_myndaris_before_after_section" string="Before After Slider" group="images">
+                <keywords>before, after, compare, comparison, slider, renovation, cleaning, photos, images, transformation</keywords>
+            </t>
+            <t t-snippet="myndaris_before_after.s_myndaris_before_after_gallery" string="Before After Gallery" group="images">
+                <keywords>before, after, compare, comparison, gallery, portfolio, projects, renovation, cleaning, photos, images</keywords>
+            </t>
+        </xpath>
+        <xpath expr="//snippets[@id='snippet_content']" position="inside">
+            <t t-snippet="myndaris_before_after.s_myndaris_before_after" string="Before / After"
+               t-thumbnail="/myndaris_before_after/static/src/img/s_myndaris_before_after.svg"/>
+        </xpath>
+    </template>
+
+</odoo>

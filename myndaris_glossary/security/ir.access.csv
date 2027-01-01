@@ -1,0 +1,10 @@
+id,name,model_id,group_id/id,operation,domain
+access_myndaris_glossary_term_public,Glossary: visitors only see the published terms,myndaris.glossary.term,base.group_public,r,"[('website_published', '=', True)]"
+access_myndaris_glossary_term_portal,Glossary: customers only see the published terms,myndaris.glossary.term,base.group_portal,r,"[('website_published', '=', True)]"
+access_myndaris_glossary_term_user,"Glossary: employees, in the websites of their companies and in the one that they visit",myndaris.glossary.term,base.group_user,r,"['|', '|', ('website_id', '=', False), ('website_id.company_id', 'in', company_ids), '&', ('is_published', '=', True), ('website_id', '=', website.id)]"
+access_myndaris_glossary_term_designer,"Glossary: website designers, in the websites of their companies",myndaris.glossary.term,website.group_website_designer,crud,"['|', ('website_id', '=', False), ('website_id.company_id', 'in', company_ids)]"
+access_myndaris_glossary_category_public,Glossary categories: visitors only see those with published terms,myndaris.glossary.category,base.group_public,r,"[('term_ids.is_published', '=', True)]"
+access_myndaris_glossary_category_portal,Glossary categories: customers only see those with published terms,myndaris.glossary.category,base.group_portal,r,"[('term_ids.is_published', '=', True)]"
+access_myndaris_glossary_category_user,Glossary categories: employees,myndaris.glossary.category,base.group_user,r,
+access_myndaris_glossary_category_designer,Glossary categories: website designers,myndaris.glossary.category,website.group_website_designer,crud,
+access_myndaris_glossary_import_designer,Import glossary terms: website designers,myndaris.glossary.import,website.group_website_designer,cru,

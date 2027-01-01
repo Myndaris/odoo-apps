@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <menuitem id="menu_qr_report" name="QR Codes" parent="maintenance.menu_maintenance_title"
+              sequence="2" groups="base.group_user"/>
+    <menuitem id="menu_problem_report" name="Problem Reports" parent="menu_qr_report" action="action_problem_report"
+              sequence="10" groups="base.group_user"/>
+    <menuitem id="menu_report_point" name="QR Report Points" parent="menu_qr_report" action="action_report_point"
+              sequence="20" groups="maintenance.group_equipment_manager"/>
+    <menuitem id="menu_create_points" name="Create Several" parent="menu_qr_report" action="action_create_points"
+              sequence="30" groups="maintenance.group_equipment_manager"/>
+
+    <menuitem id="menu_problem_report_analysis" name="Places That Fail Most" parent="maintenance.maintenance_reporting"
+              action="action_problem_report_analysis" sequence="20" groups="maintenance.group_equipment_manager"/>
+    <menuitem id="menu_problem_report_time" name="Time Until Solved" parent="maintenance.maintenance_reporting"
+              action="action_problem_report_time" sequence="30" groups="maintenance.group_equipment_manager"/>
+
+    <menuitem id="menu_report_kind" name="Kinds of Place for QR Codes" parent="maintenance.menu_maintenance_configuration"
+              action="action_report_kind" sequence="20"/>
+
+</odoo>

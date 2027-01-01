@@ -1,0 +1,73 @@
+.o_myndaris_catalog_form {
+    // The settings and the PDF side by side need more room than a usual form
+    .o_form_sheet {
+        max-width: 1600px;
+    }
+
+    .o_myndaris_catalog_pdf {
+        display: block;
+        width: 100%;
+        height: 700px;
+        max-height: 80vh;
+    }
+
+    .o_myndaris_catalog_empty {
+        height: 420px;
+        background-color: $o-gray-100;
+    }
+
+    .o_myndaris_catalog_running {
+        max-width: 560px;
+        margin: 2rem auto;
+    }
+}
+
+.o_field_myndaris_catalog_layout {
+    width: 100%;
+    margin-bottom: 1rem;
+}
+
+.o_myndaris_catalog_layout {
+    width: 104px;
+    cursor: pointer;
+    text-align: center;
+
+    svg {
+        display: block;
+        width: 84px;
+        margin: 0 auto 6px;
+        border: 1px solid $o-gray-300;
+        border-radius: 4px;
+        background-color: $o-view-background-color;
+    }
+
+    .o_photo {
+        fill: $o-gray-500;
+    }
+
+    .o_text {
+        fill: $o-gray-300;
+    }
+
+    &:hover svg {
+        border-color: $o-gray-500;
+    }
+
+    &.o_selected {
+        font-weight: $font-weight-bold;
+
+        svg {
+            border-color: $o-brand-primary;
+            box-shadow: 0 0 0 2px $o-brand-primary;
+        }
+
+        .o_photo {
+            fill: $o-brand-primary;
+        }
+    }
+
+    &:focus-within svg {
+        outline: 2px solid $o-brand-primary;
+        outline-offset: 4px;
+    }
+}
