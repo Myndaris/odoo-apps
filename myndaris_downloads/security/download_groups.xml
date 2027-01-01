@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="privilege_downloads" model="res.groups.privilege">
+        <field name="name">Downloads</field>
+        <field name="category_id" ref="base.module_category_website"/>
+    </record>
+
+    <record id="group_downloads_manager" model="res.groups">
+        <field name="name">Manage Downloads</field>
+        <field name="privilege_id" ref="privilege_downloads"/>
+        <field name="user_ids" eval="[(4, ref('base.user_root')), (4, ref('base.user_admin'))]"/>
+        <field name="comment">Uploads and publishes the documents, and reads the answers of the download form.</field>
+    </record>
+
+</odoo>

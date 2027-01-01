@@ -1,0 +1,56 @@
+<section style="max-width: 880px; margin: 0 auto; padding: 32px 16px; font-family: Arial, Helvetica, sans-serif; color: #2b2b2b; line-height: 1.6;">
+    <img src="banner.png" alt="Quantity Price Table for Odoo eCommerce: illustration of a table with quantities, unit prices, savings and totals" style="display: block; width: 100%; height: auto; margin: 0 0 24px 0;"/>
+    <h1 style="font-size: 30px; margin: 0 0 8px 0;">Quantity Price Table for Odoo eCommerce</h1>
+    <p style="font-size: 17px; margin: 0 0 24px 0;">Shows the quantity discounts of your Odoo pricelists on the product page, before the customer chooses a quantity: tier prices, volume prices and bulk discounts in a clear table.</p>
+
+    <h2 style="font-size: 22px; margin: 24px 0 8px 0;">What it does</h2>
+    <ul style="padding-left: 20px;">
+        <li>Customers see at once that they pay less if they buy more: "1 – 9: 10.00, 10 – 49: 8.00, 50+: 6.00". Odoo only changes the price after the quantity is chosen.</li>
+        <li>Three layouts: a table, cards or one line of text. Three positions: below the price, or above or below the Add to Cart button.</li>
+        <li>You choose what to show: the price per unit, the saving in percentage and the total for the minimum quantity.</li>
+        <li>One click on a price puts its quantity in the quantity box. The price of the current quantity is always highlighted.</li>
+        <li>A short message says how much is missing: "Add 3 more and pay 8.00 each". It can also be shown in the cart, on each line. If a product cannot be sold without stock, it never asks for more units than there are.</li>
+        <li>Optional text in the shop, with the lowest price that can be reached: "From 6.00 (50+)".</li>
+        <li>There is nothing to enter twice. It finds the quantities in your pricelists: rules by variant, by product, by category or for all products, with dates, and also rules based on another pricelist.</li>
+        <li>Odoo calculates every price, for the pricelist of each customer, with its currency, its taxes included or not, its fiscal position and its discounts.</li>
+        <li>Follows the chosen variant and, where the shop sells in several units, the chosen unit: packs of 6 have their own quantities and prices.</li>
+        <li>Settings for each website, texts for each language, and a checkbox to hide the quantity prices of a product. English and Spanish are included.</li>
+        <li>A real table with header cells, which works with the keyboard and screen readers and fits on a phone.</li>
+    </ul>
+
+    <!-- screenshots -->
+    <h2 style="font-size: 22px; margin: 24px 0 8px 0;">Screenshots</h2>
+    <p style="margin: 16px 0 6px 0;">The quantity prices of the pricelist on the product page: one click on a row chooses the quantity.</p>
+    <img src="main_screenshot.jpg" alt="The quantity prices of the pricelist on the product page: one click on a row chooses the quantity" style="display: block; width: 100%; height: auto; border: 1px solid #dddddd;"/>
+    <p style="margin: 16px 0 6px 0;">The same prices as cards, with the saving and the total of each quantity.</p>
+    <img src="screenshot_2.jpg" alt="The same prices as cards, with the saving and the total of each quantity" style="display: block; width: 100%; height: auto; border: 1px solid #dddddd;"/>
+    <p style="margin: 16px 0 6px 0;">In the cart, each line can say how many more units are needed for the next price.</p>
+    <img src="screenshot_3.jpg" alt="In the cart, each line can say how many more units are needed for the next price" style="display: block; width: 100%; height: auto; border: 1px solid #dddddd;"/>
+    <p style="margin: 16px 0 6px 0;">Optional text in the shop, with the lowest price that can be reached.</p>
+    <img src="screenshot_4.jpg" alt="Optional text in the shop, with the lowest price that can be reached" style="display: block; width: 100%; height: auto; border: 1px solid #dddddd;"/>
+    <p style="margin: 16px 0 6px 0;">The settings of each website, in Website &gt; Configuration &gt; Settings.</p>
+    <img src="screenshot_5.jpg" alt="The settings of each website, in Website &gt; Configuration &gt; Settings" style="display: block; width: 100%; height: auto; border: 1px solid #dddddd;"/>
+    <!-- /screenshots -->
+
+    <h2 style="font-size: 22px; margin: 24px 0 8px 0;">How to configure it</h2>
+    <ol style="padding-left: 20px;">
+        <li>Install the module. If your pricelists already have rules with a minimum quantity, the table is ready.</li>
+        <li>If not, turn on <strong>Pricelists</strong> in the eCommerce settings and add rules with a minimum quantity to the pricelist of your shop. For example, a fixed price of 8.00 from 10 units.</li>
+        <li>To change the layout, the position, the columns or the texts, go to <strong>Website &gt; Configuration &gt; Settings &gt; eCommerce - Quantity Price Table</strong>.</li>
+        <li>To hide the quantity prices of one product, use the checkbox "Hide Quantity Prices" in the Sales tab of its form.</li>
+    </ol>
+
+    <h2 style="font-size: 22px; margin: 24px 0 8px 0;">What it does not do</h2>
+    <ul style="padding-left: 20px;">
+        <li>It does not create prices or change them. The discounts are the ones of your pricelists, and promotions or coupons of the cart are not included.</li>
+        <li>It only shows the quantities that lower the price. If a product has none, if its price is zero or if its price is hidden, nothing is shown.</li>
+        <li>Odoo applies the price by quantity to each line of the cart. The quantities of several variants or products are not added together.</li>
+        <li>Combos are left out, because their price depends on the products that the customer chooses.</li>
+        <li>The unit prices have the decimals of the currency, as in the rest of the shop. With prices of less than a cent of difference, use the column with the total, which is the amount of the cart line.</li>
+        <li>If your shop shows the discount on the order lines, the cart rounds discounts with many decimals, such as 33.333%. The table shows the price of the cart: in an expensive product it can differ by some cents from the price at the top of the page.</li>
+        <li>The text of the shop page uses the price of the product, not the one of each variant.</li>
+        <li>It does not store data of your visitors, set cookies or use external services.</li>
+    </ul>
+
+    <p style="margin-top: 32px; font-size: 14px; color: #555555;">Free module under the LGPL-3 license, made by Myndaris.</p>
+</section>

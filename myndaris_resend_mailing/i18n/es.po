@@ -1,0 +1,725 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* myndaris_resend_mailing
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0-20261203\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2027-01-01 07:50+0000\n"
+"PO-Revision-Date: 2027-01-01 07:50+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: myndaris_resend_mailing
+#. odoo-python
+#: code:addons/myndaris_resend_mailing/models/mailing_mailing.py:0
+msgid "%s (resend)"
+msgstr "%s (reenvío)"
+
+#. module: myndaris_resend_mailing
+#: model_terms:ir.ui.view,arch_db:myndaris_resend_mailing.mailing_mailing_view_form
+msgid "<i class=\"fa fa-exclamation-triangle pt-1\" title=\"Warning\"/>"
+msgstr "<i class=\"fa fa-exclamation-triangle pt-1\" title=\"Aviso\"/>"
+
+#. module: myndaris_resend_mailing
+#: model_terms:ir.ui.view,arch_db:myndaris_resend_mailing.mailing_resend_view_form
+msgid "<i class=\"fa fa-info-circle pt-1\" title=\"Information\"/>"
+msgstr "<i class=\"fa fa-info-circle pt-1\" title=\"Información\"/>"
+
+#. module: myndaris_resend_mailing
+#: model_terms:ir.ui.view,arch_db:myndaris_resend_mailing.mailing_resend_view_form
+msgid "<i class=\"fa fa-lightbulb-o pt-1\" title=\"Tip\"/>"
+msgstr "<i class=\"fa fa-lightbulb-o pt-1\" title=\"Consejo\"/>"
+
+#. module: myndaris_resend_mailing
+#: model_terms:ir.ui.view,arch_db:myndaris_resend_mailing.mailing_mailing_view_form
+msgid "<i class=\"fa fa-repeat\" title=\"Resend\"/>"
+msgstr "<i class=\"fa fa-repeat\" title=\"Reenvío\"/>"
+
+#. module: myndaris_resend_mailing
+#: model_terms:ir.ui.view,arch_db:myndaris_resend_mailing.mailing_mailing_view_kanban
+msgid "<span class=\"badge text-bg-info\">Resend</span>"
+msgstr "<span class=\"badge text-bg-info\">Reenvío</span>"
+
+#. module: myndaris_resend_mailing
+#: model_terms:ir.ui.view,arch_db:myndaris_resend_mailing.mailing_resend_view_form
+msgid "<span>day(s) since then</span>"
+msgstr "<span>día(s) desde entonces</span>"
+
+#. module: myndaris_resend_mailing
+#: model_terms:ir.ui.view,arch_db:myndaris_resend_mailing.mailing_mailing_view_form
+msgid "<span>day(s)</span>"
+msgstr "<span>día(s)</span>"
+
+#. module: myndaris_resend_mailing
+#: model_terms:ir.ui.view,arch_db:myndaris_resend_mailing.mailing_mailing_view_form
+msgid "After"
+msgstr "Al cabo de"
+
+#. module: myndaris_resend_mailing
+#: model_terms:ir.ui.view,arch_db:myndaris_resend_mailing.mailing_resend_view_form
+msgid "Another resend of this mailing is already waiting to be sent:"
+msgstr "Ya hay otro reenvío de este envío esperando su turno:"
+
+#. module: myndaris_resend_mailing
+#. odoo-python
+#: code:addons/myndaris_resend_mailing/models/mailing_mailing.py:0
+msgid "Another resend of this mailing is already waiting to be sent: \"%(subject)s\", on %(date)s. Cancel it first, or keep this one as a draft until the other one has gone out."
+msgstr "Ya hay otro reenvío de este envío esperando su turno: «%(subject)s», %(date)s. Cancélalo antes o deja este como borrador hasta que haya salido el otro."
+
+#. module: myndaris_resend_mailing
+#: model_terms:ir.ui.view,arch_db:myndaris_resend_mailing.resend_results
+msgid "Answered at least one"
+msgstr "Respondieron al menos a uno"
+
+#. module: myndaris_resend_mailing
+#: model:ir.model.fields.selection,name:myndaris_resend_mailing.selection__myndaris_mailing_resend__schedule_type__now
+msgid "As soon as the wait is over"
+msgstr "En cuanto termine la espera"
+
+#. module: myndaris_resend_mailing
+#: model_terms:ir.ui.view,arch_db:myndaris_resend_mailing.mailing_mailing_view_form
+msgid "Automatic resend"
+msgstr "Reenvío automático"
+
+#. module: myndaris_resend_mailing
+#: model:ir.model.fields,field_description:myndaris_resend_mailing.field_mailing_mailing__myndaris_resend_auto_mode
+msgid "Automatic resend only to"
+msgstr "Reenvío automático solo a"
+
+#. module: myndaris_resend_mailing
+#: model:ir.model.fields,field_description:myndaris_resend_mailing.field_mailing_mailing__myndaris_resend_auto_done
+msgid "Automatic resend prepared"
+msgstr "Reenvío automático preparado"
+
+#. module: myndaris_resend_mailing
+#: model_terms:ir.ui.view,arch_db:myndaris_resend_mailing.mailing_resend_view_form
+msgid "Cancel it first, or prepare this one as a draft and send it when the other one has gone out."
+msgstr "Cancélalo antes, o prepara este como borrador y envíalo cuando haya salido el otro."
+
+#. module: myndaris_resend_mailing
+#. odoo-python
+#: code:addons/myndaris_resend_mailing/wizard/mailing_resend.py:0
+msgid "Choose a date from %s on, or shorten the minimum wait."
+msgstr "Elige una fecha a partir del %s o acorta la espera mínima."
+
+#. module: myndaris_resend_mailing
+#: model_terms:ir.ui.view,arch_db:myndaris_resend_mailing.mailing_mailing_view_form
+msgid "Clicked (%)"
+msgstr "Clics (%)"
+
+#. module: myndaris_resend_mailing
+#: model_terms:ir.ui.view,arch_db:myndaris_resend_mailing.resend_results
+msgid "Clicked in at least one"
+msgstr "Hicieron clic en al menos uno"
+
+#. module: myndaris_resend_mailing
+#: model_terms:ir.ui.view,arch_db:myndaris_resend_mailing.mailing_mailing_view_form
+msgid "Clicks are more reliable."
+msgstr "Los clics son más fiables."
+
+#. module: myndaris_resend_mailing
+#: model:ir.model,name:myndaris_resend_mailing.model_res_config_settings
+msgid "Config Settings"
+msgstr "Ajustes de configuración"
+
+#. module: myndaris_resend_mailing
+#: model:ir.model.fields,field_description:myndaris_resend_mailing.field_myndaris_mailing_resend__create_uid
+msgid "Created by"
+msgstr "Creado por"
+
+#. module: myndaris_resend_mailing
+#: model:ir.model.fields,field_description:myndaris_resend_mailing.field_myndaris_mailing_resend__create_date
+msgid "Created on"
+msgstr "Creado el"
+
+#. module: myndaris_resend_mailing
+#: model:ir.model.fields,field_description:myndaris_resend_mailing.field_myndaris_mailing_resend__schedule_date
+#: model_terms:ir.ui.view,arch_db:myndaris_resend_mailing.mailing_mailing_view_form
+msgid "Date"
+msgstr "Fecha"
+
+#. module: myndaris_resend_mailing
+#: model:ir.model.fields,help:myndaris_resend_mailing.field_myndaris_mailing_resend__waiting_date
+msgid "Date at which the mailing was or will be sent."
+msgstr "Fecha en la que se envió o se enviará."
+
+#. module: myndaris_resend_mailing
+#: model:ir.model.fields,field_description:myndaris_resend_mailing.field_myndaris_mailing_resend__waiting_date
+msgid "Date of the resend that is waiting"
+msgstr "Fecha del reenvío que espera"
+
+#. module: myndaris_resend_mailing
+#: model:ir.model.fields,field_description:myndaris_resend_mailing.field_res_config_settings__myndaris_resend_wait_days
+msgid "Days before a resend"
+msgstr "Días antes de un reenvío"
+
+#. module: myndaris_resend_mailing
+#: model:ir.model.fields,help:myndaris_resend_mailing.field_myndaris_mailing_resend__wait_days
+msgid "Days since the mailing was last sent, so that people have time to open it."
+msgstr "Días desde el último envío, para que la gente tenga tiempo de abrirlo."
+
+#. module: myndaris_resend_mailing
+#: model:ir.model.fields,field_description:myndaris_resend_mailing.field_mailing_mailing__myndaris_resend_auto_days
+msgid "Days until the automatic resend"
+msgstr "Días hasta el reenvío automático"
+
+#. module: myndaris_resend_mailing
+#: model_terms:ir.ui.view,arch_db:myndaris_resend_mailing.mailing_resend_view_form
+msgid "Discard"
+msgstr "Descartar"
+
+#. module: myndaris_resend_mailing
+#: model:ir.model.fields,field_description:myndaris_resend_mailing.field_mailing_mailing__display_name
+#: model:ir.model.fields,field_description:myndaris_resend_mailing.field_myndaris_mailing_resend__display_name
+#: model:ir.model.fields,field_description:myndaris_resend_mailing.field_res_config_settings__display_name
+msgid "Display Name"
+msgstr "Nombre mostrado"
+
+#. module: myndaris_resend_mailing
+#: model_terms:ir.ui.view,arch_db:myndaris_resend_mailing.resend_results
+msgid "Each person counts once, even if they opened both mailings."
+msgstr "Cada persona cuenta una sola vez, aunque haya abierto los dos envíos."
+
+#. module: myndaris_resend_mailing
+#: model:ir.model.fields,help:myndaris_resend_mailing.field_myndaris_mailing_resend__departure
+msgid "Empty if it is sent right away."
+msgstr "Vacío si se envía enseguida."
+
+#. module: myndaris_resend_mailing
+#: model:ir.model.fields,field_description:myndaris_resend_mailing.field_myndaris_mailing_resend__earliest_date
+msgid "End of the wait"
+msgstr "Fin de la espera"
+
+#. module: myndaris_resend_mailing
+#: model_terms:ir.ui.view,arch_db:myndaris_resend_mailing.resend_results
+msgid "First mailing:"
+msgstr "Primer envío:"
+
+#. module: myndaris_resend_mailing
+#: model_terms:ir.ui.view,arch_db:myndaris_resend_mailing.resend_summary
+msgid "Have already clicked"
+msgstr "Ya han hecho clic"
+
+#. module: myndaris_resend_mailing
+#: model_terms:ir.ui.view,arch_db:myndaris_resend_mailing.resend_summary
+msgid "Have already opened it"
+msgstr "Ya lo han abierto"
+
+#. module: myndaris_resend_mailing
+#: model_terms:ir.ui.view,arch_db:myndaris_resend_mailing.resend_summary
+msgid "Have already received all the resends allowed per person"
+msgstr "Ya han recibido todos los reenvíos permitidos por persona"
+
+#. module: myndaris_resend_mailing
+#: model_terms:ir.ui.view,arch_db:myndaris_resend_mailing.resend_summary
+msgid "Have answered it"
+msgstr "Lo han respondido"
+
+#. module: myndaris_resend_mailing
+#: model_terms:ir.ui.view,arch_db:myndaris_resend_mailing.resend_summary
+msgid "Have not opened it"
+msgstr "No lo han abierto"
+
+#. module: myndaris_resend_mailing
+#: model_terms:ir.ui.view,arch_db:myndaris_resend_mailing.mailing_resend_view_form
+msgid "How many"
+msgstr "Cuántos"
+
+#. module: myndaris_resend_mailing
+#: model:ir.model.fields,field_description:myndaris_resend_mailing.field_mailing_mailing__id
+#: model:ir.model.fields,field_description:myndaris_resend_mailing.field_myndaris_mailing_resend__id
+#: model:ir.model.fields,field_description:myndaris_resend_mailing.field_res_config_settings__id
+msgid "ID"
+msgstr "ID"
+
+#. module: myndaris_resend_mailing
+#: model_terms:ir.ui.view,arch_db:myndaris_resend_mailing.mailing_resend_view_form
+msgid "It is the same subject as before. A different one gives people a new reason to open it."
+msgstr "Es el mismo asunto que antes. Uno distinto da a la gente un motivo nuevo para abrirlo."
+
+#. module: myndaris_resend_mailing
+#: model_terms:ir.ui.view,arch_db:myndaris_resend_mailing.mailing_mailing_view_form
+msgid "It will be for everyone in the lists or the filter of the mailing, including those who opened the first one. Do you want to continue?"
+msgstr "Será para todas las personas de las listas o del filtro del envío, también para las que abrieron el primero. ¿Quieres continuar?"
+
+#. module: myndaris_resend_mailing
+#: model:ir.model.fields,field_description:myndaris_resend_mailing.field_myndaris_mailing_resend__departure
+msgid "It will be sent on"
+msgstr "Se enviará el"
+
+#. module: myndaris_resend_mailing
+#: model:ir.model.fields,field_description:myndaris_resend_mailing.field_myndaris_mailing_resend__write_uid
+msgid "Last Updated by"
+msgstr "Última actualización por"
+
+#. module: myndaris_resend_mailing
+#: model:ir.model.fields,field_description:myndaris_resend_mailing.field_myndaris_mailing_resend__write_date
+msgid "Last Updated on"
+msgstr "Última actualización el"
+
+#. module: myndaris_resend_mailing
+#: model:ir.model.fields,field_description:myndaris_resend_mailing.field_myndaris_mailing_resend__sent_date
+msgid "Last sent on"
+msgstr "Último envío"
+
+#. module: myndaris_resend_mailing
+#: model_terms:ir.ui.view,arch_db:myndaris_resend_mailing.res_config_settings_view_form
+msgid "Limit per person"
+msgstr "Límite por persona"
+
+#. module: myndaris_resend_mailing
+#: model:ir.model.fields,field_description:myndaris_resend_mailing.field_myndaris_mailing_resend__mailing_id
+msgid "Mailing"
+msgstr "Envío"
+
+#. module: myndaris_resend_mailing
+#. odoo-python
+#: code:addons/myndaris_resend_mailing/models/mailing_mailing.py:0
+msgid "Mailing and Resends"
+msgstr "Envío y reenvíos"
+
+#. module: myndaris_resend_mailing
+#: model:ir.model.fields,field_description:myndaris_resend_mailing.field_mailing_mailing__myndaris_resend_family_ids
+msgid "Mailing and resends"
+msgstr "Envío y reenvíos"
+
+#. module: myndaris_resend_mailing
+#: model:ir.model,name:myndaris_resend_mailing.model_mailing_mailing
+msgid "Mass Mailing"
+msgstr "Envío masivo"
+
+#. module: myndaris_resend_mailing
+#: model_terms:ir.ui.view,arch_db:myndaris_resend_mailing.mailing_resend_view_form
+msgid "Message"
+msgstr "Mensaje"
+
+#. module: myndaris_resend_mailing
+#: model:ir.model.fields,field_description:myndaris_resend_mailing.field_myndaris_mailing_resend__wait_days
+#: model_terms:ir.ui.view,arch_db:myndaris_resend_mailing.res_config_settings_view_form
+msgid "Minimum wait"
+msgstr "Espera mínima"
+
+#. module: myndaris_resend_mailing
+#: model:ir.model.fields,field_description:myndaris_resend_mailing.field_myndaris_mailing_resend__preview
+#: model_terms:ir.ui.view,arch_db:myndaris_resend_mailing.mailing_mailing_view_form
+msgid "New preview text"
+msgstr "Nuevo texto de vista previa"
+
+#. module: myndaris_resend_mailing
+#: model:ir.model.fields,field_description:myndaris_resend_mailing.field_myndaris_mailing_resend__subject
+#: model_terms:ir.ui.view,arch_db:myndaris_resend_mailing.mailing_mailing_view_form
+msgid "New subject"
+msgstr "Nuevo asunto"
+
+#. module: myndaris_resend_mailing
+#: model_terms:ir.ui.view,arch_db:myndaris_resend_mailing.resend_summary
+msgid "No longer in the lists or the filter of the mailing, or not visible to you"
+msgstr "Ya no están en las listas o en el filtro del envío, o no tienes permiso para verlos"
+
+#. module: myndaris_resend_mailing
+#: model_terms:ir.ui.view,arch_db:myndaris_resend_mailing.mailing_resend_view_form
+msgid "Nobody would receive it at this moment. The number of resends allowed per person is in the settings of Email Marketing."
+msgstr "En este momento no lo recibiría nadie. El número de reenvíos permitidos por persona está en los ajustes de Marketing por correo electrónico."
+
+#. module: myndaris_resend_mailing
+#: model:ir.model.fields,field_description:myndaris_resend_mailing.field_mailing_mailing__myndaris_resend_total
+msgid "Number of resends"
+msgstr "Número de reenvíos"
+
+#. module: myndaris_resend_mailing
+#: model:ir.model.fields.selection,name:myndaris_resend_mailing.selection__myndaris_mailing_resend__schedule_type__scheduled
+msgid "On a date"
+msgstr "En una fecha"
+
+#. module: myndaris_resend_mailing
+#. odoo-python
+#: code:addons/myndaris_resend_mailing/models/mailing_mailing.py:0
+msgid "Only a draft can be turned into a normal mailing."
+msgstr "Solo un borrador se puede convertir en un envío normal."
+
+#. module: myndaris_resend_mailing
+#. odoo-python
+#: code:addons/myndaris_resend_mailing/models/mailing_mailing.py:0
+msgid "Only an email mailing that has already been sent can be resent."
+msgstr "Solo se puede reenviar un envío por correo que ya se haya enviado."
+
+#. module: myndaris_resend_mailing
+#: model_terms:ir.ui.view,arch_db:myndaris_resend_mailing.mailing_mailing_view_form
+msgid "Only to"
+msgstr "Solo a"
+
+#. module: myndaris_resend_mailing
+#: model_terms:ir.ui.view,arch_db:myndaris_resend_mailing.mailing_mailing_view_form
+msgid "Opened (%)"
+msgstr "Abiertos (%)"
+
+#. module: myndaris_resend_mailing
+#: model_terms:ir.ui.view,arch_db:myndaris_resend_mailing.mailing_mailing_view_form
+msgid "Opened (%):"
+msgstr "Abiertos (%):"
+
+#. module: myndaris_resend_mailing
+#: model_terms:ir.ui.view,arch_db:myndaris_resend_mailing.resend_results
+msgid "Opened at least one of the mailings"
+msgstr "Abrieron al menos uno de los envíos"
+
+#. module: myndaris_resend_mailing
+#: model_terms:ir.ui.view,arch_db:myndaris_resend_mailing.mailing_mailing_view_form
+#: model_terms:ir.ui.view,arch_db:myndaris_resend_mailing.mailing_resend_view_form
+msgid "Opens are an estimate. Some email programs block the images, so a person can read a mailing and count as not opened; others open every email by themselves, so it counts as opened although nobody has read it."
+msgstr "Las aperturas son una estimación. Algunos programas de correo bloquean las imágenes, así que una persona puede leer un envío y constar como que no lo ha abierto; otros abren solos todos los correos, así que consta como abierto aunque nadie lo haya leído."
+
+#. module: myndaris_resend_mailing
+#: model_terms:ir.ui.view,arch_db:myndaris_resend_mailing.resend_results
+msgid "People who received the first mailing:"
+msgstr "Personas que recibieron el primer envío:"
+
+#. module: myndaris_resend_mailing
+#: model_terms:ir.ui.view,arch_db:myndaris_resend_mailing.mailing_resend_view_form
+msgid "Prepare it as a draft"
+msgstr "Preparar como borrador"
+
+#. module: myndaris_resend_mailing
+#: model:ir.model.fields,field_description:myndaris_resend_mailing.field_mailing_mailing__myndaris_resend_auto_preview
+msgid "Preview text of the automatic resend"
+msgstr "Texto de vista previa del reenvío automático"
+
+#. module: myndaris_resend_mailing
+#: model:ir.model.fields,field_description:myndaris_resend_mailing.field_myndaris_mailing_resend__mailing_subject
+msgid "Previous subject"
+msgstr "Asunto anterior"
+
+#. module: myndaris_resend_mailing
+#: model_terms:ir.ui.view,arch_db:myndaris_resend_mailing.resend_summary
+msgid "Received the first mailing"
+msgstr "Recibieron el primer envío"
+
+#. module: myndaris_resend_mailing
+#: model_terms:ir.ui.view,arch_db:myndaris_resend_mailing.mailing_mailing_view_form
+msgid "Recipients at this moment:"
+msgstr "Destinatarios en este momento:"
+
+#. module: myndaris_resend_mailing
+#: model:ir.model.fields,field_description:myndaris_resend_mailing.field_myndaris_mailing_resend__recipients
+msgid "Recipients of the new mailing"
+msgstr "Destinatarios del nuevo envío"
+
+#. module: myndaris_resend_mailing
+#: model:ir.model.fields,field_description:myndaris_resend_mailing.field_mailing_mailing__myndaris_resend_recipients
+msgid "Recipients of the resend"
+msgstr "Destinatarios del reenvío"
+
+#. module: myndaris_resend_mailing
+#. odoo-python
+#: code:addons/myndaris_resend_mailing/models/mailing_mailing.py:0
+msgid "Recipients: %s"
+msgstr "Destinatarios: %s"
+
+#. module: myndaris_resend_mailing
+#: model_terms:ir.ui.view,arch_db:myndaris_resend_mailing.mailing_mailing_view_form
+msgid "Resend"
+msgstr "Reenvío"
+
+#. module: myndaris_resend_mailing
+#: model:ir.model,name:myndaris_resend_mailing.model_myndaris_mailing_resend
+msgid "Resend a Mailing"
+msgstr "Reenviar un envío"
+
+#. module: myndaris_resend_mailing
+#: model:ir.model.fields,field_description:myndaris_resend_mailing.field_mailing_mailing__myndaris_resend_auto
+msgid "Resend it automatically"
+msgstr "Reenviarlo automáticamente"
+
+#. module: myndaris_resend_mailing
+#: model_terms:ir.ui.view,arch_db:myndaris_resend_mailing.mailing_resend_view_form
+msgid "Resend now"
+msgstr "Reenviar ahora"
+
+#. module: myndaris_resend_mailing
+#: model:ir.model.fields,field_description:myndaris_resend_mailing.field_mailing_mailing__myndaris_resend_source_id
+#: model_terms:ir.ui.view,arch_db:myndaris_resend_mailing.mailing_mailing_view_form
+msgid "Resend of"
+msgstr "Reenvío de"
+
+#. module: myndaris_resend_mailing
+#: model:ir.model.fields,field_description:myndaris_resend_mailing.field_mailing_mailing__myndaris_resend_mode
+msgid "Resend only to"
+msgstr "Reenviar solo a"
+
+#. module: myndaris_resend_mailing
+#. odoo-python
+#: code:addons/myndaris_resend_mailing/models/mailing_mailing.py:0
+msgid "Resend prepared: %s"
+msgstr "Reenvío preparado: %s"
+
+#. module: myndaris_resend_mailing
+#: model:ir.model.fields,field_description:myndaris_resend_mailing.field_myndaris_mailing_resend__waiting_id
+msgid "Resend that is waiting"
+msgstr "Reenvío que espera"
+
+#. module: myndaris_resend_mailing
+#. odoo-python
+#: code:addons/myndaris_resend_mailing/models/mailing_mailing.py:0
+#: model_terms:ir.ui.view,arch_db:myndaris_resend_mailing.mailing_resend_view_form
+msgid "Resend the Mailing"
+msgstr "Reenviar el envío"
+
+#. module: myndaris_resend_mailing
+#: model_terms:ir.ui.view,arch_db:myndaris_resend_mailing.mailing_mailing_view_list
+msgid "Resend to"
+msgstr "Reenviado a"
+
+#. module: myndaris_resend_mailing
+#: model_terms:ir.ui.view,arch_db:myndaris_resend_mailing.mailing_mailing_view_form
+msgid "Resend to non-openers"
+msgstr "Reenviar a quien no lo abrió"
+
+#. module: myndaris_resend_mailing
+#: model:ir.model.fields,field_description:myndaris_resend_mailing.field_mailing_mailing__myndaris_resend_ids
+#: model_terms:ir.ui.view,arch_db:myndaris_resend_mailing.mailing_mailing_view_form
+#: model_terms:ir.ui.view,arch_db:myndaris_resend_mailing.mailing_mailing_view_search
+msgid "Resends"
+msgstr "Reenvíos"
+
+#. module: myndaris_resend_mailing
+#: model:ir.model.fields,field_description:myndaris_resend_mailing.field_res_config_settings__myndaris_resend_max
+msgid "Resends per person"
+msgstr "Reenvíos por persona"
+
+#. module: myndaris_resend_mailing
+#: model_terms:ir.ui.view,arch_db:myndaris_resend_mailing.res_config_settings_view_form
+msgid "Resends to Non-Openers"
+msgstr "Reenvíos a quien no abrió"
+
+#. module: myndaris_resend_mailing
+#: model:ir.model.fields,field_description:myndaris_resend_mailing.field_mailing_mailing__myndaris_resend_results
+msgid "Results of the mailing and its resends"
+msgstr "Resultados del envío y sus reenvíos"
+
+#. module: myndaris_resend_mailing
+#: model_terms:ir.ui.view,arch_db:myndaris_resend_mailing.mailing_resend_view_form
+msgid "Schedule the resend"
+msgstr "Programar el reenvío"
+
+#. module: myndaris_resend_mailing
+#: model_terms:ir.ui.view,arch_db:myndaris_resend_mailing.mailing_mailing_view_form
+msgid "See who they are"
+msgstr "Ver quiénes son"
+
+#. module: myndaris_resend_mailing
+#: model_terms:ir.ui.view,arch_db:myndaris_resend_mailing.mailing_mailing_view_form
+msgid "Send it again, with another subject, only to those who did not open it. Here you will see the results of both together."
+msgstr "Envíalo otra vez, con otro asunto, solo a quien no lo abrió. Aquí verás los resultados de los dos juntos."
+
+#. module: myndaris_resend_mailing
+#: model:ir.model.fields,field_description:myndaris_resend_mailing.field_myndaris_mailing_resend__mode
+msgid "Send it to"
+msgstr "Enviar a"
+
+#. module: myndaris_resend_mailing
+#: model:ir.model.fields,field_description:myndaris_resend_mailing.field_myndaris_mailing_resend__email_from
+msgid "Sender"
+msgstr "Remitente"
+
+#. module: myndaris_resend_mailing
+#: model_terms:ir.ui.view,arch_db:myndaris_resend_mailing.mailing_mailing_view_form
+msgid "Sent:"
+msgstr "Enviados:"
+
+#. module: myndaris_resend_mailing
+#: model:ir.model.fields,field_description:myndaris_resend_mailing.field_mailing_mailing__myndaris_resend_auto_subject
+msgid "Subject of the automatic resend"
+msgstr "Asunto del reenvío automático"
+
+#. module: myndaris_resend_mailing
+#: model_terms:ir.ui.view,arch_db:myndaris_resend_mailing.resend_results
+msgid "Thanks to the resends:"
+msgstr "Gracias a los reenvíos:"
+
+#. module: myndaris_resend_mailing
+#. odoo-python
+#: code:addons/myndaris_resend_mailing/models/mailing_mailing.py:0
+msgid "The automatic resend could not be prepared. You can do it with the button \"Resend to non-openers\". Reason: %s"
+msgstr "No se ha podido preparar el reenvío automático. Puedes hacerlo con el botón «Reenviar a quien no lo abrió». Motivo: %s"
+
+#. module: myndaris_resend_mailing
+#. odoo-python
+#: code:addons/myndaris_resend_mailing/models/mailing_mailing.py:0
+msgid "The automatic resend could not be scheduled and has been left as a draft: %(resend)s. Reason: %(reason)s"
+msgstr "No se ha podido programar el reenvío automático y se ha quedado como borrador: %(resend)s. Motivo: %(reason)s"
+
+#. module: myndaris_resend_mailing
+#. odoo-python
+#: code:addons/myndaris_resend_mailing/models/mailing_mailing.py:0
+msgid "The automatic resend needs at least 1 day, so that people have time to open the mailing."
+msgstr "El reenvío automático necesita al menos 1 día, para que la gente tenga tiempo de abrir el envío."
+
+#. module: myndaris_resend_mailing
+#. odoo-python
+#: code:addons/myndaris_resend_mailing/models/res_config_settings.py:0
+msgid "The days before a resend and the resends per person must be 1 or more."
+msgstr "Los días antes de un reenvío y los reenvíos por persona deben ser 1 o más."
+
+#. module: myndaris_resend_mailing
+#: model:ir.model.fields,field_description:myndaris_resend_mailing.field_myndaris_mailing_resend__has_links
+msgid "The mailing has links"
+msgstr "El envío tiene enlaces"
+
+#. module: myndaris_resend_mailing
+#. odoo-python
+#: code:addons/myndaris_resend_mailing/wizard/mailing_resend.py:0
+msgid "The minimum wait cannot be negative."
+msgstr "La espera mínima no puede ser negativa."
+
+#. module: myndaris_resend_mailing
+#: model_terms:ir.ui.view,arch_db:myndaris_resend_mailing.mailing_resend_view_form
+msgid "The recipients are checked again at the moment of sending: whoever opens the mailing before then is left out."
+msgstr "Los destinatarios se vuelven a comprobar en el momento de enviar: quien abra el envío antes se queda fuera."
+
+#. module: myndaris_resend_mailing
+#: model_terms:ir.ui.view,arch_db:myndaris_resend_mailing.mailing_mailing_view_form
+msgid "The same mailing, with another subject, goes out again after some days only to the people who did not open it or did not click. They are looked up at the moment of sending, and whoever has unsubscribed or answered is left out."
+msgstr "El mismo envío, con otro asunto, sale otra vez al cabo de unos días solo para quien no lo abrió o no hizo clic. Se buscan en el momento de enviar, y quien se haya dado de baja o haya respondido se queda fuera."
+
+#. module: myndaris_resend_mailing
+#: model:ir.model.fields,help:myndaris_resend_mailing.field_myndaris_mailing_resend__preview
+msgid "The sentence that most inboxes show next to the subject."
+msgstr "La frase que la mayoría de los buzones muestran junto al asunto."
+
+#. module: myndaris_resend_mailing
+#. odoo-python
+#: code:addons/myndaris_resend_mailing/wizard/mailing_resend.py:0
+msgid "There is nobody to resend the mailing to."
+msgstr "No hay nadie a quien reenviarlo."
+
+#. module: myndaris_resend_mailing
+#: model_terms:ir.ui.view,arch_db:myndaris_resend_mailing.mailing_mailing_view_form
+msgid "They are checked again when it is sent: whoever has opened the mailing by then is left out."
+msgstr "Se vuelven a comprobar al enviarlo: quien ya lo haya abierto se queda fuera."
+
+#. module: myndaris_resend_mailing
+#: model_terms:ir.ui.view,arch_db:myndaris_resend_mailing.mailing_mailing_view_form
+msgid "This is a resend, but the first mailing has been deleted. Without it nobody can be selected."
+msgstr "Es un reenvío, pero el primer envío se ha eliminado. Sin él no se puede seleccionar a nadie."
+
+#. module: myndaris_resend_mailing
+#: model_terms:ir.ui.view,arch_db:myndaris_resend_mailing.mailing_resend_view_form
+msgid "This mailing has no links, so nobody could click."
+msgstr "Este envío no tiene enlaces, así que nadie pudo hacer clic."
+
+#. module: myndaris_resend_mailing
+#: model_terms:ir.ui.view,arch_db:myndaris_resend_mailing.mailing_mailing_view_form
+msgid "This mailing has not been resent yet"
+msgstr "Este envío todavía no se ha reenviado"
+
+#. module: myndaris_resend_mailing
+#: model:ir.model.fields.selection,name:myndaris_resend_mailing.selection__mailing_mailing__myndaris_resend_auto_mode__not_clicked
+#: model:ir.model.fields.selection,name:myndaris_resend_mailing.selection__mailing_mailing__myndaris_resend_mode__not_clicked
+#: model:ir.model.fields.selection,name:myndaris_resend_mailing.selection__myndaris_mailing_resend__mode__not_clicked
+msgid "Those who did not click, whether they opened it or not"
+msgstr "Quien no hizo clic, lo abriera o no"
+
+#. module: myndaris_resend_mailing
+#: model:ir.model.fields.selection,name:myndaris_resend_mailing.selection__mailing_mailing__myndaris_resend_auto_mode__not_opened
+#: model:ir.model.fields.selection,name:myndaris_resend_mailing.selection__mailing_mailing__myndaris_resend_mode__not_opened
+#: model:ir.model.fields.selection,name:myndaris_resend_mailing.selection__myndaris_mailing_resend__mode__not_opened
+msgid "Those who did not open it"
+msgstr "Quien no lo abrió"
+
+#. module: myndaris_resend_mailing
+#: model:ir.model.fields.selection,name:myndaris_resend_mailing.selection__mailing_mailing__myndaris_resend_auto_mode__opened_not_clicked
+#: model:ir.model.fields.selection,name:myndaris_resend_mailing.selection__mailing_mailing__myndaris_resend_mode__opened_not_clicked
+#: model:ir.model.fields.selection,name:myndaris_resend_mailing.selection__myndaris_mailing_resend__mode__opened_not_clicked
+msgid "Those who opened it but did not click"
+msgstr "Quien lo abrió pero no hizo clic"
+
+#. module: myndaris_resend_mailing
+#: model_terms:ir.ui.view,arch_db:myndaris_resend_mailing.res_config_settings_view_form
+msgid "Time that people have to open a mailing before it is resent to them. You can change it in each resend."
+msgstr "Tiempo que tiene la gente para abrir un envío antes de que se le reenvíe. Se puede cambiar en cada reenvío."
+
+#. module: myndaris_resend_mailing
+#: model_terms:ir.ui.view,arch_db:myndaris_resend_mailing.mailing_mailing_view_form
+msgid "Turn it into a normal mailing"
+msgstr "Convertir en un envío normal"
+
+#. module: myndaris_resend_mailing
+#: model_terms:ir.ui.view,arch_db:myndaris_resend_mailing.resend_summary
+msgid "Unsubscribed, in the blacklist or bounced"
+msgstr "Dados de baja, en la lista negra o devueltos"
+
+#. module: myndaris_resend_mailing
+#: model:ir.model.fields,field_description:myndaris_resend_mailing.field_myndaris_mailing_resend__schedule_type
+#: model_terms:ir.ui.view,arch_db:myndaris_resend_mailing.mailing_resend_view_form
+msgid "When"
+msgstr "Cuándo"
+
+#. module: myndaris_resend_mailing
+#: model:ir.model.fields,help:myndaris_resend_mailing.field_mailing_mailing__myndaris_resend_auto
+msgid "When the mailing has been sent, its resend is scheduled. You can see it, change it or cancel it until it goes out."
+msgstr "Cuando el envío haya salido, su reenvío queda programado. Puedes verlo, cambiarlo o cancelarlo hasta que salga."
+
+#. module: myndaris_resend_mailing
+#: model_terms:ir.ui.view,arch_db:myndaris_resend_mailing.mailing_resend_view_form
+msgid "Who"
+msgstr "A quién"
+
+#. module: myndaris_resend_mailing
+#: model:ir.model.fields,field_description:myndaris_resend_mailing.field_myndaris_mailing_resend__summary
+msgid "Who will receive it"
+msgstr "Quién lo recibirá"
+
+#. module: myndaris_resend_mailing
+#: model_terms:ir.ui.view,arch_db:myndaris_resend_mailing.res_config_settings_view_form
+msgid "Whoever has already received these resends of a mailing is left out of the next ones. Too many repeated emails make people unsubscribe."
+msgstr "Quien ya haya recibido estos reenvíos de un envío se queda fuera de los siguientes. Demasiados correos repetidos hacen que la gente se dé de baja."
+
+#. module: myndaris_resend_mailing
+#: model_terms:ir.ui.view,arch_db:myndaris_resend_mailing.resend_summary
+msgid "Will receive the resend"
+msgstr "Recibirán el reenvío"
+
+#. module: myndaris_resend_mailing
+#: model_terms:ir.ui.view,arch_db:myndaris_resend_mailing.res_config_settings_view_form
+msgid "day(s) since it was last sent"
+msgstr "día(s) desde el último envío"
+
+#. module: myndaris_resend_mailing
+#: model_terms:ir.ui.view,arch_db:myndaris_resend_mailing.mailing_mailing_view_form
+msgid "e.g. Have you seen this?"
+msgstr "p. ej., ¿Has visto esto?"
+
+#. module: myndaris_resend_mailing
+#: model_terms:ir.ui.view,arch_db:myndaris_resend_mailing.mailing_mailing_view_form
+#: model_terms:ir.ui.view,arch_db:myndaris_resend_mailing.mailing_resend_view_form
+msgid "e.g. In case you missed it"
+msgstr "p. ej., Por si no lo viste"
+
+#. module: myndaris_resend_mailing
+#. odoo-python
+#: code:addons/myndaris_resend_mailing/models/mailing_mailing.py:0
+msgid "id"
+msgstr "id"
+
+#. module: myndaris_resend_mailing
+#: model_terms:ir.ui.view,arch_db:myndaris_resend_mailing.mailing_mailing_view_form
+msgid "only to:"
+msgstr "solo a:"
+
+#. module: myndaris_resend_mailing
+#: model_terms:ir.ui.view,arch_db:myndaris_resend_mailing.res_config_settings_view_form
+msgid "resend(s) of the same mailing"
+msgstr "reenvío(s) del mismo envío"
+
+#. module: myndaris_resend_mailing
+#. odoo-python
+#: code:addons/myndaris_resend_mailing/models/mailing_mailing.py:0
+msgid "unexpected error, see the log of the server."
+msgstr "error inesperado, consulta el registro del servidor."

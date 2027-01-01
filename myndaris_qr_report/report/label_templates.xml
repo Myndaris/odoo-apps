@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- The program that makes the PDF is old: only tables and absolute positions, in millimetres. -->
+    <template id="label_styles" name="QR Labels: Styles">
+        <style>
+            html, body, body.container, body.container-fluid, #wrapwrap, main { margin: 0 !important; padding: 0 !important; max-width: none !important; border: 0 !important; }
+            .o_qr_page { position: relative; width: 210mm; height: 296mm; overflow: hidden; page-break-after: always; color: #1b2528; font-family: Arial, Helvetica, sans-serif; }
+            .o_qr_page_last { page-break-after: auto; }
+            .o_qr_page_sticker { width: 50mm; height: 49.5mm; }
+            .o_qr_label { position: absolute; overflow: hidden; box-sizing: border-box; background: #ffffff; }
+            .o_qr_label * { box-sizing: border-box; }
+            .o_qr_label img { display: block; }
+            .o_qr_label div { margin: 0; line-height: 1.2; }
+            .o_qr_label.o_cut { border: 1px dashed #7d8b90; }
+            .o_qr_code { position: absolute; }
+            .o_qr_title, .o_qr_name { font-weight: bold; }
+            .o_qr_logo { position: absolute; }
+            /* The top margins of these cells correct the program, which places the text a little too high. */
+            .o_qr_middle { display: table-cell; vertical-align: middle; }
+
+            .o_small .o_qr_code { left: 4mm; top: 5mm; width: 27mm; height: 27mm; }
+            .o_small .o_qr_texts { position: absolute; left: 34mm; top: 5mm; width: 33mm; height: 27mm; overflow: hidden; }
+            .o_small .o_qr_title { font-size: 11pt; margin-bottom: 1mm; }
+            .o_small .o_qr_name { font-size: 9pt; margin-bottom: 1mm; }
+            .o_small .o_qr_text { font-size: 7.5pt; }
+
+            .o_large .o_qr_band { position: absolute; left: 0; top: 0; width: 105mm; height: 15mm; color: #ffffff; font-size: 17pt; font-weight: bold; overflow: hidden; }
+            .o_large .o_qr_middle { width: 105mm; height: 15mm; padding: 1.6mm 6mm 0 6mm; }
+            .o_large .o_qr_code { left: 6mm; top: 21mm; width: 46mm; height: 46mm; }
+            .o_large .o_qr_texts { position: absolute; left: 57mm; top: 21mm; width: 43mm; height: 32mm; overflow: hidden; }
+            .o_large .o_qr_name { font-size: 15pt; margin-bottom: 2mm; }
+            .o_large .o_qr_text { font-size: 10.5pt; }
+            .o_large .o_qr_logo { left: 57mm; top: 56mm; width: 43mm; height: 11mm; }
+            .o_large .o_qr_logo img { max-width: 43mm; max-height: 11mm; }
+
+            .o_poster { text-align: center; }
+            .o_poster .o_qr_band { position: absolute; left: 0; top: 0; width: 210mm; height: 52mm; color: #ffffff; font-size: 46pt; font-weight: bold; overflow: hidden; }
+            .o_poster .o_qr_middle { width: 210mm; height: 52mm; padding: 3mm 10mm 0 10mm; }
+            .o_poster .o_qr_name { position: absolute; left: 10mm; top: 64mm; width: 190mm; font-size: 32pt; }
+            .o_poster .o_qr_code { left: 45mm; top: 98mm; width: 120mm; height: 120mm; }
+            .o_poster .o_qr_text { position: absolute; left: 10mm; top: 228mm; width: 190mm; font-size: 20pt; }
+            .o_poster .o_qr_emergency { position: absolute; left: 20mm; top: 243mm; width: 170mm; font-size: 14pt; font-weight: bold; color: #9b1c1c; }
+            .o_poster .o_qr_logo { left: 10mm; top: 266mm; width: 190mm; height: 16mm; }
+            .o_poster .o_qr_logo img { max-width: 90mm; max-height: 16mm; margin: 0 auto; }
+
+            .o_sticker { text-align: center; }
+            .o_sticker .o_qr_title { position: absolute; left: 2mm; top: 0.9mm; width: 46mm; height: 6.8mm; font-size: 11pt; overflow: hidden; }
+            .o_sticker .o_qr_middle { width: 46mm; height: 6.8mm; text-align: center; }
+            .o_sticker .o_qr_code { left: 9.5mm; top: 8mm; width: 31mm; height: 31mm; }
+            .o_sticker .o_qr_name { position: absolute; left: 2mm; top: 40.5mm; width: 46mm; height: 8.5mm; font-size: 8.5pt; overflow: hidden; }
+
+            .o_small.o_long .o_qr_name { font-size: 7.5pt; }
+            .o_large.o_long .o_qr_name { font-size: 12pt; }
+            .o_poster.o_long .o_qr_name { font-size: 24pt; }
+            .o_sticker.o_long .o_qr_name { font-size: 7pt; }
+            .o_small.o_long_title .o_qr_title { font-size: 8.5pt; }
+            .o_large.o_long_title .o_qr_band { font-size: 14pt; }
+            .o_poster.o_long_title .o_qr_band { font-size: 34pt; }
+            .o_sticker.o_long_title .o_qr_title { font-size: 7.5pt; }
+            .o_poster.o_long_text .o_qr_text { font-size: 15pt; }
+        </style>
+    </template>
+
+    <template id="label_logo" name="QR Labels: Logo">
+        <div t-if="label['has_logo']" class="o_qr_logo"><img t-att-src="image_data_uri(label['company'].logo)" alt=""/></div>
+    </template>
+
+    <template id="label_page" name="QR Labels: Page">
+        <div t-attf-class="o_qr_page {{'o_qr_page_last' if page_last else ''}} {{'o_qr_page_sticker' if wizard.size == 'sticker' else ''}}">
+            <div t-foreach="page" t-as="label"
+                 t-attf-class="o_qr_label o_{{wizard.size}} {{'o_long' if len(label['name']) &gt; 26 else ''}} {{'o_long_title' if len(label['title']) &gt; 20 else ''}} {{'o_long_text' if len(label['text']) &gt; 50 else ''}} {{'o_cut' if wizard.cut_lines else ''}}"
+                 t-attf-style="left: {{label['left']}}mm; top: {{label['top']}}mm; width: {{size['width']}}mm; height: {{size['height']}}mm;">
+                <t t-if="wizard.size in ('large', 'poster')">
+                    <div class="o_qr_band" t-attf-style="background-color: {{label['color']}};"><div class="o_qr_middle" t-out="label['title']"/></div>
+                </t>
+                <img class="o_qr_code" t-attf-src="data:image/png;base64,{{label['qr']}}" alt=""/>
+                <t t-if="wizard.size == 'poster'">
+                    <div class="o_qr_name" t-out="label['name']"/>
+                    <div class="o_qr_text" t-out="label['text']"/>
+                    <div t-if="label['emergency']" class="o_qr_emergency" t-out="label['emergency']"/>
+                </t>
+                <t t-elif="wizard.size == 'sticker'">
+                    <div class="o_qr_title" t-attf-style="color: {{label['color']}};"><div class="o_qr_middle" t-out="label['title']"/></div>
+                    <div class="o_qr_name" t-out="label['name']"/>
+                </t>
+                <div t-else="" class="o_qr_texts">
+                    <div t-if="wizard.size == 'small'" class="o_qr_title" t-attf-style="color: {{label['color']}};" t-out="label['title']"/>
+                    <div class="o_qr_name" t-out="label['name']"/>
+                    <div class="o_qr_text" t-out="label['text']"/>
+                </div>
+                <t t-if="wizard.size in ('large', 'poster')" t-call="myndaris_qr_report.label_logo"/>
+            </div>
+        </div>
+    </template>
+
+    <template id="report_labels" name="QR Labels">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="wizard">
+                <div class="article">
+                    <t t-call="myndaris_qr_report.label_styles"/>
+                    <t t-set="size" t-value="wizard._get_label_size()"/>
+                    <t t-foreach="wizard._get_pages()" t-as="page" t-call="myndaris_qr_report.label_page"/>
+                </div>
+            </t>
+        </t>
+    </template>
+
+    <!-- Same content: another paper size. -->
+    <template id="report_sticker" name="QR Labels (Label Printer)">
+        <t t-call="myndaris_qr_report.report_labels"/>
+    </template>
+
+</odoo>

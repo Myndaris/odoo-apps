@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates>
+
+    <t t-name="myndaris_product_catalog.CatalogLayoutField">
+        <div class="o_myndaris_catalog_layouts d-flex flex-wrap gap-3" role="radiogroup" aria-label="Layout">
+            <label t-foreach="items" t-as="item" t-key="item.value" class="o_myndaris_catalog_layout" t-att-class="{ o_selected: item.value === value }">
+                <input type="radio" class="visually-hidden" t-att-name="id" t-att-value="item.value" t-att-checked="item.value === value"
+                    t-att-disabled="props.readonly" t-on-change="() => this.onChange(item.value)"/>
+                <svg viewBox="0 0 60 84" aria-hidden="true">
+                    <rect t-foreach="item.shapes" t-as="shape" t-key="shape_index" t-att-x="shape.x" t-att-y="shape.y" t-att-width="shape.width" t-att-height="shape.height"
+                        rx="0.8" t-att-class="shape.photo ? 'o_photo' : 'o_text'"/>
+                </svg>
+                <span t-esc="item.label"/>
+            </label>
+        </div>
+    </t>
+
+</templates>

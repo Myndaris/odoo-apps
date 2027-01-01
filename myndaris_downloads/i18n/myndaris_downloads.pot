@@ -1,0 +1,1639 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* myndaris_downloads
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0-20261203\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2027-01-01 07:38+0000\n"
+"PO-Revision-Date: 2027-01-01 07:38+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: myndaris_downloads
+#. odoo-python
+#: code:addons/myndaris_downloads/models/download.py:0
+msgid "%s (copy)"
+msgstr ""
+
+#. module: myndaris_downloads
+#. odoo-javascript
+#: code:addons/myndaris_downloads/static/src/backend/upload_button.js:0
+msgid ""
+"%s could not be uploaded. It can be too big, or the connection has failed."
+msgstr ""
+
+#. module: myndaris_downloads
+#: model_terms:ir.ui.view,arch_db:myndaris_downloads.download_view_kanban
+msgid "<i class=\"fa fa-download me-1\" title=\"Downloads\"/>"
+msgstr ""
+
+#. module: myndaris_downloads
+#: model_terms:ir.ui.view,arch_db:myndaris_downloads.downloads
+msgid "<option value=\"\">All languages</option>"
+msgstr ""
+
+#. module: myndaris_downloads
+#: model_terms:ir.ui.view,arch_db:myndaris_downloads.downloads
+msgid "<option value=\"\">All types</option>"
+msgstr ""
+
+#. module: myndaris_downloads
+#: model_terms:ir.ui.view,arch_db:myndaris_downloads.download_answer_view_form
+msgid "<span class=\"o_stat_text\">Opportunity</span>"
+msgstr ""
+
+#. module: myndaris_downloads
+#: model_terms:ir.ui.view,arch_db:myndaris_downloads.document_table
+msgid "<span class=\"visually-hidden\">Download</span>"
+msgstr ""
+
+#. module: myndaris_downloads
+#: model_terms:ir.ui.view,arch_db:myndaris_downloads.document_button
+msgid "<span>Download</span>"
+msgstr ""
+
+#. module: myndaris_downloads
+#: model_terms:ir.ui.view,arch_db:myndaris_downloads.document_button
+msgid "<span>Selected customers only</span>"
+msgstr ""
+
+#. module: myndaris_downloads
+#: model:ir.model.fields,field_description:myndaris_downloads.field_myndaris_download_answer__consent_text
+msgid "Accepted Text"
+msgstr ""
+
+#. module: myndaris_downloads
+#: model:ir.model.fields,field_description:myndaris_downloads.field_myndaris_download__active
+#: model:ir.model.fields,field_description:myndaris_downloads.field_myndaris_download_category__active
+msgid "Active"
+msgstr ""
+
+#. module: myndaris_downloads
+#: model_terms:ir.ui.view,arch_db:myndaris_downloads.res_config_settings_view_form
+msgid "Add and edit the documents"
+msgstr ""
+
+#. module: myndaris_downloads
+#: model_terms:ir.ui.view,arch_db:myndaris_downloads.downloads
+msgid "Add documents"
+msgstr ""
+
+#. module: myndaris_downloads
+#: model_terms:ir.ui.view,arch_db:myndaris_downloads.download_view_form
+msgid ""
+"Add the file here. When there is a new edition, press \"New Version\": the "
+"link does not change, and the older versions are kept."
+msgstr ""
+
+#. module: myndaris_downloads
+#: model_terms:ir.ui.view,arch_db:myndaris_downloads.downloads
+msgid "Add your first document"
+msgstr ""
+
+#. module: myndaris_downloads
+#: model:ir.model.fields.selection,name:myndaris_downloads.selection__myndaris_download__access__form
+msgid "After a short form"
+msgstr ""
+
+#. module: myndaris_downloads
+#: model_terms:ir.ui.view,arch_db:myndaris_downloads.downloads
+msgid "All"
+msgstr ""
+
+#. module: myndaris_downloads
+#: model_terms:ir.ui.view,arch_db:myndaris_downloads.download_view_form
+msgid "All the websites"
+msgstr ""
+
+#. module: myndaris_downloads
+#: model_terms:ir.ui.view,arch_db:myndaris_downloads.res_config_settings_view_form
+msgid "Allowed Files"
+msgstr ""
+
+#. module: myndaris_downloads
+#: model_terms:ir.ui.view,arch_db:myndaris_downloads.download_category_view_search
+#: model_terms:ir.ui.view,arch_db:myndaris_downloads.download_view_form
+#: model_terms:ir.ui.view,arch_db:myndaris_downloads.download_view_search
+msgid "Archived"
+msgstr ""
+
+#. module: myndaris_downloads
+#: model:ir.model.fields.selection,name:myndaris_downloads.selection__myndaris_download__file_type__media
+#: model:ir.model.fields.selection,name:myndaris_downloads.selection__myndaris_download_version__file_type__media
+msgid "Audio or video"
+msgstr ""
+
+#. module: myndaris_downloads
+#: model:ir.model.fields,field_description:myndaris_downloads.field_res_config_settings__myndaris_downloads_max_file_size
+msgid "Biggest File of the Downloads (MB)"
+msgstr ""
+
+#. module: myndaris_downloads
+#: model_terms:ir.ui.view,arch_db:myndaris_downloads.res_config_settings_view_form
+msgid "Biggest file (MB)"
+msgstr ""
+
+#. module: myndaris_downloads
+#: model_terms:ir.ui.view,arch_db:myndaris_downloads.download_page
+#: model_terms:ir.ui.view,arch_db:myndaris_downloads.downloads
+msgid "Breadcrumb"
+msgstr ""
+
+#. module: myndaris_downloads
+#: model:ir.model.fields,field_description:myndaris_downloads.field_myndaris_download__can_publish
+msgid "Can Publish"
+msgstr ""
+
+#. module: myndaris_downloads
+#. odoo-javascript
+#: code:addons/myndaris_downloads/static/src/website_builder/downloads_option.xml:0
+#: model:ir.model.fields.selection,name:myndaris_downloads.selection__website__myndaris_downloads_design__cards
+msgid "Cards"
+msgstr ""
+
+#. module: myndaris_downloads
+#. odoo-javascript
+#: code:addons/myndaris_downloads/static/src/website_builder/downloads_option.xml:0
+#: model:ir.ui.menu,name:myndaris_downloads.menu_downloads_categories
+#: model_terms:ir.ui.view,arch_db:myndaris_downloads.downloads
+msgid "Categories"
+msgstr ""
+
+#. module: myndaris_downloads
+#: model:ir.model.fields,field_description:myndaris_downloads.field_myndaris_download__category_id
+#: model:ir.model.fields,field_description:myndaris_downloads.field_myndaris_download_count__category_id
+#: model_terms:ir.ui.view,arch_db:myndaris_downloads.download_count_view_search
+#: model_terms:ir.ui.view,arch_db:myndaris_downloads.download_view_search
+msgid "Category"
+msgstr ""
+
+#. module: myndaris_downloads
+#: model_terms:ir.actions.act_window,help:myndaris_downloads.download_answer_action
+msgid ""
+"Choose \"After a short form\" in a document, and you will see here who "
+"downloads it."
+msgstr ""
+
+#. module: myndaris_downloads
+#: model_terms:ir.ui.view,arch_db:myndaris_downloads.download_view_form
+msgid "Choose documents"
+msgstr ""
+
+#. module: myndaris_downloads
+#. odoo-javascript
+#: code:addons/myndaris_downloads/static/src/website_builder/downloads_option.xml:0
+msgid "Chosen documents"
+msgstr ""
+
+#. module: myndaris_downloads
+#. odoo-javascript
+#: code:addons/myndaris_downloads/static/src/website_builder/downloads_option.xml:0
+#: model:ir.model.fields.selection,name:myndaris_downloads.selection__website__myndaris_downloads_design__table
+msgid "Compact table"
+msgstr ""
+
+#. module: myndaris_downloads
+#: model:ir.model.fields,field_description:myndaris_downloads.field_myndaris_download_answer__company_id
+msgid "Company"
+msgstr ""
+
+#. module: myndaris_downloads
+#: model_terms:ir.ui.view,arch_db:myndaris_downloads.download_form
+msgid "Company <span class=\"text-muted small\">(optional)</span>"
+msgstr ""
+
+#. module: myndaris_downloads
+#: model:ir.model.fields.selection,name:myndaris_downloads.selection__myndaris_download__file_type__archive
+#: model:ir.model.fields.selection,name:myndaris_downloads.selection__myndaris_download_version__file_type__archive
+msgid "Compressed file"
+msgstr ""
+
+#. module: myndaris_downloads
+#: model:ir.model,name:myndaris_downloads.model_res_config_settings
+msgid "Config Settings"
+msgstr ""
+
+#. module: myndaris_downloads
+#: model:ir.model.fields,field_description:myndaris_downloads.field_res_config_settings__myndaris_downloads_consent
+#: model:ir.model.fields,field_description:myndaris_downloads.field_website__myndaris_downloads_consent
+msgid "Consent Text of the Download Form"
+msgstr ""
+
+#. module: myndaris_downloads
+#: model:ir.model.fields,field_description:myndaris_downloads.field_myndaris_download__cover
+msgid "Cover"
+msgstr ""
+
+#. module: myndaris_downloads
+#: model_terms:ir.ui.view,arch_db:myndaris_downloads.download_answer_view_form
+msgid "Create Opportunity"
+msgstr ""
+
+#. module: myndaris_downloads
+#: model:ir.model.fields,field_description:myndaris_downloads.field_res_config_settings__myndaris_downloads_create_lead
+#: model:ir.model.fields,field_description:myndaris_downloads.field_website__myndaris_downloads_create_lead
+msgid "Create an Opportunity from Each Download Form"
+msgstr ""
+
+#. module: myndaris_downloads
+#: model_terms:ir.actions.act_window,help:myndaris_downloads.download_category_action
+msgid "Create your first category"
+msgstr ""
+
+#. module: myndaris_downloads
+#: model:ir.model.fields,field_description:myndaris_downloads.field_myndaris_download__create_uid
+#: model:ir.model.fields,field_description:myndaris_downloads.field_myndaris_download_answer__create_uid
+#: model:ir.model.fields,field_description:myndaris_downloads.field_myndaris_download_category__create_uid
+#: model:ir.model.fields,field_description:myndaris_downloads.field_myndaris_download_product__create_uid
+#: model:ir.model.fields,field_description:myndaris_downloads.field_myndaris_download_version__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: myndaris_downloads
+#: model:ir.model.fields,field_description:myndaris_downloads.field_myndaris_download__create_date
+#: model:ir.model.fields,field_description:myndaris_downloads.field_myndaris_download_answer__create_date
+#: model:ir.model.fields,field_description:myndaris_downloads.field_myndaris_download_category__create_date
+#: model:ir.model.fields,field_description:myndaris_downloads.field_myndaris_download_product__create_date
+#: model:ir.model.fields,field_description:myndaris_downloads.field_myndaris_download_version__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: myndaris_downloads
+#: model:ir.model.fields,field_description:myndaris_downloads.field_myndaris_download_version__is_current
+msgid "Current"
+msgstr ""
+
+#. module: myndaris_downloads
+#: model:ir.model.fields,field_description:myndaris_downloads.field_myndaris_download__version_id
+msgid "Current Version"
+msgstr ""
+
+#. module: myndaris_downloads
+#: model:ir.model.fields,field_description:myndaris_downloads.field_myndaris_download__access_tag_ids
+msgid "Customer Tags"
+msgstr ""
+
+#. module: myndaris_downloads
+#: model:ir.model.fields.selection,name:myndaris_downloads.selection__myndaris_download__access__tag
+msgid "Customers with a tag"
+msgstr ""
+
+#. module: myndaris_downloads
+#: model:ir.model.fields,field_description:myndaris_downloads.field_myndaris_download_count__date
+#: model:ir.model.fields,field_description:myndaris_downloads.field_myndaris_download_version__date
+#: model_terms:ir.ui.view,arch_db:myndaris_downloads.document_table
+#: model_terms:ir.ui.view,arch_db:myndaris_downloads.download_answer_view_form
+#: model_terms:ir.ui.view,arch_db:myndaris_downloads.download_answer_view_list
+#: model_terms:ir.ui.view,arch_db:myndaris_downloads.download_answer_view_search
+#: model_terms:ir.ui.view,arch_db:myndaris_downloads.download_count_view_search
+#: model_terms:ir.ui.view,arch_db:myndaris_downloads.download_page
+msgid "Date"
+msgstr ""
+
+#. module: myndaris_downloads
+#: model:ir.model.fields,field_description:myndaris_downloads.field_myndaris_download__description
+#: model:ir.model.fields,field_description:myndaris_downloads.field_myndaris_download_category__description
+#: model_terms:ir.ui.view,arch_db:myndaris_downloads.download_view_form
+msgid "Description"
+msgstr ""
+
+#. module: myndaris_downloads
+#. odoo-javascript
+#: code:addons/myndaris_downloads/static/src/website_builder/downloads_option.xml:0
+msgid "Design"
+msgstr ""
+
+#. module: myndaris_downloads
+#: model:ir.model.fields,field_description:myndaris_downloads.field_res_config_settings__myndaris_downloads_design
+#: model:ir.model.fields,field_description:myndaris_downloads.field_website__myndaris_downloads_design
+msgid "Design of the Downloads Page"
+msgstr ""
+
+#. module: myndaris_downloads
+#: model_terms:ir.ui.view,arch_db:myndaris_downloads.res_config_settings_view_form
+msgid "Design of the Page"
+msgstr ""
+
+#. module: myndaris_downloads
+#: model:ir.model.fields,field_description:myndaris_downloads.field_ir_ui_view__display_name
+#: model:ir.model.fields,field_description:myndaris_downloads.field_myndaris_download__display_name
+#: model:ir.model.fields,field_description:myndaris_downloads.field_myndaris_download_answer__display_name
+#: model:ir.model.fields,field_description:myndaris_downloads.field_myndaris_download_category__display_name
+#: model:ir.model.fields,field_description:myndaris_downloads.field_myndaris_download_count__display_name
+#: model:ir.model.fields,field_description:myndaris_downloads.field_myndaris_download_product__display_name
+#: model:ir.model.fields,field_description:myndaris_downloads.field_myndaris_download_version__display_name
+#: model:ir.model.fields,field_description:myndaris_downloads.field_res_config_settings__display_name
+#: model:ir.model.fields,field_description:myndaris_downloads.field_website__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: myndaris_downloads
+#: model:ir.model.fields,field_description:myndaris_downloads.field_myndaris_download_count__document_id
+#: model:ir.model.fields,field_description:myndaris_downloads.field_myndaris_download_product__document_id
+#: model:ir.model.fields,field_description:myndaris_downloads.field_myndaris_download_version__document_id
+#: model_terms:ir.ui.view,arch_db:myndaris_downloads.document_table
+#: model_terms:ir.ui.view,arch_db:myndaris_downloads.download_count_view_search
+#: model_terms:ir.ui.view,arch_db:myndaris_downloads.download_view_form
+#: model_terms:ir.ui.view,arch_db:myndaris_downloads.download_view_search
+msgid "Document"
+msgstr ""
+
+#. module: myndaris_downloads
+#: model:ir.model,name:myndaris_downloads.model_myndaris_download_version
+#: model_terms:ir.ui.view,arch_db:myndaris_downloads.download_version_view_form
+msgid "Document Version"
+msgstr ""
+
+#. module: myndaris_downloads
+#: model:ir.model,name:myndaris_downloads.model_myndaris_download
+#: model_terms:ir.ui.view,arch_db:myndaris_downloads.download_view_form
+msgid "Document to Download"
+msgstr ""
+
+#. module: myndaris_downloads
+#. odoo-javascript
+#: code:addons/myndaris_downloads/static/src/website_builder/downloads_option.xml:0
+#: model:ir.actions.act_window,name:myndaris_downloads.download_action
+#: model:ir.model.fields,field_description:myndaris_downloads.field_myndaris_download_answer__document_ids
+#: model:ir.model.fields,field_description:myndaris_downloads.field_myndaris_download_category__document_ids
+#: model:ir.ui.menu,name:myndaris_downloads.menu_downloads_documents
+#: model_terms:ir.ui.view,arch_db:myndaris_downloads.download_category_view_list
+msgid "Documents"
+msgstr ""
+
+#. module: myndaris_downloads
+#. odoo-javascript
+#: code:addons/myndaris_downloads/static/src/backend/upload_button.js:0
+msgid ""
+"Documents created: %s. Review them, and publish them when they are ready."
+msgstr ""
+
+#. module: myndaris_downloads
+#: model_terms:ir.ui.view,arch_db:myndaris_downloads.downloads
+msgid "Documents found:"
+msgstr ""
+
+#. module: myndaris_downloads
+#: model_terms:ir.ui.view,arch_db:myndaris_downloads.download_page
+msgid "Download"
+msgstr ""
+
+#. module: myndaris_downloads
+#: model:ir.actions.act_window,name:myndaris_downloads.download_category_action
+msgid "Download Categories"
+msgstr ""
+
+#. module: myndaris_downloads
+#: model:ir.model,name:myndaris_downloads.model_myndaris_download_category
+msgid "Download Category"
+msgstr ""
+
+#. module: myndaris_downloads
+#: model:ir.model,name:myndaris_downloads.model_myndaris_download_answer
+#: model_terms:ir.ui.view,arch_db:myndaris_downloads.download_answer_view_form
+msgid "Download Form Answer"
+msgstr ""
+
+#. module: myndaris_downloads
+#. odoo-python
+#: code:addons/myndaris_downloads/models/download_answer.py:0
+msgid "Download: %s"
+msgstr ""
+
+#. module: myndaris_downloads
+#. odoo-python
+#: code:addons/myndaris_downloads/controllers/main.py:0
+#: model:ir.model.fields,field_description:myndaris_downloads.field_myndaris_download__download_count
+#: model:ir.model.fields,field_description:myndaris_downloads.field_myndaris_download_count__count
+#: model:ir.ui.menu,name:myndaris_downloads.menu_downloads
+#: model:res.groups.privilege,name:myndaris_downloads.privilege_downloads
+#: model:website.menu,name:myndaris_downloads.website_menu_downloads
+#: model_terms:ir.ui.view,arch_db:myndaris_downloads.download_page
+#: model_terms:ir.ui.view,arch_db:myndaris_downloads.downloads
+#: model_terms:ir.ui.view,arch_db:myndaris_downloads.product_downloads
+#: model_terms:ir.ui.view,arch_db:myndaris_downloads.s_myndaris_downloads
+#: model_terms:ir.ui.view,arch_db:myndaris_downloads.snippets
+msgid "Downloads"
+msgstr ""
+
+#. module: myndaris_downloads
+#: model_terms:ir.ui.view,arch_db:myndaris_downloads.res_config_settings_view_form
+msgid "Downloads Page"
+msgstr ""
+
+#. module: myndaris_downloads
+#: model:ir.actions.act_window,name:myndaris_downloads.download_count_action
+#: model:ir.model,name:myndaris_downloads.model_myndaris_download_count
+#: model:ir.model.fields,field_description:myndaris_downloads.field_myndaris_download__count_ids
+#: model:ir.ui.menu,name:myndaris_downloads.menu_downloads_counts
+#: model_terms:ir.ui.view,arch_db:myndaris_downloads.download_count_view_graph
+#: model_terms:ir.ui.view,arch_db:myndaris_downloads.download_count_view_pivot
+msgid "Downloads per Day"
+msgstr ""
+
+#. module: myndaris_downloads
+#: model_terms:ir.actions.act_window,help:myndaris_downloads.download_action
+msgid "Drag your files here"
+msgstr ""
+
+#. module: myndaris_downloads
+#: model_terms:ir.ui.view,arch_db:myndaris_downloads.downloads
+msgid ""
+"Drag your files to the list of documents in Odoo, and publish them. They "
+"will appear here."
+msgstr ""
+
+#. module: myndaris_downloads
+#. odoo-javascript
+#: code:addons/myndaris_downloads/static/src/backend/upload_button.js:0
+msgid "Drop your files here to create the documents"
+msgstr ""
+
+#. module: myndaris_downloads
+#: model_terms:ir.ui.view,arch_db:myndaris_downloads.res_config_settings_view_form
+msgid ""
+"Each answer of the form creates an opportunity in your CRM, or a lead if you"
+" work with them. It is not deleted with the answers."
+msgstr ""
+
+#. module: myndaris_downloads
+#: model_terms:ir.actions.act_window,help:myndaris_downloads.download_action
+msgid ""
+"Each file becomes a document of the page /downloads of your website. "
+"Complete its details and publish it when it is ready."
+msgstr ""
+
+#. module: myndaris_downloads
+#: model:ir.model.fields,field_description:myndaris_downloads.field_myndaris_download_answer__email
+#: model_terms:ir.ui.view,arch_db:myndaris_downloads.download_form
+msgid "Email"
+msgstr ""
+
+#. module: myndaris_downloads
+#: model_terms:ir.ui.view,arch_db:myndaris_downloads.res_config_settings_view_form
+msgid ""
+"Empty: I agree that (your company) keeps these details and contacts me about"
+" this document."
+msgstr ""
+
+#. module: myndaris_downloads
+#: model:ir.model.fields.selection,name:myndaris_downloads.selection__myndaris_download__access__public
+msgid "Everybody"
+msgstr ""
+
+#. module: myndaris_downloads
+#: model:ir.model.fields.selection,name:myndaris_downloads.selection__myndaris_download__state__expired
+#: model_terms:ir.ui.view,arch_db:myndaris_downloads.document_state
+#: model_terms:ir.ui.view,arch_db:myndaris_downloads.download_view_search
+msgid "Expired"
+msgstr ""
+
+#. module: myndaris_downloads
+#: model:ir.model.fields,field_description:myndaris_downloads.field_myndaris_download_version__file
+msgid "File"
+msgstr ""
+
+#. module: myndaris_downloads
+#: model:ir.model.fields,field_description:myndaris_downloads.field_myndaris_download_version__filename
+msgid "File Name"
+msgstr ""
+
+#. module: myndaris_downloads
+#: model_terms:ir.ui.view,arch_db:myndaris_downloads.download_view_form
+msgid "File and Versions"
+msgstr ""
+
+#. module: myndaris_downloads
+#. odoo-python
+#: code:addons/myndaris_downloads/models/download_version.py:0
+msgid ""
+"Files of this type are not allowed: \"%(filename)s\". You can add the "
+"extension in Website > Configuration > Settings > Downloads Page."
+msgstr ""
+
+#. module: myndaris_downloads
+#: model_terms:ir.ui.view,arch_db:myndaris_downloads.download_form
+msgid "Fill in this short form to get the document at once, on this page."
+msgstr ""
+
+#. module: myndaris_downloads
+#: model_terms:ir.ui.view,arch_db:myndaris_downloads.res_config_settings_view_form
+msgid ""
+"For all the websites. Web pages, drawings with scripts and programs are only"
+" downloaded: they are never opened inside your website."
+msgstr ""
+
+#. module: myndaris_downloads
+#: model:ir.model.fields,help:myndaris_downloads.field_myndaris_download_version__name
+msgid "For example: 2.1 or 2027. Leave it empty if you do not number them."
+msgstr ""
+
+#. module: myndaris_downloads
+#: model_terms:ir.actions.act_window,help:myndaris_downloads.download_category_action
+msgid ""
+"For example: Manuals, Catalogs, Certificates. The order of this list is the "
+"one of the website, and visitors only see the categories that have "
+"documents."
+msgstr ""
+
+#. module: myndaris_downloads
+#: model_terms:ir.ui.view,arch_db:myndaris_downloads.download_page
+msgid "For these products"
+msgstr ""
+
+#. module: myndaris_downloads
+#: model:ir.actions.act_window,name:myndaris_downloads.download_answer_action
+#: model:ir.model.fields,field_description:myndaris_downloads.field_myndaris_download__answer_count
+#: model:ir.ui.menu,name:myndaris_downloads.menu_downloads_answers
+msgid "Form Answers"
+msgstr ""
+
+#. module: myndaris_downloads
+#: model_terms:ir.ui.view,arch_db:myndaris_downloads.res_config_settings_view_form
+msgid "Form to Download"
+msgstr ""
+
+#. module: myndaris_downloads
+#: model_terms:ir.ui.view,arch_db:myndaris_downloads.document_button
+#: model_terms:ir.ui.view,arch_db:myndaris_downloads.download_form
+msgid "Get the document"
+msgstr ""
+
+#. module: myndaris_downloads
+#: model:ir.model.fields,field_description:myndaris_downloads.field_myndaris_download_answer__has_crm
+msgid "Has Crm"
+msgstr ""
+
+#. module: myndaris_downloads
+#: model:ir.model.fields,field_description:myndaris_downloads.field_myndaris_download_answer__has_lead
+msgid "Has Lead"
+msgstr ""
+
+#. module: myndaris_downloads
+#: model:ir.model.fields,field_description:myndaris_downloads.field_myndaris_download__has_shop
+msgid "Has Shop"
+msgstr ""
+
+#. module: myndaris_downloads
+#: model:ir.model.fields.selection,name:myndaris_downloads.selection__myndaris_download__state__hidden
+msgid "Hidden"
+msgstr ""
+
+#. module: myndaris_downloads
+#: model:ir.model.fields,field_description:myndaris_downloads.field_myndaris_download__hide_locked
+msgid "Hide It from the Others"
+msgstr ""
+
+#. module: myndaris_downloads
+#. odoo-javascript
+#: code:addons/myndaris_downloads/static/src/website_builder/downloads_option.xml:0
+msgid "How many"
+msgstr ""
+
+#. module: myndaris_downloads
+#: model_terms:ir.ui.view,arch_db:myndaris_downloads.res_config_settings_view_form
+msgid ""
+"How the documents are shown in /downloads and in the page of the products."
+msgstr ""
+
+#. module: myndaris_downloads
+#. odoo-python
+#: code:addons/myndaris_downloads/models/website.py:0
+msgid ""
+"I agree that %s keeps these details and contacts me about this document."
+msgstr ""
+
+#. module: myndaris_downloads
+#: model:ir.model.fields,field_description:myndaris_downloads.field_ir_ui_view__id
+#: model:ir.model.fields,field_description:myndaris_downloads.field_myndaris_download__id
+#: model:ir.model.fields,field_description:myndaris_downloads.field_myndaris_download_answer__id
+#: model:ir.model.fields,field_description:myndaris_downloads.field_myndaris_download_category__id
+#: model:ir.model.fields,field_description:myndaris_downloads.field_myndaris_download_count__id
+#: model:ir.model.fields,field_description:myndaris_downloads.field_myndaris_download_product__id
+#: model:ir.model.fields,field_description:myndaris_downloads.field_myndaris_download_version__id
+#: model:ir.model.fields,field_description:myndaris_downloads.field_res_config_settings__id
+#: model:ir.model.fields,field_description:myndaris_downloads.field_website__id
+msgid "ID"
+msgstr ""
+
+#. module: myndaris_downloads
+#: model:ir.model.fields.selection,name:myndaris_downloads.selection__myndaris_download__file_type__image
+#: model:ir.model.fields.selection,name:myndaris_downloads.selection__myndaris_download_version__file_type__image
+msgid "Image"
+msgstr ""
+
+#. module: myndaris_downloads
+#: model:ir.model.fields,field_description:myndaris_downloads.field_myndaris_download__is_published
+msgid "Is Published"
+msgstr ""
+
+#. module: myndaris_downloads
+#: model_terms:ir.ui.view,arch_db:myndaris_downloads.s_myndaris_downloads
+msgid "It is always up to date with the last versions."
+msgstr ""
+
+#. module: myndaris_downloads
+#: model:ir.model.fields,help:myndaris_downloads.field_myndaris_download__file_link
+msgid ""
+"It never changes, so you can print it or send it: it always gives the "
+"current version."
+msgstr ""
+
+#. module: myndaris_downloads
+#: model_terms:ir.ui.view,arch_db:myndaris_downloads.document_table
+#: model_terms:ir.ui.view,arch_db:myndaris_downloads.download_page
+msgid "Language"
+msgstr ""
+
+#. module: myndaris_downloads
+#: model_terms:ir.ui.view,arch_db:myndaris_downloads.downloads
+msgid "Language of the document"
+msgstr ""
+
+#. module: myndaris_downloads
+#: model:ir.model.fields,field_description:myndaris_downloads.field_myndaris_download__language_ids
+msgid "Languages"
+msgstr ""
+
+#. module: myndaris_downloads
+#: model:ir.model.fields,field_description:myndaris_downloads.field_myndaris_download__write_uid
+#: model:ir.model.fields,field_description:myndaris_downloads.field_myndaris_download_answer__write_uid
+#: model:ir.model.fields,field_description:myndaris_downloads.field_myndaris_download_category__write_uid
+#: model:ir.model.fields,field_description:myndaris_downloads.field_myndaris_download_product__write_uid
+#: model:ir.model.fields,field_description:myndaris_downloads.field_myndaris_download_version__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: myndaris_downloads
+#: model:ir.model.fields,field_description:myndaris_downloads.field_myndaris_download__write_date
+#: model:ir.model.fields,field_description:myndaris_downloads.field_myndaris_download_answer__write_date
+#: model:ir.model.fields,field_description:myndaris_downloads.field_myndaris_download_category__write_date
+#: model:ir.model.fields,field_description:myndaris_downloads.field_myndaris_download_product__write_date
+#: model:ir.model.fields,field_description:myndaris_downloads.field_myndaris_download_version__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: myndaris_downloads
+#: model:ir.model.fields,help:myndaris_downloads.field_myndaris_download__date_to
+msgid "Leave it empty if it does not expire."
+msgstr ""
+
+#. module: myndaris_downloads
+#: model:ir.model.fields,help:myndaris_downloads.field_myndaris_download__date_from
+msgid "Leave it empty to show it at once."
+msgstr ""
+
+#. module: myndaris_downloads
+#: model_terms:ir.ui.view,arch_db:myndaris_downloads.download_form
+msgid "Leave this field empty"
+msgstr ""
+
+#. module: myndaris_downloads
+#: model:ir.model.fields,field_description:myndaris_downloads.field_myndaris_download__file_link
+msgid "Link to the File"
+msgstr ""
+
+#. module: myndaris_downloads
+#: model:res.groups,name:myndaris_downloads.group_downloads_manager
+msgid "Manage Downloads"
+msgstr ""
+
+#. module: myndaris_downloads
+#. odoo-python
+#: code:addons/myndaris_downloads/models/ir_ui_view.py:0
+#: model_terms:ir.ui.view,arch_db:myndaris_downloads.downloads
+msgid "Manuals, catalogs and all the documents that you need."
+msgstr ""
+
+#. module: myndaris_downloads
+#: model:ir.model.fields,field_description:myndaris_downloads.field_res_config_settings__myndaris_downloads_retention_months
+#: model:ir.model.fields,field_description:myndaris_downloads.field_website__myndaris_downloads_retention_months
+msgid "Months to Keep the Download Form Answers"
+msgstr ""
+
+#. module: myndaris_downloads
+#: model_terms:ir.ui.view,arch_db:myndaris_downloads.res_config_settings_view_form
+msgid "Months to keep the answers"
+msgstr ""
+
+#. module: myndaris_downloads
+#: model:ir.model.fields,field_description:myndaris_downloads.field_res_config_settings__myndaris_downloads_has_crm
+msgid "Myndaris Downloads Has Crm"
+msgstr ""
+
+#. module: myndaris_downloads
+#: model:ir.model.fields,field_description:myndaris_downloads.field_myndaris_download_answer__name
+#: model:ir.model.fields,field_description:myndaris_downloads.field_myndaris_download_category__name
+#: model_terms:ir.ui.view,arch_db:myndaris_downloads.download_form
+msgid "Name"
+msgstr ""
+
+#. module: myndaris_downloads
+#: model_terms:ir.ui.view,arch_db:myndaris_downloads.downloads
+msgid "Name, model or topic"
+msgstr ""
+
+#. module: myndaris_downloads
+#. odoo-python
+#: code:addons/myndaris_downloads/models/download.py:0
+#: model_terms:ir.ui.view,arch_db:myndaris_downloads.download_view_form
+msgid "New Version"
+msgstr ""
+
+#. module: myndaris_downloads
+#: model_terms:ir.ui.view,arch_db:myndaris_downloads.downloads
+msgid "No document matches your search"
+msgstr ""
+
+#. module: myndaris_downloads
+#. odoo-python
+#: code:addons/myndaris_downloads/controllers/upload.py:0
+msgid "No file has arrived. Please try again."
+msgstr ""
+
+#. module: myndaris_downloads
+#: model_terms:ir.actions.act_window,help:myndaris_downloads.download_answer_action
+msgid "Nobody has filled in the form yet"
+msgstr ""
+
+#. module: myndaris_downloads
+#: model_terms:ir.ui.view,arch_db:myndaris_downloads.download_view_search
+msgid "Not Published"
+msgstr ""
+
+#. module: myndaris_downloads
+#: model_terms:ir.ui.view,arch_db:myndaris_downloads.document_state
+msgid "Not published"
+msgstr ""
+
+#. module: myndaris_downloads
+#: model:ir.model.fields,field_description:myndaris_downloads.field_myndaris_download_category__document_count
+msgid "Number of Documents"
+msgstr ""
+
+#. module: myndaris_downloads
+#: model_terms:ir.ui.view,arch_db:myndaris_downloads.res_config_settings_view_form
+msgid ""
+"Odoo itself stops at 128 MB, or about 95 MB when you add the file from the "
+"form of the document."
+msgstr ""
+
+#. module: myndaris_downloads
+#: model:ir.model.fields,help:myndaris_downloads.field_res_config_settings__myndaris_downloads_retention_months
+#: model:ir.model.fields,help:myndaris_downloads.field_website__myndaris_downloads_retention_months
+msgid "Older answers are deleted automatically. 0 to keep them."
+msgstr ""
+
+#. module: myndaris_downloads
+#: model_terms:ir.ui.view,arch_db:myndaris_downloads.download_page
+msgid "Older versions"
+msgstr ""
+
+#. module: myndaris_downloads
+#: model:ir.model.fields,field_description:myndaris_downloads.field_myndaris_download__state
+msgid "On the Website"
+msgstr ""
+
+#. module: myndaris_downloads
+#: model_terms:ir.ui.view,arch_db:myndaris_downloads.download_view_form
+msgid ""
+"One or two sentences about the document. Visitors and search engines see "
+"them."
+msgstr ""
+
+#. module: myndaris_downloads
+#: model:ir.model.fields,help:myndaris_downloads.field_myndaris_download_category__description
+msgid "One or two sentences that visitors and search engines see."
+msgstr ""
+
+#. module: myndaris_downloads
+#: model:ir.model.fields,help:myndaris_downloads.field_myndaris_download__summary
+msgid ""
+"One or two sentences. They are shown in the list and in the results of the "
+"search engines."
+msgstr ""
+
+#. module: myndaris_downloads
+#: model_terms:ir.ui.view,arch_db:myndaris_downloads.download_view_search
+msgid "Only for Customers"
+msgstr ""
+
+#. module: myndaris_downloads
+#: model_terms:ir.ui.view,arch_db:myndaris_downloads.download_box
+msgid "Only the customers with one of its tags can download it."
+msgstr ""
+
+#. module: myndaris_downloads
+#: model_terms:ir.actions.act_window,help:myndaris_downloads.download_count_action
+msgid ""
+"Only the total of each document and day is saved, without anything about who"
+" downloads it. Your own downloads and the ones of the search engines are not"
+" counted."
+msgstr ""
+
+#. module: myndaris_downloads
+#: model_terms:ir.ui.view,arch_db:myndaris_downloads.download_box
+msgid "Open it in the browser"
+msgstr ""
+
+#. module: myndaris_downloads
+#: model:ir.model.fields,field_description:myndaris_downloads.field_myndaris_download_answer__lead_id
+msgid "Opportunity Number"
+msgstr ""
+
+#. module: myndaris_downloads
+#: model_terms:ir.ui.view,arch_db:myndaris_downloads.res_config_settings_view_form
+msgid ""
+"Optional and off by default. It is a small text at the end of the page "
+"/downloads."
+msgstr ""
+
+#. module: myndaris_downloads
+#: model:ir.model.fields,help:myndaris_downloads.field_myndaris_download__description
+msgid ""
+"Optional. It is shown on the page of the document, and you can also write it"
+" in the website editor."
+msgstr ""
+
+#. module: myndaris_downloads
+#: model_terms:ir.ui.view,arch_db:myndaris_downloads.download_view_form
+msgid "Optional: what the document explains, who it is for…"
+msgstr ""
+
+#. module: myndaris_downloads
+#: model_terms:ir.ui.view,arch_db:myndaris_downloads.s_myndaris_downloads
+msgid "Or choose the documents one by one."
+msgstr ""
+
+#. module: myndaris_downloads
+#: model_terms:ir.ui.view,arch_db:myndaris_downloads.s_myndaris_downloads
+msgid "Order form"
+msgstr ""
+
+#. module: myndaris_downloads
+#: model:ir.model.fields.selection,name:myndaris_downloads.selection__myndaris_download__file_type__other
+#: model:ir.model.fields.selection,name:myndaris_downloads.selection__myndaris_download_version__file_type__other
+msgid "Other"
+msgstr ""
+
+#. module: myndaris_downloads
+#: model_terms:ir.ui.view,arch_db:myndaris_downloads.downloads
+msgid "Other documents"
+msgstr ""
+
+#. module: myndaris_downloads
+#: model:ir.model.fields,help:myndaris_downloads.field_myndaris_download__keywords
+msgid ""
+"Other words that find this document, such as model numbers. Visitors do not "
+"see them."
+msgstr ""
+
+#. module: myndaris_downloads
+#: model:ir.model.fields.selection,name:myndaris_downloads.selection__myndaris_download__file_type__pdf
+#: model:ir.model.fields.selection,name:myndaris_downloads.selection__myndaris_download_version__file_type__pdf
+msgid "PDF"
+msgstr ""
+
+#. module: myndaris_downloads
+#: model_terms:ir.ui.view,arch_db:myndaris_downloads.download_answer_view_search
+msgid "Person"
+msgstr ""
+
+#. module: myndaris_downloads
+#. odoo-python
+#: code:addons/myndaris_downloads/controllers/main.py:0
+msgid "Please accept this text to get the document."
+msgstr ""
+
+#. module: myndaris_downloads
+#: model_terms:ir.ui.view,arch_db:myndaris_downloads.download_form
+msgid "Please check the fields below."
+msgstr ""
+
+#. module: myndaris_downloads
+#: model_terms:ir.ui.view,arch_db:myndaris_downloads.downloads
+msgid "Please come back soon, or ask us for what you need."
+msgstr ""
+
+#. module: myndaris_downloads
+#. odoo-python
+#: code:addons/myndaris_downloads/controllers/main.py:0
+msgid "Please write a valid email address."
+msgstr ""
+
+#. module: myndaris_downloads
+#. odoo-python
+#: code:addons/myndaris_downloads/controllers/main.py:0
+msgid "Please write your name."
+msgstr ""
+
+#. module: myndaris_downloads
+#: model:ir.model.fields.selection,name:myndaris_downloads.selection__myndaris_download__file_type__presentation
+#: model:ir.model.fields.selection,name:myndaris_downloads.selection__myndaris_download_version__file_type__presentation
+msgid "Presentation"
+msgstr ""
+
+#. module: myndaris_downloads
+#: model_terms:ir.ui.view,arch_db:myndaris_downloads.s_myndaris_downloads
+msgid "Price list"
+msgstr ""
+
+#. module: myndaris_downloads
+#: model:ir.model.fields,field_description:myndaris_downloads.field_res_config_settings__myndaris_downloads_privacy_url
+#: model:ir.model.fields,field_description:myndaris_downloads.field_website__myndaris_downloads_privacy_url
+msgid "Privacy Policy for the Download Form"
+msgstr ""
+
+#. module: myndaris_downloads
+#: model_terms:ir.ui.view,arch_db:myndaris_downloads.download_form
+#: model_terms:ir.ui.view,arch_db:myndaris_downloads.res_config_settings_view_form
+msgid "Privacy policy"
+msgstr ""
+
+#. module: myndaris_downloads
+#: model:ir.model,name:myndaris_downloads.model_myndaris_download_product
+msgid "Product of a Document"
+msgstr ""
+
+#. module: myndaris_downloads
+#: model_terms:ir.ui.view,arch_db:myndaris_downloads.download_view_list
+msgid "Publish"
+msgstr ""
+
+#. module: myndaris_downloads
+#: model_terms:ir.ui.view,arch_db:myndaris_downloads.download_view_list
+#: model_terms:ir.ui.view,arch_db:myndaris_downloads.download_view_search
+msgid "Published"
+msgstr ""
+
+#. module: myndaris_downloads
+#: model:ir.model.fields,field_description:myndaris_downloads.field_myndaris_download__related_ids
+#: model_terms:ir.ui.view,arch_db:myndaris_downloads.download_view_form
+msgid "Related Documents"
+msgstr ""
+
+#. module: myndaris_downloads
+#: model_terms:ir.ui.view,arch_db:myndaris_downloads.download_page
+msgid "Related documents"
+msgstr ""
+
+#. module: myndaris_downloads
+#: model:ir.model.fields,help:myndaris_downloads.field_myndaris_download__website_id
+#: model:ir.model.fields,help:myndaris_downloads.field_myndaris_download_category__website_id
+msgid "Restrict to a specific website."
+msgstr ""
+
+#. module: myndaris_downloads
+#: model:ir.model.fields,field_description:myndaris_downloads.field_myndaris_download__is_seo_optimized
+#: model:ir.model.fields,field_description:myndaris_downloads.field_myndaris_download_category__is_seo_optimized
+msgid "SEO optimized"
+msgstr ""
+
+#. module: myndaris_downloads
+#: model:ir.model.fields.selection,name:myndaris_downloads.selection__myndaris_download__state__scheduled
+#: model_terms:ir.ui.view,arch_db:myndaris_downloads.document_state
+#: model_terms:ir.ui.view,arch_db:myndaris_downloads.download_view_search
+msgid "Scheduled"
+msgstr ""
+
+#. module: myndaris_downloads
+#: model_terms:ir.ui.view,arch_db:myndaris_downloads.downloads
+msgid "Search"
+msgstr ""
+
+#. module: myndaris_downloads
+#: model_terms:ir.ui.view,arch_db:myndaris_downloads.download_answer_view_search
+msgid "Search Answers"
+msgstr ""
+
+#. module: myndaris_downloads
+#: model_terms:ir.ui.view,arch_db:myndaris_downloads.download_category_view_search
+msgid "Search Categories"
+msgstr ""
+
+#. module: myndaris_downloads
+#: model_terms:ir.ui.view,arch_db:myndaris_downloads.download_view_search
+msgid "Search Documents"
+msgstr ""
+
+#. module: myndaris_downloads
+#: model_terms:ir.ui.view,arch_db:myndaris_downloads.download_count_view_search
+msgid "Search Downloads"
+msgstr ""
+
+#. module: myndaris_downloads
+#: model:ir.model.fields,field_description:myndaris_downloads.field_myndaris_download__keywords
+msgid "Search Words"
+msgstr ""
+
+#. module: myndaris_downloads
+#: model_terms:ir.ui.view,arch_db:myndaris_downloads.downloads
+msgid "Search the documents"
+msgstr ""
+
+#. module: myndaris_downloads
+#: model_terms:ir.ui.view,arch_db:myndaris_downloads.download_category_view_list
+msgid "See Documents"
+msgstr ""
+
+#. module: myndaris_downloads
+#: model_terms:ir.ui.view,arch_db:myndaris_downloads.downloads
+msgid "See all ("
+msgstr ""
+
+#. module: myndaris_downloads
+#: model_terms:ir.ui.view,arch_db:myndaris_downloads.downloads
+msgid "See all the documents"
+msgstr ""
+
+#. module: myndaris_downloads
+#: model:ir.model.fields,field_description:myndaris_downloads.field_myndaris_download__seo_name
+#: model:ir.model.fields,field_description:myndaris_downloads.field_myndaris_download_category__seo_name
+msgid "Seo name"
+msgstr ""
+
+#. module: myndaris_downloads
+#: model:ir.model.fields,field_description:myndaris_downloads.field_myndaris_download__sequence
+#: model:ir.model.fields,field_description:myndaris_downloads.field_myndaris_download_category__sequence
+#: model:ir.model.fields,field_description:myndaris_downloads.field_myndaris_download_product__sequence
+msgid "Sequence"
+msgstr ""
+
+#. module: myndaris_downloads
+#: model:ir.model.fields,field_description:myndaris_downloads.field_myndaris_download_product__product_ref
+msgid "Shop Product"
+msgstr ""
+
+#. module: myndaris_downloads
+#: model:ir.model.fields,field_description:myndaris_downloads.field_myndaris_download__product_ids
+#: model_terms:ir.ui.view,arch_db:myndaris_downloads.download_view_form
+msgid "Shop Products"
+msgstr ""
+
+#. module: myndaris_downloads
+#: model:ir.model.fields,field_description:myndaris_downloads.field_myndaris_download__summary
+msgid "Short Description"
+msgstr ""
+
+#. module: myndaris_downloads
+#. odoo-javascript
+#: code:addons/myndaris_downloads/static/src/website_builder/downloads_option.xml:0
+msgid "Show"
+msgstr ""
+
+#. module: myndaris_downloads
+#: model:ir.model.fields,field_description:myndaris_downloads.field_res_config_settings__myndaris_downloads_credit
+#: model:ir.model.fields,field_description:myndaris_downloads.field_website__myndaris_downloads_credit
+msgid "Show a small 'Powered by Myndaris' link under the downloads"
+msgstr ""
+
+#. module: myndaris_downloads
+#: model:ir.model.fields,field_description:myndaris_downloads.field_myndaris_download__show_old_versions
+msgid "Show the Older Versions"
+msgstr ""
+
+#. module: myndaris_downloads
+#: model_terms:ir.ui.view,arch_db:myndaris_downloads.download_box
+msgid "Sign in"
+msgstr ""
+
+#. module: myndaris_downloads
+#: model_terms:ir.ui.view,arch_db:myndaris_downloads.document_button
+msgid "Sign in to download"
+msgstr ""
+
+#. module: myndaris_downloads
+#: model:ir.model.fields.selection,name:myndaris_downloads.selection__myndaris_download__access__user
+msgid "Signed-in customers"
+msgstr ""
+
+#. module: myndaris_downloads
+#: model:ir.model.fields,field_description:myndaris_downloads.field_myndaris_download_version__size
+#: model_terms:ir.ui.view,arch_db:myndaris_downloads.document_table
+#: model_terms:ir.ui.view,arch_db:myndaris_downloads.download_page
+msgid "Size"
+msgstr ""
+
+#. module: myndaris_downloads
+#: model:ir.model.fields,field_description:myndaris_downloads.field_myndaris_download_version__file_size
+msgid "Size (bytes)"
+msgstr ""
+
+#. module: myndaris_downloads
+#: model:ir.model.fields,field_description:myndaris_downloads.field_myndaris_download__cover_small
+msgid "Small Cover"
+msgstr ""
+
+#. module: myndaris_downloads
+#: model:ir.model.fields.selection,name:myndaris_downloads.selection__myndaris_download__file_type__software
+#: model:ir.model.fields.selection,name:myndaris_downloads.selection__myndaris_download_version__file_type__software
+msgid "Software"
+msgstr ""
+
+#. module: myndaris_downloads
+#: model:ir.model.fields.selection,name:myndaris_downloads.selection__myndaris_download__file_type__spreadsheet
+#: model:ir.model.fields.selection,name:myndaris_downloads.selection__myndaris_download_version__file_type__spreadsheet
+msgid "Spreadsheet"
+msgstr ""
+
+#. module: myndaris_downloads
+#: model_terms:ir.ui.view,arch_db:myndaris_downloads.download_view_list
+msgid "Status"
+msgstr ""
+
+#. module: myndaris_downloads
+#: model:ir.model.fields.selection,name:myndaris_downloads.selection__myndaris_download__file_type__drawing
+#: model:ir.model.fields.selection,name:myndaris_downloads.selection__myndaris_download_version__file_type__drawing
+msgid "Technical drawing"
+msgstr ""
+
+#. module: myndaris_downloads
+#: model:ir.model.fields.selection,name:myndaris_downloads.selection__myndaris_download__file_type__document
+#: model:ir.model.fields.selection,name:myndaris_downloads.selection__myndaris_download_version__file_type__document
+msgid "Text document"
+msgstr ""
+
+#. module: myndaris_downloads
+#: model_terms:ir.ui.view,arch_db:myndaris_downloads.res_config_settings_view_form
+msgid ""
+"Text that the visitors accept in the documents that ask for the form. It is "
+"saved with their answer."
+msgstr ""
+
+#. module: myndaris_downloads
+#: model_terms:ir.ui.view,arch_db:myndaris_downloads.download_box
+msgid "Thank you. Your document is ready."
+msgstr ""
+
+#. module: myndaris_downloads
+#. odoo-python
+#: code:addons/myndaris_downloads/models/res_config_settings.py:0
+msgid "The biggest file of the downloads must be at least 1 MB."
+msgstr ""
+
+#. module: myndaris_downloads
+#: model_terms:ir.ui.view,arch_db:myndaris_downloads.s_myndaris_downloads
+msgid "The block shows the documents of the categories that you choose."
+msgstr ""
+
+#. module: myndaris_downloads
+#: model:ir.model.fields,help:myndaris_downloads.field_myndaris_download__access_tag_ids
+msgid ""
+"The contact that signs in, or its company, must have one of these tags or a "
+"tag below them."
+msgstr ""
+
+#. module: myndaris_downloads
+#: model:ir.model.constraint,message:myndaris_downloads.constraint_myndaris_download_dates_order
+msgid ""
+"The document has to be visible from a date that is before the last one."
+msgstr ""
+
+#. module: myndaris_downloads
+#: model_terms:ir.ui.view,arch_db:myndaris_downloads.download_view_form
+msgid ""
+"The document is shown on the page of these products in your online shop."
+msgstr ""
+
+#. module: myndaris_downloads
+#: model:ir.model.fields,help:myndaris_downloads.field_myndaris_download_product__product_ref
+msgid "The document is shown on the page of this product in your online shop."
+msgstr ""
+
+#. module: myndaris_downloads
+#: model:ir.model.fields,help:myndaris_downloads.field_myndaris_download_answer__document_ids
+msgid ""
+"The first one that they asked for, and the others with the form that they "
+"downloaded afterwards."
+msgstr ""
+
+#. module: myndaris_downloads
+#: model:ir.model.fields,help:myndaris_downloads.field_res_config_settings__myndaris_downloads_create_lead
+#: model:ir.model.fields,help:myndaris_downloads.field_website__myndaris_downloads_create_lead
+msgid ""
+"The form creates it in the CRM, with the name, the email, the company and "
+"the document. It is not deleted with the answers."
+msgstr ""
+
+#. module: myndaris_downloads
+#: model:ir.model.fields,help:myndaris_downloads.field_res_config_settings__myndaris_downloads_privacy_url
+#: model:ir.model.fields,help:myndaris_downloads.field_website__myndaris_downloads_privacy_url
+msgid "The form links to this page."
+msgstr ""
+
+#. module: myndaris_downloads
+#: model:ir.model.fields,help:myndaris_downloads.field_myndaris_download__website_absolute_url
+msgid "The full absolute URL to access the document through the website."
+msgstr ""
+
+#. module: myndaris_downloads
+#: model:ir.model.fields,help:myndaris_downloads.field_myndaris_download__website_url
+msgid "The full relative URL to access the document through the website."
+msgstr ""
+
+#. module: myndaris_downloads
+#: model:ir.model.fields,help:myndaris_downloads.field_myndaris_download__language_ids
+msgid "The languages in which the document is written."
+msgstr ""
+
+#. module: myndaris_downloads
+#: model_terms:ir.ui.view,arch_db:myndaris_downloads.download_version_view_form
+msgid ""
+"The link to the document does not change: from now on it gives this file. "
+"The previous versions are kept."
+msgstr ""
+
+#. module: myndaris_downloads
+#. odoo-python
+#: code:addons/myndaris_downloads/models/website.py:0
+msgid "The months to keep the answers cannot be negative."
+msgstr ""
+
+#. module: myndaris_downloads
+#: model_terms:ir.ui.view,arch_db:myndaris_downloads.res_config_settings_view_form
+msgid "The older ones are deleted automatically. 0 to keep them."
+msgstr ""
+
+#. module: myndaris_downloads
+#: model:ir.model.fields,help:myndaris_downloads.field_res_config_settings__myndaris_downloads_consent
+#: model:ir.model.fields,help:myndaris_downloads.field_website__myndaris_downloads_consent
+msgid ""
+"The visitors have to accept it to send the form, and it is saved with their "
+"answer. Without it, the form uses a general text."
+msgstr ""
+
+#. module: myndaris_downloads
+#: model:ir.model.fields,field_description:myndaris_downloads.field_myndaris_download_answer__company_name
+#: model_terms:ir.ui.view,arch_db:myndaris_downloads.download_answer_view_search
+msgid "Their Company"
+msgstr ""
+
+#. module: myndaris_downloads
+#: model_terms:ir.ui.view,arch_db:myndaris_downloads.downloads
+msgid "There are no documents yet"
+msgstr ""
+
+#. module: myndaris_downloads
+#: model_terms:ir.actions.act_window,help:myndaris_downloads.download_count_action
+msgid "There are no downloads yet"
+msgstr ""
+
+#. module: myndaris_downloads
+#: model_terms:ir.ui.view,arch_db:myndaris_downloads.downloads_block
+msgid ""
+"There are no published documents to show here. Add them in Website &gt; "
+"Downloads, or choose others in the options of the block. Visitors do not see"
+" this message."
+msgstr ""
+
+#. module: myndaris_downloads
+#: model_terms:ir.ui.view,arch_db:myndaris_downloads.download_box
+msgid "This document has no file yet."
+msgstr ""
+
+#. module: myndaris_downloads
+#: model_terms:ir.ui.view,arch_db:myndaris_downloads.download_box
+msgid "This document is for our customers. Sign in to download it."
+msgstr ""
+
+#. module: myndaris_downloads
+#: model_terms:ir.ui.view,arch_db:myndaris_downloads.download_box
+msgid ""
+"This document is only for some customers, and your account does not have it."
+" If you think that it is a mistake, please contact us."
+msgstr ""
+
+#. module: myndaris_downloads
+#. odoo-python
+#: code:addons/myndaris_downloads/models/download_version.py:0
+msgid "This file is empty: %s"
+msgstr ""
+
+#. module: myndaris_downloads
+#. odoo-python
+#: code:addons/myndaris_downloads/models/download_version.py:0
+msgid ""
+"This file is too big: \"%(filename)s\". The limit is %(size)s MB, and it can"
+" be changed in Website > Configuration > Settings > Downloads Page."
+msgstr ""
+
+#. module: myndaris_downloads
+#: model:ir.model.fields,help:myndaris_downloads.field_myndaris_download__hide_locked
+msgid ""
+"Those who cannot download the document do not see that it exists, not even "
+"with its link."
+msgstr ""
+
+#. module: myndaris_downloads
+#: model:ir.model.fields,field_description:myndaris_downloads.field_myndaris_download__name
+msgid "Title"
+msgstr ""
+
+#. module: myndaris_downloads
+#: model_terms:ir.ui.view,arch_db:myndaris_downloads.download_count_view_list
+msgid "Total"
+msgstr ""
+
+#. module: myndaris_downloads
+#: model_terms:ir.ui.view,arch_db:myndaris_downloads.downloads
+msgid "Try with fewer words, or with the name of the product."
+msgstr ""
+
+#. module: myndaris_downloads
+#: model:ir.model.fields,field_description:myndaris_downloads.field_myndaris_download__file_type
+#: model:ir.model.fields,field_description:myndaris_downloads.field_myndaris_download_version__file_type
+#: model_terms:ir.ui.view,arch_db:myndaris_downloads.download_page
+msgid "Type"
+msgstr ""
+
+#. module: myndaris_downloads
+#: model_terms:ir.ui.view,arch_db:myndaris_downloads.download_view_search
+msgid "Type of File"
+msgstr ""
+
+#. module: myndaris_downloads
+#: model_terms:ir.ui.view,arch_db:myndaris_downloads.downloads
+msgid "Type of file"
+msgstr ""
+
+#. module: myndaris_downloads
+#: model:ir.model.fields,field_description:myndaris_downloads.field_res_config_settings__myndaris_downloads_allowed_extensions
+msgid "Types of File Allowed in the Downloads"
+msgstr ""
+
+#. module: myndaris_downloads
+#: model_terms:ir.ui.view,arch_db:myndaris_downloads.download_view_list
+msgid "Unpublish"
+msgstr ""
+
+#. module: myndaris_downloads
+#. odoo-javascript
+#: code:addons/myndaris_downloads/static/src/backend/upload_button.xml:0
+msgid "Upload Files"
+msgstr ""
+
+#. module: myndaris_downloads
+#. odoo-javascript
+#: code:addons/myndaris_downloads/static/src/backend/upload_button.xml:0
+msgid "Uploading"
+msgstr ""
+
+#. module: myndaris_downloads
+#: model:res.groups,comment:myndaris_downloads.group_downloads_manager
+msgid ""
+"Uploads and publishes the documents, and reads the answers of the download "
+"form."
+msgstr ""
+
+#. module: myndaris_downloads
+#: model_terms:ir.ui.view,arch_db:myndaris_downloads.download_view_form
+msgid "Use This One"
+msgstr ""
+
+#. module: myndaris_downloads
+#: model_terms:ir.ui.view,arch_db:myndaris_downloads.s_myndaris_downloads
+msgid "User manual"
+msgstr ""
+
+#. module: myndaris_downloads
+#: model:ir.model.fields,field_description:myndaris_downloads.field_myndaris_download_version__name
+#: model_terms:ir.ui.view,arch_db:myndaris_downloads.document_cards
+#: model_terms:ir.ui.view,arch_db:myndaris_downloads.document_table
+#: model_terms:ir.ui.view,arch_db:myndaris_downloads.download_page
+#: model_terms:ir.ui.view,arch_db:myndaris_downloads.download_view_list
+msgid "Version"
+msgstr ""
+
+#. module: myndaris_downloads
+#: model:ir.model.fields,field_description:myndaris_downloads.field_myndaris_download__version_ids
+msgid "Versions"
+msgstr ""
+
+#. module: myndaris_downloads
+#: model:ir.model,name:myndaris_downloads.model_ir_ui_view
+msgid "View"
+msgstr ""
+
+#. module: myndaris_downloads
+#: model:ir.model.fields.selection,name:myndaris_downloads.selection__myndaris_download__state__visible
+msgid "Visible"
+msgstr ""
+
+#. module: myndaris_downloads
+#: model:ir.model.fields,field_description:myndaris_downloads.field_myndaris_download__date_from
+msgid "Visible From"
+msgstr ""
+
+#. module: myndaris_downloads
+#: model:ir.model.fields,field_description:myndaris_downloads.field_myndaris_download__date_to
+msgid "Visible Until"
+msgstr ""
+
+#. module: myndaris_downloads
+#: model:ir.model.fields,field_description:myndaris_downloads.field_myndaris_download__website_published
+msgid "Visible on current website"
+msgstr ""
+
+#. module: myndaris_downloads
+#: model_terms:ir.ui.view,arch_db:myndaris_downloads.download_view_form
+msgid ""
+"Visitors also see the versions that were added before the current one. If "
+"the last one has a mistake, press \"Use This One\" in another one: the newer"
+" ones are no longer offered. Delete the wrong one before you add the "
+"corrected file, or visitors will see it as an older version."
+msgstr ""
+
+#. module: myndaris_downloads
+#: model_terms:ir.ui.view,arch_db:myndaris_downloads.download_page
+msgid ""
+"Visitors cannot see this page now. You can see it because you manage the "
+"downloads."
+msgstr ""
+
+#. module: myndaris_downloads
+#: model_terms:ir.ui.view,arch_db:myndaris_downloads.download_box
+msgid "Visitors have to fill in a short form first."
+msgstr ""
+
+#. module: myndaris_downloads
+#: model_terms:ir.ui.view,arch_db:myndaris_downloads.download_box
+msgid "Visitors have to sign in first."
+msgstr ""
+
+#. module: myndaris_downloads
+#: model:ir.model.fields,help:myndaris_downloads.field_myndaris_download_version__date
+msgid "Visitors see it as the date of the document."
+msgstr ""
+
+#. module: myndaris_downloads
+#: model:ir.model.fields,help:myndaris_downloads.field_myndaris_download_version__notes
+msgid "Visitors see it next to the version."
+msgstr ""
+
+#. module: myndaris_downloads
+#. odoo-python
+#: code:addons/myndaris_downloads/controllers/main.py:0
+msgid ""
+"We are receiving many forms at this moment. Please try again in one hour."
+msgstr ""
+
+#. module: myndaris_downloads
+#: model:ir.model,name:myndaris_downloads.model_website
+#: model:ir.model.fields,field_description:myndaris_downloads.field_myndaris_download__website_id
+#: model:ir.model.fields,field_description:myndaris_downloads.field_myndaris_download_answer__website_id
+#: model:ir.model.fields,field_description:myndaris_downloads.field_myndaris_download_category__website_id
+#: model_terms:ir.ui.view,arch_db:myndaris_downloads.download_view_search
+msgid "Website"
+msgstr ""
+
+#. module: myndaris_downloads
+#: model:ir.model.fields,field_description:myndaris_downloads.field_myndaris_download__website_absolute_url
+msgid "Website Absolute URL"
+msgstr ""
+
+#. module: myndaris_downloads
+#: model:ir.model.fields,field_description:myndaris_downloads.field_myndaris_download__website_url
+msgid "Website URL"
+msgstr ""
+
+#. module: myndaris_downloads
+#: model:ir.model.fields,field_description:myndaris_downloads.field_myndaris_download__website_meta_description
+#: model:ir.model.fields,field_description:myndaris_downloads.field_myndaris_download_category__website_meta_description
+msgid "Website meta description"
+msgstr ""
+
+#. module: myndaris_downloads
+#: model:ir.model.fields,field_description:myndaris_downloads.field_myndaris_download__website_meta_keywords
+#: model:ir.model.fields,field_description:myndaris_downloads.field_myndaris_download_category__website_meta_keywords
+msgid "Website meta keywords"
+msgstr ""
+
+#. module: myndaris_downloads
+#: model:ir.model.fields,field_description:myndaris_downloads.field_myndaris_download__website_meta_title
+#: model:ir.model.fields,field_description:myndaris_downloads.field_myndaris_download_category__website_meta_title
+msgid "Website meta title"
+msgstr ""
+
+#. module: myndaris_downloads
+#: model:ir.model.fields,field_description:myndaris_downloads.field_myndaris_download__website_meta_og_img
+#: model:ir.model.fields,field_description:myndaris_downloads.field_myndaris_download_category__website_meta_og_img
+msgid "Website opengraph image"
+msgstr ""
+
+#. module: myndaris_downloads
+#: model:ir.model.fields,field_description:myndaris_downloads.field_myndaris_download_version__notes
+msgid "What Is New"
+msgstr ""
+
+#. module: myndaris_downloads
+#: model_terms:ir.ui.view,arch_db:myndaris_downloads.download_page
+msgid "What is new in this version"
+msgstr ""
+
+#. module: myndaris_downloads
+#: model:ir.model.fields,field_description:myndaris_downloads.field_myndaris_download__access
+#: model_terms:ir.ui.view,arch_db:myndaris_downloads.download_view_search
+msgid "Who Can Download"
+msgstr ""
+
+#. module: myndaris_downloads
+#: model_terms:ir.ui.view,arch_db:myndaris_downloads.download_view_form
+msgid "Who and When"
+msgstr ""
+
+#. module: myndaris_downloads
+#: model_terms:ir.ui.view,arch_db:myndaris_downloads.download_view_search
+msgid "With Form"
+msgstr ""
+
+#. module: myndaris_downloads
+#: model_terms:ir.ui.view,arch_db:myndaris_downloads.download_view_search
+msgid "Without File"
+msgstr ""
+
+#. module: myndaris_downloads
+#. odoo-javascript
+#: code:addons/myndaris_downloads/static/src/website_builder/downloads_option.xml:0
+msgid "Without categories, it shows all the documents"
+msgstr ""
+
+#. module: myndaris_downloads
+#: model:ir.model.fields.selection,name:myndaris_downloads.selection__myndaris_download__state__no_file
+#: model_terms:ir.ui.view,arch_db:myndaris_downloads.document_state
+msgid "Without file"
+msgstr ""
+
+#. module: myndaris_downloads
+#: model:ir.model.fields,help:myndaris_downloads.field_myndaris_download__related_ids
+#: model_terms:ir.ui.view,arch_db:myndaris_downloads.download_view_form
+msgid "Without them, the page suggests others of the same category."
+msgstr ""
+
+#. module: myndaris_downloads
+#. odoo-python
+#: code:addons/myndaris_downloads/models/website.py:0
+msgid ""
+"Write the address of the privacy policy like this: /privacy or "
+"https://www.example.com/privacy"
+msgstr ""
+
+#. module: myndaris_downloads
+#: model_terms:ir.ui.view,arch_db:myndaris_downloads.download_box
+msgid ""
+"You have already filled in the form in this browser. We will add this "
+"document to your details."
+msgstr ""
+
+#. module: myndaris_downloads
+#: model_terms:ir.ui.view,arch_db:myndaris_downloads.download_box
+msgid "You see the button because you manage the downloads."
+msgstr ""
+
+#. module: myndaris_downloads
+#: model_terms:ir.ui.view,arch_db:myndaris_downloads.snippets
+msgid ""
+"documents, files, pdf, manuals, catalogs, price lists, forms, library, "
+"download center"
+msgstr ""
+
+#. module: myndaris_downloads
+#: model_terms:ir.ui.view,arch_db:myndaris_downloads.res_config_settings_view_form
+msgid "e.g. /privacy"
+msgstr ""
+
+#. module: myndaris_downloads
+#: model_terms:ir.ui.view,arch_db:myndaris_downloads.download_version_view_form
+msgid "e.g. 2.1"
+msgstr ""
+
+#. module: myndaris_downloads
+#: model_terms:ir.ui.view,arch_db:myndaris_downloads.download_view_form
+msgid "e.g. HX-200, heat pump"
+msgstr ""
+
+#. module: myndaris_downloads
+#: model_terms:ir.ui.view,arch_db:myndaris_downloads.download_category_view_list
+msgid "e.g. Installation and use of all our machines"
+msgstr ""
+
+#. module: myndaris_downloads
+#: model_terms:ir.ui.view,arch_db:myndaris_downloads.download_view_form
+msgid "e.g. Installation manual"
+msgstr ""
+
+#. module: myndaris_downloads
+#: model_terms:ir.ui.view,arch_db:myndaris_downloads.download_category_view_list
+#: model_terms:ir.ui.view,arch_db:myndaris_downloads.download_view_form
+msgid "e.g. Manuals"
+msgstr ""
+
+#. module: myndaris_downloads
+#: model_terms:ir.ui.view,arch_db:myndaris_downloads.download_version_view_form
+msgid "e.g. New chapter about the yearly maintenance"
+msgstr ""

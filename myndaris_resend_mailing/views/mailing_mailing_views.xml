@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="mailing_mailing_view_form" model="ir.ui.view">
+        <field name="name">mailing.mailing.form.myndaris.resend</field>
+        <field name="model">mailing.mailing</field>
+        <field name="inherit_id" ref="mass_mailing.view_mail_mass_mailing_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header/button[@name='action_duplicate']" position="before">
+                <button name="action_myndaris_resend" type="object" class="btn-primary" string="Resend to non-openers"
+                        invisible="state != 'done' or mailing_type != 'mail'" data-hotkey="r"/>
+            </xpath>
+            <xpath expr="//sheet" position="before">
+                <field name="myndaris_resend_mode" invisible="1"/>
+                <div class="alert alert-info mb-0 o_myndaris_resend_notice" role="status" invisible="not myndaris_resend_mode">
+                    <div class="d-flex flex-wrap align-items-baseline column-gap-2" invisible="not myndaris_resend_source_id">
+                        <i class="fa fa-repeat" title="Resend"/>
+                        <div class="fw-bold">Resend of</div>
+                        <field name="myndaris_resend_source_id" class="w-auto" nolabel="1"/>
+                        <div>only to:</div>
+                        <field name="myndaris_resend_mode" class="w-auto fw-bold" nolabel="1"/>
+                    </div>
+                    <div class="d-flex column-gap-2" invisible="myndaris_resend_source_id or state not in ('draft', 'in_queue')">
+                        <i class="fa fa-exclamation-triangle pt-1" title="Warning"/>
+                        <div>This is a resend, but the first mailing has been deleted. Without it nobody can be selected.</div>
+                    </div>
+                    <div class="d-flex flex-wrap align-items-baseline column-gap-2"
+                         invisible="not myndaris_resend_source_id or state not in ('draft', 'in_queue')">
+                        <div>Recipients at this moment:</div>
+                        <field name="myndaris_resend_recipients" class="w-auto fw-bold" nolabel="1"/>
+                        <div class="text-muted">They are checked again when it is sent: whoever has opened the mailing by then is left out.</div>
+                    </div>
+                    <div invisible="state not in ('draft', 'in_queue')">
+                        <button name="action_myndaris_resend_people" type="object" class="btn btn-link ps-0 py-0"
+                                string="See who they are" invisible="myndaris_resend_recipients == 0"/>
+                        <button name="action_myndaris_resend_detach" type="object" class="btn btn-link ps-0 py-0"
+                                string="Turn it into a normal mailing" invisible="state != 'draft'"
+                                confirm="It will be for everyone in the lists or the filter of the mailing, including those who opened the first one. Do you want to continue?"/>
+                    </div>
+                </div>
+            </xpath>
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_myndaris_resend_family" type="object" class="oe_stat_button" icon="fa-repeat"
+                        invisible="myndaris_resend_total == 0">
+                    <field name="myndaris_resend_total" widget="statinfo" string="Resends"/>
+                </button>
+            </xpath>
+            <xpath expr="//page[@name='ab_testing']" position="attributes">
+                <attribute name="invisible" add="myndaris_resend_mode" separator=" or "/>
+            </xpath>
+            <xpath expr="//page[@name='settings']" position="after">
+                <page string="Resend" name="myndaris_resend" invisible="mailing_type != 'mail'">
+                    <group invisible="myndaris_resend_mode or (state in ('sending', 'done') and not myndaris_resend_auto)">
+                        <group string="Automatic resend" name="myndaris_resend_auto">
+                            <field name="myndaris_resend_auto" readonly="state in ('sending', 'done')"/>
+                            <label for="myndaris_resend_auto_days" string="After" invisible="not myndaris_resend_auto"/>
+                            <div class="d-flex align-items-baseline gap-1" invisible="not myndaris_resend_auto">
+                                <field name="myndaris_resend_auto_days" class="text-center" style="width: 4rem"
+                                       readonly="state in ('sending', 'done')"/>
+                                <span>day(s)</span>
+                            </div>
+                            <field name="myndaris_resend_auto_mode" string="Only to" widget="radio"
+                                   invisible="not myndaris_resend_auto" readonly="state in ('sending', 'done')"/>
+                            <field name="myndaris_resend_auto_subject" string="New subject" widget="char_emojis"
+                                   placeholder="e.g. Have you seen this?" invisible="not myndaris_resend_auto"
+                                   required="myndaris_resend_auto and mailing_type == 'mail'"
+                                   readonly="state in ('sending', 'done')"/>
+                            <field name="myndaris_resend_auto_preview" string="New preview text" widget="char_emojis"
+                                   placeholder="e.g. In case you missed it" invisible="not myndaris_resend_auto"
+                                   readonly="state in ('sending', 'done')"/>
+                        </group>
+                        <div class="text-muted pt-3">
+                            <p>The same mailing, with another subject, goes out again after some days only to the people who did not open it or did not click. They are looked up at the moment of sending, and whoever has unsubscribed or answered is left out.</p>
+                            <p>Opens are an estimate. Some email programs block the images, so a person can read a mailing and count as not opened; others open every email by themselves, so it counts as opened although nobody has read it.</p>
+                        </div>
+                    </group>
+                    <div class="text-center text-muted py-4" invisible="state != 'done' or myndaris_resend_total">
+                        <p class="fs-4 mb-1">This mailing has not been resent yet</p>
+                        <p>Send it again, with another subject, only to those who did not open it. Here you will see the results of both together.</p>
+                    </div>
+                    <div invisible="not myndaris_resend_total">
+                        <field name="myndaris_resend_results" nolabel="1" invisible="not myndaris_resend_results"/>
+                        <field name="myndaris_resend_family_ids" class="mt-4" nolabel="1" readonly="1" mode="list,kanban">
+                            <list no_open="1" create="0" delete="0" edit="0">
+                                <field name="calendar_date" string="Date" widget="datetime" options="{'show_seconds': False}"/>
+                                <field name="subject"/>
+                                <field name="myndaris_resend_mode" string="Only to"/>
+                                <field name="sent"/>
+                                <field name="opened_ratio" widget="progressbar" string="Opened (%)"/>
+                                <field name="clicks_ratio" string="Clicked (%)"/>
+                                <field name="state" widget="badge" decoration-info="state in ('draft', 'in_queue')"
+                                       decoration-success="state in ('sending', 'done')"/>
+                            </list>
+                            <kanban create="0" can_open="0">
+                                <templates>
+                                    <t t-name="card">
+                                        <div class="d-flex justify-content-between align-items-start gap-2">
+                                            <field name="subject" class="fw-bold"/>
+                                            <field name="state" widget="badge" decoration-info="state in ('draft', 'in_queue')"
+                                                   decoration-success="state in ('sending', 'done')"/>
+                                        </div>
+                                        <field name="myndaris_resend_mode"/>
+                                        <field name="calendar_date" widget="datetime" class="text-muted" options="{'show_seconds': False}"/>
+                                        <div class="d-flex gap-1"><div>Sent:</div><field name="sent"/></div>
+                                        <div class="d-flex gap-1"><div>Opened (%):</div><field name="opened_ratio"/></div>
+                                    </t>
+                                </templates>
+                            </kanban>
+                        </field>
+                        <div class="text-muted mt-3" style="max-width: 44rem;">
+                            <p>Opens are an estimate. Some email programs block the images, so a person can read a mailing and count as not opened; others open every email by themselves, so it counts as opened although nobody has read it.</p>
+                            <p>Clicks are more reliable.</p>
+                        </div>
+                    </div>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="mailing_mailing_view_list" model="ir.ui.view">
+        <field name="name">mailing.mailing.list.myndaris.resend</field>
+        <field name="model">mailing.mailing</field>
+        <field name="inherit_id" ref="mass_mailing.view_mail_mass_mailing_tree"/>
+        <field name="arch" type="xml">
+            <field name="subject" position="after">
+                <field name="myndaris_resend_mode" string="Resend to" optional="hide"/>
+                <field name="myndaris_resend_source_id" optional="hide"/>
+            </field>
+        </field>
+    </record>
+
+    <record id="mailing_mailing_view_kanban" model="ir.ui.view">
+        <field name="name">mailing.mailing.kanban.myndaris.resend</field>
+        <field name="model">mailing.mailing</field>
+        <field name="inherit_id" ref="mass_mailing.view_mail_mass_mailing_kanban"/>
+        <field name="arch" type="xml">
+            <xpath expr="//t[@t-name='card']/field[@name='subject']" position="after">
+                <div class="mb-1" invisible="not myndaris_resend_mode">
+                    <span class="badge text-bg-info">Resend</span>
+                </div>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="mailing_mailing_view_search" model="ir.ui.view">
+        <field name="name">mailing.mailing.search.myndaris.resend</field>
+        <field name="model">mailing.mailing</field>
+        <field name="inherit_id" ref="mass_mailing.view_mail_mass_mailing_search"/>
+        <field name="arch" type="xml">
+            <filter name="inactive" position="before">
+                <filter string="Resends" name="filter_myndaris_resend" domain="[('myndaris_resend_mode', '!=', False)]"/>
+                <separator/>
+            </filter>
+        </field>
+    </record>
+
+</odoo>

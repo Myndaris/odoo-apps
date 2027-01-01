@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- The content is only an example for the list of blocks: the page loads the published documents. -->
+    <template id="s_myndaris_downloads" name="Downloads">
+        <section class="s_myndaris_downloads pt48 pb48" data-source="category" data-category-ids="[]" data-document-ids="[]" data-limit="6" data-design="cards">
+            <div class="container">
+                <h2 class="mb-4">Downloads</h2>
+                <div class="o_myndaris_downloads_slot o_not_editable" contenteditable="false">
+                    <ul class="o_myndaris_downloads_cards list-unstyled mb-0">
+                        <li class="o_myndaris_download_card border rounded">
+                            <div class="o_myndaris_download_thumbnail"><svg class="o_myndaris_file_icon o_myndaris_file_pdf" viewBox="0 0 48 60" aria-hidden="true"><path class="o_myndaris_file_sheet" d="M6 1h25l16 16v37a5 5 0 0 1-5 5H6a5 5 0 0 1-5-5V6a5 5 0 0 1 5-5z"/><rect class="o_myndaris_file_label" x="1" y="31" width="46" height="17"/></svg></div>
+                            <div class="o_myndaris_download_text"><p class="o_myndaris_download_title mb-1">User manual</p><p class="small mb-0">The block shows the documents of the categories that you choose.</p></div>
+                        </li>
+                        <li class="o_myndaris_download_card border rounded">
+                            <div class="o_myndaris_download_thumbnail"><svg class="o_myndaris_file_icon o_myndaris_file_document" viewBox="0 0 48 60" aria-hidden="true"><path class="o_myndaris_file_sheet" d="M6 1h25l16 16v37a5 5 0 0 1-5 5H6a5 5 0 0 1-5-5V6a5 5 0 0 1 5-5z"/><rect class="o_myndaris_file_label" x="1" y="31" width="46" height="17"/></svg></div>
+                            <div class="o_myndaris_download_text"><p class="o_myndaris_download_title mb-1">Order form</p><p class="small mb-0">Or choose the documents one by one.</p></div>
+                        </li>
+                        <li class="o_myndaris_download_card border rounded">
+                            <div class="o_myndaris_download_thumbnail"><svg class="o_myndaris_file_icon o_myndaris_file_spreadsheet" viewBox="0 0 48 60" aria-hidden="true"><path class="o_myndaris_file_sheet" d="M6 1h25l16 16v37a5 5 0 0 1-5 5H6a5 5 0 0 1-5-5V6a5 5 0 0 1 5-5z"/><rect class="o_myndaris_file_label" x="1" y="31" width="46" height="17"/></svg></div>
+                            <div class="o_myndaris_download_text"><p class="o_myndaris_download_title mb-1">Price list</p><p class="small mb-0">It is always up to date with the last versions.</p></div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+    </template>
+
+    <template id="snippets" name="Downloads Snippet" inherit_id="website.snippets">
+        <xpath expr="//snippets[@id='snippet_structure']/t[@t-snippet='website.s_countdown']" position="after">
+            <t t-snippet="myndaris_downloads.s_myndaris_downloads" string="Downloads" group="content"
+               t-thumbnail="/myndaris_downloads/static/src/img/s_myndaris_downloads.svg">
+                <keywords>documents, files, pdf, manuals, catalogs, price lists, forms, library, download center</keywords>
+            </t>
+        </xpath>
+        <xpath expr="//snippets[@id='snippet_content']" position="inside">
+            <t t-snippet="myndaris_downloads.s_myndaris_downloads" string="Downloads"
+               t-thumbnail="/myndaris_downloads/static/src/img/s_myndaris_downloads.svg"/>
+        </xpath>
+    </template>
+
+</odoo>

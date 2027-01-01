@@ -1,0 +1,345 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+
+    <record id="kind_machine" model="myndaris.qr.kind">
+        <field name="name">Machine or tool</field>
+        <field name="sequence">10</field>
+    </record>
+    <record id="option_machine_does_not_work" model="myndaris.qr.option">
+        <field name="kind_id" ref="kind_machine"/>
+        <field name="name">Does not work</field>
+        <field name="sequence">10</field>
+        <field name="icon">power</field>
+        <field name="priority">2</field>
+    </record>
+    <record id="option_machine_broken" model="myndaris.qr.option">
+        <field name="kind_id" ref="kind_machine"/>
+        <field name="name">Something is broken</field>
+        <field name="sequence">20</field>
+        <field name="icon">broken</field>
+        <field name="priority">2</field>
+    </record>
+    <record id="option_machine_leak" model="myndaris.qr.option">
+        <field name="kind_id" ref="kind_machine"/>
+        <field name="name">It leaks</field>
+        <field name="sequence">30</field>
+        <field name="icon">water</field>
+        <field name="priority">2</field>
+    </record>
+    <record id="option_machine_noise" model="myndaris.qr.option">
+        <field name="kind_id" ref="kind_machine"/>
+        <field name="name">Strange noise</field>
+        <field name="sequence">40</field>
+        <field name="icon">noise</field>
+        <field name="priority">1</field>
+    </record>
+    <record id="option_machine_smoke" model="myndaris.qr.option">
+        <field name="kind_id" ref="kind_machine"/>
+        <field name="name">Smoke, sparks or burning smell</field>
+        <field name="sequence">50</field>
+        <field name="icon">danger</field>
+        <field name="priority">3</field>
+    </record>
+    <record id="option_machine_dirty" model="myndaris.qr.option">
+        <field name="kind_id" ref="kind_machine"/>
+        <field name="name">Dirty</field>
+        <field name="sequence">60</field>
+        <field name="icon">dirty</field>
+        <field name="priority">1</field>
+    </record>
+
+    <record id="kind_lift" model="myndaris.qr.kind">
+        <field name="name">Lift</field>
+        <field name="sequence">20</field>
+    </record>
+    <record id="option_lift_does_not_work" model="myndaris.qr.option">
+        <field name="kind_id" ref="kind_lift"/>
+        <field name="name">Does not work</field>
+        <field name="sequence">10</field>
+        <field name="icon">power</field>
+        <field name="priority">3</field>
+    </record>
+    <record id="option_lift_doors" model="myndaris.qr.option">
+        <field name="kind_id" ref="kind_lift"/>
+        <field name="name">The doors do not close well</field>
+        <field name="sequence">20</field>
+        <field name="icon">door</field>
+        <field name="priority">2</field>
+    </record>
+    <record id="option_lift_jerks" model="myndaris.qr.option">
+        <field name="kind_id" ref="kind_lift"/>
+        <field name="name">It shakes or makes noise</field>
+        <field name="sequence">30</field>
+        <field name="icon">noise</field>
+        <field name="priority">2</field>
+    </record>
+    <record id="option_lift_button" model="myndaris.qr.option">
+        <field name="kind_id" ref="kind_lift"/>
+        <field name="name">A button does not work</field>
+        <field name="sequence">40</field>
+        <field name="icon">wrench</field>
+        <field name="priority">1</field>
+    </record>
+    <record id="option_lift_light" model="myndaris.qr.option">
+        <field name="kind_id" ref="kind_lift"/>
+        <field name="name">No light</field>
+        <field name="sequence">50</field>
+        <field name="icon">light</field>
+        <field name="priority">1</field>
+    </record>
+    <record id="option_lift_dirty" model="myndaris.qr.option">
+        <field name="kind_id" ref="kind_lift"/>
+        <field name="name">Dirty</field>
+        <field name="sequence">60</field>
+        <field name="icon">dirty</field>
+        <field name="priority">1</field>
+    </record>
+
+    <record id="kind_toilet" model="myndaris.qr.kind">
+        <field name="name">Toilet</field>
+        <field name="sequence">30</field>
+    </record>
+    <record id="option_toilet_blocked" model="myndaris.qr.option">
+        <field name="kind_id" ref="kind_toilet"/>
+        <field name="name">Blocked</field>
+        <field name="sequence">10</field>
+        <field name="icon">wrench</field>
+        <field name="priority">2</field>
+    </record>
+    <record id="option_toilet_leak" model="myndaris.qr.option">
+        <field name="kind_id" ref="kind_toilet"/>
+        <field name="name">Water leak</field>
+        <field name="sequence">20</field>
+        <field name="icon">water</field>
+        <field name="priority">3</field>
+    </record>
+    <record id="option_toilet_supplies" model="myndaris.qr.option">
+        <field name="kind_id" ref="kind_toilet"/>
+        <field name="name">No paper or soap</field>
+        <field name="sequence">30</field>
+        <field name="icon">supplies</field>
+        <field name="priority">1</field>
+    </record>
+    <record id="option_toilet_light" model="myndaris.qr.option">
+        <field name="kind_id" ref="kind_toilet"/>
+        <field name="name">No light</field>
+        <field name="sequence">40</field>
+        <field name="icon">light</field>
+        <field name="priority">1</field>
+    </record>
+    <record id="option_toilet_door" model="myndaris.qr.option">
+        <field name="kind_id" ref="kind_toilet"/>
+        <field name="name">The door or lock is broken</field>
+        <field name="sequence">50</field>
+        <field name="icon">door</field>
+        <field name="priority">2</field>
+    </record>
+    <record id="option_toilet_dirty" model="myndaris.qr.option">
+        <field name="kind_id" ref="kind_toilet"/>
+        <field name="name">Dirty</field>
+        <field name="sequence">60</field>
+        <field name="icon">dirty</field>
+        <field name="priority">1</field>
+    </record>
+
+    <record id="kind_room" model="myndaris.qr.kind">
+        <field name="name">Room or holiday flat</field>
+        <field name="sequence">40</field>
+    </record>
+    <record id="option_room_hot_water" model="myndaris.qr.option">
+        <field name="kind_id" ref="kind_room"/>
+        <field name="name">No hot water</field>
+        <field name="sequence">10</field>
+        <field name="icon">water</field>
+        <field name="priority">2</field>
+    </record>
+    <record id="option_room_heating" model="myndaris.qr.option">
+        <field name="kind_id" ref="kind_room"/>
+        <field name="name">Heating or air conditioning</field>
+        <field name="sequence">20</field>
+        <field name="icon">temperature</field>
+        <field name="priority">2</field>
+    </record>
+    <record id="option_room_light" model="myndaris.qr.option">
+        <field name="kind_id" ref="kind_room"/>
+        <field name="name">Light or socket</field>
+        <field name="sequence">30</field>
+        <field name="icon">light</field>
+        <field name="priority">1</field>
+    </record>
+    <record id="option_room_screen" model="myndaris.qr.option">
+        <field name="kind_id" ref="kind_room"/>
+        <field name="name">TV or Wi-Fi</field>
+        <field name="sequence">40</field>
+        <field name="icon">screen</field>
+        <field name="priority">1</field>
+    </record>
+    <record id="option_room_door" model="myndaris.qr.option">
+        <field name="kind_id" ref="kind_room"/>
+        <field name="name">Door, window or lock</field>
+        <field name="sequence">50</field>
+        <field name="icon">door</field>
+        <field name="priority">2</field>
+    </record>
+    <record id="option_room_dirty" model="myndaris.qr.option">
+        <field name="kind_id" ref="kind_room"/>
+        <field name="name">Dirty</field>
+        <field name="sequence">60</field>
+        <field name="icon">dirty</field>
+        <field name="priority">1</field>
+    </record>
+
+    <record id="kind_playground" model="myndaris.qr.kind">
+        <field name="name">Playground</field>
+        <field name="sequence">50</field>
+    </record>
+    <record id="option_playground_danger" model="myndaris.qr.option">
+        <field name="kind_id" ref="kind_playground"/>
+        <field name="name">Somebody could get hurt</field>
+        <field name="sequence">10</field>
+        <field name="icon">danger</field>
+        <field name="priority">3</field>
+    </record>
+    <record id="option_playground_broken" model="myndaris.qr.option">
+        <field name="kind_id" ref="kind_playground"/>
+        <field name="name">Something is broken</field>
+        <field name="sequence">20</field>
+        <field name="icon">broken</field>
+        <field name="priority">2</field>
+    </record>
+    <record id="option_playground_loose" model="myndaris.qr.option">
+        <field name="kind_id" ref="kind_playground"/>
+        <field name="name">Something is loose</field>
+        <field name="sequence">30</field>
+        <field name="icon">wrench</field>
+        <field name="priority">2</field>
+    </record>
+    <record id="option_playground_dirty" model="myndaris.qr.option">
+        <field name="kind_id" ref="kind_playground"/>
+        <field name="name">Rubbish or broken glass</field>
+        <field name="sequence">40</field>
+        <field name="icon">dirty</field>
+        <field name="priority">2</field>
+    </record>
+
+    <record id="kind_vending" model="myndaris.qr.kind">
+        <field name="name">Vending machine</field>
+        <field name="sequence">60</field>
+    </record>
+    <record id="option_vending_money" model="myndaris.qr.option">
+        <field name="kind_id" ref="kind_vending"/>
+        <field name="name">It kept my money</field>
+        <field name="sequence">10</field>
+        <field name="icon">money</field>
+        <field name="priority">2</field>
+    </record>
+    <record id="option_vending_does_not_work" model="myndaris.qr.option">
+        <field name="kind_id" ref="kind_vending"/>
+        <field name="name">Does not work</field>
+        <field name="sequence">20</field>
+        <field name="icon">power</field>
+        <field name="priority">2</field>
+    </record>
+    <record id="option_vending_stuck" model="myndaris.qr.option">
+        <field name="kind_id" ref="kind_vending"/>
+        <field name="name">My product is stuck</field>
+        <field name="sequence">30</field>
+        <field name="icon">supplies</field>
+        <field name="priority">1</field>
+    </record>
+    <record id="option_vending_payment" model="myndaris.qr.option">
+        <field name="kind_id" ref="kind_vending"/>
+        <field name="name">It does not take cards or coins</field>
+        <field name="sequence">40</field>
+        <field name="icon">screen</field>
+        <field name="priority">1</field>
+    </record>
+    <record id="option_vending_dirty" model="myndaris.qr.option">
+        <field name="kind_id" ref="kind_vending"/>
+        <field name="name">Dirty</field>
+        <field name="sequence">50</field>
+        <field name="icon">dirty</field>
+        <field name="priority">1</field>
+    </record>
+
+    <record id="kind_vehicle" model="myndaris.qr.kind">
+        <field name="name">Vehicle</field>
+        <field name="sequence">70</field>
+    </record>
+    <record id="option_vehicle_does_not_start" model="myndaris.qr.option">
+        <field name="kind_id" ref="kind_vehicle"/>
+        <field name="name">Does not start</field>
+        <field name="sequence">10</field>
+        <field name="icon">power</field>
+        <field name="priority">2</field>
+    </record>
+    <record id="option_vehicle_warning" model="myndaris.qr.option">
+        <field name="kind_id" ref="kind_vehicle"/>
+        <field name="name">Warning light on</field>
+        <field name="sequence">20</field>
+        <field name="icon">danger</field>
+        <field name="priority">3</field>
+    </record>
+    <record id="option_vehicle_wheel" model="myndaris.qr.option">
+        <field name="kind_id" ref="kind_vehicle"/>
+        <field name="name">Tyre or wheel</field>
+        <field name="sequence">30</field>
+        <field name="icon">wheel</field>
+        <field name="priority">3</field>
+    </record>
+    <record id="option_vehicle_bump" model="myndaris.qr.option">
+        <field name="kind_id" ref="kind_vehicle"/>
+        <field name="name">Bump or scratch</field>
+        <field name="sequence">40</field>
+        <field name="icon">broken</field>
+        <field name="priority">1</field>
+    </record>
+    <record id="option_vehicle_dirty" model="myndaris.qr.option">
+        <field name="kind_id" ref="kind_vehicle"/>
+        <field name="name">Dirty inside</field>
+        <field name="sequence">50</field>
+        <field name="icon">dirty</field>
+        <field name="priority">1</field>
+    </record>
+
+    <record id="kind_public_place" model="myndaris.qr.kind">
+        <field name="name">Other place</field>
+        <field name="sequence">80</field>
+    </record>
+    <record id="option_public_place_danger" model="myndaris.qr.option">
+        <field name="kind_id" ref="kind_public_place"/>
+        <field name="name">Somebody could get hurt</field>
+        <field name="sequence">10</field>
+        <field name="icon">danger</field>
+        <field name="priority">3</field>
+    </record>
+    <record id="option_public_place_broken" model="myndaris.qr.option">
+        <field name="kind_id" ref="kind_public_place"/>
+        <field name="name">Something is broken</field>
+        <field name="sequence">20</field>
+        <field name="icon">broken</field>
+        <field name="priority">2</field>
+    </record>
+    <record id="option_public_place_water" model="myndaris.qr.option">
+        <field name="kind_id" ref="kind_public_place"/>
+        <field name="name">Water on the floor</field>
+        <field name="sequence">30</field>
+        <field name="icon">water</field>
+        <field name="priority">2</field>
+    </record>
+    <record id="option_public_place_light" model="myndaris.qr.option">
+        <field name="kind_id" ref="kind_public_place"/>
+        <field name="name">No light</field>
+        <field name="sequence">40</field>
+        <field name="icon">light</field>
+        <field name="priority">1</field>
+    </record>
+    <record id="option_public_place_dirty" model="myndaris.qr.option">
+        <field name="kind_id" ref="kind_public_place"/>
+        <field name="name">Dirty</field>
+        <field name="sequence">50</field>
+        <field name="icon">dirty</field>
+        <field name="priority">1</field>
+    </record>
+
+</odoo>

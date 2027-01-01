@@ -163,6 +163,14 @@ class MailingMailing(models.Model):
         moment = self._myndaris_rest_timezone().localize(datetime.combine(day, hour))
         return moment.astimezone(pytz.utc).replace(tzinfo=None)
 
+    def _myndaris_rest_same_message(self):
+        """Mailings that do not count for this one because they are the same message: itself and, if it is a resend of the
+        module Resend to Non-Openers, the first mailing and its other resends. Otherwise a resend would reach nobody."""
+        mailings = self._origin
+        if 'myndaris_resend_source_id' in self._fields:
+            mailings |= self._myndaris_resend_get_family()
+        return mailings
+
     def _myndaris_rest_history_sql(self, moment=None, addresses=None):
         """Query with the addresses that have already reached the limit of the mailing: what they have received and
         the day when they can be written to again.
@@ -171,7 +179,7 @@ class MailingMailing(models.Model):
         Monday, at any hour. Otherwise a weekly mailing would find everyone resting.
 
         Only real mailings count: emails that were delivered and those that are leaving right now. Tests, bounces,
-        cancelled emails, text messages and the mailing itself do not count. The people in a list that ignores the rest
+        cancelled emails, text messages and the same message do not count. The people in a list that ignores the rest
         period are not in the result."""
         self.ensure_one()
         maximum, days = self._myndaris_rest_limit()
@@ -185,7 +193,7 @@ class MailingMailing(models.Model):
         conditions = [
             SQL("trace.trace_type = 'mail'"),
             SQL("trace.is_test_trace IS NOT TRUE"),
-            SQL("trace.mass_mailing_id != %s", self._origin.id or 0),
+            SQL("trace.mass_mailing_id NOT IN %s", tuple(self._myndaris_rest_same_message().ids) or (0,)),
             SQL("mailing.myndaris_rest_counts IS NOT FALSE"),
         ]
         if not company.myndaris_rest_all_companies:

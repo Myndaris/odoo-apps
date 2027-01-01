@@ -1,0 +1,214 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* myndaris_product_catalog
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0-20261203\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2027-01-01 06:57+0000\n"
+"PO-Revision-Date: 2027-01-01 06:57+0000\n"
+"Last-Translator: Myndaris\n"
+"Language-Team: Italian\n"
+"Language: it\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: myndaris_product_catalog
+#: model_terms:ir.ui.view,arch_db:myndaris_product_catalog.pdf_price_list
+#: model_terms:ir.ui.view,arch_db:myndaris_product_catalog.pdf_sheet
+msgid "(continued)"
+msgstr "(continua)"
+
+#. module: myndaris_product_catalog
+#: model:mail.template,body_html:myndaris_product_catalog.mail_template_catalog
+msgid ""
+"<div style=\"margin: 0px; padding: 0px;\">\n"
+"    <p style=\"margin: 0px 0px 14px 0px;\">Hello<t t-if=\"object.partner_id\"> <t t-out=\"object.partner_id.name or ''\">Marina Soler</t></t>,</p>\n"
+"    <p style=\"margin: 0px 0px 14px 0px;\">Here you have our catalog <strong t-out=\"object.cover_title or object.name\">Spring 2027</strong>.<t t-if=\"object.valid_until and object.price_mode != 'none'\"> The prices are valid until <t t-out=\"format_date(object.valid_until)\">06/30/2027</t>.</t></p>\n"
+"    <p t-if=\"object.public_url and not object.public_expired\" style=\"margin: 22px 0px 24px 0px;\">\n"
+"        <a t-att-href=\"object.public_url\" t-attf-style=\"display: inline-block; padding: 12px 24px; border-radius: 6px; font-weight: bold; text-decoration: none; background-color: {{ object.company_id.email_secondary_color or '#1F5C6B' }}; color: {{ object.company_id.email_primary_color or '#FFFFFF' }};\">Download the catalog</a>\n"
+"    </p>\n"
+"    <p style=\"margin: 0px 0px 14px 0px;\">If you need anything else, reply to this message and we will help you.</p>\n"
+"</div>\n"
+"        "
+msgstr ""
+"<div style=\"margin: 0px; padding: 0px;\">\n"
+"    <p style=\"margin: 0px 0px 14px 0px;\">Salve<t t-if=\"object.partner_id\"> <t t-out=\"object.partner_id.name or ''\">Marina Soler</t></t>,</p>\n"
+"    <p style=\"margin: 0px 0px 14px 0px;\">Ecco il nostro catalogo <strong t-out=\"object.cover_title or object.name\">Spring 2027</strong>.<t t-if=\"object.valid_until and object.price_mode != 'none'\"> I prezzi sono validi fino al <t t-out=\"format_date(object.valid_until)\">06/30/2027</t>.</t></p>\n"
+"    <p t-if=\"object.public_url and not object.public_expired\" style=\"margin: 22px 0px 24px 0px;\">\n"
+"        <a t-att-href=\"object.public_url\" t-attf-style=\"display: inline-block; padding: 12px 24px; border-radius: 6px; font-weight: bold; text-decoration: none; background-color: {{ object.company_id.email_secondary_color or '#1F5C6B' }}; color: {{ object.company_id.email_primary_color or '#FFFFFF' }};\">Scarica il catalogo</a>\n"
+"    </p>\n"
+"    <p style=\"margin: 0px 0px 14px 0px;\">Per qualsiasi altra necessità basta rispondere a questo messaggio: saremo lieti di aiutare.</p>\n"
+"</div>\n"
+"        "
+
+#. module: myndaris_product_catalog
+#: model_terms:ir.ui.view,arch_db:myndaris_product_catalog.public_page
+msgid ""
+"<i class=\"fa fa-download me-2\" role=\"img\" aria-hidden=\"true\"/>Download"
+" the catalog"
+msgstr "<i class=\"fa fa-download me-2\" role=\"img\" aria-hidden=\"true\"/>Scarica il catalogo"
+
+#. module: myndaris_product_catalog
+#: model:ir.model.fields,field_description:myndaris_product_catalog.field_myndaris_product_catalog__show_barcode
+#: model_terms:ir.ui.view,arch_db:myndaris_product_catalog.pdf_price_list_titles
+msgid "Barcode"
+msgstr "Codice a barre"
+
+#. module: myndaris_product_catalog
+#: model_terms:ir.ui.view,arch_db:myndaris_product_catalog.pdf_contents
+msgid "Contents"
+msgstr "Indice"
+
+#. module: myndaris_product_catalog
+#: model_terms:ir.ui.view,arch_db:myndaris_product_catalog.public_page
+msgid "Date:"
+msgstr "Data:"
+
+#. module: myndaris_product_catalog
+#: model_terms:ir.ui.view,arch_db:myndaris_product_catalog.pdf_price
+#: model_terms:ir.ui.view,arch_db:myndaris_product_catalog.pdf_price_list
+msgid "From"
+msgstr "Da"
+
+#. module: myndaris_product_catalog
+#. odoo-python
+#: code:addons/myndaris_product_catalog/tools/catalog_renderer.py:0
+msgid "On request"
+msgstr "Su richiesta"
+
+#. module: myndaris_product_catalog
+#: model_terms:ir.ui.view,arch_db:myndaris_product_catalog.pdf_sheet
+msgid "Options"
+msgstr "Opzioni"
+
+#. module: myndaris_product_catalog
+#. odoo-python
+#: code:addons/myndaris_product_catalog/models/product_catalog.py:0
+msgid "Other products"
+msgstr "Altri prodotti"
+
+#. module: myndaris_product_catalog
+#. odoo-python
+#: code:addons/myndaris_product_catalog/controllers/main.py:0
+msgid "PDF, %(pages)s pages, %(megabytes)s MB"
+msgstr "PDF, %(pages)s pagine, %(megabytes)s MB"
+
+#. module: myndaris_product_catalog
+#: model_terms:ir.ui.view,arch_db:myndaris_product_catalog.pdf_cover
+msgid "Prepared for"
+msgstr "Preparato per"
+
+#. module: myndaris_product_catalog
+#: model:ir.model.fields.selection,name:myndaris_product_catalog.selection__myndaris_product_catalog__price_mode__exact
+#: model_terms:ir.ui.view,arch_db:myndaris_product_catalog.pdf_price_list_titles
+msgid "Price"
+msgstr "Prezzo"
+
+#. module: myndaris_product_catalog
+#. odoo-python
+#: code:addons/myndaris_product_catalog/tools/catalog_renderer.py:0
+msgid "Prices in %(currency)s, %(taxes)s"
+msgstr "Prezzi in %(currency)s, %(taxes)s"
+
+#. module: myndaris_product_catalog
+#: model_terms:ir.ui.view,arch_db:myndaris_product_catalog.public_page
+msgid "Prices valid until"
+msgstr "Prezzi validi fino al"
+
+#. module: myndaris_product_catalog
+#: model:ir.model.fields,field_description:myndaris_product_catalog.field_myndaris_product_catalog_line__product_tmpl_id
+#: model_terms:ir.ui.view,arch_db:myndaris_product_catalog.pdf_price_list_titles
+msgid "Product"
+msgstr "Prodotto"
+
+#. module: myndaris_product_catalog
+#: model_terms:ir.ui.view,arch_db:myndaris_product_catalog.pdf_grid
+#: model_terms:ir.ui.view,arch_db:myndaris_product_catalog.pdf_list
+#: model_terms:ir.ui.view,arch_db:myndaris_product_catalog.pdf_sheet
+msgid "Ref."
+msgstr "Rif."
+
+#. module: myndaris_product_catalog
+#: model:ir.model.fields,field_description:myndaris_product_catalog.field_myndaris_product_catalog__show_reference
+#: model:ir.model.fields,field_description:myndaris_product_catalog.field_myndaris_product_catalog_line__default_code
+#: model:ir.model.fields.selection,name:myndaris_product_catalog.selection__myndaris_product_catalog__sort_by__reference
+#: model_terms:ir.ui.view,arch_db:myndaris_product_catalog.pdf_price_list_titles
+msgid "Reference"
+msgstr "Riferimento"
+
+#. module: myndaris_product_catalog
+#: model_terms:ir.ui.view,arch_db:myndaris_product_catalog.pdf_sheet
+msgid "See it in our online shop"
+msgstr "Vedi nel nostro negozio online"
+
+#. module: myndaris_product_catalog
+#: model_terms:ir.ui.view,arch_db:myndaris_product_catalog.pdf_back
+msgid "Shall we talk?"
+msgstr "Ne parliamo?"
+
+#. module: myndaris_product_catalog
+#: model:ir.model.fields.selection,name:myndaris_product_catalog.selection__myndaris_product_catalog__tax_mode__included
+#: model_terms:ir.ui.view,arch_db:myndaris_product_catalog.pdf_sheet
+msgid "Taxes included"
+msgstr "Tasse incluse"
+
+#. module: myndaris_product_catalog
+#: model:ir.model.fields.selection,name:myndaris_product_catalog.selection__myndaris_product_catalog__tax_mode__excluded
+#: model_terms:ir.ui.view,arch_db:myndaris_product_catalog.pdf_sheet
+msgid "Taxes not included"
+msgstr "Tasse escluse"
+
+#. module: myndaris_product_catalog
+#: model_terms:ir.ui.view,arch_db:myndaris_product_catalog.public_page
+msgid ""
+"The catalog is no longer available at this address. Ask the company that "
+"sent it to you for a new one."
+msgstr "Il catalogo non è più disponibile a questo indirizzo. È possibile chiederne uno nuovo all'azienda che lo ha inviato."
+
+#. module: myndaris_product_catalog
+#: model_terms:ir.ui.view,arch_db:myndaris_product_catalog.public_page
+msgid "This link does not work any more"
+msgstr "Questo link non funziona più"
+
+#. module: myndaris_product_catalog
+#: model_terms:ir.ui.view,arch_db:myndaris_product_catalog.pdf_price_list_titles
+msgid "Unit"
+msgstr "Unità"
+
+#. module: myndaris_product_catalog
+#: model_terms:ir.ui.view,arch_db:myndaris_product_catalog.pdf_cover
+msgid "Valid until"
+msgstr "Valido fino al"
+
+#. module: myndaris_product_catalog
+#. odoo-python
+#: code:addons/myndaris_product_catalog/tools/catalog_renderer.py:0
+msgid "Valid until %s"
+msgstr "Valido fino al %s"
+
+#. module: myndaris_product_catalog
+#. odoo-python
+#: code:addons/myndaris_product_catalog/tools/catalog_renderer.py:0
+msgid "and %s more"
+msgstr "e altri %s"
+
+#. module: myndaris_product_catalog
+#. odoo-python
+#: code:addons/myndaris_product_catalog/tools/catalog_renderer.py:0
+msgid "taxes included"
+msgstr "tasse incluse"
+
+#. module: myndaris_product_catalog
+#. odoo-python
+#: code:addons/myndaris_product_catalog/tools/catalog_renderer.py:0
+msgid "taxes not included"
+msgstr "tasse escluse"
+
+#. module: myndaris_product_catalog
+#: model:mail.template,subject:myndaris_product_catalog.mail_template_catalog
+msgid "{{ object.company_id.name }}: {{ object.cover_title or object.name }}"
+msgstr "{{ object.company_id.name }}: {{ object.cover_title or object.name }}"

@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+<t t-name="myndaris_downloads.DownloadsOption">
+    <BuilderRow label.translate="Show">
+        <BuilderSelect dataAttributeAction="'source'" preview="false">
+            <BuilderSelectItem dataAttributeActionValue="'category'" id="'myndaris_downloads_category_opt'">Categories</BuilderSelectItem>
+            <BuilderSelectItem dataAttributeActionValue="'documents'" id="'myndaris_downloads_documents_opt'">Chosen documents</BuilderSelectItem>
+        </BuilderSelect>
+    </BuilderRow>
+    <BuilderRow label.translate="Categories" level="1" t-if="isActiveItem('myndaris_downloads_category_opt')" tooltip.translate="Without categories, it shows all the documents" preview="false">
+        <BuilderMany2Many model="'myndaris.download.category'" limit="20" dataAttributeAction="'categoryIds'"/>
+    </BuilderRow>
+    <BuilderRow label.translate="How many" level="1" t-if="isActiveItem('myndaris_downloads_category_opt')">
+        <BuilderSelect dataAttributeAction="'limit'" preview="false">
+            <BuilderSelectItem dataAttributeActionValue="'3'">3</BuilderSelectItem>
+            <BuilderSelectItem dataAttributeActionValue="'6'">6</BuilderSelectItem>
+            <BuilderSelectItem dataAttributeActionValue="'9'">9</BuilderSelectItem>
+            <BuilderSelectItem dataAttributeActionValue="'12'">12</BuilderSelectItem>
+            <BuilderSelectItem dataAttributeActionValue="'24'">24</BuilderSelectItem>
+        </BuilderSelect>
+    </BuilderRow>
+    <BuilderRow label.translate="Documents" level="1" t-if="isActiveItem('myndaris_downloads_documents_opt')" preview="false">
+        <BuilderMany2Many model="'myndaris.download'" limit="20" dataAttributeAction="'documentIds'"/>
+    </BuilderRow>
+    <BuilderRow label.translate="Design">
+        <BuilderSelect dataAttributeAction="'design'" preview="false">
+            <BuilderSelectItem dataAttributeActionValue="'cards'">Cards</BuilderSelectItem>
+            <BuilderSelectItem dataAttributeActionValue="'table'">Compact table</BuilderSelectItem>
+        </BuilderSelect>
+    </BuilderRow>
+</t>
+
+</templates>

@@ -1,0 +1,9 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_myndaris_download_editor,myndaris.download website editor,model_myndaris_download,website.group_website_restricted_editor,1,0,0,0
+access_myndaris_download_manager,myndaris.download manager,model_myndaris_download,group_downloads_manager,1,1,1,1
+access_myndaris_download_category_editor,myndaris.download.category website editor,model_myndaris_download_category,website.group_website_restricted_editor,1,0,0,0
+access_myndaris_download_category_manager,myndaris.download.category manager,model_myndaris_download_category,group_downloads_manager,1,1,1,1
+access_myndaris_download_version_manager,myndaris.download.version manager,model_myndaris_download_version,group_downloads_manager,1,1,1,1
+access_myndaris_download_product_manager,myndaris.download.product manager,model_myndaris_download_product,group_downloads_manager,1,1,1,1
+access_myndaris_download_count_manager,myndaris.download.count manager,model_myndaris_download_count,group_downloads_manager,1,0,0,0
+access_myndaris_download_answer_manager,myndaris.download.answer manager,model_myndaris_download_answer,group_downloads_manager,1,0,0,1

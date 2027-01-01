@@ -1,0 +1,10 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_myndaris_glossary_term_public,myndaris.glossary.term public,model_myndaris_glossary_term,base.group_public,1,0,0,0
+access_myndaris_glossary_term_portal,myndaris.glossary.term portal,model_myndaris_glossary_term,base.group_portal,1,0,0,0
+access_myndaris_glossary_term_user,myndaris.glossary.term user,model_myndaris_glossary_term,base.group_user,1,0,0,0
+access_myndaris_glossary_term_designer,myndaris.glossary.term designer,model_myndaris_glossary_term,website.group_website_designer,1,1,1,1
+access_myndaris_glossary_category_public,myndaris.glossary.category public,model_myndaris_glossary_category,base.group_public,1,0,0,0
+access_myndaris_glossary_category_portal,myndaris.glossary.category portal,model_myndaris_glossary_category,base.group_portal,1,0,0,0
+access_myndaris_glossary_category_user,myndaris.glossary.category user,model_myndaris_glossary_category,base.group_user,1,0,0,0
+access_myndaris_glossary_category_designer,myndaris.glossary.category designer,model_myndaris_glossary_category,website.group_website_designer,1,1,1,1
+access_myndaris_glossary_import_designer,myndaris.glossary.import designer,model_myndaris_glossary_import,website.group_website_designer,1,1,1,0

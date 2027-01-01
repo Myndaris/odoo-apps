@@ -1,0 +1,61 @@
+<section style="max-width: 880px; margin: 0 auto; padding: 32px 16px; font-family: Arial, Helvetica, sans-serif; color: #2b2b2b; line-height: 1.6;">
+    <img src="banner.png" alt="Quick Order Form for Odoo eCommerce: order by reference, paste a spreadsheet and add everything to the cart" style="display: block; width: 100%; height: auto; margin: 0 0 24px 0;"/>
+    <h1 style="font-size: 30px; margin: 0 0 8px 0;">Quick Order Form for Odoo eCommerce</h1>
+    <p style="font-size: 17px; margin: 0 0 24px 0;">A fast B2B order page for the customers who already know what they want: they write or paste references and quantities and add everything to the cart at once.</p>
+
+    <h2 style="font-size: 22px; margin: 24px 0 8px 0;">What it does</h2>
+    <ul style="padding-left: 20px;">
+        <li>Adds the page <strong>/shop/quick-order</strong> to your shop. Each line finds a product by its internal reference (SKU), barcode or name, with a small photo while the customer writes. With only a part of the name, it offers the similar products.</li>
+        <li>Is made for the keyboard: reference, Enter, quantity, Enter, and the next line is ready. A barcode reader works too.</li>
+        <li>Reads two columns pasted from a spreadsheet or a CSV file, with or without titles, separated by tabs, commas or semicolons. It answers line by line: ready, not found, not available, quantity changed, repeated reference added up or no room in the form.</li>
+        <li>Shows the real prices of each customer, with their price list, quantity discounts and taxes, the stock text of your shop and the running total of the order.</li>
+        <li>Puts all the lines in the normal Odoo cart with one button. Checkout, payment, delivery and taxes stay as they are. The lines with a problem stay in the form to be corrected.</li>
+        <li>Lets customers choose the packaging of a product, if it has several, and scan the barcode of the box.</li>
+        <li>Shows signed-in customers the products they usually buy, with the last quantity and date, and lets them reorder them in one click.</li>
+        <li>Keeps several order lists with their names. They can be ordered again and shared with the rest of their company. Your sales team can also prepare lists for a customer.</li>
+        <li>Prints a clean order sheet, also empty, to fill it in by hand.</li>
+        <li>Works with several websites, on phones and in English and Spanish. No external service is used and no cookies are added.</li>
+    </ul>
+
+    <!-- screenshots -->
+    <h2 style="font-size: 22px; margin: 24px 0 8px 0;">Screenshots</h2>
+    <p style="margin: 16px 0 6px 0;">The quick order page: reference, Enter, quantity, Enter, with the customer's own prices and the stock of the shop.</p>
+    <img src="main_screenshot.jpg" alt="The quick order page: reference, Enter, quantity, Enter, with the customer's own prices and the stock of the shop" style="display: block; width: 100%; height: auto; border: 1px solid #dddddd;"/>
+    <p style="margin: 16px 0 6px 0;">A list pasted from a spreadsheet, answered line by line.</p>
+    <img src="screenshot_2.jpg" alt="A list pasted from a spreadsheet, answered line by line" style="display: block; width: 100%; height: auto; border: 1px solid #dddddd;"/>
+    <p style="margin: 16px 0 6px 0;">For signed-in customers: the products they usually buy and their saved lists.</p>
+    <img src="screenshot_3.jpg" alt="For signed-in customers: the products they usually buy and their saved lists" style="display: block; width: 100%; height: auto; border: 1px solid #dddddd;"/>
+    <p style="margin: 16px 0 6px 0;">The order sheet, ready to print or to save as PDF.</p>
+    <img src="screenshot_4.jpg" alt="The order sheet, ready to print or to save as PDF" style="display: block; width: 100%; height: auto; border: 1px solid #dddddd;"/>
+    <p style="margin: 16px 0 6px 0;">The settings of each website, in Website &gt; Configuration &gt; Settings.</p>
+    <img src="screenshot_5.jpg" alt="The settings of each website, in Website &gt; Configuration &gt; Settings" style="display: block; width: 100%; height: auto; border: 1px solid #dddddd;"/>
+    <!-- /screenshots -->
+
+    <h2 style="font-size: 22px; margin: 24px 0 8px 0;">How to configure it</h2>
+    <ol style="padding-left: 20px;">
+        <li>Install the module. The page works from the first moment, with its link in the menu of the website and in the cart.</li>
+        <li>In <strong>Website &gt; Configuration &gt; Settings &gt; eCommerce - Quick Order Form</strong>, choose who can use it: everybody, signed-in customers or only the customers with a tag.</li>
+        <li>If you want, offer only some categories and change the maximum number of lines of an order, which is 300.</li>
+        <li>Check that your products have an internal reference or a barcode. Without them, they can still be found by their name.</li>
+        <li>To prepare a list for a customer, go to <strong>Website &gt; eCommerce &gt; Quick Order Lists</strong>.</li>
+    </ol>
+    <p>Only the published products of each website can be found. A reference that is hidden and one that does not exist get the same answer, so nobody can discover your unpublished catalog.</p>
+
+    <h2 style="font-size: 22px; margin: 24px 0 8px 0;">What it does not do</h2>
+    <ul style="padding-left: 20px;">
+        <li>It does not read Excel files directly: copy and paste their columns or save them as CSV.</li>
+        <li>It does not add combos or products with options to choose or text to write. It gives the link to their page instead.</li>
+        <li>It only orders whole quantities. A quantity with decimals is rounded up and the customer is told.</li>
+        <li>The total of the page does not count what is already in the cart. If a quantity discount depends on both, the cart shows the final price.</li>
+        <li>The stock is only shown if the shop also uses the Inventory app: Odoo then adds its own module Product Availability, with the stock texts and limits. Without it, the page works without stock information.</li>
+        <li>It reads &quot;3 boxes&quot; as 3 and tells the customer to check it. It does not know how many units a box has.</li>
+        <li>It does not send the products added here to Google Analytics as the button of the shop does.</li>
+        <li>An order with 300 different products can take several seconds to get to the cart.</li>
+    </ul>
+
+    <h2 style="font-size: 22px; margin: 24px 0 8px 0;">The data it keeps</h2>
+    <p>The saved lists are kept in your database, with the customer, the products and the quantities. Those that nobody uses are deleted after 24 months, and you can change that time. The order that is being written stays only in the tab of the browser until it is closed. If the customer signs in, it goes with them to their account in the same tab. To stop abuse, the number of requests and lines per minute of each visitor is counted in the memory of the server and is never saved.</p>
+    <p>There is an optional credit line at the end of the page. It is off by default.</p>
+
+    <p style="margin-top: 32px; font-size: 14px; color: #555555;">Free module under the LGPL-3 license, made by Myndaris.</p>
+</section>

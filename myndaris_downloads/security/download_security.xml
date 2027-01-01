@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+
+    <record id="download_rule_company" model="ir.rule">
+        <field name="name">Downloads: websites of the allowed companies</field>
+        <field name="model_id" ref="model_myndaris_download"/>
+        <field name="domain_force">['|', ('website_id', '=', False), ('website_id.company_id', 'in', company_ids)]</field>
+    </record>
+
+    <record id="download_category_rule_company" model="ir.rule">
+        <field name="name">Download categories: websites of the allowed companies</field>
+        <field name="model_id" ref="model_myndaris_download_category"/>
+        <field name="domain_force">['|', ('website_id', '=', False), ('website_id.company_id', 'in', company_ids)]</field>
+    </record>
+
+    <record id="download_version_rule_company" model="ir.rule">
+        <field name="name">Document versions: websites of the allowed companies</field>
+        <field name="model_id" ref="model_myndaris_download_version"/>
+        <field name="domain_force">['|', ('document_id.website_id', '=', False), ('document_id.website_id.company_id', 'in', company_ids)]</field>
+    </record>
+
+    <record id="download_product_rule_company" model="ir.rule">
+        <field name="name">Products of the documents: websites of the allowed companies</field>
+        <field name="model_id" ref="model_myndaris_download_product"/>
+        <field name="domain_force">['|', ('document_id.website_id', '=', False), ('document_id.website_id.company_id', 'in', company_ids)]</field>
+    </record>
+
+    <record id="download_count_rule_company" model="ir.rule">
+        <field name="name">Downloads per day: websites of the allowed companies</field>
+        <field name="model_id" ref="model_myndaris_download_count"/>
+        <field name="domain_force">['|', ('document_id.website_id', '=', False), ('document_id.website_id.company_id', 'in', company_ids)]</field>
+    </record>
+
+    <record id="download_answer_rule_company" model="ir.rule">
+        <field name="name">Download form answers: allowed companies</field>
+        <field name="model_id" ref="model_myndaris_download_answer"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+
+</odoo>

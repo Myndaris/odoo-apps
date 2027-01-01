@@ -1,0 +1,283 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="product_catalog_view_list" model="ir.ui.view">
+        <field name="name">myndaris.product.catalog.view.list</field>
+        <field name="model">myndaris.product.catalog</field>
+        <field name="arch" type="xml">
+            <list decoration-muted="not active">
+                <field name="name" decoration-bf="1"/>
+                <field name="partner_id" optional="show" width="180px"/>
+                <field name="layout" optional="show" width="160px"/>
+                <field name="lang" optional="hide"/>
+                <field name="pricelist_id" optional="hide" groups="product.group_product_pricelist"/>
+                <field name="printed_count" string="Products" optional="show"/>
+                <field name="page_count" optional="show"/>
+                <field name="generated_on" optional="show"/>
+                <field name="valid_until" optional="hide"/>
+                <field name="download_count" optional="hide"/>
+                <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+                <field name="needs_update" column_invisible="True"/>
+                <field name="active" column_invisible="True"/>
+                <field name="state" widget="badge" decoration-success="state == 'done'" decoration-info="state == 'running'" decoration-danger="state == 'error'"/>
+                <button name="action_download" type="object" icon="fa-download" title="Download the PDF" aria-label="Download the PDF" invisible="state != 'done'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="product_catalog_view_kanban" model="ir.ui.view">
+        <field name="name">myndaris.product.catalog.view.kanban</field>
+        <field name="model">myndaris.product.catalog</field>
+        <field name="arch" type="xml">
+            <kanban class="o_kanban_mobile">
+                <templates>
+                    <t t-name="card">
+                        <field name="name" class="fw-bold fs-5"/>
+                        <field name="partner_id"/>
+                        <field name="layout"/>
+                        <div class="d-flex align-items-center mt-2">
+                            <span t-if="record.page_count.raw_value" class="text-muted">
+                                <field name="printed_count"/> products, <field name="page_count"/> pages
+                            </span>
+                            <field name="state" widget="label_selection" class="ms-auto" options="{'classes': {'draft': 'secondary', 'running': 'info', 'done': 'success', 'error': 'danger'}}"/>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="product_catalog_view_search" model="ir.ui.view">
+        <field name="name">myndaris.product.catalog.view.search</field>
+        <field name="model">myndaris.product.catalog</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name" string="Catalog" filter_domain="['|', ('name', 'ilike', self), ('cover_title', 'ilike', self)]"/>
+                <field name="partner_id"/>
+                <filter name="ready" string="Ready" domain="[('state', '=', 'done')]"/>
+                <filter name="needs_update" string="Changed Since the Last PDF" domain="[('needs_update', '=', True), ('state', '=', 'done')]"/>
+                <filter name="with_link" string="With a Public Link" domain="[('public_token', '!=', False)]"/>
+                <separator/>
+                <filter name="archived" string="Archived" domain="[('active', '=', False)]"/>
+                <filter name="group_by_layout" string="Layout" context="{'group_by': 'layout'}"/>
+                <filter name="group_by_partner" string="Customer" context="{'group_by': 'partner_id'}"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="product_catalog_view_form" model="ir.ui.view">
+        <field name="name">myndaris.product.catalog.view.form</field>
+        <field name="model">myndaris.product.catalog</field>
+        <field name="arch" type="xml">
+            <form class="o_myndaris_catalog_form">
+                <header>
+                    <button name="action_generate" type="object" string="Generate the PDF" class="btn-primary" invisible="state not in ('draft', 'error')"/>
+                    <button name="action_generate" type="object" string="Generate Again" class="btn-primary" invisible="state != 'done' or not needs_update"/>
+                    <button name="action_download" type="object" string="Download" class="btn-primary" invisible="state != 'done' or needs_update"/>
+                    <button name="action_download" type="object" string="Download" invisible="state != 'done' or not needs_update"/>
+                    <button name="action_send_email" type="object" string="Send by Email" invisible="state != 'done'"/>
+                    <button name="action_generate" type="object" string="Generate Again" invisible="state != 'done' or needs_update"/>
+                    <button name="action_stop" type="object" string="Stop" invisible="state != 'running'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,done"/>
+                </header>
+                <div class="alert alert-warning mb-0" role="status" invisible="state != 'done' or not needs_update">
+                    You have made changes since the PDF was generated. Generate it again to include them.
+                </div>
+                <div class="alert alert-danger mb-0" role="alert" invisible="state != 'error'">
+                    <field name="error_message" nolabel="1"/>
+                </div>
+                <sheet>
+                    <field name="active" invisible="1"/>
+                    <field name="needs_update" invisible="1"/>
+                    <field name="shop_installed" invisible="1"/>
+                    <field name="public_expired" invisible="1"/>
+                    <field name="progress" invisible="1"/>
+                    <field name="pdf_size" invisible="1"/>
+                    <div name="button_box" class="oe_button_box">
+                        <button name="action_view_products" type="object" class="oe_stat_button" icon="fa-tags">
+                            <field name="product_count" widget="statinfo" string="Products"/>
+                        </button>
+                    </div>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" placeholder="e.g. Spring Catalog 2027" readonly="state == 'running'"/></h1>
+                    </div>
+                    <div class="row">
+                        <div class="col-12 col-lg-7" invisible="state == 'running'">
+                            <group>
+                                <field name="partner_id" placeholder="For all your customers"/>
+                                <field name="lang"/>
+                                <field name="company_id" groups="base.group_multi_company"/>
+                            </group>
+                            <notebook>
+                                <page name="products" string="Products">
+                                    <group>
+                                        <field name="source" widget="radio"/>
+                                        <field name="category_ids" widget="many2many_tags" invisible="source != 'category'" required="source == 'category'" options="{'no_create': True}"/>
+                                        <field name="tag_ids" widget="many2many_tags" invisible="source != 'tag'" required="source == 'tag'" options="{'no_create': True, 'color_field': 'color'}"/>
+                                        <field name="filter_id" invisible="source != 'filter'" required="source == 'filter'" options="{'no_create': True, 'no_open': True}"/>
+                                    </group>
+                                    <div class="alert alert-warning" role="status" invisible="not left_out_count">
+                                        <field name="left_out_count" class="oe_inline"/> products of the list will not be printed: they are archived or they are not for sale.
+                                    </div>
+                                    <field name="line_ids" invisible="source != 'list'">
+                                        <list editable="bottom">
+                                            <field name="sequence" widget="handle"/>
+                                            <field name="company_id" column_invisible="True"/>
+                                            <field name="image_128" widget="image" options="{'size': [32, 32]}" width="48px"/>
+                                            <field name="product_tmpl_id" options="{'no_create': True}"/>
+                                            <field name="product_id" options="{'no_create': True}" optional="show" groups="product.group_product_variant"/>
+                                            <field name="default_code" optional="show"/>
+                                            <field name="categ_id" optional="hide"/>
+                                        </list>
+                                    </field>
+                                    <div class="mb-3" invisible="source == 'list'">
+                                        <button name="action_fill_list" type="object" class="btn btn-link px-0" string="Turn it into a list to remove products or change their order"
+                                            confirm="The products that the catalog has now will be copied to a list. New products will not be added by themselves any more."/>
+                                    </div>
+                                    <group>
+                                        <field name="sort_by"/>
+                                        <field name="group_by"/>
+                                        <field name="variant_mode" groups="product.group_product_variant"/>
+                                    </group>
+                                </page>
+                                <page name="content" string="Prices and Details">
+                                    <group string="Prices">
+                                        <field name="price_mode" widget="radio"/>
+                                        <field name="pricelist_id" groups="product.group_product_pricelist" invisible="price_mode == 'none'" placeholder="Sales price" options="{'no_create': True}"/>
+                                        <field name="currency_id" groups="base.group_multi_currency" invisible="price_mode == 'none'" placeholder="The one of the pricelist" options="{'no_create': True}"/>
+                                        <field name="tax_mode" widget="radio" invisible="price_mode == 'none'"/>
+                                        <field name="valid_until" invisible="price_mode == 'none'"/>
+                                    </group>
+                                    <group string="Show for Each Product">
+                                        <group>
+                                            <field name="show_reference"/>
+                                            <field name="show_description"/>
+                                            <field name="show_attributes" invisible="layout == 'price_list'"/>
+                                        </group>
+                                        <group>
+                                            <field name="show_barcode"/>
+                                            <field name="show_uom" invisible="price_mode == 'none'"/>
+                                            <field name="show_qr" invisible="not shop_installed or layout == 'price_list'"/>
+                                        </group>
+                                    </group>
+                                </page>
+                                <page name="design" string="Design">
+                                    <field name="layout" widget="myndaris_catalog_layout"/>
+                                    <group>
+                                        <group>
+                                            <field name="color_primary" widget="color"/>
+                                            <field name="color_secondary" widget="color"/>
+                                            <field name="show_logo"/>
+                                        </group>
+                                        <group>
+                                            <field name="image_fit" invisible="layout == 'price_list'"/>
+                                            <field name="paper"/>
+                                        </group>
+                                    </group>
+                                </page>
+                                <page name="texts" string="Cover and Texts">
+                                    <group string="Cover">
+                                        <field name="has_cover"/>
+                                        <field name="cover_title" invisible="not has_cover" placeholder="The name of the catalog"/>
+                                        <field name="cover_subtitle" invisible="not has_cover"/>
+                                        <field name="cover_season" invisible="not has_cover" placeholder="e.g. Spring 2027"/>
+                                        <field name="cover_image" widget="image" invisible="not has_cover" options="{'size': [0, 120]}"/>
+                                    </group>
+                                    <group string="Introduction and Contents">
+                                        <field name="intro_title" placeholder="e.g. Welcome"/>
+                                        <field name="intro_text" placeholder="Optional: a few lines about your company or about what is new. They have a page of their own."/>
+                                        <field name="has_contents"/>
+                                    </group>
+                                    <group string="Back Cover">
+                                        <field name="has_back"/>
+                                        <field name="back_title" invisible="not has_back" placeholder="e.g. Shall we talk?"/>
+                                        <field name="back_text" invisible="not has_back"/>
+                                        <field name="show_credit"/>
+                                    </group>
+                                </page>
+                                <page name="public_link" string="Public Link">
+                                    <div invisible="public_url">
+                                        <p>Create a link to share the catalog by email, by chat or on your social networks. It opens a page with a button to download the PDF, and only the people who have the link can find it.</p>
+                                        <button name="action_create_link" type="object" class="btn-primary" string="Create the Link" invisible="not pdf_size"/>
+                                        <p class="text-muted" invisible="pdf_size">You can create it when the PDF is ready.</p>
+                                    </div>
+                                    <group invisible="not public_url">
+                                        <field name="public_url" widget="CopyClipboardURL"/>
+                                        <field name="public_until" placeholder="Without a limit"/>
+                                        <field name="download_count"/>
+                                    </group>
+                                    <div class="alert alert-warning" role="status" invisible="not public_expired">
+                                        This link has expired. Change the date to use it again.
+                                    </div>
+                                    <button name="action_withdraw_link" type="object" string="Withdraw the Link" invisible="not public_url"
+                                        confirm="The link will stop working for everybody who has it. If you create another one, its address will be different."/>
+                                </page>
+                            </notebook>
+                        </div>
+                        <div class="col-12 col-lg-5 ms-auto me-auto">
+                            <widget name="myndaris_catalog_preview"/>
+                            <p class="text-muted small mt-2" invisible="state != 'done'">
+                                <field name="printed_count" class="oe_inline"/> products in <field name="page_count" class="oe_inline"/> pages.
+                                Generated on <field name="generated_on" class="oe_inline"/>.
+                            </p>
+                        </div>
+                    </div>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="product_catalog_action" model="ir.actions.act_window">
+        <field name="name">Product Catalogs</field>
+        <field name="res_model">myndaris.product.catalog</field>
+        <field name="path">product-catalogs</field>
+        <field name="view_mode">list,kanban,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Create your first product catalog</p>
+            <p>Choose the products, a layout and the prices, and Odoo makes a PDF ready to send to your customers. When something changes, generate it again with one click.</p>
+        </field>
+    </record>
+
+    <menuitem id="product_catalog_menu"
+        name="PDF Catalogs"
+        parent="sale.product_menu_catalog"
+        action="product_catalog_action"
+        groups="sales_team.group_sale_salesman"
+        sequence="50"/>
+
+    <!-- Actions of the lists of products and of the customers -->
+
+    <record id="action_create_from_templates" model="ir.actions.server">
+        <field name="name">Create PDF Catalog</field>
+        <field name="model_id" ref="product.model_product_template"/>
+        <field name="binding_model_id" ref="product.model_product_template"/>
+        <field name="binding_view_types">list,kanban</field>
+        <field name="group_ids" eval="[(4, ref('sales_team.group_sale_salesman'))]"/>
+        <field name="state">code</field>
+        <field name="code">action = env['myndaris.product.catalog'].action_create_from_products(records)</field>
+    </record>
+
+    <record id="action_create_from_variants" model="ir.actions.server">
+        <field name="name">Create PDF Catalog</field>
+        <field name="model_id" ref="product.model_product_product"/>
+        <field name="binding_model_id" ref="product.model_product_product"/>
+        <field name="binding_view_types">list,kanban</field>
+        <field name="group_ids" eval="[(4, ref('sales_team.group_sale_salesman'))]"/>
+        <field name="state">code</field>
+        <field name="code">action = env['myndaris.product.catalog'].action_create_from_products(records)</field>
+    </record>
+
+    <record id="action_create_from_partner" model="ir.actions.server">
+        <field name="name">PDF Catalog with This Customer's Prices</field>
+        <field name="model_id" ref="base.model_res_partner"/>
+        <field name="binding_model_id" ref="base.model_res_partner"/>
+        <field name="binding_view_types">form</field>
+        <field name="group_ids" eval="[(4, ref('sales_team.group_sale_salesman'))]"/>
+        <field name="state">code</field>
+        <field name="code">action = env['myndaris.product.catalog'].action_new_for_partner(record)</field>
+    </record>
+
+</odoo>

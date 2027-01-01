@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="print_labels_view_form" model="ir.ui.view">
+        <field name="name">myndaris.qr.label.wizard.form</field>
+        <field name="model">myndaris.qr.label.wizard</field>
+        <field name="arch" type="xml">
+            <form>
+                <field name="is_local" invisible="1"/>
+                <div class="alert alert-danger" role="alert" invisible="not is_local">
+                    These labels would open <field name="address" class="d-inline"/>, which only works on your own network.
+                    Write the public address of your website in Website &gt; Configuration &gt; Settings &gt; Domain before printing them.
+                </div>
+                <div class="alert alert-info" role="status" invisible="is_local or not address">
+                    The QR codes open <field name="address" class="d-inline"/>. If you change that address later, you will have to print the labels again.
+                </div>
+                <group>
+                    <group>
+                        <field name="size" widget="radio"/>
+                    </group>
+                    <group>
+                        <field name="copies"/>
+                        <field name="used_labels" invisible="size not in ('small', 'large')"/>
+                        <field name="label_count"/>
+                        <field name="show_logo" invisible="size not in ('large', 'poster')"/>
+                        <field name="cut_lines"/>
+                    </group>
+                </group>
+                <group>
+                    <field name="title" placeholder="Something wrong?"/>
+                    <field name="text" placeholder="Scan to tell us. No app, no account." invisible="size == 'sticker'"/>
+                    <field name="point_ids" widget="many2many_tags" options="{'no_create': True}"/>
+                </group>
+                <p class="text-muted">If you leave the texts empty, each label uses the language of its place.</p>
+                <footer>
+                    <button name="action_print" type="object" string="Print" class="btn-primary" data-hotkey="q"/>
+                    <button special="cancel" string="Discard" class="btn-secondary" data-hotkey="x"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_print_labels" model="ir.actions.act_window">
+        <field name="name">Print QR Labels</field>
+        <field name="res_model">myndaris.qr.label.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+</odoo>

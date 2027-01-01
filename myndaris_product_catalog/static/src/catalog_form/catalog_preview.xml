@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates>
+
+    <t t-name="myndaris_product_catalog.CatalogPreview">
+        <div t-if="isRunning" class="o_myndaris_catalog_running text-center p-4 border rounded">
+            <p class="fw-bold mb-2">The catalog is being generated</p>
+            <div class="progress mb-2" role="progressbar" aria-label="Progress of the PDF" aria-valuemin="0" aria-valuemax="100" t-att-aria-valuenow="progress.value">
+                <div class="progress-bar progress-bar-striped progress-bar-animated" t-att-style="barStyle"/>
+            </div>
+            <p class="mb-2"><t t-esc="progress.value"/>%</p>
+            <p class="text-muted mb-0">You can leave this page and go on working. We will tell you when it is ready.</p>
+        </div>
+        <iframe t-elif="viewerUrl" class="o_myndaris_catalog_pdf border rounded" t-att-src="viewerUrl" title="Preview of the catalog"/>
+        <div t-else="" class="o_myndaris_catalog_pdf o_myndaris_catalog_empty border rounded d-flex flex-column align-items-center justify-content-center text-center text-muted p-4">
+            <i class="fa fa-file-pdf-o fa-3x mb-3" aria-hidden="true"/>
+            <span>You will see the catalog here. Choose the products and the layout, and generate the PDF.</span>
+        </div>
+    </t>
+
+</templates>

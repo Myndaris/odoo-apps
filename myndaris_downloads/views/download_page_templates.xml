@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <template id="download_form" name="Form to Get a Document">
+        <form method="post" t-attf-action="{{document.website_url}}/form#download" class="o_myndaris_downloads_form">
+            <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+            <p class="mb-3">Fill in this short form to get the document at once, on this page.</p>
+            <div t-if="errors" class="alert alert-danger py-2" role="alert" tabindex="-1">
+                <t t-if="errors.get('common')" t-out="errors['common']"/>
+                <t t-else="">Please check the fields below.</t>
+            </div>
+            <div class="mb-3">
+                <label for="myndaris_downloads_name" class="form-label">Name</label>
+                <input id="myndaris_downloads_name" name="name" type="text" required="required" autocomplete="name" t-att-maxlength="field_max_length['name']" t-att-value="form_values.get('name')" t-attf-class="form-control {{'is-invalid' if errors.get('name') else ''}}" t-att-aria-describedby="'myndaris_downloads_name_error' if errors.get('name') else None"/>
+                <div t-if="errors.get('name')" id="myndaris_downloads_name_error" class="invalid-feedback" t-out="errors['name']"/>
+            </div>
+            <div class="mb-3">
+                <label for="myndaris_downloads_email" class="form-label">Email</label>
+                <input id="myndaris_downloads_email" name="email" type="email" required="required" autocomplete="email" t-att-maxlength="field_max_length['email']" t-att-value="form_values.get('email')" t-attf-class="form-control {{'is-invalid' if errors.get('email') else ''}}" t-att-aria-describedby="'myndaris_downloads_email_error' if errors.get('email') else None"/>
+                <div t-if="errors.get('email')" id="myndaris_downloads_email_error" class="invalid-feedback" t-out="errors['email']"/>
+            </div>
+            <div class="mb-3">
+                <label for="myndaris_downloads_company" class="form-label">Company <span class="text-muted small">(optional)</span></label>
+                <input id="myndaris_downloads_company" name="company_name" type="text" autocomplete="organization" t-att-maxlength="field_max_length['company_name']" t-att-value="form_values.get('company_name')" class="form-control"/>
+            </div>
+            <div class="o_myndaris_downloads_extra" aria-hidden="true">
+                <label for="myndaris_downloads_extra">Leave this field empty</label>
+                <input id="myndaris_downloads_extra" name="myndaris_downloads_extra" type="text" tabindex="-1" autocomplete="off"/>
+            </div>
+            <div class="form-check mb-3">
+                <input id="myndaris_downloads_consent" name="consent" type="checkbox" value="1" required="required" t-attf-class="form-check-input {{'is-invalid' if errors.get('consent') else ''}}"/>
+                <label for="myndaris_downloads_consent" class="form-check-label small"><t t-out="consent"/></label>
+                <div t-if="errors.get('consent')" class="invalid-feedback" t-out="errors['consent']"/>
+            </div>
+            <p t-if="website.myndaris_downloads_privacy_url" class="small"><a t-att-href="website.myndaris_downloads_privacy_url" target="_blank">Privacy policy</a></p>
+            <button type="submit" class="btn btn-primary w-100">Get the document</button>
+        </form>
+    </template>
+
+    <template id="download_box" name="Box to Download a Document">
+        <div id="download" class="o_myndaris_download_box border rounded p-4">
+            <div class="d-flex gap-3 align-items-center mb-3">
+                <div class="o_myndaris_download_thumbnail"><t t-call="myndaris_downloads.file_icon"/></div>
+                <div class="o_myndaris_download_text">
+                    <p class="fw-bold mb-0 text-break" t-out="version.filename or document.name"/>
+                    <p t-if="version" class="small text-muted mb-0"><t t-out="item['type_name']"/> · <t t-out="item['size']"/></p>
+                </div>
+            </div>
+            <p t-if="not version" class="alert alert-warning mb-0" role="status">This document has no file yet.</p>
+            <t t-elif="item['access'] == 'granted'">
+                <p t-if="is_ready" class="alert alert-success py-2" role="status">Thank you. Your document is ready.</p>
+                <t t-set="button_class" t-value="'w-100'"/>
+                <t t-call="myndaris_downloads.document_button"/>
+                <a t-if="item['can_open']" t-attf-href="{{item['file_url']}}?open=1" target="_blank" class="btn btn-link w-100 mt-2">Open it in the browser</a>
+                <p t-if="document.access == 'form' and not is_ready and not is_downloads_manager" class="small text-muted mt-3 mb-0">You have already filled in the form in this browser. We will add this document to your details.</p>
+                <p t-if="document.access != 'public' and is_downloads_manager" class="small text-muted mt-3 mb-0">
+                    <t t-if="document.access == 'form'">Visitors have to fill in a short form first.</t>
+                    <t t-elif="document.access == 'user'">Visitors have to sign in first.</t>
+                    <t t-else="">Only the customers with one of its tags can download it.</t>
+                    You see the button because you manage the downloads.
+                </p>
+            </t>
+            <t t-elif="item['access'] == 'login'">
+                <p>This document is for our customers. Sign in to download it.</p>
+                <a t-att-href="login_url" class="btn btn-primary w-100" rel="nofollow">Sign in</a>
+            </t>
+            <p t-elif="item['access'] == 'tag'" class="alert alert-info mb-0" role="status">This document is only for some customers, and your account does not have it. If you think that it is a mistake, please contact us.</p>
+            <t t-else="" t-call="myndaris_downloads.download_form"/>
+        </div>
+    </template>
+
+    <template id="download_page" name="Document to Download">
+        <t t-call="website.layout">
+            <div id="wrap" class="o_myndaris_download_page">
+                <script type="application/ld+json" t-out="page_data"/>
+                <section class="pt32 pb48">
+                    <div class="container">
+                        <nav aria-label="Breadcrumb">
+                            <ol class="breadcrumb small mb-3 p-0 bg-transparent">
+                                <li class="breadcrumb-item"><a href="/downloads">Downloads</a></li>
+                                <li t-if="category" class="breadcrumb-item"><a t-att-href="category_url" t-out="category.name"/></li>
+                                <li class="breadcrumb-item active" aria-current="page" t-out="document.name"/>
+                            </ol>
+                        </nav>
+                        <p t-if="item['state'] != 'visible'" class="alert alert-warning" role="status">
+                            <t t-call="myndaris_downloads.document_state"/>
+                            Visitors cannot see this page now. You can see it because you manage the downloads.
+                        </p>
+                        <div class="o_myndaris_download_layout">
+                            <div t-attf-class="o_myndaris_download_header {{'o_myndaris_download_with_cover' if item['cover_url'] else ''}}">
+                                <img t-if="item['cover_url']" t-attf-src="{{item['cover_url']}}&amp;size=big" class="o_myndaris_download_big_cover border rounded" alt=""/>
+                                <h1 class="h2 mb-0" t-field="document.name"/>
+                                <div class="o_myndaris_download_intro">
+                                    <p t-if="document.summary" class="lead" t-field="document.summary"/>
+                                    <dl class="o_myndaris_download_data mb-0">
+                                        <div t-if="item['version']"><dt>Version</dt><dd t-out="item['version']"/></div>
+                                        <div t-if="version"><dt>Date</dt><dd t-out="item['date']"/></div>
+                                        <div t-if="version"><dt>Type</dt><dd t-out="item['type_name']"/></div>
+                                        <div t-if="version"><dt>Size</dt><dd t-out="item['size']"/></div>
+                                        <div t-if="item['languages']"><dt>Language</dt><dd t-out="', '.join(item['languages'])"/></div>
+                                    </dl>
+                                </div>
+                            </div>
+                            <div class="o_myndaris_download_side">
+                                <t t-call="myndaris_downloads.download_box"/>
+                            </div>
+                            <div class="o_myndaris_download_body">
+                                <div t-field="document.description" class="oe_structure mb-4"/>
+                                <div t-if="version.notes" class="mb-4">
+                                    <h2 class="h5">What is new in this version</h2>
+                                    <p class="o_myndaris_download_notes mb-0" t-out="version.notes"/>
+                                </div>
+                                <div t-if="products" class="mb-4">
+                                    <h2 class="h5">For these products</h2>
+                                    <ul class="list-inline mb-0">
+                                        <li t-foreach="products" t-as="product" class="list-inline-item mb-2"><a t-att-href="product[1]" class="btn btn-sm btn-light border" t-out="product[0]"/></li>
+                                    </ul>
+                                </div>
+                                <div t-if="old_versions" class="mb-4">
+                                    <h2 class="h5">Older versions</h2>
+                                    <table class="table align-middle mb-0">
+                                        <tbody>
+                                            <tr t-foreach="old_versions" t-as="old">
+                                                <td class="ps-0">
+                                                    <p class="fw-bold mb-0 text-break" t-out="old['name']"/>
+                                                    <p class="small text-muted mb-0"><t t-out="old['date']"/> · <t t-out="old['size']"/></p>
+                                                    <p t-if="old['notes']" class="o_myndaris_download_notes small mb-0" t-out="old['notes']"/>
+                                                </td>
+                                                <td t-if="item['access'] == 'granted'" class="pe-0 text-end">
+                                                    <a t-att-href="old['url']" class="btn btn-sm btn-light border" rel="nofollow">Download<span class="visually-hidden" t-out="old['name']"/></a>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                        <div t-if="related" class="mt-5">
+                            <h2 class="h4 mb-3">Related documents</h2>
+                            <t t-set="items" t-value="related"/>
+                            <t t-call="myndaris_downloads.document_cards"/>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </t>
+    </template>
+
+</odoo>

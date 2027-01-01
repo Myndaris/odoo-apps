@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.myndaris.price.tiers</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="website_sale.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <block id="website_payment_block" position="after">
+                <block title="eCommerce - Quantity Price Table" id="myndaris_price_tiers_settings">
+                    <setting id="myndaris_pt_product_page" help="Show on the product page the prices by quantity of the customer's pricelist">
+                        <field name="myndaris_pt_enabled"/>
+                        <div class="content-group" invisible="not myndaris_pt_enabled">
+                            <div class="alert alert-info mt16 mb-0" role="status" invisible="group_product_pricelist">
+                                Turn on Pricelists in the eCommerce settings above and add rules with a minimum quantity: they are the prices that are shown.
+                            </div>
+                            <div class="mt16">
+                                <label class="o_light_label" string="Layout" for="myndaris_pt_layout"/>
+                                <field name="myndaris_pt_layout" class="w-100"/>
+                            </div>
+                            <div class="mt8">
+                                <label class="o_light_label" string="Position" for="myndaris_pt_position"/>
+                                <field name="myndaris_pt_position" class="w-100"/>
+                            </div>
+                            <div class="mt8">
+                                <label class="o_light_label" string="Title" for="myndaris_pt_title"/>
+                                <field name="myndaris_pt_title" class="w-100" placeholder="Quantity prices"/>
+                            </div>
+                            <div class="mt16">
+                                <field name="myndaris_pt_show_price"/>
+                                <label for="myndaris_pt_show_price" string="Price per unit" class="o_light_label"/>
+                            </div>
+                            <div class="mt8">
+                                <field name="myndaris_pt_show_saving"/>
+                                <label for="myndaris_pt_show_saving" string="Saving, in percentage" class="o_light_label"/>
+                            </div>
+                            <div class="mt8">
+                                <field name="myndaris_pt_show_total"/>
+                                <label for="myndaris_pt_show_total" string="Total for the minimum quantity" class="o_light_label"/>
+                            </div>
+                        </div>
+                    </setting>
+                    <setting id="myndaris_pt_next_price" string="Next Price Message" help="Tell customers how many more units they need to pay less" invisible="not myndaris_pt_enabled">
+                        <div class="content-group">
+                            <div class="mt16">
+                                <field name="myndaris_pt_show_message"/>
+                                <label for="myndaris_pt_show_message" string="On the product page" class="o_light_label"/>
+                            </div>
+                            <div class="mt8">
+                                <field name="myndaris_pt_in_cart"/>
+                                <label for="myndaris_pt_in_cart" string="In the cart" class="o_light_label"/>
+                            </div>
+                            <div class="mt8">
+                                <label class="o_light_label" string="Text" for="myndaris_pt_message"/>
+                                <field name="myndaris_pt_message" class="w-100" placeholder="Add {quantity} more and pay {price} each."/>
+                            </div>
+                        </div>
+                    </setting>
+                    <setting id="myndaris_pt_shop" help="Show in the product list the lowest price that can be reached by buying more units" invisible="not myndaris_pt_enabled">
+                        <field name="myndaris_pt_in_shop"/>
+                        <div class="content-group" invisible="not myndaris_pt_in_shop">
+                            <div class="mt16">
+                                <label class="o_light_label" string="Text" for="myndaris_pt_from_text"/>
+                                <field name="myndaris_pt_from_text" class="w-100" placeholder="From {price} ({quantity}+)"/>
+                            </div>
+                        </div>
+                    </setting>
+                    <setting id="myndaris_pt_texts" string="Your Own Texts" invisible="not myndaris_pt_enabled">
+                        <div class="text-muted">
+                            Leave a text empty to use the default one, already translated. In your own texts, {quantity} and {price} are replaced with their values.
+                        </div>
+                        <div class="mt8">
+                            <button type="object" name="action_myndaris_pt_translate_texts" string="Translate the texts" class="btn-link" icon="oi-arrow-right"/>
+                        </div>
+                    </setting>
+                </block>
+            </block>
+        </field>
+    </record>
+
+</odoo>

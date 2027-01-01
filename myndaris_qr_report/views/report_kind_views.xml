@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="report_kind_view_list" model="ir.ui.view">
+        <field name="name">myndaris.qr.kind.list</field>
+        <field name="model">myndaris.qr.kind</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="option_ids" widget="many2many_tags"/>
+                <field name="point_count"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="report_kind_view_form" model="ir.ui.view">
+        <field name="name">myndaris.qr.kind.form</field>
+        <field name="model">myndaris.qr.kind</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <field name="active" invisible="1"/>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" placeholder="e.g. Coffee machine"/></h1>
+                    </div>
+                    <p class="text-muted">
+                        These are the big buttons that people see after scanning the code. Four to six are enough:
+                        "Something else" is always added at the end, with a box to explain it.
+                    </p>
+                    <field name="option_ids" nolabel="1">
+                        <list editable="bottom">
+                            <field name="sequence" widget="handle"/>
+                            <field name="name" placeholder="e.g. Does not work"/>
+                            <field name="icon" width="160px"/>
+                            <field name="priority" widget="priority" width="120px"/>
+                        </list>
+                    </field>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="report_kind_view_search" model="ir.ui.view">
+        <field name="name">myndaris.qr.kind.search</field>
+        <field name="model">myndaris.qr.kind</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="option_ids"/>
+                <filter name="archived" string="Archived" domain="[('active', '=', False)]"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_report_kind" model="ir.actions.act_window">
+        <field name="name">Kinds of Place</field>
+        <field name="res_model">myndaris.qr.kind</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Create your first kind of place</p>
+            <p>Each kind has its own quick options, such as "Does not work" or "Dirty".</p>
+        </field>
+    </record>
+
+</odoo>

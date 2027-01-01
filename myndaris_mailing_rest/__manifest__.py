@@ -6,7 +6,7 @@ Stops people from receiving too many email campaigns. Choose how many marketing 
 days: whoever has reached the limit is left out of the next mailing, or receives it later. The mailing shows how many
 people will be left out, and who they are, before it is sent.
 """,
-    'version': '19.0.1.0.0',
+    'version': '19.0.1.0.1',
     'category': 'Marketing/Email Marketing',
     'author': "Myndaris",
     'website': 'https://myndaris.com',

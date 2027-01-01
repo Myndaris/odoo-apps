@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <menuitem id="menu_downloads" name="Downloads" parent="website.menu_website_configuration" sequence="26" groups="group_downloads_manager"/>
+    <menuitem id="menu_downloads_documents" name="Documents" parent="menu_downloads" action="download_action" sequence="10"/>
+    <menuitem id="menu_downloads_categories" name="Categories" parent="menu_downloads" action="download_category_action" sequence="20"/>
+    <menuitem id="menu_downloads_answers" name="Form Answers" parent="menu_downloads" action="download_answer_action" sequence="30"/>
+    <menuitem id="menu_downloads_counts" name="Downloads per Day" parent="menu_downloads" action="download_count_action" sequence="40"/>
+
+</odoo>

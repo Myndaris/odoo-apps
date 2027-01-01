@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+
+    <!-- Lists: each customer sees their own ones and those shared in their company. The sales team sees all. -->
+    <record id="rule_quick_order_list_company" model="ir.rule">
+        <field name="name">Quick order list: multi-company</field>
+        <field name="model_id" ref="model_myndaris_quick_order_list"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_quick_order_list_customer" model="ir.rule">
+        <field name="name">Quick order list: own and shared in the company</field>
+        <field name="model_id" ref="model_myndaris_quick_order_list"/>
+        <field name="domain_force">['|', ('partner_id', '=', user.partner_id.id), '&amp;', ('is_shared', '=', True), ('commercial_partner_id', '=', user.commercial_partner_id.id)]</field>
+        <field name="groups" eval="[(4, ref('base.group_portal')), (4, ref('base.group_user'))]"/>
+    </record>
+    <record id="rule_quick_order_list_salesman" model="ir.rule">
+        <field name="name">Quick order list: sales team</field>
+        <field name="model_id" ref="model_myndaris_quick_order_list"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('sales_team.group_sale_salesman'))]"/>
+    </record>
+
+    <!-- Products of the lists: the same rules. -->
+    <record id="rule_quick_order_list_line_company" model="ir.rule">
+        <field name="name">Product of a quick order list: multi-company</field>
+        <field name="model_id" ref="model_myndaris_quick_order_list_line"/>
+        <field name="domain_force">[('list_id.company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_quick_order_list_line_customer" model="ir.rule">
+        <field name="name">Product of a quick order list: own and shared in the company</field>
+        <field name="model_id" ref="model_myndaris_quick_order_list_line"/>
+        <field name="domain_force">['|', ('list_id.partner_id', '=', user.partner_id.id), '&amp;', ('list_id.is_shared', '=', True), ('list_id.commercial_partner_id', '=', user.commercial_partner_id.id)]</field>
+        <field name="groups" eval="[(4, ref('base.group_portal')), (4, ref('base.group_user'))]"/>
+    </record>
+    <record id="rule_quick_order_list_line_salesman" model="ir.rule">
+        <field name="name">Product of a quick order list: sales team</field>
+        <field name="model_id" ref="model_myndaris_quick_order_list_line"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('sales_team.group_sale_salesman'))]"/>
+    </record>
+
+</odoo>
