@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="business_card_create_view_form" model="ir.ui.view">
+        <field name="name">myndaris.business.card.create.form</field>
+        <field name="model">myndaris.business.card.create</field>
+        <field name="arch" type="xml">
+            <form string="Create Business Cards">
+                <sheet>
+                    <group>
+                        <field name="source" widget="radio" options="{'horizontal': true}"/>
+                        <field name="company_id" groups="base.group_multi_company"/>
+                        <field name="partner_ids" widget="many2many_tags" options="{'no_create': True}" placeholder="Choose the people…"/>
+                        <field name="is_published" widget="boolean_toggle"/>
+                    </group>
+                    <p class="text-muted" invisible="source == 'contacts'">
+                        Everybody without a card is already on the list: remove the people who do not need one.
+                    </p>
+                    <p class="text-muted">
+                        The name, job, photo, phones and email are copied from Odoo. The address is the one of your company, never the
+                        private address of the contact.
+                    </p>
+                    <div class="alert alert-info mb-0" role="status" invisible="not existing_count">
+                        People who already have a card and will be skipped: <field name="existing_count" class="oe_inline fw-bold"/>
+                    </div>
+                </sheet>
+                <footer>
+                    <button name="action_create" type="object" string="Create Cards" class="btn-primary" data-hotkey="q"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel" data-hotkey="x"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="business_card_create_action" model="ir.actions.act_window">
+        <field name="name">Create Business Cards</field>
+        <field name="res_model">myndaris.business.card.create</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <!-- In the Action menu of the contacts and of the users. -->
+    <record id="business_card_create_action_partner" model="ir.actions.act_window">
+        <field name="name">Create Business Cards</field>
+        <field name="res_model">myndaris.business.card.create</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="binding_model_id" ref="base.model_res_partner"/>
+        <field name="binding_view_types">list,form</field>
+        <field name="group_ids" eval="[(4, ref('group_card_manager'))]"/>
+    </record>
+
+    <record id="business_card_create_action_user" model="ir.actions.act_window">
+        <field name="name">Create Business Cards</field>
+        <field name="res_model">myndaris.business.card.create</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="binding_model_id" ref="base.model_res_users"/>
+        <field name="binding_view_types">list,form</field>
+        <field name="group_ids" eval="[(4, ref('group_card_manager'))]"/>
+    </record>
+
+</odoo>

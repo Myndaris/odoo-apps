@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="myndaris_paste_lines.CopyLinesDialog">
+        <Dialog title.translate="Copy lines" size="'lg'">
+            <label class="form-label" for="myndaris_paste_copy_text">
+                Press Ctrl + C (Cmd + C on a Mac) and paste the lines in Excel, Google Sheets or an e-mail.
+            </label>
+            <textarea id="myndaris_paste_copy_text" class="form-control font-monospace" rows="12" readonly="readonly" t-ref="this.textRef" t-att-value="this.props.text"/>
+            <t t-set-slot="footer">
+                <button type="button" class="btn btn-primary" t-on-click="() => this.props.close()">Close</button>
+            </t>
+        </Dialog>
+    </t>
+
+</templates>

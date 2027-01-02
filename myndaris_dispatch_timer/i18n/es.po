@@ -1,0 +1,1466 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* myndaris_dispatch_timer
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0-20261223\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2027-01-01 14:53+0000\n"
+"PO-Revision-Date: 2027-01-01 14:53+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: myndaris_dispatch_timer
+#: model:ir.module.module,description:base.module_myndaris_dispatch_timer
+msgid ""
+"\n"
+"Tells the customers of the online shop when their order leaves and when it arrives, with the cut-off time of\n"
+"each weekday, the holidays, the preparation days and the transit days of your business. The countdown is\n"
+"calculated on the server for the real next dispatch, so it is the same for everybody and never restarts. The\n"
+"estimate is saved in the order, and a preview shows what a customer would see at any day and time.\n"
+msgstr "\nDice a los clientes de la tienda online cuándo sale su pedido y cuándo llega, con la hora límite de cada día\nde la semana, los festivos, los días de preparación y los días de transporte de tu negocio. La cuenta atrás se\ncalcula en el servidor para el siguiente envío real, así que es la misma para todos y nunca vuelve a empezar. La\nestimación se guarda en el pedido, y una vista previa enseña lo que vería un cliente cualquier día y a cualquier hora.\n"
+
+#. module: myndaris_dispatch_timer
+#. odoo-python
+#: code:addons/myndaris_dispatch_timer/models/dispatch_timetable.py:0
+msgid "%(time)s (%(city)s time)"
+msgstr "%(time)s (hora de %(city)s)"
+
+#. module: myndaris_dispatch_timer
+#: model:ir.model.fields.selection,name:myndaris_dispatch_timer.selection__myndaris_dispatch_timetable__position__before_cart
+msgid "Above the Add to Cart button"
+msgstr "Encima del botón Añadir al carrito"
+
+#. module: myndaris_dispatch_timer
+#: model:ir.model.fields,field_description:myndaris_dispatch_timer.field_myndaris_dispatch_timetable__text_after
+msgid "After the Cut-off Time"
+msgstr "Después de la hora límite"
+
+#. module: myndaris_dispatch_timer
+#. odoo-python
+#: code:addons/myndaris_dispatch_timer/models/dispatch_timetable.py:0
+msgid "All the websites of %s"
+msgstr "Todos los sitios web de %s"
+
+#. module: myndaris_dispatch_timer
+#: model_terms:ir.ui.view,arch_db:myndaris_dispatch_timer.dispatch_timetable_view_form
+msgid "All the websites of the company"
+msgstr "Todos los sitios web de la empresa"
+
+#. module: myndaris_dispatch_timer
+#: model_terms:ir.ui.view,arch_db:myndaris_dispatch_timer.dispatch_timetable_view_form
+msgid ""
+"An order placed before the cut-off time leaves on the same day, except on "
+"holidays and closing days."
+msgstr "Un pedido hecho antes de la hora límite sale ese mismo día, salvo en festivos y días de cierre."
+
+#. module: myndaris_dispatch_timer
+#: model_terms:ir.ui.view,arch_db:myndaris_dispatch_timer.dispatch_schedule
+msgid "An order placed just before"
+msgstr "Un pedido hecho justo antes"
+
+#. module: myndaris_dispatch_timer
+#: model_terms:ir.ui.view,arch_db:myndaris_dispatch_timer.dispatch_preview_view_form
+msgid "Any product"
+msgstr "Cualquier producto"
+
+#. module: myndaris_dispatch_timer
+#: model_terms:ir.ui.view,arch_db:myndaris_dispatch_timer.dispatch_timetable_view_form
+msgid "Arrival, in the Second Line"
+msgstr "Llegada, en la segunda línea"
+
+#. module: myndaris_dispatch_timer
+#: model_terms:ir.ui.view,arch_db:myndaris_dispatch_timer.dispatch_schedule
+msgid "Arrives"
+msgstr "Llega"
+
+#. module: myndaris_dispatch_timer
+#: model:ir.model.fields,field_description:myndaris_dispatch_timer.field_myndaris_dispatch_timetable__text_backorder
+msgid "Back Order without a Date"
+msgstr "Bajo pedido, sin fecha"
+
+#. module: myndaris_dispatch_timer
+#: model:ir.model.fields,field_description:myndaris_dispatch_timer.field_myndaris_dispatch_timetable__text_before
+msgid "Before the Cut-off Time"
+msgstr "Antes de la hora límite"
+
+#. module: myndaris_dispatch_timer
+#: model:ir.model.fields,field_description:myndaris_dispatch_timer.field_myndaris_dispatch_timetable__display_mode
+msgid "Before the Cut-off, Show"
+msgstr "Antes de la hora límite, mostrar"
+
+#. module: myndaris_dispatch_timer
+#: model:ir.model.fields.selection,name:myndaris_dispatch_timer.selection__myndaris_dispatch_timetable__position__after_cart
+msgid "Below the Add to Cart button"
+msgstr "Debajo del botón Añadir al carrito"
+
+#. module: myndaris_dispatch_timer
+#: model:ir.model.fields.selection,name:myndaris_dispatch_timer.selection__myndaris_dispatch_timetable__position__price
+msgid "Below the price"
+msgstr "Debajo del precio"
+
+#. module: myndaris_dispatch_timer
+#: model:ir.model.fields.selection,name:myndaris_dispatch_timer.selection__myndaris_dispatch_timetable__style__box
+msgid "Box with a border"
+msgstr "Recuadro con borde"
+
+#. module: myndaris_dispatch_timer
+#: model:ir.model.fields.selection,name:myndaris_dispatch_timer.selection__myndaris_dispatch_timetable__icon__calendar
+msgid "Calendar"
+msgstr "Calendario"
+
+#. module: myndaris_dispatch_timer
+#: model:ir.model.fields,field_description:myndaris_dispatch_timer.field_myndaris_dispatch_timetable__text_undated
+msgid "Cart with a Product without Date"
+msgstr "Carrito con un producto sin fecha"
+
+#. module: myndaris_dispatch_timer
+#: model:ir.model.fields,help:myndaris_dispatch_timer.field_myndaris_dispatch_timetable__published
+msgid ""
+"Check the days and hours with the preview before you turn it on: customers "
+"rely on them."
+msgstr "Comprueba los días y las horas con la vista previa antes de activarlo: los clientes se fían de ellos."
+
+#. module: myndaris_dispatch_timer
+#. odoo-python
+#: code:addons/myndaris_dispatch_timer/models/dispatch_timetable.py:0
+msgid ""
+"Choose at least one day on which orders arrive before you show it in the "
+"shop."
+msgstr "Elige al menos un día en el que lleguen los pedidos antes de mostrarlo en la tienda."
+
+#. module: myndaris_dispatch_timer
+#. odoo-python
+#: code:addons/myndaris_dispatch_timer/models/dispatch_timetable.py:0
+msgid ""
+"Choose at least one day on which orders leave before you show it in the "
+"shop."
+msgstr "Elige al menos un día en el que salgan los pedidos antes de mostrarlo en la tienda."
+
+#. module: myndaris_dispatch_timer
+#. odoo-python
+#: code:addons/myndaris_dispatch_timer/models/dispatch_zone.py:0
+msgid ""
+"Choose the countries, the country groups or the states of the destination "
+"\"%s\"."
+msgstr "Elige los países, los grupos de países o las provincias del destino «%s»."
+
+#. module: myndaris_dispatch_timer
+#: model:ir.model.fields.selection,name:myndaris_dispatch_timer.selection__myndaris_dispatch_timetable__icon__clock
+msgid "Clock"
+msgstr "Reloj"
+
+#. module: myndaris_dispatch_timer
+#: model_terms:ir.ui.view,arch_db:myndaris_dispatch_timer.dispatch_preview_view_form
+msgid "Close"
+msgstr "Cerrar"
+
+#. module: myndaris_dispatch_timer
+#: model:ir.model.fields,field_description:myndaris_dispatch_timer.field_myndaris_dispatch_preview__company_id
+#: model:ir.model.fields,field_description:myndaris_dispatch_timer.field_myndaris_dispatch_timetable__company_id
+msgid "Company"
+msgstr "Empresa"
+
+#. module: myndaris_dispatch_timer
+#: model:ir.model.fields,field_description:myndaris_dispatch_timer.field_myndaris_dispatch_timetable__show_seconds
+msgid "Count the Seconds Too"
+msgstr "Contar también los segundos"
+
+#. module: myndaris_dispatch_timer
+#: model_terms:ir.ui.view,arch_db:myndaris_dispatch_timer.dispatch_timetable_view_form
+msgid ""
+"Counted only on the days on which orders arrive. With 0, an order arrives on"
+" the day it leaves."
+msgstr "Solo cuentan los días en los que llegan pedidos. Con 0, un pedido llega el mismo día en que sale."
+
+#. module: myndaris_dispatch_timer
+#: model:ir.model.fields,field_description:myndaris_dispatch_timer.field_myndaris_dispatch_zone__country_ids
+msgid "Countries"
+msgstr "Países"
+
+#. module: myndaris_dispatch_timer
+#: model:ir.model.fields,field_description:myndaris_dispatch_timer.field_myndaris_dispatch_zone__country_group_ids
+msgid "Country Groups"
+msgstr "Grupos de países"
+
+#. module: myndaris_dispatch_timer
+#: model:ir.model.fields,field_description:myndaris_dispatch_timer.field_myndaris_dispatch_preview__country_id
+msgid "Country of the Customer"
+msgstr "País del cliente"
+
+#. module: myndaris_dispatch_timer
+#: model_terms:ir.actions.act_window,help:myndaris_dispatch_timer.dispatch_timetable_action
+msgid "Create your first dispatch timetable"
+msgstr "Crea tu primer horario de envíos"
+
+#. module: myndaris_dispatch_timer
+#: model:ir.model.fields,field_description:myndaris_dispatch_timer.field_myndaris_dispatch_day__create_uid
+#: model:ir.model.fields,field_description:myndaris_dispatch_timer.field_myndaris_dispatch_holiday__create_uid
+#: model:ir.model.fields,field_description:myndaris_dispatch_timer.field_myndaris_dispatch_preview__create_uid
+#: model:ir.model.fields,field_description:myndaris_dispatch_timer.field_myndaris_dispatch_timetable__create_uid
+#: model:ir.model.fields,field_description:myndaris_dispatch_timer.field_myndaris_dispatch_zone__create_uid
+msgid "Created by"
+msgstr "Creado por"
+
+#. module: myndaris_dispatch_timer
+#: model:ir.model.fields,field_description:myndaris_dispatch_timer.field_myndaris_dispatch_day__create_date
+#: model:ir.model.fields,field_description:myndaris_dispatch_timer.field_myndaris_dispatch_holiday__create_date
+#: model:ir.model.fields,field_description:myndaris_dispatch_timer.field_myndaris_dispatch_preview__create_date
+#: model:ir.model.fields,field_description:myndaris_dispatch_timer.field_myndaris_dispatch_timetable__create_date
+#: model:ir.model.fields,field_description:myndaris_dispatch_timer.field_myndaris_dispatch_zone__create_date
+msgid "Created on"
+msgstr "Creado el"
+
+#. module: myndaris_dispatch_timer
+#: model_terms:ir.ui.view,arch_db:myndaris_dispatch_timer.dispatch_timetable_view_form
+msgid ""
+"Customers do not see anything yet. Check the time zone, the days, the cut-"
+"off times and the holidays, open the preview and, when everything is right, "
+"turn on \"Show in the Shop\"."
+msgstr "Los clientes todavía no ven nada. Revisa la zona horaria, los días, las horas límite y los festivos, abre la vista previa y, cuando todo esté bien, activa «Mostrar en la tienda»."
+
+#. module: myndaris_dispatch_timer
+#: model:ir.model.fields,field_description:myndaris_dispatch_timer.field_myndaris_dispatch_day__cutoff
+msgid "Cut-off Time"
+msgstr "Hora límite"
+
+#. module: myndaris_dispatch_timer
+#: model:ir.model.fields,field_description:myndaris_dispatch_timer.field_myndaris_dispatch_timetable__date_style
+msgid "Date Format"
+msgstr "Formato de la fecha"
+
+#. module: myndaris_dispatch_timer
+#: model_terms:ir.ui.view,arch_db:myndaris_dispatch_timer.dispatch_schedule
+msgid "Day"
+msgstr "Día"
+
+#. module: myndaris_dispatch_timer
+#: model:ir.model.fields,field_description:myndaris_dispatch_timer.field_myndaris_dispatch_preview__day
+msgid "Day of the Visit"
+msgstr "Día de la visita"
+
+#. module: myndaris_dispatch_timer
+#: model:ir.model.fields,field_description:myndaris_dispatch_timer.field_myndaris_dispatch_day__weekday
+msgid "Day of the Week"
+msgstr "Día de la semana"
+
+#. module: myndaris_dispatch_timer
+#: model:ir.model.fields,field_description:myndaris_dispatch_timer.field_myndaris_dispatch_timetable__text_closed
+msgid "Day without Dispatch"
+msgstr "Día sin envíos"
+
+#. module: myndaris_dispatch_timer
+#: model_terms:ir.ui.view,arch_db:myndaris_dispatch_timer.dispatch_timetable_view_form
+msgid "Days and Holidays"
+msgstr "Días y festivos"
+
+#. module: myndaris_dispatch_timer
+#: model_terms:ir.ui.view,arch_db:myndaris_dispatch_timer.dispatch_timetable_view_form
+msgid "Days in Transit"
+msgstr "Días de transporte"
+
+#. module: myndaris_dispatch_timer
+#: model:ir.model.fields,field_description:myndaris_dispatch_timer.field_myndaris_dispatch_timetable__day_ids
+msgid "Days of the Week"
+msgstr "Días de la semana"
+
+#. module: myndaris_dispatch_timer
+#: model:ir.model.fields,field_description:myndaris_dispatch_timer.field_myndaris_dispatch_timetable__preparation_days
+msgid "Days to Prepare Any Order"
+msgstr "Días para preparar cualquier pedido"
+
+#. module: myndaris_dispatch_timer
+#: model:ir.model,name:myndaris_dispatch_timer.model_delivery_carrier
+msgid "Delivery Method"
+msgstr "Método de entrega"
+
+#. module: myndaris_dispatch_timer
+#: model:ir.model.fields,field_description:myndaris_dispatch_timer.field_myndaris_dispatch_zone__name
+msgid "Destination"
+msgstr "Destino"
+
+#. module: myndaris_dispatch_timer
+#: model_terms:ir.ui.view,arch_db:myndaris_dispatch_timer.dispatch_timetable_view_form
+msgid "Destinations with Other Transit Days"
+msgstr "Destinos con otros días de transporte"
+
+#. module: myndaris_dispatch_timer
+#: model_terms:ir.ui.view,arch_db:myndaris_dispatch_timer.sale_order_portal_content
+msgid "Dispatch"
+msgstr "Envío"
+
+#. module: myndaris_dispatch_timer
+#: model:ir.actions.act_window,name:myndaris_dispatch_timer.dispatch_timetable_action
+#: model:ir.actions.server,name:myndaris_dispatch_timer.dispatch_timetable_open_action
+#: model:ir.module.module,shortdesc:base.module_myndaris_dispatch_timer
+#: model:ir.ui.menu,name:myndaris_dispatch_timer.menu_dispatch_timetable
+msgid "Dispatch Countdown"
+msgstr "Cuenta atrás de envíos"
+
+#. module: myndaris_dispatch_timer
+#: model:ir.model,name:myndaris_dispatch_timer.model_myndaris_dispatch_holiday
+msgid "Dispatch Holiday"
+msgstr "Festivo sin envíos"
+
+#. module: myndaris_dispatch_timer
+#: model:ir.model.fields,field_description:myndaris_dispatch_timer.field_product_category__myndaris_dt_mode
+#: model:ir.model.fields,field_description:myndaris_dispatch_timer.field_product_product__myndaris_dt_mode
+#: model:ir.model.fields,field_description:myndaris_dispatch_timer.field_product_template__myndaris_dt_mode
+msgid "Dispatch Message"
+msgstr "Mensaje de envío"
+
+#. module: myndaris_dispatch_timer
+#: model:ir.model,name:myndaris_dispatch_timer.model_myndaris_dispatch_preview
+msgid "Dispatch Message Preview"
+msgstr "Vista previa del mensaje de envío"
+
+#. module: myndaris_dispatch_timer
+#: model:ir.model.fields,field_description:myndaris_dispatch_timer.field_product_category__myndaris_dt_text
+#: model:ir.model.fields,field_description:myndaris_dispatch_timer.field_product_product__myndaris_dt_text
+#: model:ir.model.fields,field_description:myndaris_dispatch_timer.field_product_template__myndaris_dt_text
+msgid "Dispatch Text"
+msgstr "Texto de envío"
+
+#. module: myndaris_dispatch_timer
+#: model:ir.model,name:myndaris_dispatch_timer.model_myndaris_dispatch_timetable
+#: model_terms:ir.ui.view,arch_db:myndaris_dispatch_timer.dispatch_timetable_view_form
+#: model_terms:ir.ui.view,arch_db:myndaris_dispatch_timer.res_config_settings_view_form
+msgid "Dispatch Timetable"
+msgstr "Horario de envíos"
+
+#. module: myndaris_dispatch_timer
+#: model_terms:ir.ui.view,arch_db:myndaris_dispatch_timer.dispatch_timetable_view_list
+#: model_terms:ir.ui.view,arch_db:myndaris_dispatch_timer.dispatch_timetable_view_search
+msgid "Dispatch Timetables"
+msgstr "Horarios de envíos"
+
+#. module: myndaris_dispatch_timer
+#: model:ir.model,name:myndaris_dispatch_timer.model_myndaris_dispatch_day
+msgid "Dispatch Weekday"
+msgstr "Día de envío de la semana"
+
+#. module: myndaris_dispatch_timer
+#: model:ir.model.fields,help:myndaris_dispatch_timer.field_myndaris_dispatch_timetable__preparation_days
+msgid ""
+"Dispatch days needed before an order can leave. With 0, it leaves on the "
+"same day if it is placed before the cut-off time. Products and categories "
+"can have their own days."
+msgstr "Días de envío que hacen falta antes de que un pedido pueda salir. Con 0, sale el mismo día si se hace antes de la hora límite. Los productos y las categorías pueden tener sus propios días."
+
+#. module: myndaris_dispatch_timer
+#: model:ir.model.fields,help:myndaris_dispatch_timer.field_product_category__myndaris_dt_days
+#: model:ir.model.fields,help:myndaris_dispatch_timer.field_product_product__myndaris_dt_days
+#: model:ir.model.fields,help:myndaris_dispatch_timer.field_product_template__myndaris_dt_days
+msgid ""
+"Dispatch days needed before the order can leave. With 0, it leaves with the "
+"next dispatch."
+msgstr "Días de envío que hacen falta antes de que el pedido pueda salir. Con 0, sale en el siguiente envío."
+
+#. module: myndaris_dispatch_timer
+#: model:ir.model.fields,help:myndaris_dispatch_timer.field_myndaris_dispatch_timetable__backorder_days
+msgid ""
+"Dispatch days that are added when a product is sold without stock. With 0, "
+"no date is shown for them."
+msgstr "Días de envío que se suman cuando un producto se vende sin existencias. Con 0, no se muestra ninguna fecha."
+
+#. module: myndaris_dispatch_timer
+#: model_terms:ir.ui.view,arch_db:myndaris_dispatch_timer.product_category_form_view
+msgid "Dispatch in the Online Shop"
+msgstr "Envío en la tienda online"
+
+#. module: myndaris_dispatch_timer
+#: model_terms:ir.ui.view,arch_db:myndaris_dispatch_timer.res_config_settings_view_form
+msgid "Dispatch timetable"
+msgstr "Horario de envíos"
+
+#. module: myndaris_dispatch_timer
+#: model:ir.model.fields,field_description:myndaris_dispatch_timer.field_delivery_carrier__display_name
+#: model:ir.model.fields,field_description:myndaris_dispatch_timer.field_myndaris_dispatch_day__display_name
+#: model:ir.model.fields,field_description:myndaris_dispatch_timer.field_myndaris_dispatch_holiday__display_name
+#: model:ir.model.fields,field_description:myndaris_dispatch_timer.field_myndaris_dispatch_preview__display_name
+#: model:ir.model.fields,field_description:myndaris_dispatch_timer.field_myndaris_dispatch_timetable__display_name
+#: model:ir.model.fields,field_description:myndaris_dispatch_timer.field_myndaris_dispatch_zone__display_name
+#: model:ir.model.fields,field_description:myndaris_dispatch_timer.field_product_category__display_name
+#: model:ir.model.fields,field_description:myndaris_dispatch_timer.field_product_template__display_name
+#: model:ir.model.fields,field_description:myndaris_dispatch_timer.field_sale_order__display_name
+#: model:ir.model.fields,field_description:myndaris_dispatch_timer.field_website__display_name
+msgid "Display Name"
+msgstr "Nombre para mostrar"
+
+#. module: myndaris_dispatch_timer
+#: model_terms:ir.ui.view,arch_db:myndaris_dispatch_timer.dispatch_timetable_view_form
+msgid "Each Day of the Week"
+msgstr "Cada día de la semana"
+
+#. module: myndaris_dispatch_timer
+#: model:ir.model.constraint,message:myndaris_dispatch_timer.constraint_myndaris_dispatch_day_weekday_uniq
+msgid "Each day of the week can only be once in a timetable."
+msgstr "Cada día de la semana solo puede estar una vez en un horario."
+
+#. module: myndaris_dispatch_timer
+#: model:ir.model.fields,field_description:myndaris_dispatch_timer.field_sale_order__myndaris_dt_arrival_from
+msgid "Estimated Arrival"
+msgstr "Llegada estimada"
+
+#. module: myndaris_dispatch_timer
+#: model:ir.model.fields,field_description:myndaris_dispatch_timer.field_sale_order__myndaris_dt_arrival_to
+msgid "Estimated Arrival (last day)"
+msgstr "Llegada estimada (último día)"
+
+#. module: myndaris_dispatch_timer
+#: model:ir.model.fields,field_description:myndaris_dispatch_timer.field_myndaris_dispatch_timetable__text_arrival
+msgid "Estimated Arrival Text"
+msgstr "Texto de llegada estimada"
+
+#. module: myndaris_dispatch_timer
+#: model:ir.model.fields,field_description:myndaris_dispatch_timer.field_sale_order__myndaris_dt_dispatch_date
+msgid "Estimated Dispatch"
+msgstr "Salida estimada"
+
+#. module: myndaris_dispatch_timer
+#: model_terms:ir.ui.view,arch_db:myndaris_dispatch_timer.sale_order_view_search
+msgid "Estimated Dispatch: Today"
+msgstr "Salida estimada: hoy"
+
+#. module: myndaris_dispatch_timer
+#: model_terms:ir.ui.view,arch_db:myndaris_dispatch_timer.order_estimate
+msgid "Estimated arrival"
+msgstr "Llegada estimada"
+
+#. module: myndaris_dispatch_timer
+#. odoo-python
+#: code:addons/myndaris_dispatch_timer/models/dispatch_timetable.py:0
+msgid "Estimated arrival ({country}): {arrival}."
+msgstr "Llegada estimada ({country}): {arrival}."
+
+#. module: myndaris_dispatch_timer
+#: model_terms:ir.ui.view,arch_db:myndaris_dispatch_timer.order_estimate_email
+msgid "Estimated arrival:"
+msgstr "Llegada estimada:"
+
+#. module: myndaris_dispatch_timer
+#. odoo-python
+#: code:addons/myndaris_dispatch_timer/models/dispatch_timetable.py:0
+#: model_terms:ir.ui.view,arch_db:myndaris_dispatch_timer.dispatch_timetable_view_form
+msgid "Estimated arrival: {arrival}."
+msgstr "Llegada estimada: {arrival}."
+
+#. module: myndaris_dispatch_timer
+#: model_terms:ir.ui.view,arch_db:myndaris_dispatch_timer.order_estimate
+msgid "Estimated dispatch"
+msgstr "Salida estimada"
+
+#. module: myndaris_dispatch_timer
+#: model_terms:ir.ui.view,arch_db:myndaris_dispatch_timer.order_estimate_email
+msgid "Estimated dispatch:"
+msgstr "Salida estimada:"
+
+#. module: myndaris_dispatch_timer
+#: model:ir.model.fields,field_description:myndaris_dispatch_timer.field_myndaris_dispatch_holiday__yearly
+msgid "Every Year"
+msgstr "Cada año"
+
+#. module: myndaris_dispatch_timer
+#: model:ir.model.fields,field_description:myndaris_dispatch_timer.field_myndaris_dispatch_timetable__backorder_days
+msgid "Extra Days of Back Orders"
+msgstr "Días extra si es bajo pedido"
+
+#. module: myndaris_dispatch_timer
+#: model:ir.model.fields,field_description:myndaris_dispatch_timer.field_myndaris_dispatch_holiday__date_from
+msgid "First Day"
+msgstr "Primer día"
+
+#. module: myndaris_dispatch_timer
+#: model:ir.model.fields,help:myndaris_dispatch_timer.field_myndaris_dispatch_zone__state_ids
+msgid ""
+"For places of a country that take longer, such as islands. They are only "
+"known when the customer has an address."
+msgstr "Para lugares de un país que tardan más, como las islas. Solo se conocen cuando el cliente tiene una dirección."
+
+#. module: myndaris_dispatch_timer
+#: model:ir.model.fields,help:myndaris_dispatch_timer.field_myndaris_dispatch_timetable__use_customer_lead
+msgid ""
+"For the products without their own preparation days, use the delivery time "
+"of the product, counted in dispatch days."
+msgstr "Para los productos sin días de preparación propios, usar el plazo de entrega del producto, contado en días de envío."
+
+#. module: myndaris_dispatch_timer
+#: model:ir.model.fields.selection,name:myndaris_dispatch_timer.selection__myndaris_dispatch_day__weekday__4
+msgid "Friday"
+msgstr "Viernes"
+
+#. module: myndaris_dispatch_timer
+#: model:ir.model.fields,field_description:myndaris_dispatch_timer.field_myndaris_dispatch_timetable__has_customer_lead
+msgid "Has Customer Lead"
+msgstr "Tiene plazo de entrega"
+
+#. module: myndaris_dispatch_timer
+#: model:ir.model.fields.selection,name:myndaris_dispatch_timer.selection__myndaris_dispatch_timetable__style__tint
+msgid "Highlighted with the color of the theme"
+msgstr "Resaltado con el color del tema"
+
+#. module: myndaris_dispatch_timer
+#. odoo-python
+#: code:addons/myndaris_dispatch_timer/models/dispatch_timetable.py:0
+#: model:ir.model.fields,field_description:myndaris_dispatch_timer.field_myndaris_dispatch_holiday__name
+#: model_terms:ir.ui.view,arch_db:myndaris_dispatch_timer.dispatch_timetable_view_form
+msgid "Holiday"
+msgstr "Festivo"
+
+#. module: myndaris_dispatch_timer
+#: model:ir.model.fields,field_description:myndaris_dispatch_timer.field_myndaris_dispatch_timetable__text_holiday
+msgid "Holiday Text"
+msgstr "Texto de festivo"
+
+#. module: myndaris_dispatch_timer
+#: model:ir.model.fields,field_description:myndaris_dispatch_timer.field_myndaris_dispatch_timetable__holiday_ids
+msgid "Holidays"
+msgstr "Festivos"
+
+#. module: myndaris_dispatch_timer
+#. odoo-python
+#: code:addons/myndaris_dispatch_timer/models/dispatch_timetable.py:0
+msgid "Holidays added from the working calendar: %s"
+msgstr "Festivos añadidos desde el calendario laboral: %s"
+
+#. module: myndaris_dispatch_timer
+#: model_terms:ir.ui.view,arch_db:myndaris_dispatch_timer.dispatch_timetable_view_form
+msgid "Holidays and Closing Days"
+msgstr "Festivos y días de cierre"
+
+#. module: myndaris_dispatch_timer
+#: model:ir.model.fields,field_description:myndaris_dispatch_timer.field_delivery_carrier__id
+#: model:ir.model.fields,field_description:myndaris_dispatch_timer.field_myndaris_dispatch_day__id
+#: model:ir.model.fields,field_description:myndaris_dispatch_timer.field_myndaris_dispatch_holiday__id
+#: model:ir.model.fields,field_description:myndaris_dispatch_timer.field_myndaris_dispatch_preview__id
+#: model:ir.model.fields,field_description:myndaris_dispatch_timer.field_myndaris_dispatch_timetable__id
+#: model:ir.model.fields,field_description:myndaris_dispatch_timer.field_myndaris_dispatch_zone__id
+#: model:ir.model.fields,field_description:myndaris_dispatch_timer.field_product_category__id
+#: model:ir.model.fields,field_description:myndaris_dispatch_timer.field_product_template__id
+#: model:ir.model.fields,field_description:myndaris_dispatch_timer.field_sale_order__id
+#: model:ir.model.fields,field_description:myndaris_dispatch_timer.field_website__id
+msgid "ID"
+msgstr "ID"
+
+#. module: myndaris_dispatch_timer
+#: model:ir.model.fields,field_description:myndaris_dispatch_timer.field_myndaris_dispatch_timetable__icon
+msgid "Icon"
+msgstr "Icono"
+
+#. module: myndaris_dispatch_timer
+#: model:ir.model.fields,help:myndaris_dispatch_timer.field_myndaris_dispatch_timetable__website_id
+msgid ""
+"If it is empty, the timetable is used in all the websites of the company "
+"that do not have their own one."
+msgstr "Si está vacío, el horario se usa en todos los sitios web de la empresa que no tengan uno propio."
+
+#. module: myndaris_dispatch_timer
+#: model:ir.model.fields,help:myndaris_dispatch_timer.field_myndaris_dispatch_timetable__use_delivery_methods
+msgid ""
+"If the delivery method of the customer has its own estimated dates, show the"
+" same dates as in the checkout instead of counting the days in transit. "
+"Before the customer chooses one, it is the first method that delivers to the"
+" country of the customer."
+msgstr "Si el método de entrega del cliente tiene sus propias fechas estimadas, mostrar las mismas fechas que al finalizar la compra en lugar de contar los días de transporte. Antes de que el cliente elija uno, es el primer método que entrega en el país del cliente."
+
+#. module: myndaris_dispatch_timer
+#: model_terms:ir.ui.view,arch_db:myndaris_dispatch_timer.dispatch_timetable_view_form
+msgid "Import from the working calendar"
+msgstr "Importar del calendario laboral"
+
+#. module: myndaris_dispatch_timer
+#: model:ir.model.fields.selection,name:myndaris_dispatch_timer.selection__myndaris_dispatch_preview__shortage__available
+msgid "In stock"
+msgstr "Con existencias"
+
+#. module: myndaris_dispatch_timer
+#: model:ir.model.fields,field_description:myndaris_dispatch_timer.field_myndaris_dispatch_timetable__in_cart
+msgid "In the Cart"
+msgstr "En el carrito"
+
+#. module: myndaris_dispatch_timer
+#: model:ir.model.fields,field_description:myndaris_dispatch_timer.field_myndaris_dispatch_timetable__in_orders
+msgid "In the Confirmed Order"
+msgstr "En el pedido confirmado"
+
+#. module: myndaris_dispatch_timer
+#: model:ir.model.fields,field_description:myndaris_dispatch_timer.field_myndaris_dispatch_timetable__in_email
+msgid "In the Order Email"
+msgstr "En el correo del pedido"
+
+#. module: myndaris_dispatch_timer
+#: model:ir.model.fields,help:myndaris_dispatch_timer.field_myndaris_dispatch_preview__hour
+msgid "In the time zone of the warehouse."
+msgstr "En la zona horaria del almacén."
+
+#. module: myndaris_dispatch_timer
+#: model:ir.model.fields,field_description:myndaris_dispatch_timer.field_myndaris_dispatch_timetable__is_missing_holidays
+msgid "Is Missing Holidays"
+msgstr "Faltan festivos"
+
+#. module: myndaris_dispatch_timer
+#. odoo-python
+#: code:addons/myndaris_dispatch_timer/models/dispatch_timetable.py:0
+#: model_terms:ir.ui.view,arch_db:myndaris_dispatch_timer.dispatch_timetable_view_form
+msgid "It needs some preparation: order now and it ships {dispatch}."
+msgstr "Necesita unos días de preparación: haz tu pedido ahora y sale {dispatch}."
+
+#. module: myndaris_dispatch_timer
+#: model:ir.model.fields,field_description:myndaris_dispatch_timer.field_myndaris_dispatch_preview__lang
+msgid "Language"
+msgstr "Idioma"
+
+#. module: myndaris_dispatch_timer
+#: model:ir.model.fields,field_description:myndaris_dispatch_timer.field_myndaris_dispatch_holiday__date_to
+msgid "Last Day"
+msgstr "Último día"
+
+#. module: myndaris_dispatch_timer
+#: model:ir.model.fields,field_description:myndaris_dispatch_timer.field_myndaris_dispatch_day__write_uid
+#: model:ir.model.fields,field_description:myndaris_dispatch_timer.field_myndaris_dispatch_holiday__write_uid
+#: model:ir.model.fields,field_description:myndaris_dispatch_timer.field_myndaris_dispatch_preview__write_uid
+#: model:ir.model.fields,field_description:myndaris_dispatch_timer.field_myndaris_dispatch_timetable__write_uid
+#: model:ir.model.fields,field_description:myndaris_dispatch_timer.field_myndaris_dispatch_zone__write_uid
+msgid "Last Updated by"
+msgstr "Última actualización por"
+
+#. module: myndaris_dispatch_timer
+#: model:ir.model.fields,field_description:myndaris_dispatch_timer.field_myndaris_dispatch_day__write_date
+#: model:ir.model.fields,field_description:myndaris_dispatch_timer.field_myndaris_dispatch_holiday__write_date
+#: model:ir.model.fields,field_description:myndaris_dispatch_timer.field_myndaris_dispatch_preview__write_date
+#: model:ir.model.fields,field_description:myndaris_dispatch_timer.field_myndaris_dispatch_timetable__write_date
+#: model:ir.model.fields,field_description:myndaris_dispatch_timer.field_myndaris_dispatch_zone__write_date
+msgid "Last Updated on"
+msgstr "Última actualización el"
+
+#. module: myndaris_dispatch_timer
+#: model_terms:ir.ui.view,arch_db:myndaris_dispatch_timer.dispatch_timetable_view_form
+msgid ""
+"Leave a text empty to use the one in gray, which is already translated. "
+"Click on the language code to translate your own text."
+msgstr "Deja un texto vacío para usar el que está en gris, que ya está traducido. Haz clic en el código del idioma para traducir tu propio texto."
+
+#. module: myndaris_dispatch_timer
+#: model_terms:ir.ui.view,arch_db:myndaris_dispatch_timer.dispatch_schedule
+msgid "Leaves on"
+msgstr "Sale el"
+
+#. module: myndaris_dispatch_timer
+#: model:ir.model.fields.selection,name:myndaris_dispatch_timer.selection__myndaris_dispatch_timetable__display_mode__countdown
+msgid "Live countdown"
+msgstr "Cuenta atrás en directo"
+
+#. module: myndaris_dispatch_timer
+#: model_terms:ir.ui.view,arch_db:myndaris_dispatch_timer.dispatch_timetable_view_form
+msgid "Look"
+msgstr "Aspecto"
+
+#. module: myndaris_dispatch_timer
+#: model:ir.model.fields,field_description:myndaris_dispatch_timer.field_myndaris_dispatch_zone__transit_max
+msgid "Max. Days"
+msgstr "Días máx."
+
+#. module: myndaris_dispatch_timer
+#: model:ir.model.fields,field_description:myndaris_dispatch_timer.field_myndaris_dispatch_timetable__transit_max
+msgid "Max. Transit Days"
+msgstr "Días de transporte máx."
+
+#. module: myndaris_dispatch_timer
+#: model:ir.model.fields,field_description:myndaris_dispatch_timer.field_myndaris_dispatch_preview__message
+#: model_terms:ir.ui.view,arch_db:myndaris_dispatch_timer.dispatch_timetable_view_form
+msgid "Message"
+msgstr "Mensaje"
+
+#. module: myndaris_dispatch_timer
+#: model:ir.model.fields,field_description:myndaris_dispatch_timer.field_myndaris_dispatch_zone__transit_min
+msgid "Min. Days"
+msgstr "Días mín."
+
+#. module: myndaris_dispatch_timer
+#: model:ir.model.fields,field_description:myndaris_dispatch_timer.field_myndaris_dispatch_timetable__transit_min
+msgid "Min. Transit Days"
+msgstr "Días de transporte mín."
+
+#. module: myndaris_dispatch_timer
+#: model:ir.model.fields.selection,name:myndaris_dispatch_timer.selection__myndaris_dispatch_day__weekday__0
+msgid "Monday"
+msgstr "Lunes"
+
+#. module: myndaris_dispatch_timer
+#: model:ir.model.fields,field_description:myndaris_dispatch_timer.field_myndaris_dispatch_holiday__stops_delivery
+msgid "No Deliveries"
+msgstr "Sin entregas"
+
+#. module: myndaris_dispatch_timer
+#. odoo-python
+#: code:addons/myndaris_dispatch_timer/wizard/dispatch_preview.py:0
+msgid "No dispatch on this weekday"
+msgstr "Este día de la semana no hay envíos"
+
+#. module: myndaris_dispatch_timer
+#: model:ir.model.fields.selection,name:myndaris_dispatch_timer.selection__myndaris_dispatch_timetable__icon__none
+msgid "No icon"
+msgstr "Sin icono"
+
+#. module: myndaris_dispatch_timer
+#: model_terms:ir.ui.view,arch_db:myndaris_dispatch_timer.dispatch_timetable_view_search
+msgid "Not Shown"
+msgstr "Sin mostrar"
+
+#. module: myndaris_dispatch_timer
+#: model_terms:ir.ui.view,arch_db:myndaris_dispatch_timer.dispatch_preview_view_form
+msgid "Not known"
+msgstr "No se sabe"
+
+#. module: myndaris_dispatch_timer
+#: model_terms:ir.ui.view,arch_db:myndaris_dispatch_timer.dispatch_timetable_view_form
+msgid "Nothing is shown in the cases whose box is not checked."
+msgstr "En los casos sin marcar no se muestra nada."
+
+#. module: myndaris_dispatch_timer
+#. odoo-python
+#: code:addons/myndaris_dispatch_timer/wizard/dispatch_preview.py:0
+msgid "Nothing is shown in this case."
+msgstr "En este caso no se muestra nada."
+
+#. module: myndaris_dispatch_timer
+#. odoo-python
+#: code:addons/myndaris_dispatch_timer/models/dispatch_timetable.py:0
+#: model_terms:ir.ui.view,arch_db:myndaris_dispatch_timer.dispatch_timetable_view_form
+msgid "On back order: the dispatch date depends on our supplier."
+msgstr "Bajo pedido: la fecha de salida depende de nuestro proveedor."
+
+#. module: myndaris_dispatch_timer
+#: model:ir.model.fields,field_description:myndaris_dispatch_timer.field_myndaris_dispatch_timetable__on_product_page
+msgid "On the Product Page"
+msgstr "En la página del producto"
+
+#. module: myndaris_dispatch_timer
+#: model:ir.model.fields.selection,name:myndaris_dispatch_timer.selection__myndaris_dispatch_timetable__style__plain
+msgid "Only the text"
+msgstr "Solo el texto"
+
+#. module: myndaris_dispatch_timer
+#: model:ir.model.fields,field_description:myndaris_dispatch_timer.field_myndaris_dispatch_timetable__text_preparation
+msgid "Order That Needs Preparation"
+msgstr "Pedido que necesita preparación"
+
+#. module: myndaris_dispatch_timer
+#. odoo-python
+#: code:addons/myndaris_dispatch_timer/models/dispatch_timetable.py:0
+#: model_terms:ir.ui.view,arch_db:myndaris_dispatch_timer.dispatch_timetable_view_form
+msgid "Order before {cutoff} and it ships today."
+msgstr "Haz tu pedido antes de las {cutoff} y sale hoy."
+
+#. module: myndaris_dispatch_timer
+#. odoo-python
+#: code:addons/myndaris_dispatch_timer/models/dispatch_timetable.py:0
+#: model_terms:ir.ui.view,arch_db:myndaris_dispatch_timer.dispatch_timetable_view_form
+msgid "Order now and it ships {dispatch}."
+msgstr "Haz tu pedido ahora y sale {dispatch}."
+
+#. module: myndaris_dispatch_timer
+#: model:ir.model.fields,field_description:myndaris_dispatch_timer.field_myndaris_dispatch_timetable__text_pickup
+msgid "Order to Collect in the Store"
+msgstr "Pedido para recoger en la tienda"
+
+#. module: myndaris_dispatch_timer
+#: model:ir.module.module,summary:base.module_myndaris_dispatch_timer
+msgid ""
+"Order within 2 h 14 min and it ships today: shipping cut-off countdown and "
+"estimated delivery date on the product page and in the cart"
+msgstr "Tienes 2 h 14 min para que tu pedido salga hoy: cuenta atrás hasta la hora límite de envío y fecha de entrega estimada en la página del producto y en el carrito"
+
+#. module: myndaris_dispatch_timer
+#. odoo-python
+#: code:addons/myndaris_dispatch_timer/models/dispatch_timetable.py:0
+#: model_terms:ir.ui.view,arch_db:myndaris_dispatch_timer.dispatch_timetable_view_form
+msgid "Order within {countdown} and it ships today."
+msgstr "Tienes {countdown} para que tu pedido salga hoy."
+
+#. module: myndaris_dispatch_timer
+#: model:ir.model.fields,field_description:myndaris_dispatch_timer.field_myndaris_dispatch_day__delivery
+msgid "Orders Arrive"
+msgstr "Llegan pedidos"
+
+#. module: myndaris_dispatch_timer
+#: model:ir.model.fields,field_description:myndaris_dispatch_timer.field_myndaris_dispatch_day__dispatch
+msgid "Orders Leave"
+msgstr "Salen pedidos"
+
+#. module: myndaris_dispatch_timer
+#: model_terms:ir.ui.view,arch_db:myndaris_dispatch_timer.dispatch_schedule
+msgid "Orders leave until"
+msgstr "Salen los pedidos hasta"
+
+#. module: myndaris_dispatch_timer
+#: model:ir.model.fields,field_description:myndaris_dispatch_timer.field_myndaris_dispatch_timetable__zone_ids
+msgid "Other Destinations"
+msgstr "Otros destinos"
+
+#. module: myndaris_dispatch_timer
+#: model:ir.model.fields.selection,name:myndaris_dispatch_timer.selection__myndaris_dispatch_preview__shortage__out_of_stock
+msgid "Out of stock"
+msgstr "Agotado"
+
+#. module: myndaris_dispatch_timer
+#. odoo-python
+#: code:addons/myndaris_dispatch_timer/models/dispatch_timetable.py:0
+#: model_terms:ir.ui.view,arch_db:myndaris_dispatch_timer.dispatch_timetable_view_form
+msgid "Out of stock: there is no dispatch date for now."
+msgstr "Agotado: por ahora no hay fecha de salida."
+
+#. module: myndaris_dispatch_timer
+#: model:ir.model.fields.selection,name:myndaris_dispatch_timer.selection__product_category__myndaris_dt_mode__days
+#: model:ir.model.fields.selection,name:myndaris_dispatch_timer.selection__product_template__myndaris_dt_mode__days
+msgid "Own preparation days"
+msgstr "Días de preparación propios"
+
+#. module: myndaris_dispatch_timer
+#: model:ir.model.fields.selection,name:myndaris_dispatch_timer.selection__product_category__myndaris_dt_mode__text
+#: model:ir.model.fields.selection,name:myndaris_dispatch_timer.selection__product_template__myndaris_dt_mode__text
+msgid "Own text, without dates"
+msgstr "Texto propio, sin fechas"
+
+#. module: myndaris_dispatch_timer
+#: model:ir.model.fields.selection,name:myndaris_dispatch_timer.selection__myndaris_dispatch_timetable__icon__box
+msgid "Parcel"
+msgstr "Paquete"
+
+#. module: myndaris_dispatch_timer
+#: model:ir.model.fields,field_description:myndaris_dispatch_timer.field_myndaris_dispatch_timetable__position
+msgid "Position on the Product Page"
+msgstr "Posición en la página del producto"
+
+#. module: myndaris_dispatch_timer
+#: model_terms:ir.ui.view,arch_db:myndaris_dispatch_timer.dispatch_timetable_view_form
+msgid "Preparation"
+msgstr "Preparación"
+
+#. module: myndaris_dispatch_timer
+#: model:ir.model.fields,field_description:myndaris_dispatch_timer.field_product_category__myndaris_dt_days
+#: model:ir.model.fields,field_description:myndaris_dispatch_timer.field_product_product__myndaris_dt_days
+#: model:ir.model.fields,field_description:myndaris_dispatch_timer.field_product_template__myndaris_dt_days
+msgid "Preparation Days"
+msgstr "Días de preparación"
+
+#. module: myndaris_dispatch_timer
+#: model_terms:ir.ui.view,arch_db:myndaris_dispatch_timer.dispatch_timetable_view_form
+msgid "Preparation and Transport"
+msgstr "Preparación y transporte"
+
+#. module: myndaris_dispatch_timer
+#: model_terms:ir.ui.view,arch_db:myndaris_dispatch_timer.dispatch_timetable_view_form
+msgid "Preview"
+msgstr "Vista previa"
+
+#. module: myndaris_dispatch_timer
+#: model:ir.model,name:myndaris_dispatch_timer.model_product_template
+#: model:ir.model.fields,field_description:myndaris_dispatch_timer.field_myndaris_dispatch_preview__product_tmpl_id
+msgid "Product"
+msgstr "Producto"
+
+#. module: myndaris_dispatch_timer
+#: model:ir.model,name:myndaris_dispatch_timer.model_product_category
+msgid "Product Category"
+msgstr "Categoría de producto"
+
+#. module: myndaris_dispatch_timer
+#: model:ir.model.fields,field_description:myndaris_dispatch_timer.field_myndaris_dispatch_timetable__text_out_of_stock
+msgid "Product out of Stock"
+msgstr "Producto agotado"
+
+#. module: myndaris_dispatch_timer
+#: model_terms:ir.ui.view,arch_db:myndaris_dispatch_timer.dispatch_timetable_view_form
+msgid ""
+"Products that need more time have their own days, or their own text, in the "
+"product or in its category."
+msgstr "Los productos que necesitan más tiempo tienen sus propios días, o su propio texto, en el producto o en su categoría."
+
+#. module: myndaris_dispatch_timer
+#: model_terms:ir.ui.view,arch_db:myndaris_dispatch_timer.dispatch_timetable_view_form
+msgid "Products with a Dispatch Date"
+msgstr "Productos con fecha de salida"
+
+#. module: myndaris_dispatch_timer
+#: model:ir.model.fields,help:myndaris_dispatch_timer.field_myndaris_dispatch_holiday__yearly
+msgid "Repeat it every year on the same dates."
+msgstr "Repetirlo cada año en las mismas fechas."
+
+#. module: myndaris_dispatch_timer
+#: model:ir.model,name:myndaris_dispatch_timer.model_sale_order
+msgid "Sales Order"
+msgstr "Pedido de venta"
+
+#. module: myndaris_dispatch_timer
+#: model:ir.model.fields.selection,name:myndaris_dispatch_timer.selection__myndaris_dispatch_day__weekday__5
+msgid "Saturday"
+msgstr "Sábado"
+
+#. module: myndaris_dispatch_timer
+#: model:ir.model.fields,field_description:myndaris_dispatch_timer.field_myndaris_dispatch_timetable__show_backorder
+msgid "Say It for Back Orders"
+msgstr "Avisar si es bajo pedido"
+
+#. module: myndaris_dispatch_timer
+#: model:ir.model.fields,field_description:myndaris_dispatch_timer.field_myndaris_dispatch_timetable__show_undated
+msgid "Say It for Carts without a Date"
+msgstr "Avisar en carritos sin fecha"
+
+#. module: myndaris_dispatch_timer
+#: model:ir.model.fields,field_description:myndaris_dispatch_timer.field_myndaris_dispatch_timetable__show_pickup
+msgid "Say It for Orders to Collect"
+msgstr "Avisar en pedidos para recoger"
+
+#. module: myndaris_dispatch_timer
+#: model:ir.model.fields,field_description:myndaris_dispatch_timer.field_myndaris_dispatch_timetable__show_out_of_stock
+msgid "Say It for Products out of Stock"
+msgstr "Avisar en productos agotados"
+
+#. module: myndaris_dispatch_timer
+#: model:ir.model.fields,field_description:myndaris_dispatch_timer.field_myndaris_dispatch_timetable__show_service
+msgid "Say It for Services"
+msgstr "Avisar en servicios"
+
+#. module: myndaris_dispatch_timer
+#: model:ir.model.fields,field_description:myndaris_dispatch_timer.field_myndaris_dispatch_preview__schedule
+msgid "Schedule"
+msgstr "Calendario"
+
+#. module: myndaris_dispatch_timer
+#: model_terms:ir.ui.view,arch_db:myndaris_dispatch_timer.dispatch_timetable_view_form
+msgid "See what a customer would see at any day and time"
+msgstr "Mira lo que vería un cliente cualquier día y a cualquier hora"
+
+#. module: myndaris_dispatch_timer
+#: model:ir.model.fields,field_description:myndaris_dispatch_timer.field_myndaris_dispatch_zone__sequence
+msgid "Sequence"
+msgstr "Secuencia"
+
+#. module: myndaris_dispatch_timer
+#: model:ir.model.fields,field_description:myndaris_dispatch_timer.field_myndaris_dispatch_timetable__text_service
+msgid "Service or Digital Product"
+msgstr "Servicio o producto digital"
+
+#. module: myndaris_dispatch_timer
+#. odoo-python
+#: code:addons/myndaris_dispatch_timer/wizard/dispatch_preview.py:0
+msgid "Shop holiday"
+msgstr "Vacaciones de la tienda"
+
+#. module: myndaris_dispatch_timer
+#: model:ir.model.fields,field_description:myndaris_dispatch_timer.field_myndaris_dispatch_timetable__published
+msgid "Show in the Shop"
+msgstr "Mostrar en la tienda"
+
+#. module: myndaris_dispatch_timer
+#: model:ir.model.fields.selection,name:myndaris_dispatch_timer.selection__product_category__myndaris_dt_mode__none
+#: model:ir.model.fields.selection,name:myndaris_dispatch_timer.selection__product_template__myndaris_dt_mode__none
+msgid "Show nothing"
+msgstr "No mostrar nada"
+
+#. module: myndaris_dispatch_timer
+#: model_terms:ir.ui.view,arch_db:myndaris_dispatch_timer.dispatch_timetable_view_form
+msgid "Show this text"
+msgstr "Mostrar este texto"
+
+#. module: myndaris_dispatch_timer
+#: model_terms:ir.ui.view,arch_db:myndaris_dispatch_timer.dispatch_timetable_view_search
+msgid "Shown in the Shop"
+msgstr "Se muestra en la tienda"
+
+#. module: myndaris_dispatch_timer
+#: model:ir.model.fields,help:myndaris_dispatch_timer.field_product_category__myndaris_dt_text
+msgid "Shown in the shop instead of the dates."
+msgstr "Se muestra en la tienda en lugar de las fechas."
+
+#. module: myndaris_dispatch_timer
+#: model:ir.model.fields,help:myndaris_dispatch_timer.field_product_product__myndaris_dt_text
+#: model:ir.model.fields,help:myndaris_dispatch_timer.field_product_template__myndaris_dt_text
+msgid ""
+"Shown in the shop instead of the dates. For example, for a product that is "
+"made to order or that is collected in the store."
+msgstr "Se muestra en la tienda en lugar de las fechas. Por ejemplo, para un producto que se hace por encargo o que se recoge en la tienda."
+
+#. module: myndaris_dispatch_timer
+#: model:ir.model.fields.selection,name:myndaris_dispatch_timer.selection__myndaris_dispatch_preview__shortage__backorder
+msgid "Sold on back order"
+msgstr "Se vende bajo pedido"
+
+#. module: myndaris_dispatch_timer
+#. odoo-python
+#: code:addons/myndaris_dispatch_timer/models/dispatch_timetable.py:0
+#: model_terms:ir.ui.view,arch_db:myndaris_dispatch_timer.dispatch_timetable_view_form
+msgid ""
+"Some products in your cart have no dispatch date yet, so we cannot estimate "
+"when the order arrives."
+msgstr "Algunos productos de tu carrito todavía no tienen fecha de salida, así que no podemos calcular cuándo llegará el pedido."
+
+#. module: myndaris_dispatch_timer
+#: model:ir.model.fields,field_description:myndaris_dispatch_timer.field_myndaris_dispatch_preview__state_id
+msgid "State or Province"
+msgstr "Provincia"
+
+#. module: myndaris_dispatch_timer
+#: model:ir.model.fields,field_description:myndaris_dispatch_timer.field_myndaris_dispatch_zone__state_ids
+msgid "States or Provinces"
+msgstr "Provincias"
+
+#. module: myndaris_dispatch_timer
+#: model:ir.model.fields,field_description:myndaris_dispatch_timer.field_myndaris_dispatch_preview__shortage
+msgid "Stock"
+msgstr "Existencias"
+
+#. module: myndaris_dispatch_timer
+#: model:ir.model.fields,field_description:myndaris_dispatch_timer.field_myndaris_dispatch_timetable__style
+msgid "Style"
+msgstr "Estilo"
+
+#. module: myndaris_dispatch_timer
+#: model:ir.model.fields.selection,name:myndaris_dispatch_timer.selection__myndaris_dispatch_day__weekday__6
+msgid "Sunday"
+msgstr "Domingo"
+
+#. module: myndaris_dispatch_timer
+#: model_terms:ir.ui.view,arch_db:myndaris_dispatch_timer.res_config_settings_view_form
+msgid ""
+"Tell customers when their order leaves and when it arrives: cut-off times, "
+"holidays and days in transit"
+msgstr "Di a los clientes cuándo sale y cuándo llega su pedido: horas límite, festivos y días de transporte"
+
+#. module: myndaris_dispatch_timer
+#: model:ir.model.fields.selection,name:myndaris_dispatch_timer.selection__myndaris_dispatch_timetable__display_mode__time
+msgid "Text with the cut-off time"
+msgstr "Texto con la hora límite"
+
+#. module: myndaris_dispatch_timer
+#: model_terms:ir.ui.view,arch_db:myndaris_dispatch_timer.dispatch_timetable_view_form
+msgid "Texts"
+msgstr "Textos"
+
+#. module: myndaris_dispatch_timer
+#: model_terms:ir.ui.view,arch_db:myndaris_dispatch_timer.dispatch_preview_view_form
+msgid "The Next Two Weeks"
+msgstr "Las próximas dos semanas"
+
+#. module: myndaris_dispatch_timer
+#: model_terms:ir.ui.view,arch_db:myndaris_dispatch_timer.dispatch_preview_view_form
+msgid "The Shop Says"
+msgstr "La tienda dice"
+
+#. module: myndaris_dispatch_timer
+#: model:ir.model.fields,help:myndaris_dispatch_timer.field_myndaris_dispatch_day__delivery
+msgid "The carriers deliver on this day."
+msgstr "Los transportistas entregan este día."
+
+#. module: myndaris_dispatch_timer
+#: model:ir.model.fields,help:myndaris_dispatch_timer.field_myndaris_dispatch_holiday__stops_delivery
+msgid ""
+"The carriers do not deliver on these days either. Turn it off if only your "
+"business closes."
+msgstr "Los transportistas tampoco entregan en estos días. Desactívalo si solo cierra tu negocio."
+
+#. module: myndaris_dispatch_timer
+#: model:ir.model.fields,help:myndaris_dispatch_timer.field_myndaris_dispatch_zone__country_group_ids
+msgid ""
+"The country of your company is left out, because it has the general transit "
+"days. If it needs these ones, add it to the countries."
+msgstr "El país de tu empresa queda fuera, porque tiene los días de transporte generales. Si necesita estos, añádelo a los países."
+
+#. module: myndaris_dispatch_timer
+#: model:ir.model.constraint,message:myndaris_dispatch_timer.constraint_myndaris_dispatch_day_cutoff_range
+msgid "The cut-off time must be between 0:01 and 24:00."
+msgstr "La hora límite debe estar entre las 0:01 y las 24:00."
+
+#. module: myndaris_dispatch_timer
+#: model:ir.model.fields,help:myndaris_dispatch_timer.field_sale_order__myndaris_dt_dispatch_date
+msgid ""
+"The date that the online shop estimated when the order was confirmed. The "
+"customer sees it in the order: change it if the dispatch is delayed."
+msgstr "La fecha que calculó la tienda online cuando se confirmó el pedido. El cliente la ve en el pedido: cámbiala si el envío se retrasa."
+
+#. module: myndaris_dispatch_timer
+#: model:ir.model.fields,help:myndaris_dispatch_timer.field_sale_order__myndaris_dt_arrival_from
+msgid ""
+"The dates that the online shop estimated when the order was confirmed. The "
+"customer sees them in the order."
+msgstr "Las fechas que calculó la tienda online cuando se confirmó el pedido. El cliente las ve en el pedido."
+
+#. module: myndaris_dispatch_timer
+#: model:ir.model.constraint,message:myndaris_dispatch_timer.constraint_myndaris_dispatch_timetable_positive_days
+msgid "The days cannot be negative."
+msgstr "Los días no pueden ser negativos."
+
+#. module: myndaris_dispatch_timer
+#: model_terms:ir.ui.view,arch_db:myndaris_dispatch_timer.dispatch_timetable_view_form
+msgid ""
+"The days in transit above are for the country of your company. Customers of "
+"another country that is not in this list only see when the order leaves."
+msgstr "Los días de transporte de arriba son para el país de tu empresa. Los clientes de otro país que no esté en esta lista solo ven cuándo sale el pedido."
+
+#. module: myndaris_dispatch_timer
+#. odoo-python
+#: code:addons/myndaris_dispatch_timer/models/sale_order.py:0
+msgid "The estimated dispatch of %s cannot be after its estimated arrival."
+msgstr "La salida estimada de %s no puede ser posterior a su llegada estimada."
+
+#. module: myndaris_dispatch_timer
+#: model_terms:ir.ui.view,arch_db:myndaris_dispatch_timer.dispatch_timetable_view_form
+msgid ""
+"The first destination that includes the customer is used. The place comes "
+"from the delivery address or, before the customer has one, from the country "
+"of the connection."
+msgstr "Se usa el primer destino que incluya al cliente. El lugar sale de la dirección de entrega o, cuando el cliente aún no tiene ninguna, del país de la conexión."
+
+#. module: myndaris_dispatch_timer
+#. odoo-python
+#: code:addons/myndaris_dispatch_timer/models/dispatch_holiday.py:0
+msgid "The holiday \"%s\" is too long to be repeated every year."
+msgstr "El festivo «%s» es demasiado largo para repetirse cada año."
+
+#. module: myndaris_dispatch_timer
+#. odoo-python
+#: code:addons/myndaris_dispatch_timer/models/dispatch_holiday.py:0
+msgid "The last day of the holiday \"%s\" is before the first one."
+msgstr "El último día del festivo «%s» es anterior al primero."
+
+#. module: myndaris_dispatch_timer
+#: model:ir.model.fields,help:myndaris_dispatch_timer.field_myndaris_dispatch_day__cutoff
+msgid ""
+"The last time at which an order can be placed to leave on the same day."
+msgstr "La última hora a la que se puede hacer un pedido para que salga el mismo día."
+
+#. module: myndaris_dispatch_timer
+#: model:ir.model.constraint,message:myndaris_dispatch_timer.constraint_myndaris_dispatch_timetable_transit_range
+#: model:ir.model.constraint,message:myndaris_dispatch_timer.constraint_myndaris_dispatch_zone_transit_range
+msgid "The maximum number of transit days cannot be lower than the minimum."
+msgstr "El número máximo de días de transporte no puede ser menor que el mínimo."
+
+#. module: myndaris_dispatch_timer
+#: model:ir.model.constraint,message:myndaris_dispatch_timer.constraint_product_category_myndaris_dt_positive_days
+#: model:ir.model.constraint,message:myndaris_dispatch_timer.constraint_product_template_myndaris_dt_positive_days
+msgid "The preparation days cannot be negative."
+msgstr "Los días de preparación no pueden ser negativos."
+
+#. module: myndaris_dispatch_timer
+#: model:ir.model.fields.selection,name:myndaris_dispatch_timer.selection__product_template__myndaris_dt_mode__auto
+msgid "The same as its category"
+msgstr "Lo mismo que su categoría"
+
+#. module: myndaris_dispatch_timer
+#: model:ir.model.fields.selection,name:myndaris_dispatch_timer.selection__product_category__myndaris_dt_mode__auto
+msgid "The same as its parent category"
+msgstr "Lo mismo que su categoría principal"
+
+#. module: myndaris_dispatch_timer
+#: model_terms:ir.ui.view,arch_db:myndaris_dispatch_timer.dispatch_timetable_view_form
+msgid ""
+"The time zone of the warehouse is UTC. Choose the one of your city, or the "
+"cut-off times will be wrong."
+msgstr "La zona horaria del almacén es UTC. Elige la de tu ciudad o las horas límite estarán mal."
+
+#. module: myndaris_dispatch_timer
+#: model_terms:ir.ui.view,arch_db:myndaris_dispatch_timer.dispatch_timetable_view_form
+msgid ""
+"There are no holidays from today on. Add them, or the shop will promise a "
+"dispatch on days when you are closed."
+msgstr "No hay festivos a partir de hoy. Añádelos, o la tienda prometerá envíos en días en los que cierras."
+
+#. module: myndaris_dispatch_timer
+#. odoo-python
+#: code:addons/myndaris_dispatch_timer/models/dispatch_timetable.py:0
+msgid ""
+"There are no new public holidays in the working calendar of the company."
+msgstr "No hay festivos nuevos en el calendario laboral de la empresa."
+
+#. module: myndaris_dispatch_timer
+#. odoo-python
+#: code:addons/myndaris_dispatch_timer/models/dispatch_timetable.py:0
+msgid "There is already a dispatch timetable for: %s"
+msgstr "Ya hay un horario de envíos para: %s"
+
+#. module: myndaris_dispatch_timer
+#. odoo-python
+#: code:addons/myndaris_dispatch_timer/models/dispatch_timetable.py:0
+#: model_terms:ir.ui.view,arch_db:myndaris_dispatch_timer.dispatch_timetable_view_form
+msgid "There is nothing to ship: this is a service or a digital product."
+msgstr "No hay nada que enviar: es un servicio o un producto digital."
+
+#. module: myndaris_dispatch_timer
+#: model_terms:ir.ui.view,arch_db:myndaris_dispatch_timer.order_estimate
+#: model_terms:ir.ui.view,arch_db:myndaris_dispatch_timer.order_estimate_email
+msgid "These dates are an estimate, not a guaranteed delivery date."
+msgstr "Estas fechas son una estimación, no una fecha de entrega garantizada."
+
+#. module: myndaris_dispatch_timer
+#: model_terms:ir.ui.view,arch_db:myndaris_dispatch_timer.dispatch_timetable_view_form
+msgid ""
+"This option is not used, because you have written your own text for before "
+"the cut-off time. Write {countdown} or {cutoff} in it."
+msgstr "Esta opción no se usa porque has escrito tu propio texto para antes de la hora límite. Escribe en él {countdown} o {cutoff}."
+
+#. module: myndaris_dispatch_timer
+#: model:ir.model.fields.selection,name:myndaris_dispatch_timer.selection__myndaris_dispatch_day__weekday__3
+msgid "Thursday"
+msgstr "Jueves"
+
+#. module: myndaris_dispatch_timer
+#: model:ir.model.fields,field_description:myndaris_dispatch_timer.field_myndaris_dispatch_timetable__local_time
+msgid "Time There Now"
+msgstr "Hora actual allí"
+
+#. module: myndaris_dispatch_timer
+#: model:ir.model.fields,field_description:myndaris_dispatch_timer.field_myndaris_dispatch_timetable__tz
+msgid "Time Zone of the Warehouse"
+msgstr "Zona horaria del almacén"
+
+#. module: myndaris_dispatch_timer
+#: model:ir.model.fields,field_description:myndaris_dispatch_timer.field_myndaris_dispatch_preview__hour
+msgid "Time of the Visit"
+msgstr "Hora de la visita"
+
+#. module: myndaris_dispatch_timer
+#: model:ir.model.fields,field_description:myndaris_dispatch_timer.field_myndaris_dispatch_day__timetable_id
+#: model:ir.model.fields,field_description:myndaris_dispatch_timer.field_myndaris_dispatch_holiday__timetable_id
+#: model:ir.model.fields,field_description:myndaris_dispatch_timer.field_myndaris_dispatch_preview__timetable_id
+#: model:ir.model.fields,field_description:myndaris_dispatch_timer.field_myndaris_dispatch_zone__timetable_id
+msgid "Timetable"
+msgstr "Horario"
+
+#. module: myndaris_dispatch_timer
+#: model:ir.model.fields,help:myndaris_dispatch_timer.field_myndaris_dispatch_preview__product_tmpl_id
+msgid ""
+"To use its preparation days or its text. If it is empty, a product without "
+"special days."
+msgstr "Para usar sus días de preparación o su texto. Si está vacío, un producto sin días especiales."
+
+#. module: myndaris_dispatch_timer
+#. odoo-python
+#: code:addons/myndaris_dispatch_timer/models/dispatch_timetable.py:0
+#: model_terms:ir.ui.view,arch_db:myndaris_dispatch_timer.dispatch_timetable_view_form
+msgid "Today is a holiday for us. Order now and it ships {dispatch}."
+msgstr "Hoy es festivo para nosotros. Haz tu pedido ahora y sale {dispatch}."
+
+#. module: myndaris_dispatch_timer
+#: model:ir.model,name:myndaris_dispatch_timer.model_myndaris_dispatch_zone
+msgid "Transit Days of a Destination"
+msgstr "Días de transporte de un destino"
+
+#. module: myndaris_dispatch_timer
+#: model_terms:ir.ui.view,arch_db:myndaris_dispatch_timer.dispatch_timetable_view_form
+msgid "Transport"
+msgstr "Transporte"
+
+#. module: myndaris_dispatch_timer
+#: model:ir.model.fields.selection,name:myndaris_dispatch_timer.selection__myndaris_dispatch_timetable__icon__truck
+msgid "Truck"
+msgstr "Camión"
+
+#. module: myndaris_dispatch_timer
+#: model:ir.model.fields.selection,name:myndaris_dispatch_timer.selection__myndaris_dispatch_timetable__date_style__short
+msgid "Tue, Jan 5"
+msgstr "mar, 5 ene"
+
+#. module: myndaris_dispatch_timer
+#: model:ir.model.fields.selection,name:myndaris_dispatch_timer.selection__myndaris_dispatch_day__weekday__1
+msgid "Tuesday"
+msgstr "Martes"
+
+#. module: myndaris_dispatch_timer
+#: model:ir.model.fields.selection,name:myndaris_dispatch_timer.selection__myndaris_dispatch_timetable__date_style__long
+msgid "Tuesday, January 5"
+msgstr "martes, 5 de enero"
+
+#. module: myndaris_dispatch_timer
+#: model:ir.model.fields,field_description:myndaris_dispatch_timer.field_myndaris_dispatch_timetable__use_delivery_methods
+msgid "Use the Dates of the Delivery Methods"
+msgstr "Usar las fechas de los métodos de entrega"
+
+#. module: myndaris_dispatch_timer
+#: model:ir.model.fields,field_description:myndaris_dispatch_timer.field_myndaris_dispatch_timetable__use_customer_lead
+msgid "Use the Delivery Time of the Product"
+msgstr "Usar el plazo de entrega del producto"
+
+#. module: myndaris_dispatch_timer
+#: model_terms:ir.ui.view,arch_db:myndaris_dispatch_timer.dispatch_timetable_view_list
+msgid "Used in"
+msgstr "Se usa en"
+
+#. module: myndaris_dispatch_timer
+#. odoo-python
+#: code:addons/myndaris_dispatch_timer/models/dispatch_timetable.py:0
+#: model_terms:ir.ui.view,arch_db:myndaris_dispatch_timer.dispatch_timetable_view_form
+msgid "We do not ship today. Order now and it ships {dispatch}."
+msgstr "Hoy no hacemos envíos. Haz tu pedido ahora y sale {dispatch}."
+
+#. module: myndaris_dispatch_timer
+#: model_terms:ir.ui.view,arch_db:myndaris_dispatch_timer.confirmation
+msgid ""
+"We will estimate the dispatch and arrival dates when we receive your "
+"payment."
+msgstr "Calcularemos las fechas de salida y de llegada cuando recibamos tu pago."
+
+#. module: myndaris_dispatch_timer
+#: model:ir.model,name:myndaris_dispatch_timer.model_website
+#: model:ir.model.fields,field_description:myndaris_dispatch_timer.field_myndaris_dispatch_timetable__website_id
+msgid "Website"
+msgstr "Sitio web"
+
+#. module: myndaris_dispatch_timer
+#: model:ir.model.fields.selection,name:myndaris_dispatch_timer.selection__myndaris_dispatch_day__weekday__2
+msgid "Wednesday"
+msgstr "Miércoles"
+
+#. module: myndaris_dispatch_timer
+#. odoo-python
+#: code:addons/myndaris_dispatch_timer/models/dispatch_timetable.py:0
+#: model_terms:ir.ui.view,arch_db:myndaris_dispatch_timer.dispatch_preview_view_form
+msgid "What a Customer Would See"
+msgstr "Lo que vería un cliente"
+
+#. module: myndaris_dispatch_timer
+#: model:ir.model.fields,help:myndaris_dispatch_timer.field_product_category__myndaris_dt_mode
+msgid ""
+"What the shop says about the dispatch of these products. Without a parent "
+"category, it is what the dispatch timetable says. With \"Show nothing\", the"
+" carts with one of these products do not show any date either."
+msgstr "Lo que dice la tienda sobre el envío de estos productos. Sin categoría principal, es lo que diga el horario de envíos. Con «No mostrar nada», los carritos con alguno de estos productos tampoco muestran ninguna fecha."
+
+#. module: myndaris_dispatch_timer
+#: model:ir.model.fields,help:myndaris_dispatch_timer.field_product_product__myndaris_dt_mode
+#: model:ir.model.fields,help:myndaris_dispatch_timer.field_product_template__myndaris_dt_mode
+msgid ""
+"What the shop says about the dispatch of this product. If its category does "
+"not say anything either, it is what the dispatch timetable says. With \"Show"
+" nothing\", the carts with this product do not show any date either."
+msgstr "Lo que dice la tienda sobre el envío de este producto. Si su categoría tampoco dice nada, es lo que diga el horario de envíos. Con «No mostrar nada», los carritos con este producto tampoco muestran ninguna fecha."
+
+#. module: myndaris_dispatch_timer
+#: model_terms:ir.ui.view,arch_db:myndaris_dispatch_timer.dispatch_timetable_view_form
+msgid "Where It Is Shown"
+msgstr "Dónde se muestra"
+
+#. module: myndaris_dispatch_timer
+#: model_terms:ir.ui.view,arch_db:myndaris_dispatch_timer.dispatch_timetable_view_form
+msgid "Without a Dispatch Date"
+msgstr "Sin fecha de salida"
+
+#. module: myndaris_dispatch_timer
+#: model_terms:ir.ui.view,arch_db:myndaris_dispatch_timer.dispatch_schedule
+msgid "Without a date"
+msgstr "Sin fecha"
+
+#. module: myndaris_dispatch_timer
+#: model_terms:ir.actions.act_window,help:myndaris_dispatch_timer.dispatch_timetable_action
+msgid ""
+"Write until what time the orders of each day leave, your holidays and how "
+"long the transport takes. The shop tells the customers when their order "
+"leaves and when it arrives."
+msgstr "Escribe hasta qué hora salen los pedidos de cada día, tus festivos y cuánto tarda el transporte. La tienda dice a los clientes cuándo sale y cuándo llega su pedido."
+
+#. module: myndaris_dispatch_timer
+#: model_terms:ir.ui.view,arch_db:myndaris_dispatch_timer.dispatch_timetable_view_form
+msgid ""
+"You can use {countdown}, {cutoff}, {dispatch}, {arrival}, {days}, {holiday} "
+"and {country}: they are replaced with their values."
+msgstr "Puedes usar {countdown}, {cutoff}, {dispatch}, {arrival}, {days}, {holiday} y {country}: se cambian por la cuenta atrás, la hora límite, el día de salida, la llegada, los días de preparación, el festivo y el país."
+
+#. module: myndaris_dispatch_timer
+#. odoo-python
+#: code:addons/myndaris_dispatch_timer/models/dispatch_timetable.py:0
+#: model_terms:ir.ui.view,arch_db:myndaris_dispatch_timer.dispatch_timetable_view_form
+msgid "You will collect this order in the store."
+msgstr "Recogerás este pedido en la tienda."
+
+#. module: myndaris_dispatch_timer
+#. odoo-python
+#: code:addons/myndaris_dispatch_timer/models/dispatch_timetable.py:0
+msgid "d"
+msgstr "d"
+
+#. module: myndaris_dispatch_timer
+#: model_terms:ir.ui.view,arch_db:myndaris_dispatch_timer.dispatch_timetable_view_form
+msgid "days"
+msgstr "días"
+
+#. module: myndaris_dispatch_timer
+#: model_terms:ir.ui.view,arch_db:myndaris_dispatch_timer.dispatch_timetable_view_form
+msgid "dispatch days"
+msgstr "días de envío"
+
+#. module: myndaris_dispatch_timer
+#: model_terms:ir.ui.view,arch_db:myndaris_dispatch_timer.dispatch_timetable_view_form
+msgid "e.g. Christmas Day"
+msgstr "p. ej. Navidad"
+
+#. module: myndaris_dispatch_timer
+#: model_terms:ir.ui.view,arch_db:myndaris_dispatch_timer.product_template_form_view
+msgid "e.g. Collect it in our store"
+msgstr "p. ej. Recógelo en nuestra tienda"
+
+#. module: myndaris_dispatch_timer
+#: model_terms:ir.ui.view,arch_db:myndaris_dispatch_timer.dispatch_timetable_view_form
+msgid "e.g. Islands"
+msgstr "p. ej. Islas"
+
+#. module: myndaris_dispatch_timer
+#: model_terms:ir.ui.view,arch_db:myndaris_dispatch_timer.product_category_form_view
+msgid "e.g. Made to order for you"
+msgstr "p. ej. Hecho por encargo para ti"
+
+#. module: myndaris_dispatch_timer
+#: model_terms:ir.ui.view,arch_db:myndaris_dispatch_timer.res_config_settings_view_form
+msgid "eCommerce - Dispatch Countdown"
+msgstr "Comercio electrónico - Cuenta atrás de envíos"
+
+#. module: myndaris_dispatch_timer
+#: model_terms:ir.ui.view,arch_db:myndaris_dispatch_timer.dispatch_timetable_view_form
+msgid "from"
+msgstr "de"
+
+#. module: myndaris_dispatch_timer
+#. odoo-python
+#: code:addons/myndaris_dispatch_timer/models/dispatch_timetable.py:0
+msgid "h"
+msgstr "h"
+
+#. module: myndaris_dispatch_timer
+#. odoo-python
+#: code:addons/myndaris_dispatch_timer/models/dispatch_timetable.py:0
+msgid "min"
+msgstr "min"
+
+#. module: myndaris_dispatch_timer
+#. odoo-python
+#: code:addons/myndaris_dispatch_timer/models/dispatch_timetable.py:0
+msgid "on %s"
+msgstr "el %s"
+
+#. module: myndaris_dispatch_timer
+#. odoo-python
+#: code:addons/myndaris_dispatch_timer/models/dispatch_timetable.py:0
+msgid "s"
+msgstr "s"
+
+#. module: myndaris_dispatch_timer
+#: model_terms:ir.ui.view,arch_db:myndaris_dispatch_timer.dispatch_timetable_view_form
+msgid "to"
+msgstr "a"
+
+#. module: myndaris_dispatch_timer
+#. odoo-python
+#: code:addons/myndaris_dispatch_timer/models/dispatch_timetable.py:0
+msgid "today"
+msgstr "hoy"
+
+#. module: myndaris_dispatch_timer
+#. odoo-python
+#: code:addons/myndaris_dispatch_timer/models/dispatch_timetable.py:0
+msgid "tomorrow"
+msgstr "mañana"

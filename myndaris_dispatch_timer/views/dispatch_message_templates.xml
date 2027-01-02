@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- The message of the shop, also used by the preview of the backend. -->
+    <template id="dispatch_message" name="Dispatch Message">
+        <div t-attf-class="o_myndaris_dt o_myndaris_dt_{{timetable.style}}" t-att="attributes">
+            <t t-set="icons" t-value="{'truck': 'local_shipping', 'clock': 'schedule', 'box': 'inventory_2', 'calendar': 'calendar_today'}"/>
+            <i t-if="timetable.icon != 'none'" class="o_myndaris_dt_icon oi oi-fw" t-att-data-icon="icons[timetable.icon]" aria-hidden="true"/>
+            <div>
+                <div t-out="message"/>
+                <div t-if="arrival" class="o_myndaris_dt_arrival" t-out="arrival"/>
+            </div>
+        </div>
+    </template>
+
+    <template id="dispatch_schedule" name="Dispatch Schedule">
+        <div class="table-responsive">
+            <table class="table table-sm align-middle mb-0">
+                <thead>
+                    <tr>
+                        <th>Day</th>
+                        <th>Orders leave until</th>
+                        <th>An order placed just before</th>
+                        <th>Arrives</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr t-foreach="rows" t-as="row" t-att-class="None if row['is_open'] else 'text-muted'">
+                        <td class="text-nowrap" t-out="row['day']"/>
+                        <t t-if="row['is_open']">
+                            <td class="text-nowrap"><strong t-out="row['cutoff']"/></td>
+                            <td class="text-nowrap">
+                                <t t-if="row.get('dispatch')">Leaves on <t t-out="row['dispatch']"/></t>
+                                <t t-else="">Without a date</t>
+                            </td>
+                            <td class="text-nowrap" t-out="row.get('arrival') or '–'"/>
+                        </t>
+                        <td t-else="" colspan="3">
+                            <i class="oi me-1" data-icon="block" aria-hidden="true"/> <t t-out="row['reason']"/>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </template>
+
+</odoo>

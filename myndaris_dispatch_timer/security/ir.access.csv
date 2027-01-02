@@ -1,0 +1,15 @@
+id,name,model_id,group_id/id,operation,domain
+access_dispatch_timetable_designer,myndaris.dispatch.timetable designer,myndaris.dispatch.timetable,website.group_website_designer,crud,
+access_dispatch_timetable_sale_manager,myndaris.dispatch.timetable sale manager,myndaris.dispatch.timetable,sales_team.group_sale_manager,crud,
+rule_dispatch_timetable_company,myndaris.dispatch.timetable multi-company,myndaris.dispatch.timetable,,crud,"[('company_id', 'in', company_ids)]"
+access_dispatch_day_designer,myndaris.dispatch.day designer,myndaris.dispatch.day,website.group_website_designer,crud,
+access_dispatch_day_sale_manager,myndaris.dispatch.day sale manager,myndaris.dispatch.day,sales_team.group_sale_manager,crud,
+rule_dispatch_day_company,myndaris.dispatch.day multi-company,myndaris.dispatch.day,,crud,"[('timetable_id.company_id', 'in', company_ids)]"
+access_dispatch_holiday_designer,myndaris.dispatch.holiday designer,myndaris.dispatch.holiday,website.group_website_designer,crud,
+access_dispatch_holiday_sale_manager,myndaris.dispatch.holiday sale manager,myndaris.dispatch.holiday,sales_team.group_sale_manager,crud,
+rule_dispatch_holiday_company,myndaris.dispatch.holiday multi-company,myndaris.dispatch.holiday,,crud,"[('timetable_id.company_id', 'in', company_ids)]"
+access_dispatch_zone_designer,myndaris.dispatch.zone designer,myndaris.dispatch.zone,website.group_website_designer,crud,
+access_dispatch_zone_sale_manager,myndaris.dispatch.zone sale manager,myndaris.dispatch.zone,sales_team.group_sale_manager,crud,
+rule_dispatch_zone_company,myndaris.dispatch.zone multi-company,myndaris.dispatch.zone,,crud,"[('timetable_id.company_id', 'in', company_ids)]"
+access_dispatch_preview_designer,myndaris.dispatch.preview designer,myndaris.dispatch.preview,website.group_website_designer,crud,
+access_dispatch_preview_sale_manager,myndaris.dispatch.preview sale manager,myndaris.dispatch.preview,sales_team.group_sale_manager,crud,

@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="stock_backorder_confirmation_view_form" model="ir.ui.view">
+        <field name="name">stock.backorder.confirmation.form.backorder.rescue</field>
+        <field name="model">stock.backorder.confirmation</field>
+        <field name="inherit_id" ref="stock.view_backorder_confirmation"/>
+        <field name="arch" type="xml">
+            <field name="pick_ids" position="before">
+                <field name="backorder_rescue_hide" invisible="1"/>
+                <div class="alert alert-info" role="status" invisible="not backorder_rescue_hide or show_transfers">
+                    The remaining quantities cannot be cancelled in this type of operation. If they will never be moved,
+                    create the backorder and cancel it afterwards.
+                </div>
+                <div class="alert alert-info" role="status" invisible="not backorder_rescue_hide or not show_transfers">
+                    Some of these transfers must always keep a backorder, because of their type of operation.
+                </div>
+            </field>
+            <xpath expr="//p[hasclass('text-muted')]" position="attributes">
+                <attribute name="invisible">backorder_rescue_hide and not show_transfers</attribute>
+            </xpath>
+            <button name="process_cancel_backorder" position="attributes">
+                <attribute name="invisible" add="backorder_rescue_hide" separator=" or "/>
+            </button>
+        </field>
+    </record>
+
+    <record id="stock_backorder_confirmation_view_form_reason" model="ir.ui.view">
+        <field name="name">stock.backorder.confirmation.form.reason</field>
+        <field name="model">stock.backorder.confirmation</field>
+        <field name="priority">99</field>
+        <field name="arch" type="xml">
+            <form string="Cancel the Remaining Quantities?">
+                <div class="alert alert-warning" role="alert">
+                    <strong>These quantities will be cancelled. No transfer will be left for them:</strong>
+                    <field name="backorder_rescue_cut" readonly="1" class="mb-0"/>
+                </div>
+                <field name="show_transfers" invisible="1"/>
+                <group>
+                    <field name="backorder_rescue_reason" required="1" default_focus="1"
+                           placeholder="e.g. The supplier no longer makes this product"/>
+                </group>
+                <footer>
+                    <button name="action_backorder_rescue_confirm" type="object" string="Cancel the Rest"
+                            class="btn-danger" data-hotkey="w"/>
+                    <button name="process" type="object" string="Create Backorder" class="btn-secondary"
+                            invisible="show_transfers" data-hotkey="q"/>
+                    <button special="cancel" string="Discard" class="btn-secondary" data-hotkey="x"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

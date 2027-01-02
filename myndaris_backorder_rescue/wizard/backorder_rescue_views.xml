@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="myndaris_backorder_rescue_view_form" model="ir.ui.view">
+        <field name="name">myndaris.backorder.rescue.form</field>
+        <field name="model">myndaris.backorder.rescue</field>
+        <field name="arch" type="xml">
+            <form string="Recover What Is Missing">
+                <sheet>
+                    <p>
+                        These quantities were cancelled when the transfer was validated. Check how much you still
+                        expect and create a new transfer for it, linked to this one and to its order. Write 0 in the
+                        products that will never be moved.
+                    </p>
+                    <group>
+                        <group>
+                            <field name="picking_id"/>
+                            <field name="partner_id" string="Contact" invisible="not partner_id"/>
+                            <field name="reason" invisible="not reason"/>
+                        </group>
+                        <group>
+                            <field name="origin" invisible="not origin"/>
+                            <field name="scheduled_date"/>
+                        </group>
+                    </group>
+                    <field name="line_ids" nolabel="1" mode="list,kanban">
+                        <list create="0" delete="0" editable="bottom" decoration-muted="missing_qty == 0">
+                            <field name="move_id" column_invisible="1"/>
+                            <field name="product_id" force_save="1"/>
+                            <field name="demand_qty"/>
+                            <field name="done_qty"/>
+                            <field name="recovered_qty" optional="hide"/>
+                            <field name="missing_qty" decoration-danger="missing_qty &gt; 0"/>
+                            <field name="quantity" decoration-bf="1" readonly="missing_qty == 0"/>
+                            <field name="uom_id" groups="uom.group_uom"/>
+                            <field name="note" string="Remarks" column_invisible="not parent.has_notes"/>
+                        </list>
+                        <kanban create="0" delete="0">
+                            <field name="missing_qty"/>
+                            <templates>
+                                <t t-name="card">
+                                    <div class="d-flex justify-content-between gap-2">
+                                        <field name="product_id" class="fw-bold"/>
+                                        <span class="text-nowrap">To Recover: <field name="quantity" class="fw-bold"/></span>
+                                    </div>
+                                    <div class="d-flex flex-wrap text-muted column-gap-3">
+                                        <span>Planned: <field name="demand_qty"/></span>
+                                        <span>Done: <field name="done_qty"/></span>
+                                        <span>Missing: <field name="missing_qty"/></span>
+                                    </div>
+                                    <field name="note"/>
+                                </t>
+                            </templates>
+                        </kanban>
+                        <form string="Recover What Is Missing">
+                            <group>
+                                <field name="product_id"/>
+                                <field name="demand_qty"/>
+                                <field name="done_qty"/>
+                                <field name="recovered_qty"/>
+                                <field name="missing_qty"/>
+                                <label for="quantity"/>
+                                <div class="o_row">
+                                    <field name="quantity" class="oe_inline" readonly="missing_qty == 0"/>
+                                    <field name="uom_id" class="ms-1" groups="uom.group_uom"/>
+                                </div>
+                                <field name="note" string="Remarks" invisible="not note"/>
+                            </group>
+                        </form>
+                    </field>
+                    <field name="has_notes" invisible="1"/>
+                    <p class="text-muted" invisible="not has_lots">
+                        Lots and serial numbers are chosen again in the new transfer.
+                    </p>
+                </sheet>
+                <footer>
+                    <button name="action_recover" type="object" string="Create Transfer" class="btn-primary" data-hotkey="q"/>
+                    <button name="action_mark_final" type="object" string="Mark as Final" class="btn-secondary"
+                            title="The rest will never be moved: take this transfer out of the list" data-hotkey="w"/>
+                    <button special="cancel" string="Discard" class="btn-secondary" data-hotkey="x"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

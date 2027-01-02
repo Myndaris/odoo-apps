@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates>
+
+    <t t-name="myndaris_business_card.BusinessCardPreview">
+        <div class="o_myndaris_card_preview">
+            <iframe t-if="this.url" t-att-src="this.url" title="Preview of the card"/>
+            <div t-else="" class="o_myndaris_card_preview_empty d-flex align-items-center justify-content-center p-4 text-center text-muted">
+                Save the card to see here how it looks on a phone.
+            </div>
+        </div>
+    </t>
+
+</templates>

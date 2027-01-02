@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <template id="mail_layout" name="Data Check: Email Layout">
+<html t-att-lang="(lang or '').replace('_', '-')">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+</head>
+<body style="margin: 0; padding: 0; background-color: #F1F1F1;">
+<table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" style="background-color: #F1F1F1; font-family: Verdana, Arial, sans-serif; color: #333333;">
+<tr><td align="center" style="padding: 16px 8px;">
+<table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" style="max-width: 590px; background-color: #FFFFFF;">
+    <tr>
+        <td style="padding: 24px 24px 16px 24px; border-bottom: 1px solid #DDDDDD;">
+            <img t-if="not company.uses_default_logo" t-att-src="'/logo.png?company=%s' % company.id" t-att-alt="company.name" style="height: 48px; margin: 0; padding: 0;"/>
+            <span t-else="" t-out="company.name" style="font-size: 20px; font-weight: bold;"/>
+        </td>
+    </tr>
+    <tr>
+        <td style="padding: 24px;"><t t-out="message.body"/></td>
+    </tr>
+    <tr>
+        <td style="padding: 16px 24px 24px 24px; border-top: 1px solid #DDDDDD; font-size: 11px; line-height: 17px; color: #666666;">
+            <b t-out="company.name"/>
+            <t t-set="company_address" t-value="', '.join(filter(None, [company.street, ' '.join(filter(None, [company.zip, company.city]))]))"/>
+            <t t-if="company_address"><br/><t t-out="company_address"/></t>
+            <t t-if="company.phone or company.email"><br/><t t-out="' | '.join(filter(None, [company.phone, company.email]))"/></t>
+            <br/>You receive this email because we have your contact details as a customer or supplier. It is not advertising.
+        </td>
+    </tr>
+</table>
+</td></tr>
+</table>
+</body>
+</html>
+    </template>
+
+</odoo>

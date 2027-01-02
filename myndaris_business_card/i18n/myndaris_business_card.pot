@@ -1,0 +1,1433 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* myndaris_business_card
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0-20261223\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2027-01-01 13:37+0000\n"
+"PO-Revision-Date: 2027-01-01 13:37+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: myndaris_business_card
+#: model:ir.module.module,description:base.module_myndaris_business_card
+msgid ""
+"\n"
+"A public page for each person of the team, at /card/their-name, with photo, job, buttons to call, write and\n"
+"open the map, social profiles and a button that saves the contact in the phone. Four designs with the colors\n"
+"of the company, QR codes in PNG and SVG, and PDF sheets with name badges and paper business cards. Cards are\n"
+"hidden from search engines by default and are switched off when somebody leaves the company.\n"
+msgstr ""
+
+#. module: myndaris_business_card
+#. odoo-python
+#: code:addons/myndaris_business_card/models/business_card.py:0
+msgid ""
+"\"%s\" is not a phone number. Write only one number in each field, for "
+"example +34 600 000 000."
+msgstr ""
+
+#. module: myndaris_business_card
+#. odoo-python
+#: code:addons/myndaris_business_card/models/business_card.py:0
+msgid "\"%s\" is not a web address. Write it like this: https://www.example.com"
+msgstr ""
+
+#. module: myndaris_business_card
+#. odoo-python
+#: code:addons/myndaris_business_card/models/business_card.py:0
+msgid ""
+"\"%s\" is not an email address. Write only the address, for example "
+"ana@example.com."
+msgstr ""
+
+#. module: myndaris_business_card
+#. odoo-python
+#: code:addons/myndaris_business_card/models/business_card_link.py:0
+msgid ""
+"\"%s\" is not valid. Write the user name of a social profile or a web "
+"address, for example https://www.example.com"
+msgstr ""
+
+#. module: myndaris_business_card
+#. odoo-python
+#: code:addons/myndaris_business_card/models/business_card.py:0
+msgid "%s (copy)"
+msgstr ""
+
+#. module: myndaris_business_card
+#: model:ir.actions.report,print_report_name:myndaris_business_card.action_report_paper_cards
+msgid "'Business cards'"
+msgstr ""
+
+#. module: myndaris_business_card
+#: model:ir.actions.report,print_report_name:myndaris_business_card.action_report_badges
+msgid "'Name badges'"
+msgstr ""
+
+#. module: myndaris_business_card
+#: model_terms:ir.ui.view,arch_db:myndaris_business_card.business_card_view_form
+msgid ""
+".\n"
+"                            To keep them, publish it again before that day."
+msgstr ""
+
+#. module: myndaris_business_card
+#: model_terms:ir.ui.view,arch_db:myndaris_business_card.business_card_off
+msgid "<small>Your new contact</small>"
+msgstr ""
+
+#. module: myndaris_business_card
+#: model_terms:ir.ui.view,arch_db:myndaris_business_card.business_card_view_form
+msgid "<span class=\"text-muted text-nowrap\">/card/</span>"
+msgstr ""
+
+#. module: myndaris_business_card
+#: model_terms:ir.ui.view,arch_db:myndaris_business_card.business_card_content
+msgid "<span hidden=\"hidden\">The address of the card has been copied.</span>"
+msgstr ""
+
+#. module: myndaris_business_card
+#: model_terms:ir.ui.view,arch_db:myndaris_business_card.business_card_content
+msgid "<span>QR code</span>"
+msgstr ""
+
+#. module: myndaris_business_card
+#: model_terms:ir.ui.view,arch_db:myndaris_business_card.business_card_content
+msgid "<span>Save contact</span>"
+msgstr ""
+
+#. module: myndaris_business_card
+#: model_terms:ir.ui.view,arch_db:myndaris_business_card.business_card_content
+msgid "<span>Share</span>"
+msgstr ""
+
+#. module: myndaris_business_card
+#: model_terms:ir.ui.view,arch_db:myndaris_business_card.business_card_view_form
+msgid "@example or https://www.example.com/meeting"
+msgstr ""
+
+#. module: myndaris_business_card
+#: model_terms:ir.actions.act_window,help:myndaris_business_card.business_card_action
+msgid ""
+"A business card is a page with the photo, job, phones and social profiles of one person, with its own QR code.\n"
+"                Whoever opens it can save the contact with one tap."
+msgstr ""
+
+#. module: myndaris_business_card
+#. odoo-python
+#: code:addons/myndaris_business_card/models/business_card.py:0
+msgid "Address"
+msgstr ""
+
+#. module: myndaris_business_card
+#: model:ir.model.fields,field_description:myndaris_business_card.field_myndaris_business_card__slug
+msgid "Address of the Card"
+msgstr ""
+
+#. module: myndaris_business_card
+#: model:ir.model.fields,help:myndaris_business_card.field_myndaris_business_card__show_whatsapp
+msgid ""
+"Adds a WhatsApp button for the mobile number. The number needs its country "
+"code."
+msgstr ""
+
+#. module: myndaris_business_card
+#: model:ir.model.fields.selection,name:myndaris_business_card.selection__myndaris_business_card_link__network__bluesky
+msgid "Bluesky"
+msgstr ""
+
+#. module: myndaris_business_card
+#: model:ir.model.fields.selection,name:myndaris_business_card.selection__myndaris_business_card_link__network__calendar
+msgid "Book a meeting"
+msgstr ""
+
+#. module: myndaris_business_card
+#: model_terms:ir.ui.view,arch_db:myndaris_business_card.business_card_view_form
+msgid "Business Card"
+msgstr ""
+
+#. module: myndaris_business_card
+#: model:ir.actions.act_window,name:myndaris_business_card.business_card_action
+#: model:ir.ui.menu,name:myndaris_business_card.business_card_menu_root
+#: model:res.groups.privilege,name:myndaris_business_card.privilege_card
+#: model_terms:ir.ui.view,arch_db:myndaris_business_card.business_card_view_search
+#: model_terms:ir.ui.view,arch_db:myndaris_business_card.res_config_settings_view_form
+msgid "Business Cards"
+msgstr ""
+
+#. module: myndaris_business_card
+#: model:ir.actions.server,name:myndaris_business_card.ir_cron_business_card_daily_ir_actions_server
+msgid ""
+"Business Cards: switch off those of people who have left and delete old "
+"details"
+msgstr ""
+
+#. module: myndaris_business_card
+#. odoo-python
+#: code:addons/myndaris_business_card/models/business_card.py:0
+msgid "Business card"
+msgstr ""
+
+#. module: myndaris_business_card
+#: model:ir.model.fields,field_description:myndaris_business_card.field_myndaris_business_card__color_accent
+msgid "Button Color"
+msgstr ""
+
+#. module: myndaris_business_card
+#: model:ir.model.fields,field_description:myndaris_business_card.field_res_config_settings__myndaris_card_color_accent
+#: model:ir.model.fields,field_description:myndaris_business_card.field_website__myndaris_card_color_accent
+msgid "Button Color of the Business Cards"
+msgstr ""
+
+#. module: myndaris_business_card
+#. odoo-python
+#: code:addons/myndaris_business_card/models/business_card.py:0
+msgid "Call"
+msgstr ""
+
+#. module: myndaris_business_card
+#: model:ir.model.fields,field_description:myndaris_business_card.field_myndaris_business_card__can_edit
+msgid "Can Edit"
+msgstr ""
+
+#. module: myndaris_business_card
+#: model_terms:ir.ui.view,arch_db:myndaris_business_card.business_card_create_view_form
+msgid "Cancel"
+msgstr ""
+
+#. module: myndaris_business_card
+#: model:ir.model.fields,field_description:myndaris_business_card.field_myndaris_business_card_link__card_id
+#: model:ir.model.fields,field_description:myndaris_business_card.field_myndaris_business_card_stat__card_id
+#: model_terms:ir.ui.view,arch_db:myndaris_business_card.business_card_stat_view_search
+msgid "Card"
+msgstr ""
+
+#. module: myndaris_business_card
+#: model:ir.ui.menu,name:myndaris_business_card.business_card_menu_cards
+msgid "Cards"
+msgstr ""
+
+#. module: myndaris_business_card
+#: model_terms:ir.ui.view,arch_db:myndaris_business_card.res_config_settings_view_form
+msgid "Cards That Are Switched Off"
+msgstr ""
+
+#. module: myndaris_business_card
+#. odoo-python
+#: code:addons/myndaris_business_card/wizard/business_card_create.py:0
+msgid "Choose at least one person who does not have a business card yet."
+msgstr ""
+
+#. module: myndaris_business_card
+#: model_terms:ir.ui.view,arch_db:myndaris_business_card.res_config_settings_view_form
+msgid "Choose the Colors"
+msgstr ""
+
+#. module: myndaris_business_card
+#: model:ir.model.fields,field_description:myndaris_business_card.field_res_config_settings__myndaris_card_own_colors
+#: model:ir.model.fields,field_description:myndaris_business_card.field_website__myndaris_card_own_colors
+msgid "Choose the Colors of the Business Cards"
+msgstr ""
+
+#. module: myndaris_business_card
+#: model_terms:ir.ui.view,arch_db:myndaris_business_card.business_card_create_view_form
+msgid "Choose the people…"
+msgstr ""
+
+#. module: myndaris_business_card
+#: model_terms:ir.ui.view,arch_db:myndaris_business_card.business_card_content
+msgid "Close"
+msgstr ""
+
+#. module: myndaris_business_card
+#: model_terms:ir.ui.view,arch_db:myndaris_business_card.res_config_settings_view_form
+msgid "Color of the button"
+msgstr ""
+
+#. module: myndaris_business_card
+#. odoo-python
+#: code:addons/myndaris_business_card/models/business_card.py:0
+#: code:addons/myndaris_business_card/models/website.py:0
+msgid "Colors must have the format #RRGGBB, for example #1F4E79."
+msgstr ""
+
+#. module: myndaris_business_card
+#: model:ir.model.fields,field_description:myndaris_business_card.field_myndaris_business_card__company_id
+#: model:ir.model.fields,field_description:myndaris_business_card.field_myndaris_business_card_create__company_id
+#: model_terms:ir.ui.view,arch_db:myndaris_business_card.business_card_view_form
+#: model_terms:ir.ui.view,arch_db:myndaris_business_card.business_card_view_search
+msgid "Company"
+msgstr ""
+
+#. module: myndaris_business_card
+#: model:ir.model.fields,field_description:myndaris_business_card.field_myndaris_business_card__company_name
+#: model_terms:ir.ui.view,arch_db:myndaris_business_card.business_card_view_search
+msgid "Company on the Card"
+msgstr ""
+
+#. module: myndaris_business_card
+#: model:ir.model,name:myndaris_business_card.model_res_config_settings
+msgid "Config Settings"
+msgstr ""
+
+#. module: myndaris_business_card
+#: model:ir.model,name:myndaris_business_card.model_res_partner
+#: model:ir.model.fields,field_description:myndaris_business_card.field_myndaris_business_card__partner_id
+#: model_terms:ir.ui.view,arch_db:myndaris_business_card.business_card_view_form
+msgid "Contact"
+msgstr ""
+
+#. module: myndaris_business_card
+#: model_terms:ir.ui.view,arch_db:myndaris_business_card.business_card_view_form
+msgid "Contact (vCard)"
+msgstr ""
+
+#. module: myndaris_business_card
+#: model_terms:ir.ui.view,arch_db:myndaris_business_card.business_card_view_form
+msgid "Contact Saved on the Phone"
+msgstr ""
+
+#. module: myndaris_business_card
+#: model:ir.model.fields,help:myndaris_business_card.field_myndaris_business_card__partner_id
+msgid ""
+"Contact of Odoo that the card is about. When this person is archived or "
+"deleted in Odoo, the card is switched off."
+msgstr ""
+
+#. module: myndaris_business_card
+#. odoo-python
+#: code:addons/myndaris_business_card/wizard/business_card_create.py:0
+msgid "Contacts"
+msgstr ""
+
+#. module: myndaris_business_card
+#: model:ir.model.fields,field_description:myndaris_business_card.field_myndaris_business_card__save_count
+#: model_terms:ir.ui.view,arch_db:myndaris_business_card.business_card_stat_view_search
+msgid "Contacts Saved"
+msgstr ""
+
+#. module: myndaris_business_card
+#: model:ir.model.fields.selection,name:myndaris_business_card.selection__myndaris_business_card_stat__kind__save
+msgid "Contacts saved"
+msgstr ""
+
+#. module: myndaris_business_card
+#: model_terms:ir.ui.view,arch_db:myndaris_business_card.business_card_view_form
+msgid "Contacts saved in the last 30 days"
+msgstr ""
+
+#. module: myndaris_business_card
+#: model:ir.model.fields,field_description:myndaris_business_card.field_myndaris_business_card_stat__counter
+msgid "Counter"
+msgstr ""
+
+#. module: myndaris_business_card
+#: model:ir.actions.act_window,name:myndaris_business_card.business_card_create_action
+#: model:ir.actions.act_window,name:myndaris_business_card.business_card_create_action_partner
+#: model:ir.actions.act_window,name:myndaris_business_card.business_card_create_action_user
+#: model:ir.model,name:myndaris_business_card.model_myndaris_business_card_create
+#: model_terms:ir.ui.view,arch_db:myndaris_business_card.business_card_create_view_form
+msgid "Create Business Cards"
+msgstr ""
+
+#. module: myndaris_business_card
+#: model_terms:ir.ui.view,arch_db:myndaris_business_card.business_card_create_view_form
+msgid "Create Cards"
+msgstr ""
+
+#. module: myndaris_business_card
+#: model:ir.ui.menu,name:myndaris_business_card.business_card_menu_create
+msgid "Create for the Team"
+msgstr ""
+
+#. module: myndaris_business_card
+#: model:ir.model.fields,field_description:myndaris_business_card.field_myndaris_business_card__create_uid
+#: model:ir.model.fields,field_description:myndaris_business_card.field_myndaris_business_card_create__create_uid
+#: model:ir.model.fields,field_description:myndaris_business_card.field_myndaris_business_card_link__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: myndaris_business_card
+#: model:ir.model.fields,field_description:myndaris_business_card.field_myndaris_business_card__create_date
+#: model:ir.model.fields,field_description:myndaris_business_card.field_myndaris_business_card_create__create_date
+#: model:ir.model.fields,field_description:myndaris_business_card.field_myndaris_business_card_link__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: myndaris_business_card
+#: model:res.groups,comment:myndaris_business_card.group_card_manager
+msgid ""
+"Creates, publishes and switches off the business cards of the whole team. "
+"Without it, people only see their own card."
+msgstr ""
+
+#. module: myndaris_business_card
+#: model:ir.model.fields,field_description:myndaris_business_card.field_myndaris_business_card_stat__date
+#: model_terms:ir.ui.view,arch_db:myndaris_business_card.business_card_stat_view_search
+msgid "Date"
+msgstr ""
+
+#. module: myndaris_business_card
+#: model:ir.model.fields,field_description:myndaris_business_card.field_myndaris_business_card__design
+#: model_terms:ir.ui.view,arch_db:myndaris_business_card.business_card_view_form
+#: model_terms:ir.ui.view,arch_db:myndaris_business_card.res_config_settings_view_form
+msgid "Design"
+msgstr ""
+
+#. module: myndaris_business_card
+#: model:ir.model.fields,field_description:myndaris_business_card.field_res_config_settings__myndaris_card_design
+#: model:ir.model.fields,field_description:myndaris_business_card.field_website__myndaris_card_design
+msgid "Design of the Business Cards"
+msgstr ""
+
+#. module: myndaris_business_card
+#: model:ir.model.fields,field_description:myndaris_business_card.field_myndaris_business_card__erase_date
+msgid "Details Deleted On"
+msgstr ""
+
+#. module: myndaris_business_card
+#. odoo-python
+#: code:addons/myndaris_business_card/models/business_card.py:0
+msgid "Details that were not copied"
+msgstr ""
+
+#. module: myndaris_business_card
+#: model:ir.model.fields,field_description:myndaris_business_card.field_myndaris_business_card__own_design
+msgid "Different Design for This Card"
+msgstr ""
+
+#. module: myndaris_business_card
+#: model:ir.model,name:myndaris_business_card.model_myndaris_business_card
+#: model:ir.module.module,shortdesc:base.module_myndaris_business_card
+msgid "Digital Business Card"
+msgstr ""
+
+#. module: myndaris_business_card
+#: model:ir.model,name:myndaris_business_card.model_myndaris_business_card_link
+msgid "Digital Business Card Link"
+msgstr ""
+
+#. module: myndaris_business_card
+#: model:ir.model,name:myndaris_business_card.model_myndaris_business_card_stat
+msgid "Digital Business Card Statistics"
+msgstr ""
+
+#. module: myndaris_business_card
+#: model:ir.module.module,summary:base.module_myndaris_business_card
+msgid ""
+"Digital business cards for your team with QR code, vCard to save the "
+"contact, four designs and printable name badges"
+msgstr ""
+
+#. module: myndaris_business_card
+#: model:ir.model.fields,field_description:myndaris_business_card.field_myndaris_business_card__display_name
+#: model:ir.model.fields,field_description:myndaris_business_card.field_myndaris_business_card_create__display_name
+#: model:ir.model.fields,field_description:myndaris_business_card.field_myndaris_business_card_link__display_name
+#: model:ir.model.fields,field_description:myndaris_business_card.field_myndaris_business_card_stat__display_name
+#: model:ir.model.fields,field_description:myndaris_business_card.field_res_config_settings__display_name
+#: model:ir.model.fields,field_description:myndaris_business_card.field_res_partner__display_name
+#: model:ir.model.fields,field_description:myndaris_business_card.field_res_users__display_name
+#: model:ir.model.fields,field_description:myndaris_business_card.field_website__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: myndaris_business_card
+#: model_terms:ir.ui.view,arch_db:myndaris_business_card.business_card_view_form
+msgid ""
+"Do not print this code yet: its address is only for tests, or it does not use https. First\n"
+"                                                write the domain of your website in its settings, for example https://www.example.com."
+msgstr ""
+
+#. module: myndaris_business_card
+#: model_terms:ir.ui.view,arch_db:myndaris_business_card.business_card_view_form
+msgid "Download QR Code"
+msgstr ""
+
+#. module: myndaris_business_card
+#: model:ir.model.fields.selection,name:myndaris_business_card.selection__myndaris_business_card__state__draft
+#: model_terms:ir.ui.view,arch_db:myndaris_business_card.business_card_view_kanban
+msgid "Draft"
+msgstr ""
+
+#. module: myndaris_business_card
+#: model_terms:ir.ui.view,arch_db:myndaris_business_card.business_card_view_search
+msgid "Drafts"
+msgstr ""
+
+#. module: myndaris_business_card
+#. odoo-python
+#: code:addons/myndaris_business_card/models/business_card.py:0
+#: model:ir.model.fields,field_description:myndaris_business_card.field_myndaris_business_card__email
+msgid "Email"
+msgstr ""
+
+#. module: myndaris_business_card
+#. odoo-python
+#: code:addons/myndaris_business_card/wizard/business_card_create.py:0
+msgid "Employees"
+msgstr ""
+
+#. module: myndaris_business_card
+#: model_terms:ir.ui.view,arch_db:myndaris_business_card.business_card_create_view_form
+msgid ""
+"Everybody without a card is already on the list: remove the people who do "
+"not need one."
+msgstr ""
+
+#. module: myndaris_business_card
+#: model:ir.model.fields,field_description:myndaris_business_card.field_myndaris_business_card_create__existing_count
+msgid "Existing Count"
+msgstr ""
+
+#. module: myndaris_business_card
+#: model:ir.model.fields.selection,name:myndaris_business_card.selection__myndaris_business_card_link__network__facebook
+msgid "Facebook"
+msgstr ""
+
+#. module: myndaris_business_card
+#: model:ir.model.fields,field_description:myndaris_business_card.field_myndaris_business_card_link__href
+msgid "Final Link"
+msgstr ""
+
+#. module: myndaris_business_card
+#: model:ir.model.fields,field_description:myndaris_business_card.field_myndaris_business_card__first_name
+msgid "First Name"
+msgstr ""
+
+#. module: myndaris_business_card
+#: model_terms:ir.ui.view,arch_db:myndaris_business_card.business_card_view_form
+msgid "For print shops (SVG)"
+msgstr ""
+
+#. module: myndaris_business_card
+#. odoo-python
+#: code:addons/myndaris_business_card/models/business_card.py:0
+msgid ""
+"For the WhatsApp button, write the mobile number with its country code, for "
+"example +34 600 000 000."
+msgstr ""
+
+#. module: myndaris_business_card
+#: model_terms:ir.ui.view,arch_db:myndaris_business_card.res_config_settings_view_form
+msgid "For the cards of the whole team. Each card can have a different one."
+msgstr ""
+
+#. module: myndaris_business_card
+#: model:ir.model.fields,field_description:myndaris_business_card.field_myndaris_business_card__url
+msgid "Full Address"
+msgstr ""
+
+#. module: myndaris_business_card
+#: model:ir.model.fields,field_description:myndaris_business_card.field_myndaris_business_card__name
+msgid "Full Name"
+msgstr ""
+
+#. module: myndaris_business_card
+#: model:ir.model.fields.selection,name:myndaris_business_card.selection__myndaris_business_card_link__network__github
+msgid "GitHub"
+msgstr ""
+
+#. module: myndaris_business_card
+#: model:ir.model.fields,field_description:myndaris_business_card.field_myndaris_business_card__has_left
+msgid "Has Left"
+msgstr ""
+
+#. module: myndaris_business_card
+#: model:ir.model.fields,field_description:myndaris_business_card.field_myndaris_business_card__id
+#: model:ir.model.fields,field_description:myndaris_business_card.field_myndaris_business_card_create__id
+#: model:ir.model.fields,field_description:myndaris_business_card.field_myndaris_business_card_link__id
+#: model:ir.model.fields,field_description:myndaris_business_card.field_myndaris_business_card_stat__id
+#: model:ir.model.fields,field_description:myndaris_business_card.field_res_config_settings__id
+#: model:ir.model.fields,field_description:myndaris_business_card.field_res_partner__id
+#: model:ir.model.fields,field_description:myndaris_business_card.field_res_users__id
+#: model:ir.model.fields,field_description:myndaris_business_card.field_website__id
+msgid "ID"
+msgstr ""
+
+#. module: myndaris_business_card
+#: model_terms:ir.actions.act_window,help:myndaris_business_card.business_card_action
+msgid ""
+"If you manage the cards, press <b>Create for the Team</b> in the menu to make them from your users, employees or\n"
+"                contacts. If not, ask whoever manages them in your company to create yours."
+msgstr ""
+
+#. module: myndaris_business_card
+#: model_terms:ir.ui.view,arch_db:myndaris_business_card.business_card_view_form
+msgid "Image (PNG)"
+msgstr ""
+
+#. module: myndaris_business_card
+#: model:ir.model.fields.selection,name:myndaris_business_card.selection__myndaris_business_card_link__network__instagram
+msgid "Instagram"
+msgstr ""
+
+#. module: myndaris_business_card
+#: model:ir.model.fields,field_description:myndaris_business_card.field_myndaris_business_card__is_manager
+msgid "Is Manager"
+msgstr ""
+
+#. module: myndaris_business_card
+#: model:ir.model.fields,field_description:myndaris_business_card.field_myndaris_business_card__is_url_public
+msgid "Is Url Public"
+msgstr ""
+
+#. module: myndaris_business_card
+#: model_terms:ir.ui.view,arch_db:myndaris_business_card.business_card_view_form
+msgid ""
+"It opens this card. Show it on your phone, or print it on paper cards, "
+"badges, signs and email signatures."
+msgstr ""
+
+#. module: myndaris_business_card
+#: model_terms:ir.ui.view,arch_db:myndaris_business_card.business_card_view_form
+msgid "Its details will be deleted on"
+msgstr ""
+
+#. module: myndaris_business_card
+#: model:ir.model.fields,field_description:myndaris_business_card.field_myndaris_business_card__job_title
+msgid "Job Position"
+msgstr ""
+
+#. module: myndaris_business_card
+#: model_terms:ir.ui.view,arch_db:myndaris_business_card.business_card_footer
+msgid "Language"
+msgstr ""
+
+#. module: myndaris_business_card
+#: model_terms:ir.ui.view,arch_db:myndaris_business_card.business_card_stat_view_search
+msgid "Last 30 Days"
+msgstr ""
+
+#. module: myndaris_business_card
+#: model:ir.model.fields,field_description:myndaris_business_card.field_myndaris_business_card__write_uid
+#: model:ir.model.fields,field_description:myndaris_business_card.field_myndaris_business_card_create__write_uid
+#: model:ir.model.fields,field_description:myndaris_business_card.field_myndaris_business_card_link__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: myndaris_business_card
+#: model:ir.model.fields,field_description:myndaris_business_card.field_myndaris_business_card__write_date
+#: model:ir.model.fields,field_description:myndaris_business_card.field_myndaris_business_card_create__write_date
+#: model:ir.model.fields,field_description:myndaris_business_card.field_myndaris_business_card_link__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: myndaris_business_card
+#: model:ir.model.fields,help:myndaris_business_card.field_myndaris_business_card__slug
+msgid ""
+"Last part of the address of the card. Only lowercase letters without "
+"accents, numbers and hyphens. Write it by hand if the name is in another "
+"alphabet."
+msgstr ""
+
+#. module: myndaris_business_card
+#: model_terms:ir.ui.view,arch_db:myndaris_business_card.business_card_content
+msgid "Let others scan this code to open the card."
+msgstr ""
+
+#. module: myndaris_business_card
+#: model:ir.model.fields.selection,name:myndaris_business_card.selection__myndaris_business_card_link__network__linkedin
+msgid "LinkedIn"
+msgstr ""
+
+#. module: myndaris_business_card
+#: model:ir.model.fields,field_description:myndaris_business_card.field_myndaris_business_card__link_ids
+#: model_terms:ir.ui.view,arch_db:myndaris_business_card.business_card_view_form
+msgid "Links"
+msgstr ""
+
+#. module: myndaris_business_card
+#: model:ir.model.fields,field_description:myndaris_business_card.field_myndaris_business_card__color
+msgid "Main Color"
+msgstr ""
+
+#. module: myndaris_business_card
+#: model:ir.model.fields,field_description:myndaris_business_card.field_res_config_settings__myndaris_card_color
+#: model:ir.model.fields,field_description:myndaris_business_card.field_website__myndaris_card_color
+msgid "Main Color of the Business Cards"
+msgstr ""
+
+#. module: myndaris_business_card
+#: model_terms:ir.ui.view,arch_db:myndaris_business_card.res_config_settings_view_form
+msgid "Main color"
+msgstr ""
+
+#. module: myndaris_business_card
+#: model:res.groups,name:myndaris_business_card.group_card_manager
+msgid "Manager"
+msgstr ""
+
+#. module: myndaris_business_card
+#. odoo-python
+#: code:addons/myndaris_business_card/models/business_card.py:0
+msgid "Map"
+msgstr ""
+
+#. module: myndaris_business_card
+#: model:ir.model.fields,field_description:myndaris_business_card.field_res_config_settings__myndaris_card_off_message
+#: model:ir.model.fields,field_description:myndaris_business_card.field_website__myndaris_card_off_message
+msgid "Message of the Switched Off Business Cards"
+msgstr ""
+
+#. module: myndaris_business_card
+#. odoo-python
+#: code:addons/myndaris_business_card/models/business_card.py:0
+#: model:ir.model.fields,field_description:myndaris_business_card.field_myndaris_business_card__mobile
+msgid "Mobile"
+msgstr ""
+
+#. module: myndaris_business_card
+#: model:ir.model.fields,field_description:myndaris_business_card.field_res_config_settings__myndaris_card_erase_months
+#: model:ir.model.fields,field_description:myndaris_business_card.field_website__myndaris_card_erase_months
+msgid "Months to Keep the Details of Switched Off Business Cards"
+msgstr ""
+
+#. module: myndaris_business_card
+#: model_terms:ir.ui.view,arch_db:myndaris_business_card.res_config_settings_view_form
+msgid "Months to keep their details"
+msgstr ""
+
+#. module: myndaris_business_card
+#: model_terms:ir.ui.view,arch_db:myndaris_business_card.business_card_view_form
+msgid "More Options"
+msgstr ""
+
+#. module: myndaris_business_card
+#: model_terms:ir.ui.view,arch_db:myndaris_business_card.business_card_view_search
+msgid "My Card"
+msgstr ""
+
+#. module: myndaris_business_card
+#: model:ir.actions.report,name:myndaris_business_card.action_report_badges
+msgid "Name Badges with QR Code"
+msgstr ""
+
+#. module: myndaris_business_card
+#: model:ir.model.fields,help:myndaris_business_card.field_myndaris_business_card__first_name
+msgid ""
+"Name and surname go apart to the contacts of the phone, that are sorted by "
+"surname."
+msgstr ""
+
+#. module: myndaris_business_card
+#: model_terms:ir.ui.view,arch_db:myndaris_business_card.business_card_view_form
+msgid "Name on the Card"
+msgstr ""
+
+#. module: myndaris_business_card
+#. odoo-python
+#: code:addons/myndaris_business_card/wizard/business_card_create.py:0
+msgid "New Business Cards"
+msgstr ""
+
+#. module: myndaris_business_card
+#: model:ir.model.fields.selection,name:myndaris_business_card.selection__myndaris_business_card__design__night
+#: model:ir.model.fields.selection,name:myndaris_business_card.selection__website__myndaris_card_design__night
+msgid "Night"
+msgstr ""
+
+#. module: myndaris_business_card
+#: model:res.groups.privilege,placeholder:myndaris_business_card.privilege_card
+msgid "No"
+msgstr ""
+
+#. module: myndaris_business_card
+#: model_terms:ir.actions.act_window,help:myndaris_business_card.business_card_stat_action
+msgid "No visits yet"
+msgstr ""
+
+#. module: myndaris_business_card
+#: model_terms:ir.ui.view,arch_db:myndaris_business_card.business_card_view_form
+msgid "Not shown"
+msgstr ""
+
+#. module: myndaris_business_card
+#: model:ir.model.fields,help:myndaris_business_card.field_myndaris_business_card__is_indexed
+msgid ""
+"Off: Google and other search engines are asked not to show the card. People "
+"with the address or the QR code can always open it."
+msgstr ""
+
+#. module: myndaris_business_card
+#: model:ir.model.fields,help:myndaris_business_card.field_myndaris_business_card__own_design
+msgid ""
+"Off: the card has the design and the colors chosen for the whole team in the"
+" settings."
+msgstr ""
+
+#. module: myndaris_business_card
+#: model:ir.model.fields,help:myndaris_business_card.field_res_config_settings__myndaris_card_own_colors
+#: model:ir.model.fields,help:myndaris_business_card.field_website__myndaris_card_own_colors
+msgid "Off: the cards use the main color of the documents of the company."
+msgstr ""
+
+#. module: myndaris_business_card
+#: model_terms:ir.ui.view,arch_db:myndaris_business_card.res_config_settings_view_form
+msgid "Off: the main color of the documents of your company."
+msgstr ""
+
+#. module: myndaris_business_card
+#: model:ir.model.fields,help:myndaris_business_card.field_myndaris_business_card_create__is_published
+msgid ""
+"Off: they are drafts, so that you can review them before anybody sees them."
+msgstr ""
+
+#. module: myndaris_business_card
+#: model_terms:ir.ui.view,arch_db:myndaris_business_card.business_card_view_form
+msgid "On WhatsApp"
+msgstr ""
+
+#. module: myndaris_business_card
+#: model:ir.model.fields,help:myndaris_business_card.field_myndaris_business_card__about
+msgid ""
+"One or two sentences are enough: how you can help whoever receives the card."
+msgstr ""
+
+#. module: myndaris_business_card
+#: model_terms:ir.ui.view,arch_db:myndaris_business_card.business_card_view_form
+msgid "Only the company"
+msgstr ""
+
+#. module: myndaris_business_card
+#: model_terms:ir.ui.view,arch_db:myndaris_business_card.res_config_settings_view_form
+msgid ""
+"Only the photo, phones, email, presentation and links. The name, job, "
+"address and design stay in the hands of whoever manages the cards."
+msgstr ""
+
+#. module: myndaris_business_card
+#: model:ir.model.fields,help:myndaris_business_card.field_res_config_settings__myndaris_card_self_edit
+#: model:ir.model.fields,help:myndaris_business_card.field_website__myndaris_card_self_edit
+msgid ""
+"Only the photo, phones, email, presentation and links. Whoever manages the "
+"cards decides the rest."
+msgstr ""
+
+#. module: myndaris_business_card
+#: model_terms:ir.ui.view,arch_db:myndaris_business_card.business_card_view_form
+msgid "Open Card"
+msgstr ""
+
+#. module: myndaris_business_card
+#: model_terms:ir.ui.view,arch_db:myndaris_business_card.res_config_settings_view_form
+msgid "Optional. It is a small text under the cards."
+msgstr ""
+
+#. module: myndaris_business_card
+#: model:ir.model.fields,help:myndaris_business_card.field_res_config_settings__myndaris_card_credit
+#: model:ir.model.fields,help:myndaris_business_card.field_website__myndaris_card_credit
+msgid "Optional. It is off by default."
+msgstr ""
+
+#. module: myndaris_business_card
+#: model:ir.model.fields.selection,name:myndaris_business_card.selection__myndaris_business_card_link__network__link
+msgid "Other link"
+msgstr ""
+
+#. module: myndaris_business_card
+#: model:ir.model.fields.selection,name:myndaris_business_card.selection__myndaris_business_card__design__paper
+#: model:ir.model.fields.selection,name:myndaris_business_card.selection__website__myndaris_card_design__paper
+msgid "Paper"
+msgstr ""
+
+#. module: myndaris_business_card
+#: model:ir.actions.report,name:myndaris_business_card.action_report_paper_cards
+msgid "Paper Business Cards (10 per Sheet)"
+msgstr ""
+
+#. module: myndaris_business_card
+#: model:ir.model.fields,field_description:myndaris_business_card.field_myndaris_business_card_create__partner_ids
+msgid "People"
+msgstr ""
+
+#. module: myndaris_business_card
+#: model:ir.model.fields,field_description:myndaris_business_card.field_res_config_settings__myndaris_card_self_edit
+#: model:ir.model.fields,field_description:myndaris_business_card.field_website__myndaris_card_self_edit
+msgid "People Can Edit Their Own Business Card"
+msgstr ""
+
+#. module: myndaris_business_card
+#: model_terms:ir.ui.view,arch_db:myndaris_business_card.res_config_settings_view_form
+msgid "People Can Edit Their Own Card"
+msgstr ""
+
+#. module: myndaris_business_card
+#: model_terms:ir.ui.view,arch_db:myndaris_business_card.business_card_create_view_form
+msgid "People who already have a card and will be skipped:"
+msgstr ""
+
+#. module: myndaris_business_card
+#: model_terms:ir.ui.view,arch_db:myndaris_business_card.business_card_view_form
+msgid "Person in Odoo"
+msgstr ""
+
+#. module: myndaris_business_card
+#: model:ir.model.fields,field_description:myndaris_business_card.field_myndaris_business_card__photo
+msgid "Photo"
+msgstr ""
+
+#. module: myndaris_business_card
+#: model:ir.model.fields.selection,name:myndaris_business_card.selection__myndaris_business_card_link__network__pinterest
+msgid "Pinterest"
+msgstr ""
+
+#. module: myndaris_business_card
+#: model_terms:ir.ui.view,arch_db:myndaris_business_card.business_card_content
+msgid "Point the camera of your phone here to open this card on it."
+msgstr ""
+
+#. module: myndaris_business_card
+#: model:ir.model.fields.selection,name:myndaris_business_card.selection__myndaris_business_card__design__portrait
+#: model:ir.model.fields.selection,name:myndaris_business_card.selection__website__myndaris_card_design__portrait
+msgid "Portrait"
+msgstr ""
+
+#. module: myndaris_business_card
+#: model:ir.model.fields,field_description:myndaris_business_card.field_myndaris_business_card__about
+msgid "Presentation"
+msgstr ""
+
+#. module: myndaris_business_card
+#. odoo-javascript
+#: code:addons/myndaris_business_card/static/src/preview/business_card_preview.xml:0
+msgid "Preview of the card"
+msgstr ""
+
+#. module: myndaris_business_card
+#: model_terms:ir.ui.view,arch_db:myndaris_business_card.business_card_view_form
+#: model_terms:ir.ui.view,arch_db:myndaris_business_card.business_card_view_list
+msgid "Publish"
+msgstr ""
+
+#. module: myndaris_business_card
+#: model_terms:ir.ui.view,arch_db:myndaris_business_card.business_card_view_form
+msgid "Publish Again"
+msgstr ""
+
+#. module: myndaris_business_card
+#: model:ir.model.fields,field_description:myndaris_business_card.field_myndaris_business_card_create__is_published
+msgid "Publish Them Now"
+msgstr ""
+
+#. module: myndaris_business_card
+#: model:ir.model.fields.selection,name:myndaris_business_card.selection__myndaris_business_card__state__published
+#: model_terms:ir.ui.view,arch_db:myndaris_business_card.business_card_view_kanban
+#: model_terms:ir.ui.view,arch_db:myndaris_business_card.business_card_view_search
+msgid "Published"
+msgstr ""
+
+#. module: myndaris_business_card
+#: model:ir.model.fields,field_description:myndaris_business_card.field_myndaris_business_card__qr_code
+#: model_terms:ir.ui.view,arch_db:myndaris_business_card.business_card_view_form
+msgid "QR Code"
+msgstr ""
+
+#. module: myndaris_business_card
+#: model_terms:ir.ui.view,arch_db:myndaris_business_card.business_card_content
+msgid "QR code of this card"
+msgstr ""
+
+#. module: myndaris_business_card
+#. odoo-javascript
+#: code:addons/myndaris_business_card/static/src/preview/business_card_preview.xml:0
+msgid "Save the card to see here how it looks on a phone."
+msgstr ""
+
+#. module: myndaris_business_card
+#: model_terms:ir.ui.view,arch_db:myndaris_business_card.business_card_view_form
+msgid "Save to see the changes here."
+msgstr ""
+
+#. module: myndaris_business_card
+#: model_terms:ir.ui.view,arch_db:myndaris_business_card.business_card_view_form
+#: model_terms:ir.ui.view,arch_db:myndaris_business_card.business_card_view_kanban
+#: model_terms:ir.ui.view,arch_db:myndaris_business_card.business_card_view_list
+msgid "Saved"
+msgstr ""
+
+#. module: myndaris_business_card
+#: model_terms:ir.ui.view,arch_db:myndaris_business_card.report_sheet
+msgid "Scan the code to save my contact"
+msgstr ""
+
+#. module: myndaris_business_card
+#: model_terms:ir.ui.view,arch_db:myndaris_business_card.report_sheet
+msgid "Scan to save my contact"
+msgstr ""
+
+#. module: myndaris_business_card
+#: model:ir.model.fields,field_description:myndaris_business_card.field_myndaris_business_card_link__sequence
+msgid "Sequence"
+msgstr ""
+
+#. module: myndaris_business_card
+#: model:ir.ui.menu,name:myndaris_business_card.business_card_menu_settings
+msgid "Settings"
+msgstr ""
+
+#. module: myndaris_business_card
+#: model_terms:ir.actions.act_window,help:myndaris_business_card.business_card_stat_action
+msgid ""
+"Share the cards or show their QR codes. Visits and contacts saved are added up here day by day, only as\n"
+"                totals: nothing about the visitors is stored."
+msgstr ""
+
+#. module: myndaris_business_card
+#: model:ir.model.fields,field_description:myndaris_business_card.field_res_config_settings__myndaris_card_credit
+#: model:ir.model.fields,field_description:myndaris_business_card.field_website__myndaris_card_credit
+msgid "Show a small \"Powered by Myndaris\" link under the business cards"
+msgstr ""
+
+#. module: myndaris_business_card
+#: model:ir.model.fields,field_description:myndaris_business_card.field_myndaris_business_card__is_indexed
+msgid "Show in Search Engines"
+msgstr ""
+
+#. module: myndaris_business_card
+#: model:ir.model.fields.selection,name:myndaris_business_card.selection__myndaris_business_card__design__signature
+#: model:ir.model.fields.selection,name:myndaris_business_card.selection__website__myndaris_card_design__signature
+msgid "Signature"
+msgstr ""
+
+#. module: myndaris_business_card
+#: model_terms:ir.ui.view,arch_db:myndaris_business_card.res_config_settings_view_form
+msgid ""
+"Signature: colored header and round photo. Portrait: big photo with the name over it.\n"
+"                            Night: dark background. Paper: classic, with a colored edge."
+msgstr ""
+
+#. module: myndaris_business_card
+#: model_terms:ir.ui.view,arch_db:myndaris_business_card.business_card_content
+msgid "Social profiles"
+msgstr ""
+
+#. module: myndaris_business_card
+#: model:ir.actions.act_window,name:myndaris_business_card.business_card_stat_action
+#: model:ir.ui.menu,name:myndaris_business_card.business_card_menu_statistics
+#: model_terms:ir.ui.view,arch_db:myndaris_business_card.business_card_stat_view_graph
+#: model_terms:ir.ui.view,arch_db:myndaris_business_card.business_card_stat_view_pivot
+#: model_terms:ir.ui.view,arch_db:myndaris_business_card.business_card_stat_view_search
+msgid "Statistics"
+msgstr ""
+
+#. module: myndaris_business_card
+#: model:ir.model.fields,field_description:myndaris_business_card.field_myndaris_business_card__state
+#: model_terms:ir.ui.view,arch_db:myndaris_business_card.business_card_view_search
+msgid "Status"
+msgstr ""
+
+#. module: myndaris_business_card
+#: model:ir.model.fields,field_description:myndaris_business_card.field_myndaris_business_card__last_name
+msgid "Surname"
+msgstr ""
+
+#. module: myndaris_business_card
+#: model_terms:ir.ui.view,arch_db:myndaris_business_card.business_card_view_form
+#: model_terms:ir.ui.view,arch_db:myndaris_business_card.business_card_view_list
+msgid "Switch Off"
+msgstr ""
+
+#. module: myndaris_business_card
+#: model:ir.model.fields.selection,name:myndaris_business_card.selection__myndaris_business_card__state__off
+#: model_terms:ir.ui.view,arch_db:myndaris_business_card.business_card_view_kanban
+#: model_terms:ir.ui.view,arch_db:myndaris_business_card.business_card_view_search
+msgid "Switched Off"
+msgstr ""
+
+#. module: myndaris_business_card
+#: model:ir.model.fields,field_description:myndaris_business_card.field_myndaris_business_card__date_off
+msgid "Switched Off On"
+msgstr ""
+
+#. module: myndaris_business_card
+#: model:ir.model.fields,field_description:myndaris_business_card.field_myndaris_business_card_create__source
+msgid "Take Them From"
+msgstr ""
+
+#. module: myndaris_business_card
+#: model:ir.model.fields.selection,name:myndaris_business_card.selection__myndaris_business_card_link__network__telegram
+msgid "Telegram"
+msgstr ""
+
+#. module: myndaris_business_card
+#: model:ir.model.fields,field_description:myndaris_business_card.field_myndaris_business_card_link__name
+msgid "Text"
+msgstr ""
+
+#. module: myndaris_business_card
+#: model_terms:ir.ui.view,arch_db:myndaris_business_card.business_card_view_form
+msgid "Text of the button, for other links"
+msgstr ""
+
+#. module: myndaris_business_card
+#: model:ir.model.fields,help:myndaris_business_card.field_myndaris_business_card_link__name
+msgid ""
+"Text of the button. Social profiles are shown with their icon and do not "
+"need it."
+msgstr ""
+
+#. module: myndaris_business_card
+#. odoo-python
+#: code:addons/myndaris_business_card/models/business_card.py:0
+msgid ""
+"The address can only have lowercase letters without accents, numbers and "
+"hyphens, for example ana-garcia."
+msgstr ""
+
+#. module: myndaris_business_card
+#: model:ir.model.fields,help:myndaris_business_card.field_myndaris_business_card__address_id
+msgid ""
+"The address of this contact is shown on the card, with a button that opens "
+"the map. Leave it empty to hide it."
+msgstr ""
+
+#. module: myndaris_business_card
+#: model_terms:ir.ui.view,arch_db:myndaris_business_card.business_card_view_form
+msgid ""
+"The badges and paper cards are in the Print menu. The card also works with NFC tags: write its\n"
+"                                                address on the tag with any NFC app."
+msgstr ""
+
+#. module: myndaris_business_card
+#: model_terms:ir.ui.view,arch_db:myndaris_business_card.business_card_view_form
+msgid ""
+"The design and the colors of the whole team are in the settings of the website, under Business Cards.\n"
+"                                        The texts turn light or dark by themselves so that they can be read."
+msgstr ""
+
+#. module: myndaris_business_card
+#: model_terms:ir.ui.view,arch_db:myndaris_business_card.business_card_create_view_form
+msgid ""
+"The name, job, photo, phones and email are copied from Odoo. The address is the one of your company, never the\n"
+"                        private address of the contact."
+msgstr ""
+
+#. module: myndaris_business_card
+#: model_terms:ir.ui.view,arch_db:myndaris_business_card.business_card_view_form
+msgid ""
+"The name, job, photo, phones and email of the contact will replace those of "
+"the card."
+msgstr ""
+
+#. module: myndaris_business_card
+#: model_terms:ir.ui.view,arch_db:myndaris_business_card.business_card_view_list
+msgid ""
+"The name, job, photo, phones and email of the contacts will replace those of"
+" the cards."
+msgstr ""
+
+#. module: myndaris_business_card
+#. odoo-python
+#: code:addons/myndaris_business_card/models/business_card.py:0
+msgid ""
+"The photo has to be a JPG or PNG picture, so that phones can save it in the "
+"contact."
+msgstr ""
+
+#. module: myndaris_business_card
+#: model_terms:ir.ui.view,arch_db:myndaris_business_card.res_config_settings_view_form
+msgid ""
+"Then the photo, phones, email, job and links are deleted. Only the name and the address of the card stay,\n"
+"                                so that its printed QR codes still work. 0 to keep everything."
+msgstr ""
+
+#. module: myndaris_business_card
+#. odoo-python
+#: code:addons/myndaris_business_card/models/website.py:0
+msgid ""
+"There are business cards on the website %s. Move them to another website or "
+"delete them first."
+msgstr ""
+
+#. module: myndaris_business_card
+#: model_terms:ir.actions.act_window,help:myndaris_business_card.business_card_action
+msgid "There are no business cards here yet"
+msgstr ""
+
+#. module: myndaris_business_card
+#: model:ir.model.constraint,message:myndaris_business_card.constraint_myndaris_business_card_slug_uniq
+msgid ""
+"There is already a card with this address. Please write a different one."
+msgstr ""
+
+#. module: myndaris_business_card
+#. odoo-python
+#: code:addons/myndaris_business_card/models/business_card.py:0
+msgid ""
+"These people have a phone, an email or a photo that is not valid, or two "
+"phones in the same field: %s"
+msgstr ""
+
+#. module: myndaris_business_card
+#. odoo-python
+#: code:addons/myndaris_business_card/models/business_card.py:0
+msgid ""
+"This business card is no longer in use. Visit our website to contact us."
+msgstr ""
+
+#. module: myndaris_business_card
+#. odoo-python
+#: code:addons/myndaris_business_card/models/business_card.py:0
+#: model_terms:ir.ui.view,arch_db:myndaris_business_card.res_config_settings_view_form
+msgid ""
+"This business card is no longer in use. We will be happy to help you: write "
+"to us or call us."
+msgstr ""
+
+#. module: myndaris_business_card
+#: model_terms:ir.ui.view,arch_db:myndaris_business_card.business_card_view_form
+msgid ""
+"This card is switched off: whoever opens it or scans its QR code sees a page"
+" of the company."
+msgstr ""
+
+#. module: myndaris_business_card
+#: model_terms:ir.ui.view,arch_db:myndaris_business_card.business_card_view_form
+msgid ""
+"This person is archived in Odoo, so visitors already see the page of the company. The card will be\n"
+"                        switched off in the next hours. To keep it, take the contact and the user out of the card."
+msgstr ""
+
+#. module: myndaris_business_card
+#: model:ir.model.fields,help:myndaris_business_card.field_myndaris_business_card__user_id
+msgid ""
+"This user sees the card in Odoo and, if it is allowed in the settings, can "
+"edit it."
+msgstr ""
+
+#. module: myndaris_business_card
+#: model:ir.model.fields.selection,name:myndaris_business_card.selection__myndaris_business_card_link__network__threads
+msgid "Threads"
+msgstr ""
+
+#. module: myndaris_business_card
+#: model:ir.model.fields.selection,name:myndaris_business_card.selection__myndaris_business_card_link__network__tiktok
+msgid "TikTok"
+msgstr ""
+
+#. module: myndaris_business_card
+#: model:ir.model.fields,field_description:myndaris_business_card.field_myndaris_business_card_stat__total
+#: model_terms:ir.ui.view,arch_db:myndaris_business_card.business_card_stat_view_list
+msgid "Total"
+msgstr ""
+
+#. module: myndaris_business_card
+#: model:ir.model.fields,field_description:myndaris_business_card.field_myndaris_business_card_link__network
+#: model:ir.model.fields,field_description:myndaris_business_card.field_myndaris_business_card_stat__kind
+#: model_terms:ir.ui.view,arch_db:myndaris_business_card.business_card_stat_view_search
+msgid "Type"
+msgstr ""
+
+#. module: myndaris_business_card
+#: model_terms:ir.ui.view,arch_db:myndaris_business_card.business_card_view_form
+#: model_terms:ir.ui.view,arch_db:myndaris_business_card.business_card_view_list
+msgid "Update from Contact"
+msgstr ""
+
+#. module: myndaris_business_card
+#: model:ir.model,name:myndaris_business_card.model_res_users
+#: model:ir.model.fields,field_description:myndaris_business_card.field_myndaris_business_card__user_id
+msgid "User"
+msgstr ""
+
+#. module: myndaris_business_card
+#: model:ir.model.fields,field_description:myndaris_business_card.field_myndaris_business_card_link__url
+msgid "User Name or Address"
+msgstr ""
+
+#. module: myndaris_business_card
+#. odoo-python
+#: code:addons/myndaris_business_card/wizard/business_card_create.py:0
+msgid "Users of Odoo"
+msgstr ""
+
+#. module: myndaris_business_card
+#: model_terms:ir.ui.view,arch_db:myndaris_business_card.business_card_view_form
+msgid "Visibility"
+msgstr ""
+
+#. module: myndaris_business_card
+#: model:ir.model.fields,field_description:myndaris_business_card.field_myndaris_business_card_link__is_visible
+msgid "Visible"
+msgstr ""
+
+#. module: myndaris_business_card
+#: model_terms:ir.ui.view,arch_db:myndaris_business_card.business_card_view_list
+msgid ""
+"Visitors will see a page of the company instead of these cards. You can "
+"publish them again later, unless their details have been deleted: the "
+"settings say after how many months."
+msgstr ""
+
+#. module: myndaris_business_card
+#: model_terms:ir.ui.view,arch_db:myndaris_business_card.business_card_view_form
+msgid ""
+"Visitors will see a page of the company instead of this card. You can "
+"publish it again later, unless its details have been deleted: the settings "
+"say after how many months."
+msgstr ""
+
+#. module: myndaris_business_card
+#: model:ir.model.fields,field_description:myndaris_business_card.field_myndaris_business_card__view_count
+#: model:ir.model.fields.selection,name:myndaris_business_card.selection__myndaris_business_card_stat__kind__view
+#: model_terms:ir.ui.view,arch_db:myndaris_business_card.business_card_stat_view_search
+#: model_terms:ir.ui.view,arch_db:myndaris_business_card.business_card_view_form
+#: model_terms:ir.ui.view,arch_db:myndaris_business_card.business_card_view_kanban
+msgid "Visits"
+msgstr ""
+
+#. module: myndaris_business_card
+#: model_terms:ir.ui.view,arch_db:myndaris_business_card.business_card_view_form
+msgid "Visits in the last 30 days"
+msgstr ""
+
+#. module: myndaris_business_card
+#: model:ir.model.fields,field_description:myndaris_business_card.field_myndaris_business_card__website_url
+msgid "Web Page"
+msgstr ""
+
+#. module: myndaris_business_card
+#. odoo-python
+#: code:addons/myndaris_business_card/models/business_card.py:0
+#: model:ir.model,name:myndaris_business_card.model_website
+#: model:ir.model.fields,field_description:myndaris_business_card.field_myndaris_business_card__website_id
+msgid "Website"
+msgstr ""
+
+#. module: myndaris_business_card
+#: model_terms:ir.ui.view,arch_db:myndaris_business_card.res_config_settings_view_form
+msgid "What visitors read when they open the card of somebody who has left."
+msgstr ""
+
+#. module: myndaris_business_card
+#. odoo-python
+#: code:addons/myndaris_business_card/models/business_card.py:0
+#: model:ir.model.fields,field_description:myndaris_business_card.field_myndaris_business_card__show_whatsapp
+msgid "WhatsApp"
+msgstr ""
+
+#. module: myndaris_business_card
+#: model_terms:ir.ui.view,arch_db:myndaris_business_card.business_card_view_form
+msgid "When It Is Switched Off"
+msgstr ""
+
+#. module: myndaris_business_card
+#: model:ir.model.fields,help:myndaris_business_card.field_myndaris_business_card__replacement_id
+msgid ""
+"When the card is switched off, the page of the company suggests the card of "
+"this person."
+msgstr ""
+
+#. module: myndaris_business_card
+#: model_terms:ir.ui.view,arch_db:myndaris_business_card.business_card_view_form
+msgid ""
+"When they are archived or deleted in Odoo, or their employee profile is archived, the card is\n"
+"                                                switched off by itself. If you delete the employee profile, switch the card off by hand."
+msgstr ""
+
+#. module: myndaris_business_card
+#: model:ir.model.fields,field_description:myndaris_business_card.field_myndaris_business_card__replacement_id
+msgid "Who Takes Over"
+msgstr ""
+
+#. module: myndaris_business_card
+#: model_terms:ir.ui.view,arch_db:myndaris_business_card.business_card_view_search
+msgid "Without Photo"
+msgstr ""
+
+#. module: myndaris_business_card
+#: model:ir.model.fields,field_description:myndaris_business_card.field_myndaris_business_card__address_id
+msgid "Work Address"
+msgstr ""
+
+#. module: myndaris_business_card
+#: model:ir.model.fields,field_description:myndaris_business_card.field_myndaris_business_card__phone
+msgid "Work Phone"
+msgstr ""
+
+#. module: myndaris_business_card
+#. odoo-python
+#: code:addons/myndaris_business_card/models/business_card.py:0
+msgid "Work phone"
+msgstr ""
+
+#. module: myndaris_business_card
+#. odoo-python
+#: code:addons/myndaris_business_card/models/business_card_link.py:0
+msgid "Write the text of the button for the link %s"
+msgstr ""
+
+#. module: myndaris_business_card
+#: model_terms:ir.ui.view,arch_db:myndaris_business_card.business_card_view_form
+msgid ""
+"Write the user name or paste the address of each social profile: they are shown as a row of icons.\n"
+"                                        \"Book a meeting\" and the other links are shown as buttons with their text."
+msgstr ""
+
+#. module: myndaris_business_card
+#: model:ir.model.fields.selection,name:myndaris_business_card.selection__myndaris_business_card_link__network__x
+msgid "X"
+msgstr ""
+
+#. module: myndaris_business_card
+#. odoo-python
+#: code:addons/myndaris_business_card/models/business_card.py:0
+msgid ""
+"You can change your photo, phones, email, presentation and links. Ask "
+"whoever manages the cards in your company to change the rest."
+msgstr ""
+
+#. module: myndaris_business_card
+#: model:ir.model.fields.selection,name:myndaris_business_card.selection__myndaris_business_card_link__network__youtube
+msgid "YouTube"
+msgstr ""
+
+#. module: myndaris_business_card
+#. odoo-python
+#: code:addons/myndaris_business_card/models/business_card.py:0
+msgid ""
+"Your business card can only be changed by whoever manages the cards in your "
+"company."
+msgstr ""
+
+#. module: myndaris_business_card
+#: model_terms:ir.ui.view,arch_db:myndaris_business_card.business_card_view_form
+msgid "ana-garcia"
+msgstr ""
+
+#. module: myndaris_business_card
+#: model_terms:ir.ui.view,arch_db:myndaris_business_card.business_card_view_form
+msgid "e.g. +34 600 000 000"
+msgstr ""
+
+#. module: myndaris_business_card
+#: model_terms:ir.ui.view,arch_db:myndaris_business_card.business_card_view_form
+msgid "e.g. Ana García"
+msgstr ""
+
+#. module: myndaris_business_card
+#: model_terms:ir.ui.view,arch_db:myndaris_business_card.business_card_view_form
+msgid "e.g. I help shops and restaurants to choose their plants."
+msgstr ""
+
+#. module: myndaris_business_card
+#: model_terms:ir.ui.view,arch_db:myndaris_business_card.business_card_view_form
+msgid "e.g. Sales Manager"
+msgstr ""
+
+#. module: myndaris_business_card
+#: model_terms:ir.ui.view,arch_db:myndaris_business_card.business_card_view_form
+msgid "e.g. ana@example.com"
+msgstr ""
+
+#. module: myndaris_business_card
+#: model_terms:ir.ui.view,arch_db:myndaris_business_card.business_card_view_form
+msgid "e.g. www.example.com"
+msgstr ""

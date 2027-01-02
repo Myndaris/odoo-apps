@@ -1,0 +1,11 @@
+id,name,model_id,group_id/id,operation,domain
+rule_card_company,Business Cards: multi-company,myndaris.business.card,,crud,"[('company_id', 'in', company_ids)]"
+rule_card_link_company,Business Card Links: multi-company,myndaris.business.card.link,,crud,"[('card_id.company_id', 'in', company_ids)]"
+rule_card_stat_company,Business Card Statistics: multi-company,myndaris.business.card.stat,,crud,"[('card_id.company_id', 'in', company_ids)]"
+access_card_own,Business Cards: people see their own one,myndaris.business.card,base.group_user,ru,"[('user_id', '=', user.id)]"
+access_card_link_own,Business Card Links: people see those of their own card,myndaris.business.card.link,base.group_user,crud,"[('card_id.user_id', '=', user.id)]"
+access_card_stat_own,Business Card Statistics: people see those of their own card,myndaris.business.card.stat,base.group_user,r,"[('card_id.user_id', '=', user.id)]"
+access_card_manager,Business Cards: managers see all of them,myndaris.business.card,group_card_manager,crud,
+access_card_link_manager,Business Card Links: managers see all of them,myndaris.business.card.link,group_card_manager,crud,
+access_card_stat_manager,Business Card Statistics: managers see all of them,myndaris.business.card.stat,group_card_manager,r,
+access_card_create_manager,Business Cards: managers create those of the team,myndaris.business.card.create,group_card_manager,crud,

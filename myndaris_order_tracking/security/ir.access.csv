@@ -1,0 +1,14 @@
+id,name,model_id,group_id/id,operation,domain
+rule_tracking_step_company,Tracking steps: websites of the allowed companies,myndaris.tracking.step,,crud,"['|', ('website_id', '=', False), ('website_id.company_id', 'in', company_ids)]"
+access_tracking_step_salesman,Tracking steps: salesperson,myndaris.tracking.step,sales_team.group_sale_salesman,r,
+access_tracking_step_manager,Tracking steps: sales administrator,myndaris.tracking.step,sales_team.group_sale_manager,crud,
+access_tracking_step_designer,Tracking steps: website designer,myndaris.tracking.step,website.group_website_designer,crud,
+rule_tracking_event_company,Marked tracking steps: multi-company,myndaris.tracking.event,,crud,"[('company_id', 'in', company_ids)]"
+rule_tracking_event_personal,Marked tracking steps: own orders,myndaris.tracking.event,sales_team.group_sale_salesman,crud,"['|', ('order_id.user_id', '=', user.id), ('order_id.user_id', '=', False)]"
+rule_tracking_event_all,Marked tracking steps: all orders,myndaris.tracking.event,sales_team.group_sale_salesman_all_leads,crud,
+rule_tracking_shipment_company,Tracking shipments: multi-company,myndaris.tracking.shipment,,crud,"[('company_id', 'in', company_ids)]"
+rule_tracking_shipment_personal,Tracking shipments: own orders,myndaris.tracking.shipment,sales_team.group_sale_salesman,crud,"['|', ('order_id.user_id', '=', user.id), ('order_id.user_id', '=', False)]"
+rule_tracking_shipment_all,Tracking shipments: all orders,myndaris.tracking.shipment,sales_team.group_sale_salesman_all_leads,crud,
+access_tracking_attempt_system,Tracking attempts: technical administrator,myndaris.tracking.attempt,base.group_system,r,
+rule_tracking_update_own,Tracking update: only who opened it,myndaris.tracking.update,,crud,"[('create_uid', '=', user.id)]"
+access_tracking_update_salesman,Tracking update: salesperson,myndaris.tracking.update,sales_team.group_sale_salesman,crud,

@@ -1,0 +1,4 @@
+id,name,model_id,group_id/id,operation,domain
+access_myndaris_paste_choice_sale,Remembered products: sales users,myndaris.paste.choice,sales_team.group_sale_salesman,crud,
+access_myndaris_paste_choice_purchase,Remembered products: purchase users,myndaris.paste.choice,purchase.group_purchase_user,crud,
+access_myndaris_paste_choice_company,Remembered products: multi-company,myndaris.paste.choice,,crud,"[('company_id', 'in', company_ids)]"

@@ -1,0 +1,159 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- The viewer. The buttons are enabled by the script when the book is ready. -->
+    <template id="viewer" name="Flipbook Viewer">
+        <t t-set="flipbook" t-value="item['flipbook']"/>
+        <div class="o_myndaris_flipbook_frame o_not_editable" contenteditable="false">
+            <div t-attf-class="o_myndaris_flipbook {{'o_myndaris_flipbook_dark' if flipbook.background == 'dark' else ''}}" role="region" t-att-aria-label="flipbook.name" t-att-data-options="item['options']">
+                <div class="o_myndaris_flipbook_main">
+                    <div class="o_myndaris_flipbook_stage">
+                        <div class="o_myndaris_flipbook_book" dir="ltr"/>
+                    </div>
+                    <div class="o_myndaris_flipbook_poster">
+                        <img t-if="item['cover_url']" t-att-src="item['cover_url']" alt=""/>
+                        <p class="o_myndaris_flipbook_loading" role="status"><span class="o_myndaris_flipbook_spinner"/><span>Opening the book…</span></p>
+                    </div>
+                    <div class="o_myndaris_flipbook_error" role="alert" hidden="hidden">
+                        <p>The book cannot be shown here.</p>
+                        <a t-att-href="item['pdf_url']" target="_blank" class="btn btn-primary">Open the PDF file</a>
+                    </div>
+                    <!-- Big areas for the mouse. The same buttons are in the bar for the keyboard. -->
+                    <button type="button" class="o_myndaris_flipbook_arrow o_myndaris_flipbook_arrow_left" t-att-data-flipbook-action="'next' if flipbook.right_to_left else 'previous'" disabled="disabled" tabindex="-1" aria-hidden="true">
+                        <svg viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8"/></svg>
+                    </button>
+                    <button type="button" class="o_myndaris_flipbook_arrow o_myndaris_flipbook_arrow_right" t-att-data-flipbook-action="'previous' if flipbook.right_to_left else 'next'" disabled="disabled" tabindex="-1" aria-hidden="true">
+                        <svg viewBox="0 0 24 24"><path d="M9 4l8 8-8 8"/></svg>
+                    </button>
+                    <p class="o_myndaris_flipbook_message" hidden="hidden"/>
+                </div>
+                <div class="o_myndaris_flipbook_thumbs" role="group" aria-label="Thumbnails" t-att-dir="'rtl' if flipbook.right_to_left else 'ltr'" hidden="hidden"/>
+                <div class="o_myndaris_flipbook_bar" dir="ltr">
+                    <div class="o_myndaris_flipbook_tools">
+                        <button type="button" data-flipbook-action="thumbs" disabled="disabled" aria-expanded="false" title="Thumbnails" aria-label="Thumbnails">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg>
+                        </button>
+                        <button type="button" data-flipbook-action="zoom_out" disabled="disabled" title="Zoom out" aria-label="Zoom out">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.5 15.5L20 20M7.5 10.5h6"/></svg>
+                        </button>
+                        <button type="button" data-flipbook-action="zoom_in" disabled="disabled" title="Zoom in" aria-label="Zoom in">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.5 15.5L20 20M7.5 10.5h6M10.5 7.5v6"/></svg>
+                        </button>
+                    </div>
+                    <div class="o_myndaris_flipbook_pages" t-att-dir="'rtl' if flipbook.right_to_left else 'ltr'">
+                        <button type="button" data-flipbook-action="previous" disabled="disabled" title="Previous page" aria-label="Previous page">
+                            <svg viewBox="0 0 24 24" aria-hidden="true" class="o_myndaris_flipbook_turned"><path d="M15 5l-7 7 7 7"/></svg>
+                        </button>
+                        <form class="o_myndaris_flipbook_goto">
+                            <input type="text" inputmode="numeric" autocomplete="off" maxlength="9" disabled="disabled" value="1" title="Go to page" aria-label="Go to page"/>
+                            <span>/ <t t-out="flipbook.page_count or '…'"/></span>
+                        </form>
+                        <button type="button" data-flipbook-action="next" disabled="disabled" title="Next page" aria-label="Next page">
+                            <svg viewBox="0 0 24 24" aria-hidden="true" class="o_myndaris_flipbook_turned"><path d="M9 5l7 7-7 7"/></svg>
+                        </button>
+                    </div>
+                    <div class="o_myndaris_flipbook_tools o_myndaris_flipbook_tools_end">
+                        <button type="button" data-flipbook-action="link" disabled="disabled" title="Copy a link to this page" aria-label="Copy a link to this page">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 6 .5l3-3a4 4 0 0 0-5.7-5.7L12 7.1M14 10a4 4 0 0 0-6-.5l-3 3a4 4 0 0 0 5.7 5.7L12 16.9"/></svg>
+                        </button>
+                        <a t-if="item['download_url']" t-att-href="item['download_url']" title="Download the PDF" aria-label="Download the PDF" rel="nofollow">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m-5-4.5l5 5 5-5M5 20h14"/></svg>
+                        </a>
+                        <button type="button" data-flipbook-action="full" disabled="disabled" aria-pressed="false" title="Full screen" aria-label="Full screen">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
+                        </button>
+                    </div>
+                </div>
+                <p class="o_myndaris_flipbook_status visually-hidden" role="status"/>
+            </div>
+            <div class="o_myndaris_flipbook_foot small">
+                <a t-att-href="item['pdf_url']" target="_blank">Open the PDF file (<t t-out="item['size']"/>)</a>
+                <t t-call="myndaris_flipbook.credit"/>
+            </div>
+        </div>
+    </template>
+
+    <template id="credit" name="Flipbooks Credit">
+        <a t-if="website.myndaris_flipbook_credit" class="o_myndaris_flipbook_credit" href="https://myndaris.com/" target="_blank" rel="nofollow noopener" t-translation="off">Powered by Myndaris</a>
+    </template>
+
+    <template id="cover" name="Flipbook Cover">
+        <span class="o_myndaris_flipbook_cover">
+            <img t-if="item['cover_url']" t-att-src="item['cover_url']" alt="" loading="lazy"/>
+            <span t-else="" class="o_myndaris_flipbook_no_cover"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6C10 4.5 7 4 3 4v14c4 0 7 .5 9 2 2-1.5 5-2 9-2V4c-4 0-7 .5-9 2zM12 6v14"/></svg></span>
+        </span>
+    </template>
+
+    <template id="facts" name="Flipbook Pages and Size">
+        <t t-if="item['flipbook'].page_count == 1">1 page</t>
+        <t t-elif="item['flipbook'].page_count"><t t-out="item['flipbook'].page_count"/> pages</t>
+        <t t-else="">PDF, <t t-out="item['size']"/></t>
+    </template>
+
+    <template id="flipbooks" name="Flipbooks">
+        <t t-call="website.layout">
+            <div id="wrap" class="o_myndaris_flipbooks_page">
+                <div class="oe_structure" id="oe_structure_myndaris_flipbooks_top"/>
+                <section class="pt32 pb64">
+                    <div class="container">
+                        <h1 class="h2 mb-4">Publications</h1>
+                        <div t-if="not items" class="text-center py-5">
+                            <t t-if="is_flipbook_manager">
+                                <p class="lead">Create your first flipbook</p>
+                                <p>Upload the PDF of a catalog, a menu or a magazine, and it is shown here as a book with pages that turn.</p>
+                                <a href="/odoo/action-myndaris_flipbook.flipbook_action/new" class="btn btn-primary">New flipbook</a>
+                            </t>
+                            <p t-else="" class="lead mb-0">There are no publications yet.</p>
+                        </div>
+                        <ul t-else="" class="o_myndaris_flipbook_shelf list-unstyled mb-0">
+                            <li t-foreach="items" t-as="item" class="o_myndaris_flipbook_item">
+                                <t t-call="myndaris_flipbook.cover"/>
+                                <h2 class="o_myndaris_flipbook_title h6 mb-1"><a t-att-href="item['flipbook'].website_url" class="stretched-link text-reset" t-out="item['flipbook'].name"/></h2>
+                                <p class="small text-muted mb-0"><t t-call="myndaris_flipbook.facts"/></p>
+                                <span t-if="not item['flipbook'].is_published" class="badge text-bg-warning mt-1">Not published</span>
+                            </li>
+                        </ul>
+                        <p class="text-end small mt-4 mb-0"><t t-call="myndaris_flipbook.credit"/></p>
+                    </div>
+                </section>
+                <div class="oe_structure" id="oe_structure_myndaris_flipbooks_bottom"/>
+            </div>
+        </t>
+    </template>
+
+    <template id="flipbook_page" name="Flipbook">
+        <t t-call="website.layout">
+            <div id="wrap" class="o_myndaris_flipbook_page">
+                <section class="pt24 pb24">
+                    <div class="container">
+                        <p t-if="not flipbook.is_published" class="alert alert-warning py-2" role="status">This flipbook is not published: only the people who manage the website see it.</p>
+                        <h1 t-attf-class="h3 {{'mb-1' if flipbook.summary else 'mb-3'}}" t-field="flipbook.name"/>
+                        <p t-if="flipbook.summary" class="mb-3" t-field="flipbook.summary"/>
+                        <t t-call="myndaris_flipbook.viewer"/>
+                    </div>
+                </section>
+                <div t-field="flipbook.content" class="oe_structure"/>
+            </div>
+        </t>
+    </template>
+
+    <!-- Content of the block of the website editor. -->
+    <template id="flipbook_block" name="Content of the Flipbook Block">
+        <t t-if="items">
+            <t t-set="item" t-value="items[0]"/>
+            <p t-if="not item['flipbook'].is_published" class="alert alert-warning py-2" role="status">This flipbook is not published: visitors do not see this block.</p>
+            <div t-if="design == 'cover'" class="o_myndaris_flipbook_teaser">
+                <t t-call="myndaris_flipbook.cover"/>
+                <div class="o_myndaris_flipbook_teaser_text">
+                    <p class="h3 mb-2" t-out="item['flipbook'].name"/>
+                    <p t-if="item['flipbook'].summary" class="mb-3" t-out="item['flipbook'].summary"/>
+                    <p class="mb-3 small"><t t-call="myndaris_flipbook.facts"/></p>
+                    <a t-att-href="item['url']" class="btn btn-primary stretched-link">Read it online</a>
+                </div>
+            </div>
+            <t t-else="" t-call="myndaris_flipbook.viewer"/>
+        </t>
+        <p t-elif="show_help" class="alert alert-info mb-0" role="status">There is no flipbook to show. Create and publish one in Website &gt; Flipbooks &gt; Flipbooks, and choose it in the options of this block. Visitors do not see this message.</p>
+    </template>
+
+</odoo>

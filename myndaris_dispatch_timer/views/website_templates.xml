@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Only one of the three positions is used. -->
+    <template id="product" inherit_id="website_sale.product" name="Dispatch Countdown">
+        <xpath expr="//t[@name='variant_info']" position="before">
+            <t t-call="myndaris_dispatch_timer.product_dispatch" dispatch_position="'price'"/>
+        </xpath>
+        <xpath expr="//t[@t-call='website_sale.cta_wrapper']" position="before">
+            <t t-call="myndaris_dispatch_timer.product_dispatch" dispatch_position="'before_cart'"/>
+        </xpath>
+        <xpath expr="//t[@t-call='website_sale.cta_wrapper']" position="after">
+            <t t-call="myndaris_dispatch_timer.product_dispatch" dispatch_position="'after_cart'"/>
+        </xpath>
+    </template>
+
+    <!-- The element is there even if it is empty, because another variant can have a message. -->
+    <template id="product_dispatch" name="Dispatch Message of a Product">
+        <t t-set="dispatch_timetable" t-value="website._myndaris_dt_get_timetable()"/>
+        <div t-if="dispatch_timetable.on_product_page and dispatch_timetable.position == dispatch_position"
+             t-attf-class="o_myndaris_dt_slot o_myndaris_dt_at_{{dispatch_position}} o_not_editable"
+             contenteditable="false"
+             t-out="product._myndaris_dt_render(website, product.env['product.product'].browse(combination_info['product_id'] or []))"/>
+    </template>
+
+    <!-- `website_sale` renders `cart_lines` again after every change in the cart and replaces all the
+         elements with the class `js_cart_lines`. -->
+    <template id="cart_lines" inherit_id="website_sale.cart_lines" name="Dispatch Countdown in the Cart">
+        <xpath expr="//div[hasclass('js_cart_lines')]" position="before">
+            <t t-set="dispatch_message"
+               t-value="website_sale_order and website_sale_order.website_order_line and website_sale_order._myndaris_dt_render_cart()"/>
+            <div t-if="dispatch_message"
+                 class="o_myndaris_dt_slot js_cart_lines mb-4"
+                 contenteditable="false"
+                 t-out="dispatch_message"/>
+        </xpath>
+    </template>
+
+    <!-- Estimate of an order, in its confirmation and in the customer portal -->
+    <template id="order_estimate" name="Dispatch Estimate of an Order">
+        <div class="d-flex flex-wrap column-gap-4 row-gap-2">
+            <div t-if="texts['dispatch']">
+                <div class="small text-muted">Estimated dispatch</div>
+                <strong t-out="texts['dispatch']"/>
+            </div>
+            <div t-if="texts['arrival']">
+                <div class="small text-muted">Estimated arrival</div>
+                <strong t-out="texts['arrival']"/>
+            </div>
+        </div>
+        <div class="small text-muted mt-2">These dates are an estimate, not a guaranteed delivery date.</div>
+    </template>
+
+    <template id="confirmation" inherit_id="website_sale.confirmation" name="Dispatch Estimate (Confirmation)">
+        <xpath expr="//div[@id='oe_structure_website_sale_confirmation_1']" position="before">
+            <t t-set="dispatch_texts" t-value="order._myndaris_dt_get_estimate_texts()"/>
+            <div t-if="dispatch_texts"
+                 class="o_myndaris_dt_estimate o_not_editable border rounded p-3 mb-4"
+                 contenteditable="false">
+                <t t-call="myndaris_dispatch_timer.order_estimate" texts="dispatch_texts"/>
+            </div>
+            <div t-elif="order._myndaris_dt_is_waiting_for_payment()"
+                 class="o_myndaris_dt_estimate o_not_editable border rounded p-3 mb-4"
+                 contenteditable="false">
+                We will estimate the dispatch and arrival dates when we receive your payment.
+            </div>
+        </xpath>
+    </template>
+
+</odoo>

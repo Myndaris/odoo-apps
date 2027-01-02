@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="product_template_form_view" model="ir.ui.view">
+        <field name="name">product.template.form.inherit.myndaris.dispatch.timer</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="website_sale.product_template_form_view"/>
+        <field name="arch" type="xml">
+            <group name="shop" position="inside">
+                <field name="myndaris_dt_mode"/>
+                <field name="myndaris_dt_days" invisible="myndaris_dt_mode != 'days'"/>
+                <field name="myndaris_dt_text" invisible="myndaris_dt_mode != 'text'" required="myndaris_dt_mode == 'text'" placeholder="e.g. Collect it in our store"/>
+            </group>
+        </field>
+    </record>
+
+    <record id="product_category_form_view" model="ir.ui.view">
+        <field name="name">product.category.form.inherit.myndaris.dispatch.timer</field>
+        <field name="model">product.category</field>
+        <field name="inherit_id" ref="product.product_category_form_view"/>
+        <field name="arch" type="xml">
+            <group name="first" position="after">
+                <group name="myndaris_dispatch" string="Dispatch in the Online Shop">
+                    <field name="myndaris_dt_mode"/>
+                    <field name="myndaris_dt_days" invisible="myndaris_dt_mode != 'days'"/>
+                    <field name="myndaris_dt_text" invisible="myndaris_dt_mode != 'text'" required="myndaris_dt_mode == 'text'" placeholder="e.g. Made to order for you"/>
+                </group>
+            </group>
+        </field>
+    </record>
+
+</odoo>

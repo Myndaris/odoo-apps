@@ -1,0 +1,9 @@
+id,name,model_id,group_id/id,operation,domain
+access_data_update_user,Data checks: users who create contacts,myndaris.data.update,base.group_partner_manager,rud,
+access_data_update_change_user,Data changes: users who create contacts,myndaris.data.update.change,base.group_partner_manager,r,
+access_data_update_campaign_user,Data check campaigns: users who create contacts,myndaris.data.update.campaign,base.group_partner_manager,rud,
+access_data_update_send_own,Ask to check the data: only what the user prepares,myndaris.data.update.send,base.group_partner_manager,crud,"[('create_uid', '=', user.id)]"
+access_data_update_send_line_own,Contacts to ask: only what the user prepares,myndaris.data.update.send.line,base.group_partner_manager,crud,"[('create_uid', '=', user.id)]"
+rule_data_update_company,Data checks: multi-company,myndaris.data.update,,crud,"[('company_id', 'in', company_ids)]"
+rule_data_update_change_company,Data changes: multi-company,myndaris.data.update.change,,crud,"[('company_id', 'in', company_ids)]"
+rule_data_update_campaign_company,Data check campaigns: multi-company,myndaris.data.update.campaign,,crud,"[('company_id', 'in', company_ids)]"

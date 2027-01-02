@@ -1,0 +1,53 @@
+<section style="max-width: 880px; margin: 0 auto; padding: 32px 16px; font-family: Arial, Helvetica, sans-serif; color: #2b2b2b; line-height: 1.6;">
+    <img src="banner.png" alt="Paste Order Lines: products pasted from a spreadsheet into a quotation" style="display: block; width: 100%; height: auto; margin: 0 0 24px 0;"/>
+    <h1 style="font-size: 30px; margin: 0 0 8px 0;">Paste Order Lines for Odoo Sales and Purchase</h1>
+    <p style="font-size: 17px; margin: 0 0 24px 0;">Copy the products from Excel, Google Sheets or an e-mail, paste them in the quotation or the purchase order, check them and add all the lines at once.</p>
+
+    <h2 style="font-size: 22px; margin: 24px 0 8px 0;">What it does</h2>
+    <ul style="padding-left: 20px;">
+        <li>Adds a <strong>Paste lines</strong> button to quotations and requests for quotation. Paste the cells as they are, or drop a CSV or XLSX file.</li>
+        <li>Recognises the columns by itself: reference, barcode, product name, quantity, unit, price, discount and description, with or without titles. If one is wrong, change it in the selector over the column.</li>
+        <li>Shows a preview before adding anything: products found, not found, with several candidates, repeated, archived or not for sale, and quantities or prices that look strange. Correct, skip or create the missing products there, and see the number of lines and the estimated total.</li>
+        <li>Reads order forms: in a list with quantities, the products without one are skipped, and one button adds them with quantity 1 if you prefer it.</li>
+        <li>Finds each product by your internal reference, its barcode, the code of the vendor (in purchases) or its exact name. It can remember the products you choose for that contact, so that the next list goes faster.</li>
+        <li>Lets Odoo calculate the prices, with your pricelists, vendor prices, taxes and units. The prices and discounts of the list are used only if you ask for it.</li>
+        <li>Understands 1.234,56 and 1,234.56, currency symbols, hidden spaces and codes such as 00417. If the spreadsheet has taken away the zeros of a code, it proposes the product.</li>
+        <li>Turns the rows without product into sections or notes, and adds up the repeated products if you want.</li>
+        <li>Undoes the last paste with one click while the document is not confirmed.</li>
+        <li><strong>Copy lines</strong> does the opposite: it takes the lines of any quotation, sales order or purchase order to your spreadsheet, with the same columns.</li>
+        <li>Works on computers and phones. English and Spanish are included.</li>
+    </ul>
+
+    <!-- screenshots -->
+    <h2 style="font-size: 22px; margin: 24px 0 8px 0;">Screenshots</h2>
+    <p style="margin: 16px 0 6px 0;">Every line is checked before it is added: products found, missing, with several candidates and repeated.</p>
+    <img src="main_screenshot.jpg" alt="Every line is checked before it is added: products found, missing, with several candidates and repeated" style="display: block; width: 100%; height: auto; border: 1px solid #dddddd;"/>
+    <p style="margin: 16px 0 6px 0;">The quotation with its lines and sections, and the button to undo the paste.</p>
+    <img src="screenshot_2.jpg" alt="The quotation with its lines and sections, and the button to undo the paste" style="display: block; width: 100%; height: auto; border: 1px solid #dddddd;"/>
+    <p style="margin: 16px 0 6px 0;">In purchases, the products are found by the code of the vendor.</p>
+    <img src="screenshot_3.jpg" alt="In purchases, the products are found by the code of the vendor" style="display: block; width: 100%; height: auto; border: 1px solid #dddddd;"/>
+    <p style="margin: 16px 0 6px 0;">Paste the cells, or drop a CSV or XLSX file.</p>
+    <img src="screenshot_4.jpg" alt="Paste the cells, or drop a CSV or XLSX file" style="display: block; width: 100%; height: auto; border: 1px solid #dddddd;"/>
+    <!-- /screenshots -->
+
+    <h2 style="font-size: 22px; margin: 24px 0 8px 0;">How to configure it</h2>
+    <ol style="padding-left: 20px;">
+        <li>Install the module. There is nothing else to configure.</li>
+        <li>Open a quotation or a request for quotation, choose the customer or the vendor and press <strong>Paste lines</strong>, over the lines.</li>
+        <li>Paste your list, check the rows and press <strong>Add lines</strong>.</li>
+    </ol>
+    <p>The products that are remembered for each contact can be seen, changed and deleted in <strong>Sales &gt; Products &gt; Remembered Products</strong> and in <strong>Purchase &gt; Products &gt; Remembered Products</strong>.</p>
+
+    <h2 style="font-size: 22px; margin: 24px 0 8px 0;">What it does not do</h2>
+    <ul style="padding-left: 20px;">
+        <li>It does not change confirmed, locked or cancelled documents.</li>
+        <li>It does not read PDF files, images or old XLS files. The limit is 1,000 rows and 5 MB each time.</li>
+        <li>It does not add combos, because their products have to be chosen in the document, and it does not fill in the options of products that are chosen for each sale.</li>
+        <li>It does not follow the changes of the spreadsheet: it adds the lines once. Undoing a paste does not delete the products that you created with it.</li>
+    </ul>
+
+    <h2 style="font-size: 22px; margin: 24px 0 8px 0;">Your data</h2>
+    <p>The list is read in your own Odoo and it is not stored or sent to any other service. The only thing that is kept is the text and the product that you choose for a contact, if you leave that box ticked. It is deleted with the contact, the product or from the menu above. Each user works with their own access rights: to create products, they need the permission of Odoo to do it.</p>
+
+    <p style="margin-top: 32px; font-size: 14px; color: #555555;">Free module under the LGPL-3 license, made by Myndaris.</p>
+</section>

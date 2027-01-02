@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="paperformat_business_card" model="report.paperformat">
+        <field name="name">Business Cards: A4 without margins</field>
+        <field name="format">A4</field>
+        <field name="orientation">Portrait</field>
+        <field name="margin_top">0</field>
+        <field name="margin_bottom">0</field>
+        <field name="margin_left">0</field>
+        <field name="margin_right">0</field>
+        <field name="header_spacing">0</field>
+        <field name="dpi">96</field>
+        <field name="disable_shrinking" eval="True"/>
+    </record>
+
+    <record id="action_report_badges" model="ir.actions.report">
+        <field name="name">Name Badges with QR Code</field>
+        <field name="model">myndaris.business.card</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">myndaris_business_card.report_badges</field>
+        <field name="print_report_name">'Name badges'</field>
+        <field name="paperformat_id" ref="paperformat_business_card"/>
+        <field name="binding_model_id" ref="model_myndaris_business_card"/>
+    </record>
+
+    <record id="action_report_paper_cards" model="ir.actions.report">
+        <field name="name">Paper Business Cards (10 per Sheet)</field>
+        <field name="model">myndaris.business.card</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">myndaris_business_card.report_paper_cards</field>
+        <field name="print_report_name">'Business cards'</field>
+        <field name="paperformat_id" ref="paperformat_business_card"/>
+        <field name="binding_model_id" ref="model_myndaris_business_card"/>
+    </record>
+
+</odoo>

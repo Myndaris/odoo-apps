@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="myndaris_paste_lines.ProductSearch">
+        <div class="o_myndaris_paste_search form-control form-control-sm">
+            <AutoComplete sources="this.sources" placeholder.translate="Search a product..." autofocus="this.props.autofocus"/>
+        </div>
+    </t>
+
+</templates>

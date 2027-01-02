@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="data_update_campaign_view_form" model="ir.ui.view">
+        <field name="name">myndaris.data.update.campaign.form</field>
+        <field name="model">myndaris.data.update.campaign</field>
+        <field name="arch" type="xml">
+            <form string="Campaign" create="0" duplicate="0">
+                <header>
+                    <button name="action_open_updates" type="object" string="Review the Changes" class="btn-primary" context="{'myndaris_count': 'review_count'}" invisible="not review_count"/>
+                    <button name="action_send_again" type="object" string="Send Again" invisible="not failed_count" help="Try again the emails that the mail server could not send"/>
+                    <button name="action_remind" type="object" string="Send a Reminder" invisible="not unanswered_count" confirm="Do you want to send a reminder to the contacts that have not answered?" confirm-title="Send a reminder" confirm-label="Send"/>
+                    <button name="action_cancel" type="object" string="Cancel the Links" invisible="not unanswered_count" confirm="The contacts that have not answered will not be able to use their links. Do you want to cancel them?" confirm-title="Cancel the links" confirm-label="Cancel the Links" cancel-label="Keep Them"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_open_updates" type="object" class="oe_stat_button" icon="check" context="{'myndaris_count': 'confirmed_count'}">
+                            <field name="confirmed_count" widget="statinfo"/>
+                        </button>
+                        <button name="action_open_updates" type="object" class="oe_stat_button" icon="edit" context="{'myndaris_count': 'changed_count'}">
+                            <field name="changed_count" widget="statinfo"/>
+                        </button>
+                        <button name="action_open_updates" type="object" class="oe_stat_button" icon="schedule" context="{'myndaris_count': 'unanswered_count'}">
+                            <field name="unanswered_count" widget="statinfo"/>
+                        </button>
+                        <button name="action_open_updates" type="object" class="oe_stat_button" icon="warning" context="{'myndaris_count': 'bounced_count'}">
+                            <field name="bounced_count" widget="statinfo"/>
+                        </button>
+                        <button name="action_open_updates" type="object" class="oe_stat_button" icon="mail" context="{'myndaris_count': 'failed_count'}" invisible="not failed_count">
+                            <field name="failed_count" widget="statinfo"/>
+                        </button>
+                    </div>
+                    <div class="oe_title">
+                        <label for="name" string="Campaign"/>
+                        <h1><field name="name" placeholder="e.g. Customers 2027"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="user_id" widget="many2one_avatar_user"/>
+                            <field name="total_count"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                        <group>
+                            <field name="sent_count"/>
+                            <field name="opened_count"/>
+                            <field name="answer_rate" widget="progressbar"/>
+                        </group>
+                    </group>
+                    <field name="update_ids" readonly="1">
+                        <list limit="80">
+                            <field name="partner_id"/>
+                            <field name="email"/>
+                            <field name="date_answered" widget="datetime" options="{'show_time': false}" width="120px"/>
+                            <field name="change_count" string="Changes" width="100px"/>
+                            <field name="mail_error" column_invisible="not parent.failed_count"/>
+                            <field name="state" widget="badge" decoration-warning="state == 'review'" decoration-success="state in ('confirmed', 'done')" decoration-danger="state in ('bounced', 'failed') or (state == 'queued' and mail_error)" decoration-info="state in ('sent', 'opened')"/>
+                        </list>
+                    </field>
+                    <field name="review_count" invisible="1"/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="data_update_campaign_view_list" model="ir.ui.view">
+        <field name="name">myndaris.data.update.campaign.list</field>
+        <field name="model">myndaris.data.update.campaign</field>
+        <field name="arch" type="xml">
+            <list create="0" duplicate="0" sample="1">
+                <field name="name" width="220px"/>
+                <field name="user_id" widget="many2one_avatar_user" optional="show"/>
+                <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+                <field name="total_count"/>
+                <field name="sent_count" optional="show"/>
+                <field name="opened_count" optional="hide"/>
+                <field name="confirmed_count" width="110px"/>
+                <field name="changed_count" width="120px"/>
+                <field name="unanswered_count" width="120px"/>
+                <field name="bounced_count" optional="hide" width="145px"/>
+                <field name="failed_count" optional="hide"/>
+                <field name="review_count" decoration-warning="review_count"/>
+                <field name="answer_rate" widget="progressbar"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="data_update_campaign_view_kanban" model="ir.ui.view">
+        <field name="name">myndaris.data.update.campaign.kanban</field>
+        <field name="model">myndaris.data.update.campaign</field>
+        <field name="arch" type="xml">
+            <kanban create="0" sample="1">
+                <templates>
+                    <t t-name="card">
+                        <field name="name" class="fw-bold fs-5 mb-2"/>
+                        <div>Contacts: <field name="total_count"/></div>
+                        <div>Confirmed: <field name="confirmed_count"/></div>
+                        <div>With changes: <field name="changed_count"/></div>
+                        <div>Not answered: <field name="unanswered_count"/></div>
+                        <footer>
+                            <field name="user_id" widget="many2one_avatar_user" class="ms-auto"/>
+                        </footer>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="data_update_campaign_view_search" model="ir.ui.view">
+        <field name="name">myndaris.data.update.campaign.search</field>
+        <field name="model">myndaris.data.update.campaign</field>
+        <field name="arch" type="xml">
+            <search string="Search Campaigns">
+                <field name="name"/>
+                <field name="user_id"/>
+                <field name="update_ids" string="Contact" filter_domain="[('update_ids.partner_id', 'ilike', self)]"/>
+                <filter name="my_campaigns" string="My Campaigns" domain="[('user_id', '=', uid)]"/>
+                <group>
+                    <filter name="group_user" string="Responsible" context="{'group_by': 'user_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_data_update_campaign" model="ir.actions.act_window">
+        <field name="name">Data Check Campaigns</field>
+        <field name="res_model">myndaris.data.update.campaign</field>
+        <field name="view_mode">list,kanban,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Ask several contacts at the same time</p>
+            <p>Choose them in the list of contacts and press Actions &gt; Ask to check their data. Here you see how many have opened the email, answered or changed something.</p>
+        </field>
+    </record>
+
+</odoo>
