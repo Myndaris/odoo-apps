@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.myndaris.flipbook</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="website.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//block[@id='website_settings']" position="after">
+                <block title="PDF Flipbooks" id="myndaris_flipbook_settings" invisible="not website_id">
+                    <setting id="myndaris_flipbook_file_setting" string="Maximum PDF Size" help="For all the websites. With its default settings, Odoo itself cannot receive files of more than about 95 MB.">
+                        <div>
+                            <field name="myndaris_flipbook_max_file_size" class="oe_inline" style="max-width: 5rem"/> <span>MB</span>
+                        </div>
+                        <div>
+                            <button type="action" name="%(myndaris_flipbook.flipbook_action)d" string="Add and edit the flipbooks" class="btn-link mt-2" icon="oi-arrow-right"/>
+                        </div>
+                        <div class="mt-2"><a href="/flipbook" target="_blank">See the page with all of them: /flipbook</a></div>
+                    </setting>
+                    <setting id="myndaris_flipbook_credit_setting" help="Optional and off by default. It is a small text under the books.">
+                        <field name="myndaris_flipbook_credit"/>
+                    </setting>
+                </block>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

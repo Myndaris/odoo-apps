@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- The content is only an example for the list of blocks: the page loads the flipbook that is chosen. -->
+    <template id="s_myndaris_flipbook" name="Flipbook">
+        <section class="s_myndaris_flipbook pt48 pb48" data-design="book">
+            <div class="container">
+                <div class="o_myndaris_flipbook_slot o_not_editable" contenteditable="false">
+                    <div class="o_myndaris_flipbook_sample">
+                        <svg viewBox="0 0 600 330" aria-hidden="true">
+                            <path d="M0 0h600v330H0z" fill="#E9ECEF"/>
+                            <path d="M110 40h190v250H110z" fill="#FFFFFF"/><path d="M300 40h190v250H300z" fill="#F8F9FA"/>
+                            <path d="M130 62h150v92H130z" fill="#1A9C86"/><path d="M130 172h110v10H130zM130 194h150v6H130zM130 208h150v6H130zM130 222h120v6H130z" fill="#ADB5BD"/>
+                            <path d="M320 62h70v84h-70z" fill="#F2B84B"/><path d="M400 62h70v84h-70z" fill="#5B8DEF"/><path d="M320 160h70v84h-70z" fill="#E77C5B"/><path d="M400 160h70v84h-70z" fill="#1A9C86"/>
+                            <path d="M490 290l-52 0q36-8 52-46z" fill="#CED4DA"/><path d="M300 40v250" stroke="#DEE2E6" stroke-width="2"/>
+                            <path d="M70 150l-16 15 16 15M530 150l16 15-16 15" fill="none" stroke="#495057" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </template>
+
+    <template id="snippets" name="Flipbook Snippet" inherit_id="website.snippets">
+        <xpath expr="//snippets[@id='snippet_structure']/t[@t-snippet='website.s_countdown']" position="after">
+            <t t-snippet="myndaris_flipbook.s_myndaris_flipbook" string="Flipbook" group="content"
+               t-thumbnail="/myndaris_flipbook/static/src/img/s_myndaris_flipbook.svg">
+                <keywords>pdf, catalog, catalogue, brochure, magazine, menu, book, flip, pages, viewer, document</keywords>
+            </t>
+        </xpath>
+        <xpath expr="//snippets[@id='snippet_content']" position="inside">
+            <t t-snippet="myndaris_flipbook.s_myndaris_flipbook" string="Flipbook"
+               t-thumbnail="/myndaris_flipbook/static/src/img/s_myndaris_flipbook.svg"/>
+        </xpath>
+    </template>
+
+</odoo>

@@ -1,0 +1,217 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Drawing made with lines. The text next to it always says the same. -->
+    <template id="tracking_icon" name="Order Tracking: Drawing">
+        <svg class="o_mot_icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path t-att-d="tracking_icon"/></svg>
+    </template>
+
+    <template id="tracking_credit" name="Order Tracking: Credit">
+        <p t-if="website.myndaris_tracking_credit" class="small text-center mt-4 mb-0">
+            <a href="https://myndaris.com/" target="_blank" rel="nofollow noopener" class="text-muted" t-translation="off">Powered by Myndaris</a>
+        </p>
+    </template>
+
+    <template id="tracking_contact" name="Order Tracking: Questions">
+        <section t-if="contact['email'] or contact['phone'] or contact['text']" class="o_mot_contact card mt-4" aria-labelledby="o_mot_contact_title">
+            <div class="card-body p-4 d-md-flex align-items-center justify-content-between gap-4">
+                <div>
+                    <h2 id="o_mot_contact_title" class="h5 mb-1" t-if="tracking">Any question about this order?</h2>
+                    <h2 id="o_mot_contact_title" class="h5 mb-1" t-else="">Can't find your order?</h2>
+                    <p t-if="contact['text']" class="o_mot_lines mb-0 text-muted" t-out="contact['text']"/>
+                    <p t-elif="contact['email'] and contact['phone']" class="mb-0 text-muted">Write to us or call us and we will help you.</p>
+                    <p t-elif="contact['email']" class="mb-0 text-muted">Write to us and we will help you.</p>
+                    <p t-else="" class="mb-0 text-muted">Call us and we will help you.</p>
+                </div>
+                <div class="d-flex flex-wrap gap-2 mt-3 mt-md-0 flex-shrink-0">
+                    <a t-if="contact['email']" class="btn btn-outline-primary"
+                       t-attf-href="mailto:#{contact['email']}#{'?subject=' + mail_subject if mail_subject else ''}">
+                        <t t-set="tracking_icon" t-valuef="M3 5.5h18v13H3zM3 7l9 6.5L21 7"/>
+                        <t t-call="myndaris_order_tracking.tracking_icon"/>
+                        <span>Email us</span>
+                    </a>
+                    <a t-if="contact['phone']" class="btn btn-outline-primary"
+                       t-attf-href="tel:#{''.join(char for char in contact['phone'] if char in '+0123456789')}">
+                        <t t-set="tracking_icon" t-valuef="M7 3H4a1 1 0 0 0-1 1c0 9.4 7.6 17 17 17a1 1 0 0 0 1-1v-3.5l-5-1.8-2.2 2.3a14 14 0 0 1-5.8-5.8L9.3 8.5z"/>
+                        <t t-call="myndaris_order_tracking.tracking_icon"/>
+                        <span t-out="contact['phone']"/>
+                    </a>
+                </div>
+            </div>
+        </section>
+    </template>
+
+    <!-- Form -->
+    <template id="tracking_form" name="Order Tracking: Form">
+        <t t-call="website.layout">
+            <t t-set="additional_title">Track your order</t>
+            <div id="wrap" class="o_myndaris_tracking">
+                <div class="oe_structure" id="oe_structure_myndaris_tracking_top"/>
+                <div class="container py-5">
+                    <div class="row justify-content-center">
+                        <div class="col-md-10 col-lg-8 col-xl-7">
+                            <div class="text-center mb-4">
+                                <span class="o_mot_badge">
+                                    <t t-set="tracking_icon" t-valuef="M2 6h12v10H2zM14 10h4l4 3v3h-8M4 17a2 2 0 1 0 4 0a2 2 0 1 0-4 0M16 17a2 2 0 1 0 4 0a2 2 0 1 0-4 0"/>
+                                    <t t-call="myndaris_order_tracking.tracking_icon"/>
+                                </span>
+                                <h1 class="h2 mt-3">Track your order</h1>
+                                <p t-if="website.myndaris_tracking_intro" class="o_mot_lines text-muted mb-0" t-out="website.myndaris_tracking_intro"/>
+                                <p t-elif="identify == 'email'" class="text-muted mb-0">Write your order number and the email you used when buying. You do not need an account.</p>
+                                <p t-elif="identify == 'postcode'" class="text-muted mb-0">Write your order number and your postcode. You do not need an account.</p>
+                                <p t-else="" class="text-muted mb-0">Write your order number and your email or postcode. You do not need an account.</p>
+                            </div>
+                            <div t-if="error" class="alert alert-danger" role="alert" id="o_mot_error">
+                                <t t-if="error == 'missing'">Please fill in both fields.</t>
+                                <t t-elif="error == 'proof' and identify == 'email'">Please write a valid email address.</t>
+                                <t t-elif="error == 'proof' and identify == 'postcode'">Please write a valid postcode.</t>
+                                <t t-elif="error == 'proof'">Please write a valid email address or postcode.</t>
+                                <t t-elif="error == 'visitor'">There have been too many attempts from your connection. Please try again in an hour, or use the link in our emails about your order.</t>
+                                <t t-elif="error == 'email'">There have been too many attempts with this email. Please use the link in our emails about your order, or try again tomorrow.</t>
+                                <t t-elif="error == 'order' and identify == 'both'">There have been too many attempts for this order number. Please use the email of the order instead of the postcode, or the link in our emails about your order.</t>
+                                <t t-elif="error == 'order'">There have been too many attempts for this order number. Please try again tomorrow, or use the link in our emails about your order.</t>
+                                <t t-elif="error == 'old_link'">This link is no longer valid. You can still look for your order here.</t>
+                                <t t-else="">We cannot find an order with this data. Please check that both are written as in the order confirmation. Orders finished some time ago are no longer shown.</t>
+                            </div>
+                            <div class="card">
+                                <form action="/track-order" method="post" class="card-body p-4">
+                                    <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                                    <div class="mb-3">
+                                        <label class="form-label fw-bold" for="o_mot_number">Order number</label>
+                                        <input type="text" class="form-control form-control-lg" id="o_mot_number" name="order_number" required="required"
+                                               maxlength="64" autocomplete="off" autocapitalize="characters" spellcheck="false"
+                                               aria-describedby="o_mot_number_help" t-att-value="order_number"/>
+                                        <div class="form-text" id="o_mot_number_help">It is in the order confirmation, for example S00012.</div>
+                                    </div>
+                                    <div class="mb-4">
+                                        <label class="form-label fw-bold" for="o_mot_proof">
+                                            <t t-if="identify == 'email'">Email of the order</t>
+                                            <t t-elif="identify == 'postcode'">Postcode of the order</t>
+                                            <t t-else="">Email or postcode of the order</t>
+                                        </label>
+                                        <input t-att-type="'email' if identify == 'email' else 'text'" class="form-control form-control-lg" id="o_mot_proof"
+                                               name="order_proof" required="required" maxlength="254" spellcheck="false" autocapitalize="none"
+                                               t-att-autocomplete="'postal-code' if identify == 'postcode' else 'email'" t-att-value="order_proof"/>
+                                    </div>
+                                    <button type="submit" class="btn btn-primary btn-lg w-100">See my order</button>
+                                    <p t-if="is_signed_in" class="text-center mt-3 mb-0"><a href="/my/orders">See all the orders of my account</a></p>
+                                </form>
+                            </div>
+                            <t t-call="myndaris_order_tracking.tracking_contact"/>
+                            <t t-call="myndaris_order_tracking.tracking_credit"/>
+                        </div>
+                    </div>
+                </div>
+                <div class="oe_structure" id="oe_structure_myndaris_tracking_bottom"/>
+            </div>
+        </t>
+    </template>
+
+    <template id="tracking_steps" name="Order Tracking: Line of Steps">
+        <ol class="o_mot_steps" aria-label="Steps of the order">
+            <li t-foreach="tracking['steps']" t-as="step" t-attf-class="o_mot_step o_mot_step_#{step['state']}"
+                t-att-aria-current="'step' if step['state'] == 'current' else None">
+                <span class="o_mot_dot">
+                    <t t-set="tracking_icon" t-value="step['icon']"/>
+                    <t t-call="myndaris_order_tracking.tracking_icon"/>
+                </span>
+                <span class="o_mot_step_text">
+                    <span class="o_mot_step_name" t-out="step['name']"/>
+                    <span class="o_mot_step_date">
+                        <t t-if="step['date']" t-out="step['date']"/>
+                        <span t-if="step['state'] == 'done'" class="visually-hidden">Done</span>
+                        <span t-if="step['state'] == 'next'" class="visually-hidden">Still to come</span>
+                    </span>
+                </span>
+            </li>
+        </ol>
+    </template>
+
+    <template id="tracking_shipment" name="Order Tracking: Shipment">
+        <div class="card h-100 o_mot_shipment">
+            <div class="card-body p-4">
+                <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                    <h2 class="h5 mb-0" t-out="shipment['title']"/>
+                    <span t-if="shipment['label']" t-attf-class="o_mot_label o_mot_label_#{shipment['stage']}">
+                        <t t-out="shipment['label']"/><t t-if="shipment['date']"> · <t t-out="shipment['date']"/></t>
+                    </span>
+                </div>
+                <p t-if="shipment['is_dropship']" class="small text-muted">It is sent directly from our supplier, so it can arrive on a different day.</p>
+                <p t-if="shipment['carrier']" class="mb-2"><span class="text-muted">Delivery method:</span> <t t-out="shipment['carrier']"/></p>
+                <div t-foreach="shipment['parcels']" t-as="parcel" class="d-flex flex-wrap align-items-center gap-2 mb-2">
+                    <span t-if="parcel['number']"><span class="text-muted">Tracking number:</span> <strong class="text-break" t-out="parcel['number']"/></span>
+                    <a t-if="parcel['url']" t-att-href="parcel['url']" target="_blank" rel="nofollow noopener noreferrer" class="btn btn-sm btn-primary">Follow the parcel</a>
+                </div>
+                <ul t-if="shipment['lines']" class="o_mot_products list-unstyled mb-0">
+                    <li t-foreach="shipment['lines']" t-as="product">
+                        <img t-if="product['image']" t-att-src="product['image']" alt="" width="56" height="56" loading="lazy"/>
+                        <span t-else="" class="o_mot_no_image">
+                            <t t-set="tracking_icon" t-valuef="M3 7.5l9-4.5 9 4.5v9L12 21l-9-4.5zM3 7.5l9 4.5 9-4.5M12 12v9"/>
+                            <t t-call="myndaris_order_tracking.tracking_icon"/>
+                        </span>
+                        <span class="o_mot_product_name">
+                            <t t-out="product['name']"/>
+                            <span t-if="product['situation']" class="d-block small text-muted" t-out="product['situation']"/>
+                        </span>
+                        <span t-if="product['quantity']" class="o_mot_quantity"><span class="visually-hidden">Quantity:</span> × <t t-out="product['quantity']"/></span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </template>
+
+    <!-- Situation of an order -->
+    <template id="tracking_page" name="Order Tracking: Order">
+        <t t-call="website.layout">
+            <t t-set="additional_title">Your order</t>
+            <div id="wrap" class="o_myndaris_tracking">
+                <div class="container py-4 py-md-5">
+                    <div class="row justify-content-center">
+                        <div class="col-xl-10">
+                            <div class="d-flex flex-wrap justify-content-between align-items-baseline gap-2 mb-3">
+                                <p class="mb-0">Order <strong class="o_mot_order_name" t-out="tracking['name']"/> <span class="text-muted">· placed on <t t-out="tracking['placed_on']"/></span></p>
+                                <a href="/track-order">Look for another order</a>
+                            </div>
+                            <section t-attf-class="card o_mot_main o_mot_#{tracking['status']}">
+                                <div class="card-body p-4 p-md-5">
+                                    <div class="d-flex flex-column flex-md-row align-items-md-center gap-3 gap-md-4">
+                                        <span class="o_mot_badge">
+                                            <t t-set="tracking_icon" t-value="tracking['icon']"/>
+                                            <t t-call="myndaris_order_tracking.tracking_icon"/>
+                                        </span>
+                                        <div class="flex-grow-1">
+                                            <h1 class="h2 mb-1" t-out="tracking['title']"/>
+                                            <p t-if="tracking['message']" class="o_mot_lines mb-0" t-out="tracking['message']"/>
+                                        </div>
+                                        <p t-if="tracking['expected']" class="o_mot_expected mb-0">
+                                            <span class="d-block small text-muted">Expected</span>
+                                            <strong t-out="tracking['expected']"/>
+                                        </p>
+                                    </div>
+                                    <div t-foreach="tracking['notices']" t-as="notice" class="alert alert-warning mt-4 mb-0" role="status" t-out="notice"/>
+                                    <div t-if="tracking['steps']" class="mt-4 mt-md-5">
+                                        <t t-call="myndaris_order_tracking.tracking_steps"/>
+                                    </div>
+                                </div>
+                            </section>
+                            <section t-if="tracking['note']" class="o_mot_note card mt-4" aria-labelledby="o_mot_note_title">
+                                <div class="card-body p-4">
+                                    <h2 id="o_mot_note_title" class="h5 mb-2">A message for you <small t-if="tracking['note_date']" class="text-muted fw-normal">· <t t-out="tracking['note_date']"/></small></h2>
+                                    <p class="o_mot_lines mb-0" t-out="tracking['note']"/>
+                                </div>
+                            </section>
+                            <div t-if="tracking['shipments']" class="row g-4 mt-0">
+                                <div t-foreach="tracking['shipments']" t-as="shipment" t-attf-class="#{'col-lg-6' if len(tracking['shipments']) &gt; 1 else 'col-12'}">
+                                    <t t-call="myndaris_order_tracking.tracking_shipment"/>
+                                </div>
+                            </div>
+                            <t t-call="myndaris_order_tracking.tracking_contact"/>
+                            <t t-call="myndaris_order_tracking.tracking_credit"/>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+
+</odoo>

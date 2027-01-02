@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="dispatch_preview_view_form" model="ir.ui.view">
+        <field name="name">myndaris.dispatch.preview.form</field>
+        <field name="model">myndaris.dispatch.preview</field>
+        <field name="arch" type="xml">
+            <form string="What a Customer Would See">
+                <sheet>
+                    <field name="timetable_id" invisible="1"/>
+                    <field name="company_id" invisible="1"/>
+                    <group>
+                        <group>
+                            <field name="day"/>
+                            <field name="hour" widget="float_time"/>
+                            <field name="lang"/>
+                        </group>
+                        <group>
+                            <field name="product_tmpl_id" placeholder="Any product" options="{'no_create': True, 'no_open': True}"/>
+                            <field name="shortage"/>
+                            <field name="country_id" placeholder="Not known" options="{'no_create': True, 'no_open': True}"/>
+                            <field name="state_id" invisible="not country_id" options="{'no_create': True, 'no_open': True}"/>
+                        </group>
+                    </group>
+                    <separator string="The Shop Says"/>
+                    <field name="message" nolabel="1" readonly="1"/>
+                    <separator string="The Next Two Weeks" class="mt-4"/>
+                    <field name="schedule" nolabel="1" readonly="1"/>
+                </sheet>
+                <footer>
+                    <button string="Close" special="cancel" class="btn-primary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+</odoo>

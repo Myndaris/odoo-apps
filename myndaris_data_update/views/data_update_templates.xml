@@ -1,0 +1,278 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <template id="page_check" name="Data Check: What the Customer Sees">
+        <t t-set="title">Your details</t>
+        <t t-set="additional_title" t-value="title"/>
+        <t t-set="pageName" t-value="'o_myndaris_data_page'"/>
+        <t t-call="portal.frontend_layout">
+            <div id="wrap" class="o_myndaris_data container py-4 py-md-5">
+                <t t-call="myndaris_data_update.page_preview"/>
+                <h1 class="h2 mb-3">Are your details still correct?</h1>
+                <p class="fs-5">
+                    This is what <strong t-out="data_company.name"/> has about <strong t-out="data_update.partner_id.name"/>.
+                    <t t-if="page['can_correct']">If something is wrong or missing, you can correct it in a minute.</t>
+                </p>
+                <p t-if="data_company.myndaris_data_message" class="o_myndaris_data_text" t-out="data_company.myndaris_data_message"/>
+
+                <div class="card shadow-sm my-4">
+                    <div class="card-body p-3 p-md-4">
+                        <dl class="o_myndaris_data_list mb-0">
+                            <div t-foreach="page['fields']" t-as="row">
+                                <dt t-out="row['label']"/>
+                                <dd><t t-call="myndaris_data_update.page_value"/></dd>
+                            </div>
+                            <div t-if="page['address']">
+                                <t t-set="row" t-value="page['address']"/>
+                                <dt>Address</dt>
+                                <dd><t t-call="myndaris_data_update.page_value"/></dd>
+                            </div>
+                            <t t-if="page['deliveries']">
+                                <div t-foreach="page['deliveries']['addresses']" t-as="row">
+                                    <dt>Delivery address</dt>
+                                    <dd><t t-call="myndaris_data_update.page_value"/></dd>
+                                </div>
+                                <div t-if="not page['deliveries']['addresses']">
+                                    <dt>Delivery address</dt>
+                                    <dd class="text-muted">The same address</dd>
+                                </div>
+                            </t>
+                            <div t-foreach="page['contacts']" t-as="row">
+                                <dt>
+                                    <t t-out="row['label']"/>
+                                    <small class="d-block fw-normal text-muted" t-out="row['help']"/>
+                                </dt>
+                                <dd>
+                                    <span t-if="row['text']" class="o_myndaris_data_text" t-out="row['text']"/>
+                                    <span t-else="" class="text-muted">Nobody in particular</span>
+                                </dd>
+                            </div>
+                        </dl>
+                    </div>
+                </div>
+
+                <div class="d-grid d-sm-flex gap-3 mb-4">
+                    <form t-if="not is_preview" t-att-action="page_url" method="post" class="d-grid">
+                        <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                        <button type="submit" name="confirm" value="1" class="btn btn-primary btn-lg">Everything is correct</button>
+                    </form>
+                    <button t-else="" type="button" class="btn btn-primary btn-lg" disabled="disabled">Everything is correct</button>
+                    <a t-if="page['can_correct']" class="btn btn-light border btn-lg" t-att-href="edit_url">Correct something</a>
+                </div>
+                <t t-call="myndaris_data_update.page_safety"/>
+                <t t-call="myndaris_data_update.page_credit"/>
+            </div>
+        </t>
+    </template>
+
+    <template id="page_form" name="Data Check: Form to Correct the Data">
+        <t t-set="title">Correct your details</t>
+        <t t-set="additional_title" t-value="title"/>
+        <t t-set="pageName" t-value="'o_myndaris_data_page'"/>
+        <t t-call="portal.frontend_layout">
+            <div id="wrap" class="o_myndaris_data container py-4 py-md-5">
+                <t t-call="myndaris_data_update.page_preview"/>
+                <h1 class="h2 mb-3">Correct your details</h1>
+                <p>Change only what is wrong and send your answer to <t t-out="data_company.name"/>.</p>
+                <div t-if="errors" class="alert alert-danger" role="alert">
+                    <strong>It has not been sent yet.</strong> Please check the fields marked in red.
+                </div>
+
+                <form t-att-action="page_url" method="post" class="o_myndaris_data_form" novalidate="novalidate">
+                    <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                    <input type="hidden" name="seen" t-att-value="signed_seen"/>
+
+                    <fieldset t-if="page['fields'] or page['address']" class="card shadow-sm my-4">
+                        <div class="card-body p-3 p-md-4">
+                            <legend class="h5">Your details</legend>
+                            <div class="row g-3">
+                                <t t-foreach="page['fields']" t-as="block">
+                                    <t t-call="myndaris_data_update.page_block"/>
+                                </t>
+                                <t t-if="page['address']">
+                                    <t t-set="block" t-value="page['address']"/>
+                                    <t t-set="block_label">Address</t>
+                                    <t t-call="myndaris_data_update.page_block"/>
+                                </t>
+                            </div>
+                        </div>
+                    </fieldset>
+
+                    <fieldset t-if="page['deliveries']" class="card shadow-sm my-4">
+                        <div class="card-body p-3 p-md-4">
+                            <legend class="h5">Delivery addresses</legend>
+                            <p class="text-muted">Where we send your orders, with the person who receives them. Leave it empty if it is the same address.</p>
+                            <t t-foreach="page['deliveries']['addresses']" t-as="block">
+                                <details t-if="page['deliveries']['mode'] == 'ask'" class="border rounded mb-3" t-att-open="any(name.startswith(block['prefix'] + '_') for name in errors) or None">
+                                    <summary class="p-3">
+                                        <strong><t t-if="block['name']" t-out="block['name']"/><t t-else="">Delivery address</t></strong>
+                                        <span class="d-block text-muted" t-out="', '.join((block['text'] or '').splitlines()[1:])"/>
+                                    </summary>
+                                    <div class="p-3 pt-0">
+                                        <div class="row g-3">
+                                            <t t-set="inputs" t-value="block['inputs']"/>
+                                            <t t-call="myndaris_data_update.page_inputs"/>
+                                        </div>
+                                        <div class="form-check mt-3">
+                                            <input type="checkbox" class="form-check-input" value="1" t-att-id="block['prefix'] + '_remove'" t-att-name="block['prefix'] + '_remove'" t-att-checked="values.get(block['prefix'] + '_remove') and 'checked'"/>
+                                            <label class="form-check-label" t-att-for="block['prefix'] + '_remove'">We do not use this address any more</label>
+                                        </div>
+                                    </div>
+                                </details>
+                                <p t-else="" class="o_myndaris_data_text" t-out="block['text']"/>
+                            </t>
+                            <t t-if="page['deliveries']['mode'] == 'ask'">
+                                <details t-foreach="page['deliveries']['new']" t-as="block" class="o_myndaris_data_new border rounded mb-3" t-att-open="any(name.startswith(block['prefix'] + '_') for name in errors) or None">
+                                    <summary class="p-3">Add a delivery address</summary>
+                                    <div class="row g-3 p-3 pt-0">
+                                        <t t-set="inputs" t-value="block['inputs']"/>
+                                        <t t-call="myndaris_data_update.page_inputs"/>
+                                    </div>
+                                </details>
+                            </t>
+                        </div>
+                    </fieldset>
+
+                    <fieldset t-foreach="page['contacts']" t-as="block" class="card shadow-sm my-4">
+                        <div class="card-body p-3 p-md-4">
+                            <legend class="h5" t-out="block['label']"/>
+                            <p class="text-muted"><t t-out="block['help']"/> <t t-if="block['mode'] == 'ask'">Leave it empty if nobody in particular does.</t></p>
+                            <div t-if="block['mode'] == 'ask'" class="row g-3">
+                                <t t-set="inputs" t-value="block['inputs']"/>
+                                <t t-call="myndaris_data_update.page_inputs"/>
+                            </div>
+                            <p t-else="" class="o_myndaris_data_text mb-0" t-out="block['text'] or '—'"/>
+                        </div>
+                    </fieldset>
+
+                    <div class="row g-3 my-3">
+                        <div class="col-sm-12">
+                            <label class="form-label" for="o_data_comment">Comments (optional)</label>
+                            <textarea class="form-control" id="o_data_comment" name="comment" rows="3" t-att-maxlength="sizes['comment']" aria-describedby="o_data_comment_help" t-out="values.get('comment') or ''"/>
+                            <div class="form-text" id="o_data_comment_help">Please do not write bank accounts or passwords here.</div>
+                        </div>
+                        <div class="col-sm-6">
+                            <label class="form-label" for="o_data_answered_by">Your name</label>
+                            <input type="text" class="form-control" id="o_data_answered_by" name="answered_by" autocomplete="name" t-att-maxlength="sizes['name']" t-att-value="values.get('answered_by')"/>
+                        </div>
+                    </div>
+
+                    <div class="d-grid d-sm-flex gap-3 my-4">
+                        <button type="submit" class="btn btn-primary btn-lg" t-att-disabled="is_preview and 'disabled'">Send my answer</button>
+                        <a class="btn btn-light border btn-lg" t-att-href="page_url">Back</a>
+                    </div>
+                </form>
+                <t t-call="myndaris_data_update.page_safety"/>
+                <t t-call="myndaris_data_update.page_credit"/>
+            </div>
+        </t>
+    </template>
+
+    <template id="page_thanks" name="Data Check: Thank You">
+        <t t-set="title">Thank you</t>
+        <t t-set="additional_title" t-value="title"/>
+        <t t-set="pageName" t-value="'o_myndaris_data_page'"/>
+        <t t-call="portal.frontend_layout">
+            <div id="wrap" class="o_myndaris_data container py-5 text-center">
+                <svg class="o_myndaris_data_done mb-3" viewBox="0 0 64 64" width="72" height="72" aria-hidden="true">
+                    <circle cx="32" cy="32" r="30" fill="#198754"/>
+                    <path d="M19 33l9 9 17-19" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <h1 class="h2">Thank you</h1>
+                <p class="fs-5"><strong t-out="data_company.name"/> has received your answer.</p>
+                <p class="text-muted">The link of the email does not work any more, so you can close this page. If you remember something else, reply to the email.</p>
+                <t t-call="myndaris_data_update.page_credit"/>
+            </div>
+        </t>
+    </template>
+
+    <template id="page_closed" name="Data Check: The Link Is Not Valid">
+        <t t-set="title">This link is not valid</t>
+        <t t-set="additional_title" t-value="title"/>
+        <t t-set="pageName" t-value="'o_myndaris_data_page'"/>
+        <t t-call="portal.frontend_layout">
+            <div id="wrap" class="o_myndaris_data container py-5">
+                <h1 class="h2">This link is not valid</h1>
+                <p class="fs-5">It has expired, somebody has already used it or the address is not complete.</p>
+                <p>If you have not answered yet, press the button of the email again.</p>
+                <p>If you want to tell us that your details have changed, reply to the email that you received or contact us in the usual way.</p>
+                <t t-call="myndaris_data_update.page_credit"/>
+            </div>
+        </t>
+    </template>
+
+    <!-- PARTS OF THE PAGES -->
+
+    <template id="page_preview" name="Data Check: Notice of the Preview">
+        <div t-if="is_preview" class="alert alert-info" role="status">
+            <strong>Preview.</strong> Your customers see this page with their own details, in their language. Here the buttons do not send anything.
+        </div>
+    </template>
+
+    <template id="page_value" name="Data Check: One Value">
+        <span t-if="row['text']" class="o_myndaris_data_text" t-out="row['text']"/>
+        <span t-else="" class="o_myndaris_data_missing">We do not have it</span>
+    </template>
+
+    <template id="page_block" name="Data Check: Detail to Correct or Only Shown">
+        <t t-if="block['mode'] == 'ask'">
+            <t t-set="inputs" t-value="block['inputs']"/>
+            <t t-call="myndaris_data_update.page_inputs"/>
+        </t>
+        <div t-else="" t-att-class="block['inputs'][0]['class']">
+            <div class="form-label"><t t-out="block.get('label') or block_label"/></div>
+            <div class="o_myndaris_data_text o_myndaris_data_locked rounded px-3 py-2" t-out="block['text'] or '—'"/>
+            <div class="form-text">To change it, contact us.</div>
+        </div>
+    </template>
+
+    <template id="page_inputs" name="Data Check: Inputs">
+        <div t-foreach="inputs" t-as="input" t-att-class="input['class']">
+            <t t-set="input_id" t-value="'o_data_' + input['name']"/>
+            <t t-set="input_value" t-value="values.get(input['name']) or ''"/>
+            <t t-set="input_error" t-value="errors.get(input['name'])"/>
+            <label class="form-label" t-att-for="input_id" t-out="input['label']"/>
+            <select t-if="input['kind'] in ('country', 'state', 'lang')" t-att-id="input_id" t-att-name="input['name']"
+                    t-attf-class="form-select #{'is-invalid' if input_error else ''}" t-att-autocomplete="input['autocomplete']"
+                    t-att-aria-invalid="'true' if input_error else None" t-att-aria-describedby="input_id + '_error' if input_error else None"
+                    t-att-data-myndaris-country="input['name'].replace('country_id', 'state_id') if input['kind'] == 'country' else None">
+                <option t-if="input['kind'] != 'lang' or not input_value" value=""/>
+                <t t-if="input['kind'] == 'country'">
+                    <option t-foreach="countries" t-as="country" t-att-value="country.id" t-att-selected="str(country.id) == input_value and 'selected'" t-out="country.name"/>
+                </t>
+                <t t-elif="input['kind'] == 'state'">
+                    <t t-set="country_value" t-value="values.get(input['name'].replace('state_id', 'country_id'))"/>
+                    <option t-foreach="states.filtered(lambda state: str(state.country_id.id) == country_value).sorted('name')" t-as="state" t-att-value="state.id" t-att-selected="str(state.id) == input_value and 'selected'" t-out="state.name"/>
+                </t>
+                <t t-else="">
+                    <option t-foreach="languages" t-as="language" t-att-value="language[0]" t-att-selected="language[0] == input_value and 'selected'" t-out="language[1].split('/')[-1]"/>
+                </t>
+            </select>
+            <input t-else="" t-att-id="input_id" t-att-name="input['name']" t-att-type="input['kind']" t-att-value="input_value"
+                   t-attf-class="form-control #{'is-invalid' if input_error else ''}" t-att-maxlength="input['size']" t-att-autocomplete="input['autocomplete']"
+                   t-att-aria-invalid="'true' if input_error else None" t-att-aria-describedby="input_id + '_error' if input_error else None"/>
+            <div t-if="input_error" class="invalid-feedback" t-att-id="input_id + '_error'" t-out="input_error"/>
+        </div>
+    </template>
+
+    <template id="page_safety" name="Data Check: Safety Notice">
+        <div class="o_myndaris_data_safety d-flex gap-3 rounded p-3">
+            <svg class="flex-shrink-0 mt-1" viewBox="0 0 24 24" width="28" height="28" aria-hidden="true">
+                <path d="M12 2l8 3v6c0 5-3.4 9.3-8 11-4.6-1.7-8-6-8-11V5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+                <path d="M8 12l3 3 5-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <div>
+                <p class="mb-1"><strong>For your safety</strong></p>
+                <p class="mb-1">We only ask for contact details. We never ask for bank accounts, passwords or copies of identity documents, neither here nor by email.</p>
+                <p class="mb-0">This link is personal and works for one answer<t t-if="data_update.date_expiry">, until <t t-out="data_update.date_expiry" t-options="{'widget': 'date', 'format': 'long'}"/></t>.</p>
+            </div>
+        </div>
+    </template>
+
+    <template id="page_credit" name="Data Check: Credit">
+        <p t-if="data_company.myndaris_data_credit" class="mt-4 mb-0 small text-center">
+            <a href="https://myndaris.com/" target="_blank" rel="nofollow noopener" t-translation="off">Powered by Myndaris</a>
+        </p>
+    </template>
+
+</odoo>

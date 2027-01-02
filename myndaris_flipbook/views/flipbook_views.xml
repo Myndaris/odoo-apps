@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="flipbook_view_form" model="ir.ui.view">
+        <field name="name">myndaris.flipbook.view.form</field>
+        <field name="model">myndaris.flipbook</field>
+        <field name="arch" type="xml">
+            <form string="Flipbook">
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_visits" type="object" class="oe_stat_button" icon="fa-eye" invisible="not id">
+                            <field name="visit_count" widget="statinfo"/>
+                        </button>
+                        <field name="is_published" widget="website_redirect_button" invisible="not id"/>
+                    </div>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <field name="active" invisible="1"/>
+                    <field name="first_page" widget="image" class="oe_avatar" options="{'size': [0, 130]}" readonly="1" force_save="1" invisible="cover or not first_page"/>
+                    <field name="cover" widget="image" class="oe_avatar" options="{'size': [0, 130]}" readonly="1" invisible="not cover"/>
+                    <!-- on_change="0": without it, Odoo sends the whole PDF again when the title or the website change. -->
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" class="text-break" on_change="0" placeholder="e.g. Spring Catalog"/></h1>
+                        <field name="summary" placeholder="One or two sentences about the book. Visitors and search engines see them."/>
+                    </div>
+                    <group>
+                        <group string="Book">
+                            <field name="pdf" widget="myndaris_flipbook_pdf" filename="pdf_name" options="{'accepted_file_extensions': '.pdf'}"/>
+                            <field name="pdf_name" invisible="1"/>
+                            <field name="max_size" invisible="1"/>
+                            <field name="page_count" invisible="not page_count"/>
+                            <field name="page_link" widget="CopyClipboardChar" class="d-block" invisible="not id"/>
+                            <field name="website_id" on_change="0" options="{'no_create': True}" groups="website.group_multi_website" placeholder="All the websites"/>
+                        </group>
+                        <group string="Design">
+                            <field name="page_layout"/>
+                            <field name="background" widget="radio" options="{'horizontal': true}"/>
+                            <field name="show_download"/>
+                            <field name="right_to_left"/>
+                            <field name="cover" widget="image" options="{'size': [0, 90]}"/>
+                        </group>
+                    </group>
+                    <separator string="Text under the Book"/>
+                    <field name="content" nolabel="1" placeholder="Optional. A text with the main words of the book helps people find it in Google. You can also add blocks here from the website editor."/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="flipbook_view_list" model="ir.ui.view">
+        <field name="name">myndaris.flipbook.view.list</field>
+        <field name="model">myndaris.flipbook</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="page_count" width="90px"/>
+                <field name="website_id" groups="website.group_multi_website" optional="show"/>
+                <field name="write_date" string="Last Change" widget="date" optional="hide"/>
+                <field name="visit_count" width="90px"/>
+                <field name="is_published" widget="boolean_toggle" string="Published" width="110px"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="flipbook_view_kanban" model="ir.ui.view">
+        <field name="name">myndaris.flipbook.view.kanban</field>
+        <field name="model">myndaris.flipbook</field>
+        <field name="arch" type="xml">
+            <kanban sample="1">
+                <field name="cover"/>
+                <field name="first_page"/>
+                <field name="is_published"/>
+                <templates>
+                    <t t-name="card" class="flex-row gap-3">
+                        <aside style="width: 72px">
+                            <field t-if="record.cover.raw_value" name="cover" widget="image" options="{'size': [0, 100], 'img_class': 'object-fit-contain'}"/>
+                            <field t-if="!record.cover.raw_value and record.first_page.raw_value" name="first_page" widget="image" options="{'size': [0, 100], 'img_class': 'object-fit-contain'}"/>
+                        </aside>
+                        <main class="w-100">
+                            <field name="name" class="fw-bold fs-5"/>
+                            <span class="text-muted">Pages: <field name="page_count"/></span>
+                            <footer class="pt-2 mt-auto">
+                                <span>Visits: <field name="visit_count"/></span>
+                                <span t-if="record.is_published.raw_value" class="badge text-bg-success ms-auto">Published</span>
+                                <span t-if="!record.is_published.raw_value" class="badge text-bg-light ms-auto">Not published</span>
+                            </footer>
+                        </main>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="flipbook_view_search" model="ir.ui.view">
+        <field name="name">myndaris.flipbook.view.search</field>
+        <field name="model">myndaris.flipbook</field>
+        <field name="arch" type="xml">
+            <search string="Search Flipbooks">
+                <field name="name" string="Flipbook" filter_domain="['|', ('name', 'ilike', self), ('summary', 'ilike', self)]"/>
+                <filter name="published" string="Published" domain="[('is_published', '=', True)]"/>
+                <filter name="unpublished" string="Not Published" domain="[('is_published', '=', False)]"/>
+                <separator/>
+                <filter name="inactive" string="Archived" domain="[('active', '=', False)]"/>
+                <group>
+                    <filter name="group_website" string="Website" context="{'group_by': 'website_id'}" groups="website.group_multi_website"/>
+                    <filter name="group_date" string="Created on" context="{'group_by': 'create_date'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="flipbook_action" model="ir.actions.act_window">
+        <field name="name">Flipbooks</field>
+        <field name="res_model">myndaris.flipbook</field>
+        <field name="view_mode">kanban,list,form</field>
+        <field name="search_view_id" ref="flipbook_view_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Create your first flipbook</p>
+            <p>Upload the PDF of a catalog, a menu or a magazine and publish it as a book with pages that turn. Each one has its own page, and a block to show it anywhere on your website. The page with all of them is /flipbook.</p>
+        </field>
+    </record>
+
+</odoo>

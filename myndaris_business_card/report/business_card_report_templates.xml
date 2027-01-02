@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- The program that makes the PDF is old: only tables and absolute positions, in millimetres.
+         Each sheet has two columns of five cards of 85 x 54 mm, with lines to cut them. -->
+    <template id="report_styles" name="Business Cards: printed styles">
+        <style>
+            html, body, body.container, body.container-fluid, #wrapwrap, main { margin: 0 !important; padding: 0 !important; max-width: none !important; border: 0 !important; }
+            .o_mbc_sheet { position: relative; width: 210mm; height: 296mm; overflow: hidden; page-break-after: always; color: #19212c; font-family: Arial, Helvetica, sans-serif; }
+            .o_mbc_sheet_last { page-break-after: auto; }
+            .o_mbc_print { position: absolute; width: 85mm; height: 54mm; overflow: hidden; box-sizing: border-box; background: #ffffff; }
+            .o_mbc_print div { box-sizing: border-box; margin: 0; line-height: 1.22; }
+            .o_mbc_print img { display: block; }
+            .o_mbc_cut { position: absolute; background: #b9c0c9; }
+            .o_mbc_print_logo { position: absolute; }
+            .o_mbc_print_logo img { max-width: 34mm; max-height: 8mm; }
+            .o_mbc_print_logo div { font-size: 10pt; font-weight: bold; }
+            .o_mbc_print_name { font-weight: bold; }
+            .o_mbc_print_qr { position: absolute; }
+
+            .o_mbc_badge .o_mbc_print_band { position: absolute; left: 0; top: 0; width: 85mm; height: 13mm; }
+            .o_mbc_badge .o_mbc_print_logo { left: 4mm; top: 0; height: 13mm; line-height: 13mm; font-size: 0; }
+            .o_mbc_badge .o_mbc_print_logo img, .o_mbc_badge .o_mbc_print_logo div { display: inline-block; vertical-align: middle; padding: 1mm 2mm; border-radius: 1.5mm; background: #ffffff; }
+            .o_mbc_badge .o_mbc_print_logo img { max-width: 50mm; max-height: 7mm; }
+            .o_mbc_badge .o_mbc_print_photo { position: absolute; left: 4mm; top: 16mm; width: 27mm; height: 27mm; border-radius: 13.5mm; text-align: center; font-size: 28pt; font-weight: bold; line-height: 27mm; overflow: hidden; }
+            .o_mbc_badge .o_mbc_print_photo img { width: 27mm; height: 27mm; border-radius: 13.5mm; }
+            .o_mbc_badge .o_mbc_print_texts { position: absolute; left: 34mm; top: 17mm; width: 49mm; height: 16mm; overflow: hidden; }
+            .o_mbc_badge .o_mbc_print_name { font-size: 17pt; }
+            .o_mbc_badge.o_mbc_long .o_mbc_print_name { font-size: 13pt; }
+            .o_mbc_badge .o_mbc_print_job { padding-top: 1mm; font-size: 9pt; }
+            .o_mbc_badge .o_mbc_print_qr { right: 3mm; bottom: 2mm; width: 18.5mm; height: 18.5mm; }
+            .o_mbc_badge .o_mbc_print_note { position: absolute; left: 4mm; bottom: 4mm; width: 58mm; font-size: 7.5pt; color: #545f6e; }
+
+            .o_mbc_paper_card .o_mbc_print_band { position: absolute; left: 0; top: 0; width: 3mm; height: 54mm; }
+            .o_mbc_paper_card .o_mbc_print_logo { left: 8mm; top: 5mm; height: 9mm; }
+            .o_mbc_paper_card .o_mbc_print_texts { position: absolute; left: 8mm; top: 16mm; width: 50mm; height: 15mm; overflow: hidden; }
+            .o_mbc_paper_card .o_mbc_print_name { font-size: 13pt; }
+            .o_mbc_paper_card.o_mbc_long .o_mbc_print_name { font-size: 10.5pt; }
+            .o_mbc_paper_card .o_mbc_print_job { padding-top: 0.6mm; font-size: 8.5pt; }
+            .o_mbc_paper_card .o_mbc_print_details { position: absolute; left: 8mm; bottom: 3.5mm; width: 49mm; max-height: 21mm; overflow: hidden; font-size: 7pt; }
+            .o_mbc_paper_card .o_mbc_print_details div { padding-top: 0.4mm; }
+            .o_mbc_paper_card .o_mbc_print_qr { right: 2.5mm; bottom: 6mm; width: 24mm; height: 24mm; }
+            .o_mbc_paper_card .o_mbc_print_note { position: absolute; right: 2.5mm; bottom: 3.5mm; width: 24mm; text-align: center; font-size: 5.5pt; color: #545f6e; }
+        </style>
+    </template>
+
+    <template id="report_logo" name="Business Cards: printed logo">
+        <div class="o_mbc_print_logo">
+            <img t-if="card._get_logo_company()" t-att-src="image_data_uri(card.company_id.logo)" alt=""/>
+            <div t-else="" t-out="card.company_name or card.company_id.name"/>
+        </div>
+    </template>
+
+    <template id="report_sheet" name="Business Cards: printed sheet">
+        <div t-attf-class="o_mbc_sheet #{'o_mbc_sheet_last' if is_last_sheet else ''}">
+            <t t-foreach="list(enumerate(sheet))" t-as="item">
+                <t t-set="position" t-value="item[0]"/>
+                <t t-set="card" t-value="item[1]"/>
+                <t t-set="print_values" t-value="printed[card.id]"/>
+                <div t-attf-class="o_mbc_print #{card_class} #{'o_mbc_long' if len(card.name) &gt; (15 if card_class == 'o_mbc_badge' else 20) else ''}"
+                     t-attf-style="left: #{20 + 85 * (position % 2)}mm; top: #{13 + 54 * (position // 2)}mm;">
+                    <div class="o_mbc_print_band" t-attf-style="background-color: #{print_values['color']};"/>
+                    <t t-call="myndaris_business_card.report_logo"/>
+                    <div t-if="card_class == 'o_mbc_badge'" class="o_mbc_print_photo"
+                         t-attf-style="background-color: #{print_values['color']}; color: #{print_values['ink']};">
+                        <img t-if="print_values['photo']" t-att-src="print_values['photo']" alt=""/>
+                        <t t-else="" t-out="card._get_initials()"/>
+                    </div>
+                    <div class="o_mbc_print_texts">
+                        <div class="o_mbc_print_name" t-out="card.name"/>
+                        <div t-if="card.job_title" class="o_mbc_print_job" t-attf-style="color: #{print_values['text_color']};" t-out="card.job_title"/>
+                    </div>
+                    <t t-if="card_class == 'o_mbc_badge'">
+                        <div class="o_mbc_print_note">Scan the code to save my contact</div>
+                    </t>
+                    <t t-else="">
+                        <div class="o_mbc_print_details">
+                            <div t-if="card.mobile" t-out="card.mobile"/>
+                            <div t-if="card.phone" t-out="card.phone"/>
+                            <div t-if="card.email" t-out="card.email"/>
+                            <div t-if="print_values['website']" t-out="print_values['website']"/>
+                            <div t-if="print_values['address']" t-out="print_values['address']"/>
+                        </div>
+                        <div class="o_mbc_print_note">Scan to save my contact</div>
+                    </t>
+                    <img class="o_mbc_print_qr" t-att-src="image_data_uri(card.qr_code)" alt=""/>
+                </div>
+            </t>
+            <!-- Lines to cut the sheet, also outside the cards. -->
+            <div t-foreach="[20, 105, 190]" t-as="left" class="o_mbc_cut" t-attf-style="left: #{left}mm; top: 6mm; width: 1px; height: 284mm;"/>
+            <div t-foreach="[13, 67, 121, 175, 229, 283]" t-as="top" class="o_mbc_cut" t-attf-style="left: 12mm; top: #{top}mm; width: 186mm; height: 1px;"/>
+        </div>
+    </template>
+
+    <template id="report_sheets" name="Business Cards: printed sheets">
+        <t t-call="web.html_container">
+            <div class="article">
+                <t t-call="myndaris_business_card.report_styles"/>
+                <t t-foreach="sheets" t-as="sheet">
+                    <t t-set="is_last_sheet" t-value="sheet_last"/>
+                    <t t-call="myndaris_business_card.report_sheet"/>
+                </t>
+            </div>
+        </t>
+    </template>
+
+    <template id="report_badges" name="Name Badges with QR Code">
+        <t t-set="card_class" t-value="'o_mbc_badge'"/>
+        <t t-set="printed" t-value="docs._get_print_values()"/>
+        <t t-set="sheets" t-value="docs._get_sheets()"/>
+        <t t-call="myndaris_business_card.report_sheets"/>
+    </template>
+
+    <template id="report_paper_cards" name="Paper Business Cards">
+        <t t-set="card_class" t-value="'o_mbc_paper_card'"/>
+        <t t-set="printed" t-value="docs._get_print_values()"/>
+        <t t-set="sheets" t-value="docs._get_sheets(copies=10)"/>
+        <t t-call="myndaris_business_card.report_sheets"/>
+    </template>
+
+</odoo>

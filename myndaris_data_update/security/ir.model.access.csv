@@ -1,0 +1,6 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_myndaris_data_update,myndaris.data.update,model_myndaris_data_update,base.group_partner_manager,1,1,0,1
+access_myndaris_data_update_change,myndaris.data.update.change,model_myndaris_data_update_change,base.group_partner_manager,1,0,0,0
+access_myndaris_data_update_campaign,myndaris.data.update.campaign,model_myndaris_data_update_campaign,base.group_partner_manager,1,1,0,1
+access_myndaris_data_update_send,myndaris.data.update.send,model_myndaris_data_update_send,base.group_partner_manager,1,1,1,1
+access_myndaris_data_update_send_line,myndaris.data.update.send.line,model_myndaris_data_update_send_line,base.group_partner_manager,1,1,1,1

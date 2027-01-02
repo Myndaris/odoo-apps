@@ -1,0 +1,1144 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* myndaris_paste_lines
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2027-01-01 11:05+0000\n"
+"PO-Revision-Date: 2027-01-01 11:05+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: myndaris_paste_lines
+#. odoo-python
+#: code:addons/myndaris_paste_lines/models/paste_mixin.py:0
+msgid "%s is a combo: add it from the document, to choose its products."
+msgstr "%s es un combo: añádelo desde el documento, para elegir sus productos."
+
+#. module: myndaris_paste_lines
+#. odoo-python
+#: code:addons/myndaris_paste_lines/models/paste_mixin.py:0
+msgid "%s is archived."
+msgstr "%s está archivado."
+
+#. module: myndaris_paste_lines
+#. odoo-python
+#: code:addons/myndaris_paste_lines/models/purchase_order.py:0
+msgid "%s is not for purchase."
+msgstr "%s no está disponible para comprar."
+
+#. module: myndaris_paste_lines
+#. odoo-python
+#: code:addons/myndaris_paste_lines/models/sale_order.py:0
+msgid "%s is not for sale."
+msgstr "%s no está a la venta."
+
+#. module: myndaris_paste_lines
+#. odoo-javascript
+#: code:addons/myndaris_paste_lines/static/src/paste_dialog.xml:0
+msgid "Action"
+msgstr "Acción"
+
+#. module: myndaris_paste_lines
+#. odoo-javascript
+#: code:addons/myndaris_paste_lines/static/src/paste_dialog.xml:0
+msgid "Add"
+msgstr "Añadir"
+
+#. module: myndaris_paste_lines
+#. odoo-javascript
+#: code:addons/myndaris_paste_lines/static/src/paste_dialog.xml:0
+msgid "Add lines"
+msgstr "Añadir las líneas"
+
+#. module: myndaris_paste_lines
+#. odoo-javascript
+#: code:addons/myndaris_paste_lines/static/src/paste_widget.xml:0
+msgid "Add many lines at once from Excel, Google Sheets, an e-mail or a file"
+msgstr "Añade muchas líneas de una vez desde Excel, Google Sheets, un correo o un archivo"
+
+#. module: myndaris_paste_lines
+#. odoo-javascript
+#: code:addons/myndaris_paste_lines/static/src/paste_dialog.xml:0
+msgid "Add up the repeated products in one line"
+msgstr "Sumar los productos repetidos en una sola línea"
+
+#. module: myndaris_paste_lines
+#. odoo-javascript
+#: code:addons/myndaris_paste_lines/static/src/paste_dialog.js:0
+msgid "Added up"
+msgstr "Sumada"
+
+#. module: myndaris_paste_lines
+#. odoo-python
+#: code:addons/myndaris_paste_lines/models/paste_mixin.py:0
+msgid "Added up with the rows: %s"
+msgstr "Sumada con las filas: %s"
+
+#. module: myndaris_paste_lines
+#. odoo-javascript
+#: code:addons/myndaris_paste_lines/static/src/paste_dialog.xml:0
+msgid "All"
+msgstr "Todas"
+
+#. module: myndaris_paste_lines
+#. odoo-javascript
+#: code:addons/myndaris_paste_lines/static/src/paste_dialog.js:0
+msgid "Also used in the other rows with the same text: %s"
+msgstr "Usado también en las otras filas con el mismo texto: %s"
+
+#. module: myndaris_paste_lines
+#. odoo-javascript
+#: code:addons/myndaris_paste_lines/static/src/paste_dialog.xml:0
+msgid "As note"
+msgstr "Como nota"
+
+#. module: myndaris_paste_lines
+#. odoo-javascript
+#: code:addons/myndaris_paste_lines/static/src/paste_dialog.xml:0
+msgid "As section"
+msgstr "Como sección"
+
+#. module: myndaris_paste_lines
+#. odoo-javascript
+#: code:addons/myndaris_paste_lines/static/src/paste_dialog.xml:0
+msgid "Back"
+msgstr "Volver"
+
+#. module: myndaris_paste_lines
+#. odoo-javascript
+#: code:addons/myndaris_paste_lines/static/src/paste_dialog.xml:0
+msgid "Bar |"
+msgstr "Barra |"
+
+#. module: myndaris_paste_lines
+#. odoo-python
+#: code:addons/myndaris_paste_lines/models/paste_mixin.py:0
+msgid "Barcode"
+msgstr "Código de barras"
+
+#. module: myndaris_paste_lines
+#. odoo-javascript
+#: code:addons/myndaris_paste_lines/static/src/paste_dialog.xml:0
+msgid ""
+"CHAIR-01\tOffice chair\t4\n"
+"TABLE-02\tMeeting table\t1\n"
+"\n"
+"10 x LAMP-03"
+msgstr ""
+"SILLA-1\tSilla de oficina\t4\n"
+"MESA-12\tMesa de reuniones\t1\n"
+"\n"
+"10 x LAMPARA-3"
+
+#. module: myndaris_paste_lines
+#. odoo-javascript
+#: code:addons/myndaris_paste_lines/static/src/paste_dialog.xml:0
+msgid "Cancel"
+msgstr "Cancelar"
+
+#. module: myndaris_paste_lines
+#. odoo-javascript
+#: code:addons/myndaris_paste_lines/static/src/paste_dialog.xml:0
+msgid "Cells (tab)"
+msgstr "Celdas (tabulador)"
+
+#. module: myndaris_paste_lines
+#. odoo-javascript
+#: code:addons/myndaris_paste_lines/static/src/paste_dialog.js:0
+msgid "Check it"
+msgstr "Revisar"
+
+#. module: myndaris_paste_lines
+#. odoo-javascript
+#: code:addons/myndaris_paste_lines/static/src/paste_dialog.xml:0
+msgid "Check the lines"
+msgstr "Revisar las líneas"
+
+#. module: myndaris_paste_lines
+#. odoo-javascript
+#: code:addons/myndaris_paste_lines/static/src/paste_dialog.xml:0
+msgid "Choose"
+msgstr "Elegir"
+
+#. module: myndaris_paste_lines
+#. odoo-javascript
+#: code:addons/myndaris_paste_lines/static/src/paste_dialog.xml:0
+msgid "Choose a CSV or XLSX file"
+msgstr "Elegir un archivo CSV o XLSX"
+
+#. module: myndaris_paste_lines
+#. odoo-javascript
+#: code:addons/myndaris_paste_lines/static/src/paste_dialog.xml:0
+msgid "Choose another product"
+msgstr "Elegir otro producto"
+
+#. module: myndaris_paste_lines
+#. odoo-javascript
+#: code:addons/myndaris_paste_lines/static/src/paste_dialog.xml:0
+msgid ""
+"Choose over its column which one has the reference, the barcode or the name "
+"of the products."
+msgstr "Elige encima de cada columna cuál tiene la referencia, el código de barras o el nombre de los productos."
+
+#. module: myndaris_paste_lines
+#. odoo-javascript
+#: code:addons/myndaris_paste_lines/static/src/paste_dialog.xml:0
+msgid "Choose the product"
+msgstr "Elige el producto"
+
+#. module: myndaris_paste_lines
+#. odoo-python
+#: code:addons/myndaris_paste_lines/models/paste_mixin.py:0
+msgid "Chosen by you"
+msgstr "Elegido por ti"
+
+#. module: myndaris_paste_lines
+#. odoo-javascript
+#: code:addons/myndaris_paste_lines/static/src/copy_dialog.xml:0
+msgid "Close"
+msgstr "Cerrar"
+
+#. module: myndaris_paste_lines
+#. odoo-javascript
+#: code:addons/myndaris_paste_lines/static/src/paste_dialog.xml:0
+msgid "Columns of your list"
+msgstr "Columnas de tu lista"
+
+#. module: myndaris_paste_lines
+#. odoo-javascript
+#: code:addons/myndaris_paste_lines/static/src/paste_dialog.xml:0
+msgid "Comma ,"
+msgstr "Coma ,"
+
+#. module: myndaris_paste_lines
+#: model:ir.model.fields,field_description:myndaris_paste_lines.field_myndaris_paste_choice__company_id
+msgid "Company"
+msgstr "Empresa"
+
+#. module: myndaris_paste_lines
+#: model:ir.model.fields,field_description:myndaris_paste_lines.field_myndaris_paste_choice__partner_id
+#: model_terms:ir.ui.view,arch_db:myndaris_paste_lines.myndaris_paste_choice_view_search
+msgid "Contact"
+msgstr "Contacto"
+
+#. module: myndaris_paste_lines
+#. odoo-javascript
+#: code:addons/myndaris_paste_lines/static/src/copy_dialog.xml:0
+#: code:addons/myndaris_paste_lines/static/src/paste_widget.xml:0
+msgid "Copy lines"
+msgstr "Copiar líneas"
+
+#. module: myndaris_paste_lines
+#. odoo-javascript
+#: code:addons/myndaris_paste_lines/static/src/paste_dialog.xml:0
+msgid "Copy the cells with your products and paste them here"
+msgstr "Copia las celdas con tus productos y pégalas aquí"
+
+#. module: myndaris_paste_lines
+#. odoo-javascript
+#: code:addons/myndaris_paste_lines/static/src/paste_widget.xml:0
+msgid "Copy the lines of this document to paste them in a spreadsheet"
+msgstr "Copia las líneas de este documento para pegarlas en una hoja de cálculo"
+
+#. module: myndaris_paste_lines
+#. odoo-javascript
+#: code:addons/myndaris_paste_lines/static/src/paste_dialog.xml:0
+msgid "Create product"
+msgstr "Crear producto"
+
+#. module: myndaris_paste_lines
+#. odoo-javascript
+#: code:addons/myndaris_paste_lines/static/src/paste_dialog.xml:0
+msgid "Create the missing products"
+msgstr "Crear los productos que faltan"
+
+#. module: myndaris_paste_lines
+#: model:ir.model.fields,field_description:myndaris_paste_lines.field_myndaris_paste_choice__create_uid
+msgid "Created by"
+msgstr "Creado por"
+
+#. module: myndaris_paste_lines
+#: model:ir.model.fields,field_description:myndaris_paste_lines.field_myndaris_paste_choice__create_date
+msgid "Created on"
+msgstr "Creado el"
+
+#. module: myndaris_paste_lines
+#. odoo-javascript
+#: code:addons/myndaris_paste_lines/static/src/paste_dialog.xml:0
+msgid "Decimals"
+msgstr "Decimales"
+
+#. module: myndaris_paste_lines
+#. odoo-javascript
+#: code:addons/myndaris_paste_lines/static/src/paste_widget.xml:0
+msgid "Delete the lines that were added in the last paste"
+msgstr "Elimina las líneas que se añadieron en el último pegado"
+
+#. module: myndaris_paste_lines
+#. odoo-javascript
+#: code:addons/myndaris_paste_lines/static/src/paste_widget.js:0
+msgid "Delete these lines"
+msgstr "Eliminar estas líneas"
+
+#. module: myndaris_paste_lines
+#. odoo-python
+#: code:addons/myndaris_paste_lines/models/paste_mixin.py:0
+msgid "Description"
+msgstr "Descripción"
+
+#. module: myndaris_paste_lines
+#. odoo-python
+#: code:addons/myndaris_paste_lines/models/paste_mixin.py:0
+msgid "Discount (%)"
+msgstr "Descuento (%)"
+
+#. module: myndaris_paste_lines
+#: model:ir.model.fields,field_description:myndaris_paste_lines.field_myndaris_paste_choice__display_name
+#: model:ir.model.fields,field_description:myndaris_paste_lines.field_myndaris_paste_lines_mixin__display_name
+#: model:ir.model.fields,field_description:myndaris_paste_lines.field_purchase_order__display_name
+#: model:ir.model.fields,field_description:myndaris_paste_lines.field_purchase_order_line__display_name
+#: model:ir.model.fields,field_description:myndaris_paste_lines.field_sale_order__display_name
+#: model:ir.model.fields,field_description:myndaris_paste_lines.field_sale_order_line__display_name
+msgid "Display Name"
+msgstr "Nombre mostrado"
+
+#. module: myndaris_paste_lines
+#. odoo-python
+#: code:addons/myndaris_paste_lines/models/paste_mixin.py:0
+msgid "Do not use"
+msgstr "No usar"
+
+#. module: myndaris_paste_lines
+#. odoo-javascript
+#: code:addons/myndaris_paste_lines/static/src/paste_dialog.xml:0
+msgid "Estimated total without taxes:"
+msgstr "Total estimado sin impuestos:"
+
+#. module: myndaris_paste_lines
+#. odoo-python
+#: code:addons/myndaris_paste_lines/models/paste_mixin.py:0
+msgid "Found by its barcode"
+msgstr "Encontrado por su código de barras"
+
+#. module: myndaris_paste_lines
+#. odoo-python
+#: code:addons/myndaris_paste_lines/models/paste_mixin.py:0
+msgid "Found by its name"
+msgstr "Encontrado por su nombre"
+
+#. module: myndaris_paste_lines
+#. odoo-python
+#: code:addons/myndaris_paste_lines/models/paste_mixin.py:0
+msgid "Found by its reference"
+msgstr "Encontrado por su referencia"
+
+#. module: myndaris_paste_lines
+#. odoo-python
+#: code:addons/myndaris_paste_lines/models/paste_mixin.py:0
+msgid "Found by the vendor's code"
+msgstr "Encontrado por el código del proveedor"
+
+#. module: myndaris_paste_lines
+#. odoo-javascript
+#: code:addons/myndaris_paste_lines/static/src/paste_dialog.xml:0
+msgid ""
+"From Excel, Google Sheets, an e-mail or another program, with or without "
+"titles."
+msgstr "Desde Excel, Google Sheets, un correo u otro programa, con o sin títulos."
+
+#. module: myndaris_paste_lines
+#: model:ir.model.fields,field_description:myndaris_paste_lines.field_myndaris_paste_choice__id
+#: model:ir.model.fields,field_description:myndaris_paste_lines.field_myndaris_paste_lines_mixin__id
+#: model:ir.model.fields,field_description:myndaris_paste_lines.field_purchase_order__id
+#: model:ir.model.fields,field_description:myndaris_paste_lines.field_purchase_order_line__id
+#: model:ir.model.fields,field_description:myndaris_paste_lines.field_sale_order__id
+#: model:ir.model.fields,field_description:myndaris_paste_lines.field_sale_order_line__id
+msgid "ID"
+msgstr "ID"
+
+#. module: myndaris_paste_lines
+#. odoo-javascript
+#: code:addons/myndaris_paste_lines/static/src/paste_dialog.xml:0
+msgid "In your list"
+msgstr "En tu lista"
+
+#. module: myndaris_paste_lines
+#. odoo-python
+#: code:addons/myndaris_paste_lines/models/paste_mixin.py:0
+msgid "Is it this one? The zeros at the beginning are different."
+msgstr "¿Es este? Cambian los ceros del principio."
+
+#. module: myndaris_paste_lines
+#. odoo-javascript
+#: code:addons/myndaris_paste_lines/static/src/paste_dialog.xml:0
+msgid "It has titles"
+msgstr "Tiene títulos"
+
+#. module: myndaris_paste_lines
+#. odoo-python
+#: code:addons/myndaris_paste_lines/models/paste_mixin.py:0
+msgid "It is a very large quantity."
+msgstr "Es una cantidad muy grande."
+
+#. module: myndaris_paste_lines
+#. odoo-python
+#: code:addons/myndaris_paste_lines/models/paste_mixin.py:0
+msgid "It is already in this document. Quantity: %s"
+msgstr "Ya está en este documento. Cantidad: %s"
+
+#. module: myndaris_paste_lines
+#. odoo-python
+#: code:addons/myndaris_paste_lines/models/paste_mixin.py:0
+msgid "It is not a whole number."
+msgstr "No es un número entero."
+
+#. module: myndaris_paste_lines
+#. odoo-python
+#: code:addons/myndaris_paste_lines/models/paste_mixin.py:0
+msgid "It looks like a total."
+msgstr "Parece un total."
+
+#. module: myndaris_paste_lines
+#. odoo-javascript
+#: code:addons/myndaris_paste_lines/static/src/paste_dialog.xml:0
+msgid ""
+"It recognises the reference, barcode, name, quantity, unit, price, discount "
+"and description."
+msgstr "Reconoce la referencia, el código de barras, el nombre, la cantidad, la unidad, el precio, el descuento y la descripción."
+
+#. module: myndaris_paste_lines
+#. odoo-python
+#: code:addons/myndaris_paste_lines/models/paste_mixin.py:0
+msgid "It will be created as a new product."
+msgstr "Se creará como producto nuevo."
+
+#. module: myndaris_paste_lines
+#: model:ir.model.fields,field_description:myndaris_paste_lines.field_myndaris_paste_choice__key
+msgid "Key"
+msgstr "Clave"
+
+#. module: myndaris_paste_lines
+#: model:ir.model.fields,field_description:myndaris_paste_lines.field_myndaris_paste_choice__write_uid
+msgid "Last Updated by"
+msgstr "Última actualización por"
+
+#. module: myndaris_paste_lines
+#: model:ir.model.fields,field_description:myndaris_paste_lines.field_myndaris_paste_choice__write_date
+msgid "Last Updated on"
+msgstr "Última actualización el"
+
+#. module: myndaris_paste_lines
+#: model:ir.model.fields,field_description:myndaris_paste_lines.field_myndaris_paste_lines_mixin__myndaris_paste_allowed
+#: model:ir.model.fields,field_description:myndaris_paste_lines.field_purchase_order__myndaris_paste_allowed
+#: model:ir.model.fields,field_description:myndaris_paste_lines.field_sale_order__myndaris_paste_allowed
+msgid "Lines Can Be Pasted"
+msgstr "Se pueden pegar líneas"
+
+#. module: myndaris_paste_lines
+#. odoo-javascript
+#: code:addons/myndaris_paste_lines/static/src/paste_widget.js:0
+msgid "Lines added: %s"
+msgstr "Líneas añadidas: %s"
+
+#. module: myndaris_paste_lines
+#. odoo-javascript
+#: code:addons/myndaris_paste_lines/static/src/paste_widget.js:0
+msgid "Lines copied: %s. Paste them in Excel, Google Sheets or an e-mail."
+msgstr "Líneas copiadas: %s. Pégalas en Excel, en Google Sheets o en un correo."
+
+#. module: myndaris_paste_lines
+#. odoo-javascript
+#: code:addons/myndaris_paste_lines/static/src/paste_widget.js:0
+msgid "Lines deleted: %s"
+msgstr "Líneas eliminadas: %s"
+
+#. module: myndaris_paste_lines
+#. odoo-javascript
+#: code:addons/myndaris_paste_lines/static/src/paste_dialog.xml:0
+msgid "Lines of an e-mail"
+msgstr "Líneas de un correo"
+
+#. module: myndaris_paste_lines
+#: model:ir.model.fields,field_description:myndaris_paste_lines.field_myndaris_paste_lines_mixin__myndaris_paste_count
+#: model:ir.model.fields,field_description:myndaris_paste_lines.field_purchase_order__myndaris_paste_count
+#: model:ir.model.fields,field_description:myndaris_paste_lines.field_sale_order__myndaris_paste_count
+msgid "Lines of the Last Paste"
+msgstr "Líneas del último pegado"
+
+#. module: myndaris_paste_lines
+#. odoo-javascript
+#: code:addons/myndaris_paste_lines/static/src/paste_dialog.xml:0
+msgid "Lines to add"
+msgstr "Líneas para añadir"
+
+#. module: myndaris_paste_lines
+#. odoo-javascript
+#: code:addons/myndaris_paste_lines/static/src/paste_dialog.xml:0
+msgid "Lines:"
+msgstr "Líneas:"
+
+#. module: myndaris_paste_lines
+#. odoo-javascript
+#: code:addons/myndaris_paste_lines/static/src/paste_dialog.xml:0
+msgid "List:"
+msgstr "Lista:"
+
+#. module: myndaris_paste_lines
+#. odoo-javascript
+#: code:addons/myndaris_paste_lines/static/src/paste_dialog.xml:0
+msgid "Loading"
+msgstr "Cargando"
+
+#. module: myndaris_paste_lines
+#. odoo-javascript
+#: code:addons/myndaris_paste_lines/static/src/paste_widget.js:0
+msgid "New products: %s"
+msgstr "Productos nuevos: %s"
+
+#. module: myndaris_paste_lines
+#. odoo-javascript
+#: code:addons/myndaris_paste_lines/static/src/product_search.js:0
+msgid "No products found"
+msgstr "No se han encontrado productos"
+
+#. module: myndaris_paste_lines
+#: model_terms:ir.actions.act_window,help:myndaris_paste_lines.myndaris_paste_choice_action
+#: model_terms:ir.actions.act_window,help:myndaris_paste_lines.myndaris_paste_choice_action_purchase
+msgid "No remembered products yet"
+msgstr "Todavía no hay productos recordados"
+
+#. module: myndaris_paste_lines
+#. odoo-javascript
+#: code:addons/myndaris_paste_lines/static/src/paste_dialog.xml:0
+msgid "None"
+msgstr "Ninguno"
+
+#. module: myndaris_paste_lines
+#. odoo-python
+#: code:addons/myndaris_paste_lines/models/paste_mixin.py:0
+msgid ""
+"Nothing has been deleted: this is no longer the last paste of the document. "
+"Reload the page to see its present lines."
+msgstr "No se ha borrado nada: este ya no es el último pegado del documento. Recarga la página para ver sus líneas actuales."
+
+#. module: myndaris_paste_lines
+#. odoo-javascript
+#: code:addons/myndaris_paste_lines/static/src/paste_dialog.xml:0
+msgid "Nothing is added until you have checked the lines."
+msgstr "No se añade nada hasta que has revisado las líneas."
+
+#. module: myndaris_paste_lines
+#: model:ir.model.fields,field_description:myndaris_paste_lines.field_myndaris_paste_lines_mixin__myndaris_paste_last
+#: model:ir.model.fields,field_description:myndaris_paste_lines.field_purchase_order__myndaris_paste_last
+#: model:ir.model.fields,field_description:myndaris_paste_lines.field_sale_order__myndaris_paste_last
+msgid "Number of the Last Paste"
+msgstr "Número del último pegado"
+
+#. module: myndaris_paste_lines
+#: model:ir.model.fields,field_description:myndaris_paste_lines.field_purchase_order_line__myndaris_paste_number
+#: model:ir.model.fields,field_description:myndaris_paste_lines.field_sale_order_line__myndaris_paste_number
+msgid "Paste Number"
+msgstr "Número de pegado"
+
+#. module: myndaris_paste_lines
+#. odoo-javascript
+#: code:addons/myndaris_paste_lines/static/src/paste_dialog.xml:0
+#: code:addons/myndaris_paste_lines/static/src/paste_widget.xml:0
+msgid "Paste lines"
+msgstr "Pegar líneas"
+
+#. module: myndaris_paste_lines
+#: model:ir.model,name:myndaris_paste_lines.model_myndaris_paste_lines_mixin
+msgid "Pasting of Order Lines"
+msgstr "Pegado de líneas de pedido"
+
+#. module: myndaris_paste_lines
+#. odoo-javascript
+#: code:addons/myndaris_paste_lines/static/src/paste_dialog.js:0
+msgid "Pending"
+msgstr "Pendiente"
+
+#. module: myndaris_paste_lines
+#. odoo-javascript
+#: code:addons/myndaris_paste_lines/static/src/paste_dialog.xml:0
+msgid "Pending:"
+msgstr "Pendientes:"
+
+#. module: myndaris_paste_lines
+#. odoo-javascript
+#: code:addons/myndaris_paste_lines/static/src/copy_dialog.xml:0
+msgid ""
+"Press Ctrl + C (Cmd + C on a Mac) and paste the lines in Excel, Google "
+"Sheets or an e-mail."
+msgstr "Pulsa Ctrl + C (Cmd + C en un Mac) y pega las líneas en Excel, en Google Sheets o en un correo."
+
+#. module: myndaris_paste_lines
+#. odoo-javascript
+#. odoo-python
+#: code:addons/myndaris_paste_lines/models/paste_mixin.py:0
+#: code:addons/myndaris_paste_lines/static/src/paste_dialog.xml:0
+msgid "Price"
+msgstr "Precio"
+
+#. module: myndaris_paste_lines
+#. odoo-javascript
+#: code:addons/myndaris_paste_lines/static/src/paste_dialog.xml:0
+#: model_terms:ir.ui.view,arch_db:myndaris_paste_lines.myndaris_paste_choice_view_search
+msgid "Product"
+msgstr "Producto"
+
+#. module: myndaris_paste_lines
+#. odoo-python
+#: code:addons/myndaris_paste_lines/models/paste_mixin.py:0
+msgid "Product name"
+msgstr "Nombre del producto"
+
+#. module: myndaris_paste_lines
+#. odoo-python
+#: code:addons/myndaris_paste_lines/models/paste_mixin.py:0
+msgid "Product not found."
+msgstr "Producto no encontrado."
+
+#. module: myndaris_paste_lines
+#: model:ir.model,name:myndaris_paste_lines.model_purchase_order
+msgid "Purchase Order"
+msgstr "Pedido de compra"
+
+#. module: myndaris_paste_lines
+#: model:ir.model,name:myndaris_paste_lines.model_purchase_order_line
+msgid "Purchase Order Line"
+msgstr "Línea de pedido de compra"
+
+#. module: myndaris_paste_lines
+#: model_terms:ir.ui.view,arch_db:myndaris_paste_lines.myndaris_paste_choice_view_search
+msgid "Purchase Orders"
+msgstr "Pedidos de compra"
+
+#. module: myndaris_paste_lines
+#: model:ir.model.fields.selection,name:myndaris_paste_lines.selection__myndaris_paste_choice__document__purchase
+msgid "Purchase orders"
+msgstr "Pedidos de compra"
+
+#. module: myndaris_paste_lines
+#. odoo-javascript
+#. odoo-python
+#: code:addons/myndaris_paste_lines/models/paste_mixin.py:0
+#: code:addons/myndaris_paste_lines/static/src/paste_dialog.xml:0
+msgid "Quantity"
+msgstr "Cantidad"
+
+#. module: myndaris_paste_lines
+#: model:ir.model.fields.selection,name:myndaris_paste_lines.selection__myndaris_paste_choice__document__sale
+#: model_terms:ir.ui.view,arch_db:myndaris_paste_lines.myndaris_paste_choice_view_search
+msgid "Quotations"
+msgstr "Presupuestos"
+
+#. module: myndaris_paste_lines
+#. odoo-javascript
+#: code:addons/myndaris_paste_lines/static/src/paste_dialog.js:0
+msgid "Ready"
+msgstr "Correcta"
+
+#. module: myndaris_paste_lines
+#. odoo-python
+#: code:addons/myndaris_paste_lines/models/paste_mixin.py:0
+msgid "Reference"
+msgstr "Referencia"
+
+#. module: myndaris_paste_lines
+#: model:ir.model.fields,help:myndaris_paste_lines.field_myndaris_paste_choice__text
+msgid ""
+"Reference, barcode or name that this contact uses in the lists that you "
+"paste."
+msgstr "Referencia, código de barras o nombre que este contacto usa en las listas que pegas."
+
+#. module: myndaris_paste_lines
+#. odoo-javascript
+#: code:addons/myndaris_paste_lines/static/src/paste_dialog.xml:0
+msgid "Remember the products I choose for"
+msgstr "Recordar los productos que elijo para"
+
+#. module: myndaris_paste_lines
+#: model:ir.model,name:myndaris_paste_lines.model_myndaris_paste_choice
+msgid "Remembered Product of Pasted Lines"
+msgstr "Producto recordado de las líneas pegadas"
+
+#. module: myndaris_paste_lines
+#: model:ir.actions.act_window,name:myndaris_paste_lines.myndaris_paste_choice_action
+#: model:ir.actions.act_window,name:myndaris_paste_lines.myndaris_paste_choice_action_purchase
+#: model:ir.ui.menu,name:myndaris_paste_lines.myndaris_paste_choice_menu_purchase
+#: model:ir.ui.menu,name:myndaris_paste_lines.myndaris_paste_choice_menu_sale
+msgid "Remembered Products"
+msgstr "Productos recordados"
+
+#. module: myndaris_paste_lines
+#. odoo-python
+#: code:addons/myndaris_paste_lines/models/paste_mixin.py:0
+msgid "Remembered for this contact"
+msgstr "Recordado para este contacto"
+
+#. module: myndaris_paste_lines
+#. odoo-javascript
+#: code:addons/myndaris_paste_lines/static/src/paste_dialog.xml:0
+msgid "Repeated in the rows:"
+msgstr "Repetido en las filas:"
+
+#. module: myndaris_paste_lines
+#. odoo-javascript
+#: code:addons/myndaris_paste_lines/static/src/paste_dialog.xml:0
+msgid "Row"
+msgstr "Fila"
+
+#. module: myndaris_paste_lines
+#. odoo-javascript
+#: code:addons/myndaris_paste_lines/static/src/paste_dialog.xml:0
+msgid "Rows above the titles that are not used:"
+msgstr "Filas encima de los títulos que no se usan:"
+
+#. module: myndaris_paste_lines
+#: model:ir.model,name:myndaris_paste_lines.model_sale_order
+msgid "Sales Order"
+msgstr "Pedido de venta"
+
+#. module: myndaris_paste_lines
+#: model:ir.model,name:myndaris_paste_lines.model_sale_order_line
+msgid "Sales Order Line"
+msgstr "Línea de pedido de venta"
+
+#. module: myndaris_paste_lines
+#. odoo-javascript
+#: code:addons/myndaris_paste_lines/static/src/product_search.xml:0
+msgid "Search a product..."
+msgstr "Busca un producto..."
+
+#. module: myndaris_paste_lines
+#. odoo-javascript
+#: code:addons/myndaris_paste_lines/static/src/paste_dialog.xml:0
+msgid "Search another one..."
+msgstr "Buscar otro..."
+
+#. module: myndaris_paste_lines
+#. odoo-javascript
+#: code:addons/myndaris_paste_lines/static/src/paste_dialog.xml:0
+msgid "Sections and notes:"
+msgstr "Secciones y notas:"
+
+#. module: myndaris_paste_lines
+#. odoo-javascript
+#: code:addons/myndaris_paste_lines/static/src/paste_widget.js:0
+msgid "Sections and notes: %s"
+msgstr "Secciones y notas: %s"
+
+#. module: myndaris_paste_lines
+#. odoo-javascript
+#: code:addons/myndaris_paste_lines/static/src/paste_dialog.xml:0
+msgid "Semicolon ;"
+msgstr "Punto y coma ;"
+
+#. module: myndaris_paste_lines
+#. odoo-javascript
+#: code:addons/myndaris_paste_lines/static/src/paste_dialog.xml:0
+msgid "Separator"
+msgstr "Separador"
+
+#. module: myndaris_paste_lines
+#. odoo-javascript
+#: code:addons/myndaris_paste_lines/static/src/paste_dialog.xml:0
+msgid "Several spaces"
+msgstr "Varios espacios"
+
+#. module: myndaris_paste_lines
+#. odoo-javascript
+#: code:addons/myndaris_paste_lines/static/src/paste_dialog.xml:0
+msgid "Sheet"
+msgstr "Hoja"
+
+#. module: myndaris_paste_lines
+#. odoo-javascript
+#: code:addons/myndaris_paste_lines/static/src/paste_dialog.xml:0
+msgid "Show more rows"
+msgstr "Ver más filas"
+
+#. module: myndaris_paste_lines
+#. odoo-javascript
+#: code:addons/myndaris_paste_lines/static/src/paste_dialog.xml:0
+msgid "Skip"
+msgstr "Omitir"
+
+#. module: myndaris_paste_lines
+#. odoo-javascript
+#: code:addons/myndaris_paste_lines/static/src/paste_dialog.xml:0
+msgid "Skip the pending rows"
+msgstr "Omitir las filas pendientes"
+
+#. module: myndaris_paste_lines
+#. odoo-javascript
+#: code:addons/myndaris_paste_lines/static/src/paste_dialog.js:0
+msgid "Skipped"
+msgstr "Omitida"
+
+#. module: myndaris_paste_lines
+#. odoo-javascript
+#: code:addons/myndaris_paste_lines/static/src/paste_dialog.xml:0
+msgid "Skipped:"
+msgstr "Omitidas:"
+
+#. module: myndaris_paste_lines
+#. odoo-python
+#: code:addons/myndaris_paste_lines/models/paste_mixin.py:0
+msgid "Some rows still need a decision: %s"
+msgstr "Todavía hay que decidir qué hacer con estas filas: %s"
+
+#. module: myndaris_paste_lines
+#. odoo-javascript
+#: code:addons/myndaris_paste_lines/static/src/paste_dialog.xml:0
+msgid "Status"
+msgstr "Estado"
+
+#. module: myndaris_paste_lines
+#. odoo-javascript
+#: code:addons/myndaris_paste_lines/static/src/paste_dialog.xml:0
+msgid "Subtotal"
+msgstr "Subtotal"
+
+#. module: myndaris_paste_lines
+#: model:ir.model.fields,field_description:myndaris_paste_lines.field_myndaris_paste_choice__text
+msgid "Text in Their Lists"
+msgstr "Texto en sus listas"
+
+#. module: myndaris_paste_lines
+#. odoo-python
+#: code:addons/myndaris_paste_lines/models/paste_mixin.py:0
+msgid "The discount “%s” is not a number: it is not used."
+msgstr "El descuento «%s» no es un número: no se usa."
+
+#. module: myndaris_paste_lines
+#. odoo-python
+#: code:addons/myndaris_paste_lines/models/paste_mixin.py:0
+msgid "The discount “%s” is not between 0 and 100: it is not used."
+msgstr "El descuento «%s» no está entre 0 y 100: no se usa."
+
+#. module: myndaris_paste_lines
+#. odoo-python
+#: code:addons/myndaris_paste_lines/models/paste_mixin.py:0
+msgid "The file is damaged."
+msgstr "El archivo está dañado."
+
+#. module: myndaris_paste_lines
+#. odoo-javascript
+#. odoo-python
+#: code:addons/myndaris_paste_lines/models/paste_mixin.py:0
+#: code:addons/myndaris_paste_lines/static/src/paste_dialog.js:0
+msgid "The file is too big. The limit is %s MB."
+msgstr "El archivo es demasiado grande. El límite es de %s MB."
+
+#. module: myndaris_paste_lines
+#: model:ir.model.fields,help:myndaris_paste_lines.field_purchase_order_line__myndaris_paste_number
+#: model:ir.model.fields,help:myndaris_paste_lines.field_sale_order_line__myndaris_paste_number
+msgid "The lines added in the same paste have the same number."
+msgstr "Las líneas que se añaden en el mismo pegado tienen el mismo número."
+
+#. module: myndaris_paste_lines
+#. odoo-javascript
+#: code:addons/myndaris_paste_lines/static/src/paste_widget.js:0
+msgid ""
+"The lines of the last paste will be deleted, with the changes you have made "
+"in them since then. Lines: %s"
+msgstr "Se eliminarán las líneas del último pegado, con los cambios que hayas hecho en ellas desde entonces. Líneas: %s"
+
+#. module: myndaris_paste_lines
+#. odoo-python
+#: code:addons/myndaris_paste_lines/models/paste_mixin.py:0
+msgid "The new product will have no price."
+msgstr "El producto nuevo no tendrá precio."
+
+#. module: myndaris_paste_lines
+#. odoo-python
+#: code:addons/myndaris_paste_lines/models/paste_mixin.py:0
+msgid ""
+"The price is in %(price_currency)s and this document is in %(currency)s."
+msgstr "El precio está en %(price_currency)s y este documento está en %(currency)s."
+
+#. module: myndaris_paste_lines
+#. odoo-python
+#: code:addons/myndaris_paste_lines/models/paste_mixin.py:0
+msgid "The price is not positive."
+msgstr "El precio no es positivo."
+
+#. module: myndaris_paste_lines
+#. odoo-python
+#: code:addons/myndaris_paste_lines/models/paste_mixin.py:0
+msgid "The price “%s” is not a number: it is not used."
+msgstr "El precio «%s» no es un número: no se usa."
+
+#. module: myndaris_paste_lines
+#. odoo-javascript
+#: code:addons/myndaris_paste_lines/static/src/paste_dialog.js:0
+msgid "The quantity has to be a number."
+msgstr "La cantidad tiene que ser un número."
+
+#. module: myndaris_paste_lines
+#. odoo-python
+#: code:addons/myndaris_paste_lines/models/paste_mixin.py:0
+msgid "The quantity is 0: it is skipped."
+msgstr "La cantidad es 0: se omite."
+
+#. module: myndaris_paste_lines
+#. odoo-python
+#: code:addons/myndaris_paste_lines/models/paste_mixin.py:0
+msgid "The quantity is not positive."
+msgstr "La cantidad no es positiva."
+
+#. module: myndaris_paste_lines
+#. odoo-python
+#: code:addons/myndaris_paste_lines/models/paste_mixin.py:0
+msgid "The quantity “%s” is not a number."
+msgstr "La cantidad «%s» no es un número."
+
+#. module: myndaris_paste_lines
+#. odoo-python
+#: code:addons/myndaris_paste_lines/models/paste_mixin.py:0
+msgid ""
+"The spreadsheet has shortened this code. Format that column as text or make "
+"it wider, and copy it again."
+msgstr "La hoja de cálculo ha acortado este código. Da a esa columna formato de texto o hazla más ancha, y cópiala otra vez."
+
+#. module: myndaris_paste_lines
+#. odoo-python
+#: code:addons/myndaris_paste_lines/models/paste_mixin.py:0
+msgid "The text is too long. Paste it in several parts."
+msgstr "El texto es demasiado largo. Pégalo en varias partes."
+
+#. module: myndaris_paste_lines
+#. odoo-python
+#: code:addons/myndaris_paste_lines/models/paste_mixin.py:0
+msgid "There are more than %s rows. Paste them in several parts."
+msgstr "Hay más de %s filas. Pégalas en varias partes."
+
+#. module: myndaris_paste_lines
+#. odoo-python
+#: code:addons/myndaris_paste_lines/models/paste_mixin.py:0
+msgid "There are no lines to add: all the rows are skipped."
+msgstr "No hay líneas para añadir: todas las filas están omitidas."
+
+#. module: myndaris_paste_lines
+#. odoo-python
+#: code:addons/myndaris_paste_lines/models/paste_mixin.py:0
+msgid "There are several products. Choose one."
+msgstr "Hay varios productos. Elige uno."
+
+#. module: myndaris_paste_lines
+#: model:ir.model.constraint,message:myndaris_paste_lines.constraint_myndaris_paste_choice_text_unique
+msgid "There is already a product for this text and this contact."
+msgstr "Ya hay un producto para este texto y este contacto."
+
+#. module: myndaris_paste_lines
+#. odoo-python
+#: code:addons/myndaris_paste_lines/models/paste_mixin.py:0
+msgid "There is no paste to undo in this document."
+msgstr "En este documento no hay ningún pegado que deshacer."
+
+#. module: myndaris_paste_lines
+#. odoo-python
+#: code:addons/myndaris_paste_lines/models/paste_mixin.py:0
+msgid "There is no product in this row."
+msgstr "En esta fila no hay ningún producto."
+
+#. module: myndaris_paste_lines
+#. odoo-python
+#: code:addons/myndaris_paste_lines/models/paste_mixin.py:0
+msgid "There is no product or quantity: it is skipped."
+msgstr "No hay producto ni cantidad: se omite."
+
+#. module: myndaris_paste_lines
+#. odoo-python
+#: code:addons/myndaris_paste_lines/models/paste_mixin.py:0
+msgid "There is no product or quantity: it will be a note."
+msgstr "No hay producto ni cantidad: será una nota."
+
+#. module: myndaris_paste_lines
+#. odoo-python
+#: code:addons/myndaris_paste_lines/models/paste_mixin.py:0
+msgid "There is no product or quantity: it will be a title."
+msgstr "No hay producto ni cantidad: será un título."
+
+#. module: myndaris_paste_lines
+#. odoo-javascript
+#: code:addons/myndaris_paste_lines/static/src/paste_dialog.xml:0
+msgid "There is nothing to check."
+msgstr "No hay nada que revisar."
+
+#. module: myndaris_paste_lines
+#. odoo-python
+#: code:addons/myndaris_paste_lines/models/paste_mixin.py:0
+msgid ""
+"There is nothing to read. Copy the cells with your products and paste them "
+"here."
+msgstr "No hay nada que leer. Copia las celdas con tus productos y pégalas aquí."
+
+#. module: myndaris_paste_lines
+#. odoo-python
+#: code:addons/myndaris_paste_lines/models/paste_mixin.py:0
+msgid ""
+"This Odoo cannot read XLSX files. Save the file as CSV, or copy its cells "
+"and paste them here."
+msgstr "Este Odoo no puede leer archivos XLSX. Guarda el archivo como CSV, o copia sus celdas y pégalas aquí."
+
+#. module: myndaris_paste_lines
+#. odoo-python
+#: code:addons/myndaris_paste_lines/models/paste_mixin.py:0
+msgid ""
+"This document is confirmed, locked or cancelled, so its lines cannot be "
+"pasted or undone."
+msgstr "Este documento está confirmado, bloqueado o cancelado, así que no se pueden pegar líneas ni deshacer el pegado."
+
+#. module: myndaris_paste_lines
+#. odoo-python
+#: code:addons/myndaris_paste_lines/models/paste_mixin.py:0
+msgid ""
+"This file cannot be read. Save it as XLSX or CSV, or copy its cells and "
+"paste them here."
+msgstr "Este archivo no se puede leer. Guárdalo como XLSX o CSV, o copia sus celdas y pégalas aquí."
+
+#. module: myndaris_paste_lines
+#. odoo-python
+#: code:addons/myndaris_paste_lines/models/paste_mixin.py:0
+msgid "This product has no price in Odoo."
+msgstr "Este producto no tiene precio en Odoo."
+
+#. module: myndaris_paste_lines
+#. odoo-python
+#: code:addons/myndaris_paste_lines/models/paste_mixin.py:0
+msgid ""
+"This product has options to choose. Choose them in the line after adding it."
+msgstr "Este producto tiene opciones para elegir. Elígelas en la línea después de añadirla."
+
+#. module: myndaris_paste_lines
+#. odoo-python
+#: code:addons/myndaris_paste_lines/models/paste_mixin.py:0
+msgid "This row has no text."
+msgstr "Esta fila no tiene texto."
+
+#. module: myndaris_paste_lines
+#. odoo-javascript
+#: code:addons/myndaris_paste_lines/static/src/paste_dialog.xml:0
+msgid "To check"
+msgstr "Para revisar"
+
+#. module: myndaris_paste_lines
+#. odoo-javascript
+#: code:addons/myndaris_paste_lines/static/src/paste_widget.js:0
+msgid "Undo"
+msgstr "Deshacer"
+
+#. module: myndaris_paste_lines
+#. odoo-javascript
+#: code:addons/myndaris_paste_lines/static/src/paste_widget.xml:0
+msgid "Undo last paste"
+msgstr "Deshacer el último pegado"
+
+#. module: myndaris_paste_lines
+#. odoo-javascript
+#: code:addons/myndaris_paste_lines/static/src/paste_widget.js:0
+msgid "Undo the last paste"
+msgstr "Deshacer el último pegado"
+
+#. module: myndaris_paste_lines
+#. odoo-javascript
+#. odoo-python
+#: code:addons/myndaris_paste_lines/models/paste_mixin.py:0
+#: code:addons/myndaris_paste_lines/static/src/paste_dialog.xml:0
+msgid "Unit"
+msgstr "Unidad"
+
+#. module: myndaris_paste_lines
+#. odoo-javascript
+#: code:addons/myndaris_paste_lines/static/src/paste_dialog.xml:0
+msgid "Use 1 in the rows without quantity"
+msgstr "Poner 1 en las filas sin cantidad"
+
+#. module: myndaris_paste_lines
+#. odoo-javascript
+#: code:addons/myndaris_paste_lines/static/src/paste_dialog.xml:0
+msgid "Use the prices and discounts of the list instead of the ones of Odoo"
+msgstr "Usar los precios y descuentos de la lista en lugar de los de Odoo"
+
+#. module: myndaris_paste_lines
+#. odoo-javascript
+#: code:addons/myndaris_paste_lines/static/src/paste_dialog.xml:0
+msgid "Use the unit of each product"
+msgstr "Usar la unidad de cada producto"
+
+#. module: myndaris_paste_lines
+#: model:ir.model.fields,field_description:myndaris_paste_lines.field_myndaris_paste_choice__document
+msgid "Used in"
+msgstr "Se usa en"
+
+#. module: myndaris_paste_lines
+#. odoo-python
+#: code:addons/myndaris_paste_lines/models/paste_mixin.py:0
+msgid "Very different from the price in Odoo: %s"
+msgstr "Muy diferente del precio en Odoo: %s"
+
+#. module: myndaris_paste_lines
+#: model_terms:ir.actions.act_window,help:myndaris_paste_lines.myndaris_paste_choice_action
+#: model_terms:ir.actions.act_window,help:myndaris_paste_lines.myndaris_paste_choice_action_purchase
+msgid ""
+"When you paste lines and choose a product by hand, Odoo can remember it for "
+"that contact. Next time it will be found by itself."
+msgstr "Cuando pegas líneas y eliges un producto a mano, Odoo puede recordarlo para ese contacto. La próxima vez se encontrará solo."
+
+#. module: myndaris_paste_lines
+#. odoo-python
+#: code:addons/myndaris_paste_lines/models/paste_mixin.py:0
+msgid "Without quantity: 1 is used."
+msgstr "Sin cantidad: se usa 1."
+
+#. module: myndaris_paste_lines
+#. odoo-python
+#: code:addons/myndaris_paste_lines/models/paste_mixin.py:0
+msgid "Without quantity: it is skipped."
+msgstr "Sin cantidad: se omite."
+
+#. module: myndaris_paste_lines
+#. odoo-python
+#: code:addons/myndaris_paste_lines/models/paste_mixin.py:0
+msgid "You do not have permission to create products."
+msgstr "No tienes permiso para crear productos."
+
+#. module: myndaris_paste_lines
+#: model:ir.model.fields,field_description:myndaris_paste_lines.field_myndaris_paste_choice__product_id
+msgid "Your Product"
+msgstr "Tu producto"
+
+#. module: myndaris_paste_lines
+#: model_terms:ir.ui.view,arch_db:myndaris_paste_lines.myndaris_paste_choice_view_form
+#: model_terms:ir.ui.view,arch_db:myndaris_paste_lines.myndaris_paste_choice_view_list
+msgid "e.g. CHAIR-WHITE"
+msgstr "p. ej. SILLA-BLANCA"
+
+#. module: myndaris_paste_lines
+#. odoo-javascript
+#: code:addons/myndaris_paste_lines/static/src/paste_dialog.xml:0
+msgid "or drop it in the box"
+msgstr "o suéltalo en el recuadro"
+
+#. module: myndaris_paste_lines
+#. odoo-python
+#: code:addons/myndaris_paste_lines/models/paste_mixin.py:0
+msgid "“%(text)s” is read as %(number)s."
+msgstr "«%(text)s» se lee como %(number)s."
+
+#. module: myndaris_paste_lines
+#. odoo-python
+#: code:addons/myndaris_paste_lines/models/paste_mixin.py:0
+msgid "“%s” is not a unit of this product. Choose its unit."
+msgstr "«%s» no es una unidad de este producto. Elige su unidad."

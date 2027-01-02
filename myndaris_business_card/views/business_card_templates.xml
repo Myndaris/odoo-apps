@@ -1,0 +1,196 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- A complete and light page: it does not load the header, footer, styles or scripts of the website.
+         Its style and its script are not in an asset bundle because bundles can leave the session cookie. -->
+    <template id="business_card_page" name="Digital Business Card">&lt;!DOCTYPE html&gt;
+<html t-att-lang="html_lang" t-att-dir="html_dir">
+    <head>
+        <meta charset="utf-8"/>
+        <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+        <title t-out="title if is_off or not card.company_name else title + ' | ' + card.company_name"/>
+        <meta t-if="description" name="description" t-att-content="description"/>
+        <meta t-if="not is_indexed" name="robots" content="noindex"/>
+        <meta name="theme-color" t-att-content="palette['brand'] if design in ('signature', 'portrait') else palette['surface']"/>
+        <link rel="canonical" t-att-href="canonical_url"/>
+        <t t-if="card_languages">
+            <link t-foreach="card_languages" t-as="language" rel="alternate"
+                  t-att-hreflang="language['hreflang']" t-att-href="language['url']"/>
+            <link rel="alternate" hreflang="x-default" t-att-href="default_url"/>
+        </t>
+        <link rel="icon" t-att-href="website_sudo.image_url(website_sudo, 'favicon')"/>
+        <meta property="og:type" content="website"/>
+        <meta property="og:title" t-att-content="title"/>
+        <meta t-if="description" property="og:description" t-att-content="description"/>
+        <meta property="og:url" t-att-content="canonical_url"/>
+        <t t-if="not is_off and card.photo">
+            <meta property="og:image" t-attf-content="#{default_url}/photo?v=#{image_version}"/>
+            <meta name="twitter:card" content="summary"/>
+        </t>
+        <base t-if="is_preview" target="_blank"/>
+        <link rel="stylesheet" t-attf-href="/myndaris_business_card/static/src/page/business_card.css?v=#{assets_version}"/>
+        <script defer="defer" t-attf-src="/myndaris_business_card/static/src/page/business_card.js?v=#{assets_version}"/>
+    </head>
+    <body t-attf-class="o_mbc_page o_mbc_#{design}#{' o_mbc_off' if is_off else ''}"
+          t-attf-style="#{' '.join('--o-mbc-%s: %s;' % item for item in palette.items())}"
+          t-att-data-card-id="card.id if is_counted else None">
+        <t t-if="is_off" t-call="myndaris_business_card.business_card_off"/>
+        <t t-else="" t-call="myndaris_business_card.business_card_content"/>
+    </body>
+</html>
+    </template>
+
+    <!-- Apart from the page: Odoo does not translate the templates that begin with the DOCTYPE. -->
+    <template id="business_card_content" name="Digital Business Card: content">
+        <div class="o_mbc_columns">
+            <main class="o_mbc_card">
+                <header class="o_mbc_hero">
+                    <div class="o_mbc_band"/>
+                    <t t-call="myndaris_business_card.business_card_logo"/>
+                    <img t-if="card.photo" class="o_mbc_photo" t-attf-src="#{files_url}/photo?v=#{image_version}"
+                         alt="" width="128" height="128" fetchpriority="high"/>
+                    <span t-else="" class="o_mbc_photo o_mbc_initials" aria-hidden="true" t-out="initials"/>
+                    <div class="o_mbc_person">
+                        <h1 class="o_mbc_name" t-out="card.name"/>
+                        <p t-if="card.job_title" class="o_mbc_job" t-out="card.job_title"/>
+                        <p t-if="card.company_name" class="o_mbc_company" t-out="card.company_name"/>
+                    </div>
+                </header>
+                <div class="o_mbc_body">
+                    <p t-if="card.about" class="o_mbc_about" t-out="card.about"/>
+                    <a class="o_mbc_button o_mbc_save" t-attf-href="#{files_url}/contact.vcf" rel="nofollow">
+                        <t t-set="icon" t-value="'contact'"/>
+                        <t t-call="myndaris_business_card.business_card_icon"/>
+                        <span>Save contact</span>
+                    </a>
+                    <t t-call="myndaris_business_card.business_card_actions"/>
+                    <div t-if="links" class="o_mbc_links">
+                        <a t-foreach="links" t-as="link" class="o_mbc_link" t-att-href="link['href']" target="_blank" rel="noopener">
+                            <t t-set="icon" t-value="link['icon']"/>
+                            <t t-call="myndaris_business_card.business_card_icon"/>
+                            <span class="o_mbc_link_text" t-out="link['label']"/>
+                            <t t-set="icon" t-value="'arrow'"/>
+                            <t t-call="myndaris_business_card.business_card_icon"/>
+                        </a>
+                    </div>
+                    <ul t-if="details" class="o_mbc_details">
+                        <li t-foreach="details" t-as="detail">
+                            <t t-set="icon" t-value="detail['icon']"/>
+                            <t t-call="myndaris_business_card.business_card_icon"/>
+                            <div>
+                                <span class="o_mbc_detail_label" t-out="detail['label']"/>
+                                <a t-att-href="detail['href']" t-att-target="'_blank' if detail.get('new_tab') else None"
+                                   t-att-rel="'noopener' if detail.get('new_tab') else None">
+                                    <t t-foreach="detail['lines']" t-as="line"><br t-if="not line_first"/><t t-out="line"/></t>
+                                </a>
+                            </div>
+                        </li>
+                    </ul>
+                    <ul t-if="socials" class="o_mbc_socials" aria-label="Social profiles">
+                        <li t-foreach="socials" t-as="social">
+                            <a t-att-href="social['href']" t-att-aria-label="social['label']" t-att-title="social['label']"
+                               target="_blank" rel="me noopener">
+                                <t t-set="icon" t-value="social['icon']"/>
+                                <t t-call="myndaris_business_card.business_card_icon"/>
+                            </a>
+                        </li>
+                    </ul>
+                    <!-- Without JavaScript these two buttons cannot do anything: the script shows them. -->
+                    <div class="o_mbc_tools" hidden="hidden">
+                        <button type="button" class="o_mbc_tool o_mbc_share" t-att-data-title="title" t-att-data-url="canonical_url">
+                            <t t-set="icon" t-value="'share'"/>
+                            <t t-call="myndaris_business_card.business_card_icon"/>
+                            <span>Share</span>
+                        </button>
+                        <button type="button" class="o_mbc_tool o_mbc_show_qr">
+                            <t t-set="icon" t-value="'qr'"/>
+                            <t t-call="myndaris_business_card.business_card_icon"/>
+                            <span>QR code</span>
+                        </button>
+                    </div>
+                    <p class="o_mbc_copied" role="status"><span hidden="hidden">The address of the card has been copied.</span></p>
+                </div>
+            </main>
+            <aside class="o_mbc_aside">
+                <img t-attf-src="#{files_url}/qr.svg" alt="QR code of this card" width="190" height="190" loading="lazy"/>
+                <p>Point the camera of your phone here to open this card on it.</p>
+            </aside>
+        </div>
+        <dialog class="o_mbc_dialog" t-att-aria-label="title">
+            <button type="button" class="o_mbc_dialog_close" aria-label="Close">
+                <t t-set="icon" t-value="'close'"/>
+                <t t-call="myndaris_business_card.business_card_icon"/>
+            </button>
+            <p class="o_mbc_dialog_name" t-out="card.name"/>
+            <img t-attf-src="#{files_url}/qr.svg" alt="QR code of this card" width="280" height="280" loading="lazy"/>
+            <p>Let others scan this code to open the card.</p>
+        </dialog>
+        <t t-call="myndaris_business_card.business_card_footer"/>
+    </template>
+
+    <template id="business_card_logo" name="Digital Business Card: logo">
+        <div t-if="logo_company" class="o_mbc_logo">
+            <img t-attf-src="#{files_url}/logo?v=#{image_version}" t-att-alt="logo_company.name"/>
+        </div>
+        <div t-elif="card.company_id" class="o_mbc_logo o_mbc_logo_text" t-out="card.company_name or card.company_id.name"/>
+    </template>
+
+    <template id="business_card_actions" name="Digital Business Card: contact buttons">
+        <ul t-if="actions" class="o_mbc_actions">
+            <li t-foreach="actions" t-as="action">
+                <a t-att-href="action['href']" t-att-target="'_blank' if action.get('new_tab') else None"
+                   t-att-rel="'noopener' if action.get('new_tab') else None">
+                    <span class="o_mbc_action_icon">
+                        <t t-set="icon" t-value="action['icon']"/>
+                        <t t-call="myndaris_business_card.business_card_icon"/>
+                    </span>
+                    <span t-out="action['label']"/>
+                </a>
+            </li>
+        </ul>
+    </template>
+
+    <!-- Page of the company, for the cards that are switched off. It says nothing about the person. -->
+    <template id="business_card_off" name="Digital Business Card: page of the company">
+        <div class="o_mbc_columns">
+            <main class="o_mbc_card">
+                <header class="o_mbc_hero">
+                    <div class="o_mbc_band"/>
+                    <t t-call="myndaris_business_card.business_card_logo"/>
+                    <div class="o_mbc_person">
+                        <h1 class="o_mbc_name" t-out="title"/>
+                    </div>
+                </header>
+                <div class="o_mbc_body">
+                    <p class="o_mbc_about" t-out="message"/>
+                    <a t-if="replacement" class="o_mbc_replacement" t-attf-href="/card/#{replacement.slug}">
+                        <img t-if="replacement.photo" t-attf-src="/card/#{replacement.slug}/photo" alt="" width="64" height="64"/>
+                        <span t-else="" class="o_mbc_initials" aria-hidden="true" t-out="replacement._get_initials()"/>
+                        <span class="o_mbc_replacement_text">
+                            <small>Your new contact</small>
+                            <strong t-out="replacement.name"/>
+                            <span t-if="replacement.job_title" t-out="replacement.job_title"/>
+                        </span>
+                        <t t-set="icon" t-value="'arrow'"/>
+                        <t t-call="myndaris_business_card.business_card_icon"/>
+                    </a>
+                    <t t-call="myndaris_business_card.business_card_actions"/>
+                </div>
+            </main>
+        </div>
+        <t t-call="myndaris_business_card.business_card_footer"/>
+    </template>
+
+    <template id="business_card_footer" name="Digital Business Card: footer">
+        <footer t-if="card_languages or website_sudo.myndaris_card_credit" class="o_mbc_footer">
+            <nav t-if="card_languages" aria-label="Language">
+                <a t-foreach="card_languages" t-as="language"
+                   t-att-href="language['switch_url']" t-att-hreflang="language['code']" t-att-lang="language['code']"
+                   t-att-aria-current="'true' if language['is_current'] else None" t-out="language['name']"/>
+            </nav>
+            <a t-if="website_sudo.myndaris_card_credit" href="https://myndaris.com/" target="_blank"
+               rel="nofollow noopener" t-translation="off">Powered by Myndaris</a>
+        </footer>
+    </template>
+
+</odoo>

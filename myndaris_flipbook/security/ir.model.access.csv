@@ -1,0 +1,4 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_myndaris_flipbook_editor,myndaris.flipbook website editor,model_myndaris_flipbook,website.group_website_restricted_editor,1,0,0,0
+access_myndaris_flipbook_manager,myndaris.flipbook manager,model_myndaris_flipbook,website.group_website_designer,1,1,1,1
+access_myndaris_flipbook_visit_manager,myndaris.flipbook.visit manager,model_myndaris_flipbook_visit,website.group_website_designer,1,0,0,0

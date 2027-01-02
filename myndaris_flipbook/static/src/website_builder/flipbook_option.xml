@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+<t t-name="myndaris_flipbook.FlipbookOption">
+    <BuilderRow label.translate="Flipbook" tooltip.translate="They are created in Website > Flipbooks > Flipbooks">
+        <BuilderMany2One
+            action="'myndarisFlipbookSelect'"
+            model="'myndaris.flipbook'"
+            domain="this.domain"
+            allowUnselect="false"
+        />
+    </BuilderRow>
+    <BuilderRow label.translate="Show">
+        <BuilderSelect dataAttributeAction="'design'" preview="false">
+            <BuilderSelectItem dataAttributeActionValue="'book'">The whole book</BuilderSelectItem>
+            <BuilderSelectItem dataAttributeActionValue="'cover'">Only the cover</BuilderSelectItem>
+        </BuilderSelect>
+    </BuilderRow>
+</t>
+
+</templates>

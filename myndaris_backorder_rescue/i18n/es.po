@@ -1,0 +1,663 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* myndaris_backorder_rescue
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0-20261203\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2027-01-01 15:17+0000\n"
+"PO-Revision-Date: 2027-01-01 15:17+0000\n"
+"Last-Translator: \n"
+"Language-Team: Spanish\n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: myndaris_backorder_rescue
+#. odoo-python
+#: code:addons/myndaris_backorder_rescue/models/stock_picking.py:0
+msgid "%(product)s (%(quantity)s %(unit)s)"
+msgstr "%(product)s (%(quantity)s %(unit)s)"
+
+#. module: myndaris_backorder_rescue
+#. odoo-python
+#: code:addons/myndaris_backorder_rescue/models/stock_picking.py:0
+msgid "%(product)s: %(quantity)s %(unit)s"
+msgstr "%(product)s: %(quantity)s %(unit)s"
+
+#. module: myndaris_backorder_rescue
+#. odoo-python
+#: code:addons/myndaris_backorder_rescue/wizard/backorder_rescue.py:0
+msgid ""
+"%(product)s: you can recover up to %(quantity)s %(unit)s. Change the "
+"quantity, or close this window and open it again if somebody has just "
+"recovered it."
+msgstr "%(product)s: se pueden recuperar como máximo %(quantity)s %(unit)s. Cambie la cantidad, o cierre esta ventana y vuelva a abrirla si alguien la acaba de recuperar."
+
+#. module: myndaris_backorder_rescue
+#. odoo-python
+#: code:addons/myndaris_backorder_rescue/models/stock_picking.py:0
+msgid "%(products)s and %(number)s more"
+msgstr "%(products)s y %(number)s más"
+
+#. module: myndaris_backorder_rescue
+#. odoo-python
+#: code:addons/myndaris_backorder_rescue/wizard/backorder_rescue.py:0
+msgid "%s has serial numbers: write a whole number of units."
+msgstr "%s lleva números de serie: escriba un número entero de unidades."
+
+#. module: myndaris_backorder_rescue
+#: model:ir.model.fields,help:myndaris_backorder_rescue.field_stock_picking__backorder_rescue_state
+msgid ""
+"* To Recover: part of the transfer was cancelled when it was validated.\n"
+"* Recovered: the cancelled quantities are in another transfer.\n"
+"* Nothing to Recover: the order is cancelled, needs less now or has the rest in another transfer.\n"
+"* Marked as Final: somebody confirmed that the rest will never be moved, or gave a reason to cancel it."
+msgstr "* Por recuperar: al validar el traslado se canceló una parte.\n* Recuperado: las cantidades canceladas están en otro traslado.\n* Nada que recuperar: el pedido está cancelado, ahora necesita menos o tiene el resto en otro traslado.\n* Definitivo: alguien confirmó que el resto no se moverá nunca, o indicó un motivo al cancelarlo."
+
+#. module: myndaris_backorder_rescue
+#: model_terms:ir.ui.view,arch_db:myndaris_backorder_rescue.stock_backorder_confirmation_view_form_reason
+msgid ""
+"<strong>These quantities will be cancelled. No transfer will be left for "
+"them:</strong>"
+msgstr "<strong>Estas cantidades se van a cancelar. No quedará ningún traslado para ellas:</strong>"
+
+#. module: myndaris_backorder_rescue
+#: model:ir.model.fields.selection,name:myndaris_backorder_rescue.selection__stock_picking_type__backorder_rescue_policy__allow
+msgid "Allow it"
+msgstr "Permitirlo"
+
+#. module: myndaris_backorder_rescue
+#: model:ir.model.fields,field_description:myndaris_backorder_rescue.field_myndaris_backorder_rescue_line__recovered_qty
+msgid "Already Recovered"
+msgstr "Ya recuperado"
+
+#. module: myndaris_backorder_rescue
+#: model:ir.model.fields.selection,name:myndaris_backorder_rescue.selection__stock_picking_type__backorder_rescue_policy__reason
+msgid "Ask for a confirmation and a reason"
+msgstr "Pedir una confirmación y un motivo"
+
+#. module: myndaris_backorder_rescue
+#: model:ir.model,name:myndaris_backorder_rescue.model_stock_backorder_confirmation
+msgid "Backorder Confirmation"
+msgstr "Confirmación de entrega parcial"
+
+#. module: myndaris_backorder_rescue
+#: model:ir.model.fields,field_description:myndaris_backorder_rescue.field_stock_backorder_confirmation__backorder_rescue_hide
+msgid "Backorder Rescue Hide"
+msgstr "Ocultar «Sin entrega parcial»"
+
+#. module: myndaris_backorder_rescue
+#. odoo-python
+#: code:addons/myndaris_backorder_rescue/wizard/stock_backorder_confirmation.py:0
+#: model_terms:ir.ui.view,arch_db:myndaris_backorder_rescue.stock_backorder_confirmation_view_form_reason
+msgid "Cancel the Remaining Quantities?"
+msgstr "¿Cancelar las cantidades restantes?"
+
+#. module: myndaris_backorder_rescue
+#: model_terms:ir.ui.view,arch_db:myndaris_backorder_rescue.stock_backorder_confirmation_view_form_reason
+msgid "Cancel the Rest"
+msgstr "Cancelar el resto"
+
+#. module: myndaris_backorder_rescue
+#: model:ir.actions.act_window,name:myndaris_backorder_rescue.stock_picking_action_backorder_rescue
+#: model:ir.ui.menu,name:myndaris_backorder_rescue.menu_backorder_rescue
+#: model_terms:ir.ui.view,arch_db:myndaris_backorder_rescue.stock_picking_view_list_rescue
+#: model_terms:ir.ui.view,arch_db:myndaris_backorder_rescue.stock_picking_view_search_rescue
+msgid "Transfers Cut Short"
+msgstr "Traslados con cancelaciones"
+
+#. module: myndaris_backorder_rescue
+#: model:ir.model.fields,field_description:myndaris_backorder_rescue.field_stock_picking__backorder_rescue_state
+msgid "Cancelled Quantities"
+msgstr "Cantidades canceladas"
+
+#. module: myndaris_backorder_rescue
+#: model:ir.model.fields,field_description:myndaris_backorder_rescue.field_stock_picking__backorder_rescue_final
+msgid "Cancelled for Good"
+msgstr "Cancelado definitivamente"
+
+#. module: myndaris_backorder_rescue
+#: model:ir.model.fields,field_description:myndaris_backorder_rescue.field_myndaris_backorder_rescue__partner_id
+#: model_terms:ir.ui.view,arch_db:myndaris_backorder_rescue.myndaris_backorder_rescue_view_form
+#: model_terms:ir.ui.view,arch_db:myndaris_backorder_rescue.stock_picking_view_search_rescue
+msgid "Contact"
+msgstr "Contacto"
+
+#. module: myndaris_backorder_rescue
+#: model_terms:ir.ui.view,arch_db:myndaris_backorder_rescue.stock_backorder_confirmation_view_form_reason
+msgid "Create Backorder"
+msgstr "Crear entrega parcial"
+
+#. module: myndaris_backorder_rescue
+#: model_terms:ir.ui.view,arch_db:myndaris_backorder_rescue.myndaris_backorder_rescue_view_form
+msgid "Create Transfer"
+msgstr "Crear traslado"
+
+#. module: myndaris_backorder_rescue
+#: model:ir.model.fields,field_description:myndaris_backorder_rescue.field_myndaris_backorder_rescue__create_uid
+#: model:ir.model.fields,field_description:myndaris_backorder_rescue.field_myndaris_backorder_rescue_line__create_uid
+msgid "Created by"
+msgstr "Creado por"
+
+#. module: myndaris_backorder_rescue
+#: model:ir.model.fields,field_description:myndaris_backorder_rescue.field_myndaris_backorder_rescue__create_date
+#: model:ir.model.fields,field_description:myndaris_backorder_rescue.field_myndaris_backorder_rescue_line__create_date
+msgid "Created on"
+msgstr "Creado el"
+
+#. module: myndaris_backorder_rescue
+#. odoo-python
+#: code:addons/myndaris_backorder_rescue/models/stock_picking.py:0
+msgid "Created to recover the quantities cancelled in %s:"
+msgstr "Creado para recuperar las cantidades canceladas en %s:"
+
+#. module: myndaris_backorder_rescue
+#: model_terms:ir.ui.view,arch_db:myndaris_backorder_rescue.stock_picking_view_search_rescue
+msgid "Deliveries"
+msgstr "Entregas"
+
+#. module: myndaris_backorder_rescue
+#: model_terms:ir.ui.view,arch_db:myndaris_backorder_rescue.myndaris_backorder_rescue_view_form
+#: model_terms:ir.ui.view,arch_db:myndaris_backorder_rescue.stock_backorder_confirmation_view_form_reason
+msgid "Discard"
+msgstr "Descartar"
+
+#. module: myndaris_backorder_rescue
+#: model:ir.model.fields,field_description:myndaris_backorder_rescue.field_myndaris_backorder_rescue__display_name
+#: model:ir.model.fields,field_description:myndaris_backorder_rescue.field_myndaris_backorder_rescue_line__display_name
+#: model:ir.model.fields,field_description:myndaris_backorder_rescue.field_stock_backorder_confirmation__display_name
+#: model:ir.model.fields,field_description:myndaris_backorder_rescue.field_stock_move__display_name
+#: model:ir.model.fields,field_description:myndaris_backorder_rescue.field_stock_picking__display_name
+#: model:ir.model.fields,field_description:myndaris_backorder_rescue.field_stock_picking_type__display_name
+msgid "Display Name"
+msgstr "Nombre para mostrar"
+
+#. module: myndaris_backorder_rescue
+#: model:ir.model.fields,field_description:myndaris_backorder_rescue.field_myndaris_backorder_rescue_line__done_qty
+msgid "Done"
+msgstr "Hecho"
+
+#. module: myndaris_backorder_rescue
+#: model_terms:ir.ui.view,arch_db:myndaris_backorder_rescue.myndaris_backorder_rescue_view_form
+msgid "Done:"
+msgstr "Hecho:"
+
+#. module: myndaris_backorder_rescue
+#: model:ir.model.fields,field_description:myndaris_backorder_rescue.field_stock_picking__backorder_rescue_cut
+msgid "Has Cancelled Quantities"
+msgstr "Tiene cantidades canceladas"
+
+#. module: myndaris_backorder_rescue
+#: model:ir.model.fields,field_description:myndaris_backorder_rescue.field_myndaris_backorder_rescue__has_lots
+msgid "Has Lots"
+msgstr "Tiene lotes"
+
+#. module: myndaris_backorder_rescue
+#: model:ir.model.fields,field_description:myndaris_backorder_rescue.field_myndaris_backorder_rescue__has_notes
+msgid "Has Notes"
+msgstr "Tiene observaciones"
+
+#. module: myndaris_backorder_rescue
+#: model:ir.model.fields.selection,name:myndaris_backorder_rescue.selection__stock_picking_type__backorder_rescue_policy__never
+msgid "Hide it, a backorder is always kept"
+msgstr "Ocultarlo, siempre queda una entrega parcial"
+
+#. module: myndaris_backorder_rescue
+#: model:ir.model.fields,field_description:myndaris_backorder_rescue.field_myndaris_backorder_rescue__id
+#: model:ir.model.fields,field_description:myndaris_backorder_rescue.field_myndaris_backorder_rescue_line__id
+#: model:ir.model.fields,field_description:myndaris_backorder_rescue.field_stock_backorder_confirmation__id
+#: model:ir.model.fields,field_description:myndaris_backorder_rescue.field_stock_move__id
+#: model:ir.model.fields,field_description:myndaris_backorder_rescue.field_stock_picking__id
+#: model:ir.model.fields,field_description:myndaris_backorder_rescue.field_stock_picking_type__id
+msgid "ID"
+msgstr "ID"
+
+#. module: myndaris_backorder_rescue
+#: model_terms:ir.ui.view,arch_db:myndaris_backorder_rescue.stock_picking_view_search_rescue
+msgid "Internal"
+msgstr "Internos"
+
+#. module: myndaris_backorder_rescue
+#: model_terms:ir.ui.view,arch_db:myndaris_backorder_rescue.stock_picking_view_search_rescue
+msgid "Last 12 Months"
+msgstr "Últimos 12 meses"
+
+#. module: myndaris_backorder_rescue
+#: model_terms:ir.ui.view,arch_db:myndaris_backorder_rescue.stock_picking_view_search_rescue
+msgid "Last 3 Months"
+msgstr "Últimos 3 meses"
+
+#. module: myndaris_backorder_rescue
+#: model_terms:ir.ui.view,arch_db:myndaris_backorder_rescue.stock_picking_view_search_rescue
+msgid "Last 30 Days"
+msgstr "Últimos 30 días"
+
+#. module: myndaris_backorder_rescue
+#: model:ir.model.fields,field_description:myndaris_backorder_rescue.field_stock_picking__backorder_rescue_date
+msgid "Last Recovery"
+msgstr "Última recuperación"
+
+#. module: myndaris_backorder_rescue
+#: model:ir.model.fields,field_description:myndaris_backorder_rescue.field_myndaris_backorder_rescue__write_uid
+#: model:ir.model.fields,field_description:myndaris_backorder_rescue.field_myndaris_backorder_rescue_line__write_uid
+msgid "Last Updated by"
+msgstr "Última actualización por"
+
+#. module: myndaris_backorder_rescue
+#: model:ir.model.fields,field_description:myndaris_backorder_rescue.field_myndaris_backorder_rescue__write_date
+#: model:ir.model.fields,field_description:myndaris_backorder_rescue.field_myndaris_backorder_rescue_line__write_date
+msgid "Last Updated on"
+msgstr "Última actualización el"
+
+#. module: myndaris_backorder_rescue
+#: model:ir.model,name:myndaris_backorder_rescue.model_myndaris_backorder_rescue_line
+msgid "Line of Recover Cancelled Quantities"
+msgstr "Línea de recuperar cantidades canceladas"
+
+#. module: myndaris_backorder_rescue
+#: model_terms:ir.ui.view,arch_db:myndaris_backorder_rescue.myndaris_backorder_rescue_view_form
+msgid "Lots and serial numbers are chosen again in the new transfer."
+msgstr "Los lotes y números de serie se eligen de nuevo en el nuevo traslado."
+
+#. module: myndaris_backorder_rescue
+#: model_terms:ir.ui.view,arch_db:myndaris_backorder_rescue.myndaris_backorder_rescue_view_form
+#: model_terms:ir.ui.view,arch_db:myndaris_backorder_rescue.stock_picking_view_list_rescue
+msgid "Mark as Final"
+msgstr "Marcar como definitivo"
+
+#. module: myndaris_backorder_rescue
+#: model:ir.model.fields.selection,name:myndaris_backorder_rescue.selection__stock_picking__backorder_rescue_state__final
+#: model_terms:ir.ui.view,arch_db:myndaris_backorder_rescue.stock_picking_view_search_rescue
+msgid "Marked as Final"
+msgstr "Definitivo"
+
+#. module: myndaris_backorder_rescue
+#: model:ir.model.fields,field_description:myndaris_backorder_rescue.field_myndaris_backorder_rescue_line__missing_qty
+msgid "Missing"
+msgstr "Falta"
+
+#. module: myndaris_backorder_rescue
+#: model:ir.model.fields,field_description:myndaris_backorder_rescue.field_myndaris_backorder_rescue__line_ids
+msgid "Missing Products"
+msgstr "Productos que faltan"
+
+#. module: myndaris_backorder_rescue
+#: model_terms:ir.ui.view,arch_db:myndaris_backorder_rescue.myndaris_backorder_rescue_view_form
+msgid "Missing:"
+msgstr "Falta:"
+
+#. module: myndaris_backorder_rescue
+#: model:ir.model.fields,field_description:myndaris_backorder_rescue.field_myndaris_backorder_rescue_line__move_id
+msgid "Move"
+msgstr "Movimiento"
+
+#. module: myndaris_backorder_rescue
+#: model:ir.model.fields,field_description:myndaris_backorder_rescue.field_stock_picking_type__backorder_rescue_policy
+msgid "No Backorder Button"
+msgstr "Botón «Sin entrega parcial»"
+
+#. module: myndaris_backorder_rescue
+#: model:ir.model.fields,field_description:myndaris_backorder_rescue.field_myndaris_backorder_rescue__reason
+#: model:ir.model.fields,field_description:myndaris_backorder_rescue.field_stock_picking__backorder_rescue_reason
+msgid "No Backorder Reason"
+msgstr "Motivo de no dejar entrega parcial"
+
+#. module: myndaris_backorder_rescue
+#. odoo-python
+#: code:addons/myndaris_backorder_rescue/models/stock_picking.py:0
+msgid "No backorder. Reason: %s"
+msgstr "Sin entrega parcial. Motivo: %s"
+
+#. module: myndaris_backorder_rescue
+#: model:ir.model.fields,field_description:myndaris_backorder_rescue.field_stock_picking__backorder_rescue_pending
+#: model_terms:ir.ui.view,arch_db:myndaris_backorder_rescue.stock_picking_view_search_rescue
+msgid "Not Recovered Yet"
+msgstr "Aún sin recuperar"
+
+#. module: myndaris_backorder_rescue
+#: model:ir.model.fields,field_description:myndaris_backorder_rescue.field_myndaris_backorder_rescue_line__note
+msgid "Note"
+msgstr "Observación"
+
+#. module: myndaris_backorder_rescue
+#: model:ir.model.fields.selection,name:myndaris_backorder_rescue.selection__stock_picking__backorder_rescue_state__nothing
+msgid "Nothing to Recover"
+msgstr "Nada que recuperar"
+
+#. module: myndaris_backorder_rescue
+#: model_terms:ir.actions.act_window,help:myndaris_backorder_rescue.stock_picking_action_backorder_rescue
+msgid ""
+"A backorder that was created and cancelled afterwards is not shown here."
+msgstr "Aquí no aparecen las entregas parciales que se crearon y se cancelaron después."
+
+#. module: myndaris_backorder_rescue
+#: model_terms:ir.ui.view,arch_db:myndaris_backorder_rescue.stock_picking_view_search_rescue
+msgid "Recovered or Not Needed"
+msgstr "Recuperado o ya no necesario"
+
+#. module: myndaris_backorder_rescue
+#. odoo-python
+#: code:addons/myndaris_backorder_rescue/models/stock_picking.py:0
+msgid ""
+"There is nothing to mark as final: these transfers have nothing left to "
+"recover."
+msgstr "No hay nada que marcar como definitivo: a estos traslados no les queda nada que recuperar."
+
+#. module: myndaris_backorder_rescue
+#: model_terms:ir.actions.act_window,help:myndaris_backorder_rescue.stock_picking_action_backorder_rescue
+msgid "Nothing was cancelled here"
+msgstr "Aquí no se ha cancelado nada"
+
+#. module: myndaris_backorder_rescue
+#: model_terms:ir.ui.view,arch_db:myndaris_backorder_rescue.stock_picking_view_search_rescue
+msgid "Operation Type"
+msgstr "Tipo de operación"
+
+#. module: myndaris_backorder_rescue
+#: model:ir.model.fields,help:myndaris_backorder_rescue.field_stock_move__backorder_rescue_origin_id
+msgid "Operation whose cancelled quantity is recovered by this one."
+msgstr "Operación cuya cantidad cancelada se recupera con esta."
+
+#. module: myndaris_backorder_rescue
+#: model_terms:ir.ui.view,arch_db:myndaris_backorder_rescue.stock_picking_view_form
+msgid "Part of this transfer was cancelled when it was validated:"
+msgstr "Al validar este traslado se canceló una parte:"
+
+#. module: myndaris_backorder_rescue
+#: model:ir.model,name:myndaris_backorder_rescue.model_stock_picking_type
+msgid "Picking Type"
+msgstr "Tipo de albarán"
+
+#. module: myndaris_backorder_rescue
+#: model:ir.model.fields,field_description:myndaris_backorder_rescue.field_myndaris_backorder_rescue_line__demand_qty
+msgid "Planned"
+msgstr "Previsto"
+
+#. module: myndaris_backorder_rescue
+#: model_terms:ir.ui.view,arch_db:myndaris_backorder_rescue.myndaris_backorder_rescue_view_form
+msgid "Planned:"
+msgstr "Previsto:"
+
+#. module: myndaris_backorder_rescue
+#: model:ir.model.fields,field_description:myndaris_backorder_rescue.field_myndaris_backorder_rescue_line__product_id
+msgid "Product"
+msgstr "Producto"
+
+#. module: myndaris_backorder_rescue
+#: model:ir.model.fields,field_description:myndaris_backorder_rescue.field_stock_backorder_confirmation__backorder_rescue_reason
+#: model_terms:ir.ui.view,arch_db:myndaris_backorder_rescue.stock_picking_view_list_rescue
+#: model_terms:ir.ui.view,arch_db:myndaris_backorder_rescue.stock_picking_view_search_rescue
+msgid "Reason"
+msgstr "Motivo"
+
+#. module: myndaris_backorder_rescue
+#: model_terms:ir.ui.view,arch_db:myndaris_backorder_rescue.stock_picking_view_search_rescue
+msgid "Receipts"
+msgstr "Recepciones"
+
+#. module: myndaris_backorder_rescue
+#: model_terms:ir.ui.view,arch_db:myndaris_backorder_rescue.stock_picking_view_list_rescue
+msgid "Recover"
+msgstr "Recuperar"
+
+#. module: myndaris_backorder_rescue
+#: model:ir.model,name:myndaris_backorder_rescue.model_myndaris_backorder_rescue
+msgid "Recover Cancelled Quantities"
+msgstr "Recuperar cantidades canceladas"
+
+#. module: myndaris_backorder_rescue
+#. odoo-python
+#: code:addons/myndaris_backorder_rescue/models/stock_picking.py:0
+#: model_terms:ir.ui.view,arch_db:myndaris_backorder_rescue.myndaris_backorder_rescue_view_form
+#: model_terms:ir.ui.view,arch_db:myndaris_backorder_rescue.stock_picking_view_form
+msgid "Recover What Is Missing"
+msgstr "Recuperar lo que falta"
+
+#. module: myndaris_backorder_rescue
+#: model:ir.model.fields.selection,name:myndaris_backorder_rescue.selection__stock_picking__backorder_rescue_state__recovered
+msgid "Recovered"
+msgstr "Recuperado"
+
+#. module: myndaris_backorder_rescue
+#: model:ir.model.fields,field_description:myndaris_backorder_rescue.field_stock_move__backorder_rescue_origin_id
+msgid "Recovered From"
+msgstr "Recuperado de"
+
+#. module: myndaris_backorder_rescue
+#: model:ir.model.fields,field_description:myndaris_backorder_rescue.field_stock_move__backorder_rescue_move_ids
+#: model_terms:ir.ui.view,arch_db:myndaris_backorder_rescue.stock_picking_view_form
+msgid "Recovered In"
+msgstr "Recuperado en"
+
+#. module: myndaris_backorder_rescue
+#. odoo-python
+#: code:addons/myndaris_backorder_rescue/models/stock_picking.py:0
+#: model:ir.model.fields,field_description:myndaris_backorder_rescue.field_stock_picking__backorder_rescue_picking_count
+msgid "Recovery Transfers"
+msgstr "Traslados de recuperación"
+
+#. module: myndaris_backorder_rescue
+#: model:ir.model.fields,help:myndaris_backorder_rescue.field_myndaris_backorder_rescue__origin
+msgid "Reference of the document"
+msgstr "Referencia del documento"
+
+#. module: myndaris_backorder_rescue
+#: model_terms:ir.ui.view,arch_db:myndaris_backorder_rescue.myndaris_backorder_rescue_view_form
+msgid "Remarks"
+msgstr "Observaciones"
+
+#. module: myndaris_backorder_rescue
+#: model:ir.model.fields,field_description:myndaris_backorder_rescue.field_myndaris_backorder_rescue_line__rescue_id
+msgid "Rescue"
+msgstr "Recuperación"
+
+#. module: myndaris_backorder_rescue
+#: model:ir.model.fields,field_description:myndaris_backorder_rescue.field_myndaris_backorder_rescue__scheduled_date
+msgid "Scheduled Date"
+msgstr "Fecha programada"
+
+#. module: myndaris_backorder_rescue
+#: model_terms:ir.ui.view,arch_db:myndaris_backorder_rescue.stock_backorder_confirmation_view_form
+msgid ""
+"Some of these transfers must always keep a backorder, because of their type "
+"of operation."
+msgstr "Algunos de estos traslados deben dejar siempre una entrega parcial, por su tipo de operación."
+
+#. module: myndaris_backorder_rescue
+#: model_terms:ir.ui.view,arch_db:myndaris_backorder_rescue.stock_picking_view_list_rescue
+msgid "Source"
+msgstr "Origen"
+
+#. module: myndaris_backorder_rescue
+#: model:ir.model.fields,field_description:myndaris_backorder_rescue.field_myndaris_backorder_rescue__origin
+msgid "Source Document"
+msgstr "Documento de origen"
+
+#. module: myndaris_backorder_rescue
+#: model_terms:ir.ui.view,arch_db:myndaris_backorder_rescue.stock_picking_view_list_rescue
+msgid "Status"
+msgstr "Estado"
+
+#. module: myndaris_backorder_rescue
+#: model:ir.model,name:myndaris_backorder_rescue.model_stock_move
+msgid "Stock Move"
+msgstr "Movimiento de stock"
+
+#. module: myndaris_backorder_rescue
+#. odoo-python
+#: code:addons/myndaris_backorder_rescue/models/stock_move.py:0
+msgid ""
+"Subcontracted products are not supported. Add the quantity to the purchase "
+"order."
+msgstr "Los productos subcontratados no se pueden recuperar. Añada la cantidad al pedido de compra."
+
+#. module: myndaris_backorder_rescue
+#. odoo-python
+#: code:addons/myndaris_backorder_rescue/models/stock_picking.py:0
+msgid ""
+"The cancelled quantities were marked as final: they will not be recovered."
+msgstr "Las cantidades canceladas se han marcado como definitivas: no se van a recuperar."
+
+#. module: myndaris_backorder_rescue
+#. odoo-python
+#: code:addons/myndaris_backorder_rescue/models/stock_picking.py:0
+msgid "The cancelled quantities were recovered in %s:"
+msgstr "Las cantidades canceladas se han recuperado en %s:"
+
+#. module: myndaris_backorder_rescue
+#. odoo-python
+#: code:addons/myndaris_backorder_rescue/models/stock_move.py:0
+msgid "The order %s is cancelled."
+msgstr "El pedido %s está cancelado."
+
+#. module: myndaris_backorder_rescue
+#. odoo-python
+#: code:addons/myndaris_backorder_rescue/models/stock_picking.py:0
+msgid "The order needs less now or has the rest in another transfer."
+msgstr "El pedido ahora necesita menos o tiene el resto en otro traslado."
+
+#. module: myndaris_backorder_rescue
+#. odoo-python
+#: code:addons/myndaris_backorder_rescue/models/stock_picking.py:0
+msgid ""
+"The quantities cancelled in %(original)s were recovered in %(recovery)s:"
+msgstr "Las cantidades canceladas en %(original)s se han recuperado en %(recovery)s:"
+
+#. module: myndaris_backorder_rescue
+#. odoo-python
+#: code:addons/myndaris_backorder_rescue/wizard/backorder_rescue.py:0
+msgid "The quantity of %s cannot be negative."
+msgstr "La cantidad de %s no puede ser negativa."
+
+#. module: myndaris_backorder_rescue
+#: model_terms:ir.ui.view,arch_db:myndaris_backorder_rescue.stock_backorder_confirmation_view_form
+msgid ""
+"The remaining quantities cannot be cancelled in this type of operation. If they will never be moved,\n"
+"                    create the backorder and cancel it afterwards."
+msgstr "En este tipo de operación no se pueden cancelar las cantidades restantes. Si no se van a mover nunca, cree la entrega parcial y cancélela después."
+
+#. module: myndaris_backorder_rescue
+#. odoo-python
+#: code:addons/myndaris_backorder_rescue/wizard/stock_backorder_confirmation.py:0
+msgid ""
+"The remaining quantities of %(transfers)s cannot be cancelled here: the "
+"operation type %(types)s always keeps a backorder. Create it and, if the "
+"rest will never be moved, cancel it afterwards."
+msgstr "Las cantidades restantes de %(transfers)s no se pueden cancelar aquí: el tipo de operación %(types)s siempre deja una entrega parcial. Créela y, si el resto no se va a mover nunca, cancélela después."
+
+#. module: myndaris_backorder_rescue
+#: model_terms:ir.ui.view,arch_db:myndaris_backorder_rescue.myndaris_backorder_rescue_view_form
+msgid "The rest will never be moved: take this transfer out of the list"
+msgstr "El resto no se moverá nunca: quitar este traslado de la lista"
+
+#. module: myndaris_backorder_rescue
+#. odoo-python
+#: code:addons/myndaris_backorder_rescue/models/stock_picking.py:0
+msgid "There is nothing left to recover in %s."
+msgstr "No queda nada que recuperar en %s."
+
+#. module: myndaris_backorder_rescue
+#: model_terms:ir.ui.view,arch_db:myndaris_backorder_rescue.myndaris_backorder_rescue_view_form
+msgid ""
+"These quantities were cancelled when the transfer was validated. Check how much you still\n"
+"                        expect and create a new transfer for it, linked to this one and to its order. Write 0 in the\n"
+"                        products that will never be moved."
+msgstr "Estas cantidades se cancelaron al validar el traslado. Revise cuánto espera todavía y cree un traslado nuevo para ello, enlazado con este y con su pedido. Escriba 0 en los productos que no se van a mover nunca."
+
+#. module: myndaris_backorder_rescue
+#: model:ir.model.fields,help:myndaris_backorder_rescue.field_myndaris_backorder_rescue_line__demand_qty
+msgid ""
+"This is the quantity of product that is planned to be moved.Lowering this "
+"quantity does not generate a backorder.Changing this quantity on assigned "
+"moves affects the product reservation, and should be done with care."
+msgstr "Esta es la cantidad de producto que está previsto mover. Reducirla no genera una entrega parcial. Cambiarla en movimientos asignados afecta a la reserva del producto y debe hacerse con cuidado."
+
+#. module: myndaris_backorder_rescue
+#: model:ir.model.fields,field_description:myndaris_backorder_rescue.field_myndaris_backorder_rescue_line__quantity
+#: model:ir.model.fields.selection,name:myndaris_backorder_rescue.selection__stock_picking__backorder_rescue_state__pending
+msgid "To Recover"
+msgstr "Por recuperar"
+
+#. module: myndaris_backorder_rescue
+#: model_terms:ir.ui.view,arch_db:myndaris_backorder_rescue.myndaris_backorder_rescue_view_form
+msgid "To Recover:"
+msgstr "Por recuperar:"
+
+#. module: myndaris_backorder_rescue
+#: model:ir.model,name:myndaris_backorder_rescue.model_stock_picking
+#: model:ir.model.fields,field_description:myndaris_backorder_rescue.field_myndaris_backorder_rescue__picking_id
+#: model_terms:ir.ui.view,arch_db:myndaris_backorder_rescue.stock_picking_view_search_rescue
+msgid "Transfer"
+msgstr "Traslado"
+
+#. module: myndaris_backorder_rescue
+#: model_terms:ir.ui.view,arch_db:myndaris_backorder_rescue.stock_picking_view_form
+msgid "Transfers that recover what was cancelled here"
+msgstr "Traslados que recuperan lo que se canceló aquí"
+
+#. module: myndaris_backorder_rescue
+#: model:ir.model.fields,field_description:myndaris_backorder_rescue.field_myndaris_backorder_rescue_line__product_uom_id
+msgid "Unit"
+msgstr "Unidad"
+
+#. module: myndaris_backorder_rescue
+#: model_terms:ir.ui.view,arch_db:myndaris_backorder_rescue.stock_picking_view_list_rescue
+msgid "Validated"
+msgstr "Validado"
+
+#. module: myndaris_backorder_rescue
+#: model_terms:ir.ui.view,arch_db:myndaris_backorder_rescue.stock_picking_view_search_rescue
+msgid "Validation Month"
+msgstr "Mes de validación"
+
+#. module: myndaris_backorder_rescue
+#: model:ir.model.fields,field_description:myndaris_backorder_rescue.field_stock_picking__backorder_rescue_summary
+msgid "What Was Cancelled"
+msgstr "Lo que se canceló"
+
+#. module: myndaris_backorder_rescue
+#: model:ir.model.fields,field_description:myndaris_backorder_rescue.field_stock_backorder_confirmation__backorder_rescue_cut
+msgid "What Will Be Cancelled"
+msgstr "Lo que se va a cancelar"
+
+#. module: myndaris_backorder_rescue
+#: model:ir.model.fields,help:myndaris_backorder_rescue.field_stock_picking_type__backorder_rescue_policy
+msgid ""
+"What happens when somebody validates part of a transfer and wants to cancel the rest:\n"
+"* Allow it: the standard behaviour of Odoo.\n"
+"* Ask for a confirmation and a reason: the user sees what will be cancelled and writes why. The reason is kept in the transfer, which is marked as final.\n"
+"* Hide it: the remaining quantities cannot be cancelled while validating. If they will never be moved, cancel the backorder afterwards."
+msgstr "Qué pasa cuando alguien valida una parte de un traslado y quiere cancelar el resto:\n* Permitirlo: el comportamiento normal de Odoo.\n* Pedir una confirmación y un motivo: el usuario ve lo que se va a cancelar y escribe por qué. El motivo queda guardado en el traslado, que se marca como definitivo.\n* Ocultarlo: las cantidades restantes no se pueden cancelar al validar. Si no se van a mover nunca, cancele después la entrega parcial."
+
+#. module: myndaris_backorder_rescue
+#: model_terms:ir.actions.act_window,help:myndaris_backorder_rescue.stock_picking_action_backorder_rescue
+msgid ""
+"When somebody validates part of a receipt or delivery and chooses \"No Backorder\", the transfer\n"
+"                appears in this list with the quantities that were lost, ready to be recovered."
+msgstr "Cuando alguien valida una parte de una recepción o una entrega y elige «Sin entrega parcial», el traslado aparece en esta lista con las cantidades que se perdieron, listas para recuperarlas."
+
+#. module: myndaris_backorder_rescue
+#: model:ir.model.fields,help:myndaris_backorder_rescue.field_myndaris_backorder_rescue__scheduled_date
+msgid "When you expect to receive or deliver the missing quantities."
+msgstr "Cuándo espera recibir o entregar las cantidades que faltan."
+
+#. module: myndaris_backorder_rescue
+#. odoo-python
+#: code:addons/myndaris_backorder_rescue/wizard/backorder_rescue.py:0
+msgid "Write the quantity to recover in at least one line."
+msgstr "Escriba la cantidad que quiere recuperar en al menos una línea."
+
+#. module: myndaris_backorder_rescue
+#. odoo-python
+#: code:addons/myndaris_backorder_rescue/wizard/stock_backorder_confirmation.py:0
+msgid "Write the reason why the remaining quantities are cancelled."
+msgstr "Escriba el motivo por el que se cancelan las cantidades restantes."
+
+#. module: myndaris_backorder_rescue
+#: model_terms:ir.ui.view,arch_db:myndaris_backorder_rescue.stock_backorder_confirmation_view_form_reason
+msgid "e.g. The supplier no longer makes this product"
+msgstr "p. ej., el proveedor ya no fabrica este producto"

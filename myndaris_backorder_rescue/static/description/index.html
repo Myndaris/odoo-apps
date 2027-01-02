@@ -1,0 +1,53 @@
+<section style="max-width: 880px; margin: 0 auto; padding: 32px 16px; font-family: Arial, Helvetica, sans-serif; color: #2b2b2b; line-height: 1.6;">
+    <img src="banner.png" alt="Backorder Rescue for Odoo Inventory: a validated receipt with missing products and the new transfer that recovers them" style="display: block; width: 100%; height: auto; margin: 0 0 24px 0;"/>
+    <h1 style="font-size: 30px; margin: 0 0 8px 0;">Backorder Rescue for Odoo Inventory</h1>
+    <p style="font-size: 17px; margin: 0 0 24px 0;">Somebody clicked "No Backorder" by mistake? Recover the cancelled quantities of a receipt or delivery in a new transfer, linked to the original one and to its order.</p>
+
+    <h2 style="font-size: 22px; margin: 24px 0 8px 0;">What it does</h2>
+    <ul style="padding-left: 20px;">
+        <li><strong>Undo "No Backorder".</strong> A validated transfer tells you that part of it was cancelled. The button "Recover What Is Missing" shows what was planned, done and missing. Adjust the quantities, choose the date and create the transfer.</li>
+        <li><strong>Everything stays linked.</strong> The new transfer is a backorder of the original one. With the sales or purchase apps, it belongs to the same order lines, so the delivered and received quantities, what you can invoice and the forecast are right.</li>
+        <li><strong>Nothing is recovered twice.</strong> What is already in another transfer, or the order no longer needs, is not offered again. If you cancel the recovery, you can repeat it.</li>
+        <li><strong>A note in every document.</strong> The original transfer, the new one and the order say who recovered what, and when.</li>
+        <li><strong>A list of the transfers cut short.</strong> Every receipt, delivery or internal transfer that lost quantities with "No Backorder" in the last months, with a filter for what is not recovered yet. Mark as final the ones that are right.</li>
+        <li><strong>Prevention.</strong> For each operation type, hide the "No Backorder" button or ask for a confirmation and a reason. The reason is saved in the transfer.</li>
+        <li>It also works with transfers that were validated before you installed it, with deliveries and receipts in several steps, units of measure, lots and serial numbers, returns and the components of a kit.</li>
+        <li>English and Spanish are included.</li>
+    </ul>
+
+    <!-- screenshots -->
+    <h2 style="font-size: 22px; margin: 24px 0 8px 0;">Screenshots</h2>
+    <p style="margin: 16px 0 6px 0;">Planned, done and missing quantities of a receipt: choose how much you still expect and create the new transfer.</p>
+    <img src="main_screenshot.jpg" alt="Planned, done and missing quantities of a receipt: choose how much you still expect and create the new transfer" style="display: block; width: 100%; height: auto; border: 1px solid #dddddd;"/>
+    <p style="margin: 16px 0 6px 0;">A validated receipt tells you that part of it was cancelled, with the button to recover it.</p>
+    <img src="screenshot_2.jpg" alt="A validated receipt tells you that part of it was cancelled, with the button to recover it" style="display: block; width: 100%; height: auto; border: 1px solid #dddddd;"/>
+    <p style="margin: 16px 0 6px 0;">The new transfer has only what was missing, keeps the order and the contact, and says where it comes from.</p>
+    <img src="screenshot_3.jpg" alt="The new transfer has only what was missing, keeps the order and the contact, and says where it comes from" style="display: block; width: 100%; height: auto; border: 1px solid #dddddd;"/>
+    <p style="margin: 16px 0 6px 0;">Every transfer with something cancelled in the last months, and what happened with it.</p>
+    <img src="screenshot_4.jpg" alt="Every transfer with something cancelled in the last months, and what happened with it" style="display: block; width: 100%; height: auto; border: 1px solid #dddddd;"/>
+    <p style="margin: 16px 0 6px 0;">If you want, No Backorder asks for a confirmation and a reason before it cancels anything.</p>
+    <img src="screenshot_5.jpg" alt="If you want, No Backorder asks for a confirmation and a reason before it cancels anything" style="display: block; width: 100%; height: auto; border: 1px solid #dddddd;"/>
+    <!-- /screenshots -->
+
+    <h2 style="font-size: 22px; margin: 24px 0 8px 0;">How to configure it</h2>
+    <ol style="padding-left: 20px;">
+        <li>Install the module. Any user of Inventory can recover quantities: there is nothing to configure.</li>
+        <li>Open <strong>Inventory &gt; Operations &gt; Transfers Cut Short</strong> to see what was lost in the last three months. Remove the filter to see older transfers.</li>
+        <li>If you want to prevent the mistake, go to <strong>Inventory &gt; Configuration &gt; Operations Types</strong>, open the type and choose what the <strong>No Backorder Button</strong> does. The option appears when "Create Backorder" is set to "Ask".</li>
+    </ol>
+
+    <h2 style="font-size: 22px; margin: 24px 0 8px 0;">What it does not do</h2>
+    <ul style="padding-left: 20px;">
+        <li>It does not change the validated transfer or reopen it: it creates a new one for the rest.</li>
+        <li>It recovers what was cancelled when a transfer was validated. A backorder that somebody created and cancelled afterwards is not in the list and cannot be recovered.</li>
+        <li>It does not buy or manufacture again. The new transfer waits for the stock, like any other.</li>
+        <li>It does not recover subcontracted products, manufacturing orders, or the lines of a cancelled order. It tells you why.</li>
+        <li>If a cancelled receipt line also cancelled the next transfer of a chain, that next transfer is not created again. The products go to your stock.</li>
+        <li>In the sale of a kit, Odoo counts complete kits. If you lower the quantity of the order afterwards, check the quantity of each component before you recover it.</li>
+        <li>Lots, serial numbers and packages are chosen again in the new transfer.</li>
+        <li>In transfers without a sales or purchase order, it cannot know that you already made another one by hand. Mark the original as final.</li>
+    </ul>
+    <p>The reason that the user writes is stored in the transfer. Nothing is sent outside your Odoo and no e-mail is sent.</p>
+
+    <p style="margin-top: 32px; font-size: 14px; color: #555555;">Free module under the LGPL-3 license, made by Myndaris.</p>
+</section>

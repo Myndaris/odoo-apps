@@ -1,0 +1,758 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* myndaris_flipbook
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2027-01-01 00:00+0000\n"
+"PO-Revision-Date: 2027-01-01 00:00+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: myndaris_flipbook
+#. odoo-python
+#: code:addons/myndaris_flipbook/models/flipbook.py:0
+msgid "%s (copy)"
+msgstr "%s (copia)"
+
+#. module: myndaris_flipbook
+#: model_terms:ir.ui.view,arch_db:myndaris_flipbook.facts
+msgid "1 page"
+msgstr "1 página"
+
+#. module: myndaris_flipbook
+#: model_terms:ir.ui.view,arch_db:myndaris_flipbook.viewer
+msgid ""
+"<span class=\"o_myndaris_flipbook_spinner\"/><span>Opening the book…</span>"
+msgstr "<span class=\"o_myndaris_flipbook_spinner\"/><span>Abriendo el libro…</span>"
+
+#. module: myndaris_flipbook
+#: model_terms:ir.ui.view,arch_db:myndaris_flipbook.res_config_settings_view_form
+msgid "<span>MB</span>"
+msgstr "<span>MB</span>"
+
+#. module: myndaris_flipbook
+#: model:ir.model.fields,field_description:myndaris_flipbook.field_myndaris_flipbook__active
+msgid "Active"
+msgstr "Activo"
+
+#. module: myndaris_flipbook
+#: model_terms:ir.ui.view,arch_db:myndaris_flipbook.res_config_settings_view_form
+msgid "Add and edit the flipbooks"
+msgstr "Añadir y editar los flipbooks"
+
+#. module: myndaris_flipbook
+#: model_terms:ir.ui.view,arch_db:myndaris_flipbook.flipbook_view_form
+msgid "All the websites"
+msgstr "Todos los sitios web"
+
+#. module: myndaris_flipbook
+#: model:ir.model.fields,field_description:myndaris_flipbook.field_myndaris_flipbook__cover
+msgid "Another Cover"
+msgstr "Otra portada"
+
+#. module: myndaris_flipbook
+#: model_terms:ir.ui.view,arch_db:myndaris_flipbook.flipbook_view_form
+#: model_terms:ir.ui.view,arch_db:myndaris_flipbook.flipbook_view_search
+msgid "Archived"
+msgstr "Archivado"
+
+#. module: myndaris_flipbook
+#: model:ir.model.fields.selection,name:myndaris_flipbook.selection__myndaris_flipbook__page_layout__auto
+msgid "Automatic"
+msgstr "Automático"
+
+#. module: myndaris_flipbook
+#: model:ir.model.fields,help:myndaris_flipbook.field_myndaris_flipbook__page_layout
+msgid ""
+"Automatic shows two pages, or only one if they are wider than tall, such as "
+"the ones of a presentation. Phones always show one page."
+msgstr "Automático muestra dos páginas, o solo una si son más anchas que altas, como las de una presentación. En el móvil siempre se ve una página."
+
+#. module: myndaris_flipbook
+#: model:ir.model.fields,field_description:myndaris_flipbook.field_myndaris_flipbook__background
+msgid "Background"
+msgstr "Fondo"
+
+#. module: myndaris_flipbook
+#: model_terms:ir.ui.view,arch_db:myndaris_flipbook.flipbook_view_form
+msgid "Book"
+msgstr "Libro"
+
+#. module: myndaris_flipbook
+#: model:ir.model.fields,field_description:myndaris_flipbook.field_myndaris_flipbook__can_publish
+msgid "Can Publish"
+msgstr "Puede publicar"
+
+#. module: myndaris_flipbook
+#: model:ir.model,name:myndaris_flipbook.model_res_config_settings
+msgid "Config Settings"
+msgstr "Ajustes de configuración"
+
+#. module: myndaris_flipbook
+#: model_terms:ir.ui.view,arch_db:myndaris_flipbook.viewer
+msgid "Copy a link to this page"
+msgstr "Copiar un enlace a esta página"
+
+#. module: myndaris_flipbook
+#. odoo-python
+#: code:addons/myndaris_flipbook/models/flipbook.py:0
+msgid "Copy this link:"
+msgstr "Copia este enlace:"
+
+#. module: myndaris_flipbook
+#: model_terms:ir.actions.act_window,help:myndaris_flipbook.flipbook_action
+#: model_terms:ir.ui.view,arch_db:myndaris_flipbook.flipbooks
+msgid "Create your first flipbook"
+msgstr "Crea tu primer flipbook"
+
+#. module: myndaris_flipbook
+#: model:ir.model.fields,field_description:myndaris_flipbook.field_myndaris_flipbook__create_uid
+msgid "Created by"
+msgstr "Creado por"
+
+#. module: myndaris_flipbook
+#: model:ir.model.fields,field_description:myndaris_flipbook.field_myndaris_flipbook__create_date
+#: model_terms:ir.ui.view,arch_db:myndaris_flipbook.flipbook_view_search
+msgid "Created on"
+msgstr "Creado el"
+
+#. module: myndaris_flipbook
+#: model:ir.model.fields.selection,name:myndaris_flipbook.selection__myndaris_flipbook__background__dark
+msgid "Dark"
+msgstr "Oscuro"
+
+#. module: myndaris_flipbook
+#: model:ir.model.fields,field_description:myndaris_flipbook.field_myndaris_flipbook_visit__date
+#: model_terms:ir.ui.view,arch_db:myndaris_flipbook.flipbook_visit_view_search
+msgid "Date"
+msgstr "Fecha"
+
+#. module: myndaris_flipbook
+#: model_terms:ir.ui.view,arch_db:myndaris_flipbook.flipbook_view_form
+msgid "Design"
+msgstr "Diseño"
+
+#. module: myndaris_flipbook
+#: model:ir.model.fields,field_description:myndaris_flipbook.field_myndaris_flipbook__display_name
+#: model:ir.model.fields,field_description:myndaris_flipbook.field_myndaris_flipbook_visit__display_name
+#: model:ir.model.fields,field_description:myndaris_flipbook.field_res_config_settings__display_name
+#: model:ir.model.fields,field_description:myndaris_flipbook.field_website__display_name
+msgid "Display Name"
+msgstr "Nombre mostrado"
+
+#. module: myndaris_flipbook
+#: model:ir.model.fields,field_description:myndaris_flipbook.field_myndaris_flipbook__show_download
+msgid "Download Button"
+msgstr "Botón de descarga"
+
+#. module: myndaris_flipbook
+#: model_terms:ir.ui.view,arch_db:myndaris_flipbook.viewer
+msgid "Download the PDF"
+msgstr "Descargar el PDF"
+
+#. module: myndaris_flipbook
+#: model_terms:ir.actions.act_window,help:myndaris_flipbook.flipbook_visit_action
+msgid ""
+"Each visitor counts once a day for each flipbook. Only the totals are saved,"
+" without anything about who reads them. Your own visits and the ones of the "
+"search engines are not counted."
+msgstr "Cada visitante cuenta una vez al día en cada flipbook. Solo se guardan los totales, sin nada sobre quién los lee. No se cuentan tus propias visitas ni las de los buscadores."
+
+#. module: myndaris_flipbook
+#: model:ir.model.fields,field_description:myndaris_flipbook.field_myndaris_flipbook__pdf_name
+msgid "File Name"
+msgstr "Nombre del archivo"
+
+#. module: myndaris_flipbook
+#: model:ir.model.fields,field_description:myndaris_flipbook.field_myndaris_flipbook__first_page
+msgid "First Page"
+msgstr "Primera página"
+
+#. module: myndaris_flipbook
+#. odoo-javascript
+#: code:addons/myndaris_flipbook/static/src/website_builder/flipbook_option.xml:0
+#: model:ir.model.fields,field_description:myndaris_flipbook.field_myndaris_flipbook_visit__flipbook_id
+#: model_terms:ir.ui.view,arch_db:myndaris_flipbook.flipbook_view_form
+#: model_terms:ir.ui.view,arch_db:myndaris_flipbook.flipbook_view_search
+#: model_terms:ir.ui.view,arch_db:myndaris_flipbook.flipbook_visit_view_search
+#: model_terms:ir.ui.view,arch_db:myndaris_flipbook.snippets
+msgid "Flipbook"
+msgstr "Flipbook"
+
+#. module: myndaris_flipbook
+#: model:ir.model,name:myndaris_flipbook.model_myndaris_flipbook_visit
+msgid "Flipbook Visits per Day"
+msgstr "Visitas al día de los flipbooks"
+
+#. module: myndaris_flipbook
+#. odoo-python
+#: code:addons/myndaris_flipbook/controllers/main.py:0
+#: model:ir.actions.act_window,name:myndaris_flipbook.flipbook_action
+#: model:ir.ui.menu,name:myndaris_flipbook.menu_flipbook
+#: model:ir.ui.menu,name:myndaris_flipbook.menu_flipbook_books
+msgid "Flipbooks"
+msgstr "Flipbooks"
+
+#. module: myndaris_flipbook
+#: model_terms:ir.ui.view,arch_db:myndaris_flipbook.res_config_settings_view_form
+msgid ""
+"For all the websites. With its default settings, Odoo itself cannot receive "
+"files of more than about 95 MB."
+msgstr "Para todos los sitios web. Con sus ajustes de serie, Odoo no puede recibir archivos de más de unos 95 MB."
+
+#. module: myndaris_flipbook
+#: model:ir.model.fields,help:myndaris_flipbook.field_myndaris_flipbook__right_to_left
+msgid "For books in Arabic or Hebrew, and for manga."
+msgstr "Para libros en árabe o hebreo, y para manga."
+
+#. module: myndaris_flipbook
+#: model:ir.model.fields,help:myndaris_flipbook.field_myndaris_flipbook__page_link
+msgid ""
+"For your emails, your social networks or a QR code. Add #page=5 to open it "
+"on page 5."
+msgstr "Para tus correos, tus redes sociales o un código QR. Añade #page=5 para que se abra por la página 5."
+
+#. module: myndaris_flipbook
+#: model_terms:ir.ui.view,arch_db:myndaris_flipbook.viewer
+msgid "Full screen"
+msgstr "Pantalla completa"
+
+#. module: myndaris_flipbook
+#: model_terms:ir.ui.view,arch_db:myndaris_flipbook.viewer
+msgid "Go to page"
+msgstr "Ir a la página"
+
+#. module: myndaris_flipbook
+#: model:ir.model.fields,field_description:myndaris_flipbook.field_myndaris_flipbook__id
+#: model:ir.model.fields,field_description:myndaris_flipbook.field_myndaris_flipbook_visit__id
+#: model:ir.model.fields,field_description:myndaris_flipbook.field_res_config_settings__id
+#: model:ir.model.fields,field_description:myndaris_flipbook.field_website__id
+msgid "ID"
+msgstr "ID"
+
+#. module: myndaris_flipbook
+#: model:ir.model.fields,help:myndaris_flipbook.field_myndaris_flipbook__first_page
+msgid ""
+"Image of the first page. The browser draws it when the PDF is uploaded."
+msgstr "Imagen de la primera página. La dibuja el navegador al subir el PDF."
+
+#. module: myndaris_flipbook
+#: model:ir.model.fields,field_description:myndaris_flipbook.field_myndaris_flipbook__is_published
+msgid "Is Published"
+msgstr "Está publicado"
+
+#. module: myndaris_flipbook
+#: model_terms:ir.ui.view,arch_db:myndaris_flipbook.flipbook_view_list
+msgid "Last Change"
+msgstr "Último cambio"
+
+#. module: myndaris_flipbook
+#: model:ir.model.fields,field_description:myndaris_flipbook.field_myndaris_flipbook__write_uid
+msgid "Last Updated by"
+msgstr "Última actualización por"
+
+#. module: myndaris_flipbook
+#: model:ir.model.fields,field_description:myndaris_flipbook.field_myndaris_flipbook__write_date
+msgid "Last Updated on"
+msgstr "Última actualización el"
+
+#. module: myndaris_flipbook
+#: model:ir.model.fields,help:myndaris_flipbook.field_myndaris_flipbook__cover
+msgid "Leave it empty to show the first page of the PDF."
+msgstr "Déjala vacía para mostrar la primera página del PDF."
+
+#. module: myndaris_flipbook
+#: model:ir.model.fields.selection,name:myndaris_flipbook.selection__myndaris_flipbook__background__light
+msgid "Light"
+msgstr "Claro"
+
+#. module: myndaris_flipbook
+#. odoo-python
+#: code:addons/myndaris_flipbook/models/flipbook.py:0
+msgid "Link copied"
+msgstr "Enlace copiado"
+
+#. module: myndaris_flipbook
+#: model:ir.model.fields,field_description:myndaris_flipbook.field_myndaris_flipbook__page_link
+msgid "Link to the Flipbook"
+msgstr "Enlace al flipbook"
+
+#. module: myndaris_flipbook
+#: model_terms:ir.ui.view,arch_db:myndaris_flipbook.res_config_settings_view_form
+msgid "Maximum PDF Size"
+msgstr "Tamaño máximo del PDF"
+
+#. module: myndaris_flipbook
+#: model:ir.model.fields,field_description:myndaris_flipbook.field_res_config_settings__myndaris_flipbook_max_file_size
+msgid "Maximum PDF Size of the Flipbooks (MB)"
+msgstr "Tamaño máximo de los PDF de los flipbooks (MB)"
+
+#. module: myndaris_flipbook
+#: model_terms:ir.ui.view,arch_db:myndaris_flipbook.flipbooks
+msgid "New flipbook"
+msgstr "Nuevo flipbook"
+
+#. module: myndaris_flipbook
+#: model_terms:ir.ui.view,arch_db:myndaris_flipbook.viewer
+msgid "Next page"
+msgstr "Página siguiente"
+
+#. module: myndaris_flipbook
+#: model_terms:ir.ui.view,arch_db:myndaris_flipbook.flipbook_view_search
+msgid "Not Published"
+msgstr "Sin publicar"
+
+#. module: myndaris_flipbook
+#: model_terms:ir.ui.view,arch_db:myndaris_flipbook.flipbook_view_kanban
+#: model_terms:ir.ui.view,arch_db:myndaris_flipbook.flipbooks
+msgid "Not published"
+msgstr "Sin publicar"
+
+#. module: myndaris_flipbook
+#: model_terms:ir.ui.view,arch_db:myndaris_flipbook.flipbook_view_form
+msgid ""
+"One or two sentences about the book. Visitors and search engines see them."
+msgstr "Una o dos frases sobre el libro. Las ven los visitantes y los buscadores."
+
+#. module: myndaris_flipbook
+#: model:ir.model.fields,help:myndaris_flipbook.field_myndaris_flipbook__summary
+msgid ""
+"One or two sentences. They are shown with the flipbook and in the results of"
+" the search engines."
+msgstr "Una o dos frases. Se muestran con el flipbook y en los resultados de los buscadores."
+
+#. module: myndaris_flipbook
+#: model:ir.model.fields.selection,name:myndaris_flipbook.selection__myndaris_flipbook__page_layout__single
+msgid "One page"
+msgstr "Una página"
+
+#. module: myndaris_flipbook
+#. odoo-javascript
+#: code:addons/myndaris_flipbook/static/src/website_builder/flipbook_option.xml:0
+msgid "Only the cover"
+msgstr "Solo la portada"
+
+#. module: myndaris_flipbook
+#: model_terms:ir.ui.view,arch_db:myndaris_flipbook.viewer
+msgid "Open the PDF file"
+msgstr "Abrir el archivo PDF"
+
+#. module: myndaris_flipbook
+#: model_terms:ir.ui.view,arch_db:myndaris_flipbook.viewer
+msgid "Open the PDF file ("
+msgstr "Abrir el archivo PDF ("
+
+#. module: myndaris_flipbook
+#: model_terms:ir.ui.view,arch_db:myndaris_flipbook.res_config_settings_view_form
+msgid "Optional and off by default. It is a small text under the books."
+msgstr "Opcional y desactivado de serie. Es un texto pequeño debajo de los libros."
+
+#. module: myndaris_flipbook
+#: model_terms:ir.ui.view,arch_db:myndaris_flipbook.flipbook_view_form
+msgid ""
+"Optional. A text with the main words of the book helps people find it in "
+"Google. You can also add blocks here from the website editor."
+msgstr "Opcional. Un texto con las palabras más importantes del libro ayuda a encontrarlo en Google. También puedes añadir aquí bloques desde el editor de la web."
+
+#. module: myndaris_flipbook
+#: model:ir.model.fields,help:myndaris_flipbook.field_myndaris_flipbook__content
+msgid ""
+"Optional. Search engines cannot read the pages of the book as well as a text"
+" written here. You can also write it in the website editor."
+msgstr "Opcional. Los buscadores leen mejor un texto escrito aquí que las páginas del libro. También puedes escribirlo en el editor de la web."
+
+#. module: myndaris_flipbook
+#: model:ir.model.fields,field_description:myndaris_flipbook.field_myndaris_flipbook__pdf
+msgid "PDF File"
+msgstr "Archivo PDF"
+
+#. module: myndaris_flipbook
+#: model:ir.model,name:myndaris_flipbook.model_myndaris_flipbook
+msgid "PDF Flipbook"
+msgstr "Flipbook en PDF"
+
+#. module: myndaris_flipbook
+#: model_terms:ir.ui.view,arch_db:myndaris_flipbook.res_config_settings_view_form
+msgid "PDF Flipbooks"
+msgstr "Flipbooks en PDF"
+
+#. module: myndaris_flipbook
+#. odoo-javascript
+#: code:addons/myndaris_flipbook/static/src/backend/flipbook_pdf_field.js:0
+msgid "PDF of a flipbook"
+msgstr "PDF de un flipbook"
+
+#. module: myndaris_flipbook
+#: model_terms:ir.ui.view,arch_db:myndaris_flipbook.facts
+msgid "PDF,"
+msgstr "PDF,"
+
+#. module: myndaris_flipbook
+#. odoo-python
+#: code:addons/myndaris_flipbook/models/flipbook.py:0
+msgid "Page %(page)s"
+msgstr "Página %(page)s"
+
+#. module: myndaris_flipbook
+#. odoo-python
+#: code:addons/myndaris_flipbook/models/flipbook.py:0
+msgid "Page %(page)s of %(total)s"
+msgstr "Página %(page)s de %(total)s"
+
+#. module: myndaris_flipbook
+#: model:ir.model.fields,field_description:myndaris_flipbook.field_myndaris_flipbook__page_count
+msgid "Pages"
+msgstr "Páginas"
+
+#. module: myndaris_flipbook
+#: model:ir.model.fields,field_description:myndaris_flipbook.field_myndaris_flipbook__page_layout
+msgid "Pages on a Computer"
+msgstr "Páginas en el ordenador"
+
+#. module: myndaris_flipbook
+#: model_terms:ir.ui.view,arch_db:myndaris_flipbook.flipbook_view_kanban
+msgid "Pages:"
+msgstr "Páginas:"
+
+#. module: myndaris_flipbook
+#: model_terms:ir.ui.view,arch_db:myndaris_flipbook.viewer
+msgid "Previous page"
+msgstr "Página anterior"
+
+#. module: myndaris_flipbook
+#. odoo-python
+#: code:addons/myndaris_flipbook/controllers/main.py:0
+#: model_terms:ir.ui.view,arch_db:myndaris_flipbook.flipbooks
+msgid "Publications"
+msgstr "Publicaciones"
+
+#. module: myndaris_flipbook
+#: model_terms:ir.ui.view,arch_db:myndaris_flipbook.flipbook_view_kanban
+#: model_terms:ir.ui.view,arch_db:myndaris_flipbook.flipbook_view_list
+#: model_terms:ir.ui.view,arch_db:myndaris_flipbook.flipbook_view_search
+msgid "Published"
+msgstr "Publicado"
+
+#. module: myndaris_flipbook
+#: model:ir.model.fields,field_description:myndaris_flipbook.field_myndaris_flipbook__right_to_left
+msgid "Read from Right to Left"
+msgstr "Leer de derecha a izquierda"
+
+#. module: myndaris_flipbook
+#: model_terms:ir.ui.view,arch_db:myndaris_flipbook.flipbook_block
+msgid "Read it online"
+msgstr "Leer en la web"
+
+#. module: myndaris_flipbook
+#: model:ir.model.fields,help:myndaris_flipbook.field_myndaris_flipbook__website_id
+msgid "Restrict to a specific website."
+msgstr "Limitar a un sitio web concreto."
+
+#. module: myndaris_flipbook
+#: model:ir.model.fields,field_description:myndaris_flipbook.field_myndaris_flipbook__is_seo_optimized
+msgid "SEO optimized"
+msgstr "Optimizado para SEO"
+
+#. module: myndaris_flipbook
+#: model_terms:ir.ui.view,arch_db:myndaris_flipbook.flipbook_view_search
+msgid "Search Flipbooks"
+msgstr "Buscar flipbooks"
+
+#. module: myndaris_flipbook
+#: model_terms:ir.ui.view,arch_db:myndaris_flipbook.flipbook_visit_view_search
+msgid "Search Visits"
+msgstr "Buscar visitas"
+
+#. module: myndaris_flipbook
+#: model_terms:ir.ui.view,arch_db:myndaris_flipbook.res_config_settings_view_form
+msgid "See the page with all of them: /flipbook"
+msgstr "Ver la página con todos ellos: /flipbook"
+
+#. module: myndaris_flipbook
+#: model:ir.model.fields,field_description:myndaris_flipbook.field_myndaris_flipbook__seo_name
+msgid "Seo name"
+msgstr "Nombre SEO"
+
+#. module: myndaris_flipbook
+#: model:ir.model.fields,field_description:myndaris_flipbook.field_myndaris_flipbook__sequence
+msgid "Sequence"
+msgstr "Secuencia"
+
+#. module: myndaris_flipbook
+#: model:ir.model.fields,field_description:myndaris_flipbook.field_myndaris_flipbook__summary
+msgid "Short Description"
+msgstr "Descripción corta"
+
+#. module: myndaris_flipbook
+#. odoo-javascript
+#: code:addons/myndaris_flipbook/static/src/website_builder/flipbook_option.xml:0
+msgid "Show"
+msgstr "Mostrar"
+
+#. module: myndaris_flipbook
+#: model:ir.model.fields,field_description:myndaris_flipbook.field_res_config_settings__myndaris_flipbook_credit
+#: model:ir.model.fields,field_description:myndaris_flipbook.field_website__myndaris_flipbook_credit
+msgid "Show a small 'Powered by Myndaris' link under the flipbooks"
+msgstr "Mostrar un pequeño enlace 'Powered by Myndaris' debajo de los flipbooks"
+
+#. module: myndaris_flipbook
+#: model:ir.model.fields,field_description:myndaris_flipbook.field_myndaris_flipbook__pdf_size
+msgid "Size (bytes)"
+msgstr "Tamaño (bytes)"
+
+#. module: myndaris_flipbook
+#: model:ir.model.fields,field_description:myndaris_flipbook.field_myndaris_flipbook__content
+#: model_terms:ir.ui.view,arch_db:myndaris_flipbook.flipbook_view_form
+msgid "Text under the Book"
+msgstr "Texto debajo del libro"
+
+#. module: myndaris_flipbook
+#: model_terms:ir.ui.view,arch_db:myndaris_flipbook.viewer
+msgid "The book cannot be shown here."
+msgstr "El libro no se puede mostrar aquí."
+
+#. module: myndaris_flipbook
+#. odoo-javascript
+#: code:addons/myndaris_flipbook/static/src/backend/flipbook_pdf_field.js:0
+msgid ""
+"The first page of this PDF could not be drawn. Check that the file opens "
+"well, or add a cover."
+msgstr "No se ha podido dibujar la primera página de este PDF. Comprueba que el archivo se abre bien, o añade una portada."
+
+#. module: myndaris_flipbook
+#: model:ir.model.fields,help:myndaris_flipbook.field_myndaris_flipbook__website_absolute_url
+msgid "The full absolute URL to access the document through the website."
+msgstr "La dirección completa para abrir el documento en el sitio web."
+
+#. module: myndaris_flipbook
+#: model:ir.model.fields,help:myndaris_flipbook.field_myndaris_flipbook__website_url
+msgid "The full relative URL to access the document through the website."
+msgstr "La dirección relativa para abrir el documento en el sitio web."
+
+#. module: myndaris_flipbook
+#. odoo-python
+#: code:addons/myndaris_flipbook/models/res_config_settings.py:0
+msgid "The maximum PDF size of the flipbooks must be at least 1 MB."
+msgstr "El tamaño máximo de los PDF de los flipbooks tiene que ser de al menos 1 MB."
+
+#. module: myndaris_flipbook
+#. odoo-javascript
+#: code:addons/myndaris_flipbook/static/src/website_builder/flipbook_option.xml:0
+msgid "The whole book"
+msgstr "El libro entero"
+
+#. module: myndaris_flipbook
+#: model_terms:ir.ui.view,arch_db:myndaris_flipbook.flipbooks
+msgid "There are no publications yet."
+msgstr "Todavía no hay publicaciones."
+
+#. module: myndaris_flipbook
+#: model_terms:ir.actions.act_window,help:myndaris_flipbook.flipbook_visit_action
+msgid "There are no visits yet"
+msgstr "Todavía no hay visitas"
+
+#. module: myndaris_flipbook
+#: model_terms:ir.ui.view,arch_db:myndaris_flipbook.flipbook_block
+msgid ""
+"There is no flipbook to show. Create and publish one in Website &gt; "
+"Flipbooks &gt; Flipbooks, and choose it in the options of this block. "
+"Visitors do not see this message."
+msgstr "No hay ningún flipbook que mostrar. Crea y publica uno en Sitio web &gt; Flipbooks &gt; Flipbooks, y elígelo en las opciones de este bloque. Los visitantes no ven este mensaje."
+
+#. module: myndaris_flipbook
+#. odoo-javascript
+#: code:addons/myndaris_flipbook/static/src/website_builder/flipbook_option.xml:0
+msgid "They are created in Website > Flipbooks > Flipbooks"
+msgstr "Se crean en Sitio web > Flipbooks > Flipbooks"
+
+#. module: myndaris_flipbook
+#. odoo-python
+#: code:addons/myndaris_flipbook/models/flipbook.py:0
+msgid ""
+"This PDF asks for a password, and your visitors could not open it. Save it "
+"without the password and upload it again."
+msgstr "Este PDF pide una contraseña y tus visitantes no podrían abrirlo. Guárdalo sin contraseña y vuelve a subirlo."
+
+#. module: myndaris_flipbook
+#. odoo-python
+#: code:addons/myndaris_flipbook/models/flipbook.py:0
+msgid ""
+"This PDF is too big: it has %(size)s and the limit is %(limit)s MB. Export "
+"it again with smaller images, or change the limit in Website > Configuration"
+" > Settings > PDF Flipbooks."
+msgstr "Este PDF es demasiado grande: tiene %(size)s y el límite es de %(limit)s MB. Expórtalo otra vez con imágenes más pequeñas, o cambia el límite en Sitio web > Configuración > Ajustes > Flipbooks en PDF."
+
+#. module: myndaris_flipbook
+#. odoo-javascript
+#: code:addons/myndaris_flipbook/static/src/backend/flipbook_pdf_field.js:0
+msgid ""
+"This PDF is too big: the limit is %(limit)s MB. Export it again with smaller"
+" images, or change the limit in Website > Configuration > Settings > PDF "
+"Flipbooks."
+msgstr "Este PDF es demasiado grande: el límite es de %(limit)s MB. Expórtalo otra vez con imágenes más pequeñas, o cambia el límite en Sitio web > Configuración > Ajustes > Flipbooks en PDF."
+
+#. module: myndaris_flipbook
+#. odoo-python
+#: code:addons/myndaris_flipbook/models/flipbook.py:0
+msgid ""
+"This file is not a PDF. Export your document as PDF and upload it again."
+msgstr "Este archivo no es un PDF. Exporta tu documento como PDF y vuelve a subirlo."
+
+#. module: myndaris_flipbook
+#: model_terms:ir.ui.view,arch_db:myndaris_flipbook.flipbook_page
+msgid ""
+"This flipbook is not published: only the people who manage the website see "
+"it."
+msgstr "Este flipbook no está publicado: solo lo ven las personas que gestionan el sitio web."
+
+#. module: myndaris_flipbook
+#: model_terms:ir.ui.view,arch_db:myndaris_flipbook.flipbook_block
+msgid "This flipbook is not published: visitors do not see this block."
+msgstr "Este flipbook no está publicado: los visitantes no ven este bloque."
+
+#. module: myndaris_flipbook
+#. odoo-python
+#: code:addons/myndaris_flipbook/models/flipbook.py:0
+msgid ""
+"This page could not be loaded. Turn the page and come back to try again."
+msgstr "No se ha podido cargar esta página. Pasa la hoja y vuelve para intentarlo otra vez."
+
+#. module: myndaris_flipbook
+#: model_terms:ir.ui.view,arch_db:myndaris_flipbook.viewer
+msgid "Thumbnails"
+msgstr "Miniaturas"
+
+#. module: myndaris_flipbook
+#: model:ir.model.fields,field_description:myndaris_flipbook.field_myndaris_flipbook__name
+msgid "Title"
+msgstr "Título"
+
+#. module: myndaris_flipbook
+#: model_terms:ir.ui.view,arch_db:myndaris_flipbook.flipbook_visit_view_list
+msgid "Total"
+msgstr "Total"
+
+#. module: myndaris_flipbook
+#: model:ir.model.fields.selection,name:myndaris_flipbook.selection__myndaris_flipbook__page_layout__double
+msgid "Two pages, like a book"
+msgstr "Dos páginas, como un libro"
+
+#. module: myndaris_flipbook
+#: model_terms:ir.actions.act_window,help:myndaris_flipbook.flipbook_action
+msgid ""
+"Upload the PDF of a catalog, a menu or a magazine and publish it as a book "
+"with pages that turn. Each one has its own page, and a block to show it "
+"anywhere on your website. The page with all of them is /flipbook."
+msgstr "Sube el PDF de un catálogo, una carta o una revista y publícalo como un libro con hojas que pasan. Cada uno tiene su propia página, y hay un bloque para mostrarlo en cualquier parte de tu web. La página con todos ellos es /flipbook."
+
+#. module: myndaris_flipbook
+#: model_terms:ir.ui.view,arch_db:myndaris_flipbook.flipbooks
+msgid ""
+"Upload the PDF of a catalog, a menu or a magazine, and it is shown here as a"
+" book with pages that turn."
+msgstr "Sube el PDF de un catálogo, una carta o una revista, y se mostrará aquí como un libro con hojas que pasan."
+
+#. module: myndaris_flipbook
+#: model:ir.model.fields,field_description:myndaris_flipbook.field_myndaris_flipbook__website_published
+msgid "Visible on current website"
+msgstr "Visible en el sitio web actual"
+
+#. module: myndaris_flipbook
+#: model:ir.model.fields,field_description:myndaris_flipbook.field_myndaris_flipbook__visit_count
+#: model:ir.model.fields,field_description:myndaris_flipbook.field_myndaris_flipbook_visit__count
+msgid "Visits"
+msgstr "Visitas"
+
+#. module: myndaris_flipbook
+#: model:ir.actions.act_window,name:myndaris_flipbook.flipbook_visit_action
+#: model:ir.model.fields,field_description:myndaris_flipbook.field_myndaris_flipbook__visit_ids
+#: model:ir.ui.menu,name:myndaris_flipbook.menu_flipbook_visits
+#: model_terms:ir.ui.view,arch_db:myndaris_flipbook.flipbook_visit_view_graph
+#: model_terms:ir.ui.view,arch_db:myndaris_flipbook.flipbook_visit_view_pivot
+msgid "Visits per Day"
+msgstr "Visitas al día"
+
+#. module: myndaris_flipbook
+#: model_terms:ir.ui.view,arch_db:myndaris_flipbook.flipbook_view_kanban
+msgid "Visits:"
+msgstr "Visitas:"
+
+#. module: myndaris_flipbook
+#: model:ir.model,name:myndaris_flipbook.model_website
+#: model:ir.model.fields,field_description:myndaris_flipbook.field_myndaris_flipbook__website_id
+#: model_terms:ir.ui.view,arch_db:myndaris_flipbook.flipbook_view_search
+msgid "Website"
+msgstr "Sitio web"
+
+#. module: myndaris_flipbook
+#: model:ir.model.fields,field_description:myndaris_flipbook.field_myndaris_flipbook__website_absolute_url
+msgid "Website Absolute URL"
+msgstr "URL absoluta del sitio web"
+
+#. module: myndaris_flipbook
+#: model:ir.model.fields,field_description:myndaris_flipbook.field_myndaris_flipbook__website_url
+msgid "Website URL"
+msgstr "URL del sitio web"
+
+#. module: myndaris_flipbook
+#: model:ir.model.fields,field_description:myndaris_flipbook.field_myndaris_flipbook__website_meta_description
+msgid "Website meta description"
+msgstr "Metadescripción del sitio web"
+
+#. module: myndaris_flipbook
+#: model:ir.model.fields,field_description:myndaris_flipbook.field_myndaris_flipbook__website_meta_keywords
+msgid "Website meta keywords"
+msgstr "Palabras clave del sitio web"
+
+#. module: myndaris_flipbook
+#: model:ir.model.fields,field_description:myndaris_flipbook.field_myndaris_flipbook__website_meta_title
+msgid "Website meta title"
+msgstr "Metatítulo del sitio web"
+
+#. module: myndaris_flipbook
+#: model:ir.model.fields,field_description:myndaris_flipbook.field_myndaris_flipbook__website_meta_og_img
+msgid "Website opengraph image"
+msgstr "Imagen Open Graph del sitio web"
+
+#. module: myndaris_flipbook
+#: model:ir.model.fields,help:myndaris_flipbook.field_myndaris_flipbook__show_download
+msgid ""
+"Without the button, the book still has a small link to open the PDF, for the"
+" visitors who cannot use the viewer. Anybody who can read a flipbook can "
+"also save its file."
+msgstr "Sin el botón, el libro conserva un enlace pequeño para abrir el PDF, para los visitantes que no pueden usar el visor. Quien puede leer un flipbook también puede guardar su archivo."
+
+#. module: myndaris_flipbook
+#: model_terms:ir.ui.view,arch_db:myndaris_flipbook.viewer
+msgid "Zoom in"
+msgstr "Acercar"
+
+#. module: myndaris_flipbook
+#: model_terms:ir.ui.view,arch_db:myndaris_flipbook.viewer
+msgid "Zoom out"
+msgstr "Alejar"
+
+#. module: myndaris_flipbook
+#: model_terms:ir.ui.view,arch_db:myndaris_flipbook.flipbook_view_form
+msgid "e.g. Spring Catalog"
+msgstr "p. ej. Catálogo de primavera"
+
+#. module: myndaris_flipbook
+#: model_terms:ir.ui.view,arch_db:myndaris_flipbook.facts
+msgid "pages"
+msgstr "páginas"
+
+#. module: myndaris_flipbook
+#: model_terms:ir.ui.view,arch_db:myndaris_flipbook.snippets
+msgid ""
+"pdf, catalog, catalogue, brochure, magazine, menu, book, flip, pages, "
+"viewer, document"
+msgstr "pdf, catálogo, folleto, revista, carta, menú, libro, flipbook, hojas, páginas, visor, documento"

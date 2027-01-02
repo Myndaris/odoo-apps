@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.myndaris.order.tracking</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="website_sale.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//block[@id='website_payment_block']" position="after">
+                <block title="Track Your Order Page" id="myndaris_order_tracking_settings" invisible="not website_id">
+                    <setting id="myndaris_tracking_enabled_setting"
+                             help="A page where customers without an account see how their order is going: /track-order">
+                        <field name="myndaris_tracking_enabled"/>
+                        <div class="content-group mt8" invisible="not myndaris_tracking_enabled">
+                            <div class="d-flex align-items-center gap-2">
+                                <field name="myndaris_tracking_footer" class="w-auto"/>
+                                <label class="o_light_label" for="myndaris_tracking_footer" string="Link in the footer"/>
+                            </div>
+                            <div class="d-flex align-items-center gap-2">
+                                <field name="myndaris_tracking_menu" class="w-auto"/>
+                                <label class="o_light_label" for="myndaris_tracking_menu" string="Link in the main menu"/>
+                            </div>
+                            <div class="mt8">
+                                <button name="%(myndaris_order_tracking.tracking_step_action)d" type="action"
+                                        string="Write your own steps" class="btn-link" icon="oi-arrow-right"/>
+                                <button name="action_open_myndaris_tracking_page" type="object"
+                                        string="Open the page" class="btn-link" icon="oi-arrow-right"/>
+                            </div>
+                        </div>
+                    </setting>
+                    <setting id="myndaris_tracking_identify_setting" string="How Customers Find Their Order"
+                             help="Always with the order number. An email is hard to guess; there are few postcodes in a city, so they are easier to guess. Wrong attempts are limited."
+                             invisible="not myndaris_tracking_enabled">
+                        <field name="myndaris_tracking_identify" class="w-100" widget="radio" required="1"/>
+                    </setting>
+                    <setting id="myndaris_tracking_content_setting" string="What They See"
+                             help="Addresses, names, phones, prices, payments and documents are never shown."
+                             invisible="not myndaris_tracking_enabled">
+                        <div class="content-group">
+                            <div class="d-flex align-items-center gap-2 mt8">
+                                <field name="myndaris_tracking_show_products" class="w-auto"/>
+                                <label class="o_light_label" for="myndaris_tracking_show_products" string="Products and quantities"/>
+                            </div>
+                            <div class="d-flex align-items-center gap-2">
+                                <field name="myndaris_tracking_all_orders" class="w-auto"/>
+                                <label class="o_light_label" for="myndaris_tracking_all_orders" string="Also the confirmed orders created by the team"/>
+                            </div>
+                            <div class="mt8">
+                                <label class="d-block o_light_label" for="myndaris_tracking_max_days" string="Days to show an order after its last change"/>
+                                <field name="myndaris_tracking_max_days" class="w-25"/>
+                            </div>
+                        </div>
+                    </setting>
+                    <setting id="myndaris_tracking_delivery_setting" string="When a Delivery Is Done in Odoo"
+                             help="Odoo knows when the products leave, not when they arrive. Choose the second option if you deliver them yourself."
+                             invisible="not myndaris_tracking_enabled">
+                        <field name="myndaris_tracking_delivery_means" class="w-100" widget="radio" required="1"/>
+                        <div class="mt8" invisible="myndaris_tracking_delivery_means != 'shipped'">
+                            <label class="d-block o_light_label" for="myndaris_tracking_arrival_days"
+                                   string="Days on its way before asking the customer to contact you if it has not arrived (0: never)"/>
+                            <field name="myndaris_tracking_arrival_days" class="w-25"/>
+                        </div>
+                    </setting>
+                    <setting id="myndaris_tracking_mail_setting" string="Emails"
+                             help="The private link opens the order with one click, without writing anything. You can also put it in other emails with the field Private Tracking Link of the order."
+                             invisible="not myndaris_tracking_enabled">
+                        <div class="content-group">
+                            <div class="d-flex align-items-baseline gap-2 mt8">
+                                <field name="myndaris_tracking_mail_button" class="w-auto"/>
+                                <label class="o_light_label" for="myndaris_tracking_mail_button" string="Add a button to the order confirmation and shipping emails"/>
+                            </div>
+                            <div class="d-flex align-items-baseline gap-2">
+                                <field name="myndaris_tracking_note_mail" class="w-auto"/>
+                                <label class="o_light_label" for="myndaris_tracking_note_mail" string="Email the customer when the public note of an order changes"/>
+                            </div>
+                            <div class="mt8">
+                                <button name="action_open_myndaris_tracking_mail" type="object"
+                                        string="Change the email with the news" class="btn-link" icon="oi-arrow-right"/>
+                            </div>
+                        </div>
+                    </setting>
+                    <setting id="myndaris_tracking_contact_setting" string="Questions about an Order"
+                             help="Shown next to the order. Empty: the email and the phone of the company."
+                             invisible="not myndaris_tracking_enabled">
+                        <div class="content-group">
+                            <div class="row mt8">
+                                <label class="col-lg-4 o_light_label" for="myndaris_tracking_contact_email" string="Email"/>
+                                <field name="myndaris_tracking_contact_email" class="col-lg-8" placeholder="orders@example.com"/>
+                            </div>
+                            <div class="row mt8">
+                                <label class="col-lg-4 o_light_label" for="myndaris_tracking_contact_phone" string="Phone"/>
+                                <field name="myndaris_tracking_contact_phone" class="col-lg-8"/>
+                            </div>
+                            <div class="row mt8">
+                                <label class="col-lg-4 o_light_label" for="myndaris_tracking_contact_text" string="Text"/>
+                                <field name="myndaris_tracking_contact_text" class="col-lg-8" placeholder="e.g. We answer from Monday to Friday, from 9:00 to 18:00."/>
+                            </div>
+                        </div>
+                    </setting>
+                    <setting id="myndaris_tracking_intro_setting" string="Text above the Form"
+                             help="Empty: a short explanation of what to write."
+                             invisible="not myndaris_tracking_enabled">
+                        <field name="myndaris_tracking_intro"/>
+                    </setting>
+                    <setting id="myndaris_tracking_credit_setting" help="Optional. At the foot of the tracking page."
+                             invisible="not myndaris_tracking_enabled">
+                        <field name="myndaris_tracking_credit"/>
+                    </setting>
+                </block>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

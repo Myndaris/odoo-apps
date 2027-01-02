@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="sale_order_view_form" model="ir.ui.view">
+        <field name="name">sale.order.form.inherit.myndaris.dispatch.timer</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <group name="order_details" position="inside">
+                <field name="website_id" invisible="1"/>
+                <field name="myndaris_dt_dispatch_date" invisible="not website_id and not myndaris_dt_dispatch_date" readonly="state == 'cancel' or locked"/>
+                <field name="myndaris_dt_arrival_to" invisible="1"/>
+                <field name="myndaris_dt_arrival_from"
+                       widget="daterange"
+                       options="{'end_date_field': 'myndaris_dt_arrival_to'}"
+                       invisible="not website_id and not myndaris_dt_arrival_from"
+                       readonly="state == 'cancel' or locked"/>
+            </group>
+        </field>
+    </record>
+
+    <record id="sale_order_view_list" model="ir.ui.view">
+        <field name="name">sale.order.list.inherit.myndaris.dispatch.timer</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.sale_order_tree"/>
+        <field name="arch" type="xml">
+            <field name="partner_id" position="after">
+                <field name="myndaris_dt_dispatch_date" optional="hide"/>
+            </field>
+        </field>
+    </record>
+
+    <record id="sale_order_view_search" model="ir.ui.view">
+        <field name="name">sale.order.search.inherit.myndaris.dispatch.timer</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_sales_order_filter"/>
+        <field name="arch" type="xml">
+            <filter name="my_sale_orders_filter" position="after">
+                <separator/>
+                <filter string="Estimated Dispatch: Today" name="myndaris_dt_today"
+                        domain="[('state', '=', 'sale'), ('myndaris_dt_dispatch_date', '=', context_today().strftime('%Y-%m-%d'))]"/>
+                <separator/>
+            </filter>
+        </field>
+    </record>
+
+</odoo>

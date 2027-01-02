@@ -1,0 +1,1677 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* myndaris_order_tracking
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0-20261203\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2027-01-01 11:58+0000\n"
+"PO-Revision-Date: 2027-01-01 11:58+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: myndaris_order_tracking
+#: model:mail.template,body_html:myndaris_order_tracking.mail_template_news
+msgid ""
+"<div style=\"margin: 0px; padding: 0px; font-size: 14px;\">\n"
+"    <p style=\"margin: 0px 0px 16px 0px;\">Hello,</p>\n"
+"    <p style=\"margin: 0px 0px 16px 0px;\">There is news about your order "
+"<strong t-out=\"object.name or ''\">S00049</strong>.</p>\n"
+"    <p t-if=\"object.myndaris_tracking_title\" style=\"margin: 0px 0px 16px "
+"0px;\"><strong t-out=\"object.myndaris_tracking_title or ''\">In "
+"preparation</strong></p>\n"
+"    <div t-if=\"object.myndaris_tracking_note\" style=\"margin: 0px 0px 16px "
+"0px; padding: 12px 16px; background-color: #f5f5f5; white-space: pre-line;\" "
+"t-out=\"object.myndaris_tracking_note or ''\">Waiting for the manufacturer, "
+"about 5 days.</div>\n"
+"    <div t-if=\"object.myndaris_tracking_url\" style=\"margin: 24px 0px;\">\n"
+"        <a t-att-href=\"object.myndaris_tracking_url\" "
+"t-attf-style=\"background-color: {{ object.company_id.email_secondary_color "
+"or '#875A7B' }}; color: {{ object.company_id.email_primary_color or "
+"'#FFFFFF' }}; padding: 10px 18px; text-decoration: none; border-radius: 5px;"
+" display: inline-block;\">Track your order</a>\n"
+"    </div>\n"
+"    <p style=\"margin: 0px;\" t-out=\"object.company_id.name or "
+"''\">YourCompany</p>\n"
+"</div>\n"
+"        "
+msgstr ""
+"<div style=\"margin: 0px; padding: 0px; font-size: 14px;\">\n"
+"    <p style=\"margin: 0px 0px 16px 0px;\">Hola:</p>\n"
+"    <p style=\"margin: 0px 0px 16px 0px;\">Hay novedades de tu pedido <strong "
+"t-out=\"object.name or ''\">S00049</strong>.</p>\n"
+"    <p t-if=\"object.myndaris_tracking_title\" style=\"margin: 0px 0px 16px "
+"0px;\"><strong t-out=\"object.myndaris_tracking_title or ''\">En "
+"preparación</strong></p>\n"
+"    <div t-if=\"object.myndaris_tracking_note\" style=\"margin: 0px 0px 16px "
+"0px; padding: 12px 16px; background-color: #f5f5f5; white-space: pre-line;\" "
+"t-out=\"object.myndaris_tracking_note or ''\">Esperando al fabricante, unos 5 "
+"días.</div>\n"
+"    <div t-if=\"object.myndaris_tracking_url\" style=\"margin: 24px 0px;\">\n"
+"        <a t-att-href=\"object.myndaris_tracking_url\" "
+"t-attf-style=\"background-color: {{ object.company_id.email_secondary_color "
+"or '#875A7B' }}; color: {{ object.company_id.email_primary_color or "
+"'#FFFFFF' }}; padding: 10px 18px; text-decoration: none; border-radius: 5px;"
+" display: inline-block;\">Sigue tu pedido</a>\n"
+"    </div>\n"
+"    <p style=\"margin: 0px;\" t-out=\"object.company_id.name or "
+"''\">TuEmpresa</p>\n"
+"</div>\n"
+"        "
+
+#. module: myndaris_order_tracking
+#: model_terms:ir.ui.view,arch_db:myndaris_order_tracking.tracking_page
+msgid "<span class=\"d-block small text-muted\">Expected</span>"
+msgstr "<span class=\"d-block small text-muted\">Entrega prevista</span>"
+
+#. module: myndaris_order_tracking
+#: model_terms:ir.ui.view,arch_db:myndaris_order_tracking.sale_order_view_form
+msgid "<span class=\"o_stat_text\">Tracking Page</span>"
+msgstr "<span class=\"o_stat_text\">Página de seguimiento</span>"
+
+#. module: myndaris_order_tracking
+#: model_terms:ir.ui.view,arch_db:myndaris_order_tracking.tracking_shipment
+msgid "<span class=\"text-muted\">Delivery method:</span>"
+msgstr "<span class=\"text-muted\">Forma de entrega:</span>"
+
+#. module: myndaris_order_tracking
+#: model_terms:ir.ui.view,arch_db:myndaris_order_tracking.tracking_shipment
+msgid "<span class=\"text-muted\">Tracking number:</span>"
+msgstr "<span class=\"text-muted\">Número de seguimiento:</span>"
+
+#. module: myndaris_order_tracking
+#: model_terms:ir.ui.view,arch_db:myndaris_order_tracking.tracking_shipment
+msgid "<span class=\"visually-hidden\">Quantity:</span> ×"
+msgstr "<span class=\"visually-hidden\">Cantidad:</span> ×"
+
+#. module: myndaris_order_tracking
+#: model_terms:ir.ui.view,arch_db:myndaris_order_tracking.tracking_contact
+msgid "<span>Email us</span>"
+msgstr "<span>Escríbenos</span>"
+
+#. module: myndaris_order_tracking
+#: model_terms:ir.ui.view,arch_db:myndaris_order_tracking.tracking_page
+msgid "A message for you"
+msgstr "Un mensaje para ti"
+
+#. module: myndaris_order_tracking
+#: model_terms:ir.ui.view,arch_db:myndaris_order_tracking.res_config_settings_view_form
+msgid ""
+"A page where customers without an account see how their order is going: "
+"/track-order"
+msgstr ""
+"Una página donde los clientes sin cuenta ven cómo va su pedido: /track-order"
+
+#. module: myndaris_order_tracking
+#: model:ir.model.fields,field_description:myndaris_order_tracking.field_myndaris_tracking_step__active
+msgid "Active"
+msgstr "Activo"
+
+#. module: myndaris_order_tracking
+#: model_terms:ir.ui.view,arch_db:myndaris_order_tracking.res_config_settings_view_form
+msgid "Add a button to the order confirmation and shipping emails"
+msgstr "Añadir un botón a los correos de confirmación del pedido y de envío"
+
+#. module: myndaris_order_tracking
+#: model_terms:ir.ui.view,arch_db:myndaris_order_tracking.res_config_settings_view_form
+msgid ""
+"Addresses, names, phones, prices, payments and documents are never shown."
+msgstr ""
+"Nunca se muestran direcciones, nombres, teléfonos, precios, pagos ni "
+"documentos."
+
+#. module: myndaris_order_tracking
+#: model:ir.model.fields.selection,name:myndaris_order_tracking.selection__myndaris_tracking_step__applies_to__all
+msgid "All orders"
+msgstr "Todos los pedidos"
+
+#. module: myndaris_order_tracking
+#: model_terms:ir.ui.view,arch_db:myndaris_order_tracking.tracking_step_view_form
+#: model_terms:ir.ui.view,arch_db:myndaris_order_tracking.tracking_step_view_list
+msgid "All websites"
+msgstr "Todos los sitios web"
+
+#. module: myndaris_order_tracking
+#: model_terms:ir.ui.view,arch_db:myndaris_order_tracking.res_config_settings_view_form
+msgid "Also the confirmed orders created by the team"
+msgstr "También los pedidos confirmados que crea el equipo"
+
+#. module: myndaris_order_tracking
+#: model:ir.model.fields,field_description:myndaris_order_tracking.field_myndaris_tracking_step__show_before
+msgid "Always Shown"
+msgstr "Siempre visible"
+
+#. module: myndaris_order_tracking
+#: model_terms:ir.ui.view,arch_db:myndaris_order_tracking.res_config_settings_view_form
+msgid ""
+"Always with the order number. An email is hard to guess; there are few "
+"postcodes in a city, so they are easier to guess. Wrong attempts are "
+"limited."
+msgstr ""
+"Siempre con el número de pedido. Un correo es difícil de adivinar; en una "
+"ciudad hay pocos códigos postales, así que es más fácil acertarlos. Los "
+"intentos fallidos están limitados."
+
+#. module: myndaris_order_tracking
+#: model_terms:ir.ui.view,arch_db:myndaris_order_tracking.tracking_contact
+msgid "Any question about this order?"
+msgstr "¿Alguna duda sobre este pedido?"
+
+#. module: myndaris_order_tracking
+#: model_terms:ir.ui.view,arch_db:myndaris_order_tracking.tracking_step_view_form
+#: model_terms:ir.ui.view,arch_db:myndaris_order_tracking.tracking_step_view_search
+msgid "Archived"
+msgstr "Archivado"
+
+#. module: myndaris_order_tracking
+#: model:ir.model.fields.selection,name:myndaris_order_tracking.selection__myndaris_tracking_step__icon__box
+msgid "Box"
+msgstr "Caja"
+
+#. module: myndaris_order_tracking
+#: model_terms:ir.ui.view,arch_db:myndaris_order_tracking.tracking_contact
+msgid "Call us and we will help you."
+msgstr "Llámanos y te ayudamos."
+
+#. module: myndaris_order_tracking
+#: model_terms:ir.ui.view,arch_db:myndaris_order_tracking.tracking_contact
+msgid "Can't find your order?"
+msgstr "¿No encuentras tu pedido?"
+
+#. module: myndaris_order_tracking
+#: model_terms:ir.ui.view,arch_db:myndaris_order_tracking.res_config_settings_view_form
+msgid "Change the email with the news"
+msgstr "Cambiar el correo de novedades"
+
+#. module: myndaris_order_tracking
+#: model:ir.model.fields.selection,name:myndaris_order_tracking.selection__myndaris_tracking_step__icon__check
+msgid "Check mark"
+msgstr "Marca de verificación"
+
+#. module: myndaris_order_tracking
+#. odoo-python
+#: code:addons/myndaris_order_tracking/wizard/tracking_update.py:0
+msgid "Choose a step, a date or a note."
+msgstr "Elige un paso, una fecha o una nota."
+
+#. module: myndaris_order_tracking
+#. odoo-python
+#: code:addons/myndaris_order_tracking/wizard/tracking_update.py:0
+msgid "Choose at least one order that is not a draft or cancelled."
+msgstr "Elige al menos un pedido que no sea un borrador ni esté cancelado."
+
+#. module: myndaris_order_tracking
+#: model:ir.model.fields.selection,name:myndaris_order_tracking.selection__myndaris_tracking_step__icon__clock
+msgid "Clock"
+msgstr "Reloj"
+
+#. module: myndaris_order_tracking
+#. odoo-python
+#: code:addons/myndaris_order_tracking/models/sale_order_status.py:0
+#: model:myndaris.tracking.step,name:myndaris_order_tracking.step_collected
+msgid "Collected"
+msgstr "Recogido"
+
+#. module: myndaris_order_tracking
+#: model:ir.model.fields,field_description:myndaris_order_tracking.field_delivery_carrier__myndaris_tracking_pickup
+msgid "Collected in the Shop"
+msgstr "Se recoge en la tienda"
+
+#. module: myndaris_order_tracking
+#: model:ir.model.fields,field_description:myndaris_order_tracking.field_myndaris_tracking_event__company_id
+msgid "Company"
+msgstr "Empresa"
+
+#. module: myndaris_order_tracking
+#: model:myndaris.tracking.step,name:myndaris_order_tracking.step_completed
+msgid "Completed"
+msgstr "Terminado"
+
+#. module: myndaris_order_tracking
+#: model:ir.model,name:myndaris_order_tracking.model_res_config_settings
+msgid "Config Settings"
+msgstr "Ajustes de configuración"
+
+#. module: myndaris_order_tracking
+#: model:myndaris.tracking.step,name:myndaris_order_tracking.step_confirmed
+msgid "Confirmed"
+msgstr "Confirmado"
+
+#. module: myndaris_order_tracking
+#: model:ir.model.fields,help:myndaris_order_tracking.field_res_config_settings__myndaris_tracking_all_orders
+#: model:ir.model.fields,help:myndaris_order_tracking.field_website__myndaris_tracking_all_orders
+msgid ""
+"Confirmed orders that did not come from the online shop, such as those taken"
+" by phone."
+msgstr ""
+"Pedidos confirmados que no han llegado por la tienda en línea, como los que "
+"se toman por teléfono."
+
+#. module: myndaris_order_tracking
+#: model_terms:ir.actions.act_window,help:myndaris_order_tracking.tracking_step_action
+msgid "Create your first step"
+msgstr "Crea tu primer paso"
+
+#. module: myndaris_order_tracking
+#: model:ir.model.fields,field_description:myndaris_order_tracking.field_myndaris_tracking_event__create_uid
+#: model:ir.model.fields,field_description:myndaris_order_tracking.field_myndaris_tracking_step__create_uid
+#: model:ir.model.fields,field_description:myndaris_order_tracking.field_myndaris_tracking_update__create_uid
+msgid "Created by"
+msgstr "Creado por"
+
+#. module: myndaris_order_tracking
+#: model:ir.model.fields,field_description:myndaris_order_tracking.field_myndaris_tracking_event__create_date
+#: model:ir.model.fields,field_description:myndaris_order_tracking.field_myndaris_tracking_step__create_date
+#: model:ir.model.fields,field_description:myndaris_order_tracking.field_myndaris_tracking_update__create_date
+msgid "Created on"
+msgstr "Creado el"
+
+#. module: myndaris_order_tracking
+#: model:ir.model.fields,field_description:myndaris_order_tracking.field_res_config_settings__myndaris_tracking_identify
+#: model:ir.model.fields,field_description:myndaris_order_tracking.field_website__myndaris_tracking_identify
+msgid "Data to Find an Order"
+msgstr "Datos para encontrar un pedido"
+
+#. module: myndaris_order_tracking
+#: model:ir.model.fields,field_description:myndaris_order_tracking.field_myndaris_tracking_event__date
+#: model:ir.model.fields,field_description:myndaris_order_tracking.field_myndaris_tracking_update__date
+msgid "Date"
+msgstr "Fecha"
+
+#. module: myndaris_order_tracking
+#: model:ir.model.fields,field_description:myndaris_order_tracking.field_res_config_settings__myndaris_tracking_arrival_days
+#: model:ir.model.fields,field_description:myndaris_order_tracking.field_website__myndaris_tracking_arrival_days
+msgid "Days an Order Is on Its Way"
+msgstr "Días que un pedido está en camino"
+
+#. module: myndaris_order_tracking
+#: model_terms:ir.ui.view,arch_db:myndaris_order_tracking.res_config_settings_view_form
+msgid ""
+"Days on its way before asking the customer to contact you if it has not "
+"arrived (0: never)"
+msgstr ""
+"Días en camino antes de pedir al cliente que te escriba si no le ha llegado "
+"(0: nunca)"
+
+#. module: myndaris_order_tracking
+#: model:ir.model.fields,field_description:myndaris_order_tracking.field_res_config_settings__myndaris_tracking_max_days
+#: model:ir.model.fields,field_description:myndaris_order_tracking.field_website__myndaris_tracking_max_days
+msgid "Days to Show an Order after Its Last Change"
+msgstr "Días que se muestra un pedido desde su último cambio"
+
+#. module: myndaris_order_tracking
+#: model_terms:ir.ui.view,arch_db:myndaris_order_tracking.res_config_settings_view_form
+msgid "Days to show an order after its last change"
+msgstr "Días que se muestra un pedido desde su último cambio"
+
+#. module: myndaris_order_tracking
+#. odoo-python
+#: code:addons/myndaris_order_tracking/models/sale_order_status.py:0
+#: model:myndaris.tracking.step,name:myndaris_order_tracking.step_delivered
+msgid "Delivered"
+msgstr "Entregado"
+
+#. module: myndaris_order_tracking
+#. odoo-python
+#: code:addons/myndaris_order_tracking/models/sale_order_status.py:0
+msgid "Delivered so far: %s"
+msgstr "Entregado hasta ahora: %s"
+
+#. module: myndaris_order_tracking
+#: model_terms:ir.ui.view,arch_db:myndaris_order_tracking.tracking_update_view_form
+msgid "Discard"
+msgstr "Descartar"
+
+#. module: myndaris_order_tracking
+#: model:ir.model.fields,field_description:myndaris_order_tracking.field_delivery_carrier__display_name
+#: model:ir.model.fields,field_description:myndaris_order_tracking.field_mail_template__display_name
+#: model:ir.model.fields,field_description:myndaris_order_tracking.field_myndaris_tracking_attempt__display_name
+#: model:ir.model.fields,field_description:myndaris_order_tracking.field_myndaris_tracking_event__display_name
+#: model:ir.model.fields,field_description:myndaris_order_tracking.field_myndaris_tracking_step__display_name
+#: model:ir.model.fields,field_description:myndaris_order_tracking.field_myndaris_tracking_update__display_name
+#: model:ir.model.fields,field_description:myndaris_order_tracking.field_res_config_settings__display_name
+#: model:ir.model.fields,field_description:myndaris_order_tracking.field_sale_order__display_name
+#: model:ir.model.fields,field_description:myndaris_order_tracking.field_website__display_name
+#: model:ir.model.fields,field_description:myndaris_order_tracking.field_website_menu__display_name
+msgid "Display Name"
+msgstr "Nombre para mostrar"
+
+#. module: myndaris_order_tracking
+#: model_terms:ir.ui.view,arch_db:myndaris_order_tracking.tracking_steps
+msgid "Done"
+msgstr "Hecho"
+
+#. module: myndaris_order_tracking
+#: model:ir.model.fields,field_description:myndaris_order_tracking.field_myndaris_tracking_step__icon
+msgid "Drawing"
+msgstr "Dibujo"
+
+#. module: myndaris_order_tracking
+#: model_terms:ir.ui.view,arch_db:myndaris_order_tracking.res_config_settings_view_form
+msgid "Email"
+msgstr "Correo electrónico"
+
+#. module: myndaris_order_tracking
+#: model:ir.model,name:myndaris_order_tracking.model_mail_template
+msgid "Email Templates"
+msgstr "Plantillas de correo electrónico"
+
+#. module: myndaris_order_tracking
+#: model_terms:ir.ui.view,arch_db:myndaris_order_tracking.tracking_form
+msgid "Email of the order"
+msgstr "Correo electrónico del pedido"
+
+#. module: myndaris_order_tracking
+#: model_terms:ir.ui.view,arch_db:myndaris_order_tracking.tracking_form
+msgid "Email or postcode of the order"
+msgstr "Correo electrónico o código postal del pedido"
+
+#. module: myndaris_order_tracking
+#: model:ir.model.fields,field_description:myndaris_order_tracking.field_res_config_settings__myndaris_tracking_note_mail
+#: model:ir.model.fields,field_description:myndaris_order_tracking.field_website__myndaris_tracking_note_mail
+msgid "Email the Customer When the Public Note Changes"
+msgstr "Avisar por correo al cliente cuando cambia la nota pública"
+
+#. module: myndaris_order_tracking
+#: model:ir.model.fields,field_description:myndaris_order_tracking.field_myndaris_tracking_update__send_mail
+msgid "Email the Customers"
+msgstr "Enviar un correo a los clientes"
+
+#. module: myndaris_order_tracking
+#: model_terms:ir.ui.view,arch_db:myndaris_order_tracking.res_config_settings_view_form
+msgid "Email the customer when the public note of an order changes"
+msgstr ""
+"Avisar por correo al cliente cuando cambia la nota pública de un pedido"
+
+#. module: myndaris_order_tracking
+#: model_terms:ir.ui.view,arch_db:myndaris_order_tracking.sale_order_view_form
+msgid "Email the situation and the note now"
+msgstr "Enviar ahora por correo la situación y la nota"
+
+#. module: myndaris_order_tracking
+#: model_terms:ir.ui.view,arch_db:myndaris_order_tracking.res_config_settings_view_form
+msgid "Emails"
+msgstr "Correos electrónicos"
+
+#. module: myndaris_order_tracking
+#. odoo-python
+#: code:addons/myndaris_order_tracking/wizard/tracking_update.py:0
+msgid "Emails: %s."
+msgstr "Correos: %s."
+
+#. module: myndaris_order_tracking
+#: model_terms:ir.ui.view,arch_db:myndaris_order_tracking.res_config_settings_view_form
+msgid "Empty: a short explanation of what to write."
+msgstr "Vacío: una explicación breve de lo que hay que escribir."
+
+#. module: myndaris_order_tracking
+#: model:ir.model.fields,help:myndaris_order_tracking.field_sale_order__myndaris_tracking_date
+msgid "Empty: the delivery date promised in the order, if there is one."
+msgstr "Vacía: la fecha de entrega prometida en el pedido, si la hay."
+
+#. module: myndaris_order_tracking
+#: model:ir.model.fields,help:myndaris_order_tracking.field_myndaris_tracking_update__expected_date
+msgid "Empty: the expected date of each order does not change."
+msgstr "Vacía: la fecha prevista de cada pedido no cambia."
+
+#. module: myndaris_order_tracking
+#: model:ir.model.fields,help:myndaris_order_tracking.field_myndaris_tracking_update__note
+msgid "Empty: the note of each order does not change."
+msgstr "Vacía: la nota de cada pedido no cambia."
+
+#. module: myndaris_order_tracking
+#: model:ir.model.fields,help:myndaris_order_tracking.field_myndaris_tracking_update__step_id
+msgid ""
+"Empty: the orders stay in their current step. 'Delivered' also marks "
+"'Collected' or 'Completed' in the orders that have that step instead."
+msgstr ""
+"Vacío: los pedidos siguen en el paso en el que están. «Entregado» también "
+"marca «Recogido» o «Terminado» en los pedidos que tienen ese paso en su "
+"lugar."
+
+#. module: myndaris_order_tracking
+#: model:ir.model.fields,help:myndaris_order_tracking.field_myndaris_tracking_step__website_id
+msgid "Empty: used in all websites."
+msgstr "Vacío: se usa en todos los sitios web."
+
+#. module: myndaris_order_tracking
+#: model:myndaris.tracking.step,message:myndaris_order_tracking.step_completed
+msgid "Everything in your order is done. Thank you for trusting us."
+msgstr "Todo lo de tu pedido está hecho. Gracias por confiar en nosotros."
+
+#. module: myndaris_order_tracking
+#: model:myndaris.tracking.step,message:myndaris_order_tracking.step_confirmed
+msgid ""
+"Everything is correct. We will start with your order as soon as possible."
+msgstr "Todo está correcto. Empezaremos con tu pedido lo antes posible."
+
+#. module: myndaris_order_tracking
+#: model:ir.model.fields,field_description:myndaris_order_tracking.field_sale_order__myndaris_tracking_date
+msgid "Expected Date for the Customer"
+msgstr "Fecha prevista para el cliente"
+
+#. module: myndaris_order_tracking
+#: model_terms:ir.ui.view,arch_db:myndaris_order_tracking.tracking_shipment
+msgid "Follow the parcel"
+msgstr "Seguir el paquete"
+
+#. module: myndaris_order_tracking
+#: model:ir.model.fields.selection,name:myndaris_order_tracking.selection__myndaris_tracking_step__icon__gift
+msgid "Gift"
+msgstr "Regalo"
+
+#. module: myndaris_order_tracking
+#: model:ir.model.fields,field_description:myndaris_order_tracking.field_myndaris_tracking_attempt__hour
+msgid "Hour"
+msgstr "Hora"
+
+#. module: myndaris_order_tracking
+#: model:ir.model.fields.selection,name:myndaris_order_tracking.selection__myndaris_tracking_step__icon__home
+msgid "House"
+msgstr "Casa"
+
+#. module: myndaris_order_tracking
+#: model_terms:ir.ui.view,arch_db:myndaris_order_tracking.res_config_settings_view_form
+msgid "How Customers Find Their Order"
+msgstr "Cómo encuentran los clientes su pedido"
+
+#. module: myndaris_order_tracking
+#: model:ir.model.fields,field_description:myndaris_order_tracking.field_delivery_carrier__id
+#: model:ir.model.fields,field_description:myndaris_order_tracking.field_mail_template__id
+#: model:ir.model.fields,field_description:myndaris_order_tracking.field_myndaris_tracking_attempt__id
+#: model:ir.model.fields,field_description:myndaris_order_tracking.field_myndaris_tracking_event__id
+#: model:ir.model.fields,field_description:myndaris_order_tracking.field_myndaris_tracking_step__id
+#: model:ir.model.fields,field_description:myndaris_order_tracking.field_myndaris_tracking_update__id
+#: model:ir.model.fields,field_description:myndaris_order_tracking.field_res_config_settings__id
+#: model:ir.model.fields,field_description:myndaris_order_tracking.field_sale_order__id
+#: model:ir.model.fields,field_description:myndaris_order_tracking.field_website__id
+#: model:ir.model.fields,field_description:myndaris_order_tracking.field_website_menu__id
+msgid "ID"
+msgstr "ID"
+
+#. module: myndaris_order_tracking
+#. odoo-python
+#: code:addons/myndaris_order_tracking/models/sale_order_status.py:0
+msgid "If you did not expect this, please contact us."
+msgstr "Si no lo esperabas, ponte en contacto con nosotros."
+
+#. module: myndaris_order_tracking
+#. odoo-python
+#: code:addons/myndaris_order_tracking/models/sale_order_status.py:0
+#: model:myndaris.tracking.step,name:myndaris_order_tracking.step_preparing
+msgid "In preparation"
+msgstr "En preparación"
+
+#. module: myndaris_order_tracking
+#. odoo-python
+#: code:addons/myndaris_order_tracking/models/sale_order_status.py:0
+msgid "In this order"
+msgstr "En este pedido"
+
+#. module: myndaris_order_tracking
+#: model_terms:ir.ui.view,arch_db:myndaris_order_tracking.tracking_form
+msgid "It is in the order confirmation, for example S00012."
+msgstr "Está en la confirmación del pedido, por ejemplo S00012."
+
+#. module: myndaris_order_tracking
+#: model_terms:ir.ui.view,arch_db:myndaris_order_tracking.tracking_shipment
+msgid ""
+"It is sent directly from our supplier, so it can arrive on a different day."
+msgstr ""
+"Lo envía directamente nuestro proveedor, así que puede llegar otro día."
+
+#. module: myndaris_order_tracking
+#. odoo-python
+#: code:addons/myndaris_order_tracking/models/sale_order_status.py:0
+msgid ""
+"It should have arrived by now. If you do not have it yet, please contact us."
+msgstr ""
+"Ya debería haberte llegado. Si todavía no lo tienes, ponte en contacto con "
+"nosotros."
+
+#. module: myndaris_order_tracking
+#. odoo-python
+#: code:addons/myndaris_order_tracking/models/sale_order_status.py:0
+msgid ""
+"It was expected on %s and it is taking longer. We are sorry. If you have any"
+" question, please contact us."
+msgstr ""
+"Estaba previsto para el %s y está tardando más. Lo sentimos. Si tienes "
+"alguna duda, ponte en contacto con nosotros."
+
+#. module: myndaris_order_tracking
+#: model:ir.model.fields,field_description:myndaris_order_tracking.field_myndaris_tracking_attempt__key
+msgid "Key"
+msgstr "Clave"
+
+#. module: myndaris_order_tracking
+#: model:ir.model.fields,field_description:myndaris_order_tracking.field_myndaris_tracking_event__write_uid
+#: model:ir.model.fields,field_description:myndaris_order_tracking.field_myndaris_tracking_step__write_uid
+#: model:ir.model.fields,field_description:myndaris_order_tracking.field_myndaris_tracking_update__write_uid
+msgid "Last Updated by"
+msgstr "Última actualización por"
+
+#. module: myndaris_order_tracking
+#: model:ir.model.fields,field_description:myndaris_order_tracking.field_myndaris_tracking_event__write_date
+#: model:ir.model.fields,field_description:myndaris_order_tracking.field_myndaris_tracking_step__write_date
+#: model:ir.model.fields,field_description:myndaris_order_tracking.field_myndaris_tracking_update__write_date
+msgid "Last Updated on"
+msgstr "Última actualización el"
+
+#. module: myndaris_order_tracking
+#: model_terms:ir.ui.view,arch_db:myndaris_order_tracking.tracking_update_view_form
+msgid "Leave as it is"
+msgstr "Dejar como está"
+
+#. module: myndaris_order_tracking
+#: model_terms:ir.ui.view,arch_db:myndaris_order_tracking.res_config_settings_view_form
+msgid "Link in the footer"
+msgstr "Enlace en el pie de página"
+
+#. module: myndaris_order_tracking
+#: model_terms:ir.ui.view,arch_db:myndaris_order_tracking.res_config_settings_view_form
+msgid "Link in the main menu"
+msgstr "Enlace en el menú principal"
+
+#. module: myndaris_order_tracking
+#: model_terms:ir.ui.view,arch_db:myndaris_order_tracking.tracking_page
+msgid "Look for another order"
+msgstr "Buscar otro pedido"
+
+#. module: myndaris_order_tracking
+#: model_terms:ir.ui.view,arch_db:myndaris_order_tracking.sale_order_view_form
+msgid "Make a new private link"
+msgstr "Crear un enlace privado nuevo"
+
+#. module: myndaris_order_tracking
+#: model_terms:ir.ui.view,arch_db:myndaris_order_tracking.sale_order_view_form
+msgid "Mark the next step"
+msgstr "Marcar el paso siguiente"
+
+#. module: myndaris_order_tracking
+#: model_terms:ir.ui.view,arch_db:myndaris_order_tracking.tracking_step_view_search
+msgid "Marked by Hand"
+msgstr "Se marca a mano"
+
+#. module: myndaris_order_tracking
+#: model:ir.model.fields,field_description:myndaris_order_tracking.field_res_config_settings__myndaris_tracking_delivery_means
+#: model:ir.model.fields,field_description:myndaris_order_tracking.field_website__myndaris_tracking_delivery_means
+msgid "Meaning of a Delivery Done in Odoo"
+msgstr "Qué significa una entrega hecha en Odoo"
+
+#. module: myndaris_order_tracking
+#: model_terms:ir.ui.view,arch_db:myndaris_order_tracking.sale_order_view_form
+msgid "Message for the Customer"
+msgstr "Mensaje para el cliente"
+
+#. module: myndaris_order_tracking
+#: model:ir.model.fields,field_description:myndaris_order_tracking.field_sale_order__myndaris_tracking_available_step_ids
+msgid "Myndaris Tracking Available Step"
+msgstr "Pasos disponibles del seguimiento"
+
+#. module: myndaris_order_tracking
+#: model:ir.model.fields,field_description:myndaris_order_tracking.field_sale_order__myndaris_tracking_link_version
+msgid "Myndaris Tracking Link Version"
+msgstr "Versión del enlace de seguimiento"
+
+#. module: myndaris_order_tracking
+#: model:ir.model.fields,field_description:myndaris_order_tracking.field_sale_order__myndaris_tracking_note_mail
+msgid "Myndaris Tracking Note Mail"
+msgstr "Aviso por correo de la nota de seguimiento"
+
+#. module: myndaris_order_tracking
+#: model:ir.model.fields,field_description:myndaris_order_tracking.field_myndaris_tracking_step__name
+msgid "Name for the Customer"
+msgstr "Nombre para el cliente"
+
+#. module: myndaris_order_tracking
+#: model:ir.model.fields,field_description:myndaris_order_tracking.field_myndaris_tracking_update__expected_date
+msgid "New Expected Date"
+msgstr "Nueva fecha prevista"
+
+#. module: myndaris_order_tracking
+#: model:ir.model.fields,field_description:myndaris_order_tracking.field_myndaris_tracking_update__note
+msgid "New Public Note"
+msgstr "Nueva nota pública"
+
+#. module: myndaris_order_tracking
+#: model:mail.template,subject:myndaris_order_tracking.mail_template_news
+msgid "News about your order {{ object.name }}"
+msgstr "Novedades de tu pedido {{ object.name }}"
+
+#. module: myndaris_order_tracking
+#: model:ir.model.fields,field_description:myndaris_order_tracking.field_sale_order__myndaris_tracking_next_step_id
+msgid "Next Step"
+msgstr "Paso siguiente"
+
+#. module: myndaris_order_tracking
+#: model_terms:ir.ui.view,arch_db:myndaris_order_tracking.res_config_settings_view_form
+msgid ""
+"Odoo knows when the products leave, not when they arrive. Choose the second "
+"option if you deliver them yourself."
+msgstr ""
+"Odoo sabe cuándo salen los productos, no cuándo llegan. Elige la segunda "
+"opción si los entregas tú."
+
+#. module: myndaris_order_tracking
+#: model_terms:ir.ui.view,arch_db:myndaris_order_tracking.sale_order_view_form
+msgid ""
+"Odoo marks the rest of the steps with what it knows. Add a line for your own"
+" steps or to go ahead of Odoo, and delete it to go back."
+msgstr ""
+"Odoo marca los demás pasos con lo que sabe. Añade una línea para tus propios"
+" pasos o para adelantarte a Odoo, y bórrala para volver atrás."
+
+#. module: myndaris_order_tracking
+#: model:ir.model.fields,help:myndaris_order_tracking.field_myndaris_tracking_step__stage
+msgid ""
+"Odoo marks the step by itself when it knows it. Your team can always mark "
+"any step by hand in the order."
+msgstr ""
+"Odoo marca el paso por sí solo cuando lo sabe. Tu equipo siempre puede "
+"marcar cualquier paso a mano en el pedido."
+
+#. module: myndaris_order_tracking
+#. odoo-python
+#: code:addons/myndaris_order_tracking/models/sale_order_status.py:0
+#: model:myndaris.tracking.step,name:myndaris_order_tracking.step_shipped
+msgid "On its way"
+msgstr "En camino"
+
+#. module: myndaris_order_tracking
+#: model_terms:ir.ui.view,arch_db:myndaris_order_tracking.sale_order_view_form
+msgid "Only if it is not in the delivery order"
+msgstr "Solo si no está en el albarán"
+
+#. module: myndaris_order_tracking
+#: model:ir.model.fields.selection,name:myndaris_order_tracking.selection__myndaris_tracking_step__stage__manual
+msgid "Only when your team marks it"
+msgstr "Solo cuando lo marca tu equipo"
+
+#. module: myndaris_order_tracking
+#: model_terms:ir.ui.view,arch_db:myndaris_order_tracking.res_config_settings_view_form
+msgid "Open the page"
+msgstr "Abrir la página"
+
+#. module: myndaris_order_tracking
+#: model_terms:ir.ui.view,arch_db:myndaris_order_tracking.sale_order_view_form
+msgid "Open what the customer sees"
+msgstr "Abrir lo que ve el cliente"
+
+#. module: myndaris_order_tracking
+#: model_terms:ir.ui.view,arch_db:myndaris_order_tracking.res_config_settings_view_form
+msgid "Optional. At the foot of the tracking page."
+msgstr "Opcional. Al pie de la página de seguimiento."
+
+#. module: myndaris_order_tracking
+#: model:ir.model.fields,field_description:myndaris_order_tracking.field_myndaris_tracking_event__order_id
+#: model_terms:ir.ui.view,arch_db:myndaris_order_tracking.tracking_page
+msgid "Order"
+msgstr "Pedido"
+
+#. module: myndaris_order_tracking
+#: model:ir.model.fields,field_description:myndaris_order_tracking.field_res_config_settings__myndaris_tracking_contact_email
+#: model:ir.model.fields,field_description:myndaris_order_tracking.field_website__myndaris_tracking_contact_email
+msgid "Order Questions Email"
+msgstr "Correo para dudas sobre pedidos"
+
+#. module: myndaris_order_tracking
+#: model:ir.model.fields,field_description:myndaris_order_tracking.field_res_config_settings__myndaris_tracking_contact_phone
+#: model:ir.model.fields,field_description:myndaris_order_tracking.field_website__myndaris_tracking_contact_phone
+msgid "Order Questions Phone"
+msgstr "Teléfono para dudas sobre pedidos"
+
+#. module: myndaris_order_tracking
+#: model:ir.model.fields,field_description:myndaris_order_tracking.field_res_config_settings__myndaris_tracking_contact_text
+#: model:ir.model.fields,field_description:myndaris_order_tracking.field_website__myndaris_tracking_contact_text
+msgid "Order Questions Text"
+msgstr "Texto para dudas sobre pedidos"
+
+#. module: myndaris_order_tracking
+#: model:ir.model,name:myndaris_order_tracking.model_myndaris_tracking_attempt
+msgid "Order Tracking Attempts"
+msgstr "Intentos de seguimiento de pedidos"
+
+#. module: myndaris_order_tracking
+#: model:ir.model.fields,field_description:myndaris_order_tracking.field_res_config_settings__myndaris_tracking_mail_button
+#: model:ir.model.fields,field_description:myndaris_order_tracking.field_website__myndaris_tracking_mail_button
+msgid "Order Tracking Button in the Emails"
+msgstr "Botón de seguimiento de pedidos en los correos"
+
+#. module: myndaris_order_tracking
+#: model:ir.model.fields,field_description:myndaris_order_tracking.field_res_config_settings__myndaris_tracking_intro
+#: model:ir.model.fields,field_description:myndaris_order_tracking.field_website__myndaris_tracking_intro
+msgid "Order Tracking Introduction"
+msgstr "Introducción del seguimiento de pedidos"
+
+#. module: myndaris_order_tracking
+#: model:ir.model.fields,field_description:myndaris_order_tracking.field_res_config_settings__myndaris_tracking_footer
+#: model:ir.model.fields,field_description:myndaris_order_tracking.field_website__myndaris_tracking_footer
+msgid "Order Tracking Link in the Footer"
+msgstr "Enlace al seguimiento de pedidos en el pie de página"
+
+#. module: myndaris_order_tracking
+#: model:ir.model.fields,field_description:myndaris_order_tracking.field_res_config_settings__myndaris_tracking_menu
+#: model:ir.model.fields,field_description:myndaris_order_tracking.field_website__myndaris_tracking_menu
+msgid "Order Tracking Link in the Menu"
+msgstr "Enlace al seguimiento de pedidos en el menú"
+
+#. module: myndaris_order_tracking
+#: model:ir.model.fields,field_description:myndaris_order_tracking.field_res_config_settings__myndaris_tracking_enabled
+#: model:ir.model.fields,field_description:myndaris_order_tracking.field_website__myndaris_tracking_enabled
+msgid "Order Tracking Page"
+msgstr "Página de seguimiento de pedidos"
+
+#. module: myndaris_order_tracking
+#: model:ir.model,name:myndaris_order_tracking.model_myndaris_tracking_step
+msgid "Order Tracking Step"
+msgstr "Paso del seguimiento de pedidos"
+
+#. module: myndaris_order_tracking
+#: model:ir.model,name:myndaris_order_tracking.model_myndaris_tracking_event
+msgid "Order Tracking Step Marked by Hand"
+msgstr "Paso del seguimiento marcado a mano"
+
+#. module: myndaris_order_tracking
+#: model:ir.actions.act_window,name:myndaris_order_tracking.tracking_step_action
+#: model:ir.ui.menu,name:myndaris_order_tracking.menu_tracking_step
+msgid "Order Tracking Steps"
+msgstr "Pasos del seguimiento de pedidos"
+
+#. module: myndaris_order_tracking
+#: model:mail.template,name:myndaris_order_tracking.mail_template_news
+msgid "Order Tracking: News for the Customer"
+msgstr "Seguimiento de pedidos: novedades para el cliente"
+
+#. module: myndaris_order_tracking
+#: model_terms:ir.ui.view,arch_db:myndaris_order_tracking.tracking_form
+msgid "Order number"
+msgstr "Número de pedido"
+
+#. module: myndaris_order_tracking
+#: model:ir.model.fields.selection,name:myndaris_order_tracking.selection__website__myndaris_tracking_identify__email
+msgid "Order number and email"
+msgstr "Número de pedido y correo electrónico"
+
+#. module: myndaris_order_tracking
+#: model:ir.model.fields.selection,name:myndaris_order_tracking.selection__website__myndaris_tracking_identify__both
+msgid "Order number and email or postcode"
+msgstr "Número de pedido y correo electrónico o código postal"
+
+#. module: myndaris_order_tracking
+#: model:ir.model.fields.selection,name:myndaris_order_tracking.selection__website__myndaris_tracking_identify__postcode
+msgid "Order number and postcode"
+msgstr "Número de pedido y código postal"
+
+#. module: myndaris_order_tracking
+#: model:myndaris.tracking.step,name:myndaris_order_tracking.step_received
+msgid "Order received"
+msgstr "Pedido recibido"
+
+#. module: myndaris_order_tracking
+#: model:ir.model.fields,field_description:myndaris_order_tracking.field_myndaris_tracking_update__order_ids
+msgid "Orders"
+msgstr "Pedidos"
+
+#. module: myndaris_order_tracking
+#: model:ir.model.fields.selection,name:myndaris_order_tracking.selection__myndaris_tracking_step__applies_to__pickup
+msgid "Orders collected in the shop"
+msgstr "Pedidos que se recogen en la tienda"
+
+#. module: myndaris_order_tracking
+#. odoo-python
+#: code:addons/myndaris_order_tracking/wizard/tracking_update.py:0
+msgid ""
+"Orders left in their step, because they do not have the one chosen: %s."
+msgstr "Pedidos que siguen en su paso, porque no tienen el elegido: %s."
+
+#. module: myndaris_order_tracking
+#: model:ir.model.fields.selection,name:myndaris_order_tracking.selection__myndaris_tracking_step__applies_to__shipping
+msgid "Orders that are shipped"
+msgstr "Pedidos que se envían"
+
+#. module: myndaris_order_tracking
+#. odoo-python
+#: code:addons/myndaris_order_tracking/wizard/tracking_update.py:0
+msgid "Orders updated: %s."
+msgstr "Pedidos actualizados: %s."
+
+#. module: myndaris_order_tracking
+#: model:ir.model.fields.selection,name:myndaris_order_tracking.selection__myndaris_tracking_step__applies_to__service
+msgid "Orders with only services"
+msgstr "Pedidos solo con servicios"
+
+#. module: myndaris_order_tracking
+#: model:ir.model.fields.selection,name:myndaris_order_tracking.selection__myndaris_tracking_step__applies_to__goods
+msgid "Orders with products"
+msgstr "Pedidos con productos"
+
+#. module: myndaris_order_tracking
+#: model:ir.model.fields,field_description:myndaris_order_tracking.field_sale_order__myndaris_tracking_link
+msgid "Parcel Link"
+msgstr "Enlace del paquete"
+
+#. module: myndaris_order_tracking
+#: model:ir.model.fields,field_description:myndaris_order_tracking.field_sale_order__myndaris_tracking_ref
+msgid "Parcel Number"
+msgstr "Número del paquete"
+
+#. module: myndaris_order_tracking
+#. odoo-python
+#: code:addons/myndaris_order_tracking/models/sale_order_status.py:0
+msgid "Part %(number)s of %(total)s"
+msgstr "Parte %(number)s de %(total)s"
+
+#. module: myndaris_order_tracking
+#. odoo-python
+#: code:addons/myndaris_order_tracking/models/sale_order_status.py:0
+msgid "Part of your order is done. We are working on the rest."
+msgstr ""
+"Una parte de tu pedido ya está hecha. Estamos trabajando en el resto."
+
+#. module: myndaris_order_tracking
+#. odoo-python
+#: code:addons/myndaris_order_tracking/models/sale_order_status.py:0
+msgid ""
+"Part of your order is on its way. We are preparing the rest and will send it"
+" separately."
+msgstr ""
+"Una parte de tu pedido está en camino. Estamos preparando el resto y lo "
+"enviaremos aparte."
+
+#. module: myndaris_order_tracking
+#. odoo-python
+#: code:addons/myndaris_order_tracking/models/sale_order_status.py:0
+msgid "Partly delivered"
+msgstr "Entregado en parte"
+
+#. module: myndaris_order_tracking
+#. odoo-python
+#: code:addons/myndaris_order_tracking/models/sale_order_status.py:0
+msgid "Partly on its way"
+msgstr "Enviado en parte"
+
+#. module: myndaris_order_tracking
+#. odoo-python
+#: code:addons/myndaris_order_tracking/models/sale_order_status.py:0
+msgid "Pending"
+msgstr "Pendiente"
+
+#. module: myndaris_order_tracking
+#: model_terms:ir.ui.view,arch_db:myndaris_order_tracking.res_config_settings_view_form
+msgid "Phone"
+msgstr "Teléfono"
+
+#. module: myndaris_order_tracking
+#: model_terms:ir.ui.view,arch_db:myndaris_order_tracking.tracking_form
+msgid "Please fill in both fields."
+msgstr "Rellena los dos campos."
+
+#. module: myndaris_order_tracking
+#: model_terms:ir.ui.view,arch_db:myndaris_order_tracking.tracking_form
+msgid "Please write a valid email address or postcode."
+msgstr "Escribe un correo electrónico o un código postal válido."
+
+#. module: myndaris_order_tracking
+#: model_terms:ir.ui.view,arch_db:myndaris_order_tracking.tracking_form
+msgid "Please write a valid email address."
+msgstr "Escribe un correo electrónico válido."
+
+#. module: myndaris_order_tracking
+#: model_terms:ir.ui.view,arch_db:myndaris_order_tracking.tracking_form
+msgid "Please write a valid postcode."
+msgstr "Escribe un código postal válido."
+
+#. module: myndaris_order_tracking
+#: model_terms:ir.ui.view,arch_db:myndaris_order_tracking.tracking_form
+msgid "Postcode of the order"
+msgstr "Código postal del pedido"
+
+#. module: myndaris_order_tracking
+#: model:ir.model.fields,field_description:myndaris_order_tracking.field_sale_order__myndaris_tracking_url
+msgid "Private Tracking Link"
+msgstr "Enlace privado de seguimiento"
+
+#. module: myndaris_order_tracking
+#: model_terms:ir.ui.view,arch_db:myndaris_order_tracking.res_config_settings_view_form
+msgid "Products and quantities"
+msgstr "Productos y cantidades"
+
+#. module: myndaris_order_tracking
+#: model:ir.model.fields,field_description:myndaris_order_tracking.field_sale_order__myndaris_tracking_note
+msgid "Public Note"
+msgstr "Nota pública"
+
+#. module: myndaris_order_tracking
+#: model:ir.model.fields,field_description:myndaris_order_tracking.field_sale_order__myndaris_tracking_note_date
+msgid "Public Note Changed On"
+msgstr "Nota pública cambiada el"
+
+#. module: myndaris_order_tracking
+#. odoo-python
+#: code:addons/myndaris_order_tracking/models/website.py:0
+msgid "Question about the order %s"
+msgstr "Pregunta sobre el pedido %s"
+
+#. module: myndaris_order_tracking
+#: model_terms:ir.ui.view,arch_db:myndaris_order_tracking.res_config_settings_view_form
+msgid "Questions about an Order"
+msgstr "Dudas sobre un pedido"
+
+#. module: myndaris_order_tracking
+#: model:ir.model.fields,field_description:myndaris_order_tracking.field_myndaris_tracking_step__stage
+#: model_terms:ir.ui.view,arch_db:myndaris_order_tracking.tracking_step_view_search
+msgid "Reached When"
+msgstr "Se alcanza cuando"
+
+#. module: myndaris_order_tracking
+#. odoo-python
+#: code:addons/myndaris_order_tracking/models/sale_order_status.py:0
+#: model:myndaris.tracking.step,name:myndaris_order_tracking.step_ready
+msgid "Ready to collect"
+msgstr "Listo para recoger"
+
+#. module: myndaris_order_tracking
+#: model:ir.model.fields.selection,name:myndaris_order_tracking.selection__myndaris_tracking_step__icon__receipt
+msgid "Receipt"
+msgstr "Recibo"
+
+#. module: myndaris_order_tracking
+#: model:ir.model,name:myndaris_order_tracking.model_sale_order
+msgid "Sales Order"
+msgstr "Pedido de venta"
+
+#. module: myndaris_order_tracking
+#: model_terms:ir.ui.view,arch_db:myndaris_order_tracking.tracking_form
+msgid "See all the orders of my account"
+msgstr "Ver todos los pedidos de mi cuenta"
+
+#. module: myndaris_order_tracking
+#: model_terms:ir.ui.view,arch_db:myndaris_order_tracking.tracking_form
+msgid "See my order"
+msgstr "Ver mi pedido"
+
+#. module: myndaris_order_tracking
+#. odoo-python
+#: code:addons/myndaris_order_tracking/models/sale_order_status.py:0
+msgid "Sent so far: %s"
+msgstr "Enviado hasta ahora: %s"
+
+#. module: myndaris_order_tracking
+#: model:mail.template,description:myndaris_order_tracking.mail_template_news
+msgid ""
+"Sent when your team changes the public note of an order or emails its "
+"situation"
+msgstr ""
+"Se envía cuando tu equipo cambia la nota pública de un pedido o manda su "
+"situación"
+
+#. module: myndaris_order_tracking
+#: model:ir.model.fields,field_description:myndaris_order_tracking.field_myndaris_tracking_step__sequence
+msgid "Sequence"
+msgstr "Secuencia"
+
+#. module: myndaris_order_tracking
+#. odoo-python
+#: code:addons/myndaris_order_tracking/models/sale_order_status.py:0
+msgid "Shipment %(number)s of %(total)s"
+msgstr "Envío %(number)s de %(total)s"
+
+#. module: myndaris_order_tracking
+#: model:ir.model,name:myndaris_order_tracking.model_delivery_carrier
+msgid "Shipping Methods"
+msgstr "Métodos de envío"
+
+#. module: myndaris_order_tracking
+#: model:ir.model.fields.selection,name:myndaris_order_tracking.selection__myndaris_tracking_step__icon__store
+msgid "Shop"
+msgstr "Tienda"
+
+#. module: myndaris_order_tracking
+#: model:ir.model.fields,field_description:myndaris_order_tracking.field_res_config_settings__myndaris_tracking_show_products
+#: model:ir.model.fields,field_description:myndaris_order_tracking.field_website__myndaris_tracking_show_products
+msgid "Show Products in the Order Tracking"
+msgstr "Mostrar los productos en el seguimiento de pedidos"
+
+#. module: myndaris_order_tracking
+#: model:ir.model.fields,field_description:myndaris_order_tracking.field_res_config_settings__myndaris_tracking_credit
+#: model:ir.model.fields,field_description:myndaris_order_tracking.field_website__myndaris_tracking_credit
+msgid ""
+"Show a small 'Powered by Myndaris' link under the order tracking page"
+msgstr ""
+"Mostrar un pequeño enlace «Powered by Myndaris» bajo la página de "
+"seguimiento de pedidos"
+
+#. module: myndaris_order_tracking
+#: model:ir.model.fields,help:myndaris_order_tracking.field_myndaris_tracking_step__show_before
+msgid ""
+"Shown from the beginning as a step still to come. Otherwise, it only appears"
+" in the orders that have reached it: useful for work that not all the orders"
+" need, such as an engraving. If only your team marks the step and the order "
+"goes ahead without it, it disappears from the line of that order."
+msgstr ""
+"Se ve desde el principio como un paso que aún no ha llegado. Si no, solo "
+"aparece en los pedidos que lo han alcanzado: útil para trabajos que no "
+"necesitan todos los pedidos, como un grabado. Si el paso solo lo marca tu "
+"equipo y el pedido sigue adelante sin él, desaparece de la línea de ese "
+"pedido."
+
+#. module: myndaris_order_tracking
+#: model_terms:ir.ui.view,arch_db:myndaris_order_tracking.res_config_settings_view_form
+msgid ""
+"Shown next to the order. Empty: the email and the phone of the company."
+msgstr ""
+"Se muestra junto al pedido. Vacío: el correo y el teléfono de la empresa."
+
+#. module: myndaris_order_tracking
+#: model:ir.model.fields,help:myndaris_order_tracking.field_myndaris_tracking_step__message
+msgid "Shown under the name while the order is in this step."
+msgstr "Se muestra bajo el nombre mientras el pedido está en este paso."
+
+#. module: myndaris_order_tracking
+#. odoo-python
+#: code:addons/myndaris_order_tracking/models/tracking_step.py:0
+msgid ""
+"Some orders have already been through this step. Archive it instead of "
+"deleting it: it will only stay in those orders."
+msgstr ""
+"Algunos pedidos ya han pasado por este paso. Archívalo en vez de borrarlo: "
+"solo se quedará en esos pedidos."
+
+#. module: myndaris_order_tracking
+#. odoo-python
+#: code:addons/myndaris_order_tracking/models/sale_order_status.py:0
+msgid ""
+"Some products of this order will not be delivered. Please contact us if you "
+"have any question."
+msgstr ""
+"Algunos productos de este pedido no se van a entregar. Si tienes alguna "
+"duda, escríbenos o llámanos."
+
+#. module: myndaris_order_tracking
+#: model:ir.model.fields.selection,name:myndaris_order_tracking.selection__myndaris_tracking_step__icon__star
+msgid "Star"
+msgstr "Estrella"
+
+#. module: myndaris_order_tracking
+#: model:ir.model.fields,field_description:myndaris_order_tracking.field_myndaris_tracking_event__step_id
+msgid "Step"
+msgstr "Paso"
+
+#. module: myndaris_order_tracking
+#: model:ir.model.fields,field_description:myndaris_order_tracking.field_myndaris_tracking_update__step_id
+msgid "Step Reached"
+msgstr "Paso alcanzado"
+
+#. module: myndaris_order_tracking
+#: model:ir.model.fields,field_description:myndaris_order_tracking.field_sale_order__myndaris_tracking_step_id
+msgid "Step Shown Now"
+msgstr "Paso que se ve ahora"
+
+#. module: myndaris_order_tracking
+#: model:ir.model.fields,field_description:myndaris_order_tracking.field_sale_order__myndaris_tracking_event_ids
+#: model_terms:ir.ui.view,arch_db:myndaris_order_tracking.sale_order_view_form
+msgid "Steps Marked by Hand"
+msgstr "Pasos marcados a mano"
+
+#. module: myndaris_order_tracking
+#: model_terms:ir.ui.view,arch_db:myndaris_order_tracking.tracking_steps
+msgid "Steps of the order"
+msgstr "Pasos del pedido"
+
+#. module: myndaris_order_tracking
+#. odoo-python
+#: code:addons/myndaris_order_tracking/models/sale_order_status.py:0
+#: model_terms:ir.ui.view,arch_db:myndaris_order_tracking.tracking_steps
+msgid "Still to come"
+msgstr "Aún por llegar"
+
+#. module: myndaris_order_tracking
+#: model_terms:ir.ui.view,arch_db:myndaris_order_tracking.res_config_settings_view_form
+msgid "Text"
+msgstr "Texto"
+
+#. module: myndaris_order_tracking
+#: model_terms:ir.ui.view,arch_db:myndaris_order_tracking.res_config_settings_view_form
+msgid "Text above the Form"
+msgstr "Texto encima del formulario"
+
+#. module: myndaris_order_tracking
+#: model:ir.model.fields,field_description:myndaris_order_tracking.field_myndaris_tracking_step__message
+msgid "Text for the Customer"
+msgstr "Texto para el cliente"
+
+#. module: myndaris_order_tracking
+#: model:ir.model.fields.selection,name:myndaris_order_tracking.selection__website__myndaris_tracking_delivery_means__delivered
+msgid "The customer already has the products"
+msgstr "El cliente ya tiene los productos"
+
+#. module: myndaris_order_tracking
+#: model_terms:ir.ui.view,arch_db:myndaris_order_tracking.sale_order_view_form
+msgid "The customer gets an email when you save a new note."
+msgstr "El cliente recibe un correo cuando guardas una nota nueva."
+
+#. module: myndaris_order_tracking
+#: model:ir.model.fields.selection,name:myndaris_order_tracking.selection__myndaris_tracking_step__stage__delivered
+msgid "The customer has everything"
+msgstr "El cliente lo tiene todo"
+
+#. module: myndaris_order_tracking
+#: model:ir.model.fields,help:myndaris_order_tracking.field_sale_order__myndaris_tracking_note
+msgid "The customer sees it at once in the tracking page of this order."
+msgstr ""
+"El cliente la ve al momento en la página de seguimiento de este pedido."
+
+#. module: myndaris_order_tracking
+#: model_terms:ir.ui.view,arch_db:myndaris_order_tracking.sale_order_view_form
+msgid ""
+"The customer will receive an email with the step of the order, this note and"
+" the link to the tracking page."
+msgstr ""
+"El cliente recibirá un correo con el paso del pedido, esta nota y el enlace "
+"a la página de seguimiento."
+
+#. module: myndaris_order_tracking
+#: model_terms:ir.ui.view,arch_db:myndaris_order_tracking.tracking_update_view_form
+msgid ""
+"The customers see the changes at once in the tracking page. Draft and "
+"cancelled orders are left out."
+msgstr ""
+"Los clientes ven los cambios al momento en la página de seguimiento. Los "
+"borradores y los pedidos cancelados se quedan fuera."
+
+#. module: myndaris_order_tracking
+#. odoo-python
+#: code:addons/myndaris_order_tracking/models/website.py:0
+msgid "The days on its way cannot be negative."
+msgstr "Los días en camino no pueden ser negativos."
+
+#. module: myndaris_order_tracking
+#. odoo-python
+#: code:addons/myndaris_order_tracking/models/website.py:0
+msgid "The days to show an order must be between 1 and 3650."
+msgstr "Los días que se muestra un pedido deben estar entre 1 y 3650."
+
+#. module: myndaris_order_tracking
+#. odoo-python
+#: code:addons/myndaris_order_tracking/models/sale_order_status.py:0
+msgid ""
+"The delivery of this order has been cancelled. Please contact us if you did "
+"not expect it."
+msgstr ""
+"La entrega de este pedido se ha cancelado. Si no lo esperabas, ponte en "
+"contacto con nosotros."
+
+#. module: myndaris_order_tracking
+#. odoo-python
+#: code:addons/myndaris_order_tracking/models/website.py:0
+msgid "The email for the questions about orders is not valid."
+msgstr "El correo para las dudas sobre pedidos no es válido."
+
+#. module: myndaris_order_tracking
+#. odoo-python
+#: code:addons/myndaris_order_tracking/models/sale_order.py:0
+msgid ""
+"The email has not been sent: the customer has no email address or the "
+"tracking page does not show this order."
+msgstr ""
+"No se ha enviado el correo: el cliente no tiene correo electrónico o la "
+"página de seguimiento no muestra este pedido."
+
+#. module: myndaris_order_tracking
+#. odoo-python
+#: code:addons/myndaris_order_tracking/models/sale_order.py:0
+msgid "The email is on its way to the customer."
+msgstr "El correo va de camino al cliente."
+
+#. module: myndaris_order_tracking
+#. odoo-python
+#: code:addons/myndaris_order_tracking/models/sale_order.py:0
+msgid "The link of the parcel must start with https:// or http://."
+msgstr "El enlace del paquete debe empezar por https:// o http://."
+
+#. module: myndaris_order_tracking
+#: model_terms:ir.ui.view,arch_db:myndaris_order_tracking.sale_order_view_form
+msgid ""
+"The links already sent in emails for this order will stop working. Do you "
+"want to go on?"
+msgstr ""
+"Los enlaces de este pedido que ya se han enviado por correo dejarán de "
+"funcionar. ¿Quieres seguir?"
+
+#. module: myndaris_order_tracking
+#: model_terms:ir.ui.view,arch_db:myndaris_order_tracking.sale_order_view_form
+msgid "The one promised in the order"
+msgstr "La prometida en el pedido"
+
+#. module: myndaris_order_tracking
+#: model:ir.model.fields.selection,name:myndaris_order_tracking.selection__myndaris_tracking_step__stage__received
+msgid "The order has been placed"
+msgstr "Se ha hecho el pedido"
+
+#. module: myndaris_order_tracking
+#: model:ir.model.fields.selection,name:myndaris_order_tracking.selection__myndaris_tracking_step__stage__confirmed
+msgid "The order is confirmed"
+msgstr "El pedido está confirmado"
+
+#. module: myndaris_order_tracking
+#: model_terms:ir.ui.view,arch_db:myndaris_order_tracking.res_config_settings_view_form
+msgid ""
+"The private link opens the order with one click, without writing anything. "
+"You can also put it in other emails with the field Private Tracking Link of "
+"the order."
+msgstr ""
+"El enlace privado abre el pedido con un clic, sin escribir nada. También "
+"puedes ponerlo en otros correos con el campo Enlace privado de seguimiento "
+"del pedido."
+
+#. module: myndaris_order_tracking
+#: model:ir.model.fields.selection,name:myndaris_order_tracking.selection__myndaris_tracking_step__stage__ready
+msgid "The products are waiting in the shop"
+msgstr "Los productos esperan en la tienda"
+
+#. module: myndaris_order_tracking
+#: model:ir.model.fields.selection,name:myndaris_order_tracking.selection__myndaris_tracking_step__stage__shipped
+msgid "The products have left"
+msgstr "Los productos han salido"
+
+#. module: myndaris_order_tracking
+#: model:ir.model.fields.selection,name:myndaris_order_tracking.selection__website__myndaris_tracking_delivery_means__shipped
+msgid "The products have left and the customer will receive them later"
+msgstr "Los productos han salido y el cliente los recibirá después"
+
+#. module: myndaris_order_tracking
+#: model_terms:ir.actions.act_window,help:myndaris_order_tracking.tracking_step_action
+msgid ""
+"The steps are the line that the customer sees in the tracking page: "
+"received, confirmed, on its way... Write them with your own words and drag "
+"them to change their order."
+msgstr ""
+"Los pasos son la línea que el cliente ve en la página de seguimiento: "
+"recibido, confirmado, en camino... Escríbelos con tus palabras y arrástralos"
+" para cambiar su orden."
+
+#. module: myndaris_order_tracking
+#. odoo-python
+#: code:addons/myndaris_order_tracking/models/sale_order.py:0
+msgid ""
+"The tracking page does not show this order. Check that it is confirmed, that"
+" it is not too old and the settings of the page in Website > Configuration >"
+" Settings."
+msgstr ""
+"La página de seguimiento no muestra este pedido. Comprueba que está "
+"confirmado, que no es demasiado antiguo y los ajustes de la página en Sitio "
+"web > Configuración > Ajustes."
+
+#. module: myndaris_order_tracking
+#: model:ir.model.fields,help:myndaris_order_tracking.field_delivery_carrier__myndaris_tracking_pickup
+msgid ""
+"The tracking page of these orders says 'Ready to collect' instead of 'On its"
+" way'. With deliveries in one step, mark 'Ready to collect' in the order "
+"when the products are ready; with two steps (pick and ship), Odoo does it. "
+"The method 'Pick up in store' of Odoo does not need this option."
+msgstr ""
+"La página de seguimiento de estos pedidos dice «Listo para recoger» en vez "
+"de «En camino». Con entregas en un solo paso, marca «Listo para recoger» en "
+"el pedido cuando los productos estén preparados; con dos pasos (preparar y "
+"enviar), lo hace Odoo. El método de recogida en tienda de Odoo no necesita "
+"esta opción."
+
+#. module: myndaris_order_tracking
+#: model:ir.model.fields.selection,name:myndaris_order_tracking.selection__myndaris_tracking_step__stage__preparing
+msgid "The warehouse is preparing it"
+msgstr "El almacén lo está preparando"
+
+#. module: myndaris_order_tracking
+#: model_terms:ir.ui.view,arch_db:myndaris_order_tracking.tracking_form
+msgid ""
+"There have been too many attempts for this order number. Please try again "
+"tomorrow, or use the link in our emails about your order."
+msgstr ""
+"Ha habido demasiados intentos con este número de pedido. Vuelve a intentarlo"
+" mañana o usa el enlace de nuestros correos sobre tu pedido."
+
+#. module: myndaris_order_tracking
+#: model_terms:ir.ui.view,arch_db:myndaris_order_tracking.tracking_form
+msgid ""
+"There have been too many attempts for this order number. Please use the "
+"email of the order instead of the postcode, or the link in our emails about "
+"your order."
+msgstr ""
+"Ha habido demasiados intentos con este número de pedido. Usa el correo "
+"electrónico del pedido en vez del código postal, o el enlace de nuestros "
+"correos sobre tu pedido."
+
+#. module: myndaris_order_tracking
+#: model_terms:ir.ui.view,arch_db:myndaris_order_tracking.tracking_form
+msgid ""
+"There have been too many attempts from your connection. Please try again in "
+"an hour, or use the link in our emails about your order."
+msgstr ""
+"Ha habido demasiados intentos desde tu conexión. Vuelve a intentarlo dentro "
+"de una hora o usa el enlace de nuestros correos sobre tu pedido."
+
+#. module: myndaris_order_tracking
+#: model_terms:ir.ui.view,arch_db:myndaris_order_tracking.tracking_form
+msgid ""
+"There have been too many attempts with this email. Please use the link in "
+"our emails about your order, or try again tomorrow."
+msgstr ""
+"Ha habido demasiados intentos con este correo electrónico. Usa el enlace de "
+"nuestros correos sobre tu pedido o vuelve a intentarlo mañana."
+
+#. module: myndaris_order_tracking
+#: model_terms:ir.ui.view,arch_db:myndaris_order_tracking.tracking_form
+msgid ""
+"This link is no longer valid. You can still look for your order here."
+msgstr "Este enlace ya no es válido. Puedes buscar tu pedido aquí."
+
+#. module: myndaris_order_tracking
+#. odoo-python
+#: code:addons/myndaris_order_tracking/models/sale_order_status.py:0
+msgid "This order has been cancelled"
+msgstr "Este pedido se ha cancelado"
+
+#. module: myndaris_order_tracking
+#. odoo-python
+#: code:addons/myndaris_order_tracking/models/sale_order.py:0
+msgid "This order is already in its last step."
+msgstr "Este pedido ya está en su último paso."
+
+#. module: myndaris_order_tracking
+#: model:ir.model.constraint,message:myndaris_order_tracking.constraint_myndaris_tracking_event_order_step_unique
+msgid "This step is already marked in the order."
+msgstr "Este paso ya está marcado en el pedido."
+
+#. module: myndaris_order_tracking
+#: model:ir.model.fields,field_description:myndaris_order_tracking.field_sale_order__myndaris_tracking_title
+msgid "Title Shown Now"
+msgstr "Título que se ve ahora"
+
+#. module: myndaris_order_tracking
+#: model:ir.model.fields.selection,name:myndaris_order_tracking.selection__myndaris_tracking_step__icon__tools
+msgid "Tools"
+msgstr "Herramientas"
+
+#. module: myndaris_order_tracking
+#: model:ir.model.fields,field_description:myndaris_order_tracking.field_res_config_settings__myndaris_tracking_all_orders
+#: model:ir.model.fields,field_description:myndaris_order_tracking.field_website__myndaris_tracking_all_orders
+msgid "Track Orders Created by the Team"
+msgstr "Seguimiento de los pedidos que crea el equipo"
+
+#. module: myndaris_order_tracking
+#: model_terms:ir.ui.view,arch_db:myndaris_order_tracking.res_config_settings_view_form
+msgid "Track Your Order Page"
+msgstr "Página de seguimiento de pedidos"
+
+#. module: myndaris_order_tracking
+#. odoo-python
+#: code:addons/myndaris_order_tracking/models/website.py:0
+#: model_terms:ir.ui.view,arch_db:myndaris_order_tracking.confirmation
+#: model_terms:ir.ui.view,arch_db:myndaris_order_tracking.layout
+#: model_terms:ir.ui.view,arch_db:myndaris_order_tracking.mail_button
+#: model_terms:ir.ui.view,arch_db:myndaris_order_tracking.tracking_form
+msgid "Track your order"
+msgstr "Sigue tu pedido"
+
+#. module: myndaris_order_tracking
+#: model_terms:ir.ui.view,arch_db:myndaris_order_tracking.sale_order_view_form
+msgid "Tracking Page"
+msgstr "Página de seguimiento"
+
+#. module: myndaris_order_tracking
+#: model:ir.model.fields,field_description:myndaris_order_tracking.field_sale_order__myndaris_tracking_confirmed
+msgid "Tracking: Confirmed On"
+msgstr "Seguimiento: confirmado el"
+
+#. module: myndaris_order_tracking
+#: model:ir.model.fields,field_description:myndaris_order_tracking.field_sale_order__myndaris_tracking_received
+msgid "Tracking: Received On"
+msgstr "Seguimiento: recibido el"
+
+#. module: myndaris_order_tracking
+#: model:ir.model.fields.selection,name:myndaris_order_tracking.selection__myndaris_tracking_step__icon__truck
+msgid "Truck"
+msgstr "Camión"
+
+#. module: myndaris_order_tracking
+#: model_terms:ir.ui.view,arch_db:myndaris_order_tracking.tracking_update_view_form
+msgid "Update"
+msgstr "Actualizar"
+
+#. module: myndaris_order_tracking
+#: model:ir.actions.act_window,name:myndaris_order_tracking.tracking_update_action
+#: model_terms:ir.ui.view,arch_db:myndaris_order_tracking.tracking_update_view_form
+msgid "Update Tracking"
+msgstr "Actualizar el seguimiento"
+
+#. module: myndaris_order_tracking
+#: model:ir.model,name:myndaris_order_tracking.model_myndaris_tracking_update
+msgid "Update the Tracking of Several Orders"
+msgstr "Actualizar el seguimiento de varios pedidos"
+
+#. module: myndaris_order_tracking
+#: model:ir.model.fields,field_description:myndaris_order_tracking.field_myndaris_tracking_step__applies_to
+#: model_terms:ir.ui.view,arch_db:myndaris_order_tracking.tracking_step_view_search
+msgid "Used In"
+msgstr "Se usa en"
+
+#. module: myndaris_order_tracking
+#: model:myndaris.tracking.step,message:myndaris_order_tracking.step_preparing
+msgid "We are preparing your products."
+msgstr "Estamos preparando tus productos."
+
+#. module: myndaris_order_tracking
+#: model_terms:ir.ui.view,arch_db:myndaris_order_tracking.tracking_form
+msgid ""
+"We cannot find an order with this data. Please check that both are written "
+"as in the order confirmation. Orders finished some time ago are no longer "
+"shown."
+msgstr ""
+"No encontramos ningún pedido con estos datos. Comprueba que los dos están "
+"escritos como en la confirmación del pedido. Los pedidos terminados hace "
+"tiempo ya no se muestran."
+
+#. module: myndaris_order_tracking
+#: model:myndaris.tracking.step,message:myndaris_order_tracking.step_received
+msgid "We have your order and we will confirm it soon."
+msgstr "Tenemos tu pedido y lo confirmaremos pronto."
+
+#. module: myndaris_order_tracking
+#. odoo-python
+#: code:addons/myndaris_order_tracking/models/sale_order_status.py:0
+msgid "We received some products that you returned on %s."
+msgstr "Recibimos algunos productos que devolviste el %s."
+
+#. module: myndaris_order_tracking
+#. odoo-python
+#: code:addons/myndaris_order_tracking/models/sale_order_status.py:0
+msgid "We received the products you returned on %s."
+msgstr "Recibimos los productos que devolviste el %s."
+
+#. module: myndaris_order_tracking
+#: model:ir.model.fields,help:myndaris_order_tracking.field_sale_order__myndaris_tracking_link
+msgid ""
+"Web page of the carrier to follow the parcel. Empty: the one of the delivery"
+" method, if it has a tracking link."
+msgstr ""
+"Página web del transportista para seguir el paquete. Vacío: la del método de"
+" envío, si tiene enlace de seguimiento."
+
+#. module: myndaris_order_tracking
+#: model:ir.model,name:myndaris_order_tracking.model_website
+#: model:ir.model.fields,field_description:myndaris_order_tracking.field_myndaris_tracking_step__website_id
+msgid "Website"
+msgstr "Sitio web"
+
+#. module: myndaris_order_tracking
+#: model:ir.model,name:myndaris_order_tracking.model_website_menu
+msgid "Website Menu"
+msgstr "Menú del sitio web"
+
+#. module: myndaris_order_tracking
+#: model_terms:ir.ui.view,arch_db:myndaris_order_tracking.res_config_settings_view_form
+msgid "What They See"
+msgstr "Qué ven"
+
+#. module: myndaris_order_tracking
+#: model_terms:ir.ui.view,arch_db:myndaris_order_tracking.sale_order_view_form
+msgid "What the Customer Sees"
+msgstr "Qué ve el cliente"
+
+#. module: myndaris_order_tracking
+#: model_terms:ir.ui.view,arch_db:myndaris_order_tracking.tracking_step_view_form
+msgid "When"
+msgstr "Cuándo"
+
+#. module: myndaris_order_tracking
+#: model_terms:ir.ui.view,arch_db:myndaris_order_tracking.res_config_settings_view_form
+msgid "When a Delivery Is Done in Odoo"
+msgstr "Cuando una entrega está hecha en Odoo"
+
+#. module: myndaris_order_tracking
+#: model_terms:ir.ui.view,arch_db:myndaris_order_tracking.tracking_step_view_form
+msgid "Where"
+msgstr "Dónde"
+
+#. module: myndaris_order_tracking
+#: model_terms:ir.ui.view,arch_db:myndaris_order_tracking.sale_order_view_search
+msgid "With Public Note"
+msgstr "Con nota pública"
+
+#. module: myndaris_order_tracking
+#: model_terms:ir.ui.view,arch_db:myndaris_order_tracking.tracking_contact
+msgid "Write to us and we will help you."
+msgstr "Escríbenos y te ayudamos."
+
+#. module: myndaris_order_tracking
+#: model_terms:ir.ui.view,arch_db:myndaris_order_tracking.tracking_contact
+msgid "Write to us or call us and we will help you."
+msgstr "Escríbenos o llámanos y te ayudaremos."
+
+#. module: myndaris_order_tracking
+#: model_terms:ir.ui.view,arch_db:myndaris_order_tracking.tracking_form
+msgid ""
+"Write your order number and the email you used when buying. You do not need "
+"an account."
+msgstr ""
+"Escribe tu número de pedido y el correo electrónico que usaste al comprar. "
+"No necesitas una cuenta."
+
+#. module: myndaris_order_tracking
+#: model_terms:ir.ui.view,arch_db:myndaris_order_tracking.tracking_form
+msgid ""
+"Write your order number and your email or postcode. You do not need an "
+"account."
+msgstr ""
+"Escribe tu número de pedido y tu correo electrónico o código postal. No "
+"necesitas una cuenta."
+
+#. module: myndaris_order_tracking
+#: model_terms:ir.ui.view,arch_db:myndaris_order_tracking.tracking_form
+msgid ""
+"Write your order number and your postcode. You do not need an account."
+msgstr ""
+"Escribe tu número de pedido y tu código postal. No necesitas una cuenta."
+
+#. module: myndaris_order_tracking
+#: model_terms:ir.ui.view,arch_db:myndaris_order_tracking.res_config_settings_view_form
+msgid "Write your own steps"
+msgstr "Escribir tus propios pasos"
+
+#. module: myndaris_order_tracking
+#. odoo-python
+#: code:addons/myndaris_order_tracking/models/sale_order_status.py:0
+msgid "You already have part of your order. The rest is ready to collect."
+msgstr "Ya tienes una parte de tu pedido. El resto está listo para recoger."
+
+#. module: myndaris_order_tracking
+#. odoo-python
+#: code:addons/myndaris_order_tracking/models/sale_order_status.py:0
+msgid "You already have part of your order. We are preparing the rest."
+msgstr "Ya tienes una parte de tu pedido. Estamos preparando el resto."
+
+#. module: myndaris_order_tracking
+#: model:myndaris.tracking.step,message:myndaris_order_tracking.step_collected
+#: model:myndaris.tracking.step,message:myndaris_order_tracking.step_delivered
+msgid "You already have your order. Thank you for buying from us."
+msgstr "Ya tienes tu pedido. Gracias por comprar en nuestra tienda."
+
+#. module: myndaris_order_tracking
+#. odoo-python
+#: code:addons/myndaris_order_tracking/models/sale_order_status.py:0
+#: model_terms:ir.ui.view,arch_db:myndaris_order_tracking.tracking_page
+msgid "Your order"
+msgstr "Tu pedido"
+
+#. module: myndaris_order_tracking
+#: model:myndaris.tracking.step,message:myndaris_order_tracking.step_shipped
+msgid "Your order has left our warehouse and it is on its way to you."
+msgstr "Tu pedido ha salido de nuestro almacén y va de camino."
+
+#. module: myndaris_order_tracking
+#: model:myndaris.tracking.step,message:myndaris_order_tracking.step_ready
+msgid ""
+"Your order is waiting for you in our shop. Please bring the order number "
+"with you."
+msgstr "Tu pedido te espera en nuestra tienda. Trae el número de pedido."
+
+#. module: myndaris_order_tracking
+#. odoo-python
+#: code:addons/myndaris_order_tracking/models/sale_order_status.py:0
+msgid "Your products are back with us"
+msgstr "Ya tenemos los productos que has devuelto"
+
+#. module: myndaris_order_tracking
+#. odoo-python
+#: code:addons/myndaris_order_tracking/models/sale_order_status.py:0
+msgid "Your shipment"
+msgstr "Tu envío"
+
+#. module: myndaris_order_tracking
+#: model_terms:ir.ui.view,arch_db:myndaris_order_tracking.tracking_step_view_form
+msgid "e.g. Engraving your name"
+msgstr "p. ej. Grabando tu nombre"
+
+#. module: myndaris_order_tracking
+#: model_terms:ir.ui.view,arch_db:myndaris_order_tracking.tracking_step_view_form
+msgid "e.g. Our workshop is engraving your piece by hand."
+msgstr "p. ej. Nuestro taller está grabando tu pieza a mano."
+
+#. module: myndaris_order_tracking
+#: model_terms:ir.ui.view,arch_db:myndaris_order_tracking.sale_order_view_form
+#: model_terms:ir.ui.view,arch_db:myndaris_order_tracking.tracking_update_view_form
+msgid "e.g. Waiting for the manufacturer, about 5 days"
+msgstr "p. ej. Esperando al fabricante, unos 5 días"
+
+#. module: myndaris_order_tracking
+#: model_terms:ir.ui.view,arch_db:myndaris_order_tracking.res_config_settings_view_form
+msgid "e.g. We answer from Monday to Friday, from 9:00 to 18:00."
+msgstr "p. ej. Contestamos de lunes a viernes, de 9:00 a 18:00."
+
+#. module: myndaris_order_tracking
+#: model_terms:ir.ui.view,arch_db:myndaris_order_tracking.sale_order_view_form
+msgid "https://"
+msgstr "https://"
+
+#. module: myndaris_order_tracking
+#: model_terms:ir.ui.view,arch_db:myndaris_order_tracking.res_config_settings_view_form
+msgid "orders@example.com"
+msgstr "pedidos@example.com"
+
+#. module: myndaris_order_tracking
+#. odoo-python
+#: code:addons/myndaris_order_tracking/models/sale_order_status.py:0
+msgid "record"
+msgstr "registro"
+
+#. module: myndaris_order_tracking
+#: model_terms:ir.ui.view,arch_db:myndaris_order_tracking.tracking_page
+msgid "· placed on"
+msgstr "· hecho el"

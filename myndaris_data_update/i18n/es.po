@@ -1,0 +1,2419 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* myndaris_data_update
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0-20261203\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2027-01-01 13:28+0000\n"
+"PO-Revision-Date: 2027-01-01 13:28+0000\n"
+"Last-Translator: Myndaris\n"
+"Language-Team: Spanish\n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: myndaris_data_update
+#. odoo-python
+#: code:addons/myndaris_data_update/models/data_update_change.py:0
+msgid "\"%s\" has been deleted after the answer. Reject this change."
+msgstr "«%s» se ha borrado después de la respuesta. Rechaza este cambio."
+
+#. module: myndaris_data_update
+#. odoo-python
+#: code:addons/myndaris_data_update/models/data_update.py:0
+msgid "%(name)s (%(email)s) confirmed that the contact details are correct."
+msgstr "%(name)s (%(email)s) ha confirmado que los datos de contacto son correctos."
+
+#. module: myndaris_data_update
+#. odoo-python
+#: code:addons/myndaris_data_update/wizard/data_update_send.py:0
+msgid ""
+"%s cannot review the answers, because this person does not have the "
+"permission to create contacts. Choose another person in charge."
+msgstr "%s no puede revisar las respuestas, porque no tiene permiso para crear contactos. Elige a otro responsable."
+
+#. module: myndaris_data_update
+#. odoo-python
+#: code:addons/myndaris_data_update/models/data_update_change.py:0
+msgid "(empty)"
+msgstr "(vacío)"
+
+#. module: myndaris_data_update
+#: model_terms:ir.ui.view,arch_db:myndaris_data_update.page_safety
+msgid ", until"
+msgstr ", hasta el"
+
+#. module: myndaris_data_update
+#: model_terms:ir.ui.view,arch_db:myndaris_data_update.mail_layout
+msgid ""
+"<br/>You receive this email because we have your contact details as a "
+"customer or supplier. It is not advertising."
+msgstr "<br/>Recibes este correo porque tenemos tus datos de contacto como cliente o proveedor. No es publicidad."
+
+#. module: myndaris_data_update
+#: model:mail.template,body_html:myndaris_data_update.mail_template_reminder
+msgid ""
+"<div style=\"margin: 0px; padding: 0px;\">\n"
+"    <p style=\"margin: 0px 0px 16px 0px; padding: 0px; font-size: 14px; line-height: 21px;\">\n"
+"        Hello<t t-if=\"object.recipient_id.name\"> <t t-out=\"object.recipient_id.name\">Olivia Bennett</t></t>,\n"
+"    </p>\n"
+"    <p style=\"margin: 0px 0px 16px 0px; padding: 0px; font-size: 14px; line-height: 21px;\">\n"
+"        A few days ago we asked you to check the details that we have about <strong t-out=\"object.partner_id.name or ''\">Northwind Bakery</strong>, and we have not received your answer yet.\n"
+"    </p>\n"
+"    <p style=\"margin: 0px 0px 16px 0px; padding: 0px; font-size: 14px; line-height: 21px;\">\n"
+"        If they are correct, one press of a button is enough. If something has changed, you can correct it on the same page.\n"
+"    </p>\n"
+"    <p style=\"margin: 24px 0px; padding: 0px; text-align: center;\">\n"
+"        <a t-att-href=\"object._get_link()\" t-attf-style=\"display: inline-block; padding: 12px 24px; background-color: {{ object.company_id.email_secondary_color or '#875A7B' }}; color: {{ object.company_id.email_primary_color or '#FFFFFF' }}; border-radius: 6px; text-decoration: none; font-size: 16px; font-weight: bold;\">Check my details</a>\n"
+"    </p>\n"
+"    <p style=\"margin: 0px 0px 16px 0px; padding: 0px; font-size: 14px; line-height: 21px;\">\n"
+"        You do not need an account or a password. The button opens a page of <strong t-out=\"object._get_link_host()\">www.example.com</strong> and works until <strong t-out=\"object._get_expiry_text()\">January 31, 2027</strong>, for one answer.\n"
+"    </p>\n"
+"    <div style=\"margin: 0px 0px 16px 0px; padding: 16px; background-color: #F3F6F5; border-left: 4px solid #0E7C6F; font-size: 13px; line-height: 20px;\">\n"
+"        <strong>For your safety</strong><br/>\n"
+"        We only ask for contact details. We never ask for bank accounts, passwords or copies of identity documents.<br/>\n"
+"        If you have any doubt about this email, do not press the button: call us on the phone number that you already have, or reply to this message.\n"
+"    </div>\n"
+"    <p style=\"margin: 0px; padding: 0px; font-size: 14px; line-height: 21px;\">\n"
+"        Thank you,<br/>\n"
+"        <t t-if=\"object.user_id.name\"><t t-out=\"object.user_id.name\">Hannah Cole</t><br/></t>\n"
+"        <t t-out=\"object.company_id.name or ''\">Harbour Supplies</t>\n"
+"    </p>\n"
+"</div>\n"
+"        "
+msgstr ""
+"<div style=\"margin: 0px; padding: 0px;\">\n"
+"    <p style=\"margin: 0px 0px 16px 0px; padding: 0px; font-size: 14px; line-height: 21px;\">\n"
+"        Hola<t t-if=\"object.recipient_id.name\"> <t t-out=\"object.recipient_id.name\">Olivia Bennett</t></t>,\n"
+"    </p>\n"
+"    <p style=\"margin: 0px 0px 16px 0px; padding: 0px; font-size: 14px; line-height: 21px;\">\n"
+"        Hace unos días te pedimos que comprobaras los datos que tenemos de <strong t-out=\"object.partner_id.name or ''\">Northwind Bakery</strong> y todavía no hemos recibido tu respuesta.\n"
+"    </p>\n"
+"    <p style=\"margin: 0px 0px 16px 0px; padding: 0px; font-size: 14px; line-height: 21px;\">\n"
+"        Si son correctos, basta con pulsar un botón. Si algo ha cambiado, puedes corregirlo en la misma página.\n"
+"    </p>\n"
+"    <p style=\"margin: 24px 0px; padding: 0px; text-align: center;\">\n"
+"        <a t-att-href=\"object._get_link()\" t-attf-style=\"display: inline-block; padding: 12px 24px; background-color: {{ object.company_id.email_secondary_color or '#875A7B' }}; color: {{ object.company_id.email_primary_color or '#FFFFFF' }}; border-radius: 6px; text-decoration: none; font-size: 16px; font-weight: bold;\">Comprobar mis datos</a>\n"
+"    </p>\n"
+"    <p style=\"margin: 0px 0px 16px 0px; padding: 0px; font-size: 14px; line-height: 21px;\">\n"
+"        No necesitas cuenta ni contraseña. El botón abre una página de <strong t-out=\"object._get_link_host()\">www.example.com</strong> y funciona hasta el <strong t-out=\"object._get_expiry_text()\">January 31, 2027</strong>, para una sola respuesta.\n"
+"    </p>\n"
+"    <div style=\"margin: 0px 0px 16px 0px; padding: 16px; background-color: #F3F6F5; border-left: 4px solid #0E7C6F; font-size: 13px; line-height: 20px;\">\n"
+"        <strong>Por tu seguridad</strong><br/>\n"
+"        Solo pedimos datos de contacto. Nunca pedimos cuentas bancarias, contraseñas ni copias de documentos de identidad.<br/>\n"
+"        Si tienes alguna duda sobre este correo, no pulses el botón: llámanos al teléfono que ya tienes o responde a este mensaje.\n"
+"    </div>\n"
+"    <p style=\"margin: 0px; padding: 0px; font-size: 14px; line-height: 21px;\">\n"
+"        Gracias,<br/>\n"
+"        <t t-if=\"object.user_id.name\"><t t-out=\"object.user_id.name\">Hannah Cole</t><br/></t>\n"
+"        <t t-out=\"object.company_id.name or ''\">Harbour Supplies</t>\n"
+"    </p>\n"
+"</div>\n"
+"        "
+
+#. module: myndaris_data_update
+#: model:mail.template,body_html:myndaris_data_update.mail_template_ask
+msgid ""
+"<div style=\"margin: 0px; padding: 0px;\">\n"
+"    <p style=\"margin: 0px 0px 16px 0px; padding: 0px; font-size: 14px; line-height: 21px;\">\n"
+"        Hello<t t-if=\"object.recipient_id.name\"> <t t-out=\"object.recipient_id.name\">Olivia Bennett</t></t>,\n"
+"    </p>\n"
+"    <p style=\"margin: 0px 0px 16px 0px; padding: 0px; font-size: 14px; line-height: 21px;\">\n"
+"        At <strong t-out=\"object.company_id.name or ''\">Harbour Supplies</strong> we want our invoices, deliveries and messages to reach you without mistakes. Could you check the details that we have about <strong t-out=\"object.partner_id.name or ''\">Northwind Bakery</strong>?\n"
+"    </p>\n"
+"    <p style=\"margin: 0px 0px 16px 0px; padding: 0px; font-size: 14px; line-height: 21px;\">\n"
+"        It takes a minute: you will see them on one page. Press \"Everything is correct\", or correct what has changed.\n"
+"    </p>\n"
+"    <p style=\"margin: 24px 0px; padding: 0px; text-align: center;\">\n"
+"        <a t-att-href=\"object._get_link()\" t-attf-style=\"display: inline-block; padding: 12px 24px; background-color: {{ object.company_id.email_secondary_color or '#875A7B' }}; color: {{ object.company_id.email_primary_color or '#FFFFFF' }}; border-radius: 6px; text-decoration: none; font-size: 16px; font-weight: bold;\">Check my details</a>\n"
+"    </p>\n"
+"    <p style=\"margin: 0px 0px 16px 0px; padding: 0px; font-size: 14px; line-height: 21px;\">\n"
+"        You do not need an account or a password. The button opens a page of <strong t-out=\"object._get_link_host()\">www.example.com</strong> and works until <strong t-out=\"object._get_expiry_text()\">January 31, 2027</strong>, for one answer.\n"
+"    </p>\n"
+"    <div style=\"margin: 0px 0px 16px 0px; padding: 16px; background-color: #F3F6F5; border-left: 4px solid #0E7C6F; font-size: 13px; line-height: 20px;\">\n"
+"        <strong>For your safety</strong><br/>\n"
+"        We only ask for contact details. We never ask for bank accounts, passwords or copies of identity documents.<br/>\n"
+"        If you have any doubt about this email, do not press the button: call us on the phone number that you already have, or reply to this message.\n"
+"    </div>\n"
+"    <p style=\"margin: 0px; padding: 0px; font-size: 14px; line-height: 21px;\">\n"
+"        Thank you,<br/>\n"
+"        <t t-if=\"object.user_id.name\"><t t-out=\"object.user_id.name\">Hannah Cole</t><br/></t>\n"
+"        <t t-out=\"object.company_id.name or ''\">Harbour Supplies</t>\n"
+"    </p>\n"
+"</div>\n"
+"        "
+msgstr ""
+"<div style=\"margin: 0px; padding: 0px;\">\n"
+"    <p style=\"margin: 0px 0px 16px 0px; padding: 0px; font-size: 14px; line-height: 21px;\">\n"
+"        Hola<t t-if=\"object.recipient_id.name\"> <t t-out=\"object.recipient_id.name\">Olivia Bennett</t></t>,\n"
+"    </p>\n"
+"    <p style=\"margin: 0px 0px 16px 0px; padding: 0px; font-size: 14px; line-height: 21px;\">\n"
+"        En <strong t-out=\"object.company_id.name or ''\">Harbour Supplies</strong> queremos que nuestras facturas, entregas y mensajes te lleguen sin errores. ¿Puedes comprobar los datos que tenemos de <strong t-out=\"object.partner_id.name or ''\">Northwind Bakery</strong>?\n"
+"    </p>\n"
+"    <p style=\"margin: 0px 0px 16px 0px; padding: 0px; font-size: 14px; line-height: 21px;\">\n"
+"        Es un minuto: los verás en una página. Pulsa «Todo es correcto» o corrige lo que haya cambiado.\n"
+"    </p>\n"
+"    <p style=\"margin: 24px 0px; padding: 0px; text-align: center;\">\n"
+"        <a t-att-href=\"object._get_link()\" t-attf-style=\"display: inline-block; padding: 12px 24px; background-color: {{ object.company_id.email_secondary_color or '#875A7B' }}; color: {{ object.company_id.email_primary_color or '#FFFFFF' }}; border-radius: 6px; text-decoration: none; font-size: 16px; font-weight: bold;\">Comprobar mis datos</a>\n"
+"    </p>\n"
+"    <p style=\"margin: 0px 0px 16px 0px; padding: 0px; font-size: 14px; line-height: 21px;\">\n"
+"        No necesitas cuenta ni contraseña. El botón abre una página de <strong t-out=\"object._get_link_host()\">www.example.com</strong> y funciona hasta el <strong t-out=\"object._get_expiry_text()\">January 31, 2027</strong>, para una sola respuesta.\n"
+"    </p>\n"
+"    <div style=\"margin: 0px 0px 16px 0px; padding: 16px; background-color: #F3F6F5; border-left: 4px solid #0E7C6F; font-size: 13px; line-height: 20px;\">\n"
+"        <strong>Por tu seguridad</strong><br/>\n"
+"        Solo pedimos datos de contacto. Nunca pedimos cuentas bancarias, contraseñas ni copias de documentos de identidad.<br/>\n"
+"        Si tienes alguna duda sobre este correo, no pulses el botón: llámanos al teléfono que ya tienes o responde a este mensaje.\n"
+"    </div>\n"
+"    <p style=\"margin: 0px; padding: 0px; font-size: 14px; line-height: 21px;\">\n"
+"        Gracias,<br/>\n"
+"        <t t-if=\"object.user_id.name\"><t t-out=\"object.user_id.name\">Hannah Cole</t><br/></t>\n"
+"        <t t-out=\"object.company_id.name or ''\">Harbour Supplies</t>\n"
+"    </p>\n"
+"</div>\n"
+"        "
+
+#. module: myndaris_data_update
+#: model_terms:ir.ui.view,arch_db:myndaris_data_update.view_partner_form
+msgid "<span class=\"o_stat_text\">Data Check</span>"
+msgstr "<span class=\"o_stat_text\">Datos</span>"
+
+#. module: myndaris_data_update
+#: model_terms:ir.ui.view,arch_db:myndaris_data_update.page_safety
+msgid "<strong>For your safety</strong>"
+msgstr "<strong>Por tu seguridad</strong>"
+
+#. module: myndaris_data_update
+#: model_terms:ir.ui.view,arch_db:myndaris_data_update.page_form
+msgid ""
+"<strong>It has not been sent yet.</strong> Please check the fields marked in"
+" red."
+msgstr "<strong>Todavía no se ha enviado.</strong> Revisa los campos marcados en rojo."
+
+#. module: myndaris_data_update
+#: model_terms:ir.ui.view,arch_db:myndaris_data_update.page_preview
+msgid ""
+"<strong>Preview.</strong> Your customers see this page with their own "
+"details, in their language. Here the buttons do not send anything."
+msgstr "<strong>Vista previa.</strong> Tus clientes ven esta página con sus propios datos y en su idioma. Aquí los botones no envían nada."
+
+#. module: myndaris_data_update
+#: model_terms:ir.ui.view,arch_db:myndaris_data_update.data_update_change_view_list
+#: model_terms:ir.ui.view,arch_db:myndaris_data_update.data_update_view_form
+msgid "Accept"
+msgstr "Aceptar"
+
+#. module: myndaris_data_update
+#: model_terms:ir.ui.view,arch_db:myndaris_data_update.data_update_view_form
+msgid "Accept All"
+msgstr "Aceptar todo"
+
+#. module: myndaris_data_update
+#: model:ir.model.fields,field_description:myndaris_data_update.field_res_company__myndaris_accept_phone
+#: model:ir.model.fields,field_description:myndaris_data_update.field_res_config_settings__myndaris_accept_phone
+msgid "Accept New Phone Numbers without Review"
+msgstr "Aceptar los teléfonos nuevos sin revisarlos"
+
+#. module: myndaris_data_update
+#: model:ir.model.fields,field_description:myndaris_data_update.field_res_company__myndaris_accept_website
+#: model:ir.model.fields,field_description:myndaris_data_update.field_res_config_settings__myndaris_accept_website
+msgid "Accept New Website Addresses without Review"
+msgstr "Aceptar las páginas web nuevas sin revisarlas"
+
+#. module: myndaris_data_update
+#: model_terms:ir.ui.view,arch_db:myndaris_data_update.res_config_settings_view_form
+msgid "Accept without review"
+msgstr "Aceptar sin revisar"
+
+#. module: myndaris_data_update
+#: model:ir.model.fields.selection,name:myndaris_data_update.selection__myndaris_data_update_change__state__accepted
+#: model_terms:ir.ui.view,arch_db:myndaris_data_update.data_update_change_view_search
+msgid "Accepted"
+msgstr "Aceptado"
+
+#. module: myndaris_data_update
+#. odoo-python
+#: code:addons/myndaris_data_update/models/data_update.py:0
+msgid "Accepted automatically, as the settings say."
+msgstr "Aceptado automáticamente, como dicen los ajustes."
+
+#. module: myndaris_data_update
+#. odoo-python
+#: code:addons/myndaris_data_update/models/data_update.py:0
+msgid ""
+"Accepted: %(accepted)s. To decide one by one, because they need a closer "
+"look: %(left)s"
+msgstr "Aceptados: %(accepted)s. Para decidir uno a uno, porque hay que mirarlos mejor: %(left)s"
+
+#. module: myndaris_data_update
+#: model:ir.model.fields,field_description:myndaris_data_update.field_myndaris_data_update__access_token
+msgid "Access Token"
+msgstr "Token de acceso"
+
+#. module: myndaris_data_update
+#: model:ir.model.fields,field_description:myndaris_data_update.field_myndaris_data_update__message_needaction
+msgid "Action Needed"
+msgstr "Acción necesaria"
+
+#. module: myndaris_data_update
+#: model:ir.model.fields,field_description:myndaris_data_update.field_myndaris_data_update__activity_ids
+msgid "Activities"
+msgstr "Actividades"
+
+#. module: myndaris_data_update
+#: model:ir.model.fields,field_description:myndaris_data_update.field_myndaris_data_update__activity_exception_decoration
+msgid "Activity Exception Decoration"
+msgstr "Decoración de la actividad de excepción"
+
+#. module: myndaris_data_update
+#: model:ir.model.fields,field_description:myndaris_data_update.field_myndaris_data_update__activity_state
+msgid "Activity State"
+msgstr "Estado de la actividad"
+
+#. module: myndaris_data_update
+#: model:ir.model.fields,field_description:myndaris_data_update.field_myndaris_data_update__activity_type_icon
+msgid "Activity Type Icon"
+msgstr "Icono del tipo de actividad"
+
+#. module: myndaris_data_update
+#: model_terms:ir.ui.view,arch_db:myndaris_data_update.page_form
+msgid "Add a delivery address"
+msgstr "Añadir una dirección de entrega"
+
+#. module: myndaris_data_update
+#: model:ir.model.fields.selection,name:myndaris_data_update.selection__myndaris_data_update_change__kind__address
+#: model_terms:ir.ui.view,arch_db:myndaris_data_update.page_check
+#: model_terms:ir.ui.view,arch_db:myndaris_data_update.page_form
+#: model_terms:ir.ui.view,arch_db:myndaris_data_update.res_config_settings_view_form
+msgid "Address"
+msgstr "Dirección"
+
+#. module: myndaris_data_update
+#: model:ir.model.fields,field_description:myndaris_data_update.field_res_company__myndaris_ask_address
+#: model:ir.model.fields,field_description:myndaris_data_update.field_res_config_settings__myndaris_ask_address
+msgid "Address on the Data Page"
+msgstr "Dirección en la página de datos"
+
+#. module: myndaris_data_update
+#: model_terms:ir.ui.view,arch_db:myndaris_data_update.res_config_settings_view_form
+msgid "Addresses and people"
+msgstr "Direcciones y personas"
+
+#. module: myndaris_data_update
+#: model_terms:ir.ui.view,arch_db:myndaris_data_update.res_config_settings_view_form
+msgid "After that, the link does not work any more."
+msgstr "Después, el enlace deja de funcionar."
+
+#. module: myndaris_data_update
+#: model_terms:ir.actions.act_window,help:myndaris_data_update.action_data_contacts
+msgid "All these contacts are up to date"
+msgstr "Todos estos contactos están al día"
+
+#. module: myndaris_data_update
+#. odoo-python
+#: code:addons/myndaris_data_update/wizard/data_update_send.py:0
+msgid "Already asked. Sending it again cancels the previous link."
+msgstr "Ya se le ha pedido. Si lo envías otra vez, se anula el enlace anterior."
+
+#. module: myndaris_data_update
+#. odoo-python
+#: code:addons/myndaris_data_update/models/data_update_change.py:0
+msgid "Another contact already has this number."
+msgstr "Otro contacto ya tiene este número."
+
+#. module: myndaris_data_update
+#. odoo-python
+#: code:addons/myndaris_data_update/wizard/data_update_send.py:0
+msgid "Another contact of this list has the same email address."
+msgstr "Otro contacto de esta lista tiene el mismo correo."
+
+#. module: myndaris_data_update
+#: model:ir.model.fields,field_description:myndaris_data_update.field_myndaris_data_update__answered_by
+#: model:ir.model.fields,field_description:myndaris_data_update.field_myndaris_data_update_change__answered_by
+msgid "Answered By"
+msgstr "Respondido por"
+
+#. module: myndaris_data_update
+#: model:ir.model.fields,field_description:myndaris_data_update.field_myndaris_data_update__date_answered
+#: model:ir.model.fields,field_description:myndaris_data_update.field_myndaris_data_update_change__date_answered
+#: model_terms:ir.ui.view,arch_db:myndaris_data_update.data_update_change_view_search
+msgid "Answered On"
+msgstr "Respondido el"
+
+#. module: myndaris_data_update
+#: model:ir.model.fields,field_description:myndaris_data_update.field_myndaris_data_update_campaign__answer_rate
+#: model_terms:ir.ui.view,arch_db:myndaris_data_update.res_config_settings_view_form
+msgid "Answers"
+msgstr "Respuestas"
+
+#. module: myndaris_data_update
+#. odoo-python
+#: code:addons/myndaris_data_update/models/data_update.py:0
+msgid "Approved by %s."
+msgstr "Aprobado por %s."
+
+#. module: myndaris_data_update
+#: model_terms:ir.ui.view,arch_db:myndaris_data_update.page_check
+msgid "Are your details still correct?"
+msgstr "¿Siguen siendo correctos tus datos?"
+
+#. module: myndaris_data_update
+#: model_terms:ir.ui.view,arch_db:myndaris_data_update.data_update_view_form
+msgid "Ask Again"
+msgstr "Pedirlo otra vez"
+
+#. module: myndaris_data_update
+#: model_terms:ir.actions.act_window,help:myndaris_data_update.action_data_update_campaign
+msgid "Ask several contacts at the same time"
+msgstr "Pídeselo a varios contactos a la vez"
+
+#. module: myndaris_data_update
+#. odoo-python
+#: code:addons/myndaris_data_update/models/res_partner.py:0
+#: model_terms:ir.ui.view,arch_db:myndaris_data_update.data_update_send_view_form
+#: model_terms:ir.ui.view,arch_db:myndaris_data_update.res_partner_view_list_data
+msgid "Ask to Check Their Data"
+msgstr "Pedir que comprueben sus datos"
+
+#. module: myndaris_data_update
+#: model:ir.model,name:myndaris_data_update.model_myndaris_data_update_send
+msgid "Ask to Check the Data"
+msgstr "Pedir que comprueben los datos"
+
+#. module: myndaris_data_update
+#: model:ir.model.fields.selection,name:myndaris_data_update.selection__res_company__myndaris_ask_address__ask
+#: model:ir.model.fields.selection,name:myndaris_data_update.selection__res_company__myndaris_ask_delivery__ask
+#: model:ir.model.fields.selection,name:myndaris_data_update.selection__res_company__myndaris_ask_email__ask
+#: model:ir.model.fields.selection,name:myndaris_data_update.selection__res_company__myndaris_ask_invoice__ask
+#: model:ir.model.fields.selection,name:myndaris_data_update.selection__res_company__myndaris_ask_lang__ask
+#: model:ir.model.fields.selection,name:myndaris_data_update.selection__res_company__myndaris_ask_name__ask
+#: model:ir.model.fields.selection,name:myndaris_data_update.selection__res_company__myndaris_ask_order__ask
+#: model:ir.model.fields.selection,name:myndaris_data_update.selection__res_company__myndaris_ask_phone__ask
+#: model:ir.model.fields.selection,name:myndaris_data_update.selection__res_company__myndaris_ask_vat__ask
+#: model:ir.model.fields.selection,name:myndaris_data_update.selection__res_company__myndaris_ask_website__ask
+msgid "Ask to check and correct"
+msgstr "Pedir que lo comprueben"
+
+#. module: myndaris_data_update
+#: model:ir.actions.server,name:myndaris_data_update.action_partner_ask_data
+msgid "Ask to check their data"
+msgstr "Pedir que comprueben sus datos"
+
+#. module: myndaris_data_update
+#: model_terms:ir.actions.act_window,help:myndaris_data_update.action_data_update
+msgid "Ask your contacts to check their details"
+msgstr "Pide a tus contactos que comprueben sus datos"
+
+#. module: myndaris_data_update
+#: model:mail.template,description:myndaris_data_update.mail_template_ask
+msgid "Asks a contact to check the details that you have about them"
+msgstr "Pide a un contacto que compruebe los datos que tienes de él"
+
+#. module: myndaris_data_update
+#: model:ir.model.fields,field_description:myndaris_data_update.field_myndaris_data_update__message_attachment_count
+msgid "Attachment Count"
+msgstr "Número de adjuntos"
+
+#. module: myndaris_data_update
+#: model_terms:ir.ui.view,arch_db:myndaris_data_update.page_form
+msgid "Back"
+msgstr "Volver"
+
+#. module: myndaris_data_update
+#: model:ir.model.fields,field_description:myndaris_data_update.field_myndaris_data_update_change__notes
+msgid "Before You Decide"
+msgstr "Antes de decidir"
+
+#. module: myndaris_data_update
+#: model:ir.model.fields,field_description:myndaris_data_update.field_myndaris_data_update__campaign_id
+#: model:ir.model.fields,field_description:myndaris_data_update.field_myndaris_data_update_send__campaign_name
+#: model_terms:ir.ui.view,arch_db:myndaris_data_update.data_update_campaign_view_form
+#: model_terms:ir.ui.view,arch_db:myndaris_data_update.data_update_view_search
+msgid "Campaign"
+msgstr "Campaña"
+
+#. module: myndaris_data_update
+#: model:ir.ui.menu,name:myndaris_data_update.menu_data_update_campaign
+msgid "Campaigns"
+msgstr "Campañas"
+
+#. module: myndaris_data_update
+#: model:ir.model.fields,field_description:myndaris_data_update.field_myndaris_data_update__can_accept_all
+msgid "Can Accept All"
+msgstr "Se puede aceptar todo"
+
+#. module: myndaris_data_update
+#: model_terms:ir.ui.view,arch_db:myndaris_data_update.data_update_view_form
+msgid "Cancel the Link"
+msgstr "Anular el enlace"
+
+#. module: myndaris_data_update
+#: model_terms:ir.ui.view,arch_db:myndaris_data_update.data_update_campaign_view_form
+#: model_terms:ir.ui.view,arch_db:myndaris_data_update.data_update_view_list
+msgid "Cancel the Links"
+msgstr "Anular los enlaces"
+
+#. module: myndaris_data_update
+#: model_terms:ir.ui.view,arch_db:myndaris_data_update.data_update_view_form
+msgid "Cancel the link"
+msgstr "Anular el enlace"
+
+#. module: myndaris_data_update
+#: model_terms:ir.ui.view,arch_db:myndaris_data_update.data_update_campaign_view_form
+msgid "Cancel the links"
+msgstr "Anular los enlaces"
+
+#. module: myndaris_data_update
+#: model:ir.model.fields.selection,name:myndaris_data_update.selection__myndaris_data_update__state__cancelled
+msgid "Cancelled"
+msgstr "Anulado"
+
+#. module: myndaris_data_update
+#: model:ir.model.fields.selection,name:myndaris_data_update.selection__myndaris_data_update_change__operation__update
+msgid "Change"
+msgstr "Cambio"
+
+#. module: myndaris_data_update
+#: model_terms:ir.ui.view,arch_db:myndaris_data_update.page_form
+msgid "Change only what is wrong and send your answer to"
+msgstr "Cambia solo lo que esté mal y envía tu respuesta a"
+
+#. module: myndaris_data_update
+#: model:ir.model.fields,field_description:myndaris_data_update.field_myndaris_data_update__change_ids
+#: model_terms:ir.ui.view,arch_db:myndaris_data_update.data_update_campaign_view_form
+#: model_terms:ir.ui.view,arch_db:myndaris_data_update.data_update_view_form
+msgid "Changes"
+msgstr "Cambios"
+
+#. module: myndaris_data_update
+#: model:ir.actions.act_window,name:myndaris_data_update.action_data_update_change
+#: model:ir.model.fields,field_description:myndaris_data_update.field_myndaris_data_update__pending_count
+#: model:ir.ui.menu,name:myndaris_data_update.menu_data_update_change
+msgid "Changes to Review"
+msgstr "Cambios por revisar"
+
+#. module: myndaris_data_update
+#: model_terms:ir.ui.view,arch_db:myndaris_data_update.data_update_view_form
+msgid ""
+"Check the outgoing mail server. Odoo tries again every few hours, or press "
+"\"Send Again\" when it works."
+msgstr "Revisa el servidor de correo saliente. Odoo lo vuelve a intentar cada pocas horas, o pulsa «Enviar otra vez» cuando funcione."
+
+#. module: myndaris_data_update
+#. odoo-python
+#: code:addons/myndaris_data_update/models/res_partner.py:0
+msgid ""
+"Choose %s contacts at most each time. You will also review the answers "
+"better."
+msgstr "Elige %s contactos como mucho cada vez. Así también revisarás mejor las respuestas."
+
+#. module: myndaris_data_update
+#. odoo-python
+#: code:addons/myndaris_data_update/models/res_partner.py:0
+msgid "Choose at least one contact."
+msgstr "Elige al menos un contacto."
+
+#. module: myndaris_data_update
+#: model_terms:ir.actions.act_window,help:myndaris_data_update.action_data_update
+msgid ""
+"Choose one or several contacts and press Actions &gt; Ask to check their "
+"data. They receive a private link by email, and here you see who has "
+"answered."
+msgstr "Elige uno o varios contactos y pulsa Acciones &gt; Pedir que comprueben sus datos. Reciben un enlace privado por correo y aquí ves quién ha respondido."
+
+#. module: myndaris_data_update
+#: model_terms:ir.actions.act_window,help:myndaris_data_update.action_data_update_campaign
+msgid ""
+"Choose them in the list of contacts and press Actions &gt; Ask to check "
+"their data. Here you see how many have opened the email, answered or changed"
+" something."
+msgstr "Elígelos en la lista de contactos y pulsa Acciones &gt; Pedir que comprueben sus datos. Aquí ves cuántos lo han abierto, han respondido o han cambiado algo."
+
+#. module: myndaris_data_update
+#: model_terms:ir.ui.view,arch_db:myndaris_data_update.res_config_settings_view_form
+msgid ""
+"Choose what they can check. What is not shown never leaves Odoo. The name is"
+" always at the top of the page."
+msgstr "Elige lo que pueden comprobar. Lo que no se muestra no sale nunca de Odoo. El nombre está siempre al principio de la página."
+
+#. module: myndaris_data_update
+#. odoo-python
+#: code:addons/myndaris_data_update/models/data_update_page.py:0
+msgid "City"
+msgstr "Ciudad"
+
+#. module: myndaris_data_update
+#: model_terms:ir.ui.view,arch_db:myndaris_data_update.page_form
+msgid "Comments (optional)"
+msgstr "Comentarios (opcional)"
+
+#. module: myndaris_data_update
+#: model_terms:ir.ui.view,arch_db:myndaris_data_update.data_update_view_form
+msgid "Comments of the customer"
+msgstr "Comentarios del cliente"
+
+#. module: myndaris_data_update
+#: model:ir.model,name:myndaris_data_update.model_res_company
+msgid "Companies"
+msgstr "Empresas"
+
+#. module: myndaris_data_update
+#: model:ir.model.fields,field_description:myndaris_data_update.field_myndaris_data_update__company_id
+#: model:ir.model.fields,field_description:myndaris_data_update.field_myndaris_data_update_campaign__company_id
+#: model:ir.model.fields,field_description:myndaris_data_update.field_myndaris_data_update_change__company_id
+#: model:ir.model.fields,field_description:myndaris_data_update.field_myndaris_data_update_send__company_id
+msgid "Company"
+msgstr "Empresa"
+
+#. module: myndaris_data_update
+#: model:ir.model,name:myndaris_data_update.model_res_config_settings
+msgid "Config Settings"
+msgstr "Ajustes de configuración"
+
+#. module: myndaris_data_update
+#: model:ir.model.fields,field_description:myndaris_data_update.field_myndaris_data_update_campaign__confirmed_count
+#: model:ir.model.fields.selection,name:myndaris_data_update.selection__myndaris_data_update__state__confirmed
+#: model_terms:ir.ui.view,arch_db:myndaris_data_update.data_update_view_search
+msgid "Confirmed"
+msgstr "Confirmado"
+
+#. module: myndaris_data_update
+#: model_terms:ir.ui.view,arch_db:myndaris_data_update.data_update_campaign_view_kanban
+msgid "Confirmed:"
+msgstr "Confirmados:"
+
+#. module: myndaris_data_update
+#: model:ir.model,name:myndaris_data_update.model_res_partner
+#: model:ir.model.fields,field_description:myndaris_data_update.field_myndaris_data_update__partner_id
+#: model:ir.model.fields,field_description:myndaris_data_update.field_myndaris_data_update_change__partner_id
+#: model:ir.model.fields,field_description:myndaris_data_update.field_myndaris_data_update_send_line__partner_id
+#: model_terms:ir.ui.view,arch_db:myndaris_data_update.data_update_campaign_view_search
+#: model_terms:ir.ui.view,arch_db:myndaris_data_update.data_update_change_view_search
+#: model_terms:ir.ui.view,arch_db:myndaris_data_update.data_update_view_form
+msgid "Contact"
+msgstr "Contacto"
+
+#. module: myndaris_data_update
+#: model_terms:ir.ui.view,arch_db:myndaris_data_update.res_config_settings_view_form
+msgid "Contact Data Update"
+msgstr "Actualización de datos"
+
+#. module: myndaris_data_update
+#: model:ir.actions.server,name:myndaris_data_update.ir_cron_data_update_ir_actions_server
+msgid "Contact Data Update: send, remind and clean up"
+msgstr "Actualización de datos: enviar, recordar y limpiar"
+
+#. module: myndaris_data_update
+#: model:ir.model.fields.selection,name:myndaris_data_update.selection__myndaris_data_update_change__kind__field
+msgid "Contact Detail"
+msgstr "Dato del contacto"
+
+#. module: myndaris_data_update
+#: model:ir.model.fields.selection,name:myndaris_data_update.selection__myndaris_data_update_change__kind__invoice
+msgid "Contact for Invoices"
+msgstr "Contacto para facturas"
+
+#. module: myndaris_data_update
+#: model:ir.model.fields,field_description:myndaris_data_update.field_res_company__myndaris_ask_invoice
+#: model:ir.model.fields,field_description:myndaris_data_update.field_res_config_settings__myndaris_ask_invoice
+msgid "Contact for Invoices on the Data Page"
+msgstr "Contacto para facturas en la página de datos"
+
+#. module: myndaris_data_update
+#: model:ir.model.fields,field_description:myndaris_data_update.field_res_partner__myndaris_order_contact
+#: model:ir.model.fields,field_description:myndaris_data_update.field_res_users__myndaris_order_contact
+#: model:ir.model.fields.selection,name:myndaris_data_update.selection__myndaris_data_update_change__kind__order
+msgid "Contact for Orders"
+msgstr "Contacto para pedidos"
+
+#. module: myndaris_data_update
+#: model:ir.model.fields,field_description:myndaris_data_update.field_res_company__myndaris_ask_order
+#: model:ir.model.fields,field_description:myndaris_data_update.field_res_config_settings__myndaris_ask_order
+msgid "Contact for Orders on the Data Page"
+msgstr "Contacto para pedidos en la página de datos"
+
+#. module: myndaris_data_update
+#: model_terms:ir.ui.view,arch_db:myndaris_data_update.res_config_settings_view_form
+msgid "Contact for invoices"
+msgstr "Contacto para facturas"
+
+#. module: myndaris_data_update
+#: model_terms:ir.ui.view,arch_db:myndaris_data_update.res_config_settings_view_form
+msgid "Contact for orders"
+msgstr "Contacto para pedidos"
+
+#. module: myndaris_data_update
+#: model:ir.model,name:myndaris_data_update.model_myndaris_data_update_send_line
+msgid "Contact to Ask"
+msgstr "Contacto al que preguntar"
+
+#. module: myndaris_data_update
+#: model:ir.model.fields,field_description:myndaris_data_update.field_myndaris_data_update_campaign__total_count
+#: model:ir.model.fields,field_description:myndaris_data_update.field_myndaris_data_update_send__line_ids
+msgid "Contacts"
+msgstr "Contactos"
+
+#. module: myndaris_data_update
+#: model:ir.actions.act_window,name:myndaris_data_update.action_data_contacts
+#: model:ir.ui.menu,name:myndaris_data_update.menu_data_contacts
+#: model_terms:ir.ui.view,arch_db:myndaris_data_update.res_partner_view_list_data
+msgid "Contacts to Check"
+msgstr "Contactos por comprobar"
+
+#. module: myndaris_data_update
+#: model_terms:ir.ui.view,arch_db:myndaris_data_update.data_update_campaign_view_kanban
+msgid "Contacts:"
+msgstr "Contactos:"
+
+#. module: myndaris_data_update
+#: model_terms:ir.ui.view,arch_db:myndaris_data_update.page_check
+msgid "Correct something"
+msgstr "Corregir algo"
+
+#. module: myndaris_data_update
+#: model_terms:ir.ui.view,arch_db:myndaris_data_update.page_form
+msgid "Correct your details"
+msgstr "Corrige tus datos"
+
+#. module: myndaris_data_update
+#. odoo-python
+#: code:addons/myndaris_data_update/models/data_update_page.py:0
+msgid "Country"
+msgstr "País"
+
+#. module: myndaris_data_update
+#: model:ir.model.fields,field_description:myndaris_data_update.field_myndaris_data_update__create_uid
+#: model:ir.model.fields,field_description:myndaris_data_update.field_myndaris_data_update_campaign__create_uid
+#: model:ir.model.fields,field_description:myndaris_data_update.field_myndaris_data_update_change__create_uid
+#: model:ir.model.fields,field_description:myndaris_data_update.field_myndaris_data_update_send__create_uid
+#: model:ir.model.fields,field_description:myndaris_data_update.field_myndaris_data_update_send_line__create_uid
+msgid "Created by"
+msgstr "Creado por"
+
+#. module: myndaris_data_update
+#: model:ir.model.fields,field_description:myndaris_data_update.field_myndaris_data_update__create_date
+#: model:ir.model.fields,field_description:myndaris_data_update.field_myndaris_data_update_campaign__create_date
+#: model:ir.model.fields,field_description:myndaris_data_update.field_myndaris_data_update_change__create_date
+#: model:ir.model.fields,field_description:myndaris_data_update.field_myndaris_data_update_send__create_date
+#: model:ir.model.fields,field_description:myndaris_data_update.field_myndaris_data_update_send_line__create_date
+msgid "Created on"
+msgstr "Creado el"
+
+#. module: myndaris_data_update
+#: model_terms:ir.ui.view,arch_db:myndaris_data_update.res_config_settings_view_form
+msgid "Credit"
+msgstr "Crédito"
+
+#. module: myndaris_data_update
+#: model:ir.model.fields,field_description:myndaris_data_update.field_myndaris_data_update_change__new_text
+msgid "Customer's Answer"
+msgstr "Respuesta del cliente"
+
+#. module: myndaris_data_update
+#: model:ir.model.fields,field_description:myndaris_data_update.field_myndaris_data_update__comment
+msgid "Customer's Comment"
+msgstr "Comentario del cliente"
+
+#. module: myndaris_data_update
+#: model:ir.model,name:myndaris_data_update.model_myndaris_data_update_change
+msgid "Data Change"
+msgstr "Cambio de datos"
+
+#. module: myndaris_data_update
+#: model:ir.model,name:myndaris_data_update.model_myndaris_data_update
+#: model:ir.model.fields,field_description:myndaris_data_update.field_myndaris_data_update_change__update_id
+#: model_terms:ir.ui.view,arch_db:myndaris_data_update.data_update_view_form
+msgid "Data Check"
+msgstr "Comprobación de datos"
+
+#. module: myndaris_data_update
+#: model:ir.model,name:myndaris_data_update.model_myndaris_data_update_campaign
+msgid "Data Check Campaign"
+msgstr "Campaña de comprobación de datos"
+
+#. module: myndaris_data_update
+#: model:ir.actions.act_window,name:myndaris_data_update.action_data_update_campaign
+msgid "Data Check Campaigns"
+msgstr "Campañas de comprobación de datos"
+
+#. module: myndaris_data_update
+#: model:ir.model.fields,field_description:myndaris_data_update.field_res_partner__myndaris_data_status
+#: model:ir.model.fields,field_description:myndaris_data_update.field_res_users__myndaris_data_status
+msgid "Data Check Status"
+msgstr "Estado de los datos"
+
+#. module: myndaris_data_update
+#: model:mail.template,name:myndaris_data_update.mail_template_ask
+msgid "Data Check: First Email"
+msgstr "Comprobación de datos: primer correo"
+
+#. module: myndaris_data_update
+#: model:mail.template,name:myndaris_data_update.mail_template_reminder
+msgid "Data Check: Reminder"
+msgstr "Comprobación de datos: recordatorio"
+
+#. module: myndaris_data_update
+#: model:ir.actions.act_window,name:myndaris_data_update.action_data_update
+#: model:ir.model.fields,field_description:myndaris_data_update.field_myndaris_data_update_campaign__update_ids
+#: model:ir.model.fields,field_description:myndaris_data_update.field_res_partner__myndaris_data_update_ids
+#: model:ir.model.fields,field_description:myndaris_data_update.field_res_users__myndaris_data_update_ids
+#: model:ir.ui.menu,name:myndaris_data_update.menu_data_update
+msgid "Data Checks"
+msgstr "Comprobación de datos"
+
+#. module: myndaris_data_update
+#: model:ir.model.fields,field_description:myndaris_data_update.field_res_partner__myndaris_data_checked_on
+#: model:ir.model.fields,field_description:myndaris_data_update.field_res_users__myndaris_data_checked_on
+msgid "Data Last Checked"
+msgstr "Datos comprobados el"
+
+#. module: myndaris_data_update
+#: model_terms:ir.ui.view,arch_db:myndaris_data_update.view_res_partner_filter
+msgid "Data Never Checked"
+msgstr "Datos nunca comprobados"
+
+#. module: myndaris_data_update
+#: model_terms:ir.ui.view,arch_db:myndaris_data_update.view_res_partner_filter
+msgid "Data Not Checked for Two Years"
+msgstr "Datos sin comprobar en dos años"
+
+#. module: myndaris_data_update
+#. odoo-python
+#: code:addons/myndaris_data_update/wizard/data_update_send.py:0
+msgid "Data check %s"
+msgstr "Comprobación de datos %s"
+
+#. module: myndaris_data_update
+#. odoo-python
+#: code:addons/myndaris_data_update/models/data_update.py:0
+msgid "Data check answered by %(name)s (%(email)s) on %(date)s."
+msgstr "Datos comprobados por %(name)s (%(email)s) el %(date)s."
+
+#. module: myndaris_data_update
+#: model:ir.model.fields,field_description:myndaris_data_update.field_res_company__myndaris_reminder_days
+#: model:ir.model.fields,field_description:myndaris_data_update.field_res_config_settings__myndaris_reminder_days
+msgid "Days before Each Reminder"
+msgstr "Días antes de cada recordatorio"
+
+#. module: myndaris_data_update
+#: model:ir.model.fields,field_description:myndaris_data_update.field_myndaris_data_update_send__valid_days
+#: model:ir.model.fields,field_description:myndaris_data_update.field_res_company__myndaris_link_days
+#: model:ir.model.fields,field_description:myndaris_data_update.field_res_config_settings__myndaris_link_days
+msgid "Days to Answer"
+msgstr "Días para responder"
+
+#. module: myndaris_data_update
+#: model:ir.model.fields.selection,name:myndaris_data_update.selection__myndaris_data_update_change__kind__delivery
+msgid "Delivery Address"
+msgstr "Dirección de entrega"
+
+#. module: myndaris_data_update
+#: model:ir.model.fields,field_description:myndaris_data_update.field_res_company__myndaris_ask_delivery
+#: model:ir.model.fields,field_description:myndaris_data_update.field_res_config_settings__myndaris_ask_delivery
+msgid "Delivery Addresses on the Data Page"
+msgstr "Direcciones de entrega en la página de datos"
+
+#. module: myndaris_data_update
+#: model_terms:ir.ui.view,arch_db:myndaris_data_update.page_check
+#: model_terms:ir.ui.view,arch_db:myndaris_data_update.page_form
+msgid "Delivery address"
+msgstr "Dirección de entrega"
+
+#. module: myndaris_data_update
+#: model_terms:ir.ui.view,arch_db:myndaris_data_update.page_form
+#: model_terms:ir.ui.view,arch_db:myndaris_data_update.res_config_settings_view_form
+msgid "Delivery addresses"
+msgstr "Direcciones de entrega"
+
+#. module: myndaris_data_update
+#: model_terms:ir.ui.view,arch_db:myndaris_data_update.res_config_settings_view_form
+msgid "Details of the customer"
+msgstr "Datos del cliente"
+
+#. module: myndaris_data_update
+#: model_terms:ir.ui.view,arch_db:myndaris_data_update.data_update_send_view_form
+msgid "Discard"
+msgstr "Descartar"
+
+#. module: myndaris_data_update
+#: model:ir.model.fields,field_description:myndaris_data_update.field_mail_mail__display_name
+#: model:ir.model.fields,field_description:myndaris_data_update.field_myndaris_data_update__display_name
+#: model:ir.model.fields,field_description:myndaris_data_update.field_myndaris_data_update_campaign__display_name
+#: model:ir.model.fields,field_description:myndaris_data_update.field_myndaris_data_update_change__display_name
+#: model:ir.model.fields,field_description:myndaris_data_update.field_myndaris_data_update_send__display_name
+#: model:ir.model.fields,field_description:myndaris_data_update.field_myndaris_data_update_send_line__display_name
+#: model:ir.model.fields,field_description:myndaris_data_update.field_res_company__display_name
+#: model:ir.model.fields,field_description:myndaris_data_update.field_res_config_settings__display_name
+#: model:ir.model.fields,field_description:myndaris_data_update.field_res_partner__display_name
+msgid "Display Name"
+msgstr "Nombre mostrado"
+
+#. module: myndaris_data_update
+#: model:ir.model.fields.selection,name:myndaris_data_update.selection__res_company__myndaris_ask_address__hide
+#: model:ir.model.fields.selection,name:myndaris_data_update.selection__res_company__myndaris_ask_delivery__hide
+#: model:ir.model.fields.selection,name:myndaris_data_update.selection__res_company__myndaris_ask_email__hide
+#: model:ir.model.fields.selection,name:myndaris_data_update.selection__res_company__myndaris_ask_invoice__hide
+#: model:ir.model.fields.selection,name:myndaris_data_update.selection__res_company__myndaris_ask_lang__hide
+#: model:ir.model.fields.selection,name:myndaris_data_update.selection__res_company__myndaris_ask_order__hide
+#: model:ir.model.fields.selection,name:myndaris_data_update.selection__res_company__myndaris_ask_phone__hide
+#: model:ir.model.fields.selection,name:myndaris_data_update.selection__res_company__myndaris_ask_vat__hide
+#: model:ir.model.fields.selection,name:myndaris_data_update.selection__res_company__myndaris_ask_website__hide
+msgid "Do not show"
+msgstr "No mostrarlo"
+
+#. module: myndaris_data_update
+#: model_terms:ir.ui.view,arch_db:myndaris_data_update.data_update_view_form
+msgid "Do you want to reject all the changes? The contact will stay as it is."
+msgstr "¿Quieres rechazar todos los cambios? El contacto se queda como está."
+
+#. module: myndaris_data_update
+#: model_terms:ir.ui.view,arch_db:myndaris_data_update.data_update_change_view_list
+msgid ""
+"Do you want to reject the chosen changes? The contacts will stay as they "
+"are."
+msgstr "¿Quieres rechazar los cambios elegidos? Los contactos se quedan como están."
+
+#. module: myndaris_data_update
+#: model_terms:ir.ui.view,arch_db:myndaris_data_update.data_update_view_list
+msgid ""
+"Do you want to send a reminder to the chosen contacts that have not "
+"answered?"
+msgstr "¿Quieres enviar un recordatorio a los contactos elegidos que no han respondido?"
+
+#. module: myndaris_data_update
+#: model_terms:ir.ui.view,arch_db:myndaris_data_update.data_update_campaign_view_form
+msgid "Do you want to send a reminder to the contacts that have not answered?"
+msgstr "¿Quieres enviar un recordatorio a los contactos que no han respondido?"
+
+#. module: myndaris_data_update
+#: model_terms:ir.ui.view,arch_db:myndaris_data_update.data_update_change_view_list
+msgid "Do you want to write the chosen changes in the contacts?"
+msgstr "¿Quieres escribir los cambios elegidos en los contactos?"
+
+#. module: myndaris_data_update
+#: model_terms:ir.ui.view,arch_db:myndaris_data_update.data_update_send_view_form
+msgid ""
+"Each contact receives an email in their language with a private link, valid "
+"for"
+msgstr "Cada contacto recibe un correo en su idioma con un enlace privado, válido durante"
+
+#. module: myndaris_data_update
+#: model_terms:ir.ui.view,arch_db:myndaris_data_update.res_config_settings_view_form
+msgid "Edit the email"
+msgstr "Editar el correo"
+
+#. module: myndaris_data_update
+#: model_terms:ir.ui.view,arch_db:myndaris_data_update.res_config_settings_view_form
+msgid "Edit the reminder"
+msgstr "Editar el recordatorio"
+
+#. module: myndaris_data_update
+#. odoo-python
+#: code:addons/myndaris_data_update/models/data_update_change.py:0
+#: code:addons/myndaris_data_update/models/data_update_page.py:0
+#: code:addons/myndaris_data_update/models/res_config_settings.py:0
+#: model:ir.model.fields,field_description:myndaris_data_update.field_myndaris_data_update__email
+#: model:ir.model.fields,field_description:myndaris_data_update.field_myndaris_data_update_send_line__email
+#: model_terms:ir.ui.view,arch_db:myndaris_data_update.res_config_settings_view_form
+msgid "Email"
+msgstr "Correo electrónico"
+
+#. module: myndaris_data_update
+#: model:ir.model.fields,field_description:myndaris_data_update.field_res_company__myndaris_ask_email
+#: model:ir.model.fields,field_description:myndaris_data_update.field_res_config_settings__myndaris_ask_email
+msgid "Email on the Data Page"
+msgstr "Correo en la página de datos"
+
+#. module: myndaris_data_update
+#: model_terms:ir.ui.view,arch_db:myndaris_data_update.res_config_settings_view_form
+msgid "Emails"
+msgstr "Correos"
+
+#. module: myndaris_data_update
+#. odoo-python
+#: code:addons/myndaris_data_update/models/data_update.py:0
+msgid "Emails on their way again: %s"
+msgstr "Correos en camino otra vez: %s"
+
+#. module: myndaris_data_update
+#: model:ir.model.fields,field_description:myndaris_data_update.field_myndaris_data_update_send__selected_count
+msgid "Emails to Send"
+msgstr "Correos que se envían"
+
+#. module: myndaris_data_update
+#: model_terms:ir.ui.view,arch_db:myndaris_data_update.data_update_send_view_form
+msgid "Emails to send:"
+msgstr "Correos que se envían:"
+
+#. module: myndaris_data_update
+#: model_terms:ir.ui.view,arch_db:myndaris_data_update.page_check
+msgid "Everything is correct"
+msgstr "Todo es correcto"
+
+#. module: myndaris_data_update
+#: model:ir.model.fields,field_description:myndaris_data_update.field_myndaris_data_update__mail_attempts
+msgid "Failed Attempts"
+msgstr "Intentos fallidos"
+
+#. module: myndaris_data_update
+#: model:ir.model.fields,field_description:myndaris_data_update.field_myndaris_data_update_change__field_name
+msgid "Field Name"
+msgstr "Nombre del campo"
+
+#. module: myndaris_data_update
+#: model:ir.model.fields,help:myndaris_data_update.field_res_company__myndaris_data_keep_months
+#: model:ir.model.fields,help:myndaris_data_update.field_res_config_settings__myndaris_data_keep_months
+msgid ""
+"Finished data checks older than this are deleted. 0 keeps them forever."
+msgstr "Las comprobaciones terminadas hace más tiempo se borran. Con 0 no se borran nunca."
+
+#. module: myndaris_data_update
+#. odoo-python
+#: code:addons/myndaris_data_update/models/data_update_page.py:0
+msgid "Floor, unit, building (optional)"
+msgstr "Piso, puerta, edificio (opcional)"
+
+#. module: myndaris_data_update
+#: model:ir.model.fields,field_description:myndaris_data_update.field_myndaris_data_update__message_follower_ids
+msgid "Followers"
+msgstr "Seguidores"
+
+#. module: myndaris_data_update
+#: model:ir.model.fields,field_description:myndaris_data_update.field_myndaris_data_update__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "Seguidores (contactos)"
+
+#. module: myndaris_data_update
+#: model:ir.model.fields,help:myndaris_data_update.field_myndaris_data_update__activity_type_icon
+msgid "Font awesome icon e.g. fa-tasks"
+msgstr "Icono de Font Awesome, p. ej. fa-tasks"
+
+#. module: myndaris_data_update
+#: model:ir.model.fields,field_description:myndaris_data_update.field_myndaris_data_update__has_message
+msgid "Has Message"
+msgstr "Tiene un mensaje"
+
+#. module: myndaris_data_update
+#: model_terms:ir.ui.view,arch_db:myndaris_data_update.res_partner_view_list_data
+msgid ""
+"Have you checked the details of the chosen contacts by phone or in another "
+"way?"
+msgstr "¿Has comprobado los datos de los contactos elegidos por teléfono o de otra forma?"
+
+#. module: myndaris_data_update
+#: model_terms:ir.ui.view,arch_db:myndaris_data_update.res_config_settings_view_form
+msgid "How long to keep them"
+msgstr "Cuánto tiempo se guardan"
+
+#. module: myndaris_data_update
+#: model:ir.model.fields,field_description:myndaris_data_update.field_mail_mail__id
+#: model:ir.model.fields,field_description:myndaris_data_update.field_myndaris_data_update__id
+#: model:ir.model.fields,field_description:myndaris_data_update.field_myndaris_data_update_campaign__id
+#: model:ir.model.fields,field_description:myndaris_data_update.field_myndaris_data_update_change__id
+#: model:ir.model.fields,field_description:myndaris_data_update.field_myndaris_data_update_send__id
+#: model:ir.model.fields,field_description:myndaris_data_update.field_myndaris_data_update_send_line__id
+#: model:ir.model.fields,field_description:myndaris_data_update.field_res_company__id
+#: model:ir.model.fields,field_description:myndaris_data_update.field_res_config_settings__id
+#: model:ir.model.fields,field_description:myndaris_data_update.field_res_partner__id
+msgid "ID"
+msgstr "ID"
+
+#. module: myndaris_data_update
+#: model:ir.model.fields,field_description:myndaris_data_update.field_myndaris_data_update__activity_exception_icon
+msgid "Icon"
+msgstr "Icono"
+
+#. module: myndaris_data_update
+#: model:ir.model.fields,help:myndaris_data_update.field_myndaris_data_update__activity_exception_icon
+msgid "Icon to indicate an exception activity."
+msgstr "Icono que indica una actividad de excepción."
+
+#. module: myndaris_data_update
+#: model:ir.model.fields,help:myndaris_data_update.field_myndaris_data_update__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr "Si está marcado, hay mensajes nuevos que requieren tu atención."
+
+#. module: myndaris_data_update
+#: model:ir.model.fields,help:myndaris_data_update.field_myndaris_data_update__message_has_error
+#: model:ir.model.fields,help:myndaris_data_update.field_myndaris_data_update__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr "Si está marcado, algunos mensajes tienen un error de envío."
+
+#. module: myndaris_data_update
+#: model_terms:ir.ui.view,arch_db:myndaris_data_update.page_check
+msgid "If something is wrong or missing, you can correct it in a minute."
+msgstr "Si algo está mal o falta, puedes corregirlo en un minuto."
+
+#. module: myndaris_data_update
+#: model_terms:ir.ui.view,arch_db:myndaris_data_update.page_closed
+msgid "If you have not answered yet, press the button of the email again."
+msgstr "Si todavía no has respondido, pulsa otra vez el botón del correo."
+
+#. module: myndaris_data_update
+#: model_terms:ir.ui.view,arch_db:myndaris_data_update.page_closed
+msgid ""
+"If you want to tell us that your details have changed, reply to the email "
+"that you received or contact us in the usual way."
+msgstr "Si quieres decirnos que tus datos han cambiado, responde al correo que recibiste o ponte en contacto con nosotros como siempre."
+
+#. module: myndaris_data_update
+#. odoo-python
+#: code:addons/myndaris_data_update/models/data_update_page.py:0
+msgid "Invoices"
+msgstr "Facturas"
+
+#. module: myndaris_data_update
+#: model:ir.model.fields,field_description:myndaris_data_update.field_myndaris_data_update_send__is_automatic
+msgid "Is Automatic"
+msgstr "Es automático"
+
+#. module: myndaris_data_update
+#: model:ir.model.fields,field_description:myndaris_data_update.field_myndaris_data_update_send_line__is_blocked
+msgid "Is Blocked"
+msgstr "Está bloqueado"
+
+#. module: myndaris_data_update
+#: model:ir.model.fields,field_description:myndaris_data_update.field_myndaris_data_update__message_is_follower
+msgid "Is Follower"
+msgstr "Es seguidor"
+
+#. module: myndaris_data_update
+#: model:ir.model.fields,field_description:myndaris_data_update.field_myndaris_data_update__is_waiting
+msgid "Is Waiting"
+msgstr "Está esperando"
+
+#. module: myndaris_data_update
+#. odoo-python
+#: code:addons/myndaris_data_update/models/data_update_change.py:0
+msgid "It has been changed in Odoo in the meantime."
+msgstr "Mientras tanto ha cambiado en Odoo."
+
+#. module: myndaris_data_update
+#. odoo-python
+#: code:addons/myndaris_data_update/models/data_update_change.py:0
+msgid "It has been deleted or archived after the answer."
+msgstr "Se ha borrado o archivado después de la respuesta."
+
+#. module: myndaris_data_update
+#: model_terms:ir.ui.view,arch_db:myndaris_data_update.page_closed
+msgid ""
+"It has expired, somebody has already used it or the address is not complete."
+msgstr "Ha caducado, alguien ya lo ha usado o la dirección no está completa."
+
+#. module: myndaris_data_update
+#. odoo-python
+#: code:addons/myndaris_data_update/wizard/data_update_send.py:0
+msgid "It has no email address."
+msgstr "No tiene correo electrónico."
+
+#. module: myndaris_data_update
+#. odoo-python
+#: code:addons/myndaris_data_update/wizard/data_update_send.py:0
+msgid "It is your own company or a user of your team."
+msgstr "Es tu propia empresa o un usuario de tu equipo."
+
+#. module: myndaris_data_update
+#. odoo-python
+#: code:addons/myndaris_data_update/models/data_update_change.py:0
+msgid "It will be archived, not deleted."
+msgstr "Se archivará, no se borrará."
+
+#. module: myndaris_data_update
+#: model_terms:ir.ui.view,arch_db:myndaris_data_update.data_update_view_form
+msgid "Keep It"
+msgstr "Dejarlo"
+
+#. module: myndaris_data_update
+#: model_terms:ir.ui.view,arch_db:myndaris_data_update.data_update_campaign_view_form
+msgid "Keep Them"
+msgstr "Dejarlos"
+
+#. module: myndaris_data_update
+#. odoo-python
+#: code:addons/myndaris_data_update/models/data_update_change.py:0
+#: code:addons/myndaris_data_update/models/data_update_page.py:0
+#: model:ir.model.fields,field_description:myndaris_data_update.field_myndaris_data_update__lang
+#: model_terms:ir.ui.view,arch_db:myndaris_data_update.res_config_settings_view_form
+msgid "Language"
+msgstr "Idioma"
+
+#. module: myndaris_data_update
+#: model:ir.model.fields,field_description:myndaris_data_update.field_res_company__myndaris_ask_lang
+#: model:ir.model.fields,field_description:myndaris_data_update.field_res_config_settings__myndaris_ask_lang
+msgid "Language on the Data Page"
+msgstr "Idioma en la página de datos"
+
+#. module: myndaris_data_update
+#. odoo-python
+#: code:addons/myndaris_data_update/models/data_update_page.py:0
+msgid "Language we write to you in"
+msgstr "Idioma en que te escribimos"
+
+#. module: myndaris_data_update
+#: model:ir.model.fields,field_description:myndaris_data_update.field_myndaris_data_update__date_last_mail
+msgid "Last Email"
+msgstr "Último correo"
+
+#. module: myndaris_data_update
+#: model:ir.model.fields,field_description:myndaris_data_update.field_myndaris_data_update__write_uid
+#: model:ir.model.fields,field_description:myndaris_data_update.field_myndaris_data_update_campaign__write_uid
+#: model:ir.model.fields,field_description:myndaris_data_update.field_myndaris_data_update_change__write_uid
+#: model:ir.model.fields,field_description:myndaris_data_update.field_myndaris_data_update_send__write_uid
+#: model:ir.model.fields,field_description:myndaris_data_update.field_myndaris_data_update_send_line__write_uid
+msgid "Last Updated by"
+msgstr "Última actualización por"
+
+#. module: myndaris_data_update
+#: model:ir.model.fields,field_description:myndaris_data_update.field_myndaris_data_update__write_date
+#: model:ir.model.fields,field_description:myndaris_data_update.field_myndaris_data_update_campaign__write_date
+#: model:ir.model.fields,field_description:myndaris_data_update.field_myndaris_data_update_change__write_date
+#: model:ir.model.fields,field_description:myndaris_data_update.field_myndaris_data_update_send__write_date
+#: model:ir.model.fields,field_description:myndaris_data_update.field_myndaris_data_update_send_line__write_date
+msgid "Last Updated on"
+msgstr "Última actualización el"
+
+#. module: myndaris_data_update
+#: model:ir.model.fields,help:myndaris_data_update.field_res_partner__myndaris_data_checked_on
+#: model:ir.model.fields,help:myndaris_data_update.field_res_users__myndaris_data_checked_on
+msgid ""
+"Last time that the customer, or somebody of your team, said that the contact"
+" details are correct."
+msgstr "La última vez que el cliente, o alguien de tu equipo, dijo que los datos del contacto son correctos."
+
+#. module: myndaris_data_update
+#. odoo-python
+#: code:addons/myndaris_data_update/models/res_company.py:0
+msgid "Leave between %s and 60 days before each reminder."
+msgstr "Deja entre %s y 60 días antes de cada recordatorio."
+
+#. module: myndaris_data_update
+#: model_terms:ir.ui.view,arch_db:myndaris_data_update.page_form
+msgid "Leave it empty if nobody in particular does."
+msgstr "Déjalo vacío si no es nadie en particular."
+
+#. module: myndaris_data_update
+#: model:ir.model.fields,field_description:myndaris_data_update.field_myndaris_data_update_send__left_count
+msgid "Left Out"
+msgstr "No se envían"
+
+#. module: myndaris_data_update
+#: model_terms:ir.ui.view,arch_db:myndaris_data_update.data_update_send_view_form
+msgid "Left out:"
+msgstr "No se envían:"
+
+#. module: myndaris_data_update
+#: model:ir.model.fields,field_description:myndaris_data_update.field_myndaris_data_update_send__line_count
+msgid "Line Count"
+msgstr "Número de líneas"
+
+#. module: myndaris_data_update
+#: model:ir.model.fields,field_description:myndaris_data_update.field_myndaris_data_update__date_expiry
+msgid "Link Valid Until"
+msgstr "Enlace válido hasta"
+
+#. module: myndaris_data_update
+#. odoo-python
+#: code:addons/myndaris_data_update/models/data_update_campaign.py:0
+msgid "Links cancelled: %s"
+msgstr "Enlaces anulados: %s"
+
+#. module: myndaris_data_update
+#: model:ir.model.fields,field_description:myndaris_data_update.field_myndaris_data_update__mail_id
+msgid "Mail"
+msgstr "Correo"
+
+#. module: myndaris_data_update
+#: model_terms:ir.ui.view,arch_db:myndaris_data_update.res_partner_view_list_data
+msgid "Mark as Checked"
+msgstr "Marcar como comprobados"
+
+#. module: myndaris_data_update
+#: model_terms:ir.ui.view,arch_db:myndaris_data_update.data_update_view_form
+msgid "Mark as Reviewed"
+msgstr "Marcar como revisado"
+
+#. module: myndaris_data_update
+#: model:ir.actions.server,name:myndaris_data_update.action_partner_mark_checked
+msgid "Mark data as checked"
+msgstr "Marcar los datos como comprobados"
+
+#. module: myndaris_data_update
+#: model:ir.model.fields,field_description:myndaris_data_update.field_myndaris_data_update__message_has_error
+msgid "Message Delivery error"
+msgstr "Error de envío del mensaje"
+
+#. module: myndaris_data_update
+#: model:ir.model.fields,field_description:myndaris_data_update.field_res_company__myndaris_data_message
+#: model:ir.model.fields,field_description:myndaris_data_update.field_res_config_settings__myndaris_data_message
+msgid "Message on the Data Page"
+msgstr "Mensaje en la página de datos"
+
+#. module: myndaris_data_update
+#: model:ir.model.fields,field_description:myndaris_data_update.field_myndaris_data_update__message_ids
+msgid "Messages"
+msgstr "Mensajes"
+
+#. module: myndaris_data_update
+#: model:ir.model.fields,field_description:myndaris_data_update.field_res_company__myndaris_data_keep_months
+#: model:ir.model.fields,field_description:myndaris_data_update.field_res_config_settings__myndaris_data_keep_months
+msgid "Months to Keep the Data Checks"
+msgstr "Meses que se guardan las comprobaciones de datos"
+
+#. module: myndaris_data_update
+#: model:ir.model.fields,field_description:myndaris_data_update.field_myndaris_data_update__my_activity_date_deadline
+msgid "My Activity Deadline"
+msgstr "Fecha límite de mi actividad"
+
+#. module: myndaris_data_update
+#: model_terms:ir.ui.view,arch_db:myndaris_data_update.data_update_campaign_view_search
+msgid "My Campaigns"
+msgstr "Mis campañas"
+
+#. module: myndaris_data_update
+#: model_terms:ir.ui.view,arch_db:myndaris_data_update.data_update_change_view_search
+msgid "My Contacts to Review"
+msgstr "Mis contactos por revisar"
+
+#. module: myndaris_data_update
+#: model_terms:ir.ui.view,arch_db:myndaris_data_update.data_update_view_search
+msgid "My Data Checks"
+msgstr "Mis comprobaciones"
+
+#. module: myndaris_data_update
+#. odoo-python
+#: code:addons/myndaris_data_update/models/data_update_change.py:0
+#: code:addons/myndaris_data_update/models/data_update_page.py:0
+#: model:ir.model.fields,field_description:myndaris_data_update.field_myndaris_data_update_campaign__name
+#: model_terms:ir.ui.view,arch_db:myndaris_data_update.res_config_settings_view_form
+#: model_terms:ir.ui.view,arch_db:myndaris_data_update.res_partner_view_list_data
+msgid "Name"
+msgstr "Nombre"
+
+#. module: myndaris_data_update
+#. odoo-python
+#: code:addons/myndaris_data_update/models/data_update_page.py:0
+msgid "Name of the place or person"
+msgstr "Nombre del lugar o de la persona"
+
+#. module: myndaris_data_update
+#: model:ir.model.fields,field_description:myndaris_data_update.field_res_company__myndaris_ask_name
+#: model:ir.model.fields,field_description:myndaris_data_update.field_res_config_settings__myndaris_ask_name
+msgid "Name on the Data Page"
+msgstr "Nombre en la página de datos"
+
+#. module: myndaris_data_update
+#: model:ir.model.fields,help:myndaris_data_update.field_myndaris_data_update_send__campaign_name
+msgid "Name to follow these contacts together."
+msgstr "Nombre para seguir juntos a estos contactos."
+
+#. module: myndaris_data_update
+#: model:ir.model.fields,field_description:myndaris_data_update.field_myndaris_data_update_change__needs_care
+msgid "Needs Care"
+msgstr "Requiere atención"
+
+#. module: myndaris_data_update
+#. odoo-python
+#: code:addons/myndaris_data_update/models/res_partner.py:0
+msgid "Never"
+msgstr "Nunca"
+
+#. module: myndaris_data_update
+#: model:ir.model.fields.selection,name:myndaris_data_update.selection__myndaris_data_update_change__operation__create
+msgid "New"
+msgstr "Nuevo"
+
+#. module: myndaris_data_update
+#: model:ir.model.fields,field_description:myndaris_data_update.field_myndaris_data_update_change__new_values
+msgid "New Values"
+msgstr "Valores nuevos"
+
+#. module: myndaris_data_update
+#. odoo-python
+#: code:addons/myndaris_data_update/models/data_update_change.py:0
+msgid ""
+"New email address. If you have any doubt, call the phone number that you "
+"already had, not a new one."
+msgstr "Correo nuevo. Si tienes alguna duda, llama al teléfono que ya tenías, no a uno nuevo."
+
+#. module: myndaris_data_update
+#: model:ir.model.fields,field_description:myndaris_data_update.field_myndaris_data_update__activity_date_deadline
+msgid "Next Activity Deadline"
+msgstr "Fecha límite de la siguiente actividad"
+
+#. module: myndaris_data_update
+#: model:ir.model.fields,field_description:myndaris_data_update.field_myndaris_data_update__activity_summary
+msgid "Next Activity Summary"
+msgstr "Resumen de la siguiente actividad"
+
+#. module: myndaris_data_update
+#: model:ir.model.fields,field_description:myndaris_data_update.field_myndaris_data_update__activity_type_id
+msgid "Next Activity Type"
+msgstr "Tipo de la siguiente actividad"
+
+#. module: myndaris_data_update
+#: model:ir.model.fields.selection,name:myndaris_data_update.selection__myndaris_data_update_change__operation__remove
+msgid "No Longer Used"
+msgstr "Ya no se usa"
+
+#. module: myndaris_data_update
+#: model:ir.model.fields.selection,name:myndaris_data_update.selection__res_company__myndaris_reminders__0
+msgid "No reminders"
+msgstr "Sin recordatorios"
+
+#. module: myndaris_data_update
+#: model_terms:ir.ui.view,arch_db:myndaris_data_update.page_check
+msgid "Nobody in particular"
+msgstr "Nadie en particular"
+
+#. module: myndaris_data_update
+#. odoo-python
+#: code:addons/myndaris_data_update/wizard/data_update_send.py:0
+msgid "Nobody is going to receive the email. Choose at least one contact."
+msgstr "Nadie va a recibir el correo. Elige al menos un contacto."
+
+#. module: myndaris_data_update
+#: model_terms:ir.ui.view,arch_db:myndaris_data_update.data_update_send_view_form
+msgid "Nobody is going to receive the email. Look at the notices of the list."
+msgstr "Nadie va a recibir el correo. Mira los avisos de la lista."
+
+#. module: myndaris_data_update
+#: model:ir.model.fields,field_description:myndaris_data_update.field_myndaris_data_update_campaign__unanswered_count
+#: model:ir.model.fields.selection,name:myndaris_data_update.selection__myndaris_data_update__state__expired
+#: model_terms:ir.ui.view,arch_db:myndaris_data_update.data_update_view_search
+msgid "Not Answered"
+msgstr "Sin respuesta"
+
+#. module: myndaris_data_update
+#: model:ir.model.fields,field_description:myndaris_data_update.field_myndaris_data_update_campaign__failed_count
+#: model:ir.model.fields.selection,name:myndaris_data_update.selection__myndaris_data_update__state__failed
+#: model_terms:ir.ui.view,arch_db:myndaris_data_update.data_update_view_search
+msgid "Not Sent"
+msgstr "No enviado"
+
+#. module: myndaris_data_update
+#: model_terms:ir.ui.view,arch_db:myndaris_data_update.data_update_campaign_view_kanban
+msgid "Not answered:"
+msgstr "Sin respuesta:"
+
+#. module: myndaris_data_update
+#: model:ir.model.fields,field_description:myndaris_data_update.field_myndaris_data_update_send_line__note
+msgid "Notice"
+msgstr "Aviso"
+
+#. module: myndaris_data_update
+#: model:ir.model.fields,field_description:myndaris_data_update.field_myndaris_data_update_change__old_text
+msgid "Now in Odoo"
+msgstr "Ahora en Odoo"
+
+#. module: myndaris_data_update
+#: model:ir.model.fields,field_description:myndaris_data_update.field_myndaris_data_update__message_needaction_counter
+msgid "Number of Actions"
+msgstr "Número de acciones"
+
+#. module: myndaris_data_update
+#: model:ir.model.fields,field_description:myndaris_data_update.field_myndaris_data_update__change_count
+msgid "Number of Changes"
+msgstr "Número de cambios"
+
+#. module: myndaris_data_update
+#: model:ir.model.fields,field_description:myndaris_data_update.field_myndaris_data_update__message_has_error_counter
+msgid "Number of errors"
+msgstr "Número de errores"
+
+#. module: myndaris_data_update
+#: model:ir.model.fields,help:myndaris_data_update.field_myndaris_data_update__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr "Número de mensajes que requieren una acción"
+
+#. module: myndaris_data_update
+#: model:ir.model.fields,help:myndaris_data_update.field_myndaris_data_update__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "Número de mensajes con error de envío"
+
+#. module: myndaris_data_update
+#: model:ir.model.fields,field_description:myndaris_data_update.field_myndaris_data_update_change__old_values
+msgid "Old Values"
+msgstr "Valores anteriores"
+
+#. module: myndaris_data_update
+#: model:ir.model.fields.selection,name:myndaris_data_update.selection__res_company__myndaris_reminders__1
+msgid "One reminder"
+msgstr "Un recordatorio"
+
+#. module: myndaris_data_update
+#: model_terms:ir.ui.view,arch_db:myndaris_data_update.res_config_settings_view_form
+msgid "Only for those who have not answered."
+msgstr "Solo para quienes no han respondido."
+
+#. module: myndaris_data_update
+#: model:ir.model.fields.selection,name:myndaris_data_update.selection__res_company__myndaris_ask_address__show
+#: model:ir.model.fields.selection,name:myndaris_data_update.selection__res_company__myndaris_ask_delivery__show
+#: model:ir.model.fields.selection,name:myndaris_data_update.selection__res_company__myndaris_ask_email__show
+#: model:ir.model.fields.selection,name:myndaris_data_update.selection__res_company__myndaris_ask_invoice__show
+#: model:ir.model.fields.selection,name:myndaris_data_update.selection__res_company__myndaris_ask_lang__show
+#: model:ir.model.fields.selection,name:myndaris_data_update.selection__res_company__myndaris_ask_name__show
+#: model:ir.model.fields.selection,name:myndaris_data_update.selection__res_company__myndaris_ask_order__show
+#: model:ir.model.fields.selection,name:myndaris_data_update.selection__res_company__myndaris_ask_phone__show
+#: model:ir.model.fields.selection,name:myndaris_data_update.selection__res_company__myndaris_ask_vat__show
+#: model:ir.model.fields.selection,name:myndaris_data_update.selection__res_company__myndaris_ask_website__show
+msgid "Only show"
+msgstr "Solo mostrarlo"
+
+#. module: myndaris_data_update
+#. odoo-python
+#: code:addons/myndaris_data_update/models/data_update.py:0
+msgid "Only the person in charge of a data check can be changed by hand."
+msgstr "A mano solo se puede cambiar el responsable de una comprobación de datos."
+
+#. module: myndaris_data_update
+#: model:ir.model.fields,field_description:myndaris_data_update.field_myndaris_data_update_campaign__opened_count
+#: model:ir.model.fields.selection,name:myndaris_data_update.selection__myndaris_data_update__state__opened
+msgid "Opened"
+msgstr "Abierto"
+
+#. module: myndaris_data_update
+#: model:ir.model.fields,field_description:myndaris_data_update.field_myndaris_data_update__date_opened
+msgid "Opened On"
+msgstr "Abierto el"
+
+#. module: myndaris_data_update
+#: model:ir.model.fields,field_description:myndaris_data_update.field_myndaris_data_update_change__operation
+msgid "Operation"
+msgstr "Operación"
+
+#. module: myndaris_data_update
+#: model:ir.model.fields,help:myndaris_data_update.field_res_company__myndaris_data_message
+#: model:ir.model.fields,help:myndaris_data_update.field_res_config_settings__myndaris_data_message
+msgid ""
+"Optional text at the top of the page, for example why you need the details "
+"now."
+msgstr "Texto opcional al principio de la página, por ejemplo por qué necesitas los datos ahora."
+
+#. module: myndaris_data_update
+#: model_terms:ir.ui.view,arch_db:myndaris_data_update.res_config_settings_view_form
+msgid "Optional text at the top of the page."
+msgstr "Texto opcional al principio de la página."
+
+#. module: myndaris_data_update
+#. odoo-python
+#: code:addons/myndaris_data_update/models/data_update_change.py:0
+#: code:addons/myndaris_data_update/models/data_update_page.py:0
+msgid "Orders"
+msgstr "Pedidos"
+
+#. module: myndaris_data_update
+#: model:ir.model,name:myndaris_data_update.model_mail_mail
+msgid "Outgoing Mails"
+msgstr "Correos salientes"
+
+#. module: myndaris_data_update
+#. odoo-python
+#: code:addons/myndaris_data_update/models/data_update_change.py:0
+#: code:addons/myndaris_data_update/models/data_update_page.py:0
+#: model_terms:ir.ui.view,arch_db:myndaris_data_update.res_config_settings_view_form
+msgid "Phone"
+msgstr "Teléfono"
+
+#. module: myndaris_data_update
+#: model:ir.model.fields,field_description:myndaris_data_update.field_res_company__myndaris_ask_phone
+#: model:ir.model.fields,field_description:myndaris_data_update.field_res_config_settings__myndaris_ask_phone
+msgid "Phone on the Data Page"
+msgstr "Teléfono en la página de datos"
+
+#. module: myndaris_data_update
+#. odoo-python
+#: code:addons/myndaris_data_update/models/data_update_page.py:0
+msgid "Please choose a language."
+msgstr "Elige un idioma."
+
+#. module: myndaris_data_update
+#. odoo-python
+#: code:addons/myndaris_data_update/models/data_update_page.py:0
+msgid "Please choose the country."
+msgstr "Elige el país."
+
+#. module: myndaris_data_update
+#: model_terms:ir.ui.view,arch_db:myndaris_data_update.page_form
+msgid "Please do not write bank accounts or passwords here."
+msgstr "No escribas aquí cuentas bancarias ni contraseñas."
+
+#. module: myndaris_data_update
+#. odoo-python
+#: code:addons/myndaris_data_update/models/data_update_page.py:0
+msgid "Please write an email address or a phone number."
+msgstr "Escribe un correo electrónico o un teléfono."
+
+#. module: myndaris_data_update
+#. odoo-python
+#: code:addons/myndaris_data_update/models/data_update_page.py:0
+msgid "Please write one valid email address."
+msgstr "Escribe un solo correo electrónico válido."
+
+#. module: myndaris_data_update
+#. odoo-python
+#: code:addons/myndaris_data_update/models/data_update_page.py:0
+msgid "Please write only one phone number, without other texts."
+msgstr "Escribe un solo teléfono, sin otros textos."
+
+#. module: myndaris_data_update
+#. odoo-python
+#: code:addons/myndaris_data_update/models/data_update_page.py:0
+msgid "Please write the address of the website, such as www.example.com."
+msgstr "Escribe la dirección de la página web, por ejemplo www.example.com."
+
+#. module: myndaris_data_update
+#. odoo-python
+#: code:addons/myndaris_data_update/models/data_update_page.py:0
+msgid "Please write the city."
+msgstr "Escribe la ciudad."
+
+#. module: myndaris_data_update
+#. odoo-python
+#: code:addons/myndaris_data_update/models/data_update_page.py:0
+msgid "Please write the name."
+msgstr "Escribe el nombre."
+
+#. module: myndaris_data_update
+#. odoo-python
+#: code:addons/myndaris_data_update/models/data_update_page.py:0
+msgid "Please write the street and the number."
+msgstr "Escribe la calle y el número."
+
+#. module: myndaris_data_update
+#. odoo-python
+#: code:addons/myndaris_data_update/models/data_update_page.py:0
+msgid "Postcode"
+msgstr "Código postal"
+
+#. module: myndaris_data_update
+#: model:ir.model.fields,help:myndaris_data_update.field_myndaris_data_update__user_id
+#: model:ir.model.fields,help:myndaris_data_update.field_myndaris_data_update_change__user_id
+msgid "Receives an activity when there are changes to review."
+msgstr "Recibe una actividad cuando hay cambios por revisar."
+
+#. module: myndaris_data_update
+#: model_terms:ir.ui.view,arch_db:myndaris_data_update.data_update_change_view_list
+#: model_terms:ir.ui.view,arch_db:myndaris_data_update.data_update_view_form
+msgid "Reject"
+msgstr "Rechazar"
+
+#. module: myndaris_data_update
+#: model_terms:ir.ui.view,arch_db:myndaris_data_update.data_update_view_form
+msgid "Reject All"
+msgstr "Rechazar todo"
+
+#. module: myndaris_data_update
+#: model_terms:ir.ui.view,arch_db:myndaris_data_update.data_update_view_form
+msgid "Reject all the changes"
+msgstr "Rechazar todos los cambios"
+
+#. module: myndaris_data_update
+#: model:ir.model.fields.selection,name:myndaris_data_update.selection__myndaris_data_update_change__state__rejected
+#: model_terms:ir.ui.view,arch_db:myndaris_data_update.data_update_change_view_search
+msgid "Rejected"
+msgstr "Rechazado"
+
+#. module: myndaris_data_update
+#: model_terms:ir.ui.view,arch_db:myndaris_data_update.res_config_settings_view_form
+msgid "Reminders"
+msgstr "Recordatorios"
+
+#. module: myndaris_data_update
+#: model:ir.model.fields,field_description:myndaris_data_update.field_myndaris_data_update__reminder_count
+msgid "Reminders Sent"
+msgstr "Recordatorios enviados"
+
+#. module: myndaris_data_update
+#. odoo-python
+#: code:addons/myndaris_data_update/models/data_update.py:0
+msgid "Reminders on their way: %s"
+msgstr "Recordatorios en camino: %s"
+
+#. module: myndaris_data_update
+#: model:ir.model.fields,field_description:myndaris_data_update.field_res_company__myndaris_reminders
+#: model:ir.model.fields,field_description:myndaris_data_update.field_res_config_settings__myndaris_reminders
+msgid "Reminders to Check the Data"
+msgstr "Recordatorios para comprobar los datos"
+
+#. module: myndaris_data_update
+#: model:mail.template,description:myndaris_data_update.mail_template_reminder
+msgid "Reminds the contacts who have not checked their details yet"
+msgstr "Recuerda a los contactos que todavía no han comprobado sus datos"
+
+#. module: myndaris_data_update
+#: model:ir.model.fields,field_description:myndaris_data_update.field_myndaris_data_update__user_id
+#: model:ir.model.fields,field_description:myndaris_data_update.field_myndaris_data_update_campaign__user_id
+#: model:ir.model.fields,field_description:myndaris_data_update.field_myndaris_data_update_change__user_id
+#: model:ir.model.fields,field_description:myndaris_data_update.field_myndaris_data_update_send__user_id
+#: model_terms:ir.ui.view,arch_db:myndaris_data_update.data_update_campaign_view_search
+#: model_terms:ir.ui.view,arch_db:myndaris_data_update.data_update_change_view_search
+#: model_terms:ir.ui.view,arch_db:myndaris_data_update.data_update_view_search
+msgid "Responsible"
+msgstr "Responsable"
+
+#. module: myndaris_data_update
+#: model:ir.model.fields,field_description:myndaris_data_update.field_myndaris_data_update__activity_user_id
+msgid "Responsible User"
+msgstr "Usuario responsable"
+
+#. module: myndaris_data_update
+#: model_terms:ir.ui.view,arch_db:myndaris_data_update.data_update_campaign_view_form
+msgid "Review the Changes"
+msgstr "Revisar los cambios"
+
+#. module: myndaris_data_update
+#. odoo-python
+#: code:addons/myndaris_data_update/models/data_update.py:0
+msgid "Review the answer of %s"
+msgstr "Revisar la respuesta de %s"
+
+#. module: myndaris_data_update
+#. odoo-python
+#: code:addons/myndaris_data_update/models/data_update.py:0
+msgid "Review the changes of the customer before deleting the data check."
+msgstr "Revisa los cambios del cliente antes de borrar la comprobación de datos."
+
+#. module: myndaris_data_update
+#: model:ir.model.fields.selection,name:myndaris_data_update.selection__myndaris_data_update__state__done
+#: model_terms:ir.ui.view,arch_db:myndaris_data_update.data_update_view_search
+msgid "Reviewed"
+msgstr "Revisado"
+
+#. module: myndaris_data_update
+#: model:ir.model.fields,field_description:myndaris_data_update.field_myndaris_data_update_change__decided_by_id
+msgid "Reviewed By"
+msgstr "Revisado por"
+
+#. module: myndaris_data_update
+#: model:ir.model.fields,field_description:myndaris_data_update.field_myndaris_data_update_change__decided_on
+msgid "Reviewed On"
+msgstr "Revisado el"
+
+#. module: myndaris_data_update
+#: model:ir.model.fields,field_description:myndaris_data_update.field_myndaris_data_update__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr "Error de envío del SMS"
+
+#. module: myndaris_data_update
+#: model_terms:ir.ui.view,arch_db:myndaris_data_update.data_update_campaign_view_search
+msgid "Search Campaigns"
+msgstr "Buscar campañas"
+
+#. module: myndaris_data_update
+#: model_terms:ir.ui.view,arch_db:myndaris_data_update.data_update_change_view_search
+msgid "Search Changes"
+msgstr "Buscar cambios"
+
+#. module: myndaris_data_update
+#: model_terms:ir.ui.view,arch_db:myndaris_data_update.data_update_view_search
+msgid "Search Data Checks"
+msgstr "Buscar comprobaciones de datos"
+
+#. module: myndaris_data_update
+#: model_terms:ir.ui.view,arch_db:myndaris_data_update.data_update_send_view_form
+msgid "See the Page"
+msgstr "Ver la página"
+
+#. module: myndaris_data_update
+#: model_terms:ir.ui.view,arch_db:myndaris_data_update.res_config_settings_view_form
+msgid "See the page"
+msgstr "Ver la página"
+
+#. module: myndaris_data_update
+#: model:ir.model.fields,field_description:myndaris_data_update.field_myndaris_data_update_send_line__selected
+#: model_terms:ir.ui.view,arch_db:myndaris_data_update.data_update_campaign_view_form
+#: model_terms:ir.ui.view,arch_db:myndaris_data_update.data_update_send_view_form
+#: model_terms:ir.ui.view,arch_db:myndaris_data_update.data_update_view_list
+msgid "Send"
+msgstr "Enviar"
+
+#. module: myndaris_data_update
+#: model_terms:ir.ui.view,arch_db:myndaris_data_update.data_update_campaign_view_form
+#: model_terms:ir.ui.view,arch_db:myndaris_data_update.data_update_view_form
+#: model_terms:ir.ui.view,arch_db:myndaris_data_update.data_update_view_list
+msgid "Send Again"
+msgstr "Enviar otra vez"
+
+#. module: myndaris_data_update
+#: model_terms:ir.ui.view,arch_db:myndaris_data_update.data_update_campaign_view_form
+#: model_terms:ir.ui.view,arch_db:myndaris_data_update.data_update_view_form
+#: model_terms:ir.ui.view,arch_db:myndaris_data_update.data_update_view_list
+msgid "Send a Reminder"
+msgstr "Enviar un recordatorio"
+
+#. module: myndaris_data_update
+#: model_terms:ir.ui.view,arch_db:myndaris_data_update.data_update_campaign_view_form
+msgid "Send a reminder"
+msgstr "Enviar un recordatorio"
+
+#. module: myndaris_data_update
+#: model_terms:ir.ui.view,arch_db:myndaris_data_update.page_form
+msgid "Send my answer"
+msgstr "Enviar mi respuesta"
+
+#. module: myndaris_data_update
+#: model:ir.model.fields,field_description:myndaris_data_update.field_myndaris_data_update__mail_error
+msgid "Sending Problem"
+msgstr "Problema al enviar"
+
+#. module: myndaris_data_update
+#: model:ir.model.fields,field_description:myndaris_data_update.field_myndaris_data_update_campaign__sent_count
+#: model:ir.model.fields.selection,name:myndaris_data_update.selection__myndaris_data_update__state__sent
+msgid "Sent"
+msgstr "Enviado"
+
+#. module: myndaris_data_update
+#: model:ir.model.fields,field_description:myndaris_data_update.field_myndaris_data_update__date_sent
+#: model_terms:ir.ui.view,arch_db:myndaris_data_update.data_update_view_search
+msgid "Sent On"
+msgstr "Enviado el"
+
+#. module: myndaris_data_update
+#: model:ir.model.fields,field_description:myndaris_data_update.field_myndaris_data_update__recipient_id
+msgid "Sent To"
+msgstr "Enviado a"
+
+#. module: myndaris_data_update
+#: model:ir.model.fields,field_description:myndaris_data_update.field_myndaris_data_update_change__sequence
+msgid "Sequence"
+msgstr "Secuencia"
+
+#. module: myndaris_data_update
+#: model:ir.actions.act_window,name:myndaris_data_update.action_data_update_settings
+#: model:ir.ui.menu,name:myndaris_data_update.menu_data_update_settings
+msgid "Settings"
+msgstr "Ajustes"
+
+#. module: myndaris_data_update
+#. odoo-python
+#: code:addons/myndaris_data_update/models/data_update_change.py:0
+msgid "Shared with the people of this company: %s"
+msgstr "Compartida con las personas de esta empresa: %s"
+
+#. module: myndaris_data_update
+#: model:ir.model.fields,field_description:myndaris_data_update.field_res_company__myndaris_data_credit
+#: model:ir.model.fields,field_description:myndaris_data_update.field_res_config_settings__myndaris_data_credit
+msgid "Show a small \"Powered by Myndaris\" link at the foot of the data page"
+msgstr "Mostrar un pequeño enlace «Powered by Myndaris» al pie de la página de datos"
+
+#. module: myndaris_data_update
+#: model_terms:ir.ui.view,arch_db:myndaris_data_update.res_config_settings_view_form
+msgid ""
+"Show a small \"Powered by Myndaris\" link at the foot of the page. It is "
+"optional."
+msgstr "Muestra un pequeño enlace «Powered by Myndaris» al pie de la página. Es opcional."
+
+#. module: myndaris_data_update
+#. odoo-python
+#: code:addons/myndaris_data_update/models/data_update_page.py:0
+msgid "State or province"
+msgstr "Provincia o estado"
+
+#. module: myndaris_data_update
+#: model:ir.model.fields,field_description:myndaris_data_update.field_myndaris_data_update__state
+#: model:ir.model.fields,field_description:myndaris_data_update.field_myndaris_data_update_change__state
+#: model_terms:ir.ui.view,arch_db:myndaris_data_update.data_update_view_search
+msgid "Status"
+msgstr "Estado"
+
+#. module: myndaris_data_update
+#: model:ir.model.fields,help:myndaris_data_update.field_myndaris_data_update__activity_state
+msgid ""
+"Status based on activities\n"
+"Overdue: Due date is already passed\n"
+"Today: Activity date is today\n"
+"Planned: Future activities."
+msgstr ""
+"Estado según las actividades\n"
+"Vencida: la fecha límite ya ha pasado\n"
+"Hoy: la fecha de la actividad es hoy\n"
+"Planificada: actividades futuras."
+
+#. module: myndaris_data_update
+#. odoo-python
+#: code:addons/myndaris_data_update/models/data_update_page.py:0
+msgid "Street and number"
+msgstr "Calle y número"
+
+#. module: myndaris_data_update
+#: model:ir.model.fields,field_description:myndaris_data_update.field_myndaris_data_update_change__target_id
+msgid "Target"
+msgstr "Destino"
+
+#. module: myndaris_data_update
+#. odoo-python
+#: code:addons/myndaris_data_update/models/data_update_change.py:0
+msgid "Tax Number"
+msgstr "NIF"
+
+#. module: myndaris_data_update
+#: model:ir.model.fields,field_description:myndaris_data_update.field_res_company__myndaris_ask_vat
+#: model:ir.model.fields,field_description:myndaris_data_update.field_res_config_settings__myndaris_ask_vat
+msgid "Tax Number on the Data Page"
+msgstr "NIF en la página de datos"
+
+#. module: myndaris_data_update
+#. odoo-python
+#: code:addons/myndaris_data_update/models/data_update_page.py:0
+#: model_terms:ir.ui.view,arch_db:myndaris_data_update.res_config_settings_view_form
+msgid "Tax number"
+msgstr "NIF"
+
+#. module: myndaris_data_update
+#: model_terms:ir.ui.view,arch_db:myndaris_data_update.page_thanks
+msgid "Thank you"
+msgstr "Gracias"
+
+#. module: myndaris_data_update
+#: model_terms:ir.ui.view,arch_db:myndaris_data_update.data_update_view_form
+msgid "The answer of the customer will appear here."
+msgstr "La respuesta del cliente aparecerá aquí."
+
+#. module: myndaris_data_update
+#: model_terms:ir.ui.view,arch_db:myndaris_data_update.data_update_view_list
+msgid ""
+"The chosen contacts will not be able to use their links. Do you want to "
+"cancel them?"
+msgstr "Los contactos elegidos no podrán usar sus enlaces. ¿Quieres anularlos?"
+
+#. module: myndaris_data_update
+#. odoo-python
+#: code:addons/myndaris_data_update/models/res_partner.py:0
+msgid "The contact details were checked by hand."
+msgstr "Los datos del contacto se han comprobado a mano."
+
+#. module: myndaris_data_update
+#: model_terms:ir.ui.view,arch_db:myndaris_data_update.res_config_settings_view_form
+msgid ""
+"The contact for orders is marked in the contact of each person, or is "
+"created with the answer. It is a mark for your team: Odoo does not send the "
+"orders to that person by itself."
+msgstr "El contacto para pedidos se marca en la ficha de cada persona, o se crea con la respuesta. Es una marca para tu equipo: Odoo no le envía los pedidos por sí solo."
+
+#. module: myndaris_data_update
+#. odoo-python
+#: code:addons/myndaris_data_update/wizard/data_update_send.py:0
+msgid "The contact is archived."
+msgstr "El contacto está archivado."
+
+#. module: myndaris_data_update
+#: model_terms:ir.ui.view,arch_db:myndaris_data_update.data_update_view_form
+msgid ""
+"The contact never received it. Check the outgoing mail server and ask again."
+msgstr "El contacto no lo ha recibido nunca. Revisa el servidor de correo saliente y pídeselo otra vez."
+
+#. module: myndaris_data_update
+#: model_terms:ir.ui.view,arch_db:myndaris_data_update.data_update_view_form
+msgid ""
+"The contact will not be able to use the link of the email. Do you want to "
+"cancel it?"
+msgstr "El contacto no podrá usar el enlace del correo. ¿Quieres anularlo?"
+
+#. module: myndaris_data_update
+#: model_terms:ir.ui.view,arch_db:myndaris_data_update.data_update_campaign_view_form
+msgid ""
+"The contacts that have not answered will not be able to use their links. Do "
+"you want to cancel them?"
+msgstr "Los contactos que no han respondido no podrán usar sus enlaces. ¿Quieres anularlos?"
+
+#. module: myndaris_data_update
+#. odoo-python
+#: code:addons/myndaris_data_update/models/data_update_change.py:0
+msgid ""
+"The country changes, and with it the taxes that apply. Check the tax number "
+"too."
+msgstr "Cambia el país y, con él, los impuestos que se aplican. Comprueba también el NIF."
+
+#. module: myndaris_data_update
+#: model_terms:ir.ui.view,arch_db:myndaris_data_update.data_update_view_form
+msgid "The customer said that everything is correct."
+msgstr "El cliente ha dicho que todo es correcto."
+
+#. module: myndaris_data_update
+#: model:ir.model.fields,help:myndaris_data_update.field_res_partner__myndaris_order_contact
+#: model:ir.model.fields,help:myndaris_data_update.field_res_users__myndaris_order_contact
+msgid ""
+"The data check shows this person as the one who takes care of the orders. It"
+" is a mark for your team: Odoo does not send the orders to this person by "
+"itself."
+msgstr "La comprobación de datos muestra a esta persona como la que se ocupa de los pedidos. Es una marca para tu equipo: Odoo no le envía los pedidos por sí solo."
+
+#. module: myndaris_data_update
+#. odoo-python
+#: code:addons/myndaris_data_update/wizard/data_update_send.py:0
+msgid "The data was checked not long ago."
+msgstr "Los datos se comprobaron hace poco."
+
+#. module: myndaris_data_update
+#. odoo-python
+#: code:addons/myndaris_data_update/wizard/data_update_send.py:0
+msgid "The email address is not valid."
+msgstr "El correo electrónico no es válido."
+
+#. module: myndaris_data_update
+#: model_terms:ir.ui.view,arch_db:myndaris_data_update.data_update_view_form
+msgid ""
+"The email came back: the address is probably wrong. Call the contact, "
+"correct the address and ask again."
+msgstr "El correo ha venido devuelto: seguramente la dirección está mal. Llama al contacto, corrige la dirección y pídeselo otra vez."
+
+#. module: myndaris_data_update
+#: model_terms:ir.ui.view,arch_db:myndaris_data_update.data_update_view_form
+msgid "The email could not be sent."
+msgstr "No se ha podido enviar el correo."
+
+#. module: myndaris_data_update
+#. odoo-python
+#: code:addons/myndaris_data_update/models/data_update.py:0
+msgid ""
+"The email of the data checks has been deleted. Upgrade the module to create "
+"it again."
+msgstr "Se ha borrado el correo de la comprobación de datos. Actualiza el módulo para crearlo otra vez."
+
+#. module: myndaris_data_update
+#. odoo-python
+#: code:addons/myndaris_data_update/wizard/data_update_send.py:0
+msgid "The email to %s is on its way."
+msgstr "El correo a %s está en camino."
+
+#. module: myndaris_data_update
+#: model:ir.model.fields,help:myndaris_data_update.field_myndaris_data_update_send__user_id
+msgid ""
+"The emails go out in this person's name, and this person reviews the "
+"answers."
+msgstr "Los correos salen a nombre de esta persona, que también revisa las respuestas."
+
+#. module: myndaris_data_update
+#: model_terms:ir.ui.view,arch_db:myndaris_data_update.res_config_settings_view_form
+msgid ""
+"The finished data checks are deleted after these months, with the previous "
+"details of the contacts. 0 keeps them forever. What was accepted stays in "
+"the history of each contact."
+msgstr "Las comprobaciones terminadas se borran pasados estos meses, con los datos anteriores de los contactos. Con 0 no se borran nunca. Lo que se aceptó queda en el historial de cada contacto."
+
+#. module: myndaris_data_update
+#. odoo-python
+#: code:addons/myndaris_data_update/models/res_company.py:0
+msgid "The link can be valid between 3 and 90 days."
+msgstr "El enlace puede valer entre 3 y 90 días."
+
+#. module: myndaris_data_update
+#: model_terms:ir.ui.view,arch_db:myndaris_data_update.page_thanks
+msgid ""
+"The link of the email does not work any more, so you can close this page. If"
+" you remember something else, reply to the email."
+msgstr "El enlace del correo ya no funciona, así que puedes cerrar esta página. Si te acuerdas de algo más, responde al correo."
+
+#. module: myndaris_data_update
+#. odoo-python
+#: code:addons/myndaris_data_update/models/res_company.py:0
+msgid "The months to keep the data checks cannot be negative."
+msgstr "Los meses que se guardan las comprobaciones de datos no pueden ser negativos."
+
+#. module: myndaris_data_update
+#. odoo-python
+#: code:addons/myndaris_data_update/models/data_update_change.py:0
+msgid ""
+"The old one has access to the customer portal, so it stays active, as "
+"another address of this contact."
+msgstr "La anterior tiene acceso al portal de clientes, así que sigue activa, como otra dirección de este contacto."
+
+#. module: myndaris_data_update
+#. odoo-python
+#: code:addons/myndaris_data_update/models/data_update_change.py:0
+msgid ""
+"The old one will be archived, so that your past documents do not change."
+msgstr "La anterior se archivará, para que no cambien tus documentos pasados."
+
+#. module: myndaris_data_update
+#. odoo-python
+#: code:addons/myndaris_data_update/models/data_update_change.py:0
+msgid ""
+"The old person stays in your contacts, but not as the contact for orders."
+msgstr "La persona anterior se queda en tus contactos, pero ya no como contacto para pedidos."
+
+#. module: myndaris_data_update
+#: model_terms:ir.ui.view,arch_db:myndaris_data_update.res_config_settings_view_form
+msgid ""
+"The page with the details of your own company. The buttons do not send "
+"anything."
+msgstr "La página con los datos de tu propia empresa. Los botones no envían nada."
+
+#. module: myndaris_data_update
+#. odoo-python
+#: code:addons/myndaris_data_update/models/data_update_page.py:0
+msgid "The person in your company who takes care of the orders."
+msgstr "La persona de tu empresa que se ocupa de los pedidos."
+
+#. module: myndaris_data_update
+#. odoo-python
+#: code:addons/myndaris_data_update/models/data_update_page.py:0
+msgid "The person who receives our invoices."
+msgstr "La persona que recibe nuestras facturas."
+
+#. module: myndaris_data_update
+#: model_terms:ir.ui.view,arch_db:myndaris_data_update.page_check
+msgid "The same address"
+msgstr "La misma dirección"
+
+#. module: myndaris_data_update
+#. odoo-python
+#: code:addons/myndaris_data_update/wizard/data_update_send.py:0
+msgid "There are changes of this customer to review first."
+msgstr "Antes hay que revisar cambios de este cliente."
+
+#. module: myndaris_data_update
+#. odoo-python
+#: code:addons/myndaris_data_update/models/data_update_change.py:0
+msgid ""
+"There are documents with the old address. If you print them again, they can "
+"show the new one. The old one stays written in the history of the contact."
+msgstr "Hay documentos con la dirección anterior. Si los imprimes otra vez, puede salir la nueva. La anterior queda escrita en el historial del contacto."
+
+#. module: myndaris_data_update
+#. odoo-python
+#: code:addons/myndaris_data_update/models/data_update_change.py:0
+msgid ""
+"There are documents with the old name. If it is another company, create a "
+"new contact."
+msgstr "Hay documentos con el nombre anterior. Si es otra empresa, crea un contacto nuevo."
+
+#. module: myndaris_data_update
+#. odoo-python
+#: code:addons/myndaris_data_update/models/data_update_change.py:0
+msgid ""
+"There are documents with the old number. A different tax number is often a "
+"different company: in that case, create a new contact."
+msgstr "Hay documentos con el número anterior. Otro NIF suele ser otra empresa: en ese caso, crea un contacto nuevo."
+
+#. module: myndaris_data_update
+#: model_terms:ir.actions.act_window,help:myndaris_data_update.action_data_update_change
+msgid "There are no changes to review"
+msgstr "No hay cambios por revisar"
+
+#. module: myndaris_data_update
+#. odoo-python
+#: code:addons/myndaris_data_update/models/data_update.py:0
+msgid "There are no emails to send again."
+msgstr "No hay correos que enviar otra vez."
+
+#. module: myndaris_data_update
+#. odoo-python
+#: code:addons/myndaris_data_update/models/data_update.py:0
+msgid ""
+"There is nobody to remind. Each contact receives %(maximum)s reminders at "
+"most, and %(days)s days after the previous email."
+msgstr "No hay nadie a quien recordárselo. Cada contacto recibe como mucho %(maximum)s recordatorios, y %(days)s días después del correo anterior."
+
+#. module: myndaris_data_update
+#. odoo-python
+#: code:addons/myndaris_data_update/wizard/data_update_send.py:0
+msgid "This address does not want to receive mass emails."
+msgstr "Esta dirección no quiere recibir correos masivos."
+
+#. module: myndaris_data_update
+#: model_terms:ir.ui.view,arch_db:myndaris_data_update.page_check
+msgid "This is what"
+msgstr "Esto es lo que"
+
+#. module: myndaris_data_update
+#: model_terms:ir.ui.view,arch_db:myndaris_data_update.page_closed
+msgid "This link is not valid"
+msgstr "Este enlace no es válido"
+
+#. module: myndaris_data_update
+#. odoo-python
+#: code:addons/myndaris_data_update/controllers/main.py:0
+msgid "This link is not valid."
+msgstr "Este enlace no es válido."
+
+#. module: myndaris_data_update
+#: model_terms:ir.ui.view,arch_db:myndaris_data_update.page_safety
+msgid "This link is personal and works for one answer"
+msgstr "Este enlace es personal y sirve para una respuesta"
+
+#. module: myndaris_data_update
+#. odoo-python
+#: code:addons/myndaris_data_update/models/data_update_page.py:0
+msgid ""
+"This number does not look right for %s. Please check it. If you are sure, "
+"leave the old one and write it in the comments."
+msgstr "Este número no parece correcto para %s. Compruébalo. Si estás seguro, deja el anterior y escríbelo en los comentarios."
+
+#. module: myndaris_data_update
+#. odoo-python
+#: code:addons/myndaris_data_update/wizard/data_update_send.py:0
+msgid "This person does not belong to the contact."
+msgstr "Esta persona no pertenece al contacto."
+
+#. module: myndaris_data_update
+#: model_terms:ir.ui.view,arch_db:myndaris_data_update.res_config_settings_view_form
+msgid "Time to answer"
+msgstr "Tiempo para responder"
+
+#. module: myndaris_data_update
+#: model:ir.model.fields,field_description:myndaris_data_update.field_myndaris_data_update_campaign__review_count
+#: model:ir.model.fields.selection,name:myndaris_data_update.selection__myndaris_data_update__state__review
+#: model:ir.model.fields.selection,name:myndaris_data_update.selection__myndaris_data_update_change__state__pending
+#: model_terms:ir.ui.view,arch_db:myndaris_data_update.data_update_change_view_search
+#: model_terms:ir.ui.view,arch_db:myndaris_data_update.data_update_view_search
+msgid "To Review"
+msgstr "Por revisar"
+
+#. module: myndaris_data_update
+#: model:ir.model.fields.selection,name:myndaris_data_update.selection__myndaris_data_update__state__queued
+msgid "To Send"
+msgstr "Por enviar"
+
+#. module: myndaris_data_update
+#: model_terms:ir.ui.view,arch_db:myndaris_data_update.page_block
+msgid "To change it, contact us."
+msgstr "Para cambiarlo, ponte en contacto con nosotros."
+
+#. module: myndaris_data_update
+#. odoo-python
+#: code:addons/myndaris_data_update/models/res_partner.py:0
+msgid "To review"
+msgstr "Por revisar"
+
+#. module: myndaris_data_update
+#: model_terms:ir.ui.view,arch_db:myndaris_data_update.data_update_campaign_view_form
+msgid "Try again the emails that the mail server could not send"
+msgstr "Vuelve a intentar los correos que el servidor de correo no pudo enviar"
+
+#. module: myndaris_data_update
+#: model_terms:ir.ui.view,arch_db:myndaris_data_update.res_config_settings_view_form
+msgid "Try it"
+msgstr "Pruébalo"
+
+#. module: myndaris_data_update
+#: model:ir.model.fields.selection,name:myndaris_data_update.selection__res_company__myndaris_reminders__2
+msgid "Two reminders"
+msgstr "Dos recordatorios"
+
+#. module: myndaris_data_update
+#: model:ir.model.fields,field_description:myndaris_data_update.field_myndaris_data_update_change__kind
+#: model_terms:ir.ui.view,arch_db:myndaris_data_update.data_update_change_view_search
+msgid "Type"
+msgstr "Tipo"
+
+#. module: myndaris_data_update
+#: model:ir.model.fields,help:myndaris_data_update.field_myndaris_data_update__activity_exception_decoration
+msgid "Type of the exception activity on record."
+msgstr "Tipo de la actividad de excepción del registro."
+
+#. module: myndaris_data_update
+#: model_terms:ir.actions.act_window,help:myndaris_data_update.action_data_contacts
+msgid ""
+"Use the filters to find those that have no tax number, postcode or email."
+msgstr "Usa los filtros para encontrar los que no tienen NIF, código postal o correo."
+
+#. module: myndaris_data_update
+#. odoo-python
+#: code:addons/myndaris_data_update/models/res_partner.py:0
+msgid "Waiting"
+msgstr "Esperando"
+
+#. module: myndaris_data_update
+#: model_terms:ir.ui.view,arch_db:myndaris_data_update.data_update_view_search
+msgid "Waiting for the Answer"
+msgstr "Esperando la respuesta"
+
+#. module: myndaris_data_update
+#: model_terms:ir.ui.view,arch_db:myndaris_data_update.page_value
+msgid "We do not have it"
+msgstr "No lo tenemos"
+
+#. module: myndaris_data_update
+#: model_terms:ir.ui.view,arch_db:myndaris_data_update.page_form
+msgid "We do not use this address any more"
+msgstr "Ya no usamos esta dirección"
+
+#. module: myndaris_data_update
+#: model_terms:ir.ui.view,arch_db:myndaris_data_update.page_safety
+msgid ""
+"We only ask for contact details. We never ask for bank accounts, passwords "
+"or copies of identity documents, neither here nor by email."
+msgstr "Solo pedimos datos de contacto. Nunca pedimos cuentas bancarias, contraseñas ni copias de documentos de identidad, ni aquí ni por correo."
+
+#. module: myndaris_data_update
+#. odoo-python
+#: code:addons/myndaris_data_update/models/data_update_change.py:0
+#: code:addons/myndaris_data_update/models/data_update_page.py:0
+#: model_terms:ir.ui.view,arch_db:myndaris_data_update.res_config_settings_view_form
+msgid "Website"
+msgstr "Página web"
+
+#. module: myndaris_data_update
+#: model:ir.model.fields,field_description:myndaris_data_update.field_myndaris_data_update__website_message_ids
+msgid "Website Messages"
+msgstr "Mensajes del sitio web"
+
+#. module: myndaris_data_update
+#: model:ir.model.fields,help:myndaris_data_update.field_myndaris_data_update__website_message_ids
+msgid "Website communication history"
+msgstr "Historial de comunicación del sitio web"
+
+#. module: myndaris_data_update
+#: model:ir.model.fields,field_description:myndaris_data_update.field_res_company__myndaris_ask_website
+#: model:ir.model.fields,field_description:myndaris_data_update.field_res_config_settings__myndaris_ask_website
+msgid "Website on the Data Page"
+msgstr "Página web en la página de datos"
+
+#. module: myndaris_data_update
+#: model:ir.model.fields,field_description:myndaris_data_update.field_myndaris_data_update_change__label
+msgid "What"
+msgstr "Qué"
+
+#. module: myndaris_data_update
+#: model_terms:ir.ui.view,arch_db:myndaris_data_update.res_config_settings_view_form
+msgid "What the Customers See"
+msgstr "Lo que ven los clientes"
+
+#. module: myndaris_data_update
+#: model_terms:ir.actions.act_window,help:myndaris_data_update.action_data_update_change
+msgid ""
+"When a customer corrects something, you see it here next to what you have "
+"now, and you decide. Choose some contacts and press Actions &gt; Ask to "
+"check their data."
+msgstr "Cuando un cliente corrige algo, lo ves aquí junto a lo que tienes ahora, y decides tú. Elige algunos contactos y pulsa Acciones &gt; Pedir que comprueben sus datos."
+
+#. module: myndaris_data_update
+#: model_terms:ir.ui.view,arch_db:myndaris_data_update.page_form
+msgid ""
+"Where we send your orders, with the person who receives them. Leave it empty"
+" if it is the same address."
+msgstr "Dónde enviamos tus pedidos, con la persona que los recibe. Déjalo vacío si es la misma dirección."
+
+#. module: myndaris_data_update
+#: model:ir.ui.menu,name:myndaris_data_update.menu_data_update_all
+msgid "Who Has Answered"
+msgstr "Quién ha respondido"
+
+#. module: myndaris_data_update
+#: model:ir.model.fields,field_description:myndaris_data_update.field_myndaris_data_update_send_line__recipient_id
+msgid "Who Receives the Email"
+msgstr "Quién lo recibe"
+
+#. module: myndaris_data_update
+#: model:ir.model.fields,field_description:myndaris_data_update.field_myndaris_data_update_campaign__changed_count
+msgid "With Changes"
+msgstr "Con cambios"
+
+#. module: myndaris_data_update
+#: model_terms:ir.ui.view,arch_db:myndaris_data_update.data_update_campaign_view_kanban
+msgid "With changes:"
+msgstr "Con cambios:"
+
+#. module: myndaris_data_update
+#: model_terms:ir.ui.view,arch_db:myndaris_data_update.view_res_partner_filter
+msgid "Without Email"
+msgstr "Sin correo electrónico"
+
+#. module: myndaris_data_update
+#: model_terms:ir.ui.view,arch_db:myndaris_data_update.view_res_partner_filter
+msgid "Without Postcode"
+msgstr "Sin código postal"
+
+#. module: myndaris_data_update
+#: model_terms:ir.ui.view,arch_db:myndaris_data_update.view_res_partner_filter
+msgid "Without Tax Number"
+msgstr "Sin NIF"
+
+#. module: myndaris_data_update
+#: model:ir.model.fields,field_description:myndaris_data_update.field_myndaris_data_update_send_line__wizard_id
+msgid "Wizard"
+msgstr "Asistente"
+
+#. module: myndaris_data_update
+#: model:ir.model.fields,field_description:myndaris_data_update.field_myndaris_data_update_campaign__bounced_count
+#: model:ir.model.fields.selection,name:myndaris_data_update.selection__myndaris_data_update__state__bounced
+#: model_terms:ir.ui.view,arch_db:myndaris_data_update.data_update_view_search
+msgid "Wrong Address"
+msgstr "Dirección incorrecta"
+
+#. module: myndaris_data_update
+#: model_terms:ir.ui.view,arch_db:myndaris_data_update.res_config_settings_view_form
+msgid ""
+"You review each change, except those that you choose here. New email "
+"addresses are always reviewed by a person."
+msgstr "Tú revisas cada cambio, menos los que elijas aquí. Los correos electrónicos nuevos siempre los revisa una persona."
+
+#. module: myndaris_data_update
+#: model_terms:ir.ui.view,arch_db:myndaris_data_update.page_check
+#: model_terms:ir.ui.view,arch_db:myndaris_data_update.page_form
+msgid "Your details"
+msgstr "Tus datos"
+
+#. module: myndaris_data_update
+#: model_terms:ir.ui.view,arch_db:myndaris_data_update.res_config_settings_view_form
+msgid "Your message"
+msgstr "Tu mensaje"
+
+#. module: myndaris_data_update
+#: model_terms:ir.ui.view,arch_db:myndaris_data_update.page_form
+msgid "Your name"
+msgstr "Tu nombre"
+
+#. module: myndaris_data_update
+#: model_terms:ir.ui.view,arch_db:myndaris_data_update.res_config_settings_view_form
+msgid "days"
+msgstr "días"
+
+#. module: myndaris_data_update
+#: model_terms:ir.ui.view,arch_db:myndaris_data_update.res_config_settings_view_form
+msgid "days after the previous email"
+msgstr "días después del correo anterior"
+
+#. module: myndaris_data_update
+#: model_terms:ir.ui.view,arch_db:myndaris_data_update.data_update_send_view_form
+msgid ""
+"days.\n"
+"                    They see their details and confirm or correct them.\n"
+"                    <span invisible=\"is_automatic\">Nothing changes in Odoo until you review it.</span>\n"
+"                    <span invisible=\"not is_automatic\">You review the changes, except the phone numbers or websites that your settings accept without review.</span>"
+msgstr ""
+"días.\n"
+"                    Ve sus datos y los confirma o los corrige.\n"
+"                    <span invisible=\"is_automatic\">Nada cambia en Odoo hasta que tú lo revisas.</span>\n"
+"                    <span invisible=\"not is_automatic\">Tú revisas los cambios, menos los teléfonos o las páginas web que tus ajustes aceptan sin revisar.</span>"
+
+#. module: myndaris_data_update
+#: model_terms:ir.ui.view,arch_db:myndaris_data_update.data_update_campaign_view_form
+msgid "e.g. Customers 2027"
+msgstr "p. ej. Clientes 2027"
+
+#. module: myndaris_data_update
+#: model_terms:ir.ui.view,arch_db:myndaris_data_update.res_config_settings_view_form
+msgid ""
+"e.g. We are changing our invoicing program in March and want all the details"
+" to be right."
+msgstr "p. ej. En marzo cambiamos de programa de facturación y queremos que todos los datos estén bien."
+
+#. module: myndaris_data_update
+#: model_terms:ir.ui.view,arch_db:myndaris_data_update.page_check
+msgid "has about"
+msgstr "tiene sobre"
+
+#. module: myndaris_data_update
+#: model_terms:ir.ui.view,arch_db:myndaris_data_update.page_thanks
+msgid "has received your answer."
+msgstr "ha recibido tu respuesta."
+
+#. module: myndaris_data_update
+#: model_terms:ir.ui.view,arch_db:myndaris_data_update.res_config_settings_view_form
+msgid "months"
+msgstr "meses"
+
+#. module: myndaris_data_update
+#: model:mail.template,subject:myndaris_data_update.mail_template_ask
+msgid "{{ object.company_id.name }}: are your details still correct?"
+msgstr "{{ object.company_id.name }}: ¿siguen siendo correctos tus datos?"
+
+#. module: myndaris_data_update
+#: model:mail.template,subject:myndaris_data_update.mail_template_reminder
+msgid "{{ object.company_id.name }}: we still need you to check your details"
+msgstr "{{ object.company_id.name }}: nos falta que compruebes tus datos"

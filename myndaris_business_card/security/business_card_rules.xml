@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+
+    <record id="rule_card_company" model="ir.rule">
+        <field name="name">Business Cards: multi-company</field>
+        <field name="model_id" ref="model_myndaris_business_card"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_card_own" model="ir.rule">
+        <field name="name">Business Cards: people see their own one</field>
+        <field name="model_id" ref="model_myndaris_business_card"/>
+        <field name="domain_force">[('user_id', '=', user.id)]</field>
+        <field name="groups" eval="[(4, ref('base.group_user'))]"/>
+    </record>
+    <record id="rule_card_manager" model="ir.rule">
+        <field name="name">Business Cards: managers see all of them</field>
+        <field name="model_id" ref="model_myndaris_business_card"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('group_card_manager'))]"/>
+    </record>
+
+    <record id="rule_card_link_company" model="ir.rule">
+        <field name="name">Business Card Links: multi-company</field>
+        <field name="model_id" ref="model_myndaris_business_card_link"/>
+        <field name="domain_force">[('card_id.company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_card_link_own" model="ir.rule">
+        <field name="name">Business Card Links: people see those of their own card</field>
+        <field name="model_id" ref="model_myndaris_business_card_link"/>
+        <field name="domain_force">[('card_id.user_id', '=', user.id)]</field>
+        <field name="groups" eval="[(4, ref('base.group_user'))]"/>
+    </record>
+    <record id="rule_card_link_manager" model="ir.rule">
+        <field name="name">Business Card Links: managers see all of them</field>
+        <field name="model_id" ref="model_myndaris_business_card_link"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('group_card_manager'))]"/>
+    </record>
+
+    <record id="rule_card_stat_company" model="ir.rule">
+        <field name="name">Business Card Statistics: multi-company</field>
+        <field name="model_id" ref="model_myndaris_business_card_stat"/>
+        <field name="domain_force">[('card_id.company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_card_stat_own" model="ir.rule">
+        <field name="name">Business Card Statistics: people see those of their own card</field>
+        <field name="model_id" ref="model_myndaris_business_card_stat"/>
+        <field name="domain_force">[('card_id.user_id', '=', user.id)]</field>
+        <field name="groups" eval="[(4, ref('base.group_user'))]"/>
+    </record>
+    <record id="rule_card_stat_manager" model="ir.rule">
+        <field name="name">Business Card Statistics: managers see all of them</field>
+        <field name="model_id" ref="model_myndaris_business_card_stat"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('group_card_manager'))]"/>
+    </record>
+
+</odoo>

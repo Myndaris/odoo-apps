@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+
+    <!-- It is not shown in the shop until somebody checks it and turns it on. -->
+    <record id="default_timetable" model="myndaris.dispatch.timetable" forcecreate="False">
+        <field name="company_id" ref="base.main_company"/>
+    </record>
+
+</odoo>
