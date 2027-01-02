@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <menuitem id="menu_flipbook" name="Flipbooks" parent="website.menu_website_configuration" sequence="27" groups="website.group_website_designer"/>
+    <menuitem id="menu_flipbook_books" name="Flipbooks" parent="menu_flipbook" action="flipbook_action" sequence="10"/>
+    <menuitem id="menu_flipbook_visits" name="Visits per Day" parent="menu_flipbook" action="flipbook_visit_action" sequence="20"/>
+
+</odoo>

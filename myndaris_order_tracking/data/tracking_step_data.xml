@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+
+    <record id="step_received" model="myndaris.tracking.step">
+        <field name="name">Order received</field>
+        <field name="message">We have your order and we will confirm it soon.</field>
+        <field name="stage">received</field>
+        <field name="icon">receipt</field>
+        <field name="sequence">10</field>
+        <field name="show_before" eval="True"/>
+    </record>
+
+    <record id="step_confirmed" model="myndaris.tracking.step">
+        <field name="name">Confirmed</field>
+        <field name="message">Everything is correct. We will start with your order as soon as possible.</field>
+        <field name="stage">confirmed</field>
+        <field name="icon">check</field>
+        <field name="sequence">20</field>
+        <field name="show_before" eval="True"/>
+    </record>
+
+    <record id="step_preparing" model="myndaris.tracking.step">
+        <field name="name">In preparation</field>
+        <field name="message">We are preparing your products.</field>
+        <field name="stage">preparing</field>
+        <field name="applies_to">goods</field>
+        <field name="icon">box</field>
+        <field name="sequence">30</field>
+        <field name="show_before" eval="True"/>
+    </record>
+
+    <record id="step_shipped" model="myndaris.tracking.step">
+        <field name="name">On its way</field>
+        <field name="message">Your order has left our warehouse and it is on its way to you.</field>
+        <field name="stage">shipped</field>
+        <field name="applies_to">shipping</field>
+        <field name="icon">truck</field>
+        <field name="sequence">50</field>
+        <field name="show_before" eval="True"/>
+    </record>
+
+    <record id="step_ready" model="myndaris.tracking.step">
+        <field name="name">Ready to collect</field>
+        <field name="message">Your order is waiting for you in our shop. Please bring the order number with you.</field>
+        <field name="stage">ready</field>
+        <field name="applies_to">pickup</field>
+        <field name="icon">store</field>
+        <field name="sequence">50</field>
+        <field name="show_before" eval="True"/>
+    </record>
+
+    <record id="step_delivered" model="myndaris.tracking.step">
+        <field name="name">Delivered</field>
+        <field name="message">You already have your order. Thank you for buying from us.</field>
+        <field name="stage">delivered</field>
+        <field name="applies_to">shipping</field>
+        <field name="icon">home</field>
+        <field name="sequence">60</field>
+        <field name="show_before" eval="True"/>
+    </record>
+
+    <record id="step_collected" model="myndaris.tracking.step">
+        <field name="name">Collected</field>
+        <field name="message">You already have your order. Thank you for buying from us.</field>
+        <field name="stage">delivered</field>
+        <field name="applies_to">pickup</field>
+        <field name="icon">home</field>
+        <field name="sequence">60</field>
+        <field name="show_before" eval="True"/>
+    </record>
+
+    <record id="step_completed" model="myndaris.tracking.step">
+        <field name="name">Completed</field>
+        <field name="message">Everything in your order is done. Thank you for trusting us.</field>
+        <field name="stage">delivered</field>
+        <field name="applies_to">service</field>
+        <field name="icon">star</field>
+        <field name="sequence">60</field>
+        <field name="show_before" eval="True"/>
+    </record>
+
+</odoo>

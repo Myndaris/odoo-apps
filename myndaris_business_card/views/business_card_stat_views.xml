@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="business_card_stat_view_graph" model="ir.ui.view">
+        <field name="name">myndaris.business.card.stat.graph</field>
+        <field name="model">myndaris.business.card.stat</field>
+        <field name="arch" type="xml">
+            <graph string="Statistics" type="line" stacked="0" sample="1">
+                <field name="date" interval="day"/>
+                <field name="kind"/>
+                <field name="total" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="business_card_stat_view_pivot" model="ir.ui.view">
+        <field name="name">myndaris.business.card.stat.pivot</field>
+        <field name="model">myndaris.business.card.stat</field>
+        <field name="arch" type="xml">
+            <pivot string="Statistics" sample="1">
+                <field name="card_id" type="row"/>
+                <field name="kind" type="col"/>
+                <field name="total" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="business_card_stat_view_list" model="ir.ui.view">
+        <field name="name">myndaris.business.card.stat.list</field>
+        <field name="model">myndaris.business.card.stat</field>
+        <field name="arch" type="xml">
+            <list create="0" edit="0" delete="0" sample="1">
+                <field name="date"/>
+                <field name="card_id"/>
+                <field name="kind"/>
+                <field name="total" sum="Total"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="business_card_stat_view_search" model="ir.ui.view">
+        <field name="name">myndaris.business.card.stat.search</field>
+        <field name="model">myndaris.business.card.stat</field>
+        <field name="arch" type="xml">
+            <search string="Statistics">
+                <field name="card_id"/>
+                <filter name="views" string="Visits" domain="[('kind', '=', 'view')]"/>
+                <filter name="saves" string="Contacts Saved" domain="[('kind', '=', 'save')]"/>
+                <separator/>
+                <filter name="last_30_days" string="Last 30 Days" domain="[('date', '&gt;=', (context_today() - datetime.timedelta(days=30)).strftime('%Y-%m-%d'))]"/>
+                <filter name="date" date="date"/>
+                <group expand="0" string="Group By">
+                    <filter name="group_by_card" string="Card" context="{'group_by': 'card_id'}"/>
+                    <filter name="group_by_kind" string="Type" context="{'group_by': 'kind'}"/>
+                    <filter name="group_by_date" string="Date" context="{'group_by': 'date'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="business_card_stat_action" model="ir.actions.act_window">
+        <field name="name">Statistics</field>
+        <field name="res_model">myndaris.business.card.stat</field>
+        <field name="view_mode">graph,pivot,list</field>
+        <field name="context">{'search_default_last_30_days': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No visits yet</p>
+            <p>Share the cards or show their QR codes. Visits and contacts saved are added up here day by day, only as
+                totals: nothing about the visitors is stored.</p>
+        </field>
+    </record>
+
+</odoo>

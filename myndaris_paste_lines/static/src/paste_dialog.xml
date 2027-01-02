@@ -1,0 +1,310 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="myndaris_paste_lines.PasteLinesDialog">
+        <Dialog title.translate="Paste lines" size="'xl'" contentClass="'o_myndaris_paste_dialog'">
+            <div
+                t-if="!this.state.table"
+                t-att-aria-busy="this.state.busy ? 'true' : 'false'"
+                t-on-dragover.prevent="() => (this.state.isDragging = true)"
+                t-on-dragleave="() => (this.state.isDragging = false)"
+                t-on-drop.prevent="(ev) => this.onDrop(ev)"
+            >
+                <label class="form-label fw-bold" for="myndaris_paste_text">Copy the cells with your products and paste them here</label>
+                <div class="o_myndaris_paste_drop rounded p-2" t-att-class="{ 'o_myndaris_paste_dragging': this.state.isDragging }">
+                    <textarea
+                        id="myndaris_paste_text"
+                        class="form-control border-0 font-monospace"
+                        rows="11"
+                        spellcheck="false"
+                        aria-describedby="myndaris_paste_help"
+                        placeholder="CHAIR-01&#9;Office chair&#9;4&#10;TABLE-02&#9;Meeting table&#9;1&#10;&#10;10 x LAMP-03"
+                        t-ref="text"
+                        t-att-value="this.state.text"
+                        t-on-paste="(ev) => this.onPaste(ev)"
+                        t-on-input="(ev) => this.onTextInput(ev)"
+                    />
+                </div>
+                <div class="d-flex flex-wrap align-items-center gap-2 mt-3">
+                    <input type="file" class="d-none" accept=".csv,.txt,.tsv,.xlsx" aria-hidden="true" tabindex="-1" t-ref="file" t-on-change="(ev) => this.onFileChange(ev)"/>
+                    <button type="button" class="o_myndaris_paste_file btn btn-secondary" t-on-click="() => this.openFile()">Choose a CSV or XLSX file</button>
+                    <span class="text-muted">or drop it in the box</span>
+                </div>
+                <ul id="myndaris_paste_help" class="text-muted mt-3 mb-0 ps-3">
+                    <li>From Excel, Google Sheets, an e-mail or another program, with or without titles.</li>
+                    <li>It recognises the reference, barcode, name, quantity, unit, price, discount and description.</li>
+                    <li>Nothing is added until you have checked the lines.</li>
+                </ul>
+            </div>
+            <div t-else="" t-att-aria-busy="this.state.busy ? 'true' : 'false'">
+                <t t-call="myndaris_paste_lines.PasteLinesDialog.columns"/>
+                <div t-if="!this.hasProductColumn" class="alert alert-warning mt-3 mb-0" role="status">
+                    Choose over its column which one has the reference, the barcode or the name of the products.
+                </div>
+                <t t-else="">
+                    <t t-call="myndaris_paste_lines.PasteLinesDialog.options"/>
+                    <t t-call="myndaris_paste_lines.PasteLinesDialog.rows"/>
+                </t>
+            </div>
+            <t t-set-slot="footer">
+                <t t-if="!this.state.table">
+                    <button
+                        type="button"
+                        class="o_myndaris_paste_read btn btn-primary"
+                        t-att-disabled="this.state.busy > 0 or !this.state.text.trim()"
+                        t-on-click="() => this.readText()"
+                    >Check the lines</button>
+                    <button type="button" class="btn btn-secondary" t-on-click="() => this.props.close()">Cancel</button>
+                    <span t-if="this.state.busy" class="spinner-border spinner-border-sm text-primary" role="status"><span class="visually-hidden">Loading</span></span>
+                </t>
+                <t t-else="">
+                    <button
+                        type="button"
+                        class="o_myndaris_paste_add btn btn-primary"
+                        t-att-disabled="this.state.busy > 0 or this.summary.problems > 0 or !(this.summary.lines + this.summary.texts)"
+                        t-on-click="() => this.add()"
+                    >Add lines</button>
+                    <button type="button" class="btn btn-secondary" t-on-click="() => this.back()">Back</button>
+                    <button type="button" class="btn btn-secondary d-none d-md-inline-block" t-on-click="() => this.props.close()">Cancel</button>
+                    <span t-if="this.state.busy" class="spinner-border spinner-border-sm text-primary" role="status"><span class="visually-hidden">Loading</span></span>
+                    <div class="o_myndaris_paste_summary ms-md-auto text-md-end" aria-live="polite">
+                        <div>
+                            <span>Lines: <b t-out="this.summary.lines"/></span>
+                            <span t-if="this.summary.texts" class="ms-3">Sections and notes: <b t-out="this.summary.texts"/></span>
+                            <span t-if="this.summary.skipped" class="ms-3">Skipped: <b t-out="this.summary.skipped"/></span>
+                            <span t-if="this.summary.problems" class="ms-3 text-danger">Pending: <b t-out="this.summary.problems"/></span>
+                        </div>
+                        <div class="fs-5">Estimated total without taxes: <b t-out="this.formatPrice(this.summary.total)"/></div>
+                    </div>
+                </t>
+            </t>
+        </Dialog>
+    </t>
+
+    <t t-name="myndaris_paste_lines.PasteLinesDialog.columns">
+        <div class="d-flex flex-wrap align-items-center gap-3 mb-2">
+            <h5 class="o_myndaris_paste_start mb-0 me-auto" tabindex="-1">Columns of your list</h5>
+            <label t-if="this.state.table.sheets.length > 1" class="d-flex align-items-center gap-2">
+                <span>Sheet</span>
+                <select class="form-select form-select-sm w-auto" name="myndaris_paste_sheet" t-on-change="(ev) => this.onSheetChange(ev)">
+                    <option t-foreach="this.state.table.sheets" t-as="sheet" t-key="sheet_index" t-att-value="sheet_index" t-att-selected="this.state.table.sheet === sheet_index" t-out="sheet"/>
+                </select>
+            </label>
+            <label t-else="" class="d-flex align-items-center gap-2">
+                <span>Separator</span>
+                <select
+                    class="form-select form-select-sm w-auto"
+                    name="myndaris_paste_separator"
+                    t-att-disabled="this.state.table.sheets.length > 0"
+                    t-on-change="(ev) => this.onSeparatorChange(ev)"
+                >
+                    <option value="tab" t-att-selected="this.state.table.separator === 'tab'">Cells (tab)</option>
+                    <option value="semicolon" t-att-selected="this.state.table.separator === 'semicolon'">Semicolon ;</option>
+                    <option value="comma" t-att-selected="this.state.table.separator === 'comma'">Comma ,</option>
+                    <option value="pipe" t-att-selected="this.state.table.separator === 'pipe'">Bar |</option>
+                    <option value="spaces" t-att-selected="this.state.table.separator === 'spaces'">Several spaces</option>
+                    <option value="email" t-att-selected="this.state.table.separator === 'email'">Lines of an e-mail</option>
+                    <option value="none" t-att-selected="this.state.table.separator === 'none'">None</option>
+                </select>
+            </label>
+            <label class="d-flex align-items-center gap-2">
+                <span>Decimals</span>
+                <select class="form-select form-select-sm w-auto" name="myndaris_paste_decimal" t-on-change="(ev) => this.onDecimalChange(ev)">
+                    <option value="." t-att-selected="this.state.table.decimal === '.'">1,234.56</option>
+                    <option value="," t-att-selected="this.state.table.decimal === ','">1.234,56</option>
+                </select>
+            </label>
+            <label class="form-check mb-0">
+                <input type="checkbox" class="form-check-input" name="myndaris_paste_header" t-att-checked="this.state.table.header >= 0" t-on-change="(ev) => this.onHeaderChange(ev)"/>
+                <span class="form-check-label">It has titles</span>
+            </label>
+        </div>
+        <div class="table-responsive border rounded">
+            <table class="o_myndaris_paste_columns table table-sm mb-0">
+                <thead>
+                    <tr>
+                        <th t-foreach="this.state.table.columns" t-as="column" t-key="column_index" scope="col">
+                            <select
+                                class="form-select form-select-sm"
+                                t-att-class="{ 'text-muted': column === 'ignore' }"
+                                t-att-aria-label="this.getTitle(column_index) || column_index + 1"
+                                t-att-data-column="column_index"
+                                t-on-change="(ev) => this.onColumnChange(column_index, ev)"
+                            >
+                                <option t-foreach="this.props.info.kinds" t-as="kind" t-key="kind.id" t-att-value="kind.id" t-att-selected="kind.id === column" t-out="kind.name"/>
+                            </select>
+                            <div t-if="this.getTitle(column_index)" class="o_myndaris_paste_title text-truncate px-1 mt-1" t-out="this.getTitle(column_index)"/>
+                        </th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr t-foreach="this.sampleRows" t-as="row" t-key="row_index">
+                        <td t-foreach="row" t-as="cell" t-key="cell_index" class="text-truncate" t-att-class="{ 'text-muted': this.state.table.columns[cell_index] === 'ignore' }" t-out="cell"/>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <p t-if="this.state.table.header > 0" class="o_myndaris_paste_unused text-muted small mt-1 mb-0">Rows above the titles that are not used: <t t-out="this.state.table.header"/></p>
+    </t>
+
+    <t t-name="myndaris_paste_lines.PasteLinesDialog.options">
+        <div class="d-flex flex-wrap column-gap-4 row-gap-1 mt-3">
+            <label t-if="this.hasPrices" class="form-check mb-0">
+                <input type="checkbox" class="form-check-input" name="myndaris_paste_prices" t-att-checked="this.state.usePrices" t-on-change="(ev) => this.onOptionChange('usePrices', ev)"/>
+                <span class="form-check-label">Use the prices and discounts of the list instead of the ones of Odoo</span>
+            </label>
+            <label t-if="this.hasRepeated" class="form-check mb-0">
+                <input type="checkbox" class="form-check-input" name="myndaris_paste_merge" t-att-checked="this.state.merge" t-on-change="(ev) => this.onOptionChange('merge', ev)"/>
+                <span class="form-check-label">Add up the repeated products in one line</span>
+            </label>
+            <label t-if="this.state.hasChoices" class="form-check mb-0">
+                <input type="checkbox" class="form-check-input" name="myndaris_paste_remember" t-att-checked="this.state.remember" t-on-change="(ev) => this.onOptionChange('remember', ev)"/>
+                <span class="form-check-label">Remember the products I choose for <t t-out="this.props.info.contact"/></span>
+            </label>
+        </div>
+    </t>
+
+    <t t-name="myndaris_paste_lines.PasteLinesDialog.rows">
+        <div class="d-flex flex-wrap align-items-center gap-2 mt-3 mb-2">
+            <h5 class="mb-0">Lines to add</h5>
+            <div class="btn-group btn-group-sm ms-2" role="group">
+                <button
+                    type="button"
+                    class="btn btn-secondary"
+                    t-att-class="{ active: !this.state.onlyPending }"
+                    t-att-aria-pressed="this.state.onlyPending ? 'false' : 'true'"
+                    t-on-click="() => (this.state.onlyPending = false)"
+                ><span>All</span> (<t t-out="this.state.results.length"/>)</button>
+                <button
+                    type="button"
+                    class="o_myndaris_paste_pending btn btn-secondary"
+                    t-att-class="{ active: this.state.onlyPending }"
+                    t-att-aria-pressed="this.state.onlyPending ? 'true' : 'false'"
+                    t-on-click="() => (this.state.onlyPending = true)"
+                ><span>To check</span> (<t t-out="this.summary.pending"/>)</button>
+            </div>
+            <div class="d-flex flex-wrap gap-2 ms-md-auto">
+                <button t-if="this.summary.missing.length" type="button" class="o_myndaris_paste_create_all btn btn-sm btn-link" t-on-click="() => this.createMissing()">
+                    <span>Create the missing products</span> (<t t-out="this.summary.missing.length"/>)
+                </button>
+                <button t-if="this.summary.withoutQuantity.length" type="button" class="o_myndaris_paste_use_one btn btn-sm btn-link" t-on-click="() => this.useOneInRows()">
+                    <span>Use 1 in the rows without quantity</span> (<t t-out="this.summary.withoutQuantity.length"/>)
+                </button>
+                <button t-if="this.summary.units.length" type="button" class="o_myndaris_paste_units_all btn btn-sm btn-link" t-on-click="() => this.useProductUnits()">
+                    <span>Use the unit of each product</span> (<t t-out="this.summary.units.length"/>)
+                </button>
+                <button t-if="this.summary.problems" type="button" class="o_myndaris_paste_skip_all btn btn-sm btn-link" t-on-click="() => this.skipProblems()">
+                    <span>Skip the pending rows</span> (<t t-out="this.summary.problems"/>)
+                </button>
+            </div>
+        </div>
+        <p t-if="this.state.onlyPending and !this.filteredResults.length" class="text-muted border rounded p-3 mb-0">There is nothing to check.</p>
+        <table t-elif="this.state.results.length" class="o_myndaris_paste_rows table table-sm align-top mb-0">
+            <thead>
+                <tr>
+                    <th scope="col"><span class="visually-hidden">Row</span></th>
+                    <th scope="col">Status</th>
+                    <th scope="col">In your list</th>
+                    <th scope="col">Product</th>
+                    <th scope="col">Quantity</th>
+                    <th scope="col">Unit</th>
+                    <th scope="col" class="text-end">Price</th>
+                    <th scope="col" class="text-end">Subtotal</th>
+                    <th scope="col">Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr t-foreach="this.visibleResults" t-as="row" t-key="row.index" t-att-data-row="row.index + 1" t-att-class="{ 'o_myndaris_paste_off': ['skip', 'merged'].includes(row.type) }">
+                    <td class="o_myndaris_paste_number text-muted" t-out="row.index + 1"/>
+                    <td class="o_myndaris_paste_status">
+                        <span class="badge" t-att-class="this.getBadge(row).className" t-out="this.getBadge(row).label"/>
+                    </td>
+                    <td class="o_myndaris_paste_source">
+                        <div t-foreach="this.getSource(row)" t-as="text" t-key="text_index" class="text-break" t-att-class="{ 'text-muted small': text_index > 0 }" t-out="text"/>
+                    </td>
+                    <td class="o_myndaris_paste_product">
+                        <t t-if="row.type === 'section'"><b t-out="row.text"/></t>
+                        <t t-elif="row.type === 'note'"><i t-out="row.text"/></t>
+                        <t t-elif="row.type === 'product'">
+                            <t t-if="this.state.editing === row.index">
+                                <ProductSearch text="row.text" autofocus="true" search="(text) => this.searchProducts(text)" onSelect="(product) => this.onProductSelect(row, product)"/>
+                            </t>
+                            <b t-elif="row.create" t-out="row.text"/>
+                            <button
+                                t-elif="row.product"
+                                type="button"
+                                class="btn btn-link text-start p-0"
+                                title="Choose another product"
+                                t-on-click="() => this.edit(row)"
+                                t-out="row.product.name"
+                            />
+                            <select t-elif="row.candidates.length" class="form-select form-select-sm" aria-label="Product" t-on-change="(ev) => this.onCandidateChange(row, ev)">
+                                <option value="" selected="selected">Choose the product</option>
+                                <option t-foreach="row.candidates" t-as="candidate" t-key="candidate.id" t-att-value="candidate.id" t-out="candidate.name"/>
+                                <option value="search">Search another one...</option>
+                            </select>
+                            <ProductSearch t-else="" text="row.text" search="(text) => this.searchProducts(text)" onSelect="(product) => this.onProductSelect(row, product)"/>
+                        </t>
+                        <div t-if="row.product and row.by" class="text-muted small" t-out="row.by"/>
+                        <div
+                            t-foreach="row.messages"
+                            t-as="message"
+                            t-key="message_index"
+                            class="small"
+                            t-attf-class="o_myndaris_paste_{{message.level}}"
+                            t-out="message.text"
+                        />
+                        <div t-if="row.repeated" class="small o_myndaris_paste_info">Repeated in the rows: <t t-out="row.repeated"/></div>
+                    </td>
+                    <td class="o_myndaris_paste_quantity">
+                        <input
+                            t-if="row.type === 'product'"
+                            type="text"
+                            inputmode="decimal"
+                            class="form-control form-control-sm text-end"
+                            aria-label="Quantity"
+                            t-att-value="this.formatQuantity(row.quantity)"
+                            t-on-change="(ev) => this.onQuantityChange(row, ev)"
+                        />
+                    </td>
+                    <td class="o_myndaris_paste_unit">
+                        <t t-if="row.type === 'product' and row.units.length">
+                            <select
+                                t-if="row.units.length > 1 or !row.unit"
+                                class="form-select form-select-sm"
+                                t-att-class="{ 'is-invalid': !row.unit }"
+                                aria-label="Unit"
+                                t-on-change="(ev) => this.onUnitChange(row, ev)"
+                            >
+                                <option t-if="!row.unit" value="" selected="selected">Choose</option>
+                                <option t-foreach="row.units" t-as="unit" t-key="unit.id" t-att-value="unit.id" t-att-selected="unit.id === row.unit" t-out="unit.name"/>
+                            </select>
+                            <span t-else="" t-out="row.units[0].name"/>
+                        </t>
+                    </td>
+                    <td class="o_myndaris_paste_price text-md-end">
+                        <t t-if="row.type === 'product' and (row.product and row.unit or row.create)">
+                            <span class="text-nowrap" t-out="this.formatUnitPrice(row.unit_price)"/>
+                            <div t-if="row.discount" class="small text-nowrap">-<t t-out="this.formatQuantity(row.discount)"/> %</div>
+                            <div t-if="row.pasted_price !== null and this.formatUnitPrice(row.pasted_price) !== this.formatUnitPrice(row.unit_price)" class="small text-muted text-nowrap">List: <t t-out="this.formatUnitPrice(row.pasted_price)"/></div>
+                        </t>
+                    </td>
+                    <td class="o_myndaris_paste_subtotal text-md-end text-nowrap">
+                        <t t-if="row.type === 'product' and (row.product and row.unit or row.create)" t-out="this.formatPrice(row.subtotal)"/>
+                    </td>
+                    <td class="o_myndaris_paste_action">
+                        <select t-if="row.type !== 'merged'" class="form-select form-select-sm" aria-label="Action" t-on-change="(ev) => this.onActionChange(row, ev)">
+                            <option value="product" t-att-selected="this.getAction(row) === 'product'">Add</option>
+                            <option t-if="row.can_create or row.create" value="create" t-att-selected="this.getAction(row) === 'create'">Create product</option>
+                            <option value="section" t-att-selected="this.getAction(row) === 'section'">As section</option>
+                            <option value="note" t-att-selected="this.getAction(row) === 'note'">As note</option>
+                            <option value="skip" t-att-selected="this.getAction(row) === 'skip'">Skip</option>
+                        </select>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        <button t-if="this.filteredResults.length > this.state.pageSize" type="button" class="btn btn-secondary w-100 mt-2" t-on-click="() => this.showMore()">Show more rows</button>
+    </t>
+
+</templates>

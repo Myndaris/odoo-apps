@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.myndaris.business.card</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="website.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//block[@id='website_settings']" position="after">
+                <block title="Business Cards" id="myndaris_card_settings" invisible="not website_id">
+                    <setting id="myndaris_card_design_setting" string="Design" help="For the cards of the whole team. Each card can have a different one.">
+                        <field name="myndaris_card_design" widget="radio"/>
+                        <div class="text-muted small mt-2">
+                            Signature: colored header and round photo. Portrait: big photo with the name over it.
+                            Night: dark background. Paper: classic, with a colored edge.
+                        </div>
+                    </setting>
+                    <setting id="myndaris_card_colors_setting" string="Choose the Colors" help="Off: the main color of the documents of your company.">
+                        <field name="myndaris_card_own_colors"/>
+                        <div class="content-group" invisible="not myndaris_card_own_colors">
+                            <div class="row mt16">
+                                <label class="o_light_label col-lg-5" for="myndaris_card_color" string="Main color"/>
+                                <field name="myndaris_card_color" widget="color" class="col-lg-7"/>
+                            </div>
+                            <div class="row mt8">
+                                <label class="o_light_label col-lg-5" for="myndaris_card_color_accent" string="Color of the button"/>
+                                <field name="myndaris_card_color_accent" widget="color" class="col-lg-7"/>
+                            </div>
+                        </div>
+                    </setting>
+                    <setting id="myndaris_card_self_edit_setting" string="People Can Edit Their Own Card"
+                             help="Only the photo, phones, email, presentation and links. The name, job, address and design stay in the hands of whoever manages the cards.">
+                        <field name="myndaris_card_self_edit"/>
+                    </setting>
+                    <setting id="myndaris_card_off_setting" string="Cards That Are Switched Off"
+                             help="What visitors read when they open the card of somebody who has left.">
+                        <field name="myndaris_card_off_message" class="w-100"
+                               placeholder="This business card is no longer in use. We will be happy to help you: write to us or call us."/>
+                        <div class="mt-3">
+                            <label for="myndaris_card_erase_months" class="o_light_label me-2" string="Months to keep their details"/>
+                            <field name="myndaris_card_erase_months" class="oe_inline" style="max-width: 4rem"/>
+                            <div class="text-muted">
+                                Then the photo, phones, email, job and links are deleted. Only the name and the address of the card stay,
+                                so that its printed QR codes still work. 0 to keep everything.
+                            </div>
+                        </div>
+                    </setting>
+                    <setting id="myndaris_card_credit_setting" help="Optional. It is a small text under the cards.">
+                        <field name="myndaris_card_credit"/>
+                    </setting>
+                </block>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

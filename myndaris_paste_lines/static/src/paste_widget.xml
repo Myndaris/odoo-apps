@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="myndaris_paste_lines.PasteLinesWidget">
+        <div class="o_myndaris_paste_bar d-flex flex-wrap gap-2 py-2 d-print-none">
+            <button
+                t-if="this.canPaste"
+                type="button"
+                class="o_myndaris_paste_open btn btn-sm btn-secondary"
+                title="Add many lines at once from Excel, Google Sheets, an e-mail or a file"
+                t-on-click="() => this.openPaste()"
+            >Paste lines</button>
+            <button
+                t-if="this.hasLines"
+                type="button"
+                class="o_myndaris_paste_copy btn btn-sm btn-secondary"
+                title="Copy the lines of this document to paste them in a spreadsheet"
+                t-on-click="() => this.copy()"
+            >Copy lines</button>
+            <button
+                t-if="this.undoCount"
+                type="button"
+                class="o_myndaris_paste_undo btn btn-sm btn-link"
+                title="Delete the lines that were added in the last paste"
+                t-on-click="() => this.confirmUndo()"
+            ><span>Undo last paste</span> (<t t-out="this.undoCount"/>)</button>
+        </div>
+    </t>
+
+</templates>

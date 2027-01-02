@@ -1,0 +1,7 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_tracking_step_salesman,Tracking steps: salesperson,model_myndaris_tracking_step,sales_team.group_sale_salesman,1,0,0,0
+access_tracking_step_manager,Tracking steps: sales administrator,model_myndaris_tracking_step,sales_team.group_sale_manager,1,1,1,1
+access_tracking_step_designer,Tracking steps: website designer,model_myndaris_tracking_step,website.group_website_designer,1,1,1,1
+access_tracking_event_salesman,Marked tracking steps: salesperson,model_myndaris_tracking_event,sales_team.group_sale_salesman,1,1,1,1
+access_tracking_attempt_system,Tracking attempts: nobody,model_myndaris_tracking_attempt,base.group_system,0,0,0,0
+access_tracking_update_salesman,Tracking update: salesperson,model_myndaris_tracking_update,sales_team.group_sale_salesman,1,1,1,1

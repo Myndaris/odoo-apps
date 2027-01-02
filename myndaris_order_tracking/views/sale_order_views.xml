@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="sale_order_view_form" model="ir.ui.view">
+        <field name="name">sale.order.view.form.inherit.myndaris.order.tracking</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="before">
+                <field name="myndaris_tracking_url" invisible="1"/>
+            </xpath>
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_open_myndaris_tracking_page" type="object" class="oe_stat_button" icon="fa-map-marker"
+                        invisible="not myndaris_tracking_url" help="Open what the customer sees">
+                    <div class="o_stat_info">
+                        <span class="o_stat_text">Tracking Page</span>
+                    </div>
+                </button>
+            </xpath>
+            <xpath expr="//page[@name='other_information']" position="after">
+                <page string="Tracking Page" name="myndaris_tracking" groups="sales_team.group_sale_salesman"
+                      invisible="state not in ('sent', 'sale', 'cancel')">
+                    <field name="myndaris_tracking_note_mail" invisible="1"/>
+                    <field name="myndaris_tracking_available_step_ids" invisible="1"/>
+                    <group>
+                        <group string="What the Customer Sees">
+                            <label for="myndaris_tracking_step_id" invisible="state == 'cancel'"/>
+                            <div invisible="state == 'cancel'" class="d-flex flex-wrap align-items-center gap-2">
+                                <field name="myndaris_tracking_step_id" class="fw-bold w-auto" options="{'no_open': True}"/>
+                                <button name="action_myndaris_tracking_next" type="object" string="Mark the next step"
+                                        class="btn-secondary btn-sm" invisible="not myndaris_tracking_next_step_id"/>
+                            </div>
+                            <field name="myndaris_tracking_next_step_id" options="{'no_open': True}" invisible="not myndaris_tracking_next_step_id"/>
+                            <field name="myndaris_tracking_date" invisible="state == 'cancel'" placeholder="The one promised in the order"/>
+                            <field name="myndaris_tracking_ref" invisible="state == 'cancel'" placeholder="Only if it is not in the delivery order"/>
+                            <field name="myndaris_tracking_link" invisible="state == 'cancel'" widget="url" placeholder="https://"/>
+                        </group>
+                        <group string="Message for the Customer">
+                            <field name="myndaris_tracking_note" placeholder="e.g. Waiting for the manufacturer, about 5 days"/>
+                            <field name="myndaris_tracking_note_date" options="{'show_seconds': false}" invisible="not myndaris_tracking_note_date"/>
+                            <div colspan="2">
+                                <p class="text-muted small mb-2" invisible="not myndaris_tracking_note_mail">The customer gets an email when you save a new note.</p>
+                                <button name="action_send_myndaris_tracking_news" type="object" string="Email the situation and the note now"
+                                        class="btn-secondary btn-sm" invisible="not myndaris_tracking_url"
+                                        confirm="The customer will receive an email with the step of the order, this note and the link to the tracking page."/>
+                            </div>
+                        </group>
+                    </group>
+                    <separator string="Steps Marked by Hand"/>
+                    <p class="text-muted small">Odoo marks the rest of the steps with what it knows. Add a line for your own steps or to go ahead of Odoo, and delete it to go back.</p>
+                    <field name="myndaris_tracking_event_ids">
+                        <list editable="bottom">
+                            <field name="step_id" domain="[('id', 'in', parent.myndaris_tracking_available_step_ids)]" options="{'no_create': True, 'no_open': True}"/>
+                            <field name="date" options="{'show_seconds': false}"/>
+                        </list>
+                    </field>
+                    <group invisible="not myndaris_tracking_url">
+                        <field name="myndaris_tracking_url" widget="CopyClipboardChar" class="d-block"/>
+                        <div colspan="2">
+                            <button name="action_renew_myndaris_tracking_link" type="object" string="Make a new private link" class="btn-link px-0"
+                                    confirm="The links already sent in emails for this order will stop working. Do you want to go on?"/>
+                        </div>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="sale_order_view_search" model="ir.ui.view">
+        <field name="name">sale.order.view.search.inherit.myndaris.order.tracking</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_sales_order_filter"/>
+        <field name="arch" type="xml">
+            <xpath expr="//filter[@name='my_sale_orders_filter']" position="after">
+                <separator/>
+                <filter name="myndaris_tracking_note" string="With Public Note" domain="[('myndaris_tracking_note', '!=', False)]"/>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

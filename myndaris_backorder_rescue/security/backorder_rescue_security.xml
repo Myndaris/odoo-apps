@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="myndaris_backorder_rescue_rule_own" model="ir.rule">
+        <field name="name">Recover cancelled quantities: own windows</field>
+        <field name="model_id" ref="model_myndaris_backorder_rescue"/>
+        <field name="domain_force">[('create_uid', '=', user.id)]</field>
+    </record>
+
+    <record id="myndaris_backorder_rescue_line_rule_own" model="ir.rule">
+        <field name="name">Recover cancelled quantities lines: own windows</field>
+        <field name="model_id" ref="model_myndaris_backorder_rescue_line"/>
+        <field name="domain_force">[('create_uid', '=', user.id)]</field>
+    </record>
+</odoo>

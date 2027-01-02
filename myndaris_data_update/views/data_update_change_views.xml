@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="data_update_change_view_list" model="ir.ui.view">
+        <field name="name">myndaris.data.update.change.list</field>
+        <field name="model">myndaris.data.update.change</field>
+        <field name="arch" type="xml">
+            <list create="0" edit="0" delete="0" action="action_open_update" type="object" decoration-muted="state == 'rejected'">
+                <header>
+                    <button name="action_accept" type="object" string="Accept" class="btn-primary" confirm="Do you want to write the chosen changes in the contacts?"/>
+                    <button name="action_reject" type="object" string="Reject" confirm="Do you want to reject the chosen changes? The contacts will stay as they are."/>
+                </header>
+                <field name="partner_id" width="180px"/>
+                <field name="label" class="fw-bold" width="180px"/>
+                <field name="old_text" width="230px"/>
+                <field name="new_text" width="230px" decoration-success="state == 'accepted'"/>
+                <field name="notes" class="text-warning-emphasis"/>
+                <field name="answered_by" optional="hide"/>
+                <field name="date_answered" widget="datetime" options="{'show_time': false}" width="120px" optional="hide"/>
+                <field name="user_id" widget="many2one_avatar_user" optional="hide"/>
+                <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+                <field name="decided_by_id" optional="hide"/>
+                <field name="state" widget="badge" decoration-warning="state == 'pending'" decoration-success="state == 'accepted'" optional="hide"/>
+                <button name="action_accept" type="object" string="Accept" icon="fa-check" class="btn-secondary" invisible="state != 'pending'"/>
+                <button name="action_reject" type="object" string="Reject" icon="fa-times" class="btn-secondary" invisible="state != 'pending'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="data_update_change_view_search" model="ir.ui.view">
+        <field name="name">myndaris.data.update.change.search</field>
+        <field name="model">myndaris.data.update.change</field>
+        <field name="arch" type="xml">
+            <search string="Search Changes">
+                <field name="partner_id" operator="child_of"/>
+                <field name="new_text"/>
+                <field name="old_text"/>
+                <filter name="pending" string="To Review" domain="[('state', '=', 'pending')]"/>
+                <filter name="accepted" string="Accepted" domain="[('state', '=', 'accepted')]"/>
+                <filter name="rejected" string="Rejected" domain="[('state', '=', 'rejected')]"/>
+                <separator/>
+                <filter name="my_changes" string="My Contacts to Review" domain="[('user_id', '=', uid)]"/>
+                <separator/>
+                <filter name="date_answered" string="Answered On" date="date_answered"/>
+                <group>
+                    <filter name="group_partner" string="Contact" context="{'group_by': 'partner_id'}"/>
+                    <filter name="group_kind" string="Type" context="{'group_by': 'kind'}"/>
+                    <filter name="group_user" string="Responsible" context="{'group_by': 'user_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_data_update_change" model="ir.actions.act_window">
+        <field name="name">Changes to Review</field>
+        <field name="res_model">myndaris.data.update.change</field>
+        <field name="view_mode">list</field>
+        <field name="context">{'search_default_pending': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">There are no changes to review</p>
+            <p>When a customer corrects something, you see it here next to what you have now, and you decide. Choose some contacts and press Actions &gt; Ask to check their data.</p>
+        </field>
+    </record>
+
+</odoo>

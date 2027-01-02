@@ -1,0 +1,66 @@
+<section style="max-width: 880px; margin: 0 auto; padding: 32px 16px; font-family: Arial, Helvetica, sans-serif; color: #2b2b2b; line-height: 1.6;">
+    <img src="banner.png" alt="Contact Data Update for Odoo: customers check and correct their own details" style="display: block; width: 100%; height: auto; margin: 0 0 24px 0;"/>
+    <h1 style="font-size: 30px; margin: 0 0 8px 0;">Contact Data Update for Odoo: let customers update their contact details</h1>
+    <p style="font-size: 17px; margin: 0 0 24px 0;">Old addresses, wrong emails and missing tax numbers? Ask your customers and vendors to check their own data with a private link. They confirm or correct it in a minute, without an account, and you approve each change before it reaches Odoo.</p>
+
+    <h2 style="font-size: 22px; margin: 24px 0 8px 0;">What it does</h2>
+    <ul style="padding-left: 20px;">
+        <li><strong>Ask one contact or hundreds.</strong> Choose them in the list of contacts and press "Ask to check their data". Before sending, you see who receives the email and who is left out and why: no email, wrong address, asked not long ago, repeated address.</li>
+        <li><strong>A page without an account.</strong> The customer sees the details that you have, in their language, and presses "Everything is correct" or corrects what is wrong, on a phone or on a computer.</li>
+        <li><strong>You choose what they see.</strong> Name, tax number, address, delivery addresses, email, phone, website, language, the contact for invoices and the contact for orders. Each one can be asked, only shown or hidden; the name is always shown.</li>
+        <li><strong>Nothing changes by itself.</strong> You review each answer with the old and the new values side by side, and accept or reject them one by one or all together. If you want, new phone numbers and websites are accepted without review.</li>
+        <li><strong>Warnings where a mistake is expensive.</strong> New email address, tax number that another contact already has, change of country, customer with invoices or confirmed orders, address or person that is not used any more, or data that changed in Odoo in the meantime. "Accept All" leaves these out, so that you decide them one by one.</li>
+        <li><strong>Delivery addresses of past orders are kept.</strong> A different delivery address is created as a new contact and the old one is archived. The main address is changed in the contact itself, as in Odoo, with a warning if there are documents with the old one.</li>
+        <li><strong>Data cleaning without sending anything.</strong> Filters for contacts that nobody has checked for two years, or without tax number, postcode or email, and the date of the last check in each contact. If you check the data by phone, mark it by hand.</li>
+        <li><strong>Campaigns.</strong> See how many emails were sent and opened, who confirmed, who changed something, who has not answered and which addresses are wrong, with one or two automatic reminders. If the mail server fails, the emails are tried again and you see which ones did not go out.</li>
+        <li><strong>Written down.</strong> The history of the contact says what changed, who answered and who approved it.</li>
+        <li>Works with several companies and languages. English and Spanish are included. The Website and Invoicing apps are not needed.</li>
+    </ul>
+
+    <!-- screenshots -->
+    <h2 style="font-size: 22px; margin: 24px 0 8px 0;">Screenshots</h2>
+    <p style="margin: 16px 0 6px 0;">Review each answer with the old and the new values side by side. Nothing changes until you accept it.</p>
+    <img src="main_screenshot.jpg" alt="Review each answer with the old and the new values side by side. Nothing changes until you accept it" style="display: block; width: 100%; height: auto; border: 1px solid #dddddd;"/>
+    <p style="margin: 16px 0 6px 0;">What your customer sees: one page without an account, in their own language. They confirm it or correct it.</p>
+    <img src="screenshot_2.jpg" alt="What your customer sees: one page without an account, in their own language. They confirm it or correct it" style="display: block; width: 100%; height: auto; border: 1px solid #dddddd;"/>
+    <p style="margin: 16px 0 6px 0;">The email explains who asks, why and how to be sure that it is real. You can change every word.</p>
+    <img src="screenshot_3.jpg" alt="The email explains who asks, why and how to be sure that it is real. You can change every word" style="display: block; width: 100%; height: auto; border: 1px solid #dddddd;"/>
+    <p style="margin: 16px 0 6px 0;">Each campaign at a glance: sent, opened, confirmed, with changes, not answered and wrong addresses.</p>
+    <img src="screenshot_4.jpg" alt="Each campaign at a glance: sent, opened, confirmed, with changes, not answered and wrong addresses" style="display: block; width: 100%; height: auto; border: 1px solid #dddddd;"/>
+    <p style="margin: 16px 0 6px 0;">Choose the contacts and see who receives the email, who is left out and why, before anything is sent.</p>
+    <img src="screenshot_5.jpg" alt="Choose the contacts and see who receives the email, who is left out and why, before anything is sent" style="display: block; width: 100%; height: auto; border: 1px solid #dddddd;"/>
+    <!-- /screenshots -->
+
+    <h2 style="font-size: 22px; margin: 24px 0 8px 0;">How to configure it</h2>
+    <ol style="padding-left: 20px;">
+        <li>Install the module. It is ready to use: in <strong>Contacts &gt; Data Checks &gt; Settings</strong> you can choose what the customers see, the reminders and how long the link works.</li>
+        <li>In the same settings, press "See the page" to see it with the details of your own company, and "Edit the email" to write the email in your own words.</li>
+        <li>Open <strong>Contacts &gt; Data Checks &gt; Contacts to Check</strong>, choose some and press "Ask to Check Their Data". Start with a few that you know well.</li>
+        <li>Review the answers in <strong>Changes to Review</strong>. The person in charge, who also needs the permission to create contacts, receives an activity for each answer with changes.</li>
+        <li>It needs an outgoing mail server in Odoo. To know which addresses are wrong, set up also Odoo's own bounce address. Users need the permission to create contacts.</li>
+    </ol>
+
+    <h2 style="font-size: 22px; margin: 24px 0 8px 0;">Security and personal data</h2>
+    <ul style="padding-left: 20px;">
+        <li>The link only goes to the email address already stored in Odoo, and your users cannot see it or send it to anybody else. It is long and random, works for one answer, expires after the days that you choose and can be cancelled. Expired, used and wrong links show the same page.</li>
+        <li>The page never shows balances, prices, documents or notes. It never asks for bank accounts, passwords or copies of identity documents, and the email says so.</li>
+        <li>New email addresses are always reviewed by a person, with the advice to call the phone number that you already had.</li>
+        <li>It stores who was asked, when they opened the page and answered, the old and the new details, and the comments. The finished checks are deleted after 24 months; you can change the months.</li>
+        <li>It sends emails through your own Odoo. The module uses no external service and does not track the visitors. If your website has its own statistics, they can count the visit like any other page, but the address that they see does not contain the private link. To slow down people who try links at random, the internet address of those who open wrong links is kept in memory for one hour.</li>
+    </ul>
+
+    <h2 style="font-size: 22px; margin: 24px 0 8px 0;">What it does not do</h2>
+    <ul style="padding-left: 20px;">
+        <li>It does not check that the person who answers is who they say: whoever can read that mailbox can open the link. That is why you review the answers.</li>
+        <li>It checks the format of the tax number with the rules of each country, not in the official registers.</li>
+        <li>It asks about the customer, its addresses and its contacts for invoices and orders. It does not ask each person of a company for their own phone and email.</li>
+        <li>The contact for orders is a mark for your team: Odoo does not send the orders to that person by itself. The contact for invoices is the normal invoice address of Odoo.</li>
+        <li>It does not ask for bank accounts or documents, and it does not merge repeated contacts.</li>
+        <li>"Opened" means that somebody opened the page of the link, not that they read the email. Some mail protection programs also open the links.</li>
+        <li>It asks about one customer at a time: if a person manages several companies, each one receives its own email.</li>
+        <li>It helps to keep the data accurate, but each company has to decide how it informs its contacts about their data.</li>
+    </ul>
+
+    <p style="margin-top: 32px; font-size: 14px; color: #555555;">The page can show a small "Powered by Myndaris" credit. It is optional and off by default.</p>
+    <p style="font-size: 14px; color: #555555;">Free module under the LGPL-3 license, made by Myndaris.</p>
+</section>

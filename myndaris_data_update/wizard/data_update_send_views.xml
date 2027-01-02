@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="data_update_send_view_form" model="ir.ui.view">
+        <field name="name">myndaris.data.update.send.form</field>
+        <field name="model">myndaris.data.update.send</field>
+        <field name="arch" type="xml">
+            <form string="Ask to Check Their Data">
+                <p>
+                    Each contact receives an email in their language with a private link, valid for <field name="valid_days" class="oe_inline"/> days.
+                    They see their details and confirm or correct them.
+                    <span invisible="is_automatic">Nothing changes in Odoo until you review it.</span>
+                    <span invisible="not is_automatic">You review the changes, except the phone numbers or websites that your settings accept without review.</span>
+                </p>
+                <div class="alert alert-warning" role="alert" invisible="selected_count">
+                    Nobody is going to receive the email. Look at the notices of the list.
+                </div>
+                <group>
+                    <group>
+                        <field name="user_id" options="{'no_create': True, 'no_open': True}"/>
+                    </group>
+                    <group>
+                        <field name="campaign_name" invisible="line_count &lt; 2" required="line_count &gt; 1"/>
+                        <field name="company_id" groups="base.group_multi_company" options="{'no_open': True}"/>
+                    </group>
+                </group>
+                <field name="line_ids">
+                    <list editable="bottom" create="0" delete="0" decoration-muted="is_blocked" limit="80">
+                        <field name="selected" readonly="is_blocked" width="60px"/>
+                        <field name="partner_id" force_save="1" options="{'no_open': True}" width="165px"/>
+                        <field name="recipient_id" options="{'no_create': True, 'no_open': True}" width="165px"/>
+                        <field name="email" width="225px"/>
+                        <field name="note" decoration-warning="not is_blocked" force_save="1"/>
+                        <field name="is_blocked" column_invisible="1" force_save="1"/>
+                    </list>
+                </field>
+                <div class="text-muted">
+                    Emails to send: <field name="selected_count" class="fw-bold oe_inline"/>
+                    <span class="ms-3">Left out: <field name="left_count" class="fw-bold oe_inline"/></span>
+                </div>
+                <field name="line_count" invisible="1"/>
+                <field name="is_automatic" invisible="1"/>
+                <footer>
+                    <button name="action_send" type="object" string="Send" class="btn-primary" data-hotkey="q" invisible="not selected_count"/>
+                    <button name="action_preview" type="object" string="See the Page" class="btn-secondary"/>
+                    <button special="cancel" string="Discard" class="btn-secondary" data-hotkey="x"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+</odoo>

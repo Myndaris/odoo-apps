@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <menuitem id="business_card_menu_root" name="Business Cards" sequence="96"
+              web_icon="myndaris_business_card,static/img/menu_icon.png" groups="base.group_user"/>
+
+    <menuitem id="business_card_menu_cards" name="Cards" sequence="10"
+              parent="business_card_menu_root" action="business_card_action"/>
+
+    <menuitem id="business_card_menu_create" name="Create for the Team" sequence="20"
+              parent="business_card_menu_root" action="business_card_create_action" groups="group_card_manager"/>
+
+    <menuitem id="business_card_menu_statistics" name="Statistics" sequence="30"
+              parent="business_card_menu_root" action="business_card_stat_action"/>
+
+    <menuitem id="business_card_menu_settings" name="Settings" sequence="40"
+              parent="business_card_menu_root" action="website.action_website_configuration" groups="base.group_system"/>
+
+</odoo>

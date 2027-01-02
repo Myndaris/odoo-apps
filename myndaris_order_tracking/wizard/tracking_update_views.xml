@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="tracking_update_view_form" model="ir.ui.view">
+        <field name="name">myndaris.tracking.update.view.form</field>
+        <field name="model">myndaris.tracking.update</field>
+        <field name="arch" type="xml">
+            <form string="Update Tracking">
+                <p class="text-muted">The customers see the changes at once in the tracking page. Draft and cancelled orders are left out.</p>
+                <group>
+                    <group>
+                        <field name="step_id" context="{'myndaris_tracking_where': True}" options="{'no_create': True}" placeholder="Leave as it is"/>
+                        <field name="date" invisible="not step_id"/>
+                        <field name="expected_date" placeholder="Leave as it is"/>
+                    </group>
+                    <group>
+                        <field name="send_mail"/>
+                    </group>
+                </group>
+                <group>
+                    <field name="note" placeholder="e.g. Waiting for the manufacturer, about 5 days"/>
+                    <field name="order_ids" widget="many2many_tags" options="{'no_create': True}"/>
+                </group>
+                <footer>
+                    <button name="action_apply" type="object" string="Update" class="btn-primary" data-hotkey="q"/>
+                    <button special="cancel" string="Discard" class="btn-secondary" data-hotkey="x"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="tracking_update_action" model="ir.actions.act_window">
+        <field name="name">Update Tracking</field>
+        <field name="res_model">myndaris.tracking.update</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="binding_model_id" ref="sale.model_sale_order"/>
+        <field name="binding_view_types">list,kanban</field>
+        <field name="groups_id" eval="[(4, ref('sales_team.group_sale_salesman'))]"/>
+    </record>
+
+</odoo>

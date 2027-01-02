@@ -1,0 +1,59 @@
+<section style="max-width: 880px; margin: 0 auto; padding: 32px 16px; font-family: Arial, Helvetica, sans-serif; color: #2b2b2b; line-height: 1.6;">
+    <img src="banner.png" alt="Dispatch Countdown for Odoo eCommerce: shipping cut-off countdown and estimated delivery date" style="display: block; width: 100%; height: auto; margin: 0 0 24px 0;"/>
+    <h1 style="font-size: 30px; margin: 0 0 8px 0;">Dispatch Countdown for Odoo eCommerce</h1>
+    <p style="font-size: 17px; margin: 0 0 24px 0;">Show a shipping cut-off countdown and the estimated delivery date on the product page and in the cart: "Order within 2 h 14 min and it ships today. Estimated arrival: Tuesday, January 5 – Wednesday, January 6".</p>
+
+    <h2 style="font-size: 22px; margin: 24px 0 8px 0;">What it does</h2>
+    <ul style="padding-left: 20px;">
+        <li><strong>Answers the question that stops a purchase:</strong> when does it leave, and when do I get it?</li>
+        <li><strong>Uses your real timetable:</strong> a cut-off time for each day of the week, the days without dispatch, the days on which your carriers deliver, and the time zone of your warehouse. Clock changes, the end of the month and several holidays in a row are calculated correctly.</li>
+        <li><strong>Knows your holidays:</strong> write them, repeat them every year or import the public holidays of the working calendar of your company.</li>
+        <li><strong>Adds the preparation time:</strong> for the whole shop, for a category or for a product, or from the customer lead time of Odoo, if you use Inventory. The cart waits for the slowest product.</li>
+        <li><strong>Different transit days by destination:</strong> countries, country groups, and states or provinces such as islands. Customers of a country without transit days see when the order leaves, and no invented arrival date.</li>
+        <li><strong>A text for each situation:</strong> before the cut-off, after it, day without dispatch, holiday, long preparation, back order, out of stock, services and digital products, and orders to collect. All of them can be changed and translated, and the dates are written in the language of the visitor.</li>
+        <li><strong>Live countdown, or only text</strong> with the cut-off time. Choose the position, the style, the icon and the date format. It uses the colors of your theme.</li>
+        <li><strong>An honest countdown:</strong> it only exists while there is a real cut-off ahead, it is the same for everybody and it never restarts for each visitor. The server calculates it, so a wrong clock in the computer of the visitor does not matter. At zero, the text changes to the next real dispatch without reloading the page.</li>
+        <li><strong>Keeps the estimate in the order:</strong> the customer sees it in the confirmation page, in the confirmation email and in the customer portal, marked as an estimate. Your sales team sees it in the order and can correct it, or add a date to an order that has none.</li>
+        <li><strong>Preview before you publish:</strong> check what a customer would see on Friday at 18:00, from any country and in any language, with the calendar of the next two weeks.</li>
+        <li><strong>Accessible:</strong> screen readers are not interrupted every second, and the seconds are not shown to visitors who prefer reduced motion.</li>
+    </ul>
+
+    <!-- screenshots -->
+    <h2 style="font-size: 22px; margin: 24px 0 8px 0;">Screenshots</h2>
+    <p style="margin: 16px 0 6px 0;">On the product page: how long is left to get the order out today, and when it arrives.</p>
+    <img src="main_screenshot.jpg" alt="On the product page: how long is left to get the order out today, and when it arrives" style="display: block; width: 100%; height: auto; border: 1px solid #dddddd;"/>
+    <p style="margin: 16px 0 6px 0;">In the cart, the message waits for the slowest product: here, one that is made to order.</p>
+    <img src="screenshot_2.jpg" alt="In the cart, the message waits for the slowest product: here, one that is made to order" style="display: block; width: 100%; height: auto; border: 1px solid #dddddd;"/>
+    <p style="margin: 16px 0 6px 0;">The preview: what a customer would see on Friday at 18:00, and the next two weeks.</p>
+    <img src="screenshot_3.jpg" alt="The preview: what a customer would see on Friday at 18:00, and the next two weeks" style="display: block; width: 100%; height: auto; border: 1px solid #dddddd;"/>
+    <p style="margin: 16px 0 6px 0;">The timetable: cut-off time and delivery days of each weekday, and the holidays.</p>
+    <img src="screenshot_4.jpg" alt="The timetable: cut-off time and delivery days of each weekday, and the holidays" style="display: block; width: 100%; height: auto; border: 1px solid #dddddd;"/>
+    <p style="margin: 16px 0 6px 0;">The estimate is saved in the order, where your sales team sees it and can correct it.</p>
+    <img src="screenshot_5.jpg" alt="The estimate is saved in the order, where your sales team sees it and can correct it" style="display: block; width: 100%; height: auto; border: 1px solid #dddddd;"/>
+    <!-- /screenshots -->
+
+    <h2 style="font-size: 22px; margin: 24px 0 8px 0;">How to configure it</h2>
+    <ol style="padding-left: 20px;">
+        <li>Install the module and go to <strong>Website &gt; Configuration &gt; eCommerce &gt; Dispatch Countdown</strong>. Nothing is shown in your shop yet.</li>
+        <li>Check the time zone and write the cut-off time of each day. Leave some margin to prepare the last orders before the carrier comes.</li>
+        <li>Add your holidays, the days of preparation and the days in transit.</li>
+        <li>Press <strong>Preview</strong> and try some days and times.</li>
+        <li>When everything is right, turn on <strong>Show in the Shop</strong>.</li>
+    </ol>
+    <p>Products and categories have their own option, <strong>Dispatch Message</strong>, with their preparation days or their own text. Several websites can have different timetables.</p>
+
+    <h2 style="font-size: 22px; margin: 24px 0 8px 0;">What it does not do</h2>
+    <ul style="padding-left: 20px;">
+        <li>It does not know if your timetable is right: if the hours, the holidays or the transit days are wrong, the dates will be wrong too.</li>
+        <li>It does not ask the carriers for their real transit times, and it does not change the dates of your deliveries in Inventory.</li>
+        <li>The dates count from the moment the order is confirmed. With a wire transfer, they are calculated when you receive the payment.</li>
+        <li>Without an address, the country comes from the IP address of the visitor, if your Odoo has a GeoIP database. Nothing is stored and no external service is called. States and provinces are only known when the customer has an address.</li>
+        <li>Below the button to buy, Odoo writes a fixed text: "Shipping: 2-3 Business Days". Change it or remove it in the website editor, so that it does not contradict the dates.</li>
+        <li>The general transit days are only used for the country of your company. For the other countries to which you ship, add a destination with their days.</li>
+        <li>Products only run out of stock if you use the stock of Odoo in your shop.</li>
+        <li>It has no invented urgency: no "last units", no people looking at the product and no countdowns that start again.</li>
+    </ul>
+    <p>Data: the module saves the estimated dates in the order, and nothing else about your customers. It adds the estimate to the order emails that Odoo already sends, and you can turn it off.</p>
+
+    <p style="margin-top: 32px; font-size: 14px; color: #555555;">Free module under the LGPL-3 license, made by Myndaris.</p>
+</section>

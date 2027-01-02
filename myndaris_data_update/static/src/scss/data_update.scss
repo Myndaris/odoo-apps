@@ -1,0 +1,79 @@
+// Nobody needs an account here, so these pages do not offer to sign in, and the logo fits on a phone.
+.o_myndaris_data_page header {
+    a[href*="/web/login"] {
+        display: none;
+    }
+
+    .navbar-brand {
+        flex-shrink: 1;
+        min-width: 0;
+
+        img {
+            max-width: 100%;
+        }
+    }
+}
+
+.o_myndaris_data {
+    max-width: 800px;
+
+    .o_myndaris_data_text {
+        white-space: pre-line;
+        overflow-wrap: anywhere;
+    }
+
+    .o_myndaris_data_list > div {
+        display: grid;
+        grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+        gap: 1rem;
+        padding: 0.75rem 0;
+        border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+
+        &:first-child {
+            padding-top: 0;
+        }
+
+        &:last-child {
+            padding-bottom: 0;
+            border-bottom: 0;
+        }
+
+        dt,
+        dd {
+            margin: 0;
+        }
+
+        @media (max-width: 575.98px) {
+            grid-template-columns: minmax(0, 1fr);
+            gap: 0.125rem;
+        }
+    }
+
+    .o_myndaris_data_missing {
+        color: #8a4b00;
+        font-style: italic;
+    }
+
+    .o_myndaris_data_locked {
+        background-color: rgba(0, 0, 0, 0.05);
+    }
+
+    .o_myndaris_data_safety {
+        color: #1d4b42;
+        background-color: #e6f2ef;
+    }
+
+    summary {
+        cursor: pointer;
+
+        &:focus-visible {
+            outline: 2px solid currentColor;
+            outline-offset: 2px;
+        }
+    }
+
+    // Offer the next new address only when the previous one is in use.
+    .o_myndaris_data_new:not([open]) + .o_myndaris_data_new:not([open]) {
+        display: none;
+    }
+}

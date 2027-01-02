@@ -1,0 +1,731 @@
+// The sides of the book depend on its own reading direction, and not on the language of the website.
+/*!rtl:begin:ignore*/
+
+$o-myndaris-flipbook-turn: .75s cubic-bezier(.4, .05, .35, 1);
+
+.o_myndaris_flipbook {
+    --o-flipbook-stage: #e9ecef;
+    --o-flipbook-bar: #ffffff;
+    --o-flipbook-ink: #2b3138;
+    --o-flipbook-line: #d5d9dd;
+    --o-flipbook-hover: rgba(33, 37, 41, .09);
+
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid var(--o-flipbook-line);
+    border-radius: .5rem;
+    background-color: var(--o-flipbook-bar);
+    color: var(--o-flipbook-ink);
+
+    &.o_myndaris_flipbook_dark {
+        --o-flipbook-stage: #23272d;
+        --o-flipbook-bar: #2f353c;
+        --o-flipbook-ink: #f1f3f5;
+        --o-flipbook-line: #454c54;
+        --o-flipbook-hover: rgba(255, 255, 255, .14);
+    }
+
+    button,
+    input,
+    .o_myndaris_flipbook_tools a {
+        &:focus-visible {
+            outline: 2px solid currentColor;
+            outline-offset: 2px;
+        }
+    }
+}
+
+.o_myndaris_flipbook_main {
+    position: relative;
+    height: 72vh;
+    min-height: 380px;
+    max-height: 1000px;
+    background-color: var(--o-flipbook-stage);
+
+    .o_myndaris_flipbook_ready & {
+        min-height: 0;
+    }
+}
+
+// === Before the book is open === //
+
+.o_myndaris_flipbook_poster {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 28px;
+    background-color: var(--o-flipbook-stage);
+
+    .o_myndaris_flipbook_ready &,
+    .o_myndaris_flipbook_failed & {
+        display: none;
+    }
+
+    img {
+        max-width: 100%;
+        max-height: 100%;
+        box-shadow: 0 6px 22px rgba(0, 0, 0, .2);
+    }
+}
+
+.o_myndaris_flipbook_loading {
+    position: absolute;
+    bottom: 1rem;
+    display: flex;
+    gap: .5rem;
+    align-items: center;
+    margin: 0;
+    padding: .35rem .9rem;
+    border-radius: 2rem;
+    background-color: rgba(23, 26, 30, .86);
+    color: #ffffff;
+    font-size: .875rem;
+
+    // The website editor shows the cover without opening the book.
+    .editor_enable &,
+    .o_editable & {
+        display: none;
+    }
+}
+
+.o_myndaris_flipbook_spinner {
+    width: 1rem;
+    height: 1rem;
+    border: 2px solid rgba(255, 255, 255, .4);
+    border-top-color: #ffffff;
+    border-radius: 50%;
+    animation: o_myndaris_flipbook_spin 1s linear infinite;
+}
+
+.o_myndaris_flipbook_error {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    text-align: center;
+}
+
+.o_myndaris_flipbook_failed {
+    .o_myndaris_flipbook_arrow,
+    .o_myndaris_flipbook_bar {
+        display: none;
+    }
+}
+
+// === Book === //
+
+.o_myndaris_flipbook_stage {
+    display: flex;
+    height: 100%;
+    overflow: hidden;
+    touch-action: pan-y pinch-zoom;
+    user-select: none;
+
+    &:focus-visible {
+        outline: 2px solid currentColor;
+        outline-offset: -4px;
+    }
+
+    .o_myndaris_flipbook_zoomed & {
+        overflow: auto;
+        touch-action: auto;
+        cursor: grab;
+
+        &:active {
+            cursor: grabbing;
+        }
+    }
+}
+
+.o_myndaris_flipbook_book {
+    --o-flipbook-direction: 1;
+    --o-flipbook-hinge-start: 0%;
+    --o-flipbook-hinge-end: 100%;
+
+    position: relative;
+    flex: none;
+    margin: auto;
+    transition: transform $o-myndaris-flipbook-turn;
+
+    &[dir="rtl"] {
+        --o-flipbook-hinge-start: 100%;
+        --o-flipbook-hinge-end: 0%;
+    }
+
+    &.o_myndaris_flipbook_first {
+        transform: translateX(calc(-25% * var(--o-flipbook-direction)));
+    }
+
+    &.o_myndaris_flipbook_last {
+        transform: translateX(calc(25% * var(--o-flipbook-direction)));
+    }
+
+    // Shadow of the fold between the two pages.
+    .o_myndaris_flipbook_double &::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: 46%;
+        z-index: 3;
+        width: 8%;
+        background: linear-gradient(90deg, rgba(0, 0, 0, 0), rgba(0, 0, 0, .09) 44%, rgba(0, 0, 0, .22) 50%, rgba(0, 0, 0, .09) 56%, rgba(0, 0, 0, 0));
+        pointer-events: none;
+        transition: opacity .3s;
+    }
+
+    .o_myndaris_flipbook_double &.o_myndaris_flipbook_first::after,
+    .o_myndaris_flipbook_double &.o_myndaris_flipbook_last::after {
+        opacity: 0;
+    }
+}
+
+.o_myndaris_flipbook_side,
+.o_myndaris_flipbook_leaf {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    inset-inline-start: 0;
+    width: 100%;
+
+    .o_myndaris_flipbook_double & {
+        width: 50%;
+    }
+}
+
+.o_myndaris_flipbook_double .o_myndaris_flipbook_side_end,
+.o_myndaris_flipbook_leaf.o_myndaris_flipbook_forward {
+    inset-inline-start: 50%;
+}
+
+.o_myndaris_flipbook_sheet {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #ffffff;
+
+    &::before {
+        content: "";
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 2rem;
+        height: 2rem;
+        margin: -1rem;
+        border: 3px solid rgba(0, 0, 0, .12);
+        border-top-color: rgba(0, 0, 0, .5);
+        border-radius: 50%;
+        animation: o_myndaris_flipbook_spin 1s linear infinite;
+    }
+
+    &.o_myndaris_flipbook_drawn {
+        background-color: transparent;
+
+        &::before {
+            content: none;
+        }
+    }
+
+    .o_myndaris_flipbook_wide:not(.o_myndaris_flipbook_zoomed) & {
+        cursor: pointer;
+    }
+}
+
+// It covers the spinner.
+.o_myndaris_flipbook_problem {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+    padding: 1.5rem;
+    background-color: #ffffff;
+    color: #495057;
+    text-align: center;
+}
+
+.o_myndaris_flipbook_paper {
+    position: relative;
+    background-color: #ffffff;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, .2);
+
+    canvas {
+        display: block;
+        width: 100%;
+        height: 100%;
+    }
+}
+
+.o_myndaris_flipbook_link {
+    position: absolute;
+    left: var(--o-flipbook-x);
+    border-radius: 2px;
+
+    &:hover {
+        background-color: rgba(255, 213, 79, .35);
+    }
+
+    &:focus-visible {
+        outline: 3px solid #0b57d0;
+    }
+}
+
+// === Turning a page === //
+
+.o_myndaris_flipbook_leaf {
+    z-index: 2;
+    transform-origin: var(--o-flipbook-hinge-start) 50%;
+    transform-style: preserve-3d;
+
+    &.o_myndaris_flipbook_forward {
+        animation: o_myndaris_flipbook_forward $o-myndaris-flipbook-turn both;
+    }
+
+    &.o_myndaris_flipbook_backward {
+        transform-origin: var(--o-flipbook-hinge-end) 50%;
+        animation: o_myndaris_flipbook_backward $o-myndaris-flipbook-turn both;
+    }
+
+    &.o_myndaris_flipbook_forward_single {
+        animation: o_myndaris_flipbook_single $o-myndaris-flipbook-turn both;
+    }
+
+    &.o_myndaris_flipbook_backward_single {
+        animation: o_myndaris_flipbook_single $o-myndaris-flipbook-turn reverse both;
+    }
+}
+
+.o_myndaris_flipbook_face {
+    position: absolute;
+    inset: 0;
+    backface-visibility: hidden;
+
+    // It gets darker while the page is up.
+    &::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background-color: #000000;
+        opacity: 0;
+        pointer-events: none;
+        animation: o_myndaris_flipbook_shade $o-myndaris-flipbook-turn both;
+    }
+
+    &.o_myndaris_flipbook_empty {
+        background-color: #f8f9fa;
+    }
+}
+
+.o_myndaris_flipbook_back {
+    transform: rotateY(180deg);
+}
+
+@keyframes o_myndaris_flipbook_forward {
+    from { transform: rotateY(0deg); }
+    to { transform: rotateY(calc(-180deg * var(--o-flipbook-direction))); }
+}
+
+@keyframes o_myndaris_flipbook_backward {
+    from { transform: rotateY(0deg); }
+    to { transform: rotateY(calc(180deg * var(--o-flipbook-direction))); }
+}
+
+@keyframes o_myndaris_flipbook_single {
+    from { transform: rotateY(0deg); }
+    to { transform: rotateY(calc(-112deg * var(--o-flipbook-direction))); }
+}
+
+@keyframes o_myndaris_flipbook_shade {
+    0%, 100% { opacity: 0; }
+    50% { opacity: .26; }
+}
+
+@keyframes o_myndaris_flipbook_spin {
+    to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .o_myndaris_flipbook_book,
+    .o_myndaris_flipbook_cover img {
+        transition: none;
+    }
+
+    .o_myndaris_flipbook_spinner,
+    .o_myndaris_flipbook_sheet::before {
+        animation-duration: 4s;
+    }
+}
+
+// === Buttons === //
+
+.o_myndaris_flipbook_arrow {
+    position: absolute;
+    top: 50%;
+    z-index: 4;
+    display: none;
+    width: 44px;
+    height: 44px;
+    margin-top: -22px;
+    padding: 10px;
+    border: 0;
+    border-radius: 50%;
+    background-color: var(--o-flipbook-bar);
+    color: inherit;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, .2);
+
+    &.o_myndaris_flipbook_arrow_left {
+        left: 10px;
+    }
+
+    &.o_myndaris_flipbook_arrow_right {
+        right: 10px;
+    }
+
+    .o_myndaris_flipbook_wide & {
+        display: block;
+    }
+
+    &[aria-disabled="true"],
+    .o_myndaris_flipbook_zoomed & {
+        visibility: hidden;
+    }
+}
+
+.o_myndaris_flipbook svg {
+    display: block;
+    width: 24px;
+    height: 24px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.o_myndaris_flipbook_bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .25rem .75rem;
+    align-items: center;
+    justify-content: space-between;
+    padding: .4rem .5rem;
+    border-top: 1px solid var(--o-flipbook-line);
+
+    button,
+    a {
+        display: inline-flex;
+        flex: none;
+        align-items: center;
+        justify-content: center;
+        width: 44px;
+        height: 40px;
+        padding: 0;
+        border: 0;
+        border-radius: .375rem;
+        background: none;
+        color: inherit;
+
+        &:hover {
+            background-color: var(--o-flipbook-hover);
+            color: inherit;
+        }
+
+        &[aria-expanded="true"],
+        &[aria-pressed="true"] {
+            background-color: var(--o-flipbook-hover);
+        }
+
+        &:disabled,
+        &[aria-disabled="true"] {
+            background: none;
+            opacity: .35;
+            cursor: default;
+        }
+    }
+
+    svg {
+        width: 22px;
+        height: 22px;
+    }
+}
+
+.o_myndaris_flipbook_tools,
+.o_myndaris_flipbook_pages {
+    display: flex;
+    gap: .125rem;
+    align-items: center;
+}
+
+.o_myndaris_flipbook_tools {
+    flex: 1 0 auto;
+
+    &.o_myndaris_flipbook_tools_end {
+        justify-content: flex-end;
+    }
+}
+
+.o_myndaris_flipbook_pages[dir="rtl"] .o_myndaris_flipbook_turned {
+    transform: scaleX(-1);
+}
+
+.o_myndaris_flipbook_goto {
+    display: flex;
+    gap: .4rem;
+    align-items: center;
+    margin: 0 .25rem;
+    direction: ltr;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+
+    input {
+        width: 4.75rem;
+        height: 36px;
+        padding: 0 .25rem;
+        border: 1px solid var(--o-flipbook-line);
+        border-radius: .375rem;
+        background-color: transparent;
+        color: inherit;
+        text-align: center;
+    }
+}
+
+@mixin o-myndaris-flipbook-narrow {
+    .o_myndaris_flipbook_pages {
+        flex: 1 0 100%;
+        order: -1;
+        justify-content: center;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .o_myndaris_flipbook_bar {
+        @include o-myndaris-flipbook-narrow;
+    }
+}
+
+.o_myndaris_flipbook_ready:not(.o_myndaris_flipbook_wide) .o_myndaris_flipbook_bar {
+    @include o-myndaris-flipbook-narrow;
+}
+
+.o_myndaris_flipbook_message {
+    position: absolute;
+    bottom: 1rem;
+    left: 50%;
+    z-index: 5;
+    width: max-content;
+    max-width: 90%;
+    margin: 0;
+    padding: .5rem 1rem;
+    border-radius: .375rem;
+    background-color: #171a1e;
+    color: #ffffff;
+    font-size: .875rem;
+    overflow-wrap: anywhere;
+    transform: translateX(-50%);
+}
+
+// === Thumbnails === //
+
+.o_myndaris_flipbook_thumbs {
+    display: flex;
+    flex: none;
+    gap: .25rem;
+    overflow-x: auto;
+    padding: .5rem;
+    border-top: 1px solid var(--o-flipbook-line);
+}
+
+.o_myndaris_flipbook_thumb {
+    flex: none;
+    padding: .4rem .4rem .1rem;
+    border: 2px solid transparent;
+    border-radius: .375rem;
+    background: none;
+    color: inherit;
+    font-size: .8125rem;
+    text-align: center;
+
+    &:first-child {
+        margin-inline-start: auto;
+    }
+
+    &:last-child {
+        margin-inline-end: auto;
+    }
+
+    &:hover {
+        background-color: var(--o-flipbook-hover);
+    }
+
+    &[aria-current="true"] {
+        border-color: currentColor;
+        font-weight: 700;
+    }
+}
+
+.o_myndaris_flipbook_thumb_image {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #ffffff;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, .28);
+
+    canvas {
+        max-width: 100%;
+        max-height: 100%;
+    }
+}
+
+// === Full screen === //
+
+.o_myndaris_flipbook_full {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    border-radius: 0;
+
+    .o_myndaris_flipbook_main {
+        flex: 1 1 0;
+        height: auto;
+        min-height: 0;
+        max-height: none;
+    }
+
+    &.o_myndaris_flipbook_window {
+        position: fixed;
+        inset: 0;
+        z-index: $zindex-modal;
+    }
+}
+
+.o_myndaris_flipbook_no_scroll,
+.o_myndaris_flipbook_no_scroll #wrapwrap {
+    overflow: hidden;
+}
+
+/*!rtl:end:ignore*/
+
+// === Under the book === //
+
+.o_myndaris_flipbook_foot {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .25rem 1.5rem;
+    justify-content: space-between;
+    margin-top: .6rem;
+}
+
+.o_myndaris_flipbook_credit,
+.o_myndaris_flipbook_foot a {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: .2em;
+}
+
+// === Covers === //
+
+.o_myndaris_flipbook_cover {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+
+    img,
+    .o_myndaris_flipbook_no_cover {
+        max-width: 92%;
+        max-height: 100%;
+        // The edges of the pages that are under the cover.
+        box-shadow: 2px 2px 0 0 #ffffff, 3px 3px 0 0 #c8cdd2, 5px 5px 0 0 #ffffff, 6px 6px 0 0 #c8cdd2, 2px 12px 26px rgba(0, 0, 0, .28);
+        transition: transform .25s;
+    }
+}
+
+.o_myndaris_flipbook_no_cover {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 150px;
+    height: 212px;
+    background-color: #e3ebe8;
+    color: #495057;
+
+    svg {
+        width: 64px;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.2;
+        stroke-linejoin: round;
+    }
+}
+
+.o_myndaris_flipbook_shelf {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+    gap: 2.25rem 1.25rem;
+
+    @include media-breakpoint-up(md) {
+        grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+        gap: 3rem 2rem;
+    }
+
+    .o_myndaris_flipbook_cover {
+        height: 200px;
+        margin-bottom: 1.25rem;
+
+        @include media-breakpoint-up(md) {
+            height: 300px;
+        }
+    }
+}
+
+.o_myndaris_flipbook_item {
+    position: relative;
+    text-align: center;
+
+    &:hover .o_myndaris_flipbook_cover img {
+        transform: translateY(-6px);
+    }
+}
+
+.o_myndaris_flipbook_teaser {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    align-items: center;
+    text-align: center;
+
+    @include media-breakpoint-up(md) {
+        flex-direction: row;
+        gap: 3.5rem;
+        justify-content: center;
+        text-align: start;
+    }
+
+    .o_myndaris_flipbook_cover {
+        flex: none;
+        max-width: 100%;
+        height: 360px;
+    }
+
+    &:hover .o_myndaris_flipbook_cover img {
+        transform: translateY(-6px);
+    }
+}
+
+.o_myndaris_flipbook_teaser_text {
+    max-width: 30rem;
+}
+
+.o_myndaris_flipbook_sample svg {
+    display: block;
+    width: 100%;
+}

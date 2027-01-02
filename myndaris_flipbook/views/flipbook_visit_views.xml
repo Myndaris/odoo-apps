@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="flipbook_visit_view_graph" model="ir.ui.view">
+        <field name="name">myndaris.flipbook.visit.view.graph</field>
+        <field name="model">myndaris.flipbook.visit</field>
+        <field name="arch" type="xml">
+            <graph string="Visits per Day" type="bar">
+                <field name="date" interval="day"/>
+                <field name="count" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="flipbook_visit_view_pivot" model="ir.ui.view">
+        <field name="name">myndaris.flipbook.visit.view.pivot</field>
+        <field name="model">myndaris.flipbook.visit</field>
+        <field name="arch" type="xml">
+            <pivot string="Visits per Day">
+                <field name="flipbook_id" type="row"/>
+                <field name="date" interval="month" type="col"/>
+                <field name="count" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="flipbook_visit_view_list" model="ir.ui.view">
+        <field name="name">myndaris.flipbook.visit.view.list</field>
+        <field name="model">myndaris.flipbook.visit</field>
+        <field name="arch" type="xml">
+            <list create="0" edit="0" delete="0">
+                <field name="date"/>
+                <field name="flipbook_id"/>
+                <field name="count" sum="Total"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="flipbook_visit_view_search" model="ir.ui.view">
+        <field name="name">myndaris.flipbook.visit.view.search</field>
+        <field name="model">myndaris.flipbook.visit</field>
+        <field name="arch" type="xml">
+            <search string="Search Visits">
+                <field name="flipbook_id"/>
+                <filter name="date" string="Date" date="date"/>
+                <group expand="0" string="Group By">
+                    <filter name="group_flipbook" string="Flipbook" context="{'group_by': 'flipbook_id'}"/>
+                    <filter name="group_date" string="Date" context="{'group_by': 'date'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="flipbook_visit_action" model="ir.actions.act_window">
+        <field name="name">Visits per Day</field>
+        <field name="res_model">myndaris.flipbook.visit</field>
+        <field name="view_mode">graph,pivot,list</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">There are no visits yet</p>
+            <p>Each visitor counts once a day for each flipbook. Only the totals are saved, without anything about who reads them. Your own visits and the ones of the search engines are not counted.</p>
+        </field>
+    </record>
+
+</odoo>

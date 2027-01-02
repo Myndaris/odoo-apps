@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.form.inherit.myndaris.data.update</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="base.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="inside">
+                <app data-string="Contact Data Update" string="Contact Data Update" name="myndaris_data_update" logo="/myndaris_data_update/static/description/icon.png" groups="base.group_system">
+                    <block title="What the Customers See" id="myndaris_data_page_settings">
+                        <setting id="myndaris_data_fields_setting" string="Details of the customer" help="Choose what they can check. What is not shown never leaves Odoo. The name is always at the top of the page." company_dependent="1">
+                            <div class="mt-3">
+                                <div class="row align-items-center mb-1">
+                                    <label for="myndaris_ask_name" string="Name" class="col-4"/>
+                                    <field name="myndaris_ask_name" class="col-8"/>
+                                </div>
+                                <div class="row align-items-center mb-1">
+                                    <label for="myndaris_ask_vat" string="Tax number" class="col-4"/>
+                                    <field name="myndaris_ask_vat" class="col-8"/>
+                                </div>
+                                <div class="row align-items-center mb-1">
+                                    <label for="myndaris_ask_email" string="Email" class="col-4"/>
+                                    <field name="myndaris_ask_email" class="col-8"/>
+                                </div>
+                                <div class="row align-items-center mb-1">
+                                    <label for="myndaris_ask_phone" string="Phone" class="col-4"/>
+                                    <field name="myndaris_ask_phone" class="col-8"/>
+                                </div>
+                                <div class="row align-items-center mb-1">
+                                    <label for="myndaris_ask_website" string="Website" class="col-4"/>
+                                    <field name="myndaris_ask_website" class="col-8"/>
+                                </div>
+                                <div class="row align-items-center mb-1">
+                                    <label for="myndaris_ask_lang" string="Language" class="col-4"/>
+                                    <field name="myndaris_ask_lang" class="col-8"/>
+                                </div>
+                                <div class="row align-items-center mb-1">
+                                    <label for="myndaris_ask_address" string="Address" class="col-4"/>
+                                    <field name="myndaris_ask_address" class="col-8"/>
+                                </div>
+                            </div>
+                        </setting>
+                        <setting id="myndaris_data_people_setting" string="Addresses and people" help="The contact for orders is marked in the contact of each person, or is created with the answer. It is a mark for your team: Odoo does not send the orders to that person by itself." company_dependent="1">
+                            <div class="mt-3">
+                                <div class="row align-items-center mb-1">
+                                    <label for="myndaris_ask_delivery" string="Delivery addresses" class="col-4"/>
+                                    <field name="myndaris_ask_delivery" class="col-8"/>
+                                </div>
+                                <div class="row align-items-center mb-1">
+                                    <label for="myndaris_ask_invoice" string="Contact for invoices" class="col-4"/>
+                                    <field name="myndaris_ask_invoice" class="col-8"/>
+                                </div>
+                                <div class="row align-items-center mb-1">
+                                    <label for="myndaris_ask_order" string="Contact for orders" class="col-4"/>
+                                    <field name="myndaris_ask_order" class="col-8"/>
+                                </div>
+                            </div>
+                        </setting>
+                        <setting id="myndaris_data_message_setting" string="Your message" help="Optional text at the top of the page." company_dependent="1">
+                            <field name="myndaris_data_message" class="w-100" placeholder="e.g. We are changing our invoicing program in March and want all the details to be right."/>
+                        </setting>
+                        <setting id="myndaris_data_preview_setting" string="Try it" help="The page with the details of your own company. The buttons do not send anything.">
+                            <div><button name="action_preview_myndaris_data_page" type="object" string="See the page" icon="oi-arrow-right" class="btn-link"/></div>
+                        </setting>
+                        <setting id="myndaris_data_credit_setting" string="Credit" help="Show a small &quot;Powered by Myndaris&quot; link at the foot of the page. It is optional." company_dependent="1">
+                            <field name="myndaris_data_credit"/>
+                        </setting>
+                    </block>
+                    <block title="Answers" id="myndaris_data_answer_settings">
+                        <setting id="myndaris_data_accept_setting" string="Accept without review" help="You review each change, except those that you choose here. New email addresses are always reviewed by a person." company_dependent="1">
+                            <div class="mt-2">
+                                <div><field name="myndaris_accept_phone"/><label for="myndaris_accept_phone" string="Phone"/></div>
+                                <div><field name="myndaris_accept_website"/><label for="myndaris_accept_website" string="Website"/></div>
+                            </div>
+                        </setting>
+                        <setting id="myndaris_data_keep_setting" string="How long to keep them" help="The finished data checks are deleted after these months, with the previous details of the contacts. 0 keeps them forever. What was accepted stays in the history of each contact." company_dependent="1">
+                            <div class="mt-2"><field name="myndaris_data_keep_months" class="oe_inline text-center"/> months</div>
+                        </setting>
+                    </block>
+                    <block title="Emails" id="myndaris_data_mail_settings">
+                        <setting id="myndaris_data_link_setting" string="Time to answer" help="After that, the link does not work any more." company_dependent="1">
+                            <div class="mt-2"><field name="myndaris_link_days" class="oe_inline text-center"/> days</div>
+                            <div><button name="action_open_myndaris_data_mail" type="object" string="Edit the email" icon="oi-arrow-right" class="btn-link"/></div>
+                        </setting>
+                        <setting id="myndaris_data_reminder_setting" string="Reminders" help="Only for those who have not answered." company_dependent="1">
+                            <field name="myndaris_reminders"/>
+                            <div invisible="myndaris_reminders == '0'"><field name="myndaris_reminder_days" class="oe_inline text-center"/> days after the previous email</div>
+                            <div invisible="myndaris_reminders == '0'"><button name="action_open_myndaris_data_reminder" type="object" string="Edit the reminder" icon="oi-arrow-right" class="btn-link"/></div>
+                        </setting>
+                    </block>
+                </app>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

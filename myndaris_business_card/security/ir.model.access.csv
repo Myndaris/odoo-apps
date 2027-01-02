@@ -1,0 +1,6 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_business_card_user,myndaris.business.card user,model_myndaris_business_card,base.group_user,1,1,0,0
+access_business_card_manager,myndaris.business.card manager,model_myndaris_business_card,group_card_manager,1,1,1,1
+access_business_card_link_user,myndaris.business.card.link user,model_myndaris_business_card_link,base.group_user,1,1,1,1
+access_business_card_stat_user,myndaris.business.card.stat user,model_myndaris_business_card_stat,base.group_user,1,0,0,0
+access_business_card_create_manager,myndaris.business.card.create manager,model_myndaris_business_card_create,group_card_manager,1,1,1,1

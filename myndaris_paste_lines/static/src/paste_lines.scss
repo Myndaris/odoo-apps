@@ -1,0 +1,122 @@
+.o_myndaris_paste_drop {
+    border: 2px dashed $border-color;
+
+    &:focus-within,
+    &.o_myndaris_paste_dragging {
+        border-color: $primary;
+    }
+
+    textarea {
+        resize: vertical;
+
+        &,
+        &:focus {
+            box-shadow: none;
+        }
+    }
+}
+
+.o_myndaris_paste_start:focus {
+    outline: 0;
+}
+
+.o_myndaris_paste_columns {
+    th,
+    td {
+        min-width: 130px;
+        max-width: 240px;
+    }
+
+    tr:last-child td {
+        border-bottom: 0;
+    }
+}
+
+.o_myndaris_paste_title {
+    font-weight: 500;
+}
+
+.o_myndaris_paste_search .o-autocomplete--input {
+    border: 0;
+}
+
+.o_myndaris_paste_problem {
+    color: $danger;
+}
+
+.o_myndaris_paste_warning {
+    color: darken($warning, 25%);
+}
+
+.o_myndaris_paste_info {
+    color: $text-muted;
+}
+
+.o_myndaris_paste_off > .o_myndaris_paste_source {
+    color: $text-muted;
+}
+
+@include media-breakpoint-up(md) {
+    .o_myndaris_paste_source {
+        width: 20%;
+    }
+
+    .o_myndaris_paste_product {
+        width: 32%;
+    }
+
+    .o_myndaris_paste_quantity {
+        width: 90px;
+    }
+
+    .o_myndaris_paste_unit {
+        min-width: 90px;
+        max-width: 140px;
+    }
+
+    .o_myndaris_paste_action .form-select {
+        min-width: 140px;
+    }
+}
+
+@include media-breakpoint-down(md) {
+    .o_myndaris_paste_rows {
+        thead {
+            display: none;
+        }
+
+        tbody,
+        tr,
+        td {
+            display: block;
+            border: 0;
+        }
+
+        tr {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.25rem 0.75rem;
+            padding: 0.75rem 0;
+            border-bottom: 1px solid $border-color;
+        }
+
+        td {
+            padding: 0;
+
+            &:empty,
+            &.o_myndaris_paste_number {
+                display: none;
+            }
+        }
+
+        .o_myndaris_paste_source,
+        .o_myndaris_paste_product {
+            grid-column: 1 / -1;
+        }
+
+        .o_myndaris_paste_action {
+            grid-row: 1;
+            grid-column: 2;
+        }
+    }
+}

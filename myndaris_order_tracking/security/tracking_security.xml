@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+
+    <record id="rule_tracking_step_company" model="ir.rule">
+        <field name="name">Tracking steps: websites of the allowed companies</field>
+        <field name="model_id" ref="model_myndaris_tracking_step"/>
+        <field name="domain_force">['|', ('website_id', '=', False), ('website_id.company_id', 'in', company_ids)]</field>
+    </record>
+
+    <record id="rule_tracking_event_company" model="ir.rule">
+        <field name="name">Marked tracking steps: multi-company</field>
+        <field name="model_id" ref="model_myndaris_tracking_event"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+
+    <record id="rule_tracking_event_personal" model="ir.rule">
+        <field name="name">Marked tracking steps: own orders</field>
+        <field name="model_id" ref="model_myndaris_tracking_event"/>
+        <field name="domain_force">['|', ('order_id.user_id', '=', user.id), ('order_id.user_id', '=', False)]</field>
+        <field name="groups" eval="[(4, ref('sales_team.group_sale_salesman'))]"/>
+    </record>
+
+    <record id="rule_tracking_event_all" model="ir.rule">
+        <field name="name">Marked tracking steps: all the orders</field>
+        <field name="model_id" ref="model_myndaris_tracking_event"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('sales_team.group_sale_salesman_all_leads'))]"/>
+    </record>
+
+    <record id="rule_tracking_update_own" model="ir.rule">
+        <field name="name">Tracking update: only who opened it</field>
+        <field name="model_id" ref="model_myndaris_tracking_update"/>
+        <field name="domain_force">[('create_uid', '=', user.id)]</field>
+    </record>
+
+</odoo>

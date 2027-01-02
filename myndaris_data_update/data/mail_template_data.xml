@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+
+    <record id="mail_template_ask" model="mail.template">
+        <field name="name">Data Check: First Email</field>
+        <field name="model_id" ref="model_myndaris_data_update"/>
+        <field name="subject">{{ object.company_id.name }}: are your details still correct?</field>
+        <field name="email_from">{{ (object.user_id.email_formatted or object.company_id.email_formatted or user.email_formatted) }}</field>
+        <field name="use_default_to" eval="False"/>
+        <field name="description">Asks a contact to check the details that you have about them</field>
+        <field name="body_html" type="html">
+<div style="margin: 0px; padding: 0px;">
+    <p style="margin: 0px 0px 16px 0px; padding: 0px; font-size: 14px; line-height: 21px;">
+        Hello<t t-if="object.recipient_id.name"> <t t-out="object.recipient_id.name">Olivia Bennett</t></t>,
+    </p>
+    <p style="margin: 0px 0px 16px 0px; padding: 0px; font-size: 14px; line-height: 21px;">
+        At <strong t-out="object.company_id.name or ''">Harbour Supplies</strong> we want our invoices, deliveries and messages to reach you without mistakes. Could you check the details that we have about <strong t-out="object.partner_id.name or ''">Northwind Bakery</strong>?
+    </p>
+    <p style="margin: 0px 0px 16px 0px; padding: 0px; font-size: 14px; line-height: 21px;">
+        It takes a minute: you will see them on one page. Press "Everything is correct", or correct what has changed.
+    </p>
+    <p style="margin: 24px 0px; padding: 0px; text-align: center;">
+        <a t-att-href="object._get_link()" t-attf-style="display: inline-block; padding: 12px 24px; background-color: {{ object.company_id.email_secondary_color or '#875A7B' }}; color: #FFFFFF; border-radius: 6px; text-decoration: none; font-size: 16px; font-weight: bold;">Check my details</a>
+    </p>
+    <p style="margin: 0px 0px 16px 0px; padding: 0px; font-size: 14px; line-height: 21px;">
+        You do not need an account or a password. The button opens a page of <strong t-out="object._get_link_host()">www.example.com</strong> and works until <strong t-out="object._get_expiry_text()">January 31, 2027</strong>, for one answer.
+    </p>
+    <div style="margin: 0px 0px 16px 0px; padding: 16px; background-color: #F3F6F5; border-left: 4px solid #0E7C6F; font-size: 13px; line-height: 20px;">
+        <strong>For your safety</strong><br/>
+        We only ask for contact details. We never ask for bank accounts, passwords or copies of identity documents.<br/>
+        If you have any doubt about this email, do not press the button: call us on the phone number that you already have, or reply to this message.
+    </div>
+    <p style="margin: 0px; padding: 0px; font-size: 14px; line-height: 21px;">
+        Thank you,<br/>
+        <t t-if="object.user_id.name"><t t-out="object.user_id.name">Hannah Cole</t><br/></t>
+        <t t-out="object.company_id.name or ''">Harbour Supplies</t>
+    </p>
+</div>
+        </field>
+        <field name="lang">{{ object.lang }}</field>
+        <field name="auto_delete" eval="True"/>
+    </record>
+
+    <record id="mail_template_reminder" model="mail.template">
+        <field name="name">Data Check: Reminder</field>
+        <field name="model_id" ref="model_myndaris_data_update"/>
+        <field name="subject">{{ object.company_id.name }}: we still need you to check your details</field>
+        <field name="email_from">{{ (object.user_id.email_formatted or object.company_id.email_formatted or user.email_formatted) }}</field>
+        <field name="use_default_to" eval="False"/>
+        <field name="description">Reminds the contacts who have not checked their details yet</field>
+        <field name="body_html" type="html">
+<div style="margin: 0px; padding: 0px;">
+    <p style="margin: 0px 0px 16px 0px; padding: 0px; font-size: 14px; line-height: 21px;">
+        Hello<t t-if="object.recipient_id.name"> <t t-out="object.recipient_id.name">Olivia Bennett</t></t>,
+    </p>
+    <p style="margin: 0px 0px 16px 0px; padding: 0px; font-size: 14px; line-height: 21px;">
+        A few days ago we asked you to check the details that we have about <strong t-out="object.partner_id.name or ''">Northwind Bakery</strong>, and we have not received your answer yet.
+    </p>
+    <p style="margin: 0px 0px 16px 0px; padding: 0px; font-size: 14px; line-height: 21px;">
+        If they are correct, one press of a button is enough. If something has changed, you can correct it on the same page.
+    </p>
+    <p style="margin: 24px 0px; padding: 0px; text-align: center;">
+        <a t-att-href="object._get_link()" t-attf-style="display: inline-block; padding: 12px 24px; background-color: {{ object.company_id.email_secondary_color or '#875A7B' }}; color: #FFFFFF; border-radius: 6px; text-decoration: none; font-size: 16px; font-weight: bold;">Check my details</a>
+    </p>
+    <p style="margin: 0px 0px 16px 0px; padding: 0px; font-size: 14px; line-height: 21px;">
+        You do not need an account or a password. The button opens a page of <strong t-out="object._get_link_host()">www.example.com</strong> and works until <strong t-out="object._get_expiry_text()">January 31, 2027</strong>, for one answer.
+    </p>
+    <div style="margin: 0px 0px 16px 0px; padding: 16px; background-color: #F3F6F5; border-left: 4px solid #0E7C6F; font-size: 13px; line-height: 20px;">
+        <strong>For your safety</strong><br/>
+        We only ask for contact details. We never ask for bank accounts, passwords or copies of identity documents.<br/>
+        If you have any doubt about this email, do not press the button: call us on the phone number that you already have, or reply to this message.
+    </div>
+    <p style="margin: 0px; padding: 0px; font-size: 14px; line-height: 21px;">
+        Thank you,<br/>
+        <t t-if="object.user_id.name"><t t-out="object.user_id.name">Hannah Cole</t><br/></t>
+        <t t-out="object.company_id.name or ''">Harbour Supplies</t>
+    </p>
+</div>
+        </field>
+        <field name="lang">{{ object.lang }}</field>
+        <field name="auto_delete" eval="True"/>
+    </record>
+
+</odoo>

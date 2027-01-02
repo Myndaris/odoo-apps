@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="rule_dispatch_timetable_company" model="ir.rule">
+        <field name="name">Dispatch timetables: multi-company</field>
+        <field name="model_id" ref="model_myndaris_dispatch_timetable"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+
+    <record id="rule_dispatch_day_company" model="ir.rule">
+        <field name="name">Dispatch weekdays: multi-company</field>
+        <field name="model_id" ref="model_myndaris_dispatch_day"/>
+        <field name="domain_force">[('timetable_id.company_id', 'in', company_ids)]</field>
+    </record>
+
+    <record id="rule_dispatch_holiday_company" model="ir.rule">
+        <field name="name">Dispatch holidays: multi-company</field>
+        <field name="model_id" ref="model_myndaris_dispatch_holiday"/>
+        <field name="domain_force">[('timetable_id.company_id', 'in', company_ids)]</field>
+    </record>
+
+    <record id="rule_dispatch_zone_company" model="ir.rule">
+        <field name="name">Dispatch destinations: multi-company</field>
+        <field name="model_id" ref="model_myndaris_dispatch_zone"/>
+        <field name="domain_force">[('timetable_id.company_id', 'in', company_ids)]</field>
+    </record>
+
+</odoo>
